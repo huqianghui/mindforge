@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <style>
+    .ring { stroke-dasharray: 10 9; animation: flow 2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -38; } }
+    .breath { animation: breath 3.2s ease-in-out infinite; }
+    @keyframes breath { 0%,100% { opacity: .35; } 50% { opacity: .9; } }
+  </style>
+  <rect width="1200" height="720" fill="#fbfaf7"/>
+  <text x="60" y="52" font-size="26" font-weight="700" fill="#1f2937">六层思考循环与两种练习模式</text>
+  <text x="60" y="84" font-size="15" fill="#6b7280">循环每转一圈，判断和现实之间的偏差都拿回来修正下一轮；禅修只练觉察，为循环提供"看见自己"的能力</text>
+
+  <!-- ring -->
+  <circle cx="430" cy="390" r="230" fill="none" stroke="#e5e7eb" stroke-width="10"/>
+  <circle class="ring" cx="430" cy="390" r="230" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <!-- direction arrows (clockwise) at -60,0,60,120,180,240 deg -->
+  <g fill="#0f766e">
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(545,190.8) rotate(30)"/>
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(660,390) rotate(90)"/>
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(545,589.2) rotate(150)"/>
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(315,589.2) rotate(210)"/>
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(200,390) rotate(270)"/>
+    <path d="M-8,-7 L8,0 L-8,7 Z" transform="translate(315,190.8) rotate(330)"/>
+  </g>
+
+  <!-- center -->
+  <g text-anchor="middle">
+    <text x="430" y="372" font-size="24" font-weight="700" fill="#0f766e">认知更新</text>
+    <text x="430" y="402" font-size="14" fill="#374151">带着更新过的认知重新观察</text>
+    <text x="430" y="426" font-size="13" fill="#6b7280">偏差拿回来修正下一轮（负反馈）</text>
+  </g>
+
+  <!-- nodes: group colors 看清=teal, 想深=indigo, 落地=amber -->
+  <g text-anchor="middle">
+    <rect x="345" y="129" width="170" height="62" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <text x="430" y="156" font-size="17" font-weight="700" fill="#0f766e">L1 观察</text>
+    <text x="430" y="178" font-size="13" fill="#374151">到底发生了什么？</text>
+
+    <rect x="544" y="234" width="170" height="62" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <text x="629" y="261" font-size="17" font-weight="700" fill="#0f766e">L2 定义</text>
+    <text x="629" y="283" font-size="13" fill="#374151">真正的问题是什么？</text>
+
+    <rect x="544" y="464" width="170" height="62" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+    <text x="629" y="491" font-size="17" font-weight="700" fill="#4338ca">L3 质疑</text>
+    <text x="629" y="513" font-size="13" fill="#374151">凭什么认为自己对？</text>
+
+    <rect x="345" y="589" width="170" height="62" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+    <text x="430" y="616" font-size="17" font-weight="700" fill="#4338ca">L4 建模</text>
+    <text x="430" y="638" font-size="13" fill="#374151">背后的结构是什么？</text>
+
+    <rect x="146" y="464" width="170" height="62" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <text x="231" y="491" font-size="17" font-weight="700" fill="#b45309">L5 推演</text>
+    <text x="231" y="513" font-size="13" fill="#374151">接下来会发生什么？</text>
+
+    <rect x="146" y="234" width="170" height="62" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <text x="231" y="261" font-size="17" font-weight="700" fill="#b45309">L6 反思</text>
+    <text x="231" y="283" font-size="13" fill="#374151">我是怎么想出来的？</text>
+  </g>
+
+  <!-- legend under ring -->
+  <g font-size="13" fill="#4b5563">
+    <rect x="120" y="684" width="14" height="14" rx="3" fill="none" stroke="#0d9488" stroke-width="2.5"/><text x="142" y="696">看清：先观察、再定义</text>
+    <rect x="300" y="684" width="14" height="14" rx="3" fill="none" stroke="#4f46e5" stroke-width="2.5"/><text x="322" y="696">想深：质疑与建模</text>
+    <rect x="466" y="684" width="14" height="14" rx="3" fill="none" stroke="#d97706" stroke-width="2.5"/><text x="488" y="696">落地：推演与反思</text>
+  </g>
+
+  <!-- mode A card -->
+  <rect x="780" y="130" width="380" height="210" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+  <circle class="breath" cx="812" cy="166" r="11" fill="#14b8a6"/>
+  <text x="834" y="172" font-size="18" font-weight="700" fill="#134e4a">模式 A · 禅修</text>
+  <text x="1140" y="172" font-size="14" fill="#0f766e" text-anchor="end">只观察，不分析</text>
+  <g font-size="13" fill="#1f2937">
+    <text x="804" y="210">· 观呼吸、身体、念头、情绪、注意力</text>
+    <text x="804" y="238">· 念头出现 → 觉察 → 选择要不要想 → 再行动</text>
+    <text x="804" y="266">· 不把打坐变成想问题的时间</text>
+    <text x="804" y="294">· 体验是观察材料，不当命题的证据</text>
+  </g>
+  <text x="804" y="324" font-size="13" fill="#6b7280">觉察不能替代思辨</text>
+
+  <!-- mode B card -->
+  <rect x="780" y="380" width="380" height="210" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="804" y="422" font-size="18" font-weight="700" fill="#312e81">模式 B · 深度思考</text>
+  <text x="1140" y="422" font-size="14" fill="#4338ca" text-anchor="end">主动思辨</text>
+  <g font-size="13" fill="#1f2937">
+    <text x="804" y="460">· 每周选一个真正困扰自己的问题</text>
+    <text x="804" y="488">· 按左边六层循环走一遍</text>
+    <text x="804" y="516">· 写下来，不追求写得好</text>
+    <text x="804" y="544">· 每月回头看一次：哪些看法变了</text>
+  </g>
+  <text x="804" y="574" font-size="13" fill="#6b7280">思辨也不能替代觉察</text>
+
+  <!-- connectors -->
+  <path d="M780,200 C700,190 600,150 522,158" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M530,152 L518,158 L530,165 Z" fill="#14b8a6"/>
+  <text x="652" y="146" font-size="13" fill="#0f766e" text-anchor="middle">看见情绪与执着</text>
+  <path d="M780,450 L722,486" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M728,477 L718,489 L734,488 Z" fill="#6366f1"/>
+  <text x="970" y="628" font-size="13" fill="#4b5563" text-anchor="middle">四件事放在一起看</text>
+  <text x="970" y="652" font-size="13" fill="#4b5563" text-anchor="middle">觉察看见思维 · 思辨检查思维 · 阅读拓展思维 · 实践校验思维</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <style>
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+    .trail { stroke-dasharray: 8 7; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -30; } }
+  </style>
+  <rect width="1100" height="660" fill="#f7f3ea"/>
+  <text x="80" y="52" font-size="26" font-weight="700" fill="#1f2937">同一个人，在不同问题上站在不同台阶</text>
+  <text x="80" y="84" font-size="15" fill="#6b7280">Elder &amp; Paul 的六个阶段不是一条单向往上爬的阶梯，"我在第几级"要按领域分开看</text>
+
+  <!-- steps: base y=580 -->
+  <rect x="80"  y="470" width="150" height="110" fill="#e2e8f0"/>
+  <rect x="230" y="410" width="150" height="170" fill="#cbd5e1"/>
+  <rect x="380" y="350" width="150" height="230" fill="#a9b8d2"/>
+  <rect x="530" y="290" width="150" height="290" fill="#8195bb"/>
+  <rect x="680" y="230" width="150" height="350" fill="#5d74a3"/>
+  <rect x="830" y="170" width="150" height="410" fill="#3d5287"/>
+  <g stroke="#1f2937" stroke-width="3">
+    <line x1="80" y1="470" x2="230" y2="470"/><line x1="230" y1="410" x2="380" y2="410"/>
+    <line x1="380" y1="350" x2="530" y2="350"/><line x1="530" y1="290" x2="680" y2="290"/>
+    <line x1="680" y1="230" x2="830" y2="230"/><line x1="830" y1="170" x2="980" y2="170"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="155" y="506" font-size="28" font-weight="700" fill="#334155">1</text>
+    <text x="155" y="532" font-size="15" font-weight="700" fill="#1f2937">不反思的思考者</text>
+    <text x="155" y="554" font-size="13" fill="#475569">意识不到思考有问题</text>
+
+    <text x="305" y="446" font-size="28" font-weight="700" fill="#334155">2</text>
+    <text x="305" y="472" font-size="15" font-weight="700" fill="#1f2937">受到挑战的思考者</text>
+    <text x="305" y="494" font-size="13" fill="#475569">开始发现思考有问题</text>
+
+    <text x="455" y="386" font-size="28" font-weight="700" fill="#1e293b">3</text>
+    <text x="455" y="412" font-size="15" font-weight="700" fill="#1e293b">初始思考者</text>
+    <text x="455" y="434" font-size="13" fill="#1e293b">想改进但练得零散</text>
+
+    <text x="605" y="326" font-size="28" font-weight="700" fill="#ffffff">4</text>
+    <text x="605" y="352" font-size="15" font-weight="700" fill="#ffffff">练习中的思考者</text>
+    <text x="605" y="374" font-size="13" fill="#eef2ff">有计划地持续练习</text>
+
+    <text x="755" y="266" font-size="28" font-weight="700" fill="#ffffff">5</text>
+    <text x="755" y="292" font-size="15" font-weight="700" fill="#ffffff">进阶思考者</text>
+    <text x="755" y="314" font-size="13" fill="#eef2ff">关键时刻能想清楚</text>
+
+    <text x="905" y="206" font-size="28" font-weight="700" fill="#ffffff">6</text>
+    <text x="905" y="232" font-size="15" font-weight="700" fill="#ffffff">大师级思考者</text>
+    <text x="905" y="254" font-size="13" fill="#eef2ff">好好思考成为本能</text>
+  </g>
+
+  <!-- same person, three domains -->
+  <polyline class="trail" points="155,452 455,332 755,212" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <g class="pulse">
+    <circle cx="155" cy="452" r="9" fill="#d97706"/>
+    <circle cx="455" cy="332" r="9" fill="#d97706"/>
+    <circle cx="755" cy="212" r="9" fill="#d97706"/>
+  </g>
+  <g font-size="14" fill="#ffffff" text-anchor="middle">
+    <rect x="95"  y="400" width="120" height="30" rx="15" fill="#b45309"/>
+    <text x="155" y="420">情绪上来的时候</text>
+    <rect x="405" y="280" width="100" height="30" rx="15" fill="#b45309"/>
+    <text x="455" y="300">组织管理</text>
+    <rect x="705" y="160" width="100" height="30" rx="15" fill="#b45309"/>
+    <text x="755" y="180">技术问题</text>
+  </g>
+
+  <!-- 3 -> 4 gap -->
+  <path d="M385,596 Q385,606 395,606 L520,606 Q530,606 530,616 Q530,606 540,606 L665,606 Q675,606 675,596" fill="none" stroke="#6d28d9" stroke-width="2"/>
+  <text x="530" y="640" text-anchor="middle" font-size="15" font-weight="700" fill="#6d28d9">从 3 到 4，差的是"有计划地持续练习"</text>
+
+  <g font-size="13" fill="#4b5563">
+    <circle cx="828" cy="611" r="6" fill="#d97706"/>
+    <text x="842" y="616">同一个人在三类问题上的位置</text>
+  </g>
+</svg>
