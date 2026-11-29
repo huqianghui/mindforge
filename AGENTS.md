@@ -80,6 +80,14 @@ Core rules that apply everywhere:
 - 该目录不进 git；成文、脱敏、ARTICLES.md 导航由 Claude Code 侧的编译流程负责
 - 完整约定见 `inbox/codex/README.md`
 
+## 觉察与深度思考记录（mindful-awareness / deep-thinking skill）
+
+两个 skill 来自 [mindful-thinking-skills](https://github.com/huqianghui/mindful-thinking-skills)，方法见 `book/如何训练自己的思考.md`。在本 vault 中记录位置固定如下（skill 会先读这里）：
+
+- **觉察记录**（mindful-awareness）：写进**当日日记**末尾的 `## 觉察记录` 小节，没有就在 `## 其他事项：` 之前新建；每次一行，格式按 skill 约定。每周回看读最近 7 天日记的这一小节。
+- **深度思考记录**（deep-thinking）：每个问题一篇，写到 `personal-journal/思考/YYYY-MM-DD-主题.md`（目录不存在就建）；完成后在当日日记"每周深度思考"任务下加 `✅ [[文件名]]` 回绑。到期回看、月度回看都读这个目录。
+- 两类记录都是私人内容：不提交、不提取到 wiki。
+
 ## Tools
 
 **Obsidian Plugins**: calendar, copilot, dataview, excalibrain, day-planner, icon-folder, kanban, minimal-settings, pandoc, tasks-plugin, table-editor. PDF export via pandoc plugin (system pandoc installed via brew).
