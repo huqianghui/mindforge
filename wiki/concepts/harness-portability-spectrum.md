@@ -1,7 +1,7 @@
 ---
 title: "Harness 可移植性分层"
 created: "2026-08-30"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -57,11 +57,11 @@ related:
 
 - **来源**：[[Computer-Use与Browser-Use系列六：Codex-CLI与App的分界]]
 - **首次出现**：2026-08-29
-- **最近更新**：2026-08-30
+- **最近更新**：2026-11-29
 - **置信度**：0.75
-- **状态**：stale
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：Codex CLI/App 的 node_repl 注入差异本轮未查（Tavily 限流 429）
+- **复核**：2026-11-29 确认——依据：本机实查——ChatGPT.app 26.1120.50957 `Contents/Resources/cua_node/bin/node_repl` 与 `cua_node/lib/node_modules/@oai/{sky,cua,cua-repl,browser-desktop}` 只随 App 分发，`plugins/openai-bundled/plugins/` 含 computer-use 与 unified-computer-use；Homebrew 安装的 standalone codex-cli 0.154.0（`/opt/homebrew/Caskroom/codex/0.154.0/bin/`）只有 `codex` 与 `codex-code-mode-host`，无 node_repl / @oai/sky——"文本可发现 ≠ runtime 可执行"仍成立
 
 > Codex CLI 与 App 共享插件目录，Skill 文件跨宿主 100% 可发现；但 bundled Computer Use Skill 依赖的 `node_repl + @oai/sky` runtime 只在 App 注入——**同一份 Skill 在 App 是完整能力、在 CLI 是一纸空文**。这给"离模型越近越可移植"补了精确化限定：可移植的是 skill 的**指令层**（markdown 说明书）；skill 若依赖特定执行接口（runtime tool、脚本解释器），该依赖层的可移植性立即跌至 hook 级别。与 [[skill-runtime]] 的 scripts 断层同构：规范只管包格式，不管执行环境。
 
@@ -127,6 +127,7 @@ related:
 - 2026-09-04：注入首批续证——五平台横评的"搬家工具成产品类目"市场侧实证（建页后第 4 处独立来源）。
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 1、待定 2、长效 2
 - 2026-11-14：AKS Agent Runtime 系列 03/08 注入两条——一个控制面经网关协议转换托管 Messages 与 Responses 两类 harness 的实测，以及无人值守沙箱下 harness 自保检查的适配。
+- 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（文本可发现 ≠ runtime 可执行，本机 App 与 standalone CLI 实查）；"搬家工具成为产品类目"拟降级（官方导入已能迁 hooks / plugins / subagents），进 LOOP_STATE 待审
 
 ## 关联概念
 

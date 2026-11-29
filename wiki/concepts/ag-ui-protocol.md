@@ -1,7 +1,7 @@
 ---
 title: "AG-UI 协议：Agent 三大协议的最后一环"
 created: "2026-08-04"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -72,9 +72,11 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 
 - **来源**：[[AG-UI协议解析]]
 - **首次出现**：2026-07-30
-- **最近更新**：2026-09-12
+- **最近更新**：2026-11-29
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-11-29 确认——依据：[What is Microsoft Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) 仍把 hosted agent 适用场景写成"custom protocols (webhooks, voice, AG-UI)"；[Hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) 协议表把 AG-UI 归入 Invocations（raw SSE），实时语音归入 Invocations（WebSocket）——两者同属 Invocations、传输不同，复用的是事件模型而非同一条连接；[Agent Framework AG-UI 入门](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/getting-started) 确认 MAF 支持 AG-UI
 
 > Foundry 文档把 AG-UI 与 voice、webhook 并列为 "custom protocols"，因为它们都是 Agent 对外交互方式而非内部推理机制。Voice UI 需要的事件（interrupt、partial transcript、speaking started/stopped、barge-in）与 AG-UI 的事件流模型同构。Hosted Agent 输出 AG-UI Event 后，React/Blazor/移动端/Voice UI 可复用同一条事件流——Microsoft Agent Framework 已宣布支持 AG-UI。
 
@@ -96,6 +98,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 1、确认 1
 - 2026-11-22：loop-revalidate（Loop⑥）复核——确认 1
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 1 条
+- 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（Voice 与 AG-UI 同属 hosted agent 的自定义协议；补注两者同走 Invocations、传输不同）
 
 ## 关联概念
 

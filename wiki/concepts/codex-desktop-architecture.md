@@ -1,7 +1,7 @@
 ---
 title: "Codex Desktop Architecture（Codex Desktop 架构机制）"
 created: "2026-09-06"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -64,11 +64,11 @@ Codex Desktop（现顶着 ChatGPT.app 的名字，bundle identifier 仍是 `com.
 
 - **来源**：[[Codex-Desktop系列04：Computer-Use藏身之处]]、[[Codex-Desktop系列06：ModelInfo字段手册]]
 - **首次出现**：2026-09-06
-- **最近更新**：2026-09-06
-- **置信度**：0.75
-- **状态**：stale
+- **最近更新**：2026-11-29
+- **置信度**：0.85
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：查到的 gpt-6-astra 仅有第三方博客（laozhang.ai），无官方证据，不能判定
+- **复核**：2026-11-29 确认——依据：openai/codex main（8b2a4a4）[`models-manager/models.json`](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) gpt-6-astra 条目 `confirmation_policies` 含 browser_use / computer_use 两份全文、`guardian_v2.classifier_instructions` 专判"computer and browser activity"（官方源码作为新的独立来源，置信度 +0.1；11-07 只有第三方博客）；本机 ChatGPT.app 26.1120.50957 `Resources/cua_node/` 内置 `node_repl` 与 `@oai/sky`，unified-computer-use 插件的 MCP server 名为 `cua_repl`，standalone codex-cli 0.154.0 安装目录只有 codex 与 codex-code-mode-host 两个二进制。补充边界：当前带这套治理内容的已是整个 GPT-6 档（6-sol / 6-luna / 6.1 / 6.2），gpt-5.6-sol / terra 与 gpt-5.5 不带——"最新模型档"现应读作 GPT-6 一代
 
 > 从最强模型条目的字段配置能读出能力投资方向：gpt-6-astra 的 ModelInfo 自带 computer/browser use 的**全套治理内容**——`confirmation_policies` 四级确认政策全文、guardian 的 `node_repl_policy.md` 专管 "computer and browser use via node_repl or cua_repl"；运行时侧，`cua_repl`（cua = Computer Use Agent）是与 node_repl 同一 bundled Node.js 24 运行时的 Computer Use 变体（App bundle 内 `cua_node/` 目录），`tool_mode: code_mode_only` 下桌面/浏览器操作与其他工具一样走 JS 编排、收进单一治理入口。结合分发链事实（payload 只随 Apple Silicon 的第一方 App 分发、standalone CLI 与 Intel 构建都不带），可见 **Computer Use 能力栈是围绕"最新模型档 × 第一方 App 形态"优先配齐的**：老模型（mini，`direct`）与 CLI 发行版都不在第一梯队。这与 ChatGPT Work 把 Codex harness 泛化为"通用工作 harness"的产品方向互为表里——通用工作任务需要操作 GUI，Computer Use 就是最新模型档的发力点。
 
@@ -114,6 +114,7 @@ Codex Desktop（现顶着 ChatGPT.app 的名字，bundle identifier 仍是 `com.
 - 2026-09-06：建页（用户裁决）。定位为系列01~06 的伞形索引页——"产品名不建页"先例不变（本页主语是架构机制而非产品）；已归口论断只做路由不复制，自有 Claims 收"三元组合/接入操作面/Computer Use 发力方向"三条此前无归口的论断。
 - 2026-09-28：注入系列07 Claim——接入操作面从"目录层 + bundled CLI"扩展到 provider 层（回环网关透明路由）；路由与缓存论断归口 [[model-routing]] / [[prefix-caching]]，本页只收架构接入点。
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 2、待定 1
+- 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（gpt-6-astra 治理内容围绕 Computer Use 配齐，官方源码作新来源 0.75→0.85；补注现为整个 GPT-6 档）
 
 ## 关联概念
 
