@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-24",
+  "generated_at": "2026-11-29",
   "stats": {
-    "nodes": 178,
-    "links": 832,
+    "nodes": 188,
+    "links": 878,
     "orphan_links_removed": 0,
-    "claims": 1112,
-    "categories": 14
+    "claims": 1161,
+    "categories": 15
   },
   "nodes": [
     {
@@ -214,6 +214,105 @@
       ]
     },
     {
+      "id": "aca-sandboxes",
+      "type": "concept",
+      "title": "ACA Sandboxes",
+      "summary": "ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/SandboxGroups`），和 apps、jobs、dynamic sessions 并列，不需要 Container Apps environment。每个沙箱是一台带独立内核的 microVM，秒级启动，停止后不收计算费；入站与出站都经沙箱外的托管代理。管理用单独的 `aca` CLI（借用 `az login` 的身份），资源以区域级的 sandbox group 组织。\n\n它是 agent 沙箱里\"自己掌控的云上沙箱\"一类：镜像、规格、出站、凭据、生命周期都由使用者定。和 AKS 上的 Kata 相比，产品化程度高得多，但可靠性与治理粒度还有缺口，见 [[aks-vs-aca-sandbox]]。",
+      "tags": [
+        "wiki",
+        "concept",
+        "sandbox",
+        "aca-sandboxes",
+        "azure-container-apps",
+        "microvm",
+        "egress-policy"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 7,
+      "avg_confidence": 0.76,
+      "claims": [
+        {
+          "statement": "sandbox group 既是管理边界也是信任边界——组级托管身份所有沙箱都继承、都能换 Entra token；数据面只有 Data Owner 一个角色，分权只能靠拆组",
+          "source": "Agent基础设施系列10：ACA-Sandboxes",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "组内共享镜像、快照、卷、secrets、托管身份、VNet 连接与 connectors，最多 10 万个沙箱。沙箱里跑的是不可信代码，组的身份有什么权限，被注入的代码就能拿到什么权限，所以不同信任等级的工作负载要分组、组身份只授最小权限。删组不可逆，连同里面的一切一起删。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "把\"沙箱长什么样\"拆成三层固定下来——镜像定文件系统、规格档位定资源、快照定运行时状态，可写成可评审的 YAML",
+          "source": "Agent基础设施系列10：ACA-Sandboxes",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "镜像有公共（含 `claude`、`copilot` 等 agent 预设）、自定义、提交三种；规格 XS 到 3XL 七档；快照捕获内存与磁盘，可挂起恢复、fan-out 克隆、打检查点，从快照新建沿用快照规格。实测把 pip 装好、出站收紧后打成快照，之后每个任务 4 秒起来；同名快照可以重复创建，按名字起沙箱可能起错。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "出站在沙箱外的代理上管，但默认不限制——Deny + Full 后实测被拒请求回 403、直连 IP 断开；规则首条命中，可在代理上注入凭据或挂 webhook 动态决策",
+          "source": "Agent基础设施系列10：ACA-Sandboxes",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "新沙箱访问 github 和 example.com 都是 200；改成默认拒绝、只放行 pypi 两个域名后，pypi 200、github 403（Full 模式下代理解开 TLS 以 HTTP 拒绝）、直连 IP 断开，`aca sandbox egress decisions` 能查到每次命中的规则。Transform 可从组 secret 或托管身份取值改写请求头，hookRef 的失败默认 Deny。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "产品站标 GA，但没有可用性 SLA、不支持可用区、单区域服务，默认 300 并发核配额",
+          "source": "Agent基础设施系列10：ACA-Sandboxes",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "区域故障时只在运行中沙箱内存里的状态可能丢失，快照不能跨区域迁移，多区域要每区一个组、配置与镜像自己同步。官方 skill 里资源类型仍标 preview，Python SDK 是 beta，数据面示例 API 版本带 preview，与\"GA\"说法不一致。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "挂起恢复在 Memory 模式下进程原样还在，但挂起期间 guest 时钟是冻结的；默认自动挂起实测为 600 秒（文档写 300 秒）",
+          "source": "Agent基础设施系列12：本地coding-agent调用ACA沙箱",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "后台计数进程挂起 35 秒再恢复，PID 不变、计数接着走，但 guest 开机时长只走了 3 秒——沙箱里的代码感觉不到自己睡过，恢复后 token、租约可能已经过期。stop 约 4 秒、resume 约 2 秒；最后一次活动十多分钟后沙箱确实自己停了。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "一次 exec 的时间几乎全花在网络往返上——从亚洲调 centralus 约 2 秒、eastasia 约 1.2 秒，每次仍有约 1 秒固定开销",
+          "source": "Agent基础设施系列12：本地coding-agent调用ACA沙箱",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "一次 exec = 本地取 token（约 0.5 秒）+ GET 沙箱信息 + POST 执行，两次请求各建一次连接，到 centralus 新建 TLS 约 0.55 秒。对人不算什么，对本地 agent 就是每调一次工具多等 1~2 秒；这也是把 agent 整个装进沙箱快得多的原因（见 [[agent-in-sandbox-remote-control]]）。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "沙箱里可以跑 code tunnel，把这台 microVM 接进 VS Code Agents window 当远程主机；但 harness 的终端沙箱在里面因缺 /dev/net/tun 起不来，要关掉",
+          "source": "Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "用自带 VS Code CLI 的 `azure-dev` 镜像，关掉自动挂起，`code tunnel` 用 GitHub 设备码登录后，沙箱以 `aca-sandbox-lab · Connected` 出现在 Environment 选择器里；进程列表里有 `code agent host` 与 `copilot-runtime --headless`，会话状态在沙箱的 `~/.copilot/session-state/`。沙箱里没有 `/dev/net` 目录，slirp4netns 拿不到 `/dev/net/tun`，见 [[harness-terminal-sandbox]]。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "action-chunking",
       "type": "concept",
       "title": "Action Chunking（动作块）",
@@ -288,7 +387,7 @@
           "statement": "actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数",
           "source": "Agent基础设施系列03：kagent与Agent-Substrate",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "Agent Substrate 把 actor（多、大多挂起）与 worker（预启动的沙箱 pod，少）拆开：低频基础设施配置（WorkerPool）留在 Kubernetes，高频实例状态放自己的 PostgreSQL，挂起恢复不经 API server；一个 worker 一次仍只承载一个 actor。坑：挂起需上层显式调用；身份不能从环境变量读（golden snapshot 里冻结，所有 actor 读到同一值）；需 `wakeupProbe`。2026-11-05 发布 1.0、GKE 上 GA，但 GKE 文档列了三条限制：要 GKE Standard 1.37 以上的 x86 节点（不支持 Autopilot）、不支持 GPU / TPU 直通、挂起时不保留打开的网络连接（数据库会话、MCP 连接都要恢复后重连）；GitHub README 仍写 pre-1.0。OpenSandbox Durable 会话是第二个实现：会话 ID 稳定，空闲超阈值 commit 后删 Pod，来消息用快照镜像新建 Pod。整套收益建立在 agent 实际\"忙\"的时间占比上，动手前先从 trace 量这个数。原为 [[agent-sandbox]] 末条 Claim（0.55），第二个实现出现后升至 0.7。",
@@ -299,7 +398,7 @@
           "statement": "快照范围决定恢复后剩什么——OpenSandbox 用 BatchSandbox 时 rootfs 快照保留整个容器文件系统（含 `/tmp` 与 harness 原生会话文件），不保留内存与进程；换成 agent-sandbox 作 workload provider，暂停只剩 PVC",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-10",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "OpenSandbox 在沙箱所在节点起 commit Job，经 containerd 把容器 rootfs 提交成 OCI 镜像推 ACR，沙箱容器与出站边车各一份；暂停走同一机制。实测：第一轮在 `/root/work` 与 `/tmp` 各写文件、起 `sleep 3600` 后台进程、记暗号；暂停 5 分多钟后第二轮——两个文件都在、harness 答出暗号（原生会话文件在 rootfs 里随快照走）、后台进程没了但 PID 文件还在、`uptime` 是新 VM、主机名换了。对照 Agent Substrate 的两档：MEMORY（进程从冻结处继续）vs VOLUMES / ROOTFS（只存文件、进程冷启动）。编码 harness 每轮本来就是重新启动的进程，rootfs 档已足够续接上下文。**适用范围**：上述实测是 OpenSandbox 以 BatchSandbox 作 workload provider（参考实现的测试配置，快照目前只能从 BatchSandbox 生成）。生产配置让 OpenSandbox 直接建 agent-sandbox 的 Sandbox，暂停变成删 Pod 留 PVC，`/tmp` 与 rootfs 不再保存，要续接就得把原生会话文件和工作区放进 PVC（[[agent-sandbox]] 两种暂停语义一条）。",
@@ -310,7 +409,7 @@
           "statement": "快照耗时决定空闲阈值的下限——每轮结束 checkpoint 与暂停各 commit 一次、各约 30~40 秒，恢复约 10 秒；阈值短于 checkpoint 时暂停只能排队",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "控制面阶段记录：领预热沙箱 1.1 秒 + 初始化 0.1 秒；checkpoint 31~41 秒（4 次）；暂停 29~35 秒；恢复 9.5~11.2 秒（含重新下发出站白名单）。空闲阈值设为最小值 30 秒时，到点 checkpoint 还没做完，暂停排在它后面，一轮结束到 Pod 消失共 79 秒——两次 commit 内容几乎一样。阈值越短 Pod 释放越快、恢复越频繁。集群每天半夜自动停机重启后，暂停会话照常恢复。单环境实测。",
@@ -321,7 +420,7 @@
           "statement": "恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "运行中的会话撤销批准约 1.2 秒生效（授权层逐请求重判）；暂停的会话恢复时下发的就已是撤销之后的白名单，不是暂停时那一份。反面例子：OpenSandbox Credential Vault 只在 sidecar 内存，暂停后恢复为空，必须显式重新注入；Agent Substrate golden snapshot 冻结了环境变量里的身份。共同规律：凡是快照里的东西都是\"暂停那一刻\"的，权限、凭据、身份要在恢复时从沙箱外重新取，不能依赖快照里留下的值——这也是 [[credential-out-of-sandbox]] 让凭据始终留在外面的又一个理由。",
@@ -466,6 +565,59 @@
           "confidence": 0.7,
           "status": "active",
           "evidence": "发起方不同：A2A 与 A2UI 由 Google 发起，AG-UI 由 CopilotKit 发起（已集成 LangGraph、CrewAI、Microsoft Agent Framework、Google ADK）。组合示例：React 前端经 AG-UI 与主 Agent 交互，主 Agent 经 A2A 委派独立财务 Agent、经 MCP 访问企业 API，再生成 A2UI 描述交给前端 Renderer。CopilotKit 会自动把 A2UI 消息转成 AG-UI 事件；但\"装了 AG-UI ≠ 有 A2UI Renderer\"。两个边界：AG-UI 的 Tool Call 事件只是把调用过程展示给前端，≠ MCP，前端不应因收到 `TOOL_CALL_START` 就自己执行工具；AG-UI 的应用状态 ≠ A2UI 的 Data Model，不要默认完全同步。本页摘要里的\"三大协议\"由此扩为四协议。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
+      "id": "agent-fleet-management",
+      "type": "concept",
+      "title": "Agent Fleet Management",
+      "summary": "Fleet management 是把企业里的全部 agent 当作一笔资产来运营：清点有哪些、健康如何、各是什么版本、花了多少钱、出了事能不能一次触达全部。它和 Agent Platform 的区别不在\"管一个还是管全部\"——Platform 也管它托管的成百上千个 agent；区别在于 Platform 管造和跑、治理止于自己托管的 agent，fleet management 管跨平台的运营，不论 agent 是谁建的、跑在哪。\n\n\"fleet\"这个词有好几种用法：Kubernetes 里指多集群管理，Entra 语境里窄义指一个 multi-instance blueprint 派生的一批 Agent ID；它也不同于 swarm——fleet 是运营模型，swarm 是协作拓扑。",
+      "tags": [
+        "wiki",
+        "concept",
+        "agent-platform",
+        "agent-fleet-management",
+        "governance"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.57,
+      "claims": [
+        {
+          "statement": "Platform 管造和跑、治理止于自己托管的 agent；fleet management 管跨平台的运营——分界是能不能看到别家平台建的 agent、以及是否站在请求路径上",
+          "source": "Agent基础设施系列06：Fleet-Management与Agent-Platform的区别",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "区别不在管一个还是管全部，Agent Platform 也管它托管的成百上千个 agent。三朵云出发点不同：微软从身份和台账出发、出了 Azure 只能只读同步；AWS 从版本和灰度出发、整个 fleet 换模型要自己写脚本；Google 从网络数据面出发、跨云网关还没上线。跨云方案分 SaaS 套件、中立控制面、云厂商外延、开源自建四类。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "选 fleet 方案时做一次\"换模型演练\"——业务 agent 的一次改全部只对经过网关的流量成立，自带登录的 coding agent 要靠统一启动入口注入指令",
+          "source": "Agent基础设施系列06：Fleet-Management与Agent-Platform的区别",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "演练按\"找出受影响的 agent → 改配置 → 灰度 → 观测 → 全量\"走一遍，用来对照各家：AWS 在版本与灰度两步最顺手，但只能回答 AgentCore 上的 agent，整个 fleet 换模型要自己写脚本。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界——选身份只信运行时自己的键、token broker 与不可信代码隔离、按 agent 授权由运行时做",
+          "source": "Agent基础设施系列07：Blueprint与Agent-Identity的实例模式",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "Entra 语境里的窄义 fleet 就是 multi-instance blueprint 派生的一批 Agent ID；`access_agent` scope 全 fleet 共用 audience，所以\"哪个 agent 能动哪个资源\"必须由运行时判断。blueprint 泄露会波及它派生的全部子身份，这也是 blueprint 按信任边界拆的原因（见 [[entra-agent-id]]）。",
           "evidence_type": "",
           "review": ""
         }
@@ -1104,7 +1256,7 @@
           "statement": "记忆不授予任何权限——跨任务的结论不能当作\"上次已经批准过\"，可变事实使用前用当前有权限的工具重新核对；从失败中学习要过固定检查、agent 自评不算数",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "第二个实现样本：AKS 上一套常驻 agent 实现，私有记忆是平台预装的 skill，放在每个 agent 私有的 HOME 盘上，规矩写在注入沙箱、只读挂载的 AGENTS.md 里。五条：① 先查再答，工具调用失败自动记一笔；② 存结论不存原文——事实、偏好、决定和自己的建议，每条注明来源和日期，观察与推断分开记，不存对话原文、凭据、工具原始输出；写入事务式、带版本，可溯源、修正、遗忘；③ 记忆里的结论哪怕是别的 agent 引用来的，也永远不当作用户授权；④ 重复失败整理成小的、可测试的\"方法候选\"，一次只改一个方法，与现有做法对比、在后续任务里试用，通过固定检查才采用，方法得分同样不授予权限、不调度工作、不批准外部动作；⑤ 共享会话、外发消息、附件、转交任务默认不带私有记忆。第 3 条最关键：会话调度里会话一删什么都不剩，不存在拿记忆跳审批的问题；记忆能跨任务存在时就必须写成硬规则。与 GitHub Copilot 的\"使用前核对\"互相印证：两个独立实现都要求记忆在使用时重新被当前证据证明。团队 Skills 走另一条路——提交、评审、封版发布、绑定 Team、只读挂载、可撤回回滚。",
@@ -1182,8 +1334,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.68,
+      "claims_count": 9,
+      "avg_confidence": 0.66,
       "claims": [
         {
           "statement": "微软的三种托管 agent platform 打包的层数不同——Copilot Studio 三层全包、Foundry 的 Prompt Agent 全包而 Hosted Agent 只托管 runtime、Copilot Managed Runtime 托管的是应用而不是 agent；Agent 365 只做狭义 platform",
@@ -1200,7 +1352,7 @@
           "statement": "在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与\"协议到会话 API\"的适配要自己写",
           "source": "AKS-Agent-Runtime系列00：导读",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "按层摊开：隔离（AKS Kata）与沙箱编排（agent-sandbox / OpenSandbox）开源和 AKS 覆盖较好；会话控制面（Dapr、Service Bus、PostgreSQL 只是底座）与授权模型（OpenFGA、SPIFFE、Entra 只是底座）是最重的自研；agentgateway 一个项目分三套部署做 agent 网关、模型网关、出站网关（[[ai-gateway]]）；定义与注册用 kagent 或自定义 Agent CRD，跨集群再加 Nacos；企业目录与 agent 身份走 Entra Agent ID 并登记进 Agent 365。和托管 platform 的对照：Hosted Agent 已包了最费劲的执行与会话几块，自建只在三类场景下值得（[[foundry-agent-type-selection]]），代价是长期维护控制面（[[agent-runtime]]）。参考实现没有独立的 agent 网关和企业目录，这两块是系列里还没做完的部分。",
@@ -1211,7 +1363,7 @@
           "statement": "狭义 platform 与 runtime 的治理各有一份——runtime 的治理平面在数据路径上逐请求判断，platform 在数据路径之外管台账、身份生命周期与合规；客户要的\"自主可控\"多半指前者",
           "source": "Agent基础设施系列01：三层划分与自建路线",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.65,
           "status": "active",
           "evidence": "Runtime 的治理平面：出站网关、模型网关、授权决策点、凭据注入，每个请求都经过（[[ai-gateway]]、[[relationship-based-access-control]]、[[credential-out-of-sandbox]]）。Platform：Agent 365 的注册表纳管微软自家、第三方和自建平台上的 agent，Entra Agent ID 给每个 agent 身份并套上 owner、sponsor、条件访问，Defender 与 Purview 管安全合规——它不运行 agent，也不在请求路径上（Nacos 一类注册中心同理：\"找得到\"不等于\"调得通、管得住\"）。两处靠 agent 身份、网关路由、OTel trace 对接（层间接口见 [[agent-infra-three-layers]]）。所以跑在自己 AKS 上的 agent 照样能登记进 Agent 365，自建 runtime 不必重造 platform。归纳自三篇文章，未做 Agent 365 实接。",
@@ -1260,6 +1412,28 @@
           "status": "active",
           "evidence": "五个工具四类问题：Skopeo 搬运（registry 之间复制同步）、crane / regctl 操作与调试（tag、digest、manifest）、ORAS 把任意内容存成 OCI artifact、Cosign 签名与验证。认知上的转变是从\"容器运行时视角\"（镜像 → registry → Kubernetes，关心怎么跑）到\"供应链视角\"（镜像、模型、SBOM、签名都是 artifact，关心怎么管）。agent platform 里的落点：系列 07 把 skills 与 AGENTS.md 用 oras 打包推 ACR、controller 解析 digest 写进 revision、沙箱按 digest 拉（按 tag 拉会让同一 revision 的两个会话拿到不同内容）；再往前一步就是对这些 artifact 签名，在准入时验签，让\"发布了哪个版本的 agent\"有可验证的来源。验签一步本库尚未实践。",
           "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外",
+          "source": "Agent基础设施系列05：完整Agent方案的三条路线",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "第三方平台的 agent 只能只读同步进 Agent 365，代码级的身份与观测要接 Agent 365 SDK；网关拆成 AI Gateway、APIM、AGC 三个产品；托管运行时只在 Azure 上，策略也只在流量经过微软组件时才生效。全开源方案能搭起来，缺的是 agent 作为一等身份对象的生命周期治理和 DLP、合规这一层；混合方案让 Entra 与 Agent 365 做唯一台账和身份源，他云数据路径用 agentgateway 与 kagent。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "微软的 agent 治理只在流量经过微软组件时才生效——直连他云模型的流量 Agent 365 只看得到元数据；要纳入治理就让 agent 改调 AI Gateway 再转出去，代价是多绕一趟 Azure 区域",
+          "source": "Agent基础设施系列05：完整Agent方案的三条路线",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "能管的是经过 AI Gateway、APIM、Global Secure Access 或接了 SDK 的那部分；AWS 上的 agent 直接调 Bedrock，Agent 365 管不到具体请求。延迟和跨云出站流量要先评估。",
+          "evidence_type": "",
           "review": ""
         }
       ]
@@ -1319,6 +1493,60 @@
       ]
     },
     {
+      "id": "agent-registry",
+      "type": "concept",
+      "title": "Agent Registry",
+      "summary": "注册与发现是完整 agent 方案七层里的一层：回答\"有哪些 agent、哪些工具和技能、各自什么版本、在哪能调到\"。它和网关分工明确——注册中心解决\"找得到\"，网关解决\"调得通、管得住\"；能被发现不等于能被调用，授权另走一条路。\n\n实现上有几种取向：Kubernetes API 本身当注册表（CRD 与沙箱、会话打通）、Nacos 这类通用注册中心、云厂商的 agent 目录（AWS Agent Registry、Agent 365），以及 Solo.io 开源的 agentregistry——它把 MCP server、agent、skill、prompt、plugin、model 当作制品管理，目录之外还管部署。",
+      "tags": [
+        "wiki",
+        "concept",
+        "agent-platform",
+        "agent-registry",
+        "agentregistry",
+        "mcp-registry"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.67,
+      "claims": [
+        {
+          "statement": "agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署",
+          "source": "agentregistry的定位与部署实践",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "六类：MCP server、agent、skill、prompt、plugin、model。部署路径不对称：v0.4.0 里只有本地运行时会自动配置 agentgateway 路由，Kubernetes 运行时只生成 kagent 资源，网关路由要自己写。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面",
+          "source": "agentregistry的定位与部署实践",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "因此它在 AKS 上的定位是网关后面的内部目录，对外的访问控制交给 agentgateway，与 [[ai-gateway]] 里\"注册中心不在数据路径\"的判断一致。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock",
+          "source": "agentregistry的定位与部署实践",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "这是 v0.4.0 时的实测状态，kagent 1.x 的 CRD 与之不兼容；属于会随版本变化的事实，复核时以新版本为准。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "agent-runtime",
       "type": "concept",
       "title": "Agent Runtime",
@@ -1352,7 +1580,7 @@
           "statement": "Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上",
           "source": "AKS-Agent-Runtime系列01：Sandbox之外的三个平面",
           "first_seen": "2026-11-09",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "执行平面：隔离环境、文件、命令执行、快照——AKS 给 Pod Sandboxing（Kata）、节点池与 NAP、CSI，社区有 agent-sandbox / OpenSandbox，自己补的是沙箱镜像里 harness 的适配与版本固定。会话平面：会话身份、收件箱、状态机、harness 调用与续接、暂停恢复回收——AKS 无，Dapr / Durable Task 可作底座，会话键、checkpoint 编排、回收对账、多副本全要自建（见 [[agent-session-control-plane]]）。治理平面：工作负载身份、出站网关、凭据注入、资源级授权、审计配额——AKS 给 Workload Identity 与 Cilium，社区有 agentgateway / OpenFGA，自己补 Pod 身份到会话的映射、申请审批流程、审计归集。定义与发现：CRD + controller 机制、kagent Agent CRD、A2A Agent Card，自己补统一 Agent 定义、不可变 revision、发现与调用授权分离。这是对 Runtime 层的另一种切法，与\"四子层\"不冲突：四子层按技术组件分，三平面按一次调用经过的职责分。十篇实测后的总结：\"agent runtime 的难点不在沙箱，在沙箱外面那一圈：会话、治理、身份\"。`agent-runtime-three-planes` 不单独建页（HOLD）。",
@@ -1374,7 +1602,7 @@
           "statement": "逐请求授权是突发流量下最先撑不住的一环——常态 p50 约 105 毫秒、大头是身份解析不是 OpenFGA；100 并发时决策点撞上超时返回 503，限流一次 429 都没触发",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "决策点 561 次授权统计：p50 105 毫秒，OpenFGA 那一步只占 2.5 毫秒，约 62 毫秒花在核实沙箱身份（回查 Pod、ServiceAccount、会话与运行时状态）。网关配了每秒 20 个请求的本地限流；一个沙箱同时发 40 个小请求全部 200，发 100 个则 48 个 200、51 个 503、1 个 403、0 个 429——决策点 p50 涨到 1850 毫秒、最长 5001 毫秒，撞上单次检查 5 秒超时，网关按\"授权失败即拒绝\"挡掉。503 对调用方只是\"服务端出错\"，拿不到该退避的信号。改法：限流放在授权之前并明确返回 429；决策点多副本，对\"证书 → Pod → 会话\"解析做短时缓存。克隆一个仓库只有几次请求，影响不大；会话多起来再叠 subagent 与批量任务就会碰到。按 token 计的配额未配未测。单环境实测。",
@@ -1385,7 +1613,7 @@
           "statement": "Kubernetes 原生机制守底线、L7 组件做判断——RBAC 只在 API server 上看主体与动词、NetworkPolicy 只认 IP 与端口；会话、终端用户、资源动作、模型和不可信的决策要另外补，社区组件提供底座、agent 语义这一层要自己写",
           "source": "AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "底线：NetworkPolicy 让出站只剩一条路（到网关）、RBAC 让沙箱 SA 无权限而控制面只拿必要权限、RuntimeClass 强制 Kata、ResourceQuota 限容量。判断：网关、授权决策点、控制面。router 鉴权的例子：Kubernetes 鉴权管不到 router 的数据路径（不经 API server）；pods/proxy 让 API server 变数据通道且只能按 Pod 名授权；TokenReview 只认证不授权；每沙箱一组 RoleBinding 变动太频繁——实际做法是只让控制面能进沙箱，用户鉴权放会话 API。按层看：隔离与沙箱编排开源和 AKS 覆盖较好；会话控制面（Dapr / Temporal / Service Bus / PostgreSQL 只是底座）与授权模型（OpenFGA / SPIFFE / Entra 只是底座）是最重的自研。复用时 sidecar 与不可信代码同在一个 VM，判断与凭据要放 Pod 外；Dapr 宜放控制面不进沙箱；这些组件的身份粒度是工作负载不是会话，Pod → 会话映射要自己写。",
@@ -1396,7 +1624,7 @@
           "statement": "Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace",
           "source": "Agent基础设施系列01：三层划分与自建路线",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "逐项对照：容器托管与版本 → kagent Agent CRD + GitOps（多承担控制面升级、CRD 兼容）；每会话 VM 隔离沙箱 → AKS Kata 节点池 + agent-sandbox / OpenSandbox（节点容量、预热池大小、镜像来源审查）；会话与历史存储 → PostgreSQL、Dapr state store（备份与保留策略）；空闲挂起按需恢复 → 预热池休眠恢复或 Agent Substrate（冷启动调优，镜像拉取常是大头）；agent 身份 → Workload Identity 到 Entra Agent ID（身份映射、权限最小化）；工具与 MCP 接入 → kmcp + agentgateway（网关策略、MCP 鉴权）；观测 → OpenTelemetry（按逻辑 agent 而不是按 pod 归集）。换来的是数据与执行环境在自己网络里、模型 / framework / harness 自选、隔离与出站可定制、和推理或训练共享集群。AKS 系列实测后的补充：这张表还缺了最重的一块——会话控制面（[[agent-session-control-plane]]），社区组件只给底座；自建只在三类场景下值得（见 [[foundry-agent-type-selection]]）。",
@@ -1407,7 +1635,7 @@
           "statement": "同叫\"暂停\"，三种后端留下的东西不同——Substrate 留内存与文件、OpenSandbox + BatchSandbox 留整个 rootfs、agent-sandbox 只留 PVC；有状态连接在哪一种之后都要重建，重连归控制面",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "三种暂停：Agent Substrate 快照内存与本地文件，恢复低于一秒、进程从冻结处继续，但 GKE 文档写明挂起时不保留打开的网络连接（数据库会话、MCP 连接都要恢复后重连）；OpenSandbox 以 BatchSandbox 作 workload provider 时把 rootfs 提交成镜像，恢复后 `/workspace`、`/tmp`、harness 原生会话文件都在、进程没了（05 实测）；agent-sandbox 的 Suspended 删 Pod 留 PVC，`/tmp` 与 rootfs 都没了（03 补充实测），OpenSandbox 叠在 agent-sandbox 上的生产配置也是这一种。选后端时先问\"恢复后要剩什么\"：只要文件续接，PVC 就够，但原生会话文件和工作区必须放进 PVC；要进程状态才需要内存快照。共同点是网络连接都不跨暂停——harness 连着的 MCP server、出站网关的长连接、控制面打开的更新流都要在恢复后重建，这一步应由控制面在恢复时显式完成，而不是指望 harness 自己重试。Substrate 部分来自官方文档、未在 AKS 上实测。外部来源：[About Agent Substrate on GKE](https://docs.cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate)。",
@@ -1418,7 +1646,7 @@
           "statement": "常驻实现在\"能装什么、能花多少\"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块两种形态都没有",
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "按系列 11 的清单逐项对照常驻实现：harness 白名单、skill 白名单与按 Team 发布、模型白名单、每个 Agent 的预算与限流、Kata 与 Sandbox 的资源边界，都由 CRD 声明、operator 执行，规则执行不了一律不放行（Policy 读不到或无效则挂起 Agent、吊销 key，拿到执行证据才标为已生效）。两边都缺的四块：① 出站只到 Cilium 的\"公网黑名单、内网白名单、按域名封禁\"，做不到\"某 agent 对某资源的某动作\"，也没有撤销后秒级生效；② push、建 PR、部署、调外部系统都在 agent 手里，没有人工审批点——对人下线后还在自主推进的常驻 agent 更要紧；③ 一个 Team 或一个人最多几个 Agent、共占多少 Kata 容量没有上限；④ 日志之间没有共同的会话或轮次 ID，Portal 自己不记操作审计。LiteLLM 已自带、operator 未接的 Guardrails、MCP 网关、Tool Policies、Agents 模块可以复用，但接法应与 key、team 一样从 CRD 单向投影。",
@@ -1466,8 +1694,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 23,
-      "avg_confidence": 0.77,
+      "claims_count": 25,
+      "avg_confidence": 0.76,
       "claims": [
         {
           "statement": "沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接",
@@ -1495,7 +1723,7 @@
           "statement": "Kata 改变了容量与调试的算法——内存按 limit 固定（默认 512Mi）、CPU 向上取整、port-forward 不通",
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "VM 内存取自 pod 的 memory limit，不设就是 512Mi，跑 Chromium / pandas 易 OOM；写大了就一直被 VM 占着，不像 runc 按实际用量挤占。CPU limit 决定 vCPU 数，`500m` 实际占 1 个 vCPU，估节点能放多少沙箱要按 VM 粒度算。kubelet 的 port-forward 进宿主网络命名空间拨 127.0.0.1，服务在 guest VM 里，连接被拒——调试改 `kubectl exec`，正式访问走 router 或 Service。另：不支持 host network，Defender for Containers 不评估 Kata pod。验证隔离生效：沙箱里 `uname -r` 与节点 kernelVersion 不同。官方文档支撑。AKS 上逐层对账（01 补充实测）：调度扣的是 limit + RuntimeClass overhead——2Gi limit 的 Pod 在节点上记 2648Mi（2048 + 600），不写 resources 的 Pod 只记 600Mi 却照样起一台 512Mi 的 VM；宿主 cgroup `memory.max` 正好是 limit + overhead，`cpu.max` 仍按 500m 限半核，所以 VM 里 1 个 vCPU 只能用一半；**不写 resources 时宿主 cgroup 没有上限**，VMM 与 virtiofsd 的宿主侧开销不受约束。文档写的约 88Mi 宿主开销与实测 RuntimeClass 的 600Mi overhead 对不上，估容量以 `kubectl get runtimeclass` 为准：一台 D8s_v5（32 GiB）按每沙箱 2Gi 约放十个。小镜像已缓存时 Kata 与 runc 从创建到 Ready 都在 2~4 秒，冷启动差距来自大镜像与 harness 启动。",
@@ -1517,7 +1745,7 @@
           "statement": "凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权",
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.85,
           "status": "active",
           "evidence": "OpenSandbox Credential Vault、Agent Substrate `atenet-egress`、Copilot Managed Runtime 宿主中介、AKS agentgateway + 凭据代理都让沙箱只拿占位符、在唯一出口处注入真实凭据。2026-11-14 升格为独立概念页，机制、边界与实测全部归口 [[credential-out-of-sandbox]]，本条只保留结论。",
@@ -1594,7 +1822,7 @@
           "statement": "Kata 换的只是 containerd 下面的 shim，但 AKS 的 Kata 节点池是另一种节点镜像——不能在普通池上开启；RuntimeClass 名与 handler 名不同；混跑只能单向",
           "source": "AKS-Agent-Runtime系列01补充：Kata运行时与节点池",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "kubelet 与 containerd 都不换：kubelet 从 `runtimeClassName` 取 handler 交给 containerd，handler 为 `kata` 时拉起 `containerd-shim-kata-v2`，由它起 cloud-hypervisor、virtiofsd，再经 vsock 让 VM 里的 kata-agent 建容器；每个 Kata Pod 在宿主多出 shim（约 53 MB）、VMM（约 140~170 MB）、两个 virtiofsd 四个进程，宿主 `ps` 看不到容器进程。但 Kata 节点是单独的节点镜像（带 mshv 内核、有 `/dev/mshv` 无 `/dev/kvm`，节点本身作为 Microsoft Hypervisor 的 root partition 运行），普通节点有 `/dev/kvm` 却没有任何 Kata 组件——所以只能新建 `--workload-runtime KataVmIsolation` 的池，Azure Linux、Gen2、非 Arm64、不能同开 FIPS / Trusted Launch 都落在镜像这一层。`kata-vm-isolation` 这个 RuntimeClass 建集群时就有，查得到不代表有节点能跑；它的 handler 是 `kata`，自己写 RuntimeClass 要填 handler 名。混跑：RuntimeClass 的 scheduling 段在准入时合进 nodeSelector，Kata Pod 只会上 Kata 节点——`nodeName` 硬塞普通节点被 kubelet 以 NodeAffinity 拒绝，去掉 scheduling 段再塞则卡在 ContainerCreating（`no runtime for \"kata\" is configured`）；反过来普通 Pod 能落到没打污点的 Kata 节点上，以 runc 运行、和所有 Pod VM 的 VMM 共用宿主内核。节点上另有 Rust 版 shim（handler `kata-v2`）与机密容器 `kata-cc`，没有对应 RuntimeClass，未验证。",
@@ -1616,7 +1844,7 @@
           "statement": "有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-09",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "三份声明由不同的人写，各自投影成 OpenFGA 里一条关系，没有人直接写\"有权限\"。资源动作对象是\"资源 UID + 确切动作\"，动作是不透明字符串（`git.read` 不蕴含 `git.write`、无通配符）；主体与对象用 Kubernetes UID 而非名字，删了重建同名对象不继承授权。意外结果：应用申请了一个未批准的动作时，运行中的会话照常、只拒那一个动作，但**新会话整个建不了**，接口只返回笼统 503，要看应用状态才知道缺批准（\"整份申请一起算\"是从现象推断）；owner 补批准后运行中会话 5 秒内可用。所以加新权限先让 owner 批准，再在应用里加申请。`permission-intersection` 暂不单独建页（HOLD）。 已归口 [[relationship-based-access-control]]，模型、缓存与撤销、条件、版本的实测见该页。",
@@ -1627,7 +1855,7 @@
           "statement": "撤销分两层生效、只挡之后的请求——授权层约 1.2 秒开始 403，网络层在 provider 下已无任何批准动作时约 3 秒移出白名单；放行中的请求不打断，做过的事撤不回",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "每 0.5 秒请求一次、删批准对象：两次实验都是约 1.2 秒开始 403（决策点每请求按当前声明重判，不等会话重建）；约 3 秒后出站边车把目的地移出白名单、连域名都解析不了，中间不到一秒两种结果交替。同一 provider 下还有别的批准动作时目的地一直留着，拒绝只在授权层——网络白名单粒度是 provider 的 Service 不是动作。恢复 3~4 秒回 200（首次 8.2 秒未细查）。与\"撤销委托后已打开的更新流还会持续几分钟\"是同一类问题：授权在请求入口判定，不追着已放行的操作。暂停会话的撤销在恢复时生效，见 [[actor-snapshot-scheduling]]。",
@@ -1638,7 +1866,7 @@
           "statement": "网关路由层的静态 provider 只能做只读——写操作和 Git smart-HTTP 要由懂协议的 provider 服务当执行点，再调同一个授权决策点",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "静态 provider 所有判断在网关路由里完成，配置校验只允许 GET / HEAD；一个动作对应一条路径前缀、只映射一个资源，两个仓库分开授权就得定义两个动作。Git smart-HTTP 取数据那一步本身是 POST，静态路由做不了 clone；也表达不了\"PR 目标分支必须是 main\"。写操作改由 provider 服务解析请求、算出资源与动作、调同一决策点，再用本地策略判一次，凭据由它自己持有；网关只做粗粒度路由与身份传递，授权逻辑仍只在决策点一处。",
@@ -1660,7 +1888,7 @@
           "statement": "actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元",
           "source": "Agent基础设施系列03：kagent与Agent-Substrate",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "Agent Substrate 的 actor / worker 与 OpenSandbox Durable 会话是两个独立实现：空闲时快照释放执行单元、请求来了恢复到任意空闲单元，要准备的单元数取决于同时在忙的实例数。2026-11-14 升格为独立概念页，快照范围、耗时、恢复语义全部归口 [[actor-snapshot-scheduling]]，本条只保留结论。",
@@ -1720,6 +1948,28 @@
           "status": "active",
           "evidence": "常驻 runtime 的入口网关用一段脚本对所有路径做三道处理再转给后端：① Entra 登录与允许组检查；② owner 检查，把路径第一段当 agent 名，门户和 AI 网关控制台这类非 agent 路径必须在这一步之前放行，否则 `/ai-gateway` 被当成一个叫 ai-gateway 的 agent，返回\"不是 owner\"的 403；③ 安全响应头，默认禁止嵌入，被 iframe 嵌入的路径要改成只允许同源，否则浏览器显示 refused to connect。请求进了 agent 命名空间还有第四道：operator 按平台登记生成的 CiliumNetworkPolicy，入口网关只能连登记过的端口，登记漏了桌面 6080 时，路由存在却报 upstream connect error（connection timeout）。排查口诀：403 查 owner 检查有没有放行这条路径，refused to connect 查响应头，路由存在却超时查网络策略放行了哪些端口。会话型 runtime 有同类情况：OpenSandbox dashboard 调 lifecycle API 被 operator 自带的网络策略挡住（Snapshots 为空、详情页 i/o timeout，而走 Kubernetes API 的 Pools 页正常）；NetworkPolicy 是叠加生效的，补一条放行即可，不必改 operator 自带的那条，补丁要进部署脚本。与出站方向\"卡住而不是泄露\"那条同理：策略漏配的表现是超时，不是权限错误。",
           "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "coding agent 身边同时有四种\"沙箱\"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱",
+          "source": "Agent基础设施系列15：几种沙箱的区分",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "接上自己的云沙箱，不会让桌面应用改用它（桌面 VM 由应用管、删了会重下），也不会改变厂商 Cloud 会话的配置（VS Code 文档：本地沙箱和审批设置不配置云端服务）；每一种都要在自己的入口单独配置和核实。叠加规则见 [[harness-terminal-sandbox]]。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）",
+          "source": "Agent基础设施系列15：几种沙箱的区分",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "前一种由 agent 的 skill 教它调 `aca sandbox exec`，必须另外禁止它在本机执行，key 也在本机；后一种见 [[agent-in-sandbox-remote-control]]，在沙箱里可以跳过所有审批，因为墙在外面。",
+          "evidence_type": "",
           "review": ""
         }
       ]
@@ -1868,7 +2118,7 @@
           "statement": "会话分 Ephemeral 与 Durable 两种——Ephemeral 靠沙箱 TTL 兜底防泄漏但到期后静默换空白沙箱；Durable 每轮 checkpoint、空闲暂停、保留期到才删，空闲阈值不宜短于几分钟",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "Ephemeral：一个沙箱用到底，OpenSandbox 侧 30 分钟 TTL，只在一轮执行中且离过期不到 10 分钟才续期。实测 TTL 到点即删；之后再发消息不报错——控制面连旧沙箱失败，1.2 秒从预热池换新沙箱把这一轮发过去，但文件与上下文全没了，用户侧没有任何\"上下文已丢失\"提示，渠道层不提示就像 agent 失忆。好处是控制面整个没了也不泄漏，适合一次性代码审查、批处理。Durable：每轮结束 checkpoint、空闲超 `pauseAfterIdle` 暂停拆 Pod、来消息恢复、最后活动后保留 `retention` 才清理，沙箱本身不设 TTL。每次恢复用户多等约 10 秒，阈值压得太短省下的 VM 时间换来频繁等待；交互式编码助手用 Durable 且阈值不短于几分钟。快照机制与耗时见 [[actor-snapshot-scheduling]]。",
@@ -1901,7 +2151,7 @@
           "statement": "fencing 挡住的是写入、挡不住执行——token 要一路带到真正产生副作用的出站网关，校验\"Pod 绑定的是不是当前 token\"",
           "source": "AKS-Agent-Runtime系列06：会话管理与高可用",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "fencing token：lease 每被抢一次递增，写结果时带条件校验，旧主醒来后写入被拒。实测让持有者在主线程阻塞 45 秒（PID 1 收不到 SIGSTOP，改用 SIGUSR1）：新主 30 多秒后以 token=2 重做第一轮，旧主解冻后接着执行，两边同时跑第一轮重叠 11 秒多。fencing 开：旧主带 token=1 写入被拒，三轮各写一次；fencing 关：旧主在新主开始第二轮后又写一次第一轮，重复且乱序，随后确认消息才收到 `SessionLockLostError`——队列知道它丢了锁，但副作用已发生。真实 agent 的副作用（推代码、建 PR、回 Teams、调内部 API）几乎不经过控制面数据库，若沙箱里直接 `git push` 两边都会推。统一校验点只能是出站网关与授权决策点（见 [[credential-out-of-sandbox]]）：本来就核对\"Pod 是否绑定在准备好的会话上\"，再加一条\"绑定是不是当前 token\"；换主后沙箱重新绑定，旧主驱动的执行流在网关被拒。网关校验部分是设计推论，未实现。`fencing-token` 作为原子概念暂不单独建页（HOLD）。",
@@ -1934,7 +2184,7 @@
           "statement": "会话的数据模型全部要自己设计——会话绑定、消息与轮次、带序号的更新流、状态机与副作用三态、回收墓碑、渠道映射；消息层可以建在状态库里，也可以交给外部会话队列",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "参考实现的状态库（SQLite）里几十张表：会话 ↔ 应用 revision ↔ 沙箱 ID ↔ 第几代沙箱；收件箱（带序号）、每轮条目、带来源事件指纹的更新流、遥测；会话状态 + 版本 + 下次唤醒时间与变更日志；副作用意图记\"待执行 / 可能已发出 / 已完成\"三态，重启后核对\"可能已发出\"；回收墓碑、待清理 checkpoint；Teams 线程与定时任务映射，各带领取令牌防同一外部消息处理两次。消息层两种：收件箱在状态库（单调度者、重启有空窗）；或 Service Bus 会话队列（按 session_id 分组、按序、只给一个副本，配合数据库 lease）。元数据（应用定义、运行时类、批准）声明式存 etcd，controller 解析成不可变 revision，不在热路径上。Kubernetes、AKS、社区项目都只提供到\"沙箱\"为止。",
@@ -1956,7 +2206,7 @@
           "statement": "要让每个副作用追溯到哪一轮，会话层得每轮生成一个 ID，带进模型请求元数据和出站请求头，两个网关都记下来——常驻实现的五类日志没有共同的会话或轮次 ID",
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "五类日志：① 管理操作只能靠 AKS 审计日志（kube-audit），主体是 Portal 的服务账号，Portal 自己不记操作；② Agent 输出（stdout，可能含对话原文）由可选观测 chart 采进 ADX，是 agent 自己写的，只能当线索；③ 模型调用最完整，LiteLLM 记 key、team、用户、模型、token、花费、耗时、trace ID，按当前配置 prompt 与 response 也落 PostgreSQL；④ 出站连接靠 Istio sidecar 访问日志，登记域名可见 SNI、其余只有 IP，看不到路径与方法、分不出读写；⑤ 平台组件日志与 K8s 事件。集群上实际只有 ③ 有数据：观测 chart 没装；平台组件与 Agent 都在 Kata 节点镜像上，Container Insights 采集 Pod 因内核没有 iptables nat 表一直重启；Agent Pod 没 sidecar；审计日志没开——装的时候都不报错。就算都通了，三者分别按命名空间、key、命名空间加时间关联，常驻形态下一个 Agent 就是一个人的长期实例，\"时间相近\"缩小不到某次任务。会话调度天然有会话 ID 与 turn ID，把它们一路带到两个网关就是这一条的实现位置。",
@@ -1967,7 +2217,7 @@
           "statement": "会话这一层没有任何现成组件提供——Kubernetes、AKS、社区项目都只到沙箱为止；双向对账、多副本单写者、快照仓库保留清理、整轮重发时的副作用语义目前没人提供",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "按出处拆：Kubernetes 提供 Pod、Job、标签（会话 ID 与应用 UID 是对账依据）、`Recreate`、`terminationGracePeriod` 与 containerd 提交 rootfs；AKS / Azure 提供 Kata 节点池、ACR（清理无 tag manifest 的保留策略要 Premium）、Workload Identity、Service Bus、PostgreSQL；社区提供 OpenSandbox 的 TTL、暂停恢复、commit Job、预热池与 SQLite。参考实现自己写了会话 API 与收件箱、状态机加副作用意图、执行器与启动围栏、Ephemeral / Durable 策略、checkpoint 编排、整轮重发还是等原快照的判断、每 15 秒的维护循环；安全沙箱实现只做到沙箱归属。PoC 补了从外往里的对账器与多副本执行器。会话层按六层看是接入、消息、应用、数据、元数据与配置、沙箱与基础设施，前五层都要自己设计。系列 10 的八层自建技术栈也是同一结论：越往上现成组件越只是底座，③ 会话控制面与 ⑥ 授权模型最重，因为只有它们要认识会话、终端用户和资源上的动作。",
@@ -2067,14 +2317,14 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 10,
-      "avg_confidence": 0.74,
+      "claims_count": 14,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "statement": "按调用方分三种角色——agent 网关、模型网关、出站网关的调用方、信任边界、授权模型、故障影响都不同，宜同一项目分三套部署",
           "source": "AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "agent 网关面向渠道、其他 agent 和集群外系统：按 agent 名路由、代理 A2A 和 MCP、认证调用方、判断\"源 agent 能不能调目标的这个 skill\"，要接受外部令牌。模型网关面向沙箱里的 harness：认出 Pod 证书 → 会话 → 应用，按请求体模型名授权、协议转换、限流。出站网关面向 harness 和它生成的代码：只认 Pod 绑定证书、剥伪造头、授权后注入凭据。授权模型分别是 agent 间委托批准、模型白名单与配额、资源 + 动作三方交集；模型网关挂了只影响推理，出站网关挂了所有外部动作停。参考实现用 agentgateway 做了后两种（第 04、08 篇），没有独立的 agent 网关——调用方直接打会话 API。",
@@ -2140,7 +2390,7 @@
           "statement": "LLM proxy 的配置要以 runtime 的 CRD 为唯一来源、单向投影过去——每个 Agent 一把 key、每个 Team 一个 proxy team；proxy 控制台只用来看用量、设 Team 总预算、发集群外的 key",
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "常驻实现里 Portal 只把操作写成 CRD，operator 用 master key 调 LiteLLM 管理 API：Agent → 一把 Virtual Key（别名含 Agent 名加 UID，模型 = 共享访问组 + 自己的路由，月度预算、并发、RPM、TPM）；Team → 一个 LiteLLM team（模型列表留空，权限放在 key 上）；owner → team 成员（不发 key）；Team 上的智能路由 → 一个内部名注册的路由模型。operator 只写不读，三种在控制台改东西的后果：key 限额下次调和被改回；路由修改 operator 不监听，要等 Team 有改动才被覆盖，中间两边不一致；共享模型在控制台改任何一项会把整块设置写进数据库，此后 Helm 里的值悄悄失效、界面无提示。Team 映射的坑：每把 key 只能挂一个 team，两个团队选了同一个 Team 就共用花费与总预算——一个团队一个 Team，可复用的规格放在 Policy 与 Sandbox。控制台和管理 API 同端口，嵌入 Portal 后会二次登录，能挡住的只有前面那层 Entra；按路径第一段做 owner 检查的 ingress 会把挂载前缀当成 Agent 名返回 403，要单独放行并把浏览器的 `Authorization` 头还给 LiteLLM。",
@@ -2151,7 +2401,7 @@
           "statement": "按 Agent 的月度美元预算同样是软上限——花费在响应后才知道，超了之后拒绝下一次，挡不住单次超支；对人不在时自主运行的常驻 agent 影响更大",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "与上面\"token 限流在响应后结算\"是同一机制在美元维度上的表现：放行还是 402（预算用完）/ 429（超限流）由 key 上的规则决定。常驻 agent 可能在人下线后跑满一整晚，单次与夜间的超支都挡不住。Team 总预算只能在 LiteLLM 控制台手工设，CRD 里没有声明式写法。要硬上限，仍需请求进来时先做预算检查或把 max_tokens 纳入策略。",
@@ -2162,7 +2412,7 @@
           "statement": "LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记",
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "LiteLLM 的 Agents 模块用 A2A Agent Card 登记外部 agent，客户端按 A2A 调 LiteLLM 再转发，按 agent 记用量、提供 kill switch、可绑定 Entra 应用身份——对应三种角色里的 agent 网关。常驻实现的 Agent 是一个 Pod + HOME 盘 + 一把 key，对外是 Web 界面和 OpenAI 兼容接口；集群上查到 operator 不往注册表写任何东西、注册数为 0，ingress 也没暴露 A2A 端点。手工登记会出现两份互不知道对方的 Agent 清单；Guardrails、MCP 网关、Tool Policies 同样按\"能力复用、配置来源仍是 CRD\"接入。",
@@ -2178,6 +2428,50 @@
           "status": "active",
           "evidence": "数字来自 LiteLLM 官方博客的基准，未自测。拆分方式本身值得注意：迁的是 CPU 密集、无副作用的那一段，带 I/O 和策略的部分不动，所以迁移不改变网关的授权与计量语义。对 agent runtime 而言，网关开销原本就远小于授权决策点（系列 04 实测授权 p50 约 105ms），这条影响的是高并发下网关本身的 CPU 成本，而不是单次请求延迟的大头。外部来源：[Migrating LiteLLM to Rust](https://docs.litellm.ai/blog/litellm-rust-launch)。",
           "evidence_type": "官方基准",
+          "review": ""
+        },
+        {
+          "statement": "\"网关\"有两种定义——消费入口与网络边界：AI Gateway 只管改调了它端点的模型和工具流量，Agent Grid 在沙箱外截获已登记成员的全部流量，agent 调 agent 和直连外网也在里面",
+          "source": "Agent基础设施系列06：Fleet-Management与Agent-Platform的区别",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "网关又可按管到哪层分 LLM、AI、Agent 三档；A2A 放不放进网关，取决于把网关当成消费入口还是网络边界。提示词注入最危险的后果恰恰是让 agent 连它不该连的地方，绕开消费入口的流量只有网络边界能管。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝",
+          "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "五类：FQDN、URL、MCP 工具、TLS 检查、Prompt Shields，不改 agent 代码也不装 sidecar。limited preview 边界：只支持 ACI 沙箱组和 AKS（不支持 Foundry hosted agent、ACA、Copilot Studio），每个 grid 最多 100 个成员，工作负载身份还没接 Entra Agent ID；第一次配很容易把模型调用一起断掉。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份",
+          "source": "agentgateway的定位与扩展机制",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "维护者明确把注册发现交给 agentregistry、托管交给 kagent。内置不够时有七类扩展点，协议大多沿用 Envoy 的 ext_authz、ext_proc 和限流服务，另有 HTTP 回调式内容防护与模型选择、按 MCP 语义处理工具调用的 ExtMCP；扩展失败时一律默认拒绝。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Azure AI Gateway GA 后，后端不限于 Azure、身份与凭据留在网关、观测按 OTLP 导出；但网络隔离多数还在预览，按网关收固定月费意味着拆得越细越贵",
+          "source": "Agent基础设施系列05：完整Agent方案的三条路线",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "后端可以是 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 或任意 OpenAI 兼容端点，对外提供 OpenAI 兼容与 Anthropic Messages 两种格式；工具调用支持 OBO；成本上限是估算花费达到预算后拒绝新请求，和其他网关一样是软上限。入站 Private Link、VNet 集成是预览，GA 时可用的是 IP 过滤与托管身份；每网关每月前 10,000 次请求免费，之后 500 美元每月含 1,000 万次，2027-01-01 起实际收费，GA 区域列表里没有中国区。",
+          "evidence_type": "",
           "review": ""
         }
       ]
@@ -4853,7 +5147,7 @@
           "statement": "在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议",
           "source": "Copilot-Managed-Runtime系列05：在应用里调用AI的几条路",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "检索在浏览器里做（英文词 + 中文二元组、idf × 字段权重），提示词约定 SOURCES + 行内 `[n]` + `RELATED:` 行由应用解析。Work IQ：以用户身份调 M365 Copilot，回答要剥六层包装，首次授权约 74 秒、之后 15~20 秒，要求每人有 Copilot 许可证，提示词里的网址会被抽成 grounding 文件（要去掉）。Azure OpenAI：只能用 API Key 共享连接（Entra 连接报 AADSTS50011），部署名是每次调用的参数，同问题 4.6 秒、快 3~5 倍，成为默认后端。Copilot Studio agent：Connector 回调式、Work IQ `agentId` 被忽略，四种 harness 都调不到（详见 [[copilot-studio]]）。",
@@ -5185,14 +5479,14 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.75,
+      "claims_count": 8,
+      "avg_confidence": 0.74,
       "claims": [
         {
           "statement": "四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介",
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.85,
           "status": "active",
           "evidence": "OpenSandbox Credential Vault：沙箱进程只拿假值，egress sidecar 透明拦截 HTTPS，按 scheme / host / method / path **恰好命中一条**绑定规则才注入真实认证头，多条命中视为歧义拒绝；vault 只写不可读。坑：egress 须 `dns+nft` 模式（只靠 DNS 时直连 IP 可绕过）、不能与同 pod 的 Istio / Envoy 透明代理共存、vault 只在 sidecar 内存（暂停恢复后为空，须显式重新注入）、读不到 vault 时失败关闭（小请求 503、流式断开）。Agent Substrate：actor 的身份证书、JWT、API key、云 token 都不在沙箱里，由 `atenet-egress` 注入。Copilot Managed Runtime：宿主是唯一出口，机制为 iframe + CSP + JSON-RPC。AKS 参考实现：Pod 网络策略只放 DNS 与出站网关 8443，出站边车透明接住请求、用 Pod 证书建 mTLS CONNECT 隧道，网关选路由、问授权、通过才取凭据。四者均有实现或实测。",
@@ -5203,7 +5497,7 @@
           "statement": "网关认证书不认请求头——身份只从 mTLS 连接取，沙箱带来的认证头与身份头一律剥掉；授权请求体由网关填写，动作由命中的路由决定而不是 agent 声称要做什么",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "出站边车持有一张与 Pod 绑定的证书（恰好一个 `spiffe://<trust-domain>/ns/<ns>/sa/<sa>` SAN），客户端证书只挂给边车容器，agent 容器里找不到任何私钥。证书只说明连接来自哪个 SA 的 Pod，决策点还要回查：Pod 是否还活着、是否绑定在已准备好的会话上、来源地址对不对、会话属于哪个应用、应用当前声明里有没有申请这个动作、资源当前目标与请求目标是否一致，全部对上才问 OpenFGA。八种请求实测：已申请已批准 200；资源开了但应用没申请 403（凭据代理未被调用）；无路由 404；POST 404；自带假 `Authorization` 200（被剥掉换成平台 token）；伪造身份头冒充另一沙箱 200（仍按本沙箱判定）；直连 `api.github.com` / `github.com` 连接失败（不在白名单，解析都过不了）。harness 自己检查环境变量与 git 配置也找不到 token。",
@@ -5214,7 +5508,7 @@
           "statement": "凭据在授权通过之后的最后一跳才出现——凭据代理只被放行的请求调用、只看到 host 头看不到请求内容、每请求一次不缓存；按资源换短期凭据就放在这里",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "凭据代理是网关后端策略里的一个 extAuth 服务（十几行 Python），返回的 `authorization` 头加到发往上游的请求上。代理日志：被拒的请求没有对应调用；收到的请求只有 `host`，沙箱的假认证头与请求内容都没传过来——代理只负责给凭据，看不到 agent 在做什么；4 次放行对应 4 次调用。PoC 用的是权限很大的个人 CLI token，靠网关路由把用途限制在两个仓库的 GET 上，但 token 本身没这个限制；生产应换 GitHub App installation token（只授权所需仓库、一小时过期、由代理按资源换取）——代理拿得到资源是哪个，就能按资源选不同权限的凭据。",
@@ -5225,7 +5519,7 @@
           "statement": "令牌只在控制面与网关之间流转、沙箱里一张都没有——凭据代理按\"证书 → Pod → 会话 → owner\"链向令牌服务取该会话对下游的令牌，下游身份可以是平台、用户（OBO）或 agent 自己",
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.65,
           "status": "active",
           "evidence": "系列 04 的凭据代理返回固定的平台 token，下游审计里只有\"平台来调了\"。改法：会话 API 校验用户令牌、把 oid 记为会话 owner；控制面加令牌服务，按需做 OBO，refresh token 加密后按会话存状态库（用户令牌本身不落库）；凭据代理在授权通过后沿\"证书 → Pod → 会话 → owner\"向令牌服务要这个会话对下游的令牌；agent 自己的身份由 Agent 定义里的字段指向其 agent identity。harness 照常把请求发给 provider 的 Service 名，认证全部由网关完成。不支持 OBO 的下游退回平台身份 + 网关审计，所以每个资源要声明自己用哪种身份。身份层机制见 [[entra-agent-id]]。这是设计，未实现。",
@@ -5263,6 +5557,17 @@
           "status": "active",
           "evidence": "常驻 runtime 里，委托连接（agent 代表用户访问 Microsoft 服务）的凭据存在 agent 命名空间，由平台的 agent-broker 读写。operator 只在两种情况下给 broker 授权：agent 不在沙箱里跑，或者在沙箱里跑但开启了沙箱委托连接集成。内置管理员 agent 不在沙箱里所以正常；跑在 Kata 沙箱里的演示 agent 工作区 Identities 一栏显示 \"Binding storage is unavailable\"，因为那个集成默认关闭。这是\"凭据不进沙箱\"的默认落在产品上的样子：沙箱 agent 要用委托连接，必须显式打开一条额外集成（还需要额外的平台登记，委托连接本身还要租户管理员同意）。没打开时的报错看起来像存储坏了，所以要写进使用说明的已知限制并写明原因。",
           "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "托管沙箱也能做到\"key 不进沙箱\"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点",
+          "source": "Agent基础设施系列13：把coding-agent装进ACA沙箱",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "实测 token 经 `--from-stdin` 写入 secret（不进命令行参数与进程列表），沙箱里 `ANTHROPIC_AUTH_TOKEN` 是假值，egress decisions 显示模型请求命中 `inject-model-token` 规则，直连 github 与 api.anthropic.com 都 403。代价是这条规则给所有发往该端点的请求加真 token，端点权限要收窄。对照：官方的 provider credentials 在启动时把 token 注入进沙箱；Agents window 模式下沙箱磁盘 `~/.vscode-cli/` 存着隧道登录 token。",
+          "evidence_type": "",
           "review": ""
         }
       ]
@@ -5659,7 +5964,7 @@
           "statement": "结果不确定时按副作用分流——执行中被杀整轮重发（编码 harness 重跑即可能重复副作用），checkpoint 中被杀则等原快照完成、不重发",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-10",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "两次删控制面 Pod（单副本，约 5 秒恢复）的实测：① 一轮 `date; sleep 45; date` 执行 10 秒时删，执行结果记为\"未确认\"，重启后确认沙箱仍是原 Pod，把这一轮**整轮重发**，harness 从头再跑；文件里只有一行，说明第一次的进程随连接断开被杀、没有和第二次重叠。② commit Job 跑起来 8 秒时删，checkpoint 同样\"未确认\"，但重启后**不重新发起快照**，每约 11 秒核对进行中的那一份，完成后检查运行时、删旧 checkpoint、照常暂停——commit 本来就由 OpenSandbox 在集群里跑，控制面只需找回自己没确认的那一步。差别的道理：重发一轮可能产生副作用但不发就丢消息；重发快照没有副作用只是浪费时间，所以等原来那份。参考实现的策略是自定义命令类运行时结果不确定就不重放、编码 harness 沿用 harness 自己的重放行为；自写时更稳妥的默认是先不重放，宁可让用户重发一次。",
@@ -5670,7 +5975,7 @@
           "statement": "高可用最后比的是故障时少重做，不只是接管快——编码 harness 一轮重做是让模型从头再来，checkpoint 勤一点重做范围就小",
           "source": "AKS-Agent-Runtime系列06：会话管理与高可用",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "三副本实测中进程被杀约 15 秒接管、第一轮从头重做；验证模型里一轮只是\"睡 20 秒\"，真实编码 harness 一轮重做的代价是整轮模型调用与工具执行，远大于接管那几秒。所以两个杠杆比缩短 lease 更重要：terminationGracePeriod 按 harness 单轮时长设，让发版和缩容走优雅退出（0.1 秒交接、零重做）；checkpoint 频率决定真被杀时回退到哪。",
@@ -6040,8 +6345,8 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 12,
-      "avg_confidence": 0.77,
+      "claims_count": 17,
+      "avg_confidence": 0.73,
       "claims": [
         {
           "statement": "Agent Blueprint 承担四职责——模板、凭据持有者、容器、创建入口",
@@ -6055,10 +6360,10 @@
           "review": "2026-11-07 确认——依据：[Agent identities in Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-identities)"
         },
         {
-          "statement": "Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户",
+          "statement": "Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户（适用范围：multi-instance 模式）",
           "source": "Entra-Agent-ID的双层身份模型",
           "first_seen": "2026-08-03",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-11-29",
           "confidence": 0.9,
           "status": "active",
           "evidence": "官方明确 \"Credentials do not reside on the agent identity\"——Agent Identity 只能通过 Blueprint 签发的 FIC 认证；独立拥有 Object ID、Permissions、Sign-in/Audit Log、Owner/Sponsor 与生命周期。Agent Identity 始终单租户，而 Blueprint 可配置 multitenant（发布到其他租户后创建租户本地的 Agent Identity）。自治型 Agent 以 agent identity 获取 app token，交互型携带用户 token 走 on-behalf。",
@@ -6069,7 +6374,7 @@
           "statement": "完整 Token 流程三阶段——认证走 Blueprint，中间有代表资格检查，资源授权基于 Agent Identity",
           "source": "Entra-Agent-ID的双层身份模型",
           "first_seen": "2026-08-03",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.85,
           "status": "active",
           "evidence": "① Blueprint Authentication：Blueprint 用自己的凭据向 Entra 认证（协议层就是 OAuth Client Credential Flow，Foundry 文档 \"Agent Service presents the blueprint's OAuth credentials\" 即指此）；② Entra 内部检查该 Blueprint 是否有资格代表目标 Agent Identity，通过才签发 Token（sub = Agent Identity）；③ 资源服务器按 Agent Identity 持有的 Permissions/Roles/Scopes 做访问授权。容易漏掉的是阶段②——\"授权\"实际有两种，通常说的\"真正授权\"指阶段③。",
@@ -6135,7 +6440,7 @@
           "statement": "下游看到的身份有三种——平台身份、OBO 代表用户、Agent ID 每个 agent 各自的身份；真实平台三种同时存在，每个资源声明自己用哪一种",
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "平台身份：网关注入平台凭据，下游只知道\"平台来调了\"，审计里只有一个名字、也没法按用户本人权限判断。OBO：控制面拿用户令牌用 MSAL 做 on-behalf-of 换下游令牌，令牌里同时写 oid=用户本人、azp=代办的控制面应用，下游按用户权限判断、用户没有的 agent 也拿不到；控制面用 Pod 的 Workload Identity 联合令牌作客户端断言，没有任何 secret，下游预授权了控制面所以没有同意弹窗。Agent ID：oid 是每个 agent 各自的，可单独授权、审计、停用；而控制面 app-only 令牌的 oid 是控制面本身、所有 agent 共用。很多内部系统只认服务账号或 API key、不支持 OBO，只能退回平台身份 + 网关逐请求授权与审计交代用户是谁。默认用 OBO，下游不支持才退回平台身份；agent 多起来再上 Agent ID。实测。",
@@ -6146,7 +6451,7 @@
           "statement": "Entra 会给租户里任何应用签发以你的 API 为 audience 的 app-only 令牌——未分配任何角色也照样签发，只校验 aud 的 API 谁都能调，必须同时看 scp 或 roles",
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.85,
           "status": "active",
           "evidence": "控制面应用用 client credentials 拿下游 API 的令牌，预期因下游没给它任何应用角色而失败，结果照样签发：`idtyp=app`、无 `scp`、无 `roles`、有效期 1445 分钟。授权必须同时看 `scp`（委托）或 `roles`（应用）。这条与 agent 无关，是通用的 Entra 安全事实，但 agent 平台会让一个 API 的调用方一下子多出很多来。实测。",
@@ -6157,7 +6462,7 @@
           "statement": "OBO 换出的令牌不比用户令牌活得久；用户令牌过期后旧令牌不能再做 OBO，只能靠 OBO 时拿到的 refresh token 续——refresh token 成了控制面里最敏感的数据",
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "用户令牌有效期 68 分钟，OBO 换出的令牌过期时间比它早 2 秒。Durable 会话可保留好几天。用户令牌过期 2 分钟后：拿旧用户令牌重新 OBO 失败（`AADSTS500133`，断言不在有效期内）；用 MSAL 缓存里的 refresh token 续期成功，新委托令牌用户仍是本人、代办仍是控制面。所以要让 agent 在用户离开后继续以用户身份做事，控制面必须保存 refresh token（用户令牌本身留着没用）：加密存放、按会话隔离、会话删除时一起删；其有效期与吊销策略由租户决定，最终能续多久未测。另一种默认更安全：令牌过期后暂停需要用户身份的操作，等用户回来重新授权。实测。",
@@ -6168,10 +6473,65 @@
           "statement": "Agent ID 两步换令牌在 AKS 上用联合凭据跑通、无 secret；agent identity 代表用户的 OBO 卡在同意（AADSTS65001）——技术链路无障碍，卡的是授权治理",
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "用 Azure CLI 自带的 Graph 权限建 blueprint 与 blueprint principal（该租户已有 3 万多个 blueprint），给 blueprint 加信任 AKS 某 ServiceAccount 的联合凭据，再建一个 `ServiceIdentity` 类型的 agent identity。取令牌：blueprint 以 SA 联合令牌做 client credentials 并带 `fmi_path=<agent identity id>` 换交换令牌 T1（`sub` 是末尾为该 id 的 FMI 路径），agent identity 以 T1 作客户端断言换下游令牌，最终 `sub` / `azp` / `oid` 全是该 agent identity——与本页\"完整 Token 流程三阶段\"一致。agent 代表用户：用户令牌 audience 须为 blueprint（拿到，80 分钟），OBO 返回 `AADSTS65001` 未同意；下游预授权 agent identity 不行（只有服务主体、没有应用对象，写不进预授权列表），自建针对本人的委托授权被拒（guest 权限不足）。正规做法是管理员在 blueprint 上配可继承权限或对 agent identity 做管理员同意——这个审批要算进上线流程。代表用户一段未跑通，按文档推断，置信度保守。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本",
+          "source": "Agent基础设施系列07：Blueprint与Agent-Identity的实例模式",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "multi-instance 靠 blueprint principal 模拟子身份拿 token，single-instance 直接用共享的 client ID；模拟能力本身就是安全边界，能用 blueprint 凭据的代码就能以任何子身份行事。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份",
+          "source": "Agent基础设施系列07：Blueprint与Agent-Identity的实例模式",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "所以\"Agent ID\"在三个产品里对应的对象粒度不一样，比较或审计时要先看是哪个 blueprint、几个实例。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "blueprint 按信任边界拆，换版本、加工具都不换；身份、用户委托、业务审批是三层，不能混",
+          "source": "Agent基础设施系列07：Blueprint与Agent-Identity的实例模式",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "前两层是 application-only 与委托（OBO），第三层的业务审批要自己做；自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Agent 365 SDK 不绑定 Copilot Studio，跑在 AWS、用 LangGraph 写的 agent 也能接——但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则被静默丢弃、请求照样返回 200",
+          "source": "Agent基础设施系列05：完整Agent方案的三条路线",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "它不构建 agent，只给已存在的 agent 加身份、受治理的 Work IQ 工具和通知；trace 的根上必须有合法的 invoke_agent span，否则只能在 Defender 高级搜索里查到；Work IQ 工具要 M365 Copilot 许可且只支持 OBO，S2S agent 用不了；通知要给 agent 分配用户账号，目前只在 Frontier 预览。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "开源有 agent 身份的积木，缺的是\"agent 作为目录一等对象\"的生命周期治理——能回答这个 agent 是谁、替谁做事，回答不了谁对它负责、何时退役、风险多高",
+          "source": "Agent基础设施系列05：完整Agent方案的三条路线",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "积木：SPIFFE/SPIRE 给工作负载短期可证明身份，Keycloak 把 agent 当 OAuth client 并支持令牌交换，agentgateway 支持 RFC 8693、RFC 7523 与 Cross App Access；缺的是 blueprint 派生多个 agent identity 的父子关系、owner 与 sponsor 的问责链、按风险触发的 Conditional Access。标准层面 IETF WIMSE 附近的草案到 2026 年 9 月前后才开始被采纳。",
           "evidence_type": "",
           "review": ""
         }
@@ -6542,7 +6902,7 @@
           "statement": "Hosted Agents 已包了自建 agent runtime 里最费劲的几块——每会话 VM 沙箱、空闲释放与带状态恢复、会话与对话分开、部署即建 agent identity、按用户隔离会话",
           "source": "AKS-Agent-Runtime系列10：为什么在AKS上自建",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "逐项对照在 AKS 上自建的九篇：Kata 节点池、默认拒绝出站、不挂 SA token、挡 IMDS 由平台负责；空闲 2~60 分钟释放计算、恢复时还原 `$HOME` 与 `/files`、30 天不活动删除、无预热池要配（对照自建时 checkpoint 每轮两次 commit 各 30~40 秒、孤儿沙箱与快照镜像要自写对账器）；\"会话\"（沙箱与文件）与\"对话\"（消息历史）分开管；部署时自动建 Entra agent identity（对照自建要用 Graph 建 blueprint、联合凭据、agent identity）；工具统一走 Toolbox、身份透传在那里处理。没覆盖的三件：跑现成编码 CLI（容器须实现 Responses / Invocations 协议）、沙箱超过 2 vCPU / 4 GiB、出站按\"资源 + 动作\"逐请求批准——选型见 [[foundry-agent-type-selection]]。基于文档对照，Hosted 侧未实测。",
@@ -7693,6 +8053,60 @@
       ]
     },
     {
+      "id": "harness-terminal-sandbox",
+      "type": "concept",
+      "title": "Harness Terminal Sandbox",
+      "summary": "harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agent 所在的那台机器上，agent 每执行一条终端命令，harness 都用操作系统机制给它套上读写路径与网络访问的限制，命令启动的子进程一并受限。VS Code 里叫 Sandboxing for terminal（作用于 Copilot harness），Claude Code、Codex 各有自己的沙箱与权限配置。\n\n它不是虚拟机，被限制的命令仍以用户自己的账号运行。和 VM 级的 agent 沙箱（Kata、ACA microVM）管的是不同的事：它防 agent 的命令乱碰本机，VM 沙箱防不可信代码逃出一整台机器。两者叠在一起时有明确的取舍规则。",
+      "tags": [
+        "wiki",
+        "concept",
+        "sandbox",
+        "agent-harness",
+        "vscode",
+        "security"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.73,
+      "claims": [
+        {
+          "statement": "终端沙箱是策略级限制、不是虚拟机——只管终端命令及其子进程，默认不拦出站网络；权限级别与沙箱互相独立，Allow all 不会关掉已开启的沙箱",
+          "source": "Agent基础设施系列15：几种沙箱的区分",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "依据 VS Code 的 agent sandboxing 文档：它不是 VM、不是用户账号边界，也不替代终端安全软件；不覆盖 agent 的每个工具；保存某条命令的批准不会让只读目录变可写；出站要另外配置。各 harness 各管各的，VS Code 文档提醒不要把某个权限模式当成\"命令已经在沙箱里\"的证明。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Linux 上依赖 bubblewrap、slirp4netns、util-linux、iptables，网络隔离要 /dev/net/tun；依赖缺失时命令直接失败，不会静默在沙箱外运行",
+          "source": "Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "文档给 Dev Container 列出的 Docker 参数里专门有 `--device /dev/net/tun`；macOS 15 以上不需要额外的包。实测在 ACA microVM 里 bubblewrap 已装，但没有 `/dev/net` 目录，agent 修完代码后的复测报 `/dev/net/tun` 不可用；关掉开关后 3 个测试全部通过。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时再开是沙箱套沙箱，应关掉，由 VM 边界和出站策略来管",
+          "source": "Agent基础设施系列15：几种沙箱的区分",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "本机跑时，被送去云沙箱的只是部分命令，agent 其余动作只能靠终端沙箱与权限管——系列 12 里必须额外禁止 agent 在本机跑 python，正因为 skill 只教它用沙箱、不阻止它本地执行。住进 ACA 后关掉终端沙箱的前提是出站策略真的配了，ACA 默认出站不限制。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "hermes-agent",
       "type": "concept",
       "title": "Hermes Agent",
@@ -8019,6 +8433,82 @@
       ]
     },
     {
+      "id": "kata-containers",
+      "type": "concept",
+      "title": "Kata Containers",
+      "summary": "Kata Containers 是\"容器的接口、VM 的边界\"：对 Kubernetes 来说它是一个实现 OCI / CRI 的容器运行时，pod、镜像、`kubectl exec` 的用法都不变；物理上每个 pod 跑在一台带独立 guest kernel 的轻量 VM 里，VM 里由 kata-agent 再按普通容器的方式起 pod 的各个容器。底下可以接 QEMU、Cloud Hypervisor、Firecracker 等不同的 VMM。\n\nAKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runtime KataVmIsolation` 获得能力，Pod 写 `runtimeClassName` 才真正进 VM。它是 agent 沙箱执行平面里的隔离原语，只回答\"这段代码在哪种墙后面跑\"，预热、分配、回收、出站与凭据都在它上面那几层。",
+      "tags": [
+        "wiki",
+        "concept",
+        "sandbox",
+        "kata-containers",
+        "kubernetes",
+        "aks"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 5,
+      "avg_confidence": 0.78,
+      "claims": [
+        {
+          "statement": "AKS Pod Sandboxing 是两层开关——节点池的 workload-runtime 只让节点具备能力，Pod 写了 runtimeClassName 才进 VM；漏写不报错，照样以 runc 跑起来",
+          "source": "Agent基础设施系列09：AKS-Pod-Sandboxing",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "节点池要同时满足 Azure Linux、支持嵌套虚拟化的第二代 VM 规格，已有普通池不能\"打开\"，只能新加池；NAP（Karpenter）走 `AKSNodeClass` 的 `spec.workloadRuntime`，要求 Kubernetes 1.32 以上与 Azure Linux 3。同一个 Kata 节点上沙箱 Pod 与普通 Pod 可以混跑，模板里漏写一行 runtimeClassName，Pod 就是一个跑在沙箱节点上、没有任何 VM 隔离的普通 Pod。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Pod VM 只提供计算隔离——控制面、存储与数据路径、cluster-admin 都在墙外；hostPath 会削弱隔离，特权 Pod 只拿到 guest root，Defender for Containers 不评估 Kata Pod",
+          "source": "Agent基础设施系列09：AKS-Pod-Sandboxing",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "官方文档以 Important 写明单靠 Pod Sandboxing 做不到 hard multitenancy。hostPath 把宿主文件系统直接暴露进容器（`/dev` 例外，挂的是 guest 的），建议用内置策略 \"Kubernetes cluster pods should only use allowed volume types\" 设 Deny 去掉 hostPath；也不支持 host network。网络、身份、治理要另配。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "v2 运行时（预览）把宿主开销从 600Mi 降到 32Mi、换 Rust 实现、可从暂停的模板 VM 克隆新沙箱；但模板模式下每台 VM 固定 2GiB、2 vCPU，不管 limit 写多少",
+          "source": "Agent基础设施系列09：AKS-Pod-Sandboxing",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "固定规格是因为调整 VM 大小需要内存热插拔，与模板用的写时复制快照恢复路径不兼容。几处坑：feature flag `KataVMIsolationV2Preview` 必须先于建池注册，事后 `az aks update` 或升级节点镜像都拿不到；模板初始化用 DaemonSet 以 root 在节点上跑 `kata-ctl factory init`；emptyDir 要显式写成内存盘；迁移就是重建 Pod；v2 不支持 NAP。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Kata 的资源账按 VM 规格先占住——内存 limit 定死 VM 大小，小数 CPU 向上取整，不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限",
+          "source": "Agent基础设施系列09：AKS-Pod-Sandboxing",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "limit 写 2.5 核，VM 分到 3 个 vCPU、cgroup 仍按 2.5 限；节点预留 = RuntimeClass CPU overhead + requests.cpu。文档自身有一处不一致：RuntimeClass 表说 v1 是\"600Mi 固定\"，参考用量表里 overhead 却从 16Mi 涨到 1Gi；实测是 600Mi 固定，2Gi 的 Pod 在节点上扣 2648Mi，以 `kubectl get runtimeclass` 看到的为准。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级",
+          "source": "AKS-Agent-Runtime系列01补充：Kata运行时与节点池",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "AKS 侧 `configuration.toml` 里 hypervisor 是 `/usr/bin/cloud-hypervisor`，宿主跑在 Microsoft Hypervisor 的 root partition 上；ACA 文档没写 VMM，但建快照时 API 返回 `\"vmmType\": \"cloudhypervisor\"`。所以选型不该在隔离强度上分高下，差别在 VM 之上能做什么（见 [[aks-vs-aca-sandbox]]）。正式安全评审时 ACA 一侧仍以微软书面说明为准。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "llm-as-a-judge",
       "type": "concept",
       "title": "LLM-as-a-Judge（三层正交评估模型）",
@@ -8131,8 +8621,8 @@
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 4,
-      "avg_confidence": 0.7,
+      "claims_count": 5,
+      "avg_confidence": 0.68,
       "claims": [
         {
           "statement": "推理成本按五层归因——架构定长期价格下限，引擎与系统定可售吞吐，编排守住缓存命中，API 定计费口径，硬件定能效；理论 FLOPs 降低要穿过引擎与系统层才会变成账单降价",
@@ -8176,6 +8666,17 @@
           "status": "active",
           "evidence": "选型的具体分档（llama.cpp / SGLang / vLLM）与\"SGLang 领先是设计基因\"的论证在 [[hybrid-inference-framework-selection]]；这里补的是选型要带的两个前提。一是日期：SGLang 在 Hybrid 上的领先是先发优势与时间窗口，不是永久护城河，vLLM 在追（跟踪 Hybrid 前缀缓存的 tracking issue），所以选型结论要写明是哪个时间点的快照。二是读数：同一套硬件能同时给出 1.9× 与 104× 两个不矛盾的数，它们是吞吐—延迟曲线上不同工作点的读数；per-kW 与 per-chip、峰时与谷时是不同分母（[[throughput-latency-operating-point]]）。最后的口径是每成功任务成本——便宜模型重试三次就可能比一次做对的贵模型更贵（[[cost-per-task]]）。",
           "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "Inference Routing 是两层路由——网关只负责找到 InferencePool，具体发给哪个 Pod 由 EPP 按 KV cache、LoRA、队列深度决定；它本身就是一个标准化的 ext_proc 扩展",
+          "source": "agentgateway的定位与扩展机制",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和本页\"编排层守住缓存命中\"一致。",
+          "evidence_type": "",
           "review": ""
         }
       ]
@@ -8765,7 +9266,7 @@
           "statement": "在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建",
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "一、协议选择：沙箱里的 Claude Code、Codex 都是 MCP 客户端、不说 A2A，所以参考实现把\"建会话、投递、读更新、读条目、中止\"包成一个 MCP server 给 agent 调 agent 用，跨框架的 agent 才用 A2A（[[agent-session-control-plane]]）。二、网关聚合：agentgateway 把两个 stdio server 合成 22 个带前缀的工具，按工具授权后 tools/list 只露出允许的，但一个 server 依赖装不上时客户端 initialize 直接 500，另一个正常的也用不了——不相关的 server 要拆到不同路由（[[ai-gateway]]）。三、暂停：MCP 是有状态长连接，Agent Substrate 文档写明挂起不保留打开的连接，rootfs 快照与 PVC 方式同样不跨暂停保留连接，恢复后要重连（[[agent-runtime]]）。治理一侧的判断——MCP 把接入成本变成治理成本——见 [[model-harness-codesign]]。",
@@ -10545,7 +11046,7 @@
           "statement": "回收要两个方向——会话层从状态库往外只能清有记录的，状态库没有记录的沙箱与删记录后的快照镜像都会泄漏；补一个从外往里的对账器两者合起来才完整",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "会话层维护循环每 15 秒遍历状态库，清三种：保留期到了、所属应用被删了（实测删应用后 14 秒清掉两个暂停会话的沙箱与快照记录）、准备阶段卡住超过\"操作超时 + 10 分钟\"。实测两个漏洞：① 直接调 OpenSandbox API 建一个带真实会话同款两个标签、不设 TTL 的沙箱，模拟状态库丢记录——6 分钟约 24 个周期无人管；代码里有\"按标签盘点所有沙箱\"的函数，但没有任何地方调用。Ephemeral 有 TTL 兜底，Durable 会一直占一个 Kata VM。② \"删 checkpoint\"只删 OpenSandbox 里的快照记录、不动 ACR 镜像：删应用后每个会话还留 5~6 个 tag，三天环境另有 3 个早已不存在的会话留着快照仓库。补的对账器：盘点带\"会话 ID + 应用 UID\"两个标签的沙箱与 ACR 快照仓库 → 拉会话层认识的全部会话 → 应用不存在或会话层不认识的算孤儿 → 删前重读。默认只出报告，加 `--apply` 才删，复查后剩余沙箱全部有主。会话层管\"有记录、该到期的\"，对账器管\"实际存在、没记录的\"。",
@@ -10556,7 +11057,7 @@
           "statement": "对账删除要刻意保守——只认归属标签齐全的资源、安全期长于\"操作超时\"、删前按 ID 重读、旧 tag 只摘不删 manifest、先跑几天报告模式再开删除",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "只看一个标签或按名字推断归属都容易误删，预热池里未分配的沙箱、别的系统建的沙箱一律不碰。比安全期年轻的跳过——它可能正处在\"已分配、还没写库\"的窗口（参考实现用操作超时 + 10 分钟）。同一 digest 可能挂多个 tag（见过同一会话两个大小完全一样的 tag），按 tag 删 manifest 可能把还在引用的那个一起删；摘掉 tag 后无 tag manifest 交给 ACR 保留策略（需 Premium SKU）。对账器处理的是少见的不一致、不在关键路径上，按天跑就够，但一定要有。",
@@ -10567,7 +11068,7 @@
           "statement": "快照仓库是回收里增长最快又最没人看的部分——每次 checkpoint 或暂停多一个 tag，要单独定每会话保留几个、会话删除连仓库删、配 untagged manifest 保留策略",
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-12",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "每份快照镜像在 ACR 显示 1.46 GB，其中 34 层是共用的基础镜像，真正新增的最后一层约 67 MB；但 tag 随轮次线性增长，而会话层只删快照记录。参考实现文档也写明 snapshot registry 的保留与清理需要运维自己配。",
@@ -11038,7 +11539,7 @@
           "statement": "有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写\"有权限\"",
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-11-29",
           "confidence": 0.85,
           "status": "active",
           "evidence": "模型：`resource_action` 上定义 requested: [app]、granted: [app]、published: [app:*]、perform: requested and granted and published。对象是\"资源 UID + 确切动作\"，动作是不透明字符串（git.read 不蕴含 git.write，无通配动作）。本机实测：只有申请 false、申请 + 批准 false、三条都在 true；另一应用只有批准无申请 false。主体和对象用 UID 不用名字——删了重建同名对象，旧元组还在会悄悄继承授权。对象 ID 不能含 `#`（它是\"对象#关系\"分隔符），否则 400。操作顺序：先批准再申请，否则新会话整体建不了（第 04 篇实测）。",
@@ -11093,7 +11594,7 @@
           "statement": "关系判断本身不是瓶颈——Check 亚毫秒到毫秒级，整次授权的大头在把请求翻译成关系问题的身份核实",
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "本机顺序调用：内存存储 Check p50 0.38 毫秒、p99 0.76；SQLite（单连接、WAL）p50 0.81、p99 1.16；ListObjects 与 Check 同量级。集群里 OpenFGA 一步约 2.5 毫秒（多出网络与服务认证），整次授权 p50 约 105 毫秒、其中约 62 毫秒是回查 Pod、ServiceAccount、会话与运行时状态。参考实现部署为单副本 + SQLite、OIDC 认证只放行控制器与授权决策方两个身份；挂掉则所有出站请求被拒，上生产要换 PostgreSQL / MySQL 并多副本（服务本身无状态）。",
@@ -12930,6 +13431,81 @@
       ]
     },
     {
+      "id": "video-generation-model",
+      "type": "concept",
+      "title": "Video Generation Model",
+      "summary": "视频生成模型从文字、图片、参考视频或音频直接生成一段视频。头部模型的能力正在趋同，旗舰模型把文字、图片、视频、声音融进同一个上下文，生成与编辑合一，更贴近人的创作方式，复杂度随之转移到素材组织与 API 参数上。\n\n用在工程里，要分清四个角色：模型研发方、后训练方、推理服务方、接入平台。以 Microsoft Foundry 为例，Sora 2 退役后视频生成换成 fal 提供的五个模型（Kling v3 Pro、LTX 2.5 Fast / Pro、MiniMax H3 Max / Turbo），fal 一段在 Microsoft 设施之外运行。它和用代码合成视频（[[programmatic-video]]）、用 3D 软件渲染是三条不同的视频生产路线。",
+      "tags": [
+        "wiki",
+        "concept",
+        "media-generation",
+        "video-generation",
+        "microsoft-foundry"
+      ],
+      "category": "媒体生成（Media Generation）",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 5,
+      "avg_confidence": 0.64,
+      "claims": [
+        {
+          "statement": "研发方、后训练方、推理服务方、接入平台是四个不同角色——Foundry 上的视频模型由 fal 推理，fal 一段在 Microsoft 设施之外，Microsoft 的产品条款与 DPA 不覆盖它",
+          "source": "Media-Generation系列01：Foundry上的视频模型为什么经过fal",
+          "first_seen": "2026-11-24",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "分发路线也分开了：MiniMax 缺内容分发体系而走开放权重，字节把 Seedance 留在自家产品里；这决定了 H3 能经 fal 进入 Foundry，而同样开放权重的 MAGI-2 Preview 在 fal 上没有端点——开放权重只是进平台的前提之一。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "部署时有三种不同约束——部署类型、模型级区域白名单、附属资源区域；调用是提交、轮询、取结果、下载四步的异步任务，Playground 与 API 不一定一致",
+          "source": "Media-Generation系列01：Foundry上的视频模型为什么经过fal",
+          "first_seen": "2026-11-24",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "实测资源 Key 放 `api-key` 请求头即可鉴权，带 `v1` 的路由五个模型都能提交、查询、取结果，Kling 的首尾帧图生能绕过 Playground 的提示直接调通；配额 2 RPM，不能一次把所有组合铺开。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "同平台五个模型的参数与价格并不按\"快 / 精\"线性排列——LTX Fast 的分辨率与时长上限比 Pro 大但 20 秒与 4K 不能同时取，同为 1080p 的 10 秒视频从 0.8 到 1.7 美元",
+          "source": "Media-Generation系列02：五个视频模型对比",
+          "first_seen": "2026-11-24",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "H3 Max 是唯一有 Reference-to-Video 的模型，参考素材是身份和动作约束，而不是首帧或原片；同一个模型在厂商、fal、Foundry 有三份能力清单。厂商公布的出片速度多是推理时间，不能当端到端延迟。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "用真人照片做图生视频时，保住长相的能力差别很大——H3 与 Kling 能保住，两个 LTX 只保住衣着；auto 比例会把方图裁成 16:9 丢掉五官",
+          "source": "Media-Generation系列03：视频模型的测试方案",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "一张真人半身照做舞蹈，六个请求都被受理；放大人脸比，H3 Turbo 最稳，Kling 后半段走样。LTX 第一次是参数问题（首帧丢了眼睛），补边重跑修掉裁切后，长相仍只保住开头——参考原图的能力本身弱。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "做短片时人声是主体、要先定来源再谈参数；逐镜生成再剪辑，比一次生成分镜可控",
+          "source": "Media-Generation系列04：十五秒开经偈短片",
+          "first_seen": "2026-11-24",
+          "last_updated": "2026-11-29",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "一条 15 秒《开经偈》短片，从系统语音配佛殿推镜的初版，到真人读诵配四镜头剪辑的成片：试听比看音色名字更能做决定；氛围之后，靠景别、动作和切点表达经文。单一案例。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "viseme",
       "type": "concept",
       "title": "Viseme（视觉音素）",
@@ -13527,6 +14103,49 @@
       ]
     },
     {
+      "id": "workload-identity",
+      "type": "concept",
+      "title": "Workload Identity",
+      "summary": "工作负载身份是给一段运行中的程序（而不是给人或给目录里的应用对象）签发的、短期且可证明的身份。SPIFFE 是它的事实标准：工作负载拿到一张短期 X.509 证书（SVID），里面带着它的 SPIFFE ID，彼此用 mTLS 认证。SPIRE 是 CNCF 毕业的参考实现。\n\n在 agent 基础设施里，它是网络层认人的那一套：出站网关凭 Pod 证书认身份而不认请求头，Agent Substrate 给每个 actor 一张证书，Agent Grid 的策略写在 SPIFFE ID 上。它和 Entra Agent ID 这类目录身份管的是不同层——前者回答\"这条连接是谁发起的\"，后者回答\"这个 agent 在资源上被授权做什么、谁对它负责\"。",
+      "tags": [
+        "wiki",
+        "concept",
+        "agent-identity",
+        "spiffe",
+        "zero-trust",
+        "mtls"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 2,
+      "avg_confidence": 0.6,
+      "claims": [
+        {
+          "statement": "同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联",
+          "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
+          "first_seen": "2026-11-26",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "Agent Grid 签发的是它自己信任域下的 SPIFFE 身份。两套身份不关联，意味着网络层的放行与资源层的授权要分别配置和审计，上线前要先想清楚两者怎么对应。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent",
+          "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "Google 的 Agent Gateway 给每个 agent 一个 SPIFFE ID，默认用 mTLS 和 DPoP 做端到端认证；开源第四类方案身份用 SPIFFE/SPIRE 加 Keycloak。它解决\"这个 agent 是谁\"，不解决\"谁对它负责、何时退役\"，后者是目录身份（见 [[entra-agent-id]]）的事。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "world-model",
       "type": "concept",
       "title": "World Model（世界模型）",
@@ -13661,6 +14280,60 @@
           "confidence": 0.65,
           "status": "active",
           "evidence": "LLM 的幻觉是编一段不存在的文字，世界模型的幻觉是编一个不存在的物理后果（估错摩擦系数、低估碰撞），在虚拟里不报错，下发执行器就是机械臂撞击、车辆失控。四类风险：物理幻觉（边界内自主、绕开模型的安全监视器、关键物理用方程兜底、上真机前回归）、潜空间不可审计（探针与闭环规划验证，评估器独立）、超真实合成内容让像素鉴伪失效（溯源与水印）、能力集中（开源基座对冲）。画面合理不等于物理正确，规划成功不等于表示可信。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
+      "id": "agent-in-sandbox-remote-control",
+      "type": "method",
+      "title": "Agent-in-Sandbox Remote Control",
+      "summary": "本地 agent 只把命令送进云沙箱执行时，有三个问题：要另外禁止 agent 在本机执行，key 留在本机，每调一次工具多一次 1~2 秒网络往返。反过来把 coding agent 本身装进沙箱：代码、依赖、agent 的整个循环都在墙里，本机只发任务、收结果。\n\n遥控器有两种实现：一个几十行的脚本（`sbx`：起沙箱、送代码、发任务、取回改动、挂起），适合丢一个任务进去跑完；或者 VS Code 的 Agents window 经 Dev Tunnel 接到沙箱里常驻的 agent host，适合实时对话、中途审批、断开后接续。",
+      "tags": [
+        "wiki",
+        "method",
+        "sandbox",
+        "aca-sandboxes",
+        "claude-code",
+        "github-copilot"
+      ],
+      "category": "",
+      "method_type": "workflow",
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.6,
+      "claims": [
+        {
+          "statement": "agent 住进沙箱后，同一个修 bug 任务端到端约 35 秒，本地 agent 驱动沙箱要 2~4 分钟——差距主要来自每一步的 aca 往返，不是模型",
+          "source": "Agent基础设施系列13：把coding-agent装进ACA沙箱",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "up 4.2 秒、push 2.8 秒、run 17.2 秒（4 轮、0.026 美元）、pull 4.2 秒、down 6.5 秒；本地 Copilot CLI 131 秒、Claude Code 229 秒（模型调用只占 51 秒）、VS Code Copilot 4 分 35 秒（含 15 次审批）。四次模型不完全一样，只能看量级。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "两种遥控器的凭据位置不同——脚本模式可以做到沙箱里只有假 token；Agents window 模式下沙箱磁盘上存着隧道登录的 GitHub token",
+          "source": "Agent基础设施系列13：把coding-agent装进ACA沙箱",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "交互模式下 `copilot-runtime` 进程环境里没有 token 类变量，客户端日志里有一次针对 GitHub API 的认证记录；模型调用的授权具体怎么传进沙箱没有核实到底。能确定的只是 `~/.vscode-cli/` 下存着 token，沙箱里的代码有可能读到。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "交互模式下沙箱不能挂起——要关自动挂起，长期按运行状态计费；脚本模式用完即挂起",
+          "source": "Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window",
+          "first_seen": "2026-11-28",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "隧道是出站连接，连着用时沙箱也可能被判空闲挂起，所以要 `--auto-suspend disable`；一台沙箱一个常驻 agent host，大批量并发任务不划算。",
           "evidence_type": "",
           "review": ""
         }
@@ -14817,6 +15490,37 @@
       ]
     },
     {
+      "id": "video-model-test-plan",
+      "type": "method",
+      "title": "Video Model Test Plan",
+      "summary": "视频模型榜单名次一换榜就变，厂商公布的速度多是推理时间，单价也不等于每条能用的视频要花多少。要在自己的场景里选模型，得用一套小而完整的测试：先确认接口能通，再用同一条 Prompt 拉齐基线，然后按能力分项测；每次生成按同一组字段记录，计时把推理、提交到完成、端到端分开，按抽卡率把单价折算成每条可用视频的成本再比。\n\n这套方案在 Foundry 上的五个视频模型跑完过一遍（93 次请求、90 条成片）。",
+      "tags": [
+        "wiki",
+        "method",
+        "media-generation",
+        "video-generation",
+        "evaluation"
+      ],
+      "category": "",
+      "method_type": "pipeline",
+      "decision_status": null,
+      "claims_count": 1,
+      "avg_confidence": 0.6,
+      "claims": [
+        {
+          "statement": "视频模型的成本要按抽卡率折算成\"每条可用视频的成本\"再比，时间只用端到端——单价与推理时间都会误导选型",
+          "source": "Media-Generation系列03：视频模型的测试方案",
+          "first_seen": "2026-11-24",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "同为 1080p 的 10 秒视频单价差一倍多，但一次出可用片的比例不同，可用片成本的排序可能反过来；计时拆成推理、提交到完成、取结果、下载、端到端五段，选型对比只用端到端。和 [[cost-per-task]] 的\"每成功任务成本\"是同一个思路。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "voice-cascaded-pipeline",
       "type": "method",
       "title": "Voice Cascaded Pipeline",
@@ -14953,6 +15657,48 @@
           "confidence": 0.85,
           "status": "active",
           "evidence": "上行限到 300 kbps（无丢包）两轮均失败：能建起会话的那轮 ICE 收集从平时 1 秒拖到 4.3 秒，`session.avatar.connect` 发出后 SDP 应答等不到，30 秒超时——不是网络慢，是麦克风流把上行占满，携带数 KB SDP 的事件排在几百个音频帧后面发不出去，这是自伤不是环境限制。16 kHz 落地：前后端各一处常量，后端把生效采样率回显在连接确认事件里供前端比对防两边漂移；用同一段录音做假麦克风在 24 与 16 kHz 会话下各转写一遍，词错误率都是 0.0%、整句逐字一致（假麦克风 WAV 是 48 kHz 是文件采样率不是会话参数，`input_audio_sampling_rate` 只有 16000 / 24000 两档）。上行独立于形态，A 到 E 任何一级都一律 16 kHz。UDP 封锁：Chromium 策略禁用非代理 UDP 后 avatar 连接 60 秒内从未 connected；avatar 模式下 WS 上不发 `response.audio.delta`，所以准确描述是\"用户能被听到和转写，数字人既无画面也无声音\"，兜底是重建不带 avatar 的会话让 PCM 走 WebSocket（P4），交付手册同时写明放行 UDP 3478。",
+          "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
+      "id": "aks-vs-aca-sandbox",
+      "type": "decision",
+      "title": "AKS Pod Sandboxing vs ACA Sandboxes",
+      "summary": "",
+      "tags": [
+        "wiki",
+        "decision",
+        "sandbox",
+        "aks",
+        "aca-sandboxes"
+      ],
+      "category": "",
+      "method_type": null,
+      "decision_status": "active",
+      "claims_count": 2,
+      "avg_confidence": 0.65,
+      "claims": [
+        {
+          "statement": "ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把\"产品完整度\"和\"可靠性与治理\"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产",
+          "source": "Agent基础设施系列11：AKS与ACA的沙箱选型",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "能力分层对照：隔离两边都现成；环境模板、分配预热、状态快照、回收、出站与凭据 ACA 现成、AKS 自建；身份粒度 AKS 可细到每个 Pod、ACA 组内共享；可靠性 AKS 跟着集群走、ACA 无 SLA 无可用区单区域。",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作",
+          "source": "Agent基础设施系列11：AKS与ACA的沙箱选型",
+          "first_seen": "2026-11-27",
+          "last_updated": "2026-11-29",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "agent 会话长、大部分时间在等，需要的正是挂起恢复与克隆；AKS 要做到同样的事，要么等 Kata v2 快照恢复成熟，要么换 OpenSandbox 的 Firecracker 运行时这类自己管 VMM 的方案。",
           "evidence_type": "",
           "review": ""
         }
@@ -15301,7 +16047,7 @@
           "statement": "按\"loop 归谁\"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应",
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "A 声明式：作者只写指令、选模型、挂 MCP 与知识源，loop 是平台的通用 loop，几百个 agent 可共用一个服务、需要执行代码再按需领沙箱。B 基于现成 harness：作者写 AGENTS.md、skills、MCP 配置，没有一行 loop 代码，但跑的 loop 需要文件系统和 shell，每会话独占一个沙箱。C 自写 loop：Agent Framework / LangGraph 打成镜像。B 与 C 每会话一个 Kata VM，成本与冷启动是另一个量级。kagent 1.x 的 Harness（`kagent` / `byo` / `codex` / `claude`）分别落在三类上；本系列参考实现本质上是一个只做 B 类的平台。这给本页\"Runtime 归属\"主线补了一个维度：Prompt + Copilot harness 一档是\"Microsoft 跑 loop\"的 B 类变体，而\"用第三方编码 CLI 当 harness\"的 B 类在 Foundry 内没有托管形态。",
@@ -15312,7 +16058,7 @@
           "statement": "在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份",
           "source": "AKS-Agent-Runtime系列10：为什么在AKS上自建",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "三类理由：① 直接跑现成编码 CLI——Hosted 要求容器实现 Responses 或 Invocations，这些 CLI 不说这些协议，要用就得自己包一层（参考实现的适配器做的正是这件事）；② 沙箱规格——Hosted 最大 2 vCPU / 4 GiB，编码 agent 快照镜像就 1.46 GB，大仓库构建与全量测试 2 vCPU 常不够，GPU 更不用说，AKS 由节点池定规格；③ 出站粒度——Hosted 可走客户 VNet、工具经 Toolbox，但\"某 agent 只能读某仓库不能推、撤销 1 秒多生效\"这一级要自己搭。代价清单（几天 PoC 就撞上）：单副本 + SQLite 发版即停、多副本要自加 lease 与 fencing；回收只从状态库往外做；突发下逐请求授权先垮（51 个 503、0 个 429）；一项申请缺批准整个应用新会话 503；Claude Code root 下要 `IS_SANDBOX=1`；令牌服务要自写、代表用户要管理员同意；再加订阅策略（Key Vault 创建即关公网、Service Bus SAS 被禁、PostgreSQL 两区开不了、集群每天半夜停机）。不愿意长期维护控制面，三个理由再充分也应先想能否在 Hosted 那侧绕过去。十篇 PoC 的总结判断，选型本身未在真实项目验证。",
@@ -15581,7 +16327,7 @@
           "statement": "两种形态的根本分歧是\"状态跟着谁走\"——常驻实例的状态就是一块 RWO HOME 盘，会话调度的状态是一串快照加状态库",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
           "status": "active",
           "evidence": "常驻实例：StatefulSet 只允许 0 或 1 个副本，`volumeClaimTemplates` 一块 100Gi RWO 盘挂在 HOME，两条 `Retain`；Agent CRD 的 `suspended` 为 true 时缩到 0、去掉入口路由、PVC 保留，设回 false 后 Pod 重建挂回同一块盘，harness 从盘上读回会话。没有空闲自动暂停，只有显式暂停。会话调度：领预热 Pod 约 1.2 秒，一轮之后 checkpoint 31~41 秒，空闲到阈值再 commit 一次后删 Pod，回来时从镜像新建 Pod 9.5~11.2 秒、进程是新的。常驻省掉了快照与对账，代价是算力按人常驻、单副本只有健康源冷迁移、namespace 被删时 PVC 跟着删（\"持久的 HOME 不是备份\"）。装进 AKS 后核对：Kata 调度、资源请求、盘规格都与渲染结果一致。",
@@ -15592,7 +16338,7 @@
           "statement": "出站的两种默认对应 agent 的两种用途——助手型公网默认放行加黑名单、风险在外传；执行者型默认拒绝加逐请求授权；要写企业资源就必须收进网关",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "常驻实现渲染出的 NetworkPolicy 放行集群 DNS、Istio 控制面、AI 网关 4000 端口、一个内部地址，以及 `0.0.0.0/0` 减去三个私网段和 IMDS；AgentPolicy 网络部分只有三个黑名单加一个内网白名单，按域名拉黑靠 SNI、不解密 HTTPS、对 ECH 不保证。令牌不在 Pod 里，直接出站拿到的只是公开内容，所以风险在被提示注入后把内部工具拿到的东西发到公网，黑名单只能挡已知目的地，靠审计加事后处置。会话调度侧默认拒绝、只剩出站网关，每个请求核对\"申请 ∩ 批准 ∩ 发布\"。只读工具走 Broker、其余直接出站的组合只适合以读为主的助手。",
@@ -15603,7 +16349,7 @@
           "statement": "常驻实例的入口分三层且只对 owner 开放——Agent UI 对话、Terminal 直接操作环境、Desktop 看和接手浏览器；exec 被准入策略拒绝、Kata Pod 无法 port-forward，Terminal 是唯一正式 shell 入口",
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
           "status": "active",
           "evidence": "同一个 Pod 三个容器：harness 主容器、带浏览器的桌面边车、logger。ValidatingAdmissionPolicy 对实例 namespace 的 `pods/exec` 一律返回 false，集群里 `kubectl exec` 在准入阶段被拒；`port-forward` 连不上，因为 Kata Pod 的端口在虚拟机里、kubelet 在宿主侧找不到——平台管理员也没有别的路进这台机器。Terminal 是 ttyd 网页 shell，走独立入口路由，不经 exec；Desktop 是 noVNC 上的 Chrome，agent 经本机 CDP 操作，人可以替它过验证码或 MFA。三个入口都先过 Entra、再过 ingress 按路径的 owner 检查，管理员能看到所有 Agent 但进不去别人的工作区。两处代价：harness 界面密码就是实例的 API key（chart 和启动脚本都校验两者相同），拿到界面密码等于拿到 API 凭据；Desktop 的 Chrome 以 `--no-sandbox` 启动，隔离只靠 Kata 与 owner 检查。桌面和终端在 chart 里都能单独关掉。",
@@ -15614,7 +16360,7 @@
           "statement": "两种形态会走到同一个样子——轻量常驻入口加会话执行池；中间要补的接口是执行池带发起人身份与记忆只读视图、任务结束只回写结论",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.55,
           "status": "active",
           "evidence": "常驻实现路线图上的两项——Run / Session 层（长任务检查点与恢复、权限随任务收放）和共享 agent 池（无界面、队列驱动、多副本可互换、HOME 随用随弃、一把网关 key 按任务归因、没有入站路由）——后者照字面就是会话执行池。会话调度这边缺的是按人归属的长期记忆和给人用的入口，常驻实例的盘上已经在做。判断依据是两条路线图的对照，混合形态尚未实现。",
@@ -15625,7 +16371,7 @@
           "statement": "管理员也作为一个 agent 运行，但权限由平台在 agent 之外收窄——没有 exec 例外、不能读写 Secret、改不了自己的登录元数据，针对它的准入 webhook 都是 fail-closed",
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-18",
+          "last_updated": "2026-11-29",
           "confidence": 0.7,
           "status": "active",
           "evidence": "平台装好后 Operator 自动起一个 Hermes 实例做运维，带一组运维 skills，负责诊断和管理同一 Operator 下的所有普通实例；对其他平台 namespace 只有可选的只读诊断。与\"记忆不授予权限\"同一思路：agent 再能干，权限边界也由平台划定，不靠 agent 自觉。",
@@ -15966,6 +16712,30 @@
       "description": "MCP 只交付经授权的业务数据、不决定 UI，A2UI 只描述界面、不取数"
     },
     {
+      "source": "aca-sandboxes",
+      "target": "agent-sandbox",
+      "relation_type": "implements",
+      "description": "自己掌控的云上沙箱，每沙箱一台 microVM"
+    },
+    {
+      "source": "aca-sandboxes",
+      "target": "kata-containers",
+      "relation_type": "contrasts",
+      "description": "同一个 Cloud Hypervisor，ACA 直接管 microVM，Kata 交给 Kubernetes 管"
+    },
+    {
+      "source": "aca-sandboxes",
+      "target": "credential-out-of-sandbox",
+      "relation_type": "implements",
+      "description": "出站代理 Transform 从组 secret 注入凭据"
+    },
+    {
+      "source": "aca-sandboxes",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "contrasts",
+      "description": "套在里面会起不来"
+    },
+    {
       "source": "action-chunking",
       "target": "vision-language-action-model",
       "relation_type": "part-of",
@@ -16090,6 +16860,30 @@
       "target": "a2a-protocol",
       "relation_type": "contrasts",
       "description": "AG-UI 向上连前端，A2A 横向连其他 Agent"
+    },
+    {
+      "source": "agent-fleet-management",
+      "target": "agent-platform",
+      "relation_type": "extends",
+      "description": "把 platform 的治理延伸到跨平台：不论 agent 是谁建的、跑在哪"
+    },
+    {
+      "source": "agent-fleet-management",
+      "target": "entra-agent-id",
+      "relation_type": "uses",
+      "description": "微软从身份和台账出发做 fleet；窄义 fleet 是 multi-instance blueprint"
+    },
+    {
+      "source": "agent-fleet-management",
+      "target": "ai-gateway",
+      "relation_type": "uses",
+      "description": "一次改全部只对经过网关的流量成立"
+    },
+    {
+      "source": "agent-fleet-management",
+      "target": "agent-registry",
+      "relation_type": "uses",
+      "description": "清点依赖注册与同步"
     },
     {
       "source": "agent-framework",
@@ -16228,6 +17022,12 @@
       "target": "agent-platform",
       "relation_type": "contrasts",
       "description": "调用方不应关心 agent 背后是哪个 harness"
+    },
+    {
+      "source": "agent-harness",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "part-of",
+      "description": "harness 自带的终端沙箱：本机上的策略级执行约束"
     },
     {
       "source": "agent-infra-three-layers",
@@ -16387,6 +17187,18 @@
     },
     {
       "source": "agent-platform",
+      "target": "agent-registry",
+      "relation_type": "part-of",
+      "description": "注册与发现这一层"
+    },
+    {
+      "source": "agent-platform",
+      "target": "agent-fleet-management",
+      "relation_type": "contrasts",
+      "description": "platform 管造和跑、治理止于自家托管；fleet 管跨平台运营"
+    },
+    {
+      "source": "agent-platform",
       "target": "agent-protocol-stack",
       "relation_type": "uses",
       "description": "发现与注册依赖 A2A 卡片"
@@ -16512,6 +17324,24 @@
       "description": "授权在协议之外"
     },
     {
+      "source": "agent-registry",
+      "target": "agent-platform",
+      "relation_type": "part-of",
+      "description": "完整方案七层里的注册与发现"
+    },
+    {
+      "source": "agent-registry",
+      "target": "ai-gateway",
+      "relation_type": "contrasts",
+      "description": "注册中心解决找得到，网关解决调得通、管得住"
+    },
+    {
+      "source": "agent-registry",
+      "target": "a2a-protocol",
+      "relation_type": "uses",
+      "description": "跨框架发现靠 Agent Card"
+    },
+    {
       "source": "agent-runtime",
       "target": "agent-protocol-stack",
       "relation_type": "part-of",
@@ -16564,6 +17394,12 @@
       "target": "relationship-based-access-control",
       "relation_type": "part-of",
       "description": "治理平面的逐请求授权"
+    },
+    {
+      "source": "agent-runtime",
+      "target": "workload-identity",
+      "relation_type": "part-of",
+      "description": "治理平面里认工作负载的那一层"
     },
     {
       "source": "agent-runtime",
@@ -16680,6 +17516,36 @@
       "description": "agent 网络策略由 operator 按平台登记调和生成"
     },
     {
+      "source": "agent-sandbox",
+      "target": "kata-containers",
+      "relation_type": "part-of",
+      "description": "隔离原语：AKS Pod Sandboxing 的 Kata VM"
+    },
+    {
+      "source": "agent-sandbox",
+      "target": "aca-sandboxes",
+      "relation_type": "part-of",
+      "description": "自己掌控的云上沙箱：ACA 的 microVM 与 sandbox group"
+    },
+    {
+      "source": "agent-sandbox",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "contrasts",
+      "description": "本机上的策略级终端沙箱，不是 VM"
+    },
+    {
+      "source": "agent-sandbox",
+      "target": "agent-in-sandbox-remote-control",
+      "relation_type": "part-of",
+      "description": "agent 整个住进沙箱的用法"
+    },
+    {
+      "source": "agent-sandbox",
+      "target": "aks-vs-aca-sandbox",
+      "relation_type": "part-of",
+      "description": "隔离层在 Azure 上的选型"
+    },
+    {
       "source": "agent-search-tools",
       "target": "context-engineering",
       "relation_type": "part-of",
@@ -16786,6 +17652,12 @@
       "target": "skill-hub-ecosystem",
       "relation_type": "extends",
       "description": "SKILL.md standard 可能扩展 Skill Hub 生态"
+    },
+    {
+      "source": "ai-gateway",
+      "target": "workload-identity",
+      "relation_type": "uses",
+      "description": "Agent Grid 按 SPIFFE ID 选中成员执行策略"
     },
     {
       "source": "ai-gateway",
@@ -17689,6 +18561,12 @@
     },
     {
       "source": "credential-out-of-sandbox",
+      "target": "workload-identity",
+      "relation_type": "uses",
+      "description": "网关只认连接上的证书（SAN）、不认请求头"
+    },
+    {
+      "source": "credential-out-of-sandbox",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "agent runtime 治理平面的凭据注入"
@@ -18360,6 +19238,30 @@
       "description": "门禁是分离原则在\"放行与否\"这一步的工程化：开发期由 Lint/架构测试/AI Review 判，运行时由带 confidence 阈值的决策层判"
     },
     {
+      "source": "harness-terminal-sandbox",
+      "target": "agent-harness",
+      "relation_type": "part-of",
+      "description": "harness 自带的执行约束"
+    },
+    {
+      "source": "harness-terminal-sandbox",
+      "target": "agent-sandbox",
+      "relation_type": "contrasts",
+      "description": "本机上的策略级限制 vs VM 级边界"
+    },
+    {
+      "source": "harness-terminal-sandbox",
+      "target": "kata-containers",
+      "relation_type": "contrasts",
+      "description": "不是虚拟机"
+    },
+    {
+      "source": "harness-terminal-sandbox",
+      "target": "aca-sandboxes",
+      "relation_type": "contrasts",
+      "description": "在 microVM 里套一层会起不来"
+    },
+    {
       "source": "hermes-agent",
       "target": "continual-self-improving-ai",
       "relation_type": "implements",
@@ -18430,6 +19332,24 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "数字人 WebRTC 下行通道的建连层"
+    },
+    {
+      "source": "kata-containers",
+      "target": "agent-sandbox",
+      "relation_type": "part-of",
+      "description": "执行平面里的隔离原语"
+    },
+    {
+      "source": "kata-containers",
+      "target": "aca-sandboxes",
+      "relation_type": "contrasts",
+      "description": "同一个 VMM，一个是 Kubernetes 管 VM，一个是沙箱系统直接管 microVM"
+    },
+    {
+      "source": "kata-containers",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "contrasts",
+      "description": "VM 级边界 vs 本机上的策略级限制"
     },
     {
       "source": "llm-as-a-judge",
@@ -19848,6 +20768,30 @@
       "description": "VERL 在 RL 引擎内部实现\"算法可插拔\"，是 method-agnostic 同一原则在更低一层的表达"
     },
     {
+      "source": "video-generation-model",
+      "target": "diffusion-model",
+      "relation_type": "extends",
+      "description": "主流视频模型是扩散模型在时间维上的延伸"
+    },
+    {
+      "source": "video-generation-model",
+      "target": "programmatic-video",
+      "relation_type": "contrasts",
+      "description": "用代码与时间线确定性合成 vs 模型概率生成"
+    },
+    {
+      "source": "video-generation-model",
+      "target": "world-model",
+      "relation_type": "contrasts",
+      "description": "生成像素的视频模型不等于对世界状态建模"
+    },
+    {
+      "source": "video-generation-model",
+      "target": "video-model-test-plan",
+      "relation_type": "part-of",
+      "description": "视频模型的选型与评估做法"
+    },
+    {
       "source": "viseme",
       "target": "speech-technology-stack",
       "relation_type": "part-of",
@@ -19950,6 +20894,18 @@
       "description": "Voice Live 组合方向为 Foundry Agent 类型选型提供依据"
     },
     {
+      "source": "workload-identity",
+      "target": "agent-runtime",
+      "relation_type": "part-of",
+      "description": "治理平面里认工作负载的那一层"
+    },
+    {
+      "source": "workload-identity",
+      "target": "entra-agent-id",
+      "relation_type": "contrasts",
+      "description": "网络层的工作负载身份 vs 目录里的 agent 身份"
+    },
+    {
       "source": "world-model",
       "target": "embodied-ai",
       "relation_type": "part-of",
@@ -19972,6 +20928,30 @@
       "target": "spatial-intelligence",
       "relation_type": "uses",
       "description": "空间智能分层栈的重建层为世界模型提供状态 s_t，世界模型层管状态转移"
+    },
+    {
+      "source": "agent-in-sandbox-remote-control",
+      "target": "aca-sandboxes",
+      "relation_type": "uses",
+      "description": "被遥控的那台 microVM"
+    },
+    {
+      "source": "agent-in-sandbox-remote-control",
+      "target": "agent-sandbox",
+      "relation_type": "implements",
+      "description": "agent 本身也当不可信、整个关进墙里"
+    },
+    {
+      "source": "agent-in-sandbox-remote-control",
+      "target": "credential-out-of-sandbox",
+      "relation_type": "uses",
+      "description": "脚本模式下 token 由出站代理注入"
+    },
+    {
+      "source": "agent-in-sandbox-remote-control",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "ai-adoption-six-step-evolution",
@@ -20490,6 +21470,18 @@
       "description": "内核级 vs 端到端读数为混合注意力的商用数字解读提供口径框架"
     },
     {
+      "source": "video-model-test-plan",
+      "target": "video-generation-model",
+      "relation_type": "part-of",
+      "description": "视频模型选型与评估的做法"
+    },
+    {
+      "source": "video-model-test-plan",
+      "target": "cost-per-task",
+      "relation_type": "uses",
+      "description": "按可用产出折算成本"
+    },
+    {
       "source": "voice-cascaded-pipeline",
       "target": "voice-live-agent",
       "relation_type": "implements",
@@ -20536,6 +21528,36 @@
       "target": "pre-run-three-number-accounting",
       "relation_type": "extends",
       "description": "把\"开跑前先算三个数再决定\"的纪律从训练预算迁到客户网络基线（UDP 门 + RTT / 丢包 / 下行）"
+    },
+    {
+      "source": "aks-vs-aca-sandbox",
+      "target": "agent-sandbox",
+      "relation_type": "part-of",
+      "description": "执行平面隔离层的选型"
+    },
+    {
+      "source": "aks-vs-aca-sandbox",
+      "target": "kata-containers",
+      "relation_type": "uses",
+      "description": "选项 A 的隔离原语"
+    },
+    {
+      "source": "aks-vs-aca-sandbox",
+      "target": "aca-sandboxes",
+      "relation_type": "uses",
+      "description": "选项 B"
+    },
+    {
+      "source": "aks-vs-aca-sandbox",
+      "target": "agent-in-sandbox-remote-control",
+      "relation_type": "uses",
+      "description": "选 ACA 后 agent 整个装进去的用法"
+    },
+    {
+      "source": "aks-vs-aca-sandbox",
+      "target": "harness-terminal-sandbox",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "architecture-constraint-over-agent-learning",
@@ -20903,7 +21925,13 @@
         "agent-harness",
         "agent-runtime",
         "agent-platform",
+        "agent-registry",
+        "agent-fleet-management",
+        "workload-identity",
         "agent-sandbox",
+        "kata-containers",
+        "aca-sandboxes",
+        "harness-terminal-sandbox",
         "agent-session-control-plane",
         "credential-out-of-sandbox",
         "ai-gateway",
@@ -21073,6 +22101,13 @@
       "members": [
         "enterprise-ontology",
         "ontology-philosophy"
+      ]
+    },
+    {
+      "id": "media-generation",
+      "name": "媒体生成（Media Generation）",
+      "members": [
+        "video-generation-model"
       ]
     },
     {
