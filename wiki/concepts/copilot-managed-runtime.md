@@ -79,7 +79,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 
 - **来源**：[[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]]、[[Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答]]、[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]、[[Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型]]、[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]
 - **首次出现**：2026-10-27
-- **最近更新**：2026-10-29
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 

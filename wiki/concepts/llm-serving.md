@@ -1,7 +1,7 @@
 ---
 title: "LLM Serving"
 created: "2026-11-16"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -88,6 +88,16 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 
 > 选型的具体分档（llama.cpp / SGLang / vLLM）与"SGLang 领先是设计基因"的论证在 [[hybrid-inference-framework-selection]]；这里补的是选型要带的两个前提。一是日期：SGLang 在 Hybrid 上的领先是先发优势与时间窗口，不是永久护城河，vLLM 在追（跟踪 Hybrid 前缀缓存的 tracking issue），所以选型结论要写明是哪个时间点的快照。二是读数：同一套硬件能同时给出 1.9× 与 104× 两个不矛盾的数，它们是吞吐—延迟曲线上不同工作点的读数；per-kW 与 per-chip、峰时与谷时是不同分母（[[throughput-latency-operating-point]]）。最后的口径是每成功任务成本——便宜模型重试三次就可能比一次做对的贵模型更贵（[[cost-per-task]]）。
 
+### Claim: Inference Routing 是两层路由——网关只负责找到 InferencePool，具体发给哪个 Pod 由 EPP 按 KV cache、LoRA、队列深度决定；它本身就是一个标准化的 ext_proc 扩展
+
+- **来源**：[[agentgateway的定位与扩展机制]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和本页"编排层守住缓存命中"一致。
+
 ## 冲突与演进
 
 - 2026-11-16：层级缺口检查发现推理服务相关的四页（[[prefix-caching]]、[[hybrid-linear-attention-architecture]]、[[throughput-latency-operating-point]]、[[hybrid-inference-framework-selection]]）平铺、没有共同的上层概念，补建本伞形页。各页 Claim 不搬动，本页只放跨层判断；引擎名 vLLM、SGLang 作别名，不单独建页。
@@ -106,6 +116,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 
 ## 来源日记
 
+- [[agentgateway的定位与扩展机制]] — Inference Routing 作为 ext_proc 扩展的完整例子
 - [[线性注意力时代的推理架构之一：Hybrid架构]] / [[线性注意力时代的推理架构之二：Prefix-Caching]] / [[线性注意力时代的推理架构之三：vLLM与SGLang]] — 架构、缓存失效、引擎现状
 - [[SGLang与vLLM的基因之争]] — token-centric 与 prefix-centric
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 六层降本与每成功任务成本

@@ -89,7 +89,7 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 
 - **来源**：[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验

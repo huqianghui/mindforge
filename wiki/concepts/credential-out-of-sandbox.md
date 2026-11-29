@@ -1,7 +1,7 @@
 ---
 title: "Credential Out of Sandbox"
 created: "2026-11-14"
-updated: "2026-11-23"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -40,7 +40,7 @@ related:
 
 - **来源**：[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[Copilot-Managed-Runtime系列03：宿主沙箱与安全边界]]
 - **首次出现**：2026-10-29
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.85
 - **状态**：active
 
@@ -50,7 +50,7 @@ related:
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-11
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 
@@ -60,7 +60,7 @@ related:
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-11
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 
@@ -70,7 +70,7 @@ related:
 
 - **来源**：[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.65
 - **状态**：active
 
@@ -109,6 +109,16 @@ related:
 
 > 常驻 runtime 里，委托连接（agent 代表用户访问 Microsoft 服务）的凭据存在 agent 命名空间，由平台的 agent-broker 读写。operator 只在两种情况下给 broker 授权：agent 不在沙箱里跑，或者在沙箱里跑但开启了沙箱委托连接集成。内置管理员 agent 不在沙箱里所以正常；跑在 Kata 沙箱里的演示 agent 工作区 Identities 一栏显示 "Binding storage is unavailable"，因为那个集成默认关闭。这是"凭据不进沙箱"的默认落在产品上的样子：沙箱 agent 要用委托连接，必须显式打开一条额外集成（还需要额外的平台登记，委托连接本身还要租户管理员同意）。没打开时的报错看起来像存储坏了，所以要写进使用说明的已知限制并写明原因。
 
+### Claim: 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点
+
+- **来源**：[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]、[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
+- **首次出现**：2026-11-27
+- **最近更新**：2026-11-29
+- **置信度**：0.7
+- **状态**：active
+
+> 实测 token 经 `--from-stdin` 写入 secret（不进命令行参数与进程列表），沙箱里 `ANTHROPIC_AUTH_TOKEN` 是假值，egress decisions 显示模型请求命中 `inject-model-token` 规则，直连 github 与 api.anthropic.com 都 403。代价是这条规则给所有发往该端点的请求加真 token，端点权限要收窄。对照：官方的 provider credentials 在启动时把 token 注入进沙箱；Agents window 模式下沙箱磁盘 `~/.vscode-cli/` 存着隧道登录 token。
+
 ## 冲突与演进
 
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"沙箱 agent 默认拿不到委托连接存储"一条（单一参考实现，0.65）。
@@ -120,6 +130,7 @@ related:
 
 ## 关联概念
 
+- [[workload-identity]] — `uses` 网关只认连接上的证书（SAN）、不认请求头
 - [[agent-runtime]] — `part-of` agent runtime 治理平面的凭据注入
 - [[agent-sandbox]] — `part-of` 沙箱三件事中"门怎么管"一件的核心做法
 - [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
@@ -129,6 +140,8 @@ related:
 
 ## 来源日记
 
+- [[Agent基础设施系列13：把coding-agent装进ACA沙箱]] — ACA 出站代理注入模型 token、沙箱里只有假值的实测
+- [[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]] — 对照：交互模式下沙箱磁盘上有隧道登录 token
 - [[2026-11-11-周三]] — AKS Agent Runtime 系列 04 出站治理 PoC + 成文
 - [[AKS-Agent-Runtime系列04：出站治理与逐请求授权]] — 出站四个可信组件、八种请求实测、凭据代理日志
 - [[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]] — 四类共享物中"凭据不共享"、拓扑 B 的 confused deputy

@@ -74,7 +74,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[AKS-Agent-Runtime系列01：Sandbox之外的三个平面]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-09
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -98,7 +98,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[AKS-Agent-Runtime系列08：模型接入层]]
 - **首次出现**：2026-11-11
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 
@@ -108,7 +108,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 
@@ -118,7 +118,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-02
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 
@@ -128,7 +128,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[AKS-Agent-Runtime系列03补充：沙箱后端agent-sandbox与OpenSandbox]]、[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-16
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -139,7 +139,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - **来源**：[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]、[[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]]
 - **首次出现**：2026-11-17
-- **最近更新**：2026-11-18
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -190,6 +190,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[ai-gateway]] — `part-of` 模型网关与出站网关
 - [[credential-out-of-sandbox]] — `part-of` 治理平面的凭据注入
 - [[relationship-based-access-control]] — `part-of` 治理平面的逐请求授权
+- [[workload-identity]] — `part-of` 治理平面里认工作负载的那一层
 - [[a2a-protocol]] — `uses` agent 调 agent 的协议面
 - [[entra-agent-id]] — `uses` agent 身份
 - [[agent-harness]] — `contrasts` harness 面向模型、runtime 面向基础设施

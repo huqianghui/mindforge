@@ -195,7 +195,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -207,7 +207,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 - **来源**：[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 - **证据类型**：实测经验

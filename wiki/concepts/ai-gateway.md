@@ -1,7 +1,7 @@
 ---
 title: "AI Gateway"
 created: "2026-11-15"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -43,7 +43,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - **来源**：[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 
@@ -103,7 +103,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - **来源**：[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]
 - **首次出现**：2026-11-17
-- **最近更新**：2026-11-18
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 - **证据类型**：实测经验
@@ -114,7 +114,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - **来源**：[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]、[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]
 - **首次出现**：2026-11-16
-- **最近更新**：2026-11-18
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 - **证据类型**：文档 + 配置核对
@@ -125,7 +125,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - **来源**：[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]
 - **首次出现**：2026-11-17
-- **最近更新**：2026-11-18
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -143,6 +143,46 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 > 数字来自 LiteLLM 官方博客的基准，未自测。拆分方式本身值得注意：迁的是 CPU 密集、无副作用的那一段，带 I/O 和策略的部分不动，所以迁移不改变网关的授权与计量语义。对 agent runtime 而言，网关开销原本就远小于授权决策点（系列 04 实测授权 p50 约 105ms），这条影响的是高并发下网关本身的 CPU 成本，而不是单次请求延迟的大头。外部来源：[Migrating LiteLLM to Rust](https://docs.litellm.ai/blog/litellm-rust-launch)。
 
+### Claim: "网关"有两种定义——消费入口与网络边界：AI Gateway 只管改调了它端点的模型和工具流量，Agent Grid 在沙箱外截获已登记成员的全部流量，agent 调 agent 和直连外网也在里面
+
+- **来源**：[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]、[[Agent基础设施系列08：Agent-Grid的网络层管控]]
+- **首次出现**：2026-11-26
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 网关又可按管到哪层分 LLM、AI、Agent 三档；A2A 放不放进网关，取决于把网关当成消费入口还是网络边界。提示词注入最危险的后果恰恰是让 agent 连它不该连的地方，绕开消费入口的流量只有网络边界能管。
+
+### Claim: Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝
+
+- **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]
+- **首次出现**：2026-11-26
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 五类：FQDN、URL、MCP 工具、TLS 检查、Prompt Shields，不改 agent 代码也不装 sidecar。limited preview 边界：只支持 ACI 沙箱组和 AKS（不支持 Foundry hosted agent、ACA、Copilot Studio），每个 grid 最多 100 个成员，工作负载身份还没接 Entra Agent ID；第一次配很容易把模型调用一起断掉。
+
+### Claim: agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份
+
+- **来源**：[[agentgateway的定位与扩展机制]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.7
+- **状态**：active
+
+> 维护者明确把注册发现交给 agentregistry、托管交给 kagent。内置不够时有七类扩展点，协议大多沿用 Envoy 的 ext_authz、ext_proc 和限流服务，另有 HTTP 回调式内容防护与模型选择、按 MCP 语义处理工具调用的 ExtMCP；扩展失败时一律默认拒绝。
+
+### Claim: Azure AI Gateway GA 后，后端不限于 Azure、身份与凭据留在网关、观测按 OTLP 导出；但网络隔离多数还在预览，按网关收固定月费意味着拆得越细越贵
+
+- **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.7
+- **状态**：active
+
+> 后端可以是 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 或任意 OpenAI 兼容端点，对外提供 OpenAI 兼容与 Anthropic Messages 两种格式；工具调用支持 OBO；成本上限是估算花费达到预算后拒绝新请求，和其他网关一样是软上限。入站 Private Link、VNet 集成是预览，GA 时可用的是 IP 过滤与托管身份；每网关每月前 10,000 次请求免费，之后 500 美元每月含 1,000 万次，2027-01-01 起实际收费，GA 区域列表里没有中国区。
+
 ## 冲突与演进
 
 - 2026-11-18：收入系列 12、13——LiteLLM 作为常驻实现的模型网关，新增 CRD 单向投影、月度预算软上限、Agents 模块定位三条；另从 Rust 学习系列 01 收入"网关热路径迁到 Rust 核心"一条（该文的所有权内容 HOLD，见 LOOP_STATE）。
@@ -152,6 +192,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 ## 关联概念
 
+- [[workload-identity]] — `uses` Agent Grid 按 SPIFFE ID 选中成员执行策略
 - [[model-context-protocol]] — `uses` MCP 本身的定义与 runtime 落点
 - [[agent-runtime]] — `part-of` 模型网关与出站网关在 runtime 的数据路径上
 - [[agent-platform]] — `part-of` agent 网关是自建 agent platform 的统一入口
@@ -165,6 +206,9 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 ## 来源日记
 
+- [[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]] — 网关三档与两种定义
+- [[Agent基础设施系列08：Agent-Grid的网络层管控]] — Agent Grid 的网络层管控与预览边界
+- [[agentgateway的定位与扩展机制]] — agentgateway 定位、内置功能与七类扩展点
 - [[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]] — 三种角色、本机实测、与 Kong / APIM / Higress / Envoy AI Gateway / LiteLLM 的对照
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — 三种网关别混在一起、agent 网关的缺位
 - [[AKS-Agent-Runtime系列04：出站治理与逐请求授权]] — 出站网关角色

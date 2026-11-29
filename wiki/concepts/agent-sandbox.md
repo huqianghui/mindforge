@@ -1,7 +1,7 @@
 ---
 title: "Agent Sandbox"
 created: "2026-11-04"
-updated: "2026-11-23"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -24,6 +24,9 @@ related:
   - "[[relationship-based-access-control]]"
   - "[[ai-gateway]]"
   - "[[reconciliation-loop]]"
+  - "[[kata-containers]]"
+  - "[[aca-sandboxes]]"
+  - "[[harness-terminal-sandbox]]"
 ---
 
 # Agent Sandbox（Agent 沙箱）
@@ -60,7 +63,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]
 - **首次出现**：2026-11-02
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 - **证据类型**：实测经验
@@ -81,7 +84,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-02
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.85
 - **状态**：active
 
@@ -159,7 +162,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]
 - **首次出现**：2026-11-15
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 - **证据类型**：实测经验
@@ -180,7 +183,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[AKS-Agent-Runtime系列01：Sandbox之外的三个平面]]
 - **首次出现**：2026-11-09
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 
@@ -190,7 +193,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-11
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实测经验
@@ -202,7 +205,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-11
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.75
 - **状态**：active
 
@@ -222,7 +225,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-02
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 - **证据类型**：实测经验
@@ -281,8 +284,29 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 > 常驻 runtime 的入口网关用一段脚本对所有路径做三道处理再转给后端：① Entra 登录与允许组检查；② owner 检查，把路径第一段当 agent 名，门户和 AI 网关控制台这类非 agent 路径必须在这一步之前放行，否则 `/ai-gateway` 被当成一个叫 ai-gateway 的 agent，返回"不是 owner"的 403；③ 安全响应头，默认禁止嵌入，被 iframe 嵌入的路径要改成只允许同源，否则浏览器显示 refused to connect。请求进了 agent 命名空间还有第四道：operator 按平台登记生成的 CiliumNetworkPolicy，入口网关只能连登记过的端口，登记漏了桌面 6080 时，路由存在却报 upstream connect error（connection timeout）。排查口诀：403 查 owner 检查有没有放行这条路径，refused to connect 查响应头，路由存在却超时查网络策略放行了哪些端口。会话型 runtime 有同类情况：OpenSandbox dashboard 调 lifecycle API 被 operator 自带的网络策略挡住（Snapshots 为空、详情页 i/o timeout，而走 Kubernetes API 的 Pools 页正常）；NetworkPolicy 是叠加生效的，补一条放行即可，不必改 operator 自带的那条，补丁要进部署脚本。与出站方向"卡住而不是泄露"那条同理：策略漏配的表现是超时，不是权限错误。
 
+### Claim: coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱
+
+- **来源**：[[Agent基础设施系列15：几种沙箱的区分]]、[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
+- **首次出现**：2026-11-28
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 接上自己的云沙箱，不会让桌面应用改用它（桌面 VM 由应用管、删了会重下），也不会改变厂商 Cloud 会话的配置（VS Code 文档：本地沙箱和审批设置不配置云端服务）；每一种都要在自己的入口单独配置和核实。叠加规则见 [[harness-terminal-sandbox]]。
+
+### Claim: 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）
+
+- **来源**：[[Agent基础设施系列15：几种沙箱的区分]]、[[Agent基础设施系列12：本地coding-agent调用ACA沙箱]]、[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]
+- **首次出现**：2026-11-28
+- **最近更新**：2026-11-29
+- **置信度**：0.7
+- **状态**：active
+
+> 前一种由 agent 的 skill 教它调 `aca sandbox exec`，必须另外禁止它在本机执行，key 也在本机；后一种见 [[agent-in-sandbox-remote-control]]，在沙箱里可以跳过所有审批，因为墙在外面。
+
 ## 冲突与演进
 
+- 2026-11-29：/extract-knowledge 收入 Agent 基础设施系列 09~15：新增"四种沙箱彼此不替代""自己的云沙箱两种用法"两条；AKS Pod Sandboxing 的细节归口新建的 [[kata-containers]]，ACA 归口 [[aca-sandboxes]]，终端沙箱归口 [[harness-terminal-sandbox]]，选型归口 [[aks-vs-aca-sandbox]]。
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"入站三道处理加网络策略"一条，与出站方向的排查判据成对。
 
 - 2026-11-16：完备性补抽 [[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]：新增"Kata 节点池是另一种节点镜像"一条，"容量与调试算法"一条补入调度与 cgroup 对账数据。
@@ -300,9 +324,21 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[relationship-based-access-control]] — `constrains` 沙箱能对外做什么以三方交集为准
 - [[ai-gateway]] — `uses` 出站只剩一条路，路上的判断在网关
 - [[reconciliation-loop]] — `uses` agent 网络策略由 operator 按平台登记调和生成
+- [[kata-containers]] — `part-of` 隔离原语：AKS Pod Sandboxing 的 Kata VM
+- [[aca-sandboxes]] — `part-of` 自己掌控的云上沙箱：ACA 的 microVM 与 sandbox group
+- [[harness-terminal-sandbox]] — `contrasts` 本机上的策略级终端沙箱，不是 VM
+- [[agent-in-sandbox-remote-control]] — `part-of` agent 整个住进沙箱的用法
+- [[aks-vs-aca-sandbox]] — `part-of` 隔离层在 Azure 上的选型
 
 ## 来源日记
 
+- [[Agent基础设施系列09：AKS-Pod-Sandboxing]] — AKS Pod Sandboxing 的两层开关、计算隔离边界、v1 与 v2（细节见 [[kata-containers]]）
+- [[Agent基础设施系列10：ACA-Sandboxes]] — ACA Sandboxes 全貌（见 [[aca-sandboxes]]）
+- [[Agent基础设施系列11：AKS与ACA的沙箱选型]] — Kata 与 microVM、决策树（见 [[aks-vs-aca-sandbox]]）
+- [[Agent基础设施系列12：本地coding-agent调用ACA沙箱]] — 本地 agent 把命令送进沙箱
+- [[Agent基础设施系列13：把coding-agent装进ACA沙箱]] — agent 整个住进沙箱
+- [[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]] — 经 Agents window 交互式遥控
+- [[Agent基础设施系列15：几种沙箱的区分]] — 四种沙箱与叠加规则
 - [[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]] — Kata 换的是哪一层、Kata 节点镜像、混跑单向、调度与 cgroup 的资源账
 - [[2026-11-02-周一]] — Agent 基础设施系列 02/03 成文
 - [[Agent基础设施系列02：Kubernetes上的Agent沙箱]] — 三件事拆解、Kata 规格与坑、agent-sandbox、OpenSandbox Pool 与 Credential Vault、选型、冷启动

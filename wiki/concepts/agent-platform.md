@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform"
 created: "2026-11-16"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -59,7 +59,7 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 - **来源**：[[AKS-Agent-Runtime系列00：导读]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-16
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 
@@ -69,7 +69,7 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-11-16
-- **最近更新**：2026-11-16
+- **最近更新**：2026-11-29
 - **置信度**：0.65
 - **状态**：active
 
@@ -118,6 +118,26 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 > 五个工具四类问题：Skopeo 搬运（registry 之间复制同步）、crane / regctl 操作与调试（tag、digest、manifest）、ORAS 把任意内容存成 OCI artifact、Cosign 签名与验证。认知上的转变是从"容器运行时视角"（镜像 → registry → Kubernetes，关心怎么跑）到"供应链视角"（镜像、模型、SBOM、签名都是 artifact，关心怎么管）。agent platform 里的落点：系列 07 把 skills 与 AGENTS.md 用 oras 打包推 ACR、controller 解析 digest 写进 revision、沙箱按 digest 拉（按 tag 拉会让同一 revision 的两个会话拿到不同内容）；再往前一步就是对这些 artifact 签名，在准入时验签，让"发布了哪个版本的 agent"有可验证的来源。验签一步本库尚未实践。
 
+### Claim: 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外
+
+- **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 第三方平台的 agent 只能只读同步进 Agent 365，代码级的身份与观测要接 Agent 365 SDK；网关拆成 AI Gateway、APIM、AGC 三个产品；托管运行时只在 Azure 上，策略也只在流量经过微软组件时才生效。全开源方案能搭起来，缺的是 agent 作为一等身份对象的生命周期治理和 DLP、合规这一层；混合方案让 Entra 与 Agent 365 做唯一台账和身份源，他云数据路径用 agentgateway 与 kagent。
+
+### Claim: 微软的 agent 治理只在流量经过微软组件时才生效——直连他云模型的流量 Agent 365 只看得到元数据；要纳入治理就让 agent 改调 AI Gateway 再转出去，代价是多绕一趟 Azure 区域
+
+- **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 能管的是经过 AI Gateway、APIM、Global Secure Access 或接了 SDK 的那部分；AWS 上的 agent 直接调 Bedrock，Agent 365 管不到具体请求。延迟和跨云出站流量要先评估。
+
 ## 冲突与演进
 
 - 2026-11-16：完备性补抽 [[OCI镜像工具生态]]，新增 1 条 Claim。
@@ -126,6 +146,8 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 ## 关联概念
 
+- [[agent-registry]] — `part-of` 注册与发现这一层
+- [[agent-fleet-management]] — `contrasts` platform 管造和跑、治理止于自家托管；fleet 管跨平台运营
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
 - [[foundry-agent-type-selection]] — `part-of` Foundry 上 Prompt / Hosted 的选型
 - [[agent-runtime]] — `part-of` 广义 platform 的核心；与狭义 platform 相比，runtime 在数据路径上逐请求执行，platform 管台账与合规
@@ -142,6 +164,8 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 ## 来源日记
 
+- [[Agent基础设施系列05：完整Agent方案的三条路线]] — 七层与微软栈的边界、混合与全开源方案
+- [[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]] — platform 与 fleet management 的分界、三朵云、跨云四类方案、换模型演练
 - [[OCI镜像工具生态]] — OCI Registry 作为 artifact 仓库：镜像、模型、SBOM、签名统一进供应链
 - [[Foundry-Agent三种形态对比与选型]] — Prompt / Hosted 各托管哪几层
 - [[Copilot-Studio系列03：四种Harness对比与选型]] — 选 harness 即选 runtime

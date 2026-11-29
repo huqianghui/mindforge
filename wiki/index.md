@@ -95,7 +95,13 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[agent-harness]] — Agent = Model + Harness：运行期实体，framework 搭出的成品或现成 CLI；按归谁分三类，面向模型、runtime 把它当可替换进程
 - [[agent-runtime]] — Agent 运行时：在哪跑、怎么隔离、崩了怎么续；四子层与三平面，会话、模型接入、A2A、沙箱、授权等概念的枢纽
 - [[agent-platform]] — Agent 平台：广义是整套产品（Copilot Studio / Foundry / Managed Runtime / AKS 自建），狭义是注册、身份、合规台账（Agent 365），不运行 agent
+- [[agent-registry]] — Agent 注册与发现：agentregistry 六类制品目录兼部署、开源版无认证只能藏在网关后、AKS 接通的版本锁
+- [[agent-fleet-management]] — Agent 舰队管理：platform 管造和跑、fleet 跨平台运营；分界看不看得到别家 agent、在不在请求路径上；换模型演练
+- [[workload-identity]] — 工作负载身份：SPIFFE / SVID 短期证书 + mTLS，网络层与 Entra 资源层是两套身份
 - [[agent-sandbox]] — Agent 沙箱：隔离原语 / 环境分配回收 / 出站与凭据三件事，Kata 隔离单位是 pod、凭据不进沙箱、冷启动拆开量
+- [[kata-containers]] — Kata Containers / AKS Pod Sandboxing：两层开关、只做计算隔离、v2 模板克隆固定 2GiB/2vCPU、资源按 VM 规格先占住、VMM 是 Cloud Hypervisor
+- [[aca-sandboxes]] — ACA Sandboxes：sandbox group 是信任边界（组级身份共享）、镜像/规格/快照三层模板、出站默认放开、无 SLA 无可用区、exec 延迟在网络
+- [[harness-terminal-sandbox]] — harness 终端沙箱：本机策略级不是 VM、默认不拦出站、Linux 依赖 /dev/net/tun，住进云沙箱时要关掉
 - [[agent-session-control-plane]] — Agent 会话控制面（harness 的 harness）：调用单位是会话、幂等键与落盘才 ACK、适配器驱动多种编码 CLI、Ephemeral / Durable、会话队列 + lease / fencing 多副本
 - [[credential-out-of-sandbox]] — 凭据不进沙箱：四个平台的出口注入，网关认证书不认请求头、授权通过后才取凭据、令牌只在控制面与网关之间流转
 - [[ai-gateway]] — AI 流量网关：按调用方分 agent 网关 / 模型网关 / 出站网关三套部署，和 LLM proxy 按"会话身份在哪一跳认出来"分工，token 限流在响应后结算，MCP 聚合一个目标失败拖垮整个入口
@@ -236,6 +242,10 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[enterprise-ontology]] — 企业本体论：Fabric IQ + Palantir Ontology
 - [[ontology-philosophy]] — 本体论哲学根基：从 Parmenides 到 Aristotle
 
+### 媒体生成（Media Generation）
+
+- [[video-generation-model]] — 视频生成模型：研发、后训练、推理服务、接入平台四个角色，Foundry 经 fal 的五个模型、参数与价格不线性、保住长相的差别
+
 ### 沟通与表达
 
 - [[communication]] — 沟通与表达（领域根页）：说与写两条线——听众不能回翻所以结构先行，读者会被模板腔劝退所以先像人在说话；准备顺序是先想清楚再动手
@@ -279,6 +289,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### Pipeline（顺序流程）
 
+- [[video-model-test-plan]] — 视频模型的测试方案：确认接口 → 同一 Prompt 拉齐基线 → 分项测能力 → 统一记录、端到端计时、按抽卡率折算可用片成本
 - [[ai-native-five-layer-pipeline]] — AI-Native 五层开发流水线
 - [[openclaw-five-stage-gateway]] — OpenClaw Agent 网关五阶段建设
 - [[sft-rejection-sampling-hands-on]] — SFT 拒绝采样微调实战流程（Azure GPU VM + unsloth）
@@ -292,6 +303,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### Workflow（工作流）
 
+- [[agent-in-sandbox-remote-control]] — 把 coding agent 装进沙箱、本地只遥控：固化基线 → 凭据 → 起沙箱送代码 → 发任务 → 取回收尾；脚本与 Agents window 两种遥控器
 - [[personal-knowledge-compiler-workflow]] — 日记到知识库编译流程
 - [[gsd-five-step-workflow]] — GSD 五步开发工作流
 - [[reward-design-three-inputs]] — Reward 设计三份输入与两本账分家：验收分不动、优化 reward 按信噪比设计、盲选反推权重
@@ -347,4 +359,5 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[rl-infra-framework-selection]] — Agent RL 基础设施框架选型：VERL vs Slime vs OpenRLHF vs TRL
 - [[foundry-agent-type-selection]] — Foundry Agent 选型：Prompt / Prompt + Copilot harness / Hosted 三档，Runtime 与 harness 归属主线 + 治理分层
 - [[resident-vs-session-agent-runtime]] — AKS 自建 agent runtime 的两种形态：常驻实例 vs 会话调度 vs 混合，三问决策 + 深入对比清单 + 客户场景识别
+- [[aks-vs-aca-sandbox]] — AKS Pod Sandboxing vs ACA Sandboxes：同一个 VMM，ACA 产品化最高、AKS 可控最高；五问决策树分流到 dynamic sessions / AKS / ACA
 - [[copilot-studio-harness-selection]] — Copilot Studio harness 选型：现列三种（Microsoft Copilot / Customer Conversation / Standard），按任务重量选，建后不能互转，都不能被浏览器 app 同步调用

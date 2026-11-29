@@ -1,7 +1,7 @@
 ---
 title: "Entra Agent ID（双层身份模型）"
 created: "2026-08-03"
-updated: "2026-11-16"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -37,15 +37,16 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - **最近更新**：2026-11-07
 - **置信度**：0.8
 - **状态**：active
+- **适用范围**：2026-11-29 补限定——"经 blueprint 签发的 FIC、模拟子身份"描述的是 multi-instance；single-instance 的 Agent ID 同样没有自己的凭据，但直接用 blueprint 上的凭据和共享的 client ID 一步拿 token，没有模拟这一步（系列 07 原文明确要求补此限定）。结论"无自有凭据、单租户"不变。
 - **复核**：2026-11-07 确认——依据：[Agent identities in Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-identities)
 
 > 官方定义 Blueprint 是创建 agent identity 的模板对象：① 模板（共享属性：description、app roles、认证协议设置）；② 凭据持有者（FIC 推荐 / Certificate / Client Secret 三种，Agent Identity 自身零凭据）；③ 容器（1:N 父子关系）；④ 创建入口（服务用 Blueprint 的 client ID + 凭据经 Microsoft Graph API 创建 agent identity）。基于 Microsoft Learn 官方文档核对。
 
-### Claim: Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户
+### Claim: Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户（适用范围：multi-instance 模式）
 
-- **来源**：[[Entra-Agent-ID的双层身份模型]]
+- **来源**：[[Entra-Agent-ID的双层身份模型]]、[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
 - **首次出现**：2026-08-03
-- **最近更新**：2026-11-07
+- **最近更新**：2026-11-29
 - **置信度**：0.9
 - **状态**：active
 - **复核**：2026-11-07 确认——依据：[Agent identities in Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-identities)（无自有凭据、只经 blueprint 签发的 FIC 认证、单租户；blueprint 可多租户）
@@ -56,7 +57,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 - **来源**：[[Entra-Agent-ID的双层身份模型]]、[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-08-03
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.85
 - **状态**：active
 - **复核**：2026-11-07 确认——依据：[Authenticate and acquire tokens for autonomous agents](https://learn.microsoft.com/en-us/entra/agent-id/autonomous-agent-authentication-authorization-flow)（blueprint token 带 fmi_path → agent identity token → agent user token）；2026-11-14 实测佐证（见下方"两步换令牌"Claim），0.8 → 0.85
@@ -130,7 +131,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 - **来源**：[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 
@@ -140,7 +141,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 - **来源**：[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.85
 - **状态**：active
 
@@ -150,7 +151,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 - **来源**：[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.8
 - **状态**：active
 
@@ -160,13 +161,65 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 - **来源**：[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]
 - **首次出现**：2026-11-13
-- **最近更新**：2026-11-14
+- **最近更新**：2026-11-29
 - **置信度**：0.7
 - **状态**：active
 
 > 用 Azure CLI 自带的 Graph 权限建 blueprint 与 blueprint principal（该租户已有 3 万多个 blueprint），给 blueprint 加信任 AKS 某 ServiceAccount 的联合凭据，再建一个 `ServiceIdentity` 类型的 agent identity。取令牌：blueprint 以 SA 联合令牌做 client credentials 并带 `fmi_path=<agent identity id>` 换交换令牌 T1（`sub` 是末尾为该 id 的 FMI 路径），agent identity 以 T1 作客户端断言换下游令牌，最终 `sub` / `azp` / `oid` 全是该 agent identity——与本页"完整 Token 流程三阶段"一致。agent 代表用户：用户令牌 audience 须为 blueprint（拿到，80 分钟），OBO 返回 `AADSTS65001` 未同意；下游预授权 agent identity 不行（只有服务主体、没有应用对象，写不进预授权列表），自建针对本人的委托授权被拒（guest 权限不足）。正规做法是管理员在 blueprint 上配可继承权限或对 agent identity 做管理员同意——这个审批要算进上线流程。代表用户一段未跑通，按文档推断，置信度保守。
 
+### Claim: blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本
+
+- **来源**：[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
+- **首次出现**：2026-11-26
+- **最近更新**：2026-11-29
+- **置信度**：0.7
+- **状态**：active
+
+> multi-instance 靠 blueprint principal 模拟子身份拿 token，single-instance 直接用共享的 client ID；模拟能力本身就是安全边界，能用 blueprint 凭据的代码就能以任何子身份行事。
+
+### Claim: 微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份
+
+- **来源**：[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
+- **首次出现**：2026-11-26
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 所以"Agent ID"在三个产品里对应的对象粒度不一样，比较或审计时要先看是哪个 blueprint、几个实例。
+
+### Claim: blueprint 按信任边界拆，换版本、加工具都不换；身份、用户委托、业务审批是三层，不能混
+
+- **来源**：[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
+- **首次出现**：2026-11-26
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 前两层是 application-only 与委托（OBO），第三层的业务审批要自己做；自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界。
+
+### Claim: Agent 365 SDK 不绑定 Copilot Studio，跑在 AWS、用 LangGraph 写的 agent 也能接——但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则被静默丢弃、请求照样返回 200
+
+- **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 它不构建 agent，只给已存在的 agent 加身份、受治理的 Work IQ 工具和通知；trace 的根上必须有合法的 invoke_agent span，否则只能在 Defender 高级搜索里查到；Work IQ 工具要 M365 Copilot 许可且只支持 OBO，S2S agent 用不了；通知要给 agent 分配用户账号，目前只在 Frontier 预览。
+
+### Claim: 开源有 agent 身份的积木，缺的是"agent 作为目录一等对象"的生命周期治理——能回答这个 agent 是谁、替谁做事，回答不了谁对它负责、何时退役、风险多高
+
+- **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
+- **首次出现**：2026-11-25
+- **最近更新**：2026-11-29
+- **置信度**：0.6
+- **状态**：active
+
+> 积木：SPIFFE/SPIRE 给工作负载短期可证明身份，Keycloak 把 agent 当 OAuth client 并支持令牌交换，agentgateway 支持 RFC 8693、RFC 7523 与 Cross App Access；缺的是 blueprint 派生多个 agent identity 的父子关系、owner 与 sponsor 的问责链、按风险触发的 Conditional Access。标准层面 IETF WIMSE 附近的草案到 2026 年 9 月前后才开始被采纳。
+
 ## 冲突与演进
+
+- 2026-11-29：/extract-knowledge 收入系列 05、07——新增实例模式两维度、微软产品用法、三层不混、Agent 365 SDK 前提、开源身份积木五条；第 2 条 Claim（无自有凭据、FIC-only）补"适用于 multi-instance"的范围，不改结论。
 
 - 2026-11-24：/revalidate 写回 11-22 loop-revalidate 提议（用户裁决）："实测偏差"一条修订为"文档已跟上实测"，同页"publish 建专属对"的创建时序一并改为现行结论，旧时序保留作历史；摘要补一句。
 
@@ -187,6 +240,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 ## 来源日记
 
+- [[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]] — blueprint 两维度、实例模式、微软产品用法、三层不混、自建 fleet
 - [[2026-08-03-周一]] — 阅读 Foundry Agent Service 文档中 "Blueprint authentication" 一句引发的双层模型梳理，经 ChatGPT 讨论 + Microsoft Learn 官方文档核对成文
 - [[Agent基础设施系列03：kagent与Agent-Substrate]] — Substrate 的 per-actor SPIFFE 身份与环境变量冻结坑（2026-11-02）
 - [[2026-11-13-周五]] / [[AKS-Agent-Runtime系列09：Agent以谁的身份行事]] — OBO / app-only / Agent ID 在 AKS 上的实测

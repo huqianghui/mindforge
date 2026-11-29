@@ -1,7 +1,7 @@
 ---
 title: "Agent Harness"
 created: "2026-11-16"
-updated: "2026-11-24"
+updated: "2026-11-29"
 tags:
   - wiki
   - concept
@@ -165,6 +165,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[meta-harness]] — `extends` harness 优化被自动化为搜索问题
 - [[agent-infra-three-layers]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
 - [[agent-platform]] — `contrasts` 调用方不应关心 agent 背后是哪个 harness
+- [[harness-terminal-sandbox]] — `part-of` harness 自带的终端沙箱：本机上的策略级执行约束
 
 ## 来源日记
 
