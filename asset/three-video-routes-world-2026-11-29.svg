@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#047857"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#fbfaf7"/>
+  <text x="40" y="52" font-size="30" font-weight="600" fill="#1f2937">画面里的“世界”放在哪里</text>
+  <text x="40" y="84" font-size="16" fill="#64748b">同样是出一段视频，三种方式把场景状态放在不同的地方，脾气也就不同</text>
+
+  <g font-size="17" fill="#2563eb" font-weight="600">
+    <text x="40" y="132">擅长画什么</text>
+    <text x="300" y="132">agent 改什么</text>
+    <text x="640" y="132">世界放在哪里</text>
+    <text x="1010" y="132">谁输出像素</text>
+    <text x="1290" y="132">结果的脾气</text>
+  </g>
+  <line x1="40" y1="146" x2="1560" y2="146" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Row 1 Remotion -->
+  <g>
+    <text x="40" y="200" font-size="28" font-weight="700" fill="#047857">Remotion</text>
+    <text x="40" y="236" font-size="17" fill="#64748b">线条 · 文字</text>
+    <text x="40" y="262" font-size="17" fill="#64748b">数据 · 地图</text>
+    <rect x="300" y="170" width="250" height="110" rx="14" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <text x="320" y="216" font-size="19" fill="#1f2937">改代码</text>
+    <text x="320" y="246" font-size="16" fill="#374151">React 组件与 props</text>
+    <line x1="556" y1="225" x2="632" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#ag)"/>
+    <rect x="640" y="160" width="320" height="130" rx="10" fill="#1e293b"/>
+    <text x="660" y="196" font-size="16" fill="#93c5fd" font-family="Menlo, monospace">const f = useCurrentFrame();</text>
+    <text x="660" y="226" font-size="16" fill="#4ade80" font-family="Menlo, monospace">p = f / fps / duration;</text>
+    <text x="660" y="262" font-size="15" fill="#94a3b8">// 每一帧只由帧号和输入决定</text>
+    <text x="640" y="316" font-size="15" fill="#64748b">世界写在代码和时间线里</text>
+    <line x1="966" y1="225" x2="1002" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#ag)"/>
+    <rect x="1010" y="170" width="230" height="110" rx="14" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <text x="1030" y="216" font-size="19" fill="#1f2937">浏览器</text>
+    <text x="1030" y="246" font-size="16" fill="#374151">按帧号逐帧截图</text>
+    <line x1="1246" y1="225" x2="1282" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#ag)"/>
+    <text x="1290" y="196" font-size="17" fill="#1f2937">同样输入，同样的帧</text>
+    <text x="1290" y="226" font-size="17" fill="#1f2937">航线按经纬度算，字一字不差</text>
+    <text x="1290" y="256" font-size="17" fill="#64748b">物理对不对，全看代码</text>
+  </g>
+  <line x1="40" y1="345" x2="1560" y2="345" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <!-- Row 2 Blender -->
+  <g>
+    <text x="40" y="420" font-size="28" font-weight="700" fill="#b45309">Blender</text>
+    <text x="40" y="456" font-size="17" fill="#64748b">结构 · 机械</text>
+    <text x="40" y="482" font-size="17" fill="#64748b">多机位 · 物理过程</text>
+    <rect x="300" y="390" width="250" height="110" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="320" y="436" font-size="19" fill="#1f2937">用 Python 脚本</text>
+    <text x="320" y="466" font-size="16" fill="#374151">建模、绑骨骼、打关键帧</text>
+    <line x1="556" y1="445" x2="632" y2="445" stroke="#b45309" stroke-width="2.5" marker-end="url(#ab)"/>
+    <g font-size="16" fill="#1f2937">
+      <rect x="640" y="372" width="280" height="30" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="656" y="393">网格 · 材质</text>
+      <rect x="652" y="406" width="280" height="30" rx="5" fill="#fde68a" stroke="#b45309"/><text x="668" y="427">骨骼 · 关键帧</text>
+      <rect x="664" y="440" width="280" height="30" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="680" y="461">相机 · 灯光</text>
+      <rect x="676" y="474" width="280" height="30" rx="5" fill="#fde68a" stroke="#b45309"/><text x="692" y="495">物理约束（可选）</text>
+    </g>
+    <text x="640" y="536" font-size="15" fill="#64748b">世界是 .blend 里一个真实存在的 3D 场景</text>
+    <line x1="962" y1="445" x2="1002" y2="445" stroke="#b45309" stroke-width="2.5" marker-end="url(#ab)"/>
+    <rect x="1010" y="390" width="230" height="110" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="1030" y="436" font-size="19" fill="#1f2937">EEVEE / Cycles</text>
+    <text x="1030" y="466" font-size="16" fill="#374151">渲染器逐帧计算光照</text>
+    <line x1="1246" y1="445" x2="1282" y2="445" stroke="#b45309" stroke-width="2.5" marker-end="url(#ab)"/>
+    <text x="1290" y="416" font-size="17" fill="#1f2937">换机位，几何不变</text>
+    <text x="1290" y="446" font-size="17" fill="#1f2937">尺寸、结构可以量</text>
+    <text x="1290" y="476" font-size="17" fill="#64748b">人物写实靠资产，否则像积木</text>
+  </g>
+  <line x1="40" y1="570" x2="1560" y2="570" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <!-- Row 3 Video model -->
+  <g>
+    <text x="40" y="645" font-size="28" font-weight="700" fill="#6d28d9">视频模型</text>
+    <text x="40" y="681" font-size="17" fill="#64748b">真人 · 表情</text>
+    <text x="40" y="707" font-size="17" fill="#64748b">自然 · 氛围</text>
+    <rect x="300" y="615" width="250" height="110" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="320" y="661" font-size="19" fill="#1f2937">写 Prompt</text>
+    <text x="320" y="691" font-size="16" fill="#374151">给首帧、参考图、参考音频</text>
+    <line x1="556" y1="670" x2="632" y2="670" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#av)"/>
+    <ellipse cx="730" cy="660" rx="95" ry="52" fill="none" stroke="#6d28d9" stroke-width="3"/>
+    <ellipse cx="850" cy="650" rx="105" ry="58" fill="none" stroke="#6d28d9" stroke-width="3"/>
+    <ellipse cx="800" cy="700" rx="115" ry="44" fill="none" stroke="#6d28d9" stroke-width="3"/>
+    <ellipse cx="730" cy="660" rx="95" ry="52" fill="#ede9fe"/>
+    <ellipse cx="850" cy="650" rx="105" ry="58" fill="#ede9fe"/>
+    <ellipse cx="800" cy="700" rx="115" ry="44" fill="#ede9fe"/>
+    <text x="800" y="664" font-size="19" fill="#4c1d95" text-anchor="middle">模型权重里的</text>
+    <text x="800" y="692" font-size="19" fill="#4c1d95" text-anchor="middle">统计规律</text>
+    <text x="640" y="776" font-size="15" fill="#64748b">没有显式的场景状态，物理是从视频里学来的</text>
+    <line x1="962" y1="670" x2="1002" y2="670" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#av)"/>
+    <rect x="1010" y="615" width="230" height="110" rx="14" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="1030" y="661" font-size="19" fill="#1f2937">模型本身</text>
+    <text x="1030" y="691" font-size="16" fill="#374151">一次生成整段像素</text>
+    <line x1="1246" y1="670" x2="1282" y2="670" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#av)"/>
+    <text x="1290" y="641" font-size="17" fill="#1f2937">真人、光影、雨水最逼真</text>
+    <text x="1290" y="671" font-size="17" fill="#1f2937">长相、终点、动作会漂</text>
+    <text x="1290" y="701" font-size="17" fill="#64748b">同一 Prompt 每次都不一样</text>
+  </g>
+
+  <line x1="40" y1="812" x2="1560" y2="812" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="850" font-size="17" fill="#374151">越往上越确定、越可编辑；越往下越逼真、越开放。前两条出的是按帧排好的图像序列，视频模型直接给成片，要混用就都放进同一条时间线里剪。</text>
+</svg>
