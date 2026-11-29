@@ -96,6 +96,7 @@ Core rules that apply everywhere:
 
 - **觉察记录**（mindful-awareness）：写进**当日日记**末尾的 `## 觉察记录` 小节，没有就在 `## 其他事项：` 之前新建；每次一行，格式按 skill 约定。每周回看读最近 7 天日记的这一小节。
 - **深度思考记录**（deep-thinking）：每个问题一篇，写到 `personal-journal/思考/YYYY-MM-DD-主题.md`（目录不存在就建）；完成后在当日日记"每周深度思考"任务下加 `✅ [[文件名]]` 回绑。到期回看、月度回看都读这个目录。
+- **训练记录与本周指导**：训练记录写 `personal-journal/思考/训练/YYYY-MM.md`；本周指导写 `personal-journal/思考/指导/YYYY-MM-DD.md`，由 `.claude/commands/thinking-guide.md` 每周六 13:03 经 `run-loop.sh` 生成，15:00 运动提醒（`~/.local/bin/fitness-remind.sh` 调 `thinking-remind.sh --weekly`）顺带推送摘要；周日本周还没有思考记录时再推一次。
 - 两类记录都是私人内容：不提交、不提取到 wiki。
 
 ## Tools
