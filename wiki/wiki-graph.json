@@ -550,12 +550,12 @@
           "statement": "Voice Agent 本质也是一种 UI——interrupt/partial transcript/barge-in 可放进 AG-UI Event Flow",
           "source": "AG-UI协议解析",
           "first_seen": "2026-07-30",
-          "last_updated": "2026-09-12",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "Foundry 文档把 AG-UI 与 voice、webhook 并列为 \"custom protocols\"，因为它们都是 Agent 对外交互方式而非内部推理机制。Voice UI 需要的事件（interrupt、partial transcript、speaking started/stopped、barge-in）与 AG-UI 的事件流模型同构。Hosted Agent 输出 AG-UI Event 后，React/Blazor/移动端/Voice UI 可复用同一条事件流——Microsoft Agent Framework 已宣布支持 AG-UI。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "产品与服务",
+          "review": "2026-11-29 确认——依据：[What is Microsoft Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) 仍把 hosted agent 适用场景写成\"custom protocols (webhooks, voice, AG-UI)\"；[Hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) 协议表把 AG-UI 归入 Invocations（raw SSE），实时语音归入 Invocations（WebSocket）——两者同属 Invocations、传输不同，复用的是事件模型而非同一条连接；[Agent Framework AG-UI 入门](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/getting-started) 确认 MAF 支持 AG-UI"
         },
         {
           "statement": "第四块拼图是 A2UI——A2UI 描述\"画什么\"，AG-UI 处理\"怎么交互\"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A",
@@ -734,10 +734,10 @@
           "first_seen": "2026-07-30",
           "last_updated": "2026-09-12",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "OpenForge 论文（arXiv:2607.21557）把 harness 正式定义为 orchestration scaffold——组织 prompt、管理工具调用、维护交互状态的编排脚手架，并把 Agent 拆成 Model + Harness + Environment 三元：Model 决策、Harness 编排、Environment 提供可执行世界（文件系统、shell、网络）。相比\"模型之外的一切\"（LangChain）与\"信息管道代码\"（Meta-Harness），三元结构额外切出 Environment 一层——同一 harness 挂不同 environment（有网/断网容器、真实/沙箱文件系统）行为语义不同，这层区分在托管平台选型时是实打实的约束（如 Responses API shell tool 的 `container_auto` 默认断网）。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "理论（长效）",
+          "review": "2026-11-29 确认——依据：[OpenForge RL（arXiv 2607.21557）HTML 全文](https://arxiv.org/html/2607.21557) 引言原文\"inference harnesses: orchestration scaffolds such as Claude Code, Codex, and OpenClaw that manage multi-turn interaction, tool use, and context\"，全文以\"any harness in any environment\"把 harness 与 environment 作为两条独立轴（三元结构为本条对其框架的归纳，非论文逐字定义）；[OpenAI Shell 工具文档](https://developers.openai.com/api/docs/guides/tools-shell)\"Hosted containers don't have outbound network access by default\"——container_auto 例证仍成立"
         },
         {
           "statement": "Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是\"造 harness 的工具包\"",
@@ -4007,7 +4007,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.82,
+      "avg_confidence": 0.85,
       "claims": [
         {
           "statement": "Codex Desktop 是三元组合的 runtime distribution——三版本号互相独立，排查一律问包内二进制",
@@ -4035,12 +4035,12 @@
           "statement": "gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐",
           "source": "Codex-Desktop系列04：Computer-Use藏身之处",
           "first_seen": "2026-09-06",
-          "last_updated": "2026-09-06",
-          "confidence": 0.75,
-          "status": "stale",
+          "last_updated": "2026-11-29",
+          "confidence": 0.85,
+          "status": "active",
           "evidence": "从最强模型条目的字段配置能读出能力投资方向：gpt-6-astra 的 ModelInfo 自带 computer/browser use 的**全套治理内容**——`confirmation_policies` 四级确认政策全文、guardian 的 `node_repl_policy.md` 专管 \"computer and browser use via node_repl or cua_repl\"；运行时侧，`cua_repl`（cua = Computer Use Agent）是与 node_repl 同一 bundled Node.js 24 运行时的 Computer Use 变体（App bundle 内 `cua_node/` 目录），`tool_mode: code_mode_only` 下桌面/浏览器操作与其他工具一样走 JS 编排、收进单一治理入口。结合分发链事实（payload 只随 Apple Silicon 的第一方 App 分发、standalone CLI 与 Intel 构建都不带），可见 **Computer Use 能力栈是围绕\"最新模型档 × 第一方 App 形态\"优先配齐的**：老模型（mini，`direct`）与 CLI 发行版都不在第一梯队。这与 ChatGPT Work 把 Codex harness 泛化为\"通用工作 harness\"的产品方向互为表里——通用工作任务需要操作 GUI，Computer Use 就是最新模型档的发力点。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：查到的 gpt-6-astra 仅有第三方博客（laozhang.ai），无官方证据，不能判定"
+          "review": "2026-11-29 确认——依据：openai/codex main（8b2a4a4）[`models-manager/models.json`](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) gpt-6-astra 条目 `confirmation_policies` 含 browser_use / computer_use 两份全文、`guardian_v2.classifier_instructions` 专判\"computer and browser activity\"（官方源码作为新的独立来源，置信度 +0.1；11-07 只有第三方博客）；本机 ChatGPT.app 26.1120.50957 `Resources/cua_node/` 内置 `node_repl` 与 `@oai/sky`，unified-computer-use 插件的 MCP server 名为 `cua_repl`，standalone codex-cli 0.154.0 安装目录只有 codex 与 codex-code-mode-host 两个二进制。补充边界：当前带这套治理内容的已是整个 GPT-6 档（6-sol / 6-luna / 6.1 / 6.2），gpt-5.6-sol / terra 与 gpt-5.5 不带——\"最新模型档\"现应读作 GPT-6 一代"
         },
         {
           "statement": "provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单\"选中即回退\"的根因",
@@ -7153,32 +7153,32 @@
           "first_seen": "2026-09-07",
           "last_updated": "2026-09-12",
           "confidence": 0.7,
-          "status": "stale",
+          "status": "active",
           "evidence": "评估侧输出（验证报告）本身也有纪律，Blender 实战给出三个可复用样本：① 音频脚本保留了 `atempo` 变速分支，但本次所有片段实际压缩率都是 1.0——**\"代码有能力执行\"与\"本次确实执行了\"要分开陈述**；② 验证报告的 `bow_angle_degrees = 41.7` 测的是头部骨骼相对竖直方向的倾角，不能当成髋关节鞠躬角度写进结论——**数字要和它的测量对象绑定**；③ MCP 安装验证中\"协议握手成功 + 工具枚举成功 + 后台场景读取成功\"加起来仍不等于\"端到端可用\"——**每个\"已完成\"绑定它的验证范围**。这三条是分离原则在评估侧的输出规范：评估环节的价值不只在\"做了验证\"，还在验证结论的陈述精度——范围不明的\"已验证\"和对象错绑的数字，会让评估信号在下游被放大成错误结论。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "理论（长效）",
+          "review": "2026-11-29 确认——依据：方法论类，库内无反向修订：[[Blender系列04：人物面试动画实战]]、[[Blender系列02：操作入口与官方MCP安装]] 自 09-12 后只有 10-14 改名；后续文章沿用同一纪律（[[Voice-Live系列12：数字人弱网表现]] 参数表逐项标\"已验（日期）/待测\"）"
         },
         {
           "statement": "缓存 benchmark 测量纪律——只认 usage、失败不算 miss、缺失不补 0、\"机制预期 vs 真异常\"两层剥离（缓存域续证）",
           "source": "Prompt-Cache系列03：Luna图文缓存实测",
           "first_seen": "2026-09-13",
-          "last_updated": "2026-09-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "1,899 次请求 benchmark 的可信度来自贯穿全程的测量纪律，是\"验证陈述纪律\"Claim 的缓存域实例：**只认 usage 不认延迟**（已命中的请求也可能耗时偏长，响应快慢不能作为命中依据）；**失败不算 miss**（HTTP 超时/500/503 单独分类，不进命中率分母）；**字段缺失记\"未返回\"不补 0**（Chat 未返回 cache write 字段 ≠ 写入为 0）；**图片 token 用\"去图校准\"差值测**（API 不单独返回 image_tokens，Δ = 带图 input − 去图校准 input ≈ 922~923）；**负对照刻意保留**（explicit 模式不标 marker 的组合按机制就不该命中，用来验证机制而非凑命中率）。异常定性的措辞纪律同样是评估侧输出规范：\"按官方机制修复后仍不命中\"才叫异常（先剥离机制预期层——隐式断点在图片之后导致的零命中是 Gotcha #1 预期行为），且限定\"本资源持续复现、疑似实现或部署差异、待厂商确认\"；n=2 的 128N 旁证明确标注\"纯推测，撑不起结论\"。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "实测经验",
+          "review": "2026-11-29 确认——依据：[[Prompt-Cache系列03：Luna图文缓存实测]] 自 09-16 后只有 10-14 改名；[[prefix-caching]] 2026-11-24 复核后的现行 Claim 仍以\"隐式断点在图片之后的零命中是机制预期（Gotcha #1）\"与\"Chat API 图文异常\"为准，与本条的两层剥离口径一致"
         },
         {
           "statement": "延迟排查的分解测量方法学——确定性常数与随机变量分开对账；测量口径受架构限制时构造对照组（延迟域续证）",
           "source": "Voice-Live系列03：数字人出场延迟优化",
           "first_seen": "2026-09-14",
-          "last_updated": "2026-09-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "延迟优化的评估侧四条纪律：① **先实测分解再定位，不猜**——\"数字人慢\"候选嫌疑五六个，console 计时器一跑，8/16 秒落在 ICE 段一目了然；② **确定性常数与随机变量分开对账**——修复消灭的是确定性常数（8s 兜底每次打满、方差为零），其余各段是随机变量，单次总量对比会把确定性收益和采样噪声混在一起（总量只降 4.73s ≠ 修复只值这么多；按典型值折算期望差恰是 ~7.6s）——**分段数字才是修复效果的干净证据**；③ **多轮实测把典型值从单样本变统计事实**——n=11 Playwright 自动化把首帧从单次样本 3.5s 修正为中位 2.4s，还暴露了单次测量永远看不到的长尾异常（session.updated 17s），\"主信号缺席 + 超时告警\"与\"兜底被打满即主信号失效、值得报警\"同源；④ **测量口径受架构限制时构造对照组**——avatar 模式下回复音频只走 WebRTC 轨、WS 上没有 `response.audio.delta`，「语音返回」只能在同区域同配置的无 avatar 直连对照组测到。与缓存域纪律（上一条）同族：评估的第一步是把\"机制上必然如此\"与\"真正待解释的变量\"分开。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "实测经验",
+          "review": "2026-11-29 确认——依据：[[Voice-Live系列03：数字人出场延迟优化]] 10-01 补测沿用同一方法（浏览器 getStats audioLevel 跨底噪判开口、分段中位）；\"avatar 模式 WS 上没有 response.audio.delta\"获后续实测续证：[[Voice-Live系列12：数字人弱网表现]] 10-14 验证 `output_protocol` 改 websocket 后下行为 `response.video.delta`（音视频同一路分片 MP4），仍无单独的 `response.audio.delta`，[[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] 同口径"
         },
         {
           "statement": "验证陈述纪律家族的表征域/合成数据域/自我改进域三实例——潜空间验证五步法（探针要弱）、生成与判官分立、\"改了之后敢不敢信\"",
@@ -7923,12 +7923,12 @@
           "statement": "可移植性有两个维度——文本可发现性 ≠ runtime 可执行性",
           "source": "Computer-Use与Browser-Use系列六：Codex-CLI与App的分界",
           "first_seen": "2026-08-29",
-          "last_updated": "2026-08-30",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "Codex CLI 与 App 共享插件目录，Skill 文件跨宿主 100% 可发现；但 bundled Computer Use Skill 依赖的 `node_repl + @oai/sky` runtime 只在 App 注入——**同一份 Skill 在 App 是完整能力、在 CLI 是一纸空文**。这给\"离模型越近越可移植\"补了精确化限定：可移植的是 skill 的**指令层**（markdown 说明书）；skill 若依赖特定执行接口（runtime tool、脚本解释器），该依赖层的可移植性立即跌至 hook 级别。与 [[skill-runtime]] 的 scripts 断层同构：规范只管包格式，不管执行环境。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：Codex CLI/App 的 node_repl 注入差异本轮未查（Tavily 限流 429）"
+          "review": "2026-11-29 确认——依据：本机实查——ChatGPT.app 26.1120.50957 `Contents/Resources/cua_node/bin/node_repl` 与 `cua_node/lib/node_modules/@oai/{sky,cua,cua-repl,browser-desktop}` 只随 App 分发，`plugins/openai-bundled/plugins/` 含 computer-use 与 unified-computer-use；Homebrew 安装的 standalone codex-cli 0.154.0（`/opt/homebrew/Caskroom/codex/0.154.0/bin/`）只有 `codex` 与 `codex-code-mode-host`，无 node_repl / @oai/sky——\"文本可发现 ≠ runtime 可执行\"仍成立"
         },
         {
           "statement": "纯文本资产的维护成本低一个量级——收敛到 skill 后测试从\"跑代码\"变成\"eval campaign\"",
@@ -9041,12 +9041,12 @@
           "statement": "MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面",
           "source": "Blender系列02：操作入口与官方MCP安装",
           "first_seen": "2026-09-07",
-          "last_updated": "2026-09-12",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "Blender 官方 MCP 安装实录给\"MCP=连接层\"的角色定位提供了 DCC 域强实证。**\"MCP 比 Computer Use 高效\"这个说法成立，但效率来自它背后能直接调用的 Blender API**（一次提交批量操作、读取对象数据、接收错误信息——纯界面操作做不到），MCP 本身只是连接协议；接入 MCP 也不会缩短渲染或模拟时间（那由应用设置与硬件决定）。MCP 的真实增量是把 API 路径接到\"正在打开的场景\"上——保留选中对象和编辑状态的对话式连续修改，这是一次性后台脚本给不了的。配套厘清两个常混层面：**\"本地进程\"说的是运行方式、\"npm 包\"说的是分发与安装方式**——npm 装的 MCP Server 启动后通常也是本地进程；MCP 只规定客户端与服务端如何通信，不规定实现语言与包仓库（官方 Blender MCP 是 Python 项目 + uv 启动）。且一条链路可以是两段不同通信：Codex↔MCP Server 走 MCP/STDIO，MCP Server↔Blender Add-on 走本机 TCP（端口 9876 是扩展桥接端口，不是供客户端填写的 HTTP MCP 地址）。与\"同产品内解耦协议\"Claim 同族——都是把 MCP 从\"能力来源\"还原为\"连接协议\"的角色澄清。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "产品与服务",
+          "review": "2026-11-29 确认——依据：Blender 官方仓库 [lab/blender_mcp](https://projects.blender.org/lab/blender_mcp) README：\"MCP Client ⇐ MCP/stdio ⇒ blender-mcp ⇐ TCP socket ⇒ Blender Add-on\"，MCP Server 是 `mcp/blmcp/` 下的 Python 包、入口 `blender-mcp`，add-on 偏好面板配置 host / port——\"MCP 只是连接、两段不同通信、运行方式与分发方式分开\"均成立"
         }
       ]
     },
@@ -9419,12 +9419,12 @@
           "statement": "Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层",
           "source": "Codex-Desktop系列05：模型条目里的Harness",
           "first_seen": "2026-09-05",
-          "last_updated": "2026-09-12",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "`gpt-6-astra` 的 catalog 条目九层解剖：真正属于 Model 的只有能力层（context window、modalities、reasoning levels）；完整系统提示词、工具形态（`shell_type`/`tool_mode`/`apply_patch_tool_type`）、治理四件套（auto_review / guardian_v2 / confirmation_policies / collaboration_modes）、多 agent 编排协议（root/subagent 角色 prompt）、上下文管理机制 prompt（truncation/auto-compact）、持久模式规范、商业分发矩阵（22 个 plan）全部是 harness 行为，全部随模型条目分发。推论三条：① Codex\"每个模型自带一套 harness 切片\"vs Claude Code\"一套全局 harness 配多个模型\"，是第一方绑定在数据结构层的两种架构哲学；② schema serde 严格校验的本质是**拒绝启动行为未定义的 agent**——条目是行为定义不是元数据，缺字段等于某层行为未定义；③ Ultra 不是更深的推理档，也不是委派开关——选 Ultra 时实际推理档回退到 `multi_agent_reasoning_effort`（client.rs:188-200，astra 配 `xhigh`），且仅当模型 `multi_agent_version=V2` 时才把委派策略从 ExplicitRequestOnly 切到 Proactive（multi_agents.rs `effective_multi_agent_mode()` 首行判 V2）——**委派能力的开关是 `multi_agent_version`，Ultra 是 V2 之下的 effort 回退 + 策略切换器**。关于 `shell_type`：`shell_command`/`local`/`default` 是 `UnifiedExec` 的 serde alias、运行时行为已归一化（源码事实）——co-design 的证据不是\"两个模型用两种 shell 工具\"；但两点证据边界要守住：mini `shell_command` 的例证出自本机 Azure catalog 快照，官方 rust-v0.153.1 models.json 中 mini 已是 `unified_exec`（快照取值来源待考）；\"字段值差异记录各模型当年训练的工具形态、alias 是咬合史化石\"是**推测**，无源码注释或文档直接证实。这也回答了\"为什么第三方模型接进第一方 harness 总差口气\"：接上的只是推理端点，接不上的是九层里剩下的八层。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "产品与服务",
+          "review": "2026-11-29 确认——依据：openai/codex main（8b2a4a4）[`codex-rs/models-manager/models.json`](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) 中 gpt-6-astra 仍是 `multi_agent_version: v2`、`multi_agent_reasoning_effort: xhigh`、`tool_mode: code_mode_only`，`model_messages` 仍带 collaboration_modes / auto_review / multi_agent / guardian_v2 / confirmation_policies 等 harness 层；[`core/src/session/multi_agents.rs`](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/multi_agents.rs) `effective_multi_agent_mode()` 首行仍判 V2、Ultra 时取 Proactive；Ultra 的 effort 回退现位于 [`protocol/src/openai_models/reasoning_effort.rs`](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/openai_models/reasoning_effort.rs) `resolve_reasoning_effort()`（原 client.rs:188-200 已迁移，逻辑不变）；当前 models.json 所有条目 shell_type 均为 `shell_command`，与\"alias 已归一化\"一致"
         },
         {
           "statement": "工具调用形态是一条 Direct → CodeMode → CodeModeOnly 光谱——能力做成「更多的工具」vs 做成「一种语言」",
@@ -12697,7 +12697,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.78,
+      "avg_confidence": 0.8,
       "claims": [
         {
           "statement": "十命令四阶段——SDD 方法论被编译成命令序列",
@@ -12714,12 +12714,12 @@
           "statement": "checklist 是\"Unit tests for English\"",
           "source": "Spec-Kit系列01：整体认识",
           "first_seen": "2026-07-20",
-          "last_updated": "2026-07-21",
-          "confidence": 0.8,
-          "status": "stale",
+          "last_updated": "2026-11-29",
+          "confidence": 0.9,
+          "status": "active",
           "evidence": "checklist 命令为规格文本生成检查清单——官方定位是\"给英文写单元测试\"：规格是用自然语言写的程序，checklist 验证其完整性/一致性/无歧义。analyze 验证文档间一致性，converge 验证代码与文档收敛，三者构成文本层的测试金字塔。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：README 本轮抓取未含 checklist「Unit tests for English」措辞，需再查官方 spec-driven.md"
+          "review": "2026-11-29 确认——依据：github/spec-kit main（v1.4.5）[`templates/commands/checklist.md`](https://github.com/github/spec-kit/blob/main/templates/commands/checklist.md) 小节标题 `Checklist Purpose: \"Unit Tests for English\"` 与正文\"If your spec is code written in English, the checklist is its unit test suite\"（官方模板，置信度 +0.1）"
         },
         {
           "statement": "Constitution 是 Workflow 层项目记忆，与 System Prompt 层是层级错配关系",
@@ -12856,12 +12856,12 @@
           "statement": "音量包络驱动是\"简化口型同步\"与\"精细口型同步\"的分界——只认音量不认发音",
           "source": "Blender系列04：人物面试动画实战",
           "first_seen": "2026-09-07",
-          "last_updated": "2026-09-12",
+          "last_updated": "2026-11-29",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "简化口型同步的可复用实现：对每句音频按 60 Hz 计算音量包络（48 kHz 采样、每窗 800 采样求 RMS），用**第 88 百分位做自适应参考值**（不同声音音量不同，不能用固定阈值），减底噪门限归一到 0–1，再做 `**0.75` 幂次压缩（让小音量也有可见开口）；渲染端在每个视频帧对 60 Hz 包络线性插值驱动嘴部形态键（60 Hz → 24 fps）。效果与局限都清晰：说话张合、停顿回落、各角色各随自己的台词——但**只认音量不认发音**，\"b/p/m\"的闭唇、\"哦\"的圆唇它都不知道，强音不一定张大嘴。这就是分界线：精细口型必须走 viseme/面部系数路线（与最终音频对齐的时间轴数据），且渲染端要有对应控制面——只有三个形态键的角色接 55 项 BlendShapes 不叫精细同步。工程验收口径：24 fps 一帧约 41.7 毫秒，先把关键闭唇与可听辅音的偏移控制在 1–2 帧内（这是验收目标，不是人类感知阈值，也不是 API 精度保证）。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "实测经验",
+          "review": "2026-11-29 确认——依据：[[Blender系列04：人物面试动画实战]] 自 09-12 后只有 10-14 改名、内容无修订；精细口型一侧依赖的 Azure 数据仍成立：[Get facial position with viseme](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis-viseme)\"Each frame (in 60 FPS) contains an array of 55 facial positions\"，[语言支持表](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts) zh-CN 支持 Viseme ID + Blend shapes"
         },
         {
           "statement": "检测器与策略开关的分离在 Voice Live schema 中显式化——\"Semantic VAD 是 Turn-Taking Policy 接口壳\"的生产级续证",
@@ -13267,12 +13267,12 @@
           "statement": "对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟",
           "source": "Voice-Live系列03：数字人出场延迟优化",
           "first_seen": "2026-09-15",
-          "last_updated": "2026-09-16",
+          "last_updated": "2026-11-29",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "Azure Voice Live 生产实测把\"说完话→听到回复\"切成分段中位：**semantic VAD 判停 ~0.86s + 转写终稿 ~0.2s + LLM 首 token ~0.2s + TTS 首块音频 ~0.2s ≈ 1.5s**（直连对照 1.39~1.59s）。最大单项是 VAD 的静音判定窗——它**不是技术延迟而是话轮决策参数**：可调收紧换响应速度，代价是把用户停顿误判为\"说完\"的风险上升。这正是\"Turn-Taking≠端点检测\"的生产实证：对话节奏的第一杠杆在话轮判停策略层，不在 STT/LLM/TTS 管线层——文本轮（跳过 VAD+STT）首文本 0.51s/首音频 0.63s 是管线净成本下界，语音轮与文本轮的差值几乎全部是话轮判停+转写成本。多轮稳定性：同 session 轮 1/2/3 各阶段中位几乎重合（上下文增长不影响首 token）、两组 24 个语音轮零失败方差极小——话轮管线本身相当稳定，与出场链路的长尾异常形成对照。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "实测经验",
+          "review": "2026-11-29 确认——依据：[[Voice-Live系列03：数字人出场延迟优化]] 10-01 补测逐轮三轮首音频 1071/1069/1067 ms 不退化，与本条\"多轮稳定\"一致、分段数字未被后续文章推翻；产品侧 [Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview) 仍提供 semantic VAD 与 end-of-utterance 判停配置，判停窗仍是可调参数"
         },
         {
           "statement": "全双工/半双工的两层判定——半双工卡在模型/对话层的轮次状态机，而非传输层",
@@ -15771,7 +15771,7 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 7,
-      "avg_confidence": 0.74,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "statement": "端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优",
@@ -15799,12 +15799,12 @@
           "statement": "模型配置的真分水岭是 region 可用性而非模型类型——\"两类都支持\"获部署实测直接续证",
           "source": "Voice-Live系列03：数字人出场延迟优化",
           "first_seen": "2026-09-14",
-          "last_updated": "2026-09-16",
-          "confidence": 0.8,
-          "status": "stale",
+          "last_updated": "2026-11-29",
+          "confidence": 0.9,
+          "status": "active",
           "evidence": "生产对照测试发现并修复的配置坑直接续证上一条 Claim：Voice Live 对模型类型没有\"只能语音专用模型\"的限制——原生 Realtime 与级联（gpt-5.4-mini 这类文本模型 + Azure STT/TTS）**两类都支持**，级联 vs 端到端确实已降级为配置项。真正的部署分水岭是**同一模型在不同 region 对 Voice Live 的可用性**：配了当前 region 不可用的模型，症状是\"永远停在 text、控制台报 Model X is not supported in this region\"（本次即 gpt-5.4-mini 在该 region 不可用，换该 region 可用的 gpt-4o / gpt-4.1-mini 即恢复）。落地含义：部署检查清单要加一条硬检查项——`VOICE_LIVE_DEFAULT_MODEL`（bicep 参数）必须在部署 region 对 Voice Live 可用；\"架构决策降级为配置项\"的另一面是**配置项的坑也升级为架构级症状**（表现为整条语音链路不通，而非清晰的配置错误提示）。",
-          "evidence_type": "",
-          "review": ""
+          "evidence_type": "产品与服务",
+          "review": "2026-11-29 确认——依据：[How to use the Voice Live API](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live-how-to)\"The endpoint path is the same for all models, but model availability depends on the resource's region\"（官方文档独立佐证，置信度 +0.1）；[Voice Live API overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live) 定价分档同时列 realtime 模型与 gpt-4.1 / gpt-5.x 等文本模型，\"两类都支持\"仍成立"
         },
         {
           "statement": "GPT-Live-1 触发前提重评估，方向是坐标系更换而非切换 E2E；\"切换成本降到配置级\"的副作用是控制面归属随之翻转",
