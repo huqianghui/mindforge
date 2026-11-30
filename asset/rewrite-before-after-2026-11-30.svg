@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1290" width="1400" height="1290" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="23"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#33302b" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1400" height="1290" fill="#f7f4ec"/>
+
+  <text x="60" y="58" font-size="30" font-weight="700" fill="#33302b">改写前后对照</text>
+  <text x="60" y="92" font-size="18" fill="#6f675c">左边是原话的问题，中间是开口前多想的那一层，右边是改写后每一段在做什么</text>
+
+  <!-- ================= Row 1 ================= -->
+  <text x="60" y="146" font-size="23" font-weight="700" fill="#33302b">例一　摘掉评判，给对方留位置</text>
+
+  <g filter="url(#rough)" stroke="#33302b" stroke-width="2.2">
+    <rect x="60" y="166" width="420" height="440" rx="14" fill="#fbe9e3"/>
+    <rect x="510" y="166" width="270" height="440" rx="14" fill="#fff6d9"/>
+    <rect x="810" y="166" width="530" height="440" rx="14" fill="#e6efe4"/>
+  </g>
+
+  <!-- before -->
+  <text x="84" y="204" font-size="20" font-weight="700" fill="#8a3a22">改写前</text>
+  <g filter="url(#rough)">
+    <rect x="81" y="268" width="111" height="30" rx="6" fill="#f2b8a6"/>
+    <rect x="207" y="268" width="90" height="30" rx="6" fill="#f2b8a6"/>
+  </g>
+  <g font-size="21" fill="#33302b">
+    <text x="84" y="252">"这件事要听 B 的？</text>
+    <text x="84" y="290">他哪懂这个，太可笑了。"</text>
+  </g>
+  <g font-size="17" fill="#33302b">
+    <text x="84" y="348" font-weight="700" fill="#8a3a22">✗ 评判</text>
+    <text x="84" y="374">"他哪懂""太可笑"给人下了定性，</text>
+    <text x="84" y="398">还带着态度</text>
+    <text x="84" y="440" font-weight="700" fill="#8a3a22">✗ 目的没说出来</text>
+    <text x="84" y="466">只说了"不该听 B 的"，</text>
+    <text x="84" y="490">没说该怎么办</text>
+    <text x="84" y="532" font-weight="700" fill="#8a3a22">✗ 没给对方余地</text>
+    <text x="84" y="558">当众被否定，B 只能回击</text>
+  </g>
+
+  <!-- consider -->
+  <text x="534" y="204" font-size="20" font-weight="700" fill="#7a5a12">开口前想到</text>
+  <g font-size="17" fill="#33302b">
+    <text x="534" y="250" font-weight="700">对方在意的</text>
+    <text x="534" y="276">位置、面子，</text>
+    <text x="534" y="300">别人怎么看他</text>
+    <text x="534" y="352" font-weight="700">我要的</text>
+    <text x="534" y="378">需要专业判断的那块，</text>
+    <text x="534" y="402">由懂的人来定</text>
+    <text x="534" y="454" font-weight="700">我不要的</text>
+    <text x="534" y="480">证明 B 不行</text>
+  </g>
+
+  <!-- after -->
+  <text x="834" y="204" font-size="20" font-weight="700" fill="#2f5a34">改写后</text>
+  <g filter="url(#rough)" stroke="#33302b" stroke-width="1.6">
+    <rect x="834" y="226" width="96" height="30" rx="15" fill="#cfe3cc"/>
+    <rect x="834" y="336" width="96" height="30" rx="15" fill="#f6dfa0"/>
+    <rect x="834" y="420" width="150" height="30" rx="15" fill="#c9d8ee"/>
+    <rect x="834" y="530" width="96" height="30" rx="15" fill="#e4d4ee"/>
+  </g>
+  <g font-size="16" text-anchor="middle" fill="#33302b">
+    <text x="882" y="247">事实</text>
+    <text x="882" y="357">目的</text>
+    <text x="909" y="441">对方的位置</text>
+    <text x="882" y="551">留余地</text>
+  </g>
+  <g font-size="18" fill="#33302b">
+    <text x="834" y="286">"这件事里有一块要比较深的 X 经验，</text>
+    <text x="834" y="314">A 做过三个类似的项目。</text>
+    <text x="834" y="394">我建议这块的技术判断由 A 来定，</text>
+    <text x="834" y="478">B 继续负责整体协调和对外沟通，这部分他比我们都熟。</text>
+    <text x="834" y="588">大家看这样分可以吗？"</text>
+  </g>
+  <g font-size="15" fill="#4e6385">
+    <text x="944" y="247">谁都可以去核实</text>
+    <text x="944" y="357">明说出来，不绕弯</text>
+    <text x="994" y="441">前提是真话：B 确实擅长协调才能这样说</text>
+    <text x="834" y="504">否则就成了客套，反而不诚</text>
+    <text x="944" y="551">对方不用靠回击来保住面子</text>
+  </g>
+
+  <g stroke="#33302b" stroke-width="2.4" fill="none" marker-end="url(#a)" filter="url(#rough)">
+    <path d="M482,386 L506,386"/>
+    <path d="M782,386 L806,386"/>
+  </g>
+
+  <!-- ================= Row 2 ================= -->
+  <text x="60" y="674" font-size="23" font-weight="700" fill="#33302b">例二　答到对方要的，而不只是字面那一句</text>
+  <text x="60" y="704" font-size="17" fill="#6f675c">汇报前一晚，有人拿着方案问："你觉得我这个方案怎么样？"</text>
+
+  <g filter="url(#rough)" stroke="#33302b" stroke-width="2.2">
+    <rect x="60" y="724" width="420" height="400" rx="14" fill="#fbe9e3"/>
+    <rect x="510" y="724" width="270" height="400" rx="14" fill="#fff6d9"/>
+    <rect x="810" y="724" width="530" height="400" rx="14" fill="#e6efe4"/>
+  </g>
+
+  <!-- before -->
+  <text x="84" y="762" font-size="20" font-weight="700" fill="#8a3a22">只答字面那句</text>
+  <g font-size="19" fill="#33302b">
+    <text x="84" y="806">一口气列出八个问题……</text>
+    <text x="84" y="840">最后加一句"整体比较弱"。</text>
+  </g>
+  <g font-size="17" fill="#33302b">
+    <text x="84" y="896" font-weight="700" fill="#8a3a22">✗ 没回答他最想知道的</text>
+    <text x="84" y="922">明天到底能不能讲</text>
+    <text x="84" y="968" font-weight="700" fill="#8a3a22">✗ 没有先后</text>
+    <text x="84" y="994">八条一样重，他不知道今晚先改哪条</text>
+    <text x="84" y="1040" font-weight="700" fill="#8a3a22">✗ 评判收尾</text>
+    <text x="84" y="1066">"整体比较弱"打掉了信心，</text>
+    <text x="84" y="1090">每一条都可能对，却没帮上他</text>
+  </g>
+
+  <!-- consider -->
+  <text x="534" y="762" font-size="20" font-weight="700" fill="#7a5a12">开口前想到</text>
+  <g font-size="17" fill="#33302b">
+    <text x="534" y="808" font-weight="700">字面上问的</text>
+    <text x="534" y="834">评价一下方案</text>
+    <text x="534" y="886" font-weight="700">他真正要的</text>
+    <text x="534" y="912">① 明天能不能讲</text>
+    <text x="534" y="940">② 今晚该改的一两处</text>
+    <text x="534" y="968">③ 一点信心</text>
+    <text x="534" y="1020" font-weight="700">时间</text>
+    <text x="534" y="1046">只剩一个晚上</text>
+  </g>
+
+  <!-- after -->
+  <text x="834" y="762" font-size="20" font-weight="700" fill="#2f5a34">答到他要的</text>
+  <g filter="url(#rough)" stroke="#33302b" stroke-width="1.6">
+    <rect x="834" y="784" width="116" height="30" rx="15" fill="#cfe3cc"/>
+    <rect x="834" y="880" width="116" height="30" rx="15" fill="#f6dfa0"/>
+    <rect x="834" y="1000" width="116" height="30" rx="15" fill="#e4d4ee"/>
+  </g>
+  <g font-size="16" text-anchor="middle" fill="#33302b">
+    <text x="892" y="805">先给结论</text>
+    <text x="892" y="901">排出先后</text>
+    <text x="892" y="1021">其余放后</text>
+  </g>
+  <g font-size="18" fill="#33302b">
+    <text x="834" y="844">"整体思路是通的，明天可以讲。</text>
+    <text x="834" y="940">有两处我建议今晚改：一是……，二是……。</text>
+    <text x="834" y="1060">其他小问题，等汇报完我们再过一遍。"</text>
+  </g>
+  <g font-size="15" fill="#4e6385">
+    <text x="964" y="805">回答 ①，也给了 ③</text>
+    <text x="964" y="901">回答 ②，只挑今晚值得改的</text>
+    <text x="964" y="1021">问题一个没少，只是换了时间</text>
+  </g>
+
+  <g stroke="#33302b" stroke-width="2.4" fill="none" marker-end="url(#a)" filter="url(#rough)">
+    <path d="M482,924 L506,924"/>
+    <path d="M782,924 L806,924"/>
+  </g>
+
+  <!-- footer -->
+  <g filter="url(#rough)">
+    <rect x="60" y="1156" width="1280" height="96" rx="14" fill="#ffffff" stroke="#33302b" stroke-width="2.2"/>
+  </g>
+  <text x="700" y="1196" font-size="21" text-anchor="middle" fill="#33302b">真诚不变：结论没变，问题一个没少，也没有一句假话</text>
+  <text x="700" y="1230" font-size="17" text-anchor="middle" fill="#6f675c">变的是：不给人下定性，说出自己的目的，先回答对方最想知道的那件事</text>
+</svg>
