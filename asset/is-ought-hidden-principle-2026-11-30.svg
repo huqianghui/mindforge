@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 860" width="1320" height="860" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <rect width="1320" height="860" fill="#f4f6f8"/>
+  <text x="60" y="58" font-size="28" font-weight="700" fill="#1f2a37">从事实走到应该，中间总藏着一条原则</text>
+  <text x="60" y="90" font-size="17" fill="#5b6675">把中间那一列写出来，才知道这个"应该"站不站得住</text>
+
+  <!-- column headers -->
+  <rect x="60" y="116" width="360" height="52" rx="8" fill="#2f6f8f"/>
+  <rect x="470" y="116" width="430" height="52" rx="8" fill="#c98a12"/>
+  <rect x="950" y="116" width="310" height="52" rx="8" fill="#5a4a8a"/>
+  <g font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="240" y="149">实然：知道或推断的</text>
+    <text x="685" y="149">中间的原则（常被跳过）</text>
+    <text x="1105" y="149">应然：应该怎么做</text>
+  </g>
+  <g font-size="30" font-weight="700" fill="#8a94a3" text-anchor="middle">
+    <text x="445" y="152">+</text>
+    <text x="925" y="152">=</text>
+  </g>
+
+  <!-- rows -->
+  <g fill="#ffffff" stroke="#d3d9e0" stroke-width="1.5">
+    <rect x="60" y="186" width="1200" height="96" rx="10"/>
+    <rect x="60" y="296" width="1200" height="96" rx="10"/>
+    <rect x="60" y="406" width="1200" height="96" rx="10"/>
+    <rect x="60" y="516" width="1200" height="96" rx="10"/>
+    <rect x="60" y="626" width="1200" height="96" rx="10" fill="#fdf1ef" stroke="#e3b4aa"/>
+  </g>
+  <g fill="#fff4dc">
+    <rect x="470" y="194" width="430" height="80" rx="8"/>
+    <rect x="470" y="304" width="430" height="80" rx="8"/>
+    <rect x="470" y="414" width="430" height="80" rx="8"/>
+    <rect x="470" y="524" width="430" height="80" rx="8"/>
+    <rect x="470" y="634" width="430" height="80" rx="8" fill="#f8dcd5"/>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="14" fill="#7a8594">
+    <text x="80" y="212">还钱</text>
+    <text x="80" y="322">封桥</text>
+    <text x="80" y="432">医生评估</text>
+    <text x="80" y="542">患者选择</text>
+    <text x="80" y="652" fill="#a3473a">一条说出来就要追问的</text>
+  </g>
+
+  <g font-size="18" fill="#1f2a37">
+    <!-- row 1 -->
+    <text x="80" y="250">我答应过今天还钱</text>
+    <text x="490" y="232">没有特殊理由时，</text>
+    <text x="490" y="260">人应当遵守承诺</text>
+    <text x="970" y="250">我今天应该还钱</text>
+    <!-- row 2 -->
+    <text x="80" y="360">检测发现桥有坍塌风险</text>
+    <text x="490" y="342">出现严重人身风险时，</text>
+    <text x="490" y="370">安全优先于通行便利</text>
+    <text x="970" y="360">应该先封桥</text>
+    <!-- row 3 -->
+    <text x="80" y="464">这位专科医生更能</text>
+    <text x="80" y="490">判断疗效和风险</text>
+    <text x="490" y="452">判断专业问题时，意见的分量</text>
+    <text x="490" y="480">取决于相关专长和证据质量</text>
+    <text x="970" y="466">应由医生主导医学评估</text>
+    <!-- row 4 -->
+    <text x="80" y="574">患者理解两种方案，</text>
+    <text x="80" y="600">具备决定能力</text>
+    <text x="490" y="562">人有权决定自己的身体</text>
+    <text x="490" y="590">接受什么治疗</text>
+    <text x="970" y="562">应由知情的患者</text>
+    <text x="970" y="588">作最后选择</text>
+    <!-- row 5 -->
+    <text x="80" y="680">团队一直这么开会</text>
+    <text x="490" y="662">团队长期形成的惯例，</text>
+    <text x="490" y="690">新人有义务接受</text>
+    <text x="970" y="680">新来的同事应该适应</text>
+  </g>
+  <text x="970" y="704" font-size="14" fill="#a3473a">说出来就能追问：哪些惯例？代价由谁承担？</text>
+
+  <!-- footer -->
+  <rect x="60" y="746" width="1200" height="88" rx="10" fill="#1f2a37"/>
+  <text x="90" y="782" font-size="18" font-weight="700" fill="#ffffff">原则写出来以后，争论就知道往哪里走</text>
+  <g font-size="16" fill="#cfd8e3">
+    <text x="90" y="814">争的是事实（桥到底多危险）→ 补证据</text>
+    <text x="490" y="814">争的是原则（多大风险值得全城绕行）→ 摆利害</text>
+    <text x="935" y="814">争的是谁来定 → 查授权</text>
+  </g>
+</svg>

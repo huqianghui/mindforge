@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 700" width="1500" height="700" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+<rect width="1500" height="700" fill="#14213d"/>
+<text x="50" y="56" font-size="28" font-weight="700" fill="#f1ede4">从「怎样生活才好」到「事实和价值的界线在哪里」</text>
+<text x="50" y="90" font-size="17" fill="#9fb0c8">西方伦理学里和"是—应当"直接相关的一条线；每个节点一句话说问题变在哪里</text>
+<line x1="40" y1="360" x2="1460" y2="360" stroke="#4a5d82" stroke-width="3"/>
+<line x1="170" y1="360" x2="170" y2="320" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="170" cy="360" r="8" fill="#4a5d82"/>
+<rect x="37.0" y="170" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="55.0" y="204" font-size="20" font-weight="700" fill="#f1ede4">亚里士多德<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">前 4 世纪</tspan></text>
+<text x="55.0" y="240" font-size="16" fill="#dfe6f1">人的好生活是什么？</text>
+<text x="55.0" y="266" font-size="16" fill="#dfe6f1">从人特有的活动出发，</text>
+<text x="55.0" y="292" font-size="16" fill="#dfe6f1">生活本身给出评价标准</text>
+<line x1="315" y1="360" x2="315" y2="400" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="315" cy="360" r="8" fill="#4a5d82"/>
+<rect x="182.0" y="400" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="200.0" y="434" font-size="20" font-weight="700" fill="#f1ede4">阿奎那<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">13 世纪</tspan></text>
+<text x="200.0" y="470" font-size="16" fill="#dfe6f1">自然法：</text>
+<text x="200.0" y="496" font-size="16" fill="#dfe6f1">善应当追求，恶应当避免</text>
+<text x="200.0" y="522" font-size="16" fill="#dfe6f1">——实践的首要原则</text>
+<line x1="460" y1="360" x2="460" y2="320" stroke="#f5b942" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="460" cy="360" r="11" fill="#f5b942"/>
+<rect x="327.0" y="170" width="266" height="150" rx="10" fill="#3a3220" stroke="#f5b942" stroke-width="2"/>
+<text x="345.0" y="204" font-size="20" font-weight="700" fill="#f5b942">休谟<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1740</tspan></text>
+<text x="345.0" y="240" font-size="16" fill="#dfe6f1">从「是」到「应当」，</text>
+<text x="345.0" y="266" font-size="16" fill="#dfe6f1">这一步必须说明理由</text>
+<text x="345.0" y="292" font-size="16" fill="#dfe6f1">（后人读成：事实推不出规范）</text>
+<line x1="605" y1="360" x2="605" y2="400" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="605" cy="360" r="8" fill="#4a5d82"/>
+<rect x="472.0" y="400" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="490.0" y="434" font-size="20" font-weight="700" fill="#f1ede4">康德<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1785</tspan></text>
+<text x="490.0" y="470" font-size="16" fill="#dfe6f1">义务的根据在实践理性</text>
+<text x="490.0" y="496" font-size="16" fill="#dfe6f1">虚假承诺这条原则，</text>
+<text x="490.0" y="522" font-size="16" fill="#dfe6f1">能让人人都遵循吗？</text>
+<line x1="750" y1="360" x2="750" y2="320" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="750" cy="360" r="8" fill="#4a5d82"/>
+<rect x="617.0" y="170" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="635.0" y="204" font-size="20" font-weight="700" fill="#f1ede4">密尔<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1861</tspan></text>
+<text x="635.0" y="240" font-size="16" fill="#dfe6f1">人实际上追求幸福，</text>
+<text x="635.0" y="266" font-size="16" fill="#dfe6f1">能说明幸福</text>
+<text x="635.0" y="292" font-size="16" fill="#dfe6f1">值得追求吗？</text>
+<line x1="895" y1="360" x2="895" y2="400" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="895" cy="360" r="8" fill="#4a5d82"/>
+<rect x="762.0" y="400" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="780.0" y="434" font-size="20" font-weight="700" fill="#f1ede4">摩尔<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1903</tspan></text>
+<text x="780.0" y="470" font-size="16" fill="#dfe6f1">「善」能被定义成</text>
+<text x="780.0" y="496" font-size="16" fill="#dfe6f1">「令人愉快」吗？</text>
+<text x="780.0" y="522" font-size="16" fill="#dfe6f1">——开放问题论证</text>
+<line x1="1040" y1="360" x2="1040" y2="320" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="1040" cy="360" r="8" fill="#4a5d82"/>
+<rect x="907.0" y="170" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="925.0" y="204" font-size="20" font-weight="700" fill="#f1ede4">艾耶尔<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1936</tspan></text>
+<text x="925.0" y="240" font-size="16" fill="#dfe6f1">「偷窃是错的」</text>
+<text x="925.0" y="266" font-size="16" fill="#dfe6f1">是在陈述事实，</text>
+<text x="925.0" y="292" font-size="16" fill="#dfe6f1">还是在表达态度？</text>
+<line x1="1185" y1="360" x2="1185" y2="400" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="1185" cy="360" r="8" fill="#4a5d82"/>
+<rect x="1052.0" y="400" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="1070.0" y="434" font-size="20" font-weight="700" fill="#f1ede4">塞尔<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">1964</tspan></text>
+<text x="1070.0" y="470" font-size="16" fill="#dfe6f1">认真说「我答应」本身</text>
+<text x="1070.0" y="496" font-size="16" fill="#dfe6f1">就构成承诺——</text>
+<text x="1070.0" y="522" font-size="16" fill="#dfe6f1">能从事实推出义务吗？</text>
+<line x1="1330" y1="360" x2="1330" y2="320" stroke="#4a5d82" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="1330" cy="360" r="8" fill="#4a5d82"/>
+<rect x="1197.0" y="170" width="266" height="150" rx="10" fill="#22325a" stroke="#4a5d82" stroke-width="2"/>
+<text x="1215.0" y="204" font-size="20" font-weight="700" fill="#f1ede4">富特<tspan dx="10" font-size="15" font-weight="400" fill="#9fb0c8">2001</tspan></text>
+<text x="1215.0" y="240" font-size="16" fill="#dfe6f1">关于人怎样生活的事实，</text>
+<text x="1215.0" y="266" font-size="16" fill="#dfe6f1">能不能说明人有理由</text>
+<text x="1215.0" y="292" font-size="16" fill="#dfe6f1">怎样生活？</text>
+<text x="50" y="664" font-size="16" fill="#9fb0c8">前两位：人的目的本身就给出标准　·　休谟：把那一跳挑出来　·　康德、密尔：各自给出义务的根据　·　摩尔、艾耶尔：问「善」「应当」是什么意思　·　塞尔、富特：哪些事实本身就带着规范</text>
+</svg>

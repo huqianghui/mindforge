@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1060" width="1240" height="1060" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2d3a2e" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1240" height="1060" fill="#f3f1e7"/>
+
+  <text x="60" y="58" font-size="29" font-weight="700" fill="#2d3a2e">两条原则同时适用时，怎么权衡</text>
+  <text x="60" y="92" font-size="18" fill="#6a6f5f">从上往下问；左边是要问的，右边用同一个看病的例子走一遍</text>
+
+  <!-- step boxes -->
+  <g filter="url(#rough)" stroke="#2d3a2e" stroke-width="2.3">
+    <rect x="60" y="120" width="500" height="160" rx="14" fill="#dfeadb"/>
+    <rect x="60" y="330" width="500" height="160" rx="14" fill="#e8e1f0"/>
+    <rect x="60" y="540" width="500" height="200" rx="14" fill="#f6e6c8"/>
+    <rect x="60" y="790" width="500" height="200" rx="14" fill="#f4d9d0"/>
+    <rect x="610" y="120" width="570" height="160" rx="14" fill="#ffffff"/>
+    <rect x="610" y="330" width="570" height="160" rx="14" fill="#ffffff"/>
+    <rect x="610" y="540" width="570" height="200" rx="14" fill="#ffffff"/>
+    <rect x="610" y="790" width="570" height="200" rx="14" fill="#ffffff"/>
+  </g>
+
+  <!-- down arrows -->
+  <g stroke="#2d3a2e" stroke-width="2.3" fill="none" marker-end="url(#a)" filter="url(#rough)">
+    <path d="M310,282 L310,326"/>
+    <path d="M310,492 L310,536"/>
+    <path d="M310,742 L310,786"/>
+    <path d="M562,200 L606,200"/>
+    <path d="M562,410 L606,410"/>
+    <path d="M562,640 L606,640"/>
+    <path d="M562,890 L606,890"/>
+  </g>
+
+  <!-- left texts -->
+  <g fill="#2d3a2e">
+    <text x="88" y="162" font-size="23" font-weight="700">① 冲突能不能化解？</text>
+    <g font-size="18">
+      <text x="88" y="200">先找替代方案。很多看起来要二选一的，</text>
+      <text x="88" y="228">找过以后两边都能保住</text>
+      <text x="88" y="262" fill="#3f6b3a">能 → 直接选它，不用再往下走</text>
+    </g>
+
+    <text x="88" y="372" font-size="23" font-weight="700">② 有没有底线？谁有权决定？</text>
+    <g font-size="18">
+      <text x="88" y="410">先划出不能越过的线，再分清</text>
+      <text x="88" y="438">"哪个更值得推荐"和"谁有权选"</text>
+      <text x="88" y="466">是两个判断</text>
+    </g>
+
+    <text x="88" y="582" font-size="23" font-weight="700">③ 比较实际的利害</text>
+    <g font-size="18">
+      <text x="88" y="620">收益和伤害各有多大、概率多高、</text>
+      <text x="88" y="648">持续多久、还能不能挽回</text>
+      <text x="88" y="684">公共事务还要问：谁得到好处，谁承担损失；</text>
+      <text x="88" y="712">处境相近的人用同一把尺子</text>
+    </g>
+
+    <text x="88" y="832" font-size="23" font-weight="700">④ 用一句话检验是否相称</text>
+    <g font-size="18">
+      <text x="88" y="870">"为了这个具体收益，我们有理由让</text>
+      <text x="88" y="898">这些人承担这个具体代价，因为代价</text>
+      <text x="88" y="926">更小的办法已经比较过了。"</text>
+      <text x="88" y="964" fill="#9a3b2a">这句话说不圆 → 回到对应的那一步去查</text>
+    </g>
+  </g>
+
+  <!-- right texts: medical example -->
+  <g fill="#2d3a2e" font-size="18">
+    <text x="636" y="162" font-weight="700" fill="#3f6b3a">例：两种治疗方案</text>
+    <text x="636" y="200">如果两种方案疗效相近，其中一种</text>
+    <text x="636" y="228">严重副作用更少——促进健康和避免伤害</text>
+    <text x="636" y="256">两边都保住了，优先考虑它</text>
+
+    <text x="636" y="372" font-weight="700" fill="#5a4a8a">底线与权限</text>
+    <text x="636" y="410">患者理解两种方案，也具备决定能力。</text>
+    <text x="636" y="438">即使医生认为 A 的医学收益更大，</text>
+    <text x="636" y="466">患者仍有权拒绝</text>
+
+    <text x="636" y="582" font-weight="700" fill="#9a6a12">一组假设数字</text>
+    <text x="636" y="620">A：控制病情 80%，永久功能受损 20%</text>
+    <text x="636" y="648">B：控制病情 75%，永久功能受损 5%</text>
+    <text x="636" y="684">每 100 位相近的患者选 A：</text>
+    <text x="636" y="712">多 5 人控制住病情，也多 15 人永久受损</text>
+    <text x="886" y="684" font-size="15" fill="#6a6f5f">（数字只是示意）</text>
+
+    <text x="636" y="832" font-weight="700" fill="#9a3b2a">两位患者，同一套原则，不同选择</text>
+    <text x="636" y="870">控制失败很快会危及生命 → 选 A 的理由更强</text>
+    <text x="636" y="906">以后还能补救，而那项功能对独立生活</text>
+    <text x="636" y="934">至关重要 → 选 B 的理由更强</text>
+    <text x="636" y="970" font-size="16" fill="#6a6f5f">原则一样，变的是后果和本人看重的东西</text>
+  </g>
+</svg>
