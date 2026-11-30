@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+    <marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#33302b" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#f7f4ec"/>
+
+  <text x="60" y="56" font-size="28" font-weight="700" fill="#33302b">同一句话，三层东西</text>
+  <text x="60" y="88" font-size="17" fill="#6f675c">我以为自己说的是第一层，对方听到的是第二层，真正在意的是第三层</text>
+
+  <!-- speech bubble -->
+  <g filter="url(#rough)">
+    <path d="M70,120 H1130 Q1146,120 1146,136 V196 Q1146,212 1130,212 H190 L150,246 L160,212 H86 Q70,212 70,196 V136 Q70,120 86,120 Z" fill="#ffffff" stroke="#33302b" stroke-width="2.4"/>
+  </g>
+  <text x="600" y="160" font-size="22" text-anchor="middle" fill="#33302b">"这件事要听 B 的？</text>
+  <text x="600" y="192" font-size="22" text-anchor="middle" fill="#33302b">他哪懂这个，太可笑了。"</text>
+
+  <!-- three layers -->
+  <g filter="url(#rough)" stroke="#33302b" stroke-width="2.2">
+    <rect x="70" y="290" width="340" height="300" rx="14" fill="#e3efe2"/>
+    <rect x="430" y="290" width="340" height="300" rx="14" fill="#f7dcd3"/>
+    <rect x="790" y="290" width="340" height="300" rx="14" fill="#dde6f2"/>
+  </g>
+
+  <!-- layer 1 -->
+  <text x="94" y="330" font-size="22" font-weight="700" fill="#2f5a34">① 事实</text>
+  <text x="94" y="358" font-size="15" fill="#4f6b52">别人能拿经历、项目去核实</text>
+  <g font-size="18" fill="#33302b">
+    <text x="94" y="404">"在这件事上，</text>
+    <text x="94" y="432">A 比 B 懂得多"</text>
+    <text x="94" y="484">可能对，也可能不对，</text>
+    <text x="94" y="512">但它是可以讨论的</text>
+  </g>
+
+  <!-- layer 2 -->
+  <text x="454" y="330" font-size="22" font-weight="700" fill="#8a3a22">② 评判</text>
+  <text x="454" y="358" font-size="15" fill="#8f5a48">藏在形容词和定性里</text>
+  <g font-size="18" fill="#33302b">
+    <text x="454" y="404">"他哪懂""太可笑了"</text>
+    <text x="454" y="456">给人下了定性，</text>
+    <text x="454" y="484">还带着态度</text>
+    <text x="454" y="536">对方回击的是这一层</text>
+  </g>
+
+  <!-- layer 3 -->
+  <text x="814" y="330" font-size="22" font-weight="700" fill="#2c4a73">③ 对方在意的</text>
+  <text x="814" y="358" font-size="15" fill="#4e6385">没说出口，也不在字面上</text>
+  <g font-size="18" fill="#33302b">
+    <text x="814" y="404">面子、位置，</text>
+    <text x="814" y="432">自己被怎样看待</text>
+    <text x="814" y="484">我没想过这一层，</text>
+    <text x="814" y="512">话就直接撞了上去</text>
+  </g>
+
+  <!-- arrows from bubble -->
+  <g stroke="#33302b" stroke-width="2" fill="none" marker-end="url(#a)" filter="url(#rough)">
+    <path d="M300,214 C290,240 260,260 240,284"/>
+    <path d="M600,214 L600,284"/>
+    <path d="M900,214 C910,240 940,260 960,284"/>
+  </g>
+
+  <!-- bottom lesson -->
+  <g filter="url(#rough)">
+    <rect x="70" y="630" width="1060" height="90" rx="14" fill="#fff6d9" stroke="#33302b" stroke-width="2.2"/>
+  </g>
+  <text x="600" y="668" font-size="21" text-anchor="middle" fill="#33302b">开口之前：先把 ② 摘掉，想过 ③，再决定怎么说 ①</text>
+  <text x="600" y="700" font-size="16" text-anchor="middle" fill="#6f675c">真诚不变；想清楚以后，选出来的可能还是直说，只是不带评判</text>
+</svg>
