@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 680" width="1300" height="680" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b4b4b"/>
+    </marker>
+    <style>
+      .t  { font-size: 17px; font-weight: 700; fill: #222; }
+      .b  { font-size: 15px; fill: #444; }
+      .s  { font-size: 14px; fill: #666; }
+      .tag{ font-size: 14px; font-weight: 700; }
+      .ln { stroke: #4b4b4b; stroke-width: 2; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <rect width="1300" height="680" fill="#fbf8f1"/>
+  <text x="40" y="52" font-size="22" font-weight="700" fill="#222">三条出图的路径</text>
+  <text x="40" y="78" class="s">前两条都把 .md 文件交给 Obsidian 自带的 Graph View 显示（autograph 另建一个 vault）；第三条从解析到显示都是自己的</text>
+
+  <!-- lane 1: daily writing -->
+  <text x="44" y="118" class="tag" fill="#3d5f94">① 日常写作</text>
+  <rect x="40" y="128" width="240" height="100" rx="14" fill="#e8f0fe" stroke="#3d5f94" stroke-width="2"/>
+  <text x="160" y="164" class="t" text-anchor="middle">我的 vault</text>
+  <text x="160" y="190" class="b" text-anchor="middle">文章、日记、wiki 页</text>
+  <text x="160" y="212" class="b" text-anchor="middle">全部 .md 文件</text>
+  <path d="M282,178 L926,178" class="ln"/>
+  <text x="604" y="166" class="b" text-anchor="middle">文件之间的 [[wikilink]] 与 markdown 链接</text>
+  <text x="604" y="200" class="s" text-anchor="middle">Obsidian 自己扫描，不需要任何脚本</text>
+
+  <!-- lane 2: autograph -->
+  <text x="44" y="278" class="tag" fill="#b4531c">② autograph-obsidian</text>
+  <rect x="40" y="288" width="240" height="100" rx="14" fill="#fdeedd" stroke="#b4531c" stroke-width="2"/>
+  <text x="160" y="324" class="t" text-anchor="middle">Europe PMC 论文</text>
+  <text x="160" y="350" class="b" text-anchor="middle">按检索词取，默认 500 篇</text>
+  <text x="160" y="372" class="b" text-anchor="middle">以生物医学为主</text>
+  <path d="M282,338 L338,338" class="ln"/>
+  <rect x="340" y="288" width="250" height="100" rx="14" fill="#fdeedd" stroke="#b4531c" stroke-width="2"/>
+  <text x="465" y="324" class="t" text-anchor="middle">取作者关键词</text>
+  <text x="465" y="350" class="b" text-anchor="middle">只看 keywordList</text>
+  <text x="465" y="372" class="b" text-anchor="middle">没有关键词的论文跳过</text>
+  <path d="M592,338 L648,338" class="ln"/>
+  <rect x="650" y="288" width="226" height="100" rx="14" fill="#fdeedd" stroke="#b4531c" stroke-width="2"/>
+  <text x="763" y="324" class="t" text-anchor="middle">生成一批 .md</text>
+  <text x="763" y="350" class="b" text-anchor="middle">一个关键词一个文件</text>
+  <text x="763" y="372" class="b" text-anchor="middle">同篇论文即互相链接</text>
+  <path d="M878,338 L926,338" class="ln"/>
+
+  <!-- shared display -->
+  <rect x="930" y="118" width="330" height="280" rx="16" fill="#f1e9fd" stroke="#6d3fc9" stroke-width="2.5"/>
+  <text x="1095" y="158" class="t" text-anchor="middle" font-size="19">Obsidian Graph View</text>
+  <text x="1095" y="186" class="b" text-anchor="middle">内置显示器，自己不生成内容</text>
+  <line x1="960" y1="208" x2="1230" y2="208" stroke="#6d3fc9" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="972" cy="240" r="7" fill="#6d3fc9"/>
+  <text x="990" y="245" class="b">一个点 = 一个文件</text>
+  <line x1="964" y1="280" x2="982" y2="280" stroke="#6d3fc9" stroke-width="2.5"/>
+  <text x="990" y="285" class="b">一条线 = 一个链接</text>
+  <text x="966" y="325" class="b" fill="#6d3fc9" font-weight="700">?</text>
+  <text x="990" y="325" class="b">线没有类型，也看不到 Claim</text>
+  <text x="990" y="365" class="s">喂什么文件，就画什么图</text>
+
+  <!-- divider -->
+  <line x1="40" y1="438" x2="1260" y2="438" stroke="#999" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="1260" y="428" class="s" text-anchor="end">↑ 共用同一个显示器</text>
+  <text x="1260" y="458" class="s" text-anchor="end">↓ 独立的一条流水线</text>
+
+  <!-- lane 3: mindforge -->
+  <text x="44" y="498" class="tag" fill="#2f7d4f">③ 我的 wiki 图谱</text>
+  <rect x="40" y="508" width="240" height="110" rx="14" fill="#e6f4ea" stroke="#2f7d4f" stroke-width="2"/>
+  <text x="160" y="546" class="t" text-anchor="middle">wiki 结构化页面</text>
+  <text x="160" y="572" class="b" text-anchor="middle">概念 · 方法 · 决策</text>
+  <text x="160" y="596" class="b" text-anchor="middle">188 页</text>
+  <path d="M282,563 L338,563" class="ln"/>
+  <rect x="340" y="508" width="250" height="110" rx="14" fill="#e6f4ea" stroke="#2f7d4f" stroke-width="2"/>
+  <text x="465" y="546" class="t" text-anchor="middle">导出脚本解析</text>
+  <text x="465" y="572" class="b" text-anchor="middle">关系类型 · 关系描述</text>
+  <text x="465" y="596" class="b" text-anchor="middle">Claim · 置信度 · 状态</text>
+  <path d="M592,563 L648,563" class="ln"/>
+  <rect x="650" y="508" width="226" height="110" rx="14" fill="#e6f4ea" stroke="#2f7d4f" stroke-width="2"/>
+  <text x="763" y="546" class="t" text-anchor="middle">图谱 JSON</text>
+  <text x="763" y="572" class="b" text-anchor="middle">878 条带类型的边</text>
+  <text x="763" y="596" class="b" text-anchor="middle">1161 条 Claim</text>
+  <path d="M878,563 L926,563" class="ln"/>
+  <rect x="930" y="498" width="330" height="130" rx="16" fill="#dff1e5" stroke="#2f7d4f" stroke-width="2.5"/>
+  <text x="1095" y="536" class="t" text-anchor="middle" font-size="19">mindforge 网站图谱</text>
+  <text x="1095" y="564" class="b" text-anchor="middle">自建网页，边按关系类型着色</text>
+  <text x="1095" y="588" class="b" text-anchor="middle">可按类型筛选</text>
+  <text x="1095" y="612" class="b" text-anchor="middle">点节点看 Claim 与置信度</text>
+</svg>
