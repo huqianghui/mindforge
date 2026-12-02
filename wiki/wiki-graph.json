@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-12-02",
   "stats": {
-    "nodes": 188,
-    "links": 878,
+    "nodes": 192,
+    "links": 895,
     "orphan_links_removed": 0,
-    "claims": 1161,
-    "categories": 15
+    "claims": 1195,
+    "categories": 16
   },
   "nodes": [
     {
@@ -4059,7 +4059,7 @@
       "id": "communication",
       "type": "concept",
       "title": "Communication（沟通与表达）",
-      "summary": "这是\"沟通与表达\"领域的根页：把自己的判断讲给别人、写给别人的能力。技术是我的主业，但技术判断要变成影响力，最后都要经过表达这一步——一场分享、一篇文章、一页方案。这个领域目前有两条线：**说**，以演讲为主，核心是听众不能回翻，所以结构要先行（[[presentation]]，准备步骤见 [[presentation-preparation]]）；**写**，核心是读起来是不是一个人在说话，而不是模板（[[ai-writing-fingerprint]]）。\n\n范围说明：魏斯曼《演讲大师课》四册都读过，第 1 册《说的艺术》整理成了笔记；第 2 册（回答尖锐提问）和第 4 册（台上的表达）读完后判断对当前的我不是那么重要，没有写笔记，这里也不追补。",
+      "summary": "这是\"沟通与表达\"领域的根页：把自己的判断讲给别人、写给别人的能力。技术是我的主业，但技术判断要变成影响力，最后都要经过表达这一步——一场分享、一篇文章、一页方案。这个领域目前有两条线：**说**，以演讲为主，核心是听众不能回翻，所以结构要先行（[[presentation]]，准备步骤见 [[presentation-preparation]]）；**写**，核心是读起来是不是一个人在说话，而不是模板（[[ai-writing-fingerprint]]）。日常当面说的一侧另有三条：一句话里混着事实、评判和对方在意的东西；迂回是手段不是目的；答到对方真正要的——它们来自一次 [[six-layer-thinking-loop]] 的实践，与 [[critical-thinking]] 相接。\n\n范围说明：魏斯曼《演讲大师课》四册都读过，第 1 册《说的艺术》整理成了笔记；第 2 册（回答尖锐提问）和第 4 册（台上的表达）读完后判断对当前的我不是那么重要，没有写笔记，这里也不追补。",
       "tags": [
         "wiki",
         "concept",
@@ -4068,8 +4068,8 @@
       "category": "沟通与表达",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 2,
-      "avg_confidence": 0.6,
+      "claims_count": 5,
+      "avg_confidence": 0.58,
       "claims": [
         {
           "statement": "说和写面对的是两种不同的受众处境——听众不能回翻，所以演讲要先把结构讲清楚；读者能回翻但会被模板腔劝退，所以文章要先像一个人在说话",
@@ -4090,6 +4090,39 @@
           "confidence": 0.6,
           "status": "active",
           "evidence": "魏斯曼审稿时什么都不看，先问四个问题（目的、听众与诉求、罗马石柱、为什么是这个顺序）。生成工具越强，越容易跳过这一步，直接得到一份看起来完整、但目的和结构没想清楚的成品。所以我把这四个问题做成了 PPT 生成之前的讨论 skill，一次只推进一个阶段，确认了才往下，产出简报和逐页大纲后再交给生成工具（见 [[presentation-preparation]]、[[skill-creator-orchestration]]）。写文章同理：先定要回答的问题和结构，AI 用来查资料、列框架，核心表达自己写，再做一遍去 AI 味的检查。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "一句话里常混着三层——事实（别人可以核实）、评判（藏在形容词和定性里）、对方在意的（面子、位置、被怎样看待，不在字面上）；对方回击的往往是评判，两个人交换的都是评判，却都觉得自己在说事实",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "被说\"说话太直接\"，按六层走一遍后拆出来的：我以为自己说的是第一层，对方听到的是第二层，真正在意的是第三层。改写三步：① 摘掉评判（\"他哪懂\"\"太可笑了\"去掉，剩下\"我觉得这件事不该由 B 来定\"）；② 想过第三层，也想清楚自己要什么（要的是让专业判断由懂的人来定，不是证明 B 不行）；③ 只说可以核实的事实，再加提议——\"A 做过三个类似项目，建议这块技术判断由 A 定，B 继续负责整体协调，大家看这样分可以吗\"。说 B 擅长的部分必须是真话，否则成了客套，反而不诚。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "迂回是手段不是目的——真诚不用改，要改的是想到答案就直接说出口；先想清楚这句话要达到什么再选怎么说，选出来的常常还是直说，只是不带评判",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "\"直接\"在这里其实是\"太快\"：中间跳过了对方的感受和背景、自己说这句话为了什么。改过头会变成\"这个……也许可以再考虑一下……\"，评判去掉了，目的也跟着没了。六层反思后的落点：\"私下可以有定论，当面说的时候多想一层\"——心里的判断可以很坚定，说出口之前先想对方是谁、这句话要达到什么。想法来自 [[six-layer-thinking-loop]] 的一次实践。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "对方问的是字面那一句，要的往往是另一件事——先回答他最想知道的，再排其余问题的先后",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "汇报前一晚问\"你觉得我这个方案怎么样\"，字面是请你评价，要的是三样：明天能不能讲、今晚该改的一两处、一点信心。只答字面就是列出八个问题再加一句\"整体比较弱\"，每条都可能对却没帮上；答到要的是\"整体思路是通的，明天可以讲，两处建议今晚改，其他汇报完再过\"——问题一个没少，也没说假话，只是排了先后。",
           "evidence_type": "实测经验",
           "review": ""
         }
@@ -5573,6 +5606,112 @@
       ]
     },
     {
+      "id": "critical-thinking",
+      "type": "concept",
+      "title": "Critical Thinking（批判性思考）",
+      "summary": "这是\"思考与认知\"领域的根页：把思考当成一门技能来练，而不是靠多读书自动变深。读哲学、历史、技术和佛学带来的是输入，输入多了能说的多了，遇到真正复杂的问题，想问题的过程未必有变化；缺的是一套训练思考过程的机制——固定的步骤、练习的材料、定期的复盘。\n\n这个领域目前有三块：**怎么想**，一条可以反复走的六层循环（[[six-layer-thinking-loop]]）；**从事实走到\"应该\"时要补的那一步**，即休谟挑出来的实然与应然之分（[[is-ought-problem]]）；**用在人身上**，人的问题会因开口而变化，所以判断和取证要分开，说出口之前多想一层——这一侧和 [[communication]] 相接。另有一条贯穿的边界：禅修练觉察、思辨练推理，两者互不替代。",
+      "tags": [
+        "wiki",
+        "concept",
+        "critical-thinking"
+      ],
+      "category": "思考与认知",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 8,
+      "avg_confidence": 0.51,
+      "claims": [
+        {
+          "statement": "思考能力不是从 1 到 6 单向往上爬的台阶，而是按领域分布——同一个人在技术问题上可能是第 5 级，碰到家里争执或情绪上来时可能退回第 1 级",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "六个阶段出自 Linda Elder 和 Richard Paul 的批判性思维发展阶段理论（不反思 → 受到挑战 → 初始 → 练习中 → 进阶 → 大师级），第 3 级到第 4 级之间差的是\"有计划地持续练习\"。文章对这张图打了折扣：能力随问题领域变化，所以\"我在第几级\"意义不大，更有用的是\"遇到一个值得想的问题，我有没有一条可以走的路\"。这条折扣是作者自己的判断，不是原理论的结论。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "深想缺的不是输入，而是训练思考过程的机制——目标不是再多读几本书，而是有步骤、有材料、有复盘",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "哲学给思想、历史给经验、技术评论给观点、佛学给另一种观察角度，这些都是输入，没有自动变成可以反复用的思考能力。做法上：每周三到五次、每次二三十分钟的专项练习；每周选一个真正困扰自己的问题想透一遍，写一篇八百到一千五百字的思考记录；每月回头看一次。\"一篇思考记录可能比读完一本书却没思考更有价值\"。作者自己的警示：不要把它变成新的打卡负担，重点是持续更新，不是完成多少篇。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "读书时七个问题的前三个是理解作者、后四个是自己参与——笔记只停在前三个，就是\"思想收藏\"",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "七问：作者在说什么（三句之内）、想解决什么问题、逻辑是什么；哪些是事实 / 推断 / 价值判断、能找到什么反例、有没有另一种解释、它改变了我什么。第七问是分水岭：没有改变认知、判断、决策或行为，\"它可能只是一次输入\"。第四问（事实、推断、价值判断分开）与 [[is-ought-problem]] 是同一件事在阅读里的用法。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "知识越多、解释能力越强，越容易给已有观点找到合理化的理由——擅长解释世界不等于擅长判断世界",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "文章把它列为\"最该警惕的一个陷阱\"。所以要的深度思考不是越来越能证明自己，而是越来越能看清自己不知道什么、发现错在哪里、接受几种解释同时存在、证据变了就更新认知。对应的判据写在六层循环的 L6：真正的思考能力是能持续更新自己的思维模型，而不是不断增加观点（见 [[six-layer-thinking-loop]]）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "觉察与思辨是两种模式，互不替代——禅修只观察不分析，深度思考主动思辨；打坐里的体验是观察材料，不能直接当某个哲学或科学命题的证据",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "模式 A 观呼吸、身体、念头、情绪，练的是在\"念头出现\"与\"做出反应\"之间留出空间，不把打坐变成想问题的时间；模式 B 选一个问题按六层循环走。两者互相帮忙：禅修让人在思考时看见自己的情绪和执着，思辨对观察到的东西做分析，结论出来后禅修又能看见对结论的执着。佛学概念可以直接当检查点：观（先观察不急判断）、无常（这个结论现在还成立吗）、缘起（不找单一原因）、无我（观点被否定不等于我被否定）、执着（我为什么这么希望它是对的）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "觉察、推理、拓展、校验四件事放在一起看——禅修看见思维、思辨检查思维、阅读拓展思维、实践拿现实反馈校验思维；第四件最容易被忽略",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "只分析、只阅读、只产生新理论而从不行动，思考就成了无限循环。引王阳明\"人须在事上磨\"：实践不是思考的终点，而是下一轮觉察的起点——与六层循环\"L6 回到 L1\"、与 [[negative-feedback]] 的闭环结构一致。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "人的问题比技术问题更需要深想——技术问题怎么描述它都不会变，人的问题一开口对方就有了反应，问题跟着变了",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "理工背景下原本默认\"数学、物理、写程序才需要深度思考，文科更多是总结和记忆\"；处理的人和事多了以后，这个看法反过来：平衡几方要求、和立场不同的人权衡利弊，比找一个 bug 的根因、拆一个系统的架构更复杂，时事和投资更甚——要不断抽象出模型解释现象，又不断有反例逼着修补；有些事本来就有两面。这是一次个人认知转变的记录，作为本领域把\"用在人身上\"单列一块的依据。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "要对一个人下正式判断时，判断和取证分开——核实不了的说法两边用同一把尺子，口头的话当线索不当证据，标准对所有人一致，追求够用的依据而不是证明",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "一次真实评估里沉淀的七条：① 信息收齐前不把看法当结论，自己收回过一句说过头的话——从\"失败的原因是 X\"退回\"我看到的是 X\"，前者是原因、后者只是观察；② 别人口头说他不好、他口头说自己被针对，只要都核实不了，分量一样；③ 顺着口头的话去找本来就存在、可以核实的东西（做出来的东西、留下的记录、可并排比较的同类情况）；④ 只拿一个人的数字说事、别人的数字也差不多，判断就站不住；⑤ 下判断不是法庭判决，剩下的依据够用就要拍板；⑥ 不作为也是决定，代价换了人付；⑦ 知道有人在看自己怎么处理时，要防着把结论写重。",
+          "evidence_type": "实测经验",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "cybernetics-agent-design",
       "type": "concept",
       "title": "控制论 Agent 设计（Cybernetics-Agent Design）",
@@ -6966,10 +7105,10 @@
           "statement": "帧号驱动的约束会外溢到交互、真实时间 API 与异步资源三处——交互状态不能直接导出，按真实时间播放的 API 要改成逐帧算状态，异步资源要显式阻塞导出截图",
           "source": "Remotion系列03：从洛杉矶飞到上海",
           "first_seen": "2026-10-13",
-          "last_updated": "2026-10-13",
+          "last_updated": "2026-12-02",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "① **交互**：实时交互产生的状态无法直接导出为固定视频，常见做法是交互版只在网页播放，需要导出时把用户操作记录为参数、再做一次参数化渲染（系列01）。② **真实时间 API**：不能让地图自己按真实时钟播放 `flyTo()`，每帧先由帧号算出路线进度、相机中心与 zoom，再把截取的路线与相机状态交给地图绘制；CSS `transition` 同理不应使用（系列02/03）。③ **异步资源**：地图瓦片、3D 模型加载未就绪时截图会缺内容，导出时用 `delayRender` 与地图 idle 同步；但 `delayRender` 只约束导出截图，**不会暂停 Studio 预览播放**，预览跳帧后短暂缺瓦片属正常（系列03 实操）。三处的共同点：凡是\"状态由真实时间或外部事件推进\"的环节，都要先改造成\"给定帧号能算出状态\"。",
+          "evidence": "① **交互**：实时交互产生的状态无法直接导出为固定视频，常见做法是交互版只在网页播放，需要导出时把用户操作记录为参数、再做一次参数化渲染（系列01）。② **真实时间 API**：不能让地图自己按真实时钟播放 `flyTo()`，每帧先由帧号算出路线进度、相机中心与 zoom，再把截取的路线与相机状态交给地图绘制；CSS `transition` 同理不应使用（系列02/03）。③ **异步资源**：地图瓦片、3D 模型加载未就绪时截图会缺内容，导出时用 `delayRender` 与地图 idle 同步；但 `delayRender` 只约束导出截图，**不会暂停 Studio 预览播放**，预览跳帧后短暂缺瓦片属正常（系列03 实操）。三处的共同点：凡是\"状态由真实时间或外部事件推进\"的环节，都要先改造成\"给定帧号能算出状态\"。  2026-12-02 补证（[[世界模型系列06：视频的三种生产方式]]）：确定性的前提是不引入没固定种子的随机数、系统时间和还没加载好的资源；地图片跳帧后瓦片短暂缺失，导出时要等地图加载完才截帧。",
           "evidence_type": "",
           "review": ""
         }
@@ -7524,8 +7663,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 4,
-      "avg_confidence": 0.79,
+      "claims_count": 6,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "statement": "graph engineering 一词裂成三个互相竞争的含义，只有\"知识图\"含义有十年研究与独立基准背书",
@@ -7570,6 +7709,28 @@
           "evidence": "本页作三含义的索引归口，量化论断分散在关联页：① 成本红线（单轮通过率 <50% 时并行图比顺序循环贵、盯 cost per successful completion）→ 详见 [[loop-engineering]]；② 单循环四死法与拓扑解法、锚点论（ungrounded vs grounded 才是持久的轴）→ 详见 [[loop-engineering]]；③ 显式图 vs 隐式图路线对垒（Claude workflows 可审计脚本 vs Codex Multi-agent V2 加密委派，\"图的运维才是护城河\"）→ 详见 [[model-harness-codesign]]；④ 图 vs 向量胜负域独立基准（multi-hop/时间推理/跨语料赢、简单查找不赢、混合永远赢过纯图）→ 详见 [[wiki-over-rag-for-personal-knowledge]]；⑤ wikilink vault=80% GraphRAG 索引、PKC 站在 linter+eval 全球空白 gap 中 → 详见 [[personal-knowledge-compiler]]。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）"
+        },
+        {
+          "statement": "\"知识图谱\"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示\"有一个链接\"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层",
+          "source": "Obsidian里的三种知识图谱",
+          "first_seen": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "Graph View 扫描 vault 里所有 `.md`，一个文件一个点、一个链接一条线，不知道链接是\"组成部分\"还是\"对比\"，也看不到页面里的论断与置信度；Filters 用 `path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions` 能滤掉日记和文章，但线照样没有类型。autograph 源码约 180 行：用 pygetpapers 从 Europe PMC 取论文（默认 500 篇），只取作者关键词 `keywordList`，一个关键词一个文件、同篇论文的其他关键词互链，再交给同一个 Graph View 显示。放到 AI 方向有四处不合适：数据源偏生命科学、N 个关键词两两互连使图挤成一个球、上百个无 frontmatter 的文件会混进 vault 与索引、2023 年后停更。按数据层比，它没有关系类型、Claim 和复核，取代现有方案是倒退。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "外部文献共现只能产出\"候选边\"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是\"值得看一眼\"，不能当证据直接进图",
+          "source": "Obsidian里的三种知识图谱",
+          "first_seen": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "autograph 的 README 说受 Manfred Kochen 启发，目标是找不同领域之间隐藏的联系；文献挖掘里常说的 ABC 模型，Swanson 曾据此从文献推出鱼油可能缓解雷诺病（据文章，未核原始文献）。借鉴方式三步：① 对 wiki 里尚未连线的两个概念，用 OpenAlex 或 Semantic Scholar 统计近两年共现论文数，超阈值列为候选；② 候选进知识差距报告或待审清单，由人定该不该连、连成哪种类型；③ 进入陌生领域时在 vault 外临时生成一张图看主题构成，看完即删。尚未实施。",
+          "evidence_type": "理论",
+          "review": ""
         }
       ]
     },
@@ -8429,6 +8590,103 @@
           "evidence": "根据目标应用（Slack vs Gmail vs Notion）自动调整输出语气，本质是 context injection 策略。结合 Whisper Mode（低声输入）和 Edit via voice（语音修改已有文本），形成完整的语音交互闭环。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 确认——依据：依据：Typeless 官方博客称按所用 App 调整语气 https://www.typeless.com/blog/typeless-vs-wispr-flow"
+        }
+      ]
+    },
+    {
+      "id": "is-ought-problem",
+      "type": "concept",
+      "title": "Is-Ought Problem（实然与应然）",
+      "summary": "实然问\"事情实际上怎样\"：发生了什么，人们实际上怎么做；应然问\"我们有理由怎样做\"：应该怎么做，有什么义务，怎样才公平。休谟在《人性论》第三卷第一部分第一节里指出，道德论述常常先讲事实，然后不知不觉开始说\"应当\"，这一跳需要交代理由。\n\n对日常判断，这个区分最有用的一点是：**每次从\"事情是这样\"走到\"所以应该这样\"，中间都藏着一条原则**。把它写出来，争论就知道往哪里走——争事实就补证据，争原则就摆利害，争谁来定就查授权。它是 [[critical-thinking]] 的一块，用法落在 [[six-layer-thinking-loop]] 的 L2 和 L3。",
+      "tags": [
+        "wiki",
+        "concept",
+        "critical-thinking",
+        "philosophy",
+        "ethics"
+      ],
+      "category": "思考与认知",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 7,
+      "avg_confidence": 0.56,
+      "claims": [
+        {
+          "statement": "主观与客观、实然与应然是两个维度——\"我很烦每次散会都晚\"内容是主观感受，但它描述的是我实际有什么感受，仍是实然；\"使然\"讲成因，不属于这一对概念",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "周会的例子：约定六点结束、过去四次有三次开到六点二十——实然，可核对；\"我很烦\"——也是实然；\"会议原则上应该按约定时间结束\"——应然，提出了一个指导行动的标准。最容易混的是\"我希望六点结束\"和\"会议应该六点结束\"：前者说我想要什么，后者要回答为什么大家都有理由照做（参会者按结束时间安排了接孩子和下一场会，临时延长让他们承担改安排的成本——这个理由对不介意超时的人也成立）。作者起初把实然应然理解成主客观差距，这一条是想下去后的纠正。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "休谟原文做的是质疑这一跳没有交代理由；\"纯粹事实前提推不出规范结论\"是后人更强、更一般化的读法",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "出处：《人性论》第三卷第一部分第一节第 27 段；文章参考了《斯坦福哲学百科》Hume's Moral Philosophy 条目（未逐字核对原文）。引用时应区分两种读法，不要把强读法当成休谟本人的结论。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "解释一件事为什么会发生，很容易被当成说明它为什么合理——把中间原则说出口，它就能被追问",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "\"我们团队一直都这么开会，所以新来的同事应该适应\"：前半句讲惯例，后半句提要求，中间藏着\"团队长期形成的惯例，新人有义务接受\"。说出口后就能问：适用于哪些惯例？惯例总让同一批人承担额外成本时，有没有理由改？同理，\"医生比我更懂手术风险\"（谁更懂）推到\"医生有权替我决定做不做手术\"（谁有权），中间藏着\"谁更懂，谁就有权替别人决定\"。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "常用的中间原则有七条——重视可靠证据、避免不必要的伤害、尊重自主、公平对待、遵守承诺、安全优先于便利、授权要有边界；单独看都不难接受，难在几条同时适用又指向不同方向",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "看病一个场景就用到四条：重视可靠证据 → 专科医生主导医学评估；避免不必要伤害 → 疗效相近时选严重副作用少的；尊重自主 → 知情的患者作最后选择；公平对待 → 稀缺名额按病情紧迫性这类相关理由分。同一场景里于是有两个不同的\"应该\"：判断疗效与风险时应更重视医生（重视可靠证据），在可行方案里作最后选择应由患者（尊重自主），两者可以同时成立。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "原则冲突时按四步从上往下问——冲突能不能化解、有没有底线与谁有权决定、比较实际利害、用一句话检验是否相称",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "相称性那句话：\"为了获得这个具体收益，我们有理由让这些人承担这个具体代价，因为能达到同样目标、代价又更小的办法已经比较过了。\"说不清收益多大、代价落在谁身上、为什么必要，就回到对应那一步。假设数字：A 方案控制病情 80%、永久功能受损 20%，B 为 75%、5%——每 100 位相近患者选 A，多 5 人控制住病情，也多 15 人永久受损；控制失败很快危及生命则偏 A，那项功能对独立生活至关重要则偏 B。同一套原则下，两位患者可以同意医生的全部风险判断却作出不同选择——变的是后果和本人看重什么。单篇来源，四步作为本页 Claim 记录，不单独建方法页。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "\"谁更能判断正确\"与\"谁有权决定\"是两个问题——裁决规则要看这项决定替谁作主、谁被授权；监管强度看可能的损害多大、谁承担、事后能否补救",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "自己的治疗由有决定能力、充分知情的患者选；公共事务里的技术决定可交给依法授权的专业机构（工程师给检测结论，主管机构决定封桥）；公共资源怎么分由有预算权、要为结果负责的机构拍板，越权与权利争议归法院。一人一票（每票怎么算，理由是政治平等）与过半当选（分歧时怎么定）是两条原则；多数的权力有边界——用表决剥夺少数人以后投票或批评的权利，就破坏了说明这场投票公平的那条原则；用\"多数人支持民主\"证明民主正当会绕成圈。\"多数人支持\"说明它为什么通过，说明不了它为什么值得通过。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "思想史上的几次追问要分清——摩尔的开放问题论证问\"善\"能不能被定义，休谟问结论怎样从前提推出，两者都用到事实与评价之分所以常被混在一起；塞尔用承诺、富特用\"自然的善\"从相反方向挑战严格二分",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "以\"我答应过今天还钱\"贯穿：亚里士多德、阿奎那从人特有的活动给出好生活的标准；休谟研究守约规则怎么来的，并区分\"人们为什么形成守约规范\"与\"这个人有什么理由履行这次承诺\"；康德用虚假承诺借钱检验行动原则能否普遍化；密尔把人们追求幸福当作幸福值得追求的证据；艾耶尔认为\"偷窃是错的\"是在表达谴责；塞尔（1964）认为认真说出\"我答应还你钱\"本身构成承诺、带来义务，争议在于认定\"作了承诺\"时已用上社会规则；富特（2001）追问关于人的事实能否说明某些品格是德性。各处出处按文章参考列表，未逐一核对原著。",
+          "evidence_type": "理论",
+          "review": ""
         }
       ]
     },
@@ -9576,8 +9834,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.76,
+      "claims_count": 6,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "statement": "负反馈是 Agent 的\"灵魂\"——没有 error function 就没有系统",
@@ -9631,6 +9889,17 @@
           "confidence": 0.7,
           "status": "active",
           "evidence": "常见误解是\"控制论 = 负反馈、RL = 奖励函数，都是反馈\"。差异在作用层级：负反馈是 error → correction（`u = -K × error`），修正 prompt、工具、流程这些系统输入，当前 step 立即生效，不改模型；reward 是标量信号 → 策略梯度（`θ ← θ + ∇reward`），修正参数，作用在未来的行为分布上。一个在外面纠偏，一个在里面改脑子。实际系统里两者分两层：快回路是运行时控制（prompt shaping、tool routing、eval 反馈、retry、guardrails），目标是当前任务成功；慢回路是训练优化（reward modeling、policy optimization），目标是模型本身变强。所以 memory、RAG、self-reflection 都不改参数，属于快回路的高级 harness，不是学习。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "文章把科学方法是闭环的论述（[[控制论与科学方法论]]）用到个人判断上：L6 复盘时区分判断错、执行错还是运气，再带着更新过的认知重新观察。只分析、只阅读而不行动，就没有现实反馈，思考成了无限循环——相当于没有误差信号的开环。见 [[six-layer-thinking-loop]]、[[critical-thinking]]。",
           "evidence_type": "理论",
           "review": ""
         }
@@ -10288,8 +10557,8 @@
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 11,
-      "avg_confidence": 0.72,
+      "claims_count": 12,
+      "avg_confidence": 0.7,
       "claims": [
         {
           "statement": "日记存在写入与消费的结构错配",
@@ -10350,7 +10619,7 @@
           "statement": "知识图谱可视化让 PKC 从文本走向交互式图谱",
           "source": "2026-04-15-周三",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-02",
           "confidence": 0.7,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：规模数字标注为 2026-04-15 时点，或更新为当前 export-graph 统计  以下为原记录： 通过 Python 导出脚本（wiki → JSON）+ React 力导向图（react-force-graph-2d），PKC 的 53 个节点、141 条关联、180 条 Claims 可在浏览器中交互式浏览。部署到 GitHub Pages 后可随时访问，不依赖本地环境。这是 PKC 从\"编译知识\"到\"可视化知识生态\"的关键一步。",
@@ -10410,6 +10679,17 @@
           "status": "active",
           "evidence": "分水岭不在会不会用 AI，而在用它逃避思考还是加速思考（引子：Mark Cuban 的\"两种用 AI 的人\"，以及\"专业幻觉\"——AI 让人感觉更能干、底层能力却在流失）。PKC 做得对的：日记 → 提取 → 结构化 → 人工审核，自己是主体；每条 Claim 有来源、置信度、状态，是\"我的知识系统\"；用 harness 约束 AI；有冲突检测与演进的闭环。要改进的三项：① 确认偏差——几百条 Claim 有多少能脱口讲清？每周挑 3~5 条做不看 wiki 的解释测试（`wiki/paths` 的学习路径题库就是这件事的实现）；② 只进不出——给重要概念记录何时何处实际用过，否则是\"高级收藏\"；③ 顺序——重要主题先花 15 分钟写下\"我已知道什么、初步判断是什么\"，再用 AI 扩展。",
           "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "wiki 图谱的边全部来自自己写过的东西，只能反映\"已经想到的联系\"——这是编译式知识库的结构性局限，补法是让外部文献共现提示候选边、由自己定关系类型",
+          "source": "Obsidian里的三种知识图谱",
+          "first_seen": "2026-12-01",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "与 Graph View 比，wiki 图谱能说\"它们是什么关系、凭什么这么说、有多大把握\"（导出脚本只读概念、方法、决策三类页，解析节点、边的类型与描述、每条 Claim 的置信度）；但它看不到自己没写过的联系。补法与边界见 [[graph-engineering]] 的\"候选边\"Claim：外部共现只说明值得看一眼，不能直接进图，也不把生成的文件并进 vault。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -13445,8 +13725,8 @@
       "category": "媒体生成（Media Generation）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.64,
+      "claims_count": 6,
+      "avg_confidence": 0.63,
       "claims": [
         {
           "statement": "研发方、后训练方、推理服务方、接入平台是四个不同角色——Foundry 上的视频模型由 fal 推理，fal 一段在 Microsoft 设施之外，Microsoft 的产品条款与 DPA 不覆盖它",
@@ -13501,6 +13781,17 @@
           "status": "active",
           "evidence": "一条 15 秒《开经偈》短片，从系统语音配佛殿推镜的初版，到真人读诵配四镜头剪辑的成片：试听比看音色名字更能做决定；氛围之后，靠景别、动作和切点表达经文。单一案例。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "结构和动作在视频模型里只能当大致方向——参考视频迁移动作会走样，长镜头会越过 Prompt 写的终点；能不能进生产不看样片多漂亮，看它在自己的场景里漂不漂",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "用参考视频让 H3 Max 迁移一个\"单手挥动\"，三条都成了\"双手举起\"；LTX Fast 的 12 秒长镜头越过了终点。与\"保住长相差别很大\"那条合起来，就是选型时视频模型只接\"只要好看\"的部分，必须精确的交给代码或 3D（见 [[video-production-route-selection]]）。",
+          "evidence_type": "实测经验",
           "review": ""
         }
       ]
@@ -14159,8 +14450,8 @@
       "category": "具身智能（Embodied AI）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 11,
-      "avg_confidence": 0.68,
+      "claims_count": 13,
+      "avg_confidence": 0.67,
       "claims": [
         {
           "statement": "世界模型是角色不是架构——四条实现路线用不同语言描述世界（像素/特征/几何/方程），架构与生成机制只是路线内部的工程选择",
@@ -14281,6 +14572,28 @@
           "status": "active",
           "evidence": "LLM 的幻觉是编一段不存在的文字，世界模型的幻觉是编一个不存在的物理后果（估错摩擦系数、低估碰撞），在虚拟里不报错，下发执行器就是机械臂撞击、车辆失控。四类风险：物理幻觉（边界内自主、绕开模型的安全监视器、关键物理用方程兜底、上真机前回归）、潜空间不可审计（探针与闭环规划验证，评估器独立）、超真实合成内容让像素鉴伪失效（溯源与水印）、能力集中（开源基座对冲）。画面合理不等于物理正确，规划成功不等于表示可信。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "视频的三种生产方式对应世界模型的三条表示路线——Remotion 把世界写在代码里（方程路线，常常连方程都省掉）、Blender 放在真实存在的 3D 场景里（显式 3D 路线）、视频模型放在权重里（像素路线）；三条路线正在靠拢",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "每种方式都要维护一个\"画面里的世界\"——有哪些东西、在哪、怎么动——差别在世界放在哪里、由谁变成像素。代码里的世界不会走样也不会多出东西，代价是物理全靠自己写；3D 场景的一致性由表示保证，换机位还在；权重里的世界最逼真也最容易漂，\"画面合理不等于物理正确\"。融合在三处发生：Cosmos Transfer 拿仿真器输出的分割图、深度图当条件渲染成照片级视频（仿真管物理正确、模型管看起来真）；Marble 生成的场景能导出 mesh 放进游戏引擎；视频模型在补首尾帧、参考图、参考视频、相机参数这些控制。选型做法见 [[video-production-route-selection]]。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "文生、图生视频模型没有动作输入，只能回答\"接下来大概会是什么样\"，回答不了\"如果我这么做世界会怎样\"——按三要素标准是像素路线里的生成器，还不是世界模型；Genie 3 接收操作、实时生成下一秒画面，才跨进了世界模型",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "判据沿用本页\"三要素\"Claim 里的 action-conditioned Prediction：条件里没有动作，就没有 P(s'|s,a)。这条把 [[video-generation-model]] 与本页的 `contrasts` 关联落到了具体判据上。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -15394,6 +15707,79 @@
       ]
     },
     {
+      "id": "six-layer-thinking-loop",
+      "type": "method",
+      "title": "Six-Layer Thinking Loop",
+      "summary": "把一个真正困扰自己的问题按六层走一遍：观察（到底发生了什么）、定义（真正的问题是什么）、质疑（我凭什么认为自己是对的）、建模（背后的结构和机制）、推演（接下来可能发生什么）、反思（我是怎么得出这个判断的）。L6 做完回到 L1，带着更新过的认知重新观察。\n\n这六层是为了练习方便整合出来的，不是心理学里公认的量表。它的用处在于给\"深想\"一条可以反复走的路，并且每次走完能看出最弱的是哪一层，下次专门练它。已做成 deep-thinking skill，一体两面：实战时按六层逐层问、最后选出相对最优的选项；没有急事时每层一个专项练习。",
+      "tags": [
+        "wiki",
+        "method",
+        "critical-thinking"
+      ],
+      "category": "",
+      "method_type": "workflow",
+      "decision_status": null,
+      "claims_count": 5,
+      "avg_confidence": 0.56,
+      "claims": [
+        {
+          "statement": "六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "文章原话：\"这六层是为了练习方便整合出来的，不是心理学里公认的量表。\"闭环的说法与作者在《控制论与科学方法论》里的论述一致——科学方法本身就是这样一个闭环（见 [[negative-feedback]]）。引用本方法时应保留这一限定，不要把六层说成某个理论的标准分层。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "最容易跳过的是 L1 和 L2——遇到问题的第一反应往往已经是结论；一个模糊的问题被定义清楚，思考深度通常就提高了一截",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "走查示例\"为什么很多企业在 AI 上投入不少、业务上看不到价值\"：L2 把它改写成\"为什么部分企业在投入不断增加时，没能把投入转化成可持续的流程改善和可衡量的业务成果\"，并追问价值指什么、投入指什么、成功指什么、看多长时间。第一次实践里，L1 坚持\"我说的是事实\"，拆开后才看到一句话里混着事实、评判和对方在意的东西；L2 把\"说话太直接\"拆成要保留的（真诚）和要改的（想到答案就直接说出口）——定义一做清楚，后面的改法就出来了。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "L5 至少准备三个假设，各配行动与验证指标，再问哪个最值得先验证、哪个最便宜、哪个失败了也有信息",
+          "source": "如何训练自己的思考",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "走查里的三个假设：H1 员工能力不足 → 培训、带着做 → 看任务完成质量与耗时；H2 流程没变 → 重新设计流程与分工 → 看周期、成本、流程质量；H3 激励机制不匹配 → 调整管理与考核 → 看采用率、持续使用、业务成果。L4 的模型（技术能力 → 流程重设计 → 组织机制约束 → 业务结果）标明只是待验证的分析模型。skill 化后，L5 的产出固定为：相对最优的选项、依赖的假设、一周内的最小验证、回看日期。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "L3 的专项练习是\"对方认可的反方\"（ideological Turing test）——写三条隐含假设，用对方口吻第一人称写五到八句最有力的说法，按 1~5 分自评，5 分是对方读了会说\"这就是我想说的\"",
+          "source": "把六层思考用在人身上",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "术语出自 Bryan Caplan（据文章，未核原文）。1 分是故意挑一个最弱、最好驳的说法。第一次写得 4 分：最硬的那条证据被用对方的逻辑反过来解释了一遍，一个原本当作\"逃避\"的举动被解释成合理提议；差的一分是对方最可能说出口的\"你从一开始就对我有成见\"——不需要事实支撑就能成立，最难回应。两点观察：反方里的理由对方早就当面说过，只是没被放进自己的判断；替对方把话想全不等于同意或退让，想全了再直说，话更准、也更难被驳回。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个\"谁\"，L3 把\"所以应该\"写成三句话，写出中间那条原则",
+          "source": "实然与应然：中间那条原则",
+          "first_seen": "2026-11-30",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "想乱的具体原因：\"谁更可能判断正确\"\"谁有权决定\"\"出了错谁能纠正\"轮流成了讨论中心，却用的是同一个\"谁\"。封桥一例里，\"桥是否安全\"\"应不应该封\"\"谁有权下令封\"是三个问题，依据不同。第三句写出来就知道往哪里挖：争危险程度就补证据，争多大风险值得全城绕行就摆利害，争谁有权封就查授权。理论依据见 [[is-ought-problem]]。",
+          "evidence_type": "理论",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "three-layer-token-optimization",
       "type": "method",
       "title": "Three-Layer Token Optimization",
@@ -16485,6 +16871,70 @@
           "evidence": "三者功能高度重叠（都管\"做什么\"），Superpowers 管\"怎么做\"几乎必选搭配。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 待定——依据：依据不足：improveandrepeat 的体验文章只是单人对比 https://improveandrepeat.com/2026/04/are-superpowers-or-gsd-better-than-openspec ，不足以判定“只能三选一”是否仍成立"
+        }
+      ]
+    },
+    {
+      "id": "video-production-route-selection",
+      "type": "decision",
+      "title": "Video Production Route Selection (Remotion vs 3D vs Video Model)",
+      "summary": "",
+      "tags": [
+        "wiki",
+        "decision",
+        "video-generation",
+        "programmatic-video",
+        "world-model"
+      ],
+      "category": "",
+      "method_type": null,
+      "decision_status": "active",
+      "claims_count": 4,
+      "avg_confidence": 0.65,
+      "claims": [
+        {
+          "statement": "选生产方式先看画面主体——线条、文字、数据、地图用 Remotion；结构、机械、多机位用 3D；真人、表情、自然、氛围用视频模型，并且还要在自己的素材上验长相",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "地图片的航线用 Turf 按大圆截段，跨日期变更线时路线、相机和塔放在同一个经度世界副本里——本质是计算。坦克片的履带是链节网格沿封闭路径排开，交付前核对 13 个关键时刻；同类动作交给视频模型，H3 Max 用参考视频迁移\"单手挥动\"三条都成了\"双手举起\"，LTX Fast 12 秒长镜头越过了 Prompt 写的终点——结构和动作在视频模型里只能当大致方向。东京雨夜那条红雨衣、霓虹反光从头到尾都在；图生舞蹈放大人脸，H3 Turbo 最稳，Kling 后半段走样，两个 LTX 开头之后就像另一个人。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "写实人物在 3D 里的瓶颈是资产不是像素——底模里没有的结构，提高分辨率也生成不出来",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "参照一张真人照片改面试动画的应聘者，样片仍是\"积木感\"：头部只有 2,176 个基础顶点，全部角色网格没有一张照片贴图。同样的雨夜人物在 Blender 里要从底模、皮肤材质、毛发一路做上去。单一案例。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "三条路线的工程差别——改一处的方式、出片成本与时延、能留下什么、主要的坑各不相同",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "实测：Remotion 36 秒 1080p、1080 帧，改代码重导出，留下可复用的代码与参数，坑在资源异步加载与版本兼容；Blender 坦克 8 秒 540p 渲染约 2 分 39 秒、面试 1536 帧 720p 约 11 分 50 秒，改脚本重建或在工程里手改，留下 `.blend` 工程与资产，坑在资产质量与代码、工程不双向同步；视频模型 1080p 10 秒约 0.8–1.7 美元，6 秒 1080p 端到端 H3 约 40 秒、Kling 四到五分半，改 Prompt 重新抽卡，只留成片，坑在保不住长相动作、规格对了画面不一定对。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型",
+          "source": "世界模型系列06：视频的三种生产方式",
+          "first_seen": "2026-11-29",
+          "last_updated": "2026-12-02",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "地图片里的东方明珠是 Blender 脚本建的、34 个对象导出 GLB，主片 1080 帧由浏览器里 Three.js 把塔画在地图坐标上——Blender 管结构，Remotion 管地图、航线和镜头。《开经偈》四个镜头是 Kling 文生视频，字幕、切点、淡入淡出用 FFmpeg，人声是真人读诵；一镜一镜生成，不满意只重做那一镜。首尾帧都给定时模型自由发挥的空间很小，正适合让结构和终点由前者定、质感由模型补——这一种还没试，置信度按未验证处理。",
+          "evidence_type": "实测经验",
+          "review": ""
         }
       ]
     },
@@ -18602,6 +19052,30 @@
       "description": "\"授权通过\"由关系判断给出"
     },
     {
+      "source": "critical-thinking",
+      "target": "six-layer-thinking-loop",
+      "relation_type": "part-of",
+      "description": "怎么想：一条可以反复走的六层循环"
+    },
+    {
+      "source": "critical-thinking",
+      "target": "is-ought-problem",
+      "relation_type": "part-of",
+      "description": "从\"事情是这样\"走到\"所以应该这样\"时要补出的那条原则"
+    },
+    {
+      "source": "critical-thinking",
+      "target": "communication",
+      "relation_type": "contrasts",
+      "description": "同属\"把判断用出来\"：本页管想清楚，沟通管说清楚；\"用在人身上\"一块两边相接"
+    },
+    {
+      "source": "critical-thinking",
+      "target": "negative-feedback",
+      "relation_type": "uses",
+      "description": "觉察—推理—拓展—校验、L6 回到 L1，都是判断与现实偏差拿回来修正下一轮的闭环"
+    },
+    {
       "source": "cybernetics-agent-design",
       "target": "harness-engineering",
       "relation_type": "grounds",
@@ -19332,6 +19806,24 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "数字人 WebRTC 下行通道的建连层"
+    },
+    {
+      "source": "is-ought-problem",
+      "target": "critical-thinking",
+      "relation_type": "part-of",
+      "description": "思考与认知领域里，从事实走到\"应该\"时要补出的那一步"
+    },
+    {
+      "source": "is-ought-problem",
+      "target": "six-layer-thinking-loop",
+      "relation_type": "grounds",
+      "description": "L2 区分三个\"谁\"、L3 写出中间原则的理论依据"
+    },
+    {
+      "source": "is-ought-problem",
+      "target": "ontology-philosophy",
+      "relation_type": "contrasts",
+      "description": "同属哲学基础：本体论问\"什么存在\"，本页问\"从存在怎样推出应当\""
     },
     {
       "source": "kata-containers",
@@ -20930,6 +21422,12 @@
       "description": "空间智能分层栈的重建层为世界模型提供状态 s_t，世界模型层管状态转移"
     },
     {
+      "source": "world-model",
+      "target": "video-production-route-selection",
+      "relation_type": "extends",
+      "description": "视频生产三条路线是本页\"表示放在哪\"取舍在内容生产里的延伸"
+    },
+    {
       "source": "agent-in-sandbox-remote-control",
       "target": "aca-sandboxes",
       "relation_type": "uses",
@@ -21428,6 +21926,30 @@
       "description": "本流程是拒绝采样微调原理的可执行落地（采样→reward 过滤→LoRA 训练→存 checkpoint）"
     },
     {
+      "source": "six-layer-thinking-loop",
+      "target": "critical-thinking",
+      "relation_type": "part-of",
+      "description": "\"思考与认知\"领域里\"怎么想\"的那条路"
+    },
+    {
+      "source": "six-layer-thinking-loop",
+      "target": "negative-feedback",
+      "relation_type": "implements",
+      "description": "L6 回到 L1，是负反馈闭环在个人判断上的实例"
+    },
+    {
+      "source": "six-layer-thinking-loop",
+      "target": "communication",
+      "relation_type": "produces",
+      "description": "用在人身上时，L1~L3 的产物（三层拆分、对方认可的反方）直接变成改写说法的依据"
+    },
+    {
+      "source": "six-layer-thinking-loop",
+      "target": "presentation-preparation",
+      "relation_type": "contrasts",
+      "description": "同为\"先想清楚再动手\"：演讲准备先定目的、听众与结构，六层先定事实、问题与反方"
+    },
+    {
       "source": "three-layer-token-optimization",
       "target": "caveman-token-compression",
       "relation_type": "uses",
@@ -21848,6 +22370,36 @@
       "description": "基于此决策的 GSD 执行流程"
     },
     {
+      "source": "video-production-route-selection",
+      "target": "world-model",
+      "relation_type": "extends",
+      "description": "三种生产方式把场景状态放在代码、3D 场景、模型权重里，是世界模型\"表示放在哪\"这组取舍在内容生产里的延伸"
+    },
+    {
+      "source": "video-production-route-selection",
+      "target": "video-generation-model",
+      "relation_type": "uses",
+      "description": "选项 C"
+    },
+    {
+      "source": "video-production-route-selection",
+      "target": "frame-driven-rendering",
+      "relation_type": "uses",
+      "description": "选项 A 的确定性来源"
+    },
+    {
+      "source": "video-production-route-selection",
+      "target": "programmatic-video",
+      "relation_type": "uses",
+      "description": "选项 A 的工作流，以及 Blender 出资产给 Remotion 的组合"
+    },
+    {
+      "source": "video-production-route-selection",
+      "target": "video-model-test-plan",
+      "relation_type": "uses",
+      "description": "\"真人用视频模型\"之后那一步：在自己的素材上验证保得住长相"
+    },
+    {
       "source": "voice-agent-build-approach",
       "target": "voice-live-agent",
       "relation_type": "uses",
@@ -22117,6 +22669,14 @@
         "communication",
         "presentation",
         "ai-writing-fingerprint"
+      ]
+    },
+    {
+      "id": "",
+      "name": "思考与认知",
+      "members": [
+        "critical-thinking",
+        "is-ought-problem"
       ]
     },
     {
