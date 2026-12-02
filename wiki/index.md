@@ -252,6 +252,11 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[presentation]] — 演讲：听众只能一棵树一棵树地看森林，所以先定结构；16 种叙述结构按用途分四组、7 种开场白、外部串词与图表串联，与技术写作的对照
 - [[ai-writing-fingerprint]] — AI 味：内容、语言、风格、交流四类语言指纹，四个成因，提示、后处理、agent、模型四层去除
 
+### 思考与认知
+
+- [[critical-thinking]] — 批判性思考（领域根页）：缺的不是输入而是训练思考过程的机制；能力按领域分布、读书七问、合理化陷阱、觉察与思辨互不替代、对人下判断时判断与取证分开
+- [[is-ought-problem]] — 实然与应然：从事实走到"应该"中间总藏着一条原则；休谟原文与强读法、七条常用中间原则、冲突时四步权衡、谁更懂与谁有权决定
+
 ### 工程质量与测试
 
 - [[architecture-testing]] — 架构测试：可执行架构约束系统（ArchUnit/dependency-cruiser/Tach）
@@ -310,6 +315,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[programmatic-video]] — 程序化视频：Remotion / HyperFrames 选型 + agent 工作流（帧和顺序写分镜 → 五层功能 → 内置浏览器预览闭环 → 选渲染位置导出 → WebP 嵌入）
 - [[regulation-first-design]] — Regulation-First 设计：先定被调节量（需求对齐度、功能可见性）→ 扰动 → 反馈 → 调节器 → 封装 harness；附启动清单与失败诊断表
 - [[presentation-preparation]] — 演讲准备：四个关键问题 → 头脑风暴归成罗马石柱 → 选叙述结构 → 开场 → 串联 → 逐页大纲；做成 PPT 前置讨论 skill（Inversion 模式）
+- [[six-layer-thinking-loop]] — 六层思考循环：观察 → 定义 → 质疑 → 建模 → 推演 → 反思，L6 回到 L1；L3 专项练"对方认可的反方"，"所以应该"写成三句话；做成 deep-thinking skill
 
 ### Layered Strategy（分层策略）
 
@@ -358,6 +364,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[hybrid-inference-framework-selection]] — Hybrid 模型推理框架选型：llama.cpp vs vLLM vs SGLang
 - [[rl-infra-framework-selection]] — Agent RL 基础设施框架选型：VERL vs Slime vs OpenRLHF vs TRL
 - [[foundry-agent-type-selection]] — Foundry Agent 选型：Prompt / Prompt + Copilot harness / Hosted 三档，Runtime 与 harness 归属主线 + 治理分层
+- [[video-production-route-selection]] — 视频的三种生产方式怎么选：先看画面主体，必须精确的放进代码或 3D，只要好看的交给视频模型；三者把世界放在代码、3D 场景、模型权重里
 - [[resident-vs-session-agent-runtime]] — AKS 自建 agent runtime 的两种形态：常驻实例 vs 会话调度 vs 混合，三问决策 + 深入对比清单 + 客户场景识别
 - [[aks-vs-aca-sandbox]] — AKS Pod Sandboxing vs ACA Sandboxes：同一个 VMM，ACA 产品化最高、AKS 可控最高；五问决策树分流到 dynamic sessions / AKS / ACA
 - [[copilot-studio-harness-selection]] — Copilot Studio harness 选型：现列三种（Microsoft Copilot / Customer Conversation / Standard），按任务重量选，建后不能互转，都不能被浏览器 app 同步调用

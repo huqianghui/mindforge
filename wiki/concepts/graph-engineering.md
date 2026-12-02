@@ -1,7 +1,7 @@
 ---
 title: "Graph Engineering"
 created: "2026-08-16"
-updated: "2026-11-16"
+updated: "2026-12-02"
 tags:
   - wiki
   - concept
@@ -79,11 +79,34 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 > 本页作三含义的索引归口，量化论断分散在关联页：① 成本红线（单轮通过率 <50% 时并行图比顺序循环贵、盯 cost per successful completion）→ 详见 [[loop-engineering]]；② 单循环四死法与拓扑解法、锚点论（ungrounded vs grounded 才是持久的轴）→ 详见 [[loop-engineering]]；③ 显式图 vs 隐式图路线对垒（Claude workflows 可审计脚本 vs Codex Multi-agent V2 加密委派，"图的运维才是护城河"）→ 详见 [[model-harness-codesign]]；④ 图 vs 向量胜负域独立基准（multi-hop/时间推理/跨语料赢、简单查找不赢、混合永远赢过纯图）→ 详见 [[wiki-over-rag-for-personal-knowledge]]；⑤ wikilink vault=80% GraphRAG 索引、PKC 站在 linter+eval 全球空白 gap 中 → 详见 [[personal-knowledge-compiler]]。
 
+### Claim: "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层
+
+- **来源**：[[Obsidian里的三种知识图谱]]
+- **首次出现**：2026-12-01
+- **最近更新**：2026-12-02
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：实测经验
+
+> Graph View 扫描 vault 里所有 `.md`，一个文件一个点、一个链接一条线，不知道链接是"组成部分"还是"对比"，也看不到页面里的论断与置信度；Filters 用 `path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions` 能滤掉日记和文章，但线照样没有类型。autograph 源码约 180 行：用 pygetpapers 从 Europe PMC 取论文（默认 500 篇），只取作者关键词 `keywordList`，一个关键词一个文件、同篇论文的其他关键词互链，再交给同一个 Graph View 显示。放到 AI 方向有四处不合适：数据源偏生命科学、N 个关键词两两互连使图挤成一个球、上百个无 frontmatter 的文件会混进 vault 与索引、2023 年后停更。按数据层比，它没有关系类型、Claim 和复核，取代现有方案是倒退。
+
+### Claim: 外部文献共现只能产出"候选边"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是"值得看一眼"，不能当证据直接进图
+
+- **来源**：[[Obsidian里的三种知识图谱]]
+- **首次出现**：2026-12-01
+- **最近更新**：2026-12-02
+- **置信度**：0.5
+- **状态**：active
+- **证据类型**：理论
+
+> autograph 的 README 说受 Manfred Kochen 启发，目标是找不同领域之间隐藏的联系；文献挖掘里常说的 ABC 模型，Swanson 曾据此从文献推出鱼油可能缓解雷诺病（据文章，未核原始文献）。借鉴方式三步：① 对 wiki 里尚未连线的两个概念，用 OpenAlex 或 Semantic Scholar 统计近两年共现论文数，超阈值列为候选；② 候选进知识差距报告或待审清单，由人定该不该连、连成哪种类型；③ 进入陌生领域时在 vault 外临时生成一张图看主题构成，看完即删。尚未实施。
+
 ## 冲突与演进
 
 - 2026-08-07：《Graph Engineering全景解析》成文，三含义拆分 + 考据（含伪造内容甄别）。
 - 2026-08-16：建页（用户裁决突破单篇门槛：与 loop-engineering 直接衔接 + 全文即深度专文）。本页定位为三含义的伞形索引页，量化论断已分散注入 loop-engineering / model-harness-codesign / personal-knowledge-compiler / wiki-over-rag 四页，本页不重复收录，以第 4 条 Claim 作路由。typed-edges 原子概念挂候选等第 2 篇引用。
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 2、长效 2
+- 2026-12-02：《Obsidian 里的三种知识图谱》补两条——工具按显示、数据生成、生成 + 显示三层分开比；外部共现只作候选边。`literature-based-discovery`、`autograph-obsidian`、`obsidian-graph-view` 不单独建页（见 LOOP_STATE HOLD 区）。
 
 ## 关联概念
 
@@ -97,3 +120,4 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 - [[Graph-Engineering的三重含义]] — 核心来源：词源考据、三含义拆分、模型写图、决策矩阵、治理要点、GraphRAG 基准综述
 - [[2026-08-07-周五]] — graph engineering 研究成文记录
+- [[Obsidian里的三种知识图谱]] — Graph View / autograph / wiki 图谱三层分工、外部共现作候选边
