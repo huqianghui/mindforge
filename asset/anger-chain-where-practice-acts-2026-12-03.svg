@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 660" width="1220" height="660" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+    <marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b3024"/>
+    </marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c4502a"/>
+    </marker>
+  </defs>
+
+  <rect width="1220" height="660" fill="#fbf6ec"/>
+
+  <!-- 标题 -->
+  <text x="45" y="48" font-size="24" fill="#3b3024" font-weight="bold">一把火是怎么起来的</text>
+  <text x="45" y="76" font-size="15" fill="#6b5a45">以及我练过的东西，各自作用在哪一步</text>
+
+  <!-- 上方括注 -->
+  <g fill="none" stroke-width="2.2" filter="url(#rough)">
+    <path d="M425,152 L425,142 L765,142 L765,152" stroke="#3f7d55"/>
+    <path d="M805,152 L805,142 L955,142 L955,152" stroke="#c4502a"/>
+  </g>
+  <text x="595" y="130" font-size="16" fill="#3f7d55" text-anchor="middle" font-weight="bold">这次动的是这两步</text>
+  <text x="880" y="108" font-size="15" fill="#c4502a" text-anchor="middle">以前的功夫</text>
+  <text x="880" y="130" font-size="15" fill="#c4502a" text-anchor="middle">用在这里，太晚</text>
+
+  <!-- 当下状态 -->
+  <g filter="url(#rough)">
+    <rect x="1010" y="52" width="170" height="82" rx="10" fill="#f6e7c8" stroke="#b8862e" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+  <text x="1095" y="78" font-size="15" fill="#3b3024" text-anchor="middle" font-weight="bold">当下的状态</text>
+  <text x="1095" y="100" font-size="14" fill="#3b3024" text-anchor="middle">心情差、连续被激怒</text>
+  <text x="1095" y="120" font-size="14" fill="#3b3024" text-anchor="middle">→ 一点就着</text>
+  <path d="M1030,136 Q990,160 950,168" fill="none" stroke="#b8862e" stroke-width="2" marker-end="url(#ink)"/>
+
+  <!-- 主链条 -->
+  <g filter="url(#rough)" stroke="#3b3024" stroke-width="2.2">
+    <rect x="45" y="165" width="150" height="72" rx="12" fill="#fffaf0"/>
+    <rect x="235" y="165" width="150" height="72" rx="12" fill="#fffaf0"/>
+    <rect x="425" y="165" width="150" height="72" rx="12" fill="#e5f0e2"/>
+    <rect x="615" y="165" width="150" height="72" rx="12" fill="#e5f0e2"/>
+    <rect x="805" y="165" width="150" height="72" rx="12" fill="#f7d6c4"/>
+    <rect x="995" y="165" width="150" height="72" rx="12" fill="#fffaf0"/>
+  </g>
+  <g font-size="17" fill="#3b3024" text-anchor="middle" font-weight="bold">
+    <text x="120" y="207">事情发生</text>
+    <text x="310" y="198">给对方定性</text>
+    <text x="500" y="207">碰到心里的应然</text>
+    <text x="690" y="207">这事对我有多重</text>
+    <text x="880" y="207">起火</text>
+    <text x="1070" y="207">当下失态</text>
+  </g>
+  <text x="310" y="222" font-size="13" fill="#6b5a45" text-anchor="middle">"不公平""不讲理"</text>
+  <g stroke="#3b3024" stroke-width="2" marker-end="url(#ink)">
+    <line x1="197" y1="201" x2="231" y2="201"/>
+    <line x1="387" y1="201" x2="421" y2="201"/>
+    <line x1="577" y1="201" x2="611" y2="201"/>
+    <line x1="767" y1="201" x2="801" y2="201"/>
+    <line x1="957" y1="201" x2="991" y2="201"/>
+  </g>
+
+  <!-- 第 3 步里的应然 -->
+  <g filter="url(#rough)">
+    <rect x="45" y="282" width="228" height="136" rx="10" fill="#fffaf0" stroke="#6b5a45" stroke-width="1.8" stroke-dasharray="5 4"/>
+  </g>
+  <text x="60" y="308" font-size="15" fill="#3b3024" font-weight="bold">心里的应然（还在增加）</text>
+  <g font-size="14" fill="#3b3024">
+    <text x="60" y="334">· 他应该……</text>
+    <text x="60" y="356">· 我应该一个人扛</text>
+    <text x="60" y="378">· 我应该是更被看重的</text>
+    <text x="60" y="400">· 别冤枉我、别轻视我……</text>
+  </g>
+
+  <!-- 练习作用卡片 -->
+  <g filter="url(#rough)" stroke-width="2">
+    <rect x="425" y="282" width="150" height="136" rx="10" fill="#e5f0e2" stroke="#3f7d55"/>
+    <rect x="615" y="282" width="150" height="136" rx="10" fill="#f6e7c8" stroke="#b8862e"/>
+    <rect x="805" y="282" width="150" height="136" rx="10" fill="#f7d6c4" stroke="#c4502a"/>
+  </g>
+  <g stroke-width="1.6" stroke-dasharray="4 4">
+    <line x1="500" y1="239" x2="500" y2="280" stroke="#3f7d55"/>
+    <line x1="690" y1="239" x2="690" y2="280" stroke="#b8862e"/>
+    <line x1="880" y1="239" x2="880" y2="280" stroke="#c4502a"/>
+  </g>
+  <g font-size="14" fill="#3b3024" text-anchor="middle">
+    <text x="500" y="308" font-size="15" font-weight="bold">实然 / 应然</text>
+    <text x="500" y="334">事后复盘，</text>
+    <text x="500" y="356">改写期待；</text>
+    <text x="500" y="378">当下才没有燃料</text>
+
+    <text x="690" y="308" font-size="15" font-weight="bold">处境变了</text>
+    <text x="690" y="334">团队一时没活干，</text>
+    <text x="690" y="356">不是天大的事</text>
+
+    <text x="880" y="308" font-size="15" font-weight="bold">冥想、旁观</text>
+    <text x="880" y="334">火小、状态好时</text>
+    <text x="880" y="356">管用；</text>
+    <text x="880" y="378">连续被激怒时</text>
+    <text x="880" y="400">一下子想不起来</text>
+  </g>
+
+  <!-- 以前一直在转的圈 -->
+  <g filter="url(#rough)" stroke="#c4502a" stroke-width="2" fill="#fbe9df">
+    <rect x="990" y="460" width="160" height="50" rx="10"/>
+    <rect x="640" y="460" width="160" height="50" rx="10"/>
+    <rect x="290" y="460" width="160" height="50" rx="10"/>
+  </g>
+  <g font-size="15" fill="#3b3024" text-anchor="middle">
+    <text x="1070" y="491">伤了自己和身边人</text>
+    <text x="720" y="491">懊悔，积在心里</text>
+    <text x="370" y="491">下次更敏感</text>
+  </g>
+  <g stroke="#c4502a" stroke-width="2" fill="none" marker-end="url(#red)">
+    <line x1="1070" y1="239" x2="1070" y2="456"/>
+    <line x1="988" y1="485" x2="804" y2="485"/>
+    <line x1="638" y1="485" x2="454" y2="485"/>
+    <line x1="330" y1="458" x2="330" y2="241"/>
+  </g>
+  <text x="545" y="510" font-size="14" fill="#c4502a" text-anchor="middle">以前一直在转的圈</text>
+  <text x="345" y="300" font-size="13" fill="#c4502a">更容易</text>
+  <text x="345" y="318" font-size="13" fill="#c4502a">定性、起火</text>
+  <text x="720" y="534" font-size="14" fill="#3f7d55" text-anchor="middle">这次清掉了一回</text>
+
+  <!-- 底子 -->
+  <g filter="url(#rough)">
+    <rect x="45" y="570" width="1130" height="56" rx="12" fill="#f3ead6" stroke="#b8862e" stroke-width="1.8" stroke-dasharray="8 5"/>
+  </g>
+  <text x="610" y="604" font-size="16" fill="#3b3024" text-anchor="middle">底子：多年修行、阅历——让人愿意放下，复盘也做得进去</text>
+</svg>
