@@ -39,6 +39,12 @@ path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions
 
 图会清楚很多，但线照样没有类型。
 
+最近又装了一个新插件 Galaxy View，把同一份链接数据画成可以飞行穿梭的 3D 星空：
+
+![Galaxy View 中只看 Notes 文件夹并选中一篇文章|900](../../asset/obsidian-galaxy-view-2026-12-03.png)
+
+左侧可以切换几种视觉风格，按文件夹筛选（这里只留了 Notes 下的 198 篇文章）；点中一篇文章，右侧卡片列出它的标签、入链和出链数量、日期和开头摘要，还能只看一度或二度相邻的文件。它比 Graph View 好看，交互也多一些，但读的还是文件之间的链接，线依旧不分类型，卡片里也看不到论断和置信度。换的是显示器，数据还是那一层。
+
 ## autograph：从论文关键词生成文件
 
 autograph 的源码只有一个 Python 文件，大约 180 行，做的事情很直接：
