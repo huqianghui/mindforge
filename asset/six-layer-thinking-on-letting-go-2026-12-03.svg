@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2c3a4a"/>
+    </marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f7d55"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f3f6fa"/>
+
+  <text x="60" y="50" font-size="24" fill="#2c3a4a" font-weight="bold">我是怎么一层层想到这里的</text>
+  <text x="60" y="78" font-size="15" fill="#5a6878">用六层思考，把"不着相，不内耗"从哪里来想了一遍</text>
+
+  <!-- 卡片 -->
+  <g filter="url(#rough)" stroke-width="2.2" fill="#ffffff">
+    <rect x="60"  y="110" width="330" height="262" rx="14" stroke="#4a7fae"/>
+    <rect x="435" y="110" width="330" height="262" rx="14" stroke="#3f8f80"/>
+    <rect x="810" y="110" width="330" height="262" rx="14" stroke="#c0832a"/>
+    <rect x="810" y="440" width="330" height="262" rx="14" stroke="#b5553a"/>
+    <rect x="435" y="440" width="330" height="262" rx="14" stroke="#7458a3"/>
+    <rect x="60"  y="440" width="330" height="262" rx="14" stroke="#3f7d55"/>
+  </g>
+
+  <!-- 徽章 -->
+  <g filter="url(#rough)">
+    <circle cx="100" cy="150" r="24" fill="#4a7fae"/>
+    <circle cx="475" cy="150" r="24" fill="#3f8f80"/>
+    <circle cx="850" cy="150" r="24" fill="#c0832a"/>
+    <circle cx="850" cy="480" r="24" fill="#b5553a"/>
+    <circle cx="475" cy="480" r="24" fill="#7458a3"/>
+    <circle cx="100" cy="480" r="24" fill="#3f7d55"/>
+  </g>
+  <g font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+    <text x="100" y="156">L1</text><text x="475" y="156">L2</text><text x="850" y="156">L3</text>
+    <text x="850" y="486">L4</text><text x="475" y="486">L5</text><text x="100" y="486">L6</text>
+  </g>
+
+  <!-- 图标 -->
+  <g fill="none" stroke-width="2.4" filter="url(#rough)">
+    <!-- L1 眼睛 -->
+    <path d="M318,150 Q343,128 368,150 Q343,172 318,150 z" stroke="#4a7fae"/>
+    <circle cx="343" cy="150" r="7" fill="#4a7fae" stroke="#4a7fae"/>
+    <!-- L2 靶心 -->
+    <circle cx="718" cy="150" r="20" stroke="#3f8f80"/>
+    <circle cx="718" cy="150" r="11" stroke="#3f8f80"/>
+    <circle cx="718" cy="150" r="3" fill="#3f8f80" stroke="#3f8f80"/>
+    <!-- L4 结构 -->
+    <line x1="1078" y1="466" x2="1110" y2="466" stroke="#b5553a"/>
+    <line x1="1078" y1="466" x2="1094" y2="494" stroke="#b5553a"/>
+    <line x1="1110" y1="466" x2="1094" y2="494" stroke="#b5553a"/>
+    <circle cx="1078" cy="466" r="6" fill="#fff" stroke="#b5553a"/>
+    <circle cx="1110" cy="466" r="6" fill="#fff" stroke="#b5553a"/>
+    <circle cx="1094" cy="494" r="6" fill="#fff" stroke="#b5553a"/>
+    <!-- L5 分岔 -->
+    <path d="M700,495 L718,478 M718,478 L703,462 M718,478 L738,478" stroke="#7458a3"/>
+    <path d="M700,495 L688,507" stroke="#7458a3"/>
+    <path d="M733,472 L740,478 L733,484" stroke="#7458a3"/>
+    <path d="M703,469 L702,461 L710,462" stroke="#7458a3"/>
+    <!-- L6 回环 -->
+    <path d="M362,470 A18,18 0 1 0 366,490" stroke="#3f7d55"/>
+    <path d="M356,464 L363,470 L355,476" stroke="#3f7d55"/>
+  </g>
+  <text x="1094" y="164" font-size="40" fill="#c0832a" text-anchor="middle" font-weight="bold" font-family="Georgia, serif">?</text>
+
+  <!-- 标题与问题 -->
+  <g fill="#2c3a4a" font-size="19" font-weight="bold">
+    <text x="136" y="148">观察</text><text x="511" y="148">定义</text><text x="886" y="148">质疑</text>
+    <text x="886" y="478">建模</text><text x="511" y="478">推演</text><text x="136" y="478">反思</text>
+  </g>
+  <g fill="#5a6878" font-size="14">
+    <text x="136" y="168">到底发生了什么</text><text x="511" y="168">真正问的是什么</text><text x="886" y="168">凭什么这么认为</text>
+    <text x="886" y="498">背后的结构是什么</text><text x="511" y="498">当前最可信的解释</text><text x="136" y="498">我是怎么想出来的</text>
+  </g>
+  <g stroke="#d5dce5" stroke-width="1.4">
+    <line x1="80" y1="190" x2="370" y2="190"/><line x1="455" y1="190" x2="745" y2="190"/><line x1="830" y1="190" x2="1120" y2="190"/>
+    <line x1="830" y1="520" x2="1120" y2="520"/><line x1="455" y1="520" x2="745" y2="520"/><line x1="80" y1="520" x2="370" y2="520"/>
+  </g>
+
+  <!-- 内容 -->
+  <g fill="#2c3a4a" font-size="14">
+    <text x="80" y="218">· 练了多年冥想、旁观，读佛理、</text>
+    <text x="92" y="240">道德经</text>
+    <text x="80" y="266">· 当下还是会被激怒，伤己伤人</text>
+    <text x="80" y="292">· 两件事：同级拉自己人做新活，</text>
+    <text x="92" y="314">上级让我去唱黑脸</text>
+    <text x="80" y="340">· 过一遍实然 / 应然，一下子释怀</text>
+
+    <text x="455" y="218">· "释怀"是什么：当下就没火，</text>
+    <text x="467" y="240">不再一点就炸</text>
+    <text x="455" y="266">· 真正的问题：修了多年管不住，</text>
+    <text x="467" y="288">这次为什么一下子就通了？</text>
+    <text x="455" y="314">· 认知题：要一个可信的解释，</text>
+    <text x="467" y="336">不是做决定</text>
+
+    <text x="830" y="218">· 五种解释：工具 / 拐点 / 成熟 /</text>
+    <text x="842" y="240">处境变了 / 还没被考验</text>
+    <text x="830" y="266">· 我选：处境变了 + 还没被考验，</text>
+    <text x="842" y="288">约 60%</text>
+    <text x="830" y="314">· 提防：把慢慢的变化讲成"一下子"</text>
+    <text x="830" y="340">· 推翻信号：多人面前失态</text>
+
+    <text x="830" y="548">· 定性 → 应然 → 分量 → 起火 → 失态</text>
+    <text x="830" y="574">· 冥想作用在起火之后，太晚；</text>
+    <text x="842" y="596">状态差时想不起来</text>
+    <text x="830" y="622">· 这次动的是应然和分量两步</text>
+    <text x="830" y="648">· 最没把握："我应该更被看重"</text>
+    <text x="842" y="670">这类应然还没处理</text>
+
+    <text x="455" y="548">· 火前两步被拿掉，积压清掉一回</text>
+    <text x="455" y="574">· 多年修行、阅历是底子</text>
+    <text x="455" y="600">· 验证：心里一动，当天记一行——</text>
+    <text x="467" y="622">哪条应然、多重、状态、火起没起</text>
+    <text x="455" y="648">· 置信度 60%</text>
+    <text x="455" y="674">· 一个月后回看</text>
+
+    <text x="80" y="548">· 起初："这个就是最优解"</text>
+    <text x="80" y="574">· 现在：处境变了、还没被考验</text>
+    <text x="92" y="596">为主，工具只是其中一份</text>
+    <text x="80" y="622">· 下次：先想应然的几种可能和潜台词，</text>
+    <text x="92" y="644">照这个人的习惯放低标准</text>
+    <text x="80" y="670" fill="#3f7d55" font-weight="bold">· 一旦明白，不贰过，不再为它发火</text>
+  </g>
+
+  <!-- 连接箭头 -->
+  <g stroke="#2c3a4a" stroke-width="2.2" fill="none" marker-end="url(#ar)">
+    <path d="M393,241 Q413,232 431,241"/>
+    <path d="M768,241 Q788,232 806,241"/>
+    <path d="M975,375 Q985,405 975,436"/>
+    <path d="M807,571 Q787,580 769,571"/>
+    <path d="M432,571 Q412,580 394,571"/>
+  </g>
+
+  <!-- 回看 -->
+  <path d="M225,705 L225,745 L30,745 L30,241 L56,241" fill="none" stroke="#3f7d55" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arg)"/>
+  <text x="250" y="772" font-size="15" fill="#3f7d55">一个月后回看：看到新的事实，再从 L1 走一圈</text>
+</svg>
