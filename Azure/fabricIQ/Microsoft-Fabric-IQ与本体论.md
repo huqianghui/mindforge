@@ -6,6 +6,9 @@ tags: [ontology, microsoft-fabric, fabric-iq, semantic-model, data-platform, azu
 
 # Microsoft Fabric IQ 与本体论
 
+> [!NOTE]
+> 本文写于 2026-03，描述的是 Fabric IQ 本体的旧版体验。新版的规则、图执行和 Agent 用法已有变化，见 [Ontology 系列 03：Fabric IQ 新版本体做什么、不做什么](../../Notes/Ontology/Ontology系列03：Fabric-IQ新版本体做什么、不做什么.md)。
+
 ## 一、Microsoft Fabric IQ 是什么？
 
 **Fabric IQ（预览版）** 是 Microsoft Fabric 平台中的一个全新工作负载（Workload），其定位是**统一企业数据语义层**——将分散在 OneLake 各处的数据，按照业务语言组织起来，为分析、AI Agent 和应用程序提供一致的语义含义和上下文。

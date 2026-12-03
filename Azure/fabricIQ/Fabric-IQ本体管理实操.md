@@ -7,6 +7,9 @@ source: https://mp.weixin.qq.com/s/OeqokKC0loVGKou59yNhlg
 
 # Fabric IQ 本体管理实操
 
+> [!NOTE]
+> 本文写于 2026-03，描述的是 Fabric IQ 本体的旧版体验。新版的规则、图执行和 Agent 用法已有变化，见 [Ontology 系列 03：Fabric IQ 新版本体做什么、不做什么](../../Notes/Ontology/Ontology系列03：Fabric-IQ新版本体做什么、不做什么.md)。
+
 > 本文基于微信公众号文章整理，聚焦 Fabric IQ 中本体的实操流程，去除了与 Fabric IQ 无关的内容。理论部分可参考 [Microsoft Fabric IQ 与本体论](Microsoft-Fabric-IQ与本体论.md)。
 
 ## 一、Fabric IQ Ontology 的核心价值
