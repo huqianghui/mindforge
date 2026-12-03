@@ -14,7 +14,7 @@ export default function Legend() {
         p: 1.5,
         zIndex: 10,
         minWidth: 120,
-        bgcolor: 'rgba(255,255,255,0.95)',
+        bgcolor: (t) => (t.palette.mode === 'dark' ? 'rgba(12,15,26,0.85)' : 'rgba(255,255,255,0.95)'),
       }}
     >
       <Typography variant="caption" sx={{ fontWeight: 700, mb: 0.5, display: 'block' }}>

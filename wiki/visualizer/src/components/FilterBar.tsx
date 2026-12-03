@@ -17,7 +17,11 @@ interface FilterBarProps {
   activeRelationTypes: Set<string>;
   toggleRelationType: (type: string) => void;
   onSearchSelect: (nodeId: string) => void;
+  viewMode: ViewMode;
+  onViewModeChange: (mode: ViewMode) => void;
 }
+
+export type ViewMode = 'galaxy' | 'flat';
 
 export default function FilterBar({
   stats,
@@ -27,15 +31,46 @@ export default function FilterBar({
   activeRelationTypes,
   toggleRelationType,
   onSearchSelect,
+  viewMode,
+  onViewModeChange,
 }: FilterBarProps) {
   return (
-    <AppBar position="static" sx={{ bgcolor: '#1a237e' }}>
+    <AppBar position="static" sx={{ bgcolor: viewMode === 'galaxy' ? '#0b0e1a' : '#1a237e' }}>
       <Toolbar sx={{ gap: 2, flexWrap: 'wrap', py: 1 }}>
         <Typography variant="h6" sx={{ fontWeight: 700, mr: 2, whiteSpace: 'nowrap' }}>
           Wiki 知识图谱
         </Typography>
 
         <SearchBox nodes={allNodes} onSelect={onSearchSelect} />
+
+        <ToggleButtonGroup
+          size="small"
+          exclusive
+          value={viewMode}
+          onChange={(_, v: ViewMode | null) => v && onViewModeChange(v)}
+        >
+          {(
+            [
+              ['galaxy', '星空'],
+              ['flat', '平面'],
+            ] as const
+          ).map(([key, label]) => (
+            <ToggleButton
+              key={key}
+              value={key}
+              sx={{
+                color: '#fff',
+                borderColor: 'rgba(255,255,255,0.3)',
+                textTransform: 'none',
+                px: 1.5,
+                '&.Mui-selected': { bgcolor: 'rgba(138,180,255,0.35)', color: '#fff' },
+                '&.Mui-selected:hover': { bgcolor: 'rgba(138,180,255,0.45)' },
+              }}
+            >
+              {label}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <Typography variant="body2" sx={{ opacity: 0.8, whiteSpace: 'nowrap' }}>

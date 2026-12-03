@@ -47,20 +47,38 @@ export const RELATION_TYPE_LABELS: Record<string, string> = {
   untyped: '未分类',
 };
 
+const FONT_FAMILY = [
+  '-apple-system',
+  'BlinkMacSystemFont',
+  '"Segoe UI"',
+  'Roboto',
+  '"Noto Sans SC"',
+  'sans-serif',
+].join(',');
+
 export const theme = createTheme({
   palette: {
     primary: { main: '#1a237e' },
     secondary: { main: '#ff8c42' },
     background: { default: '#fafafa' },
   },
-  typography: {
-    fontFamily: [
-      '-apple-system',
-      'BlinkMacSystemFont',
-      '"Segoe UI"',
-      'Roboto',
-      '"Noto Sans SC"',
-      'sans-serif',
-    ].join(','),
+  typography: { fontFamily: FONT_FAMILY },
+});
+
+// 星空模式下图谱区域（面板、图例）用的深色主题
+export const galaxyTheme = createTheme({
+  palette: {
+    mode: 'dark',
+    primary: { main: '#8ab4ff' },
+    secondary: { main: '#ff8c42' },
+    background: { default: '#04050a', paper: 'rgba(12,15,26,0.9)' },
+  },
+  typography: { fontFamily: FONT_FAMILY },
+  components: {
+    MuiDrawer: {
+      styleOverrides: {
+        paper: { backdropFilter: 'blur(10px)', borderLeft: '1px solid rgba(138,180,255,0.15)' },
+      },
+    },
   },
 });

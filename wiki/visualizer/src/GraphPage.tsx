@@ -2,12 +2,25 @@ import { useState, useCallback } from 'react';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import Typography from '@mui/material/Typography';
+import { ThemeProvider } from '@mui/material/styles';
 import { useGraphData } from './hooks/useGraphData';
-import FilterBar from './components/FilterBar';
+import FilterBar, { type ViewMode } from './components/FilterBar';
 import GraphViewer from './components/GraphViewer';
+import GalaxyViewer from './components/GalaxyViewer';
 import NodePanel from './components/NodePanel';
 import Legend from './components/Legend';
 import type { GraphNode } from './types';
+import { theme, galaxyTheme } from './theme';
+
+const VIEW_MODE_KEY = 'mindforge.graph.viewMode';
+
+function loadViewMode(): ViewMode {
+  try {
+    return localStorage.getItem(VIEW_MODE_KEY) === 'flat' ? 'flat' : 'galaxy';
+  } catch {
+    return 'galaxy';
+  }
+}
 
 export default function GraphPage() {
   const {
@@ -24,6 +37,16 @@ export default function GraphPage() {
 
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
   const [focusNodeId, setFocusNodeId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<ViewMode>(loadViewMode);
+
+  const handleViewModeChange = useCallback((mode: ViewMode) => {
+    setViewMode(mode);
+    try {
+      localStorage.setItem(VIEW_MODE_KEY, mode);
+    } catch {
+      // 存不了就只在本次会话生效
+    }
+  }, []);
 
   const handleNodeClick = useCallback((node: GraphNode) => {
     setSelectedNode(node);
@@ -80,24 +103,39 @@ export default function GraphPage() {
           activeRelationTypes={activeRelationTypes}
           toggleRelationType={toggleRelationType}
           onSearchSelect={handleSearchSelect}
+          viewMode={viewMode}
+          onViewModeChange={handleViewModeChange}
         />
-        <Box sx={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
-          <GraphViewer
-            graphData={graphData}
-            selectedNode={selectedNode}
-            onNodeClick={handleNodeClick}
-            focusNodeId={focusNodeId}
-            onFocusHandled={handleFocusHandled}
-            panelOpen={!!selectedNode}
-          />
-          <Legend />
-          <NodePanel
-            node={selectedNode}
-            allLinks={allLinks}
-            onClose={handleClosePanel}
-            onNavigate={handleNavigate}
-          />
-        </Box>
+        <ThemeProvider theme={viewMode === 'galaxy' ? galaxyTheme : theme}>
+          <Box sx={{ display: 'flex', flex: 1, position: 'relative', overflow: 'hidden' }}>
+            {viewMode === 'galaxy' ? (
+              <GalaxyViewer
+                graphData={graphData}
+                selectedNode={selectedNode}
+                onNodeClick={handleNodeClick}
+                focusNodeId={focusNodeId}
+                onFocusHandled={handleFocusHandled}
+                panelOpen={!!selectedNode}
+              />
+            ) : (
+              <GraphViewer
+                graphData={graphData}
+                selectedNode={selectedNode}
+                onNodeClick={handleNodeClick}
+                focusNodeId={focusNodeId}
+                onFocusHandled={handleFocusHandled}
+                panelOpen={!!selectedNode}
+              />
+            )}
+            <Legend />
+            <NodePanel
+              node={selectedNode}
+              allLinks={allLinks}
+              onClose={handleClosePanel}
+              onNavigate={handleNavigate}
+            />
+          </Box>
+        </ThemeProvider>
       </Box>
   );
 }
