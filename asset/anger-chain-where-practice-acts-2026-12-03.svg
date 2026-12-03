@@ -69,8 +69,8 @@
   <text x="60" y="308" font-size="15" fill="#3b3024" font-weight="bold">心里的应然（还在增加）</text>
   <g font-size="14" fill="#3b3024">
     <text x="60" y="334">· 他应该……</text>
-    <text x="60" y="356">· 我应该一个人扛</text>
-    <text x="60" y="378">· 我应该是更被看重的</text>
+    <text x="60" y="356">· 我应该……</text>
+    <text x="60" y="378">· 事情应该……</text>
     <text x="60" y="400">· 别冤枉我、别轻视我……</text>
   </g>
 
@@ -92,8 +92,8 @@
     <text x="500" y="378">当下才没有燃料</text>
 
     <text x="690" y="308" font-size="15" font-weight="bold">处境变了</text>
-    <text x="690" y="334">团队一时没活干，</text>
-    <text x="690" y="356">不是天大的事</text>
+    <text x="690" y="334">那件事在心里</text>
+    <text x="690" y="356">已经没那么重</text>
 
     <text x="880" y="308" font-size="15" font-weight="bold">冥想、旁观</text>
     <text x="880" y="334">火小、状态好时</text>
