@@ -347,6 +347,7 @@
 
 - [Obsidian 里的三种知识图谱](Notes/graph/Obsidian里的三种知识图谱.md)
 - [GraphRAG 系列 01：GraphRAG 的图和本体的图](Notes/graph/GraphRAG系列01：GraphRAG的图和本体的图.md)
+- [GraphRAG 系列 02：LazyGraphRAG 与本体先行](Notes/graph/GraphRAG系列02：LazyGraphRAG与本体先行.md)
 
 ### Notes/Rust
 

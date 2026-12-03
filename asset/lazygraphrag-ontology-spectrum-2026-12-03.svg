@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 760" width="1260" height="760" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="band" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fde7d6"/>
+      <stop offset="0.5" stop-color="#f3efe0"/>
+      <stop offset="1" stop-color="#d9ecdf"/>
+    </linearGradient>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44403c"/>
+    </marker>
+    <marker id="tipg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#166534"/>
+    </marker>
+  </defs>
+  <rect width="1260" height="760" fill="#fbfaf6"/>
+  <text x="40" y="50" font-size="26" font-weight="600" fill="#1c1917">理解发生在什么时候</text>
+  <text x="40" y="82" font-size="15" fill="#78716c">同样是"图 + RAG"，差别在于：数据的意思，是在索引前、索引时，还是查询时才被理解</text>
+
+  <!-- band -->
+  <rect x="40" y="110" width="1180" height="56" rx="28" fill="url(#band)"/>
+  <line x1="80" y1="138" x2="1180" y2="138" stroke="#44403c" stroke-width="2" marker-start="url(#tip)" marker-end="url(#tip)"/>
+  <text x="96" y="130" font-size="14" fill="#9a3412">查询时才理解</text>
+  <text x="1164" y="130" font-size="14" fill="#166534" text-anchor="end">索引前就定好</text>
+
+  <!-- three columns -->
+  <g>
+    <rect x="40" y="190" width="370" height="330" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="64" y="226" font-size="19" font-weight="600" fill="#9a3412">LazyGraphRAG</text>
+    <text x="64" y="252" font-size="13" fill="#78716c">Microsoft Discovery 的知识库就用它建索引</text>
+    <text x="64" y="290" font-size="14" font-weight="600" fill="#44403c">索引时存什么</text>
+    <text x="64" y="314" font-size="14" fill="#1c1917">NLP 抽名词短语当"概念"</text>
+    <text x="64" y="336" font-size="14" fill="#1c1917">按共现连边，再分社区</text>
+    <text x="64" y="358" font-size="14" fill="#1c1917">不调用 LLM，不写摘要</text>
+    <text x="64" y="396" font-size="14" font-weight="600" fill="#44403c">成本</text>
+    <text x="64" y="420" font-size="14" fill="#1c1917">索引同向量 RAG，约为 GraphRAG 的 0.1%</text>
+    <text x="64" y="458" font-size="14" font-weight="600" fill="#44403c">适合</text>
+    <text x="64" y="482" font-size="14" fill="#1c1917">一次性查询、探索性分析、流式数据</text>
+  </g>
+  <g>
+    <rect x="445" y="190" width="370" height="330" rx="16" fill="#ffffff" stroke="#a16207" stroke-width="2"/>
+    <text x="469" y="226" font-size="19" font-weight="600" fill="#854d0e">GraphRAG</text>
+    <text x="469" y="252" font-size="13" fill="#78716c">索引时让模型去理解</text>
+    <text x="469" y="290" font-size="14" font-weight="600" fill="#44403c">索引时存什么</text>
+    <text x="469" y="314" font-size="14" fill="#1c1917">LLM 抽实体与关系（关系只有描述）</text>
+    <text x="469" y="336" font-size="14" fill="#1c1917">LLM 汇总描述、给社区写报告</text>
+    <text x="469" y="396" font-size="14" font-weight="600" fill="#44403c">成本</text>
+    <text x="469" y="420" font-size="14" fill="#1c1917">每块文本、每个社区都要调用 LLM</text>
+    <text x="469" y="458" font-size="14" font-weight="600" fill="#44403c">适合</text>
+    <text x="469" y="482" font-size="14" fill="#1c1917">固定文档集上的主题类、全局类问题</text>
+  </g>
+  <g>
+    <rect x="850" y="190" width="370" height="330" rx="16" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="874" y="226" font-size="19" font-weight="600" fill="#166534">本体先行</text>
+    <text x="874" y="252" font-size="13" fill="#78716c">专家先定栏目，模型按栏目填</text>
+    <text x="874" y="290" font-size="14" font-weight="600" fill="#44403c">索引时存什么</text>
+    <text x="874" y="314" font-size="14" fill="#1c1917">实体挂标准 ID，关系有类型</text>
+    <text x="874" y="336" font-size="14" fill="#1c1917">按约束校验，装不下的进候选池</text>
+    <text x="874" y="396" font-size="14" font-weight="600" fill="#44403c">成本</text>
+    <text x="874" y="420" font-size="14" fill="#1c1917">专家建模 + 每块文本调用 LLM</text>
+    <text x="874" y="458" font-size="14" font-weight="600" fill="#44403c">适合</text>
+    <text x="874" y="482" font-size="14" fill="#1c1917">要求准确、可追溯、反复问的业务问题</text>
+  </g>
+
+  <!-- three reasons -->
+  <text x="40" y="566" font-size="17" font-weight="600" fill="#1c1917">LazyGraphRAG 作者自己说"不是都该 lazy"的三条理由，都指向"提前建好索引"这一侧</text>
+  <g font-size="14">
+    <rect x="40" y="584" width="380" height="96" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="60" y="612" font-weight="600" fill="#166534">① 建好的索引本身有用</text>
+    <text x="60" y="638" fill="#1c1917">实体、关系、社区摘要能直接拿来读、</text>
+    <text x="60" y="660" fill="#1c1917">拿来分享，不只为问答服务</text>
+
+    <rect x="440" y="584" width="380" height="96" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="460" y="612" font-weight="600" fill="#166534">② 建好的索引 + Lazy 式查询</text>
+    <text x="460" y="638" fill="#1c1917">很可能好于只用 LazyGraphRAG</text>
+    <text x="460" y="660" fill="#78716c">（作者判断，博客里没给实验）</text>
+
+    <rect x="840" y="584" width="380" height="96" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="860" y="612" font-weight="600" fill="#166534">③ 为查询设计的新索引效果最好</text>
+    <text x="860" y="638" fill="#1c1917">例如预先抽取论断和主题。</text>
+    <text x="860" y="660" fill="#1c1917">抽什么？本体正好给出答案</text>
+  </g>
+  <text x="40" y="718" font-size="13" fill="#78716c">依据：Microsoft Research 博客 LazyGraphRAG: Setting a new standard for quality and cost（2024-11，2025-06 补充说明）；</text>
+  <text x="40" y="740" font-size="13" fill="#78716c">Microsoft Discovery 文档 Create Bookshelf and index a Knowledge base。第 ③ 条与本体的对应是我的推论，原文没有提到本体。</text>
+</svg>
