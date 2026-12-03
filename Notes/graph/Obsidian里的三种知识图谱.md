@@ -39,7 +39,7 @@ path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions
 
 图会清楚很多，但线照样没有类型。
 
-最近又装了一个新插件 Galaxy View，把同一份链接数据画成可以飞行穿梭的 3D 星空：
+最近又装了一个新插件 [Galaxy View](https://github.com/longwind1984/galaxy-view)，把同一份链接数据画成可以飞行穿梭的 3D 星空：
 
 ![Galaxy View 中只看 Notes 文件夹并选中一篇文章|900](../../asset/obsidian-galaxy-view-2026-12-03.png)
 
