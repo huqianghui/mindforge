@@ -340,6 +340,7 @@
 ### Notes/Ontology
 
 - [Ontology 系列 01：本体不只是外键](Notes/Ontology/Ontology系列01：本体不只是外键.md)
+- [Ontology 系列 02：本体能翻译成多少 SQL](Notes/Ontology/Ontology系列02：本体能翻译成多少SQL.md)
 
 ### Notes/graph
 

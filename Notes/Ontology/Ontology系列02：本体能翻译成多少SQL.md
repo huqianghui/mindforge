@@ -1,0 +1,85 @@
+---
+title: Ontology 系列 02：本体能翻译成多少 SQL
+description: Fabric IQ 的本体自己不是查询引擎，那它的关系和规则能不能全部翻译成 SQL？不能。W3C 为"在关系数据库上查本体"专门划出 OWL 2 QL 子集，代价是去掉传递关系、函数性关系、关系链和同一实体声明。实体、属性、固定步数的关系可以确定性地翻译；传递和多跳要靠递归 SQL 或图引擎；约束能校验不能推理；自然语言规则交给模型，只能测不能证明。Fabric IQ 是数据不动的虚拟层，Palantir 则把数据索引进自己的对象存储。覆盖程度要靠覆盖清单、绑定检查和按关系路径设计的测试题来确认。
+created: 2026-12-03
+tags:
+  - ontology
+  - owl
+  - obda
+  - fabric-iq
+  - palantir
+  - sql
+  - knowledge-graph
+---
+
+# Ontology 系列 02：本体能翻译成多少 SQL
+
+[上一篇](Ontology系列01：本体不只是外键.md)的结论是：本体是一层和存储解耦的语义层，数据留在原来的表里。Fabric IQ 的文档说得更直接，本体存放的是定义和绑定，"it isn't itself a general-purpose data-query engine"。
+
+这就引出一个很实际的问题：**本体没有自己的引擎，那它里面的关系和规则，能不能全部翻译成 SQL？怎么确定 SQL 覆盖了所有分支？**
+
+## 规范早就划好了边界
+
+这个问题，W3C 在 OWL 2 的规范里其实已经回答过了。OWL 是语义网描述本体的标准语言，它专门定义了一个子集叫 **OWL 2 QL**，设计目标就是让存在关系数据库里的数据"can be queried through an ontology via a simple rewriting mechanism, i.e., by rewriting the query into an SQL query"，而且不用改动数据。
+
+为了保证"一定能改写成 SQL"，这个子集**主动去掉了几样能力**：
+
+- **传递关系**：螺栓组成泵、泵组成机组，推出螺栓属于机组；
+- **函数性关系**：一台设备最多安装于一个站点，这种"最多一个"；
+- **关系链**："上级的上级"这类由几条关系组合出来的关系；
+- **同一实体声明**："系统 A 的 C001 就是系统 B 的 K-77"。规范的解释是，加上它，查询就"no longer first order rewritable"，不能直接用关系数据库技术来实现。
+
+所以答案在规范层面就很清楚：**本体能表达的东西，比单条 SQL 能表达的多**。规范是刻意砍掉这些能力，才换来"一定能翻译成 SQL"。
+
+![本体里的东西各自走哪条路执行|900](../../asset/ontology-sql-boundary-2026-12-03.svg)
+
+## 执行的几条路
+
+把本体里的东西按执行方式分开，大致是这样：
+
+**1. 翻译成源系统的查询。** 实体、属性、固定步数的关系，可以确定性地翻译成 JOIN。按本体提问"华东变电站里去年出过故障的设备"，引擎沿着"变电站 → 设备 → 故障"的映射拼出 SQL，交给原来的数据库去跑。学术上这条路线叫基于本体的数据访问（ontology-based data access，OBDA），开源的 Ontop 就是把 SPARQL 查询改写成 SQL。子类在理论上也能翻译：查父类时把各子类的表 UNION 起来。但 Fabric IQ 目前没有这么做，[下一篇](Ontology系列03：Fabric-IQ新版本体做什么、不做什么.md)会讲。
+
+**2. 递归 SQL 或图引擎。** 传递关系、步数不固定的路径，比如"这个部件出故障会影响到哪些下游机组"，用 SQL 只能写 `WITH RECURSIVE`，不是所有引擎都支持，数据一大就慢。Fabric IQ 把这类问题交给可选的图执行层：文档说它适合"multihop traversal, dependency analysis, reachability, or shortest-path questions"，普通查找和聚合继续走源系统。
+
+**3. 校验查询。** 约束（最多一个、两端必须是什么类）可以写成 SQL 找出违规的数据，但不能像推理机那样据此推出新结论。标准语义网路线里用 SHACL 来写这类校验。
+
+**4. 事先做掉。** "同一实体"这件事不在查询时处理，而是交给主数据管理和实体解析提前统一 ID，这是[上一篇](Ontology系列01：本体不只是外键.md)说的"本体的前提"。
+
+**5. 交给模型。** Fabric IQ 的业务规则是用自然语言写的。文档原话是"A business rule is a natural-language definition. Ontology doesn't run the rule against data or execute actions"，规则由读到它的 Agent 在推理时参考。它根本不会被翻译成 SQL，执行得对不对，取决于模型。
+
+还有一处容易漏的：Fabric IQ 里的指标（metric）来自 Power BI 语义模型的 DAX 度量值，由语义模型计算，也不是 SQL。
+
+## 两家产品，两条路线
+
+"本体翻译成源系统查询"这个说法，只对 Fabric IQ 成立，Palantir 走的是另一条路。
+
+**Fabric IQ 是虚拟层，数据不动。** 文档写着"Source data remains in the system that owns it, and consuming experiences can query the live bound source rather than copying all data into the ontology"。真正生成查询的是 Agent：ontology agent 按实体绑定的数据源选择查询语言，绑定 eventhouse 用 KQL，绑定 lakehouse 用 SQL，语义模型用 DAX，有物化图时关系遍历用 GQL。它会把实际执行的查询亮出来，查不到数据时直接说没有。但这是模型在生成查询，不是确定性的编译器。
+
+**Palantir 把数据索引进自己的对象存储。** 它有一个叫 Funnel 的服务，从数据集、流数据源读数据，"indexes these data into object databases"，并随源数据更新保持同步。查询走的是这些对象数据库和它的 Object Set Service，不是翻译成 SQL 打回源表。用户通过 Action 修改对象，改动也写在这一层。
+
+两条路各有代价：虚拟层省掉了数据复制，但每次查询的正确性取决于"翻译"这一步；索引进对象存储多了一份数据要同步，但查询和回写都在自己可控的引擎里。
+
+## 怎么确认覆盖到了
+
+先接受一个事实：**模型生成查询这部分，无法证明覆盖了所有分支**，只能测出来、管起来。能做的是把确定性的部分做严，把不确定的部分测清楚。
+
+**先列一张覆盖清单。** 把本体里每个元素（实体类型、属性、关系、继承、规则、指标）列出来，逐个标上执行方式：确定性查询、递归或图、校验、事先处理、交给模型、不支持。标不出来的就是缺口。这一步把"能不能全覆盖"这个模糊问题，变成一张能逐项核对的表。
+
+**检查绑定有没有覆盖到数据。** 每个关系写一条检查 SQL：外键指向不存在实体的比例，有多少实体一条关系都没有，声明为一对一的关系实际有没有一对多（Palantir 文档也说明，一对一的基数只是声明意图，并不强制），父类实例数是否等于各子类之和。这些都是确定性的，可以每天跑。
+
+**按关系路径设计测试题。** 参照代码测试里的分支覆盖：每个关系至少出现在一道题里；每种路径模式（两跳、三跳、经过继承、经过多对多）至少一道；每条规则各准备会触发和不该触发的题。标准答案由人手写 SQL 算出来，由专家确认。跑完统计哪些关系、哪些路径从来没被测到，这就是这个场景下的"分支覆盖率"。
+
+**关键的硬规则另外写成确定性检查。** "超过额定温度必须告警"这类规则，除了写进本体，还要在数据管道或告警服务里落成确定性的检查，不只靠模型去理解。自然语言规则留给软性的指引。
+
+**记录线上实际生成的查询。** 统计用到了哪些表和关系。本体里有、却从来没被用到的关系，要么是没人问，要么是模型不会用，两种情况都值得看一眼。
+
+**多跳问题两条路互相对照。** 同一个多跳问题，用递归 SQL 和图执行各算一遍，结果不一致，就说明某一边漏了分支。
+
+总结成一句话：本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳要靠递归或图；自然语言规则交给模型，只能用测试集和线上记录来衡量。这对 PoC 很关键：只看平均准确率，可能只是题目没有走到难的分支。
+
+## 参考
+
+- [OWL 2 Web Ontology Language Profiles (Second Edition)](https://www.w3.org/TR/owl2-profiles/)（W3C，第 3 节 OWL 2 QL）
+- [What is ontology (preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)、[Define business rules](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules)、[Use the ontology agent](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)（Microsoft Fabric 文档）
+- [Object backend overview](https://www.palantir.com/docs/foundry/object-backend/overview)、[Create a link type](https://www.palantir.com/docs/foundry/object-link-types/create-link-type)（Palantir Foundry 文档）
+- 相关文章：[Graph Engineering 的三重含义](../AI/Graph-Engineering/Graph-Engineering的三重含义.md)、[Palantir Ontology 的工程实践](../../product/Palantir-Ontology的工程实践.md)
