@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 800" width="1260" height="800" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <rect width="1260" height="800" fill="#f7f5f0"/>
+  <text x="40" y="50" font-size="26" font-weight="600" fill="#292524">同一段文字，两种抽取结果</text>
+  <text x="40" y="80" font-size="14" fill="#78716c">示意：按 GraphRAG 输出表的字段与本体约束抽取的格式整理，不是真实运行结果</text>
+
+  <!-- source text -->
+  <rect x="40" y="100" width="1180" height="78" rx="12" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="64" y="132" font-size="15" fill="#57534e">原文</text>
+  <text x="120" y="132" font-size="15" fill="#292524">华东 A 站的 2 号主变 T-102 出现油温过高告警，检修班更换冷却风扇 F-7 后恢复正常。</text>
+  <text x="120" y="160" font-size="15" fill="#292524">另一份巡检记录里，同一台设备写作"A站#2主变"。</text>
+
+  <!-- left card -->
+  <rect x="40" y="200" width="570" height="510" rx="16" fill="#ffffff" stroke="#a8a29e" stroke-width="1.5"/>
+  <rect x="40" y="200" width="570" height="52" rx="16" fill="#e7e5e4"/>
+  <rect x="40" y="230" width="570" height="22" fill="#e7e5e4"/>
+  <text x="64" y="234" font-size="18" font-weight="600" fill="#292524">开放式抽取：有内容，没栏目</text>
+
+  <text x="64" y="284" font-size="14" font-weight="600" fill="#57534e">entities（title · type · description）</text>
+  <g font-family="Menlo, SF Mono, Consolas, monospace" font-size="13" fill="#292524">
+    <text x="64" y="312">T-102         · equipment · 华东A站2号主变…</text>
+    <text x="64" y="336">A站#2主变     · equipment · 发生油温过高…</text>
+    <text x="64" y="360">冷却风扇F-7   · component · 被检修班更换…</text>
+    <text x="64" y="384">油温过高告警  · event     · T-102 出现…</text>
+  </g>
+  <text x="64" y="424" font-size="14" font-weight="600" fill="#57534e">relationships（source · target · description）</text>
+  <g font-family="Menlo, SF Mono, Consolas, monospace" font-size="13" fill="#292524">
+    <text x="64" y="452">T-102 → A站</text>
+    <text x="96" y="474" fill="#78716c">"T-102 是 A 站的 2 号主变"</text>
+    <text x="64" y="504">油温过高告警 → T-102</text>
+    <text x="96" y="526" fill="#78716c">"T-102 出现油温过高告警"</text>
+    <text x="64" y="556">冷却风扇F-7 → T-102</text>
+    <text x="96" y="578" fill="#78716c">"更换 F-7 后 T-102 恢复正常"</text>
+  </g>
+  <g font-size="13" fill="#b91c1c">
+    <text x="64" y="620">✗ 关系只有一句描述，没有类型：是"安装于""组成"还是"处置"？</text>
+    <text x="64" y="644">✗ T-102 和"A站#2主变"成了两个实体</text>
+    <text x="64" y="668">✗ 实体类型来自给定的几个词，换一批文档可能又不一样</text>
+    <text x="64" y="692">✗ 没法和设备台账里的同一台设备对上</text>
+  </g>
+
+  <!-- right card -->
+  <rect x="650" y="200" width="570" height="510" rx="16" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+  <rect x="650" y="200" width="570" height="52" rx="16" fill="#cffafe"/>
+  <rect x="650" y="230" width="570" height="22" fill="#cffafe"/>
+  <text x="674" y="234" font-size="18" font-weight="600" fill="#164e63">按本体抽取：内容填进栏目</text>
+
+  <text x="674" y="284" font-size="14" font-weight="600" fill="#155e75">实体（类 · 标准 ID）</text>
+  <g font-family="Menlo, SF Mono, Consolas, monospace" font-size="13" fill="#0f172a">
+    <text x="674" y="312">变压器   EQ-000102  ← T-102、A站#2主变</text>
+    <text x="674" y="336">变电站   ST-0031    ← 华东 A 站</text>
+    <text x="674" y="360">部件     PT-F7      ← 冷却风扇 F-7</text>
+    <text x="674" y="384">故障     油温过高   （故障模式表中的一项）</text>
+  </g>
+  <text x="674" y="424" font-size="14" font-weight="600" fill="#155e75">关系（只能从本体的关系类型里选）</text>
+  <g font-family="Menlo, SF Mono, Consolas, monospace" font-size="13" fill="#0f172a">
+    <text x="674" y="452">EQ-000102  —安装于→  ST-0031</text>
+    <text x="674" y="480">油温过高   —发生于→  EQ-000102</text>
+    <text x="674" y="508">PT-F7      —组成→    EQ-000102</text>
+    <text x="674" y="536">更换 PT-F7 —处置→    油温过高</text>
+  </g>
+  <g font-size="13" fill="#0e7490">
+    <text x="674" y="584">✓ 关系有类型，两端的类可以校验</text>
+    <text x="674" y="608">✓ 两种写法挂到同一个标准 ID，和台账里的设备是同一个</text>
+    <text x="674" y="632">✓ 能和数据库映射来的关系连在一起查</text>
+  </g>
+  <g font-size="13" fill="#a16207">
+    <text x="674" y="668">△ 本体里没有的类型或关系，要放进候选池等专家审核</text>
+    <text x="674" y="692">△ 每块文本仍要调用一次 LLM，成本不比开放式抽取低</text>
+  </g>
+
+  <text x="40" y="748" font-size="15" fill="#292524">左边的字段对应 GraphRAG 输出表：entities 有 type，relationships 只有 source、target、description 和 weight。</text>
+  <text x="40" y="774" font-size="13" fill="#78716c">依据：GraphRAG 文档 Outputs；实体类型默认是 organization、person、geo、event，可以改成自定义列表</text>
+</svg>
