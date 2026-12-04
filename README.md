@@ -29,6 +29,10 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 
 **[View Live Graph](https://huqianghui.github.io/mindforge/wiki/#/graph)** — Interactive force-directed visualization of the personal knowledge wiki, covering concepts, methods, decisions, and their typed relations. Click any node to inspect its claims, confidence scores, and connections. Filter by node type, relation type, or search by keyword.
 
+**3D 星空视图（默认）** — 图谱页默认以 3D 星空方式展示，样式参考 Obsidian 插件 [Galaxy View](https://github.com/longwind1984/galaxy-view)：深空背景、节点发光、布局压成盘面，空闲时缓慢自转。拖动旋转、滚轮缩放；点击或搜索一个节点，镜头会飞过去，只保留它和直接相邻的节点与关系，关系线上有沿方向流动的光点。关系线仍按九种关系类型上色，右侧面板照常列出 Claim。工具栏的「星空 / 平面」可以切回原来的 2D 视图，浏览器会记住选择。
+
+<a href="https://huqianghui.github.io/mindforge/wiki/#/graph"><img width="1640" alt="Mindforge Wiki 知识图谱 3D 星空视图" src="asset/mindforge-graph-galaxy-3d-2026-12-04.png" /></a>
+
 ### 其他页面
 
 <table>
