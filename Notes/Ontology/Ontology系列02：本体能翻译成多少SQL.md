@@ -24,6 +24,8 @@ tags:
 
 OWL（Web Ontology Language）是 W3C 的推荐标准，基础是描述逻辑。一份 OWL 本体由一组公理组成：有哪些类、类之间谁是谁的子类、有哪些关系、关系两端必须是什么类、某个关系最多几个值。它的语义是模型论的：本体本身不是一张数据清单，而是一组约束，**所有满足这组约束的"世界"都算它的模型**，推理机推出的结论，是在每个模型里都成立的那些事。从这个意义上说，把它理解成"划定了一个解空间"是对的。另外它默认开放世界：没写的事情算"未知"，不算"不成立"，这一点和数据库"查不到就是没有"正好相反。
 
+缩写是 OWL 而不是 WOL，有据可查。2001 年底工作组内部本来已经大体定了叫 WOL，也有人在用 SWOL。Tim Finin 在邮件列表里提议换成 OWL，信里写的全称是"Ontology Web Language"，按这个词序缩写正好是 OWL。他列了四条理由：只有一种读法，好听；好做 logo；猫头鹰象征智慧；还有一段背景故事：MIT 的 Bill Martin 在 1970 年代做过一个知识表示项目也叫 OWL（One World Language），想用一套概念体系表达几乎任何自然语言的意思，可以说是最早想给计算机一门表达意义的通用语言的尝试。常听到的"借《小熊维尼》里那只把自己名字拼成 WOL 的猫头鹰"，原始邮件里没有提，是后来附会的。记起来也简单：猫头鹰代表智慧，本体是让机器"懂"知识。
+
 为了保证"一定能改写成 SQL"，这个子集**主动去掉了几样能力**：
 
 - **传递关系**：螺栓组成泵、泵组成机组，推出螺栓属于机组；
@@ -53,7 +55,7 @@ OWL（Web Ontology Language）是 W3C 的推荐标准，基础是描述逻辑。
 
 还有一处容易漏的：Fabric IQ 里的指标（metric）来自 Power BI 语义模型的 DAX 度量值，由语义模型计算，也不是 SQL。
 
-这里的几个词值得拆开。**语义模型**就是 Power BI 的数据集（以前就叫 dataset）：几张事实表、维度表，表之间的关系，再加上一组计算，专门为报表和分析服务。**DAX**（Data Analysis Expressions）是写这些计算的公式语言。**度量值**（measure）是用 DAX 写的一条计算公式，比如"销售额 = SUM(订单[金额])"、"故障率 = 故障次数 / 运行设备数"。它不存数据，也不属于某一行，而是在查询时按当前的筛选条件（哪个区域、哪个月）现算出一个聚合值。所以度量值不是实体的属性：属性是某台设备自己的值（额定功率），度量值是对一批设备算出来的统计口径（华东区上月故障率）。
+这里的几个词值得拆开。**语义模型**就是 Power BI 的数据集（以前就叫 dataset）：几张事实表、维度表，表之间的关系，再加上一组计算，专门为报表和分析服务。**DAX**（Data Analysis Expressions）是写这些计算的公式语言，2009 年随 PowerPivot 推出，由 Analysis Services 团队开发，部分是从更早的 MDX（MultiDimensional Expressions，查多维立方体用的语言）演化来的。为什么缩写成 DAX 而不是 DAE，我没找到微软的正式说法，下面是推测：早期材料常写成 Data Analysis eXpressions，X 代表 Expressions，和 MDX 的 X 是同一个习惯；Expressions 开头读作 "ex"，用 X 表示也顺；DAX 一个音节好念，DAE 不好念。所以可以把 DAX 当成 MDX 的下一代来记，两个名字里的 X 都是 eXpressions。**度量值**（measure）是用 DAX 写的一条计算公式，比如"销售额 = SUM(订单[金额])"、"故障率 = 故障次数 / 运行设备数"。它不存数据，也不属于某一行，而是在查询时按当前的筛选条件（哪个区域、哪个月）现算出一个聚合值。所以度量值不是实体的属性：属性是某台设备自己的值（额定功率），度量值是对一批设备算出来的统计口径（华东区上月故障率）。
 
 语义模型和本体的区别也在这里。语义模型回答"怎么算"：维度怎么切、指标怎么聚合；本体回答"是什么"：有哪些业务对象、它们之间什么关系、有什么规则。两者有重叠（都有表、都有关系），Fabric IQ 也支持从语义模型直接生成本体，但本体并不重新实现 DAX：文档说"the source semantic model remains the owner of the DAX expression"，本体只记下这个指标挂在哪个实体上、业务含义是什么，好让 Agent 用组织已经定好的口径，而不是自己再算一遍。
 
@@ -90,6 +92,7 @@ OWL（Web Ontology Language）是 W3C 的推荐标准，基础是描述逻辑。
 ## 参考
 
 - [OWL 2 Web Ontology Language Profiles (Second Edition)](https://www.w3.org/TR/owl2-profiles/)（W3C，第 3 节 OWL 2 QL）
+- [Re: NAME: SWOL versus WOL](https://lists.w3.org/Archives/Public/www-webont-wg/2001Dec/0169.html)（Tim Finin，W3C WebOnt 工作组邮件列表，2001-12-27）、[Data Analysis Expressions](https://en.wikipedia.org/wiki/Data_Analysis_Expressions)（Wikipedia）
 - [What is ontology (preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)、[Define business rules](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules)、[Use the ontology agent](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)（Microsoft Fabric 文档）
 - [Object backend overview](https://www.palantir.com/docs/foundry/object-backend/overview)、[Create a link type](https://www.palantir.com/docs/foundry/object-link-types/create-link-type)（Palantir Foundry 文档）
 - 相关文章：[Graph Engineering 的三重含义](../AI/Graph-Engineering/Graph-Engineering的三重含义.md)、[Palantir Ontology 的工程实践](../../product/Palantir-Ontology的工程实践.md)
