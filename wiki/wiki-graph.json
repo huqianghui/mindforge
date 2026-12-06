@@ -2242,18 +2242,18 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.7,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "statement": "Agent Zero 代表 Agent 设计哲学中的\"极端自主\"端",
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
-          "last_updated": "2026-05-07",
-          "confidence": 0.7,
-          "status": "stale",
+          "last_updated": "2026-12-06",
+          "confidence": 0.8,
+          "status": "active",
           "evidence": "Agent Zero 本质是 prompt-defined autonomous computer operator，设计目标是最大化 agent 自由度。属于 \"AI OS / autonomous runtime\" 一派，与 Devin、Manus、Open Interpreter 同类。来源：与 ChatGPT 讨论后的归纳。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：未检索 Agent Zero 官方仓库，无本轮实际证据"
+          "review": "2026-12-06 确认——依据：官方 [agent0ai/agent-zero](https://github.com/agent0ai/agent-zero) README：\"Give your agent a full Linux computer\"，自带 Linux 工作区，用终端、浏览器与桌面应用完成任务；\"Prompts live in `prompts/`… built-in behavior can be inspected, changed, replaced\"——仍是 prompt 定义的自主计算机操作者。新增人可随时接管与 Time Travel 快照回滚，属安全层补充，不改变定位"
         },
         {
           "statement": "三种 Agent 设计哲学形成光谱——自主性 vs 确定性 vs 自我改进",
@@ -3489,7 +3489,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "statement": "Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens",
@@ -3517,12 +3517,12 @@
           "statement": "Auto-Clarity 安全阀在高风险场景自动恢复详细输出",
           "source": "Caveman深度解析",
           "first_seen": "2026-04-30",
-          "last_updated": "2026-04-30",
-          "confidence": 0.7,
-          "status": "stale",
+          "last_updated": "2026-12-06",
+          "confidence": 0.8,
+          "status": "active",
           "evidence": "安全警告、不可逆操作确认、多步骤序列、用户疑惑时自动退出简化模式。但退出判断仍依赖 LLM 自身，不存在确定性触发器。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮未取到 Caveman Auto-Clarity 机制的官方说明"
+          "review": "2026-12-06 确认——依据：官方 [caveman/skills/caveman/SKILL.md](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md)「Plain prose, then resume」列出安全警告、不可逆操作（先用完整句确认）、碎片会打乱的步骤顺序、用户困惑或重复提问等七种情形，仍是规则文本由模型自行判断、无确定性触发器；[README](https://github.com/JuliusBrussee/caveman) \"Knows when to stop\" 同口径"
         },
         {
           "statement": "Caveman 通过三重防线解决长对话中的风格回退问题",
@@ -10070,23 +10070,23 @@
           "statement": "压缩与路由是两条正交的 Token 优化轴",
           "source": "CodexSaver：基于MCP的模型路由",
           "first_seen": "2026-05-11",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-06",
           "confidence": 0.85,
-          "status": "stale",
+          "status": "active",
           "evidence": "Caveman（压缩 LLM 输出）和 RTK（压缩工具输出）是**压缩策略**——让同一个模型处理更少的 token；CodexSaver 是**路由策略**——让不同价格的模型各做擅长的事。优化对象不同：压缩降 token *数量*，路由降 token *单价*（$/token）。两者正交可叠加：压缩把总量降 ~78%、再对剩余流量路由降价，三层联合最终成本约为原始的 12%（「原本支撑一周的预算现在能用两个月」）。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：来源文章的 78%/12% 为模拟估算，本轮未找到 CodexSaver 官方仓库复核，仅 vault 内部来源"
+          "review": "2026-12-06 确认——依据：[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) README 现把 \"Say less\"（压缩输出）、\"Read less\"（压缩工具输出）与 \"Auto\"（按请求选模型与 effort）列为可分别开关的独立功能——同一产品里两条轴分开实现、可叠加，正交性成立；78% / 12% 仍是来源文章的模拟估算，未核实"
         },
         {
           "statement": "昂贵模型判断、廉价模型执行——按风险分级而非按能力高低",
           "source": "CodexSaver：基于MCP的模型路由",
           "first_seen": "2026-05-11",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-06",
           "confidence": 0.85,
-          "status": "stale",
+          "status": "active",
           "evidence": "核心逻辑：「昂贵模型负责判断（reasoning），廉价模型负责执行（volume），永远不混淆两者」。留给旗舰模型：架构设计、安全审查、受保护域、最终审批、复杂多步推理；委派给廉价 worker：写单元测试、生成文档/注释、代码搜索与解释、样板填充、格式化。三种路由状态：`codex_takeover`（留宿主）/ `delegated_execution`（委派廉价模型）/ `preview`（仅展示决策）。DeepSeek vs OpenAI 旗舰输入 token 价差达 16x，假设 60% 是低风险执行类任务，单路由即省 ~56%。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮未检索到 CodexSaver 官方仓库，16x 价差与 56% 无法核对（价格易变）"
+          "review": "2026-12-06 确认——依据：官方 [fendouai/CodexSaver](https://github.com/fendouai/CodexSaver) README：\"Use the expensive model for judgment\"，Codex 负责 reasoning、ambiguity、protected domains、approval，worker 处理 low-risk throughput；路由状态仍为 `preview` / `delegated_execution` / `codex_takeover`；v3.4 起风险判断细化到任务内的动作级（action-level risk policy、partial handoff），方向不变。16x 价差与 56% 是价格相关的估算，本轮未核"
         },
         {
           "statement": "模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关",
@@ -10838,45 +10838,45 @@
           "statement": "OpenCLI 是 CLI 的 OpenAPI",
           "source": "OpenCLI：万物皆可CLI",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-06",
           "confidence": 0.7,
-          "status": "stale",
+          "status": "active",
           "evidence": "接口描述层，不是框架不是 agent，让机器通过结构化 JSON/YAML schema 理解如何调用任何 CLI 工具。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮 OpenCLI / Agent-Reach 检索被 Tavily 限流，未取得官方资料"
+          "review": "2026-12-06 确认——依据：[OpenCLI Specification v0.1](https://opencli.org/)：\"heavily influenced by the OpenAPI specification\"，OpenCLI Description 是单个 JSON 或 YAML 文档，让人和机器不看源码与文档就知道如何调用 CLI；[spectreconsole/open-cli](https://github.com/spectreconsole/open-cli) README 仍标 draft，2026-04-19 起根命令改为 Command Object"
         },
         {
           "statement": "OpenCLI 解决 Agent 调用 CLI 的标准化缺失",
           "source": "OpenCLI：万物皆可CLI",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-06",
           "confidence": 0.7,
-          "status": "stale",
+          "status": "active",
           "evidence": "LLM Agent 成为 CLI 调用者后，缺乏标准化参数 schema、能力发现和类型安全使稳定工具调用不可能。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮 OpenCLI / Agent-Reach 检索被 Tavily 限流，未取得官方资料"
+          "review": "2026-12-06 确认——依据：[spectreconsole/open-cli](https://github.com/spectreconsole/open-cli) README 用途列\"Generate clients for interacting with CLI tools\"\"Automate external tools such as MCP servers\"\"Detect changes in CLI APIs\"；[规范](https://opencli.org/)以 Command / Option / Argument（含 arity、acceptedValues、required）对象给出参数 schema 与能力发现"
         },
         {
           "statement": "OpenCLI 分离描述与执行",
           "source": "OpenCLI：万物皆可CLI",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-06",
           "confidence": 0.6,
-          "status": "stale",
+          "status": "active",
           "evidence": "spec 层描述 commands/arguments/types，不处理实际工具编排 pipeline。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮 OpenCLI / Agent-Reach 检索被 Tavily 限流，未取得官方资料"
+          "review": "2026-12-06 确认——依据：[OpenCLI Specification v0.1](https://opencli.org/) 全部对象（Document / CliInfo / Command / Option / Argument / ExitCode / Metadata）都只描述命令、参数、类型与退出码，规范中没有任何执行、编排字段"
         },
         {
           "statement": "Agent-Reach 与 OpenCLI 在不同层面解决问题",
           "source": "Agent-Reach与OpenCLI",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-06",
           "confidence": 0.7,
-          "status": "stale",
+          "status": "active",
           "evidence": "Agent-Reach 是工具编排 + scraping scaffold，OpenCLI 是标准化接口描述。Agent-Reach 的 SKILL.md 方式等价于 Google Skill Pattern 中的 Tool Wrapper。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：本轮 OpenCLI / Agent-Reach 检索被 Tavily 限流，未取得官方资料"
+          "review": "2026-12-06 确认——依据：[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) README：统一 `agent-reach <渠道> <动作>` 命令，每个渠道按顺序尝试一组上游工具（如 bili-cli 失败换 B站公开接口、Jina Reader 失败换 Exa），只读抓取，附 skill 说明文件——仍是工具编排与抓取脚手架；OpenCLI 规范仍只是接口描述（见上）。注意：Agent-Reach 致谢里的 OpenCLI 指 jackwener/opencli，与 opencli.org 规范同名不同物"
         }
       ]
     },
@@ -17260,7 +17260,7 @@
           "status": "stale",
           "evidence": "三者功能高度重叠（都管\"做什么\"），Superpowers 管\"怎么做\"几乎必选搭配。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：依据不足：improveandrepeat 的体验文章只是单人对比 https://improveandrepeat.com/2026/04/are-superpowers-or-gsd-better-than-openspec ，不足以判定“只能三选一”是否仍成立"
+          "review": "2026-12-06 待定——依据：本轮仍无官方表述：GSD 已迁 [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core)（topics 含 spec-driven-development，与 SpecKit / OpenSpec 同类重叠成立）；\"一个规划工具 + Superpowers\"的组合说法只见于第三方（spec-coding.dev、specroot.io、bswen，后者注明 Superpowers 与 OpenSpec 合用\"not officially documented\"），不能单独支撑结论。连续两轮待定"
         }
       ]
     },
