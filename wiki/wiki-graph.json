@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-06",
   "stats": {
-    "nodes": 192,
-    "links": 895,
+    "nodes": 195,
+    "links": 914,
     "orphan_links_removed": 0,
-    "claims": 1195,
+    "claims": 1225,
     "categories": 16
   },
   "nodes": [
@@ -5618,7 +5618,7 @@
       "category": "思考与认知",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 8,
+      "claims_count": 9,
       "avg_confidence": 0.51,
       "claims": [
         {
@@ -5706,6 +5706,17 @@
           "confidence": 0.6,
           "status": "active",
           "evidence": "一次真实评估里沉淀的七条：① 信息收齐前不把看法当结论，自己收回过一句说过头的话——从\"失败的原因是 X\"退回\"我看到的是 X\"，前者是原因、后者只是观察；② 别人口头说他不好、他口头说自己被针对，只要都核实不了，分量一样；③ 顺着口头的话去找本来就存在、可以核实的东西（做出来的东西、留下的记录、可并排比较的同类情况）；④ 只拿一个人的数字说事、别人的数字也差不多，判断就站不住；⑤ 下判断不是法庭判决，剩下的依据够用就要拍板；⑥ 不作为也是决定，代价换了人付；⑦ 知道有人在看自己怎么处理时，要防着把结论写重。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "对难相处的做法当作天气，而不是一道要解的题——只描述某人在某类事上的做法，不给人贴标签；贴了标签，下次见到他就只看得到标签",
+          "source": "把实然与应然用在人身上",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "工作里常见两种做法：保守的人最在意自己负责的地方不出变化，对外来的人和想法都排斥；\"好人\"（乡愿）把好名声留给自己，得罪人的事希望别人去做。这是他们在某类事上的做法，不是一个人的全部。当作天气的意思是提前想好接还是不接、接到什么程度、怎么做才不伤到自己，而不是去琢磨怎么改变对方。和上一条\"判断与取证分开\"同一方向：描述可核实的做法，不下关于人的定论。",
           "evidence_type": "实测经验",
           "review": ""
         }
@@ -6308,20 +6319,21 @@
       "id": "enterprise-ontology",
       "type": "concept",
       "title": "Enterprise Ontology",
-      "summary": "企业数据在数据湖中实现了物理统一，但语义仍然碎片化——不同团队对\"客户\"、\"订单\"、\"产品\"的解释不一致。Ontology 作为统一语义定义层，让所有下游工具（Power BI、Notebook、AI Agent）共享同一套业务词汇。Microsoft Fabric IQ 是微软首次在数据平台产品中正式采用\"Ontology\"一词。Palantir Ontology 则是从静态数据地图升级为实时导航系统，具有 Action Types 的行动闭环能力。",
+      "summary": "企业数据在数据湖中实现了物理统一，但语义仍然碎片化——不同团队对\"客户\"、\"订单\"、\"产品\"的解释不一致。Ontology 作为统一语义定义层，让所有下游工具（Power BI、Notebook、AI Agent）共享同一套业务词汇。Microsoft Fabric IQ 是微软首次在数据平台产品中正式采用\"Ontology\"一词。Palantir Ontology 则是从静态数据地图升级为实时导航系统，具有 Action Types 的行动闭环能力。\n\n落到存储上，本体的关系就是外键和关联表，和第三范式没有本质区别；差别在意思写在哪——本体按业务含义组织、意思更严，松开的是和物理存储的绑定，是一层与存储解耦的语义层。本体自己通常不是查询引擎：实体、属性、固定步数的关系能确定性地翻译成 SQL，传递和多跳要靠递归或图，约束只能校验，自然语言规则交给模型（OWL 2 QL 为\"一定能改写成 SQL\"主动砍掉了传递、函数性、关系链和同一实体声明）。Fabric IQ 的新版细节见 [[fabric-iq]]，覆盖程度怎么测见 [[ontology-coverage-testing]]，与 GraphRAG 的关系见 [[graphrag]]。",
       "tags": [
         "wiki",
         "concept",
         "ontology",
         "data-platform",
         "fabric-iq",
-        "palantir"
+        "palantir",
+        "semantic-layer"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 13,
-      "avg_confidence": 0.7,
+      "claims_count": 22,
+      "avg_confidence": 0.71,
       "claims": [
         {
           "statement": "企业数据物理统一但语义碎片化",
@@ -6349,12 +6361,12 @@
           "statement": "Ontology 将数据从\"可查询\"升级为\"可理解、可推理、可行动\"",
           "source": "Fabric-IQ本体管理实操",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-15",
+          "last_updated": "2026-12-06",
           "confidence": 0.8,
           "status": "active",
-          "evidence": "超越传统数据仓库的真正价值主张。",
+          "evidence": "**现行结论（2026-12-06 修订）**：\"可理解\"成立；\"可推理、可行动\"在 Fabric IQ 新版里不由本体本身提供——规则只存不执行、不执行动作，推理靠读到规则的 agent，行动要另配 operations agent 或 Activator。Palantir 的 Action Type 才是本体自带的\"可行动\"。详见 [[fabric-iq]]。  以下为原记录： 超越传统数据仓库的真正价值主张。",
           "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过 enterprise-ontology、Fabric IQ、Palantir）"
+          "review": "2026-11-07 长效——依据：库内无矛盾（查过 enterprise-ontology、Fabric IQ、Palantir）；2026-12-06 修订——依据：Fabric IQ 新版 Define business rules 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules ：\"Ontology doesn't run the rule against data or execute actions\""
         },
         {
           "statement": "Palantir Ontology 是操作语义层而非数据库",
@@ -6393,12 +6405,12 @@
           "statement": "Fabric IQ Graph 是真正的 LPG 图数据库引擎——Ontology 做语义路由层、Graph 做计算层",
           "source": "Microsoft-Fabric-IQ与本体论",
           "first_seen": "2026-07-24",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-06",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "Fabric IQ 的 Graph 与 Microsoft Graph（`graph.microsoft.com`，M365 REST API 网关）完全无关：它是原生 scale-out 图数据库引擎，实现 **Labeled Property Graph（LPG）**模型，查询语言用 ISO 标准 **GQL**（而非 Cypher/GraphQL）。与 Ontology 的分工是\"语义层 + 计算层\"：Ontology 作为语义路由层，把聚合类查询（KPI/DAX）路由到 Semantic Model、把多跳遍历和图算法路由到 Graph Engine。转换逻辑：关系表每行 → 节点，外键 → 带属性的边；创建 Ontology 时 Graph 作为子项目自动生成。价值边界清晰：单跳查询等价 SQL JOIN 不需要图，3 层以上关系穿越（\"订单→发货→温度传感器→冷链违规\"）才是 Graph 的主场。当前限制：不随上游自动刷新（需手动/定时）、不支持 Schema 演化（结构变更要重新 ingest）。",
+          "evidence": "**现行结论（2026-12-06 修订）**：LPG、GQL、\"本体定义含义、图执行关系\"的分工仍成立；\"创建 Ontology 时 Graph 作为子项目自动生成\"是旧版描述——新版每个本体只自动有一个 schema 图，实例数据要自己选范围物化，要求主键、只收 delta 表、绑定语义模型的实体进不了图；路由由 ontology agent 按绑定选 KQL / SQL / DAX / GQL，只在显著提升答案时走图。详见 [[fabric-iq]]。  以下为原记录： Fabric IQ 的 Graph 与 Microsoft Graph（`graph.microsoft.com`，M365 REST API 网关）完全无关：它是原生 scale-out 图数据库引擎，实现 **Labeled Property Graph（LPG）**模型，查询语言用 ISO 标准 **GQL**（而非 Cypher/GraphQL）。与 Ontology 的分工是\"语义层 + 计算层\"：Ontology 作为语义路由层，把聚合类查询（KPI/DAX）路由到 Semantic Model、把多跳遍历和图算法路由到 Graph Engine。转换逻辑：关系表每行 → 节点，外键 → 带属性的边；创建 Ontology 时 Graph 作为子项目自动生成。价值边界清晰：单跳查询等价 SQL JOIN 不需要图，3 层以上关系穿越（\"订单→发货→温度传感器→冷链违规\"）才是 Graph 的主场。当前限制：不随上游自动刷新（需手动/定时）、不支持 Schema 演化（结构变更要重新 ingest）。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 确认——依据：Fabric graph 文档 https://learn.microsoft.com/en-us/fabric/graph/overview ：labeled property graph，用 ISO GQL；Fabric IQ overview https://learn.microsoft.com/en-us/fabric/iq/overview ：Ontology 创建后可选生成内置 graph model。路由到 Semantic Model 的细节与 'scale-out' 措辞本轮未逐句核对"
+          "review": "2026-11-07 确认——依据：Fabric graph 文档 https://learn.microsoft.com/en-us/fabric/graph/overview ：labeled property graph，用 ISO GQL；Fabric IQ overview https://learn.microsoft.com/en-us/fabric/iq/overview ：Ontology 创建后可选生成内置 graph model。路由到 Semantic Model 的细节与 'scale-out' 措辞本轮未逐句核对；2026-12-06 修订——依据：Materialize an ontology graph 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph ：\"The graph isn't required, and Fabric doesn't materialize it without your input\""
         },
         {
           "statement": "Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述\"有什么、怎么关联、有什么共性\"，Action Type 与 Function 描述\"能做什么、怎么变\"；能读也能写，是它与 BI 语义层的根本区别",
@@ -6463,6 +6475,105 @@
           "confidence": 0.6,
           "status": "active",
           "evidence": "把一个组织的业务完整映射成本体是极其复杂的工程。Palantir 的做法是向客户派驻 FDE，深入业务流程、手工建模；AIP 推出后部分建模可以由 AI 辅助，但核心的业务理解和决策仍依赖人类专家——这种重度定制化本身就是它的壁垒之一。本体被全组织共享以后的挑战是灵活性与版本冲突，对应手段是 AI 实时监测本体变更并预警冲突、自研的部署与版本管理平台（版本控制、灰度、回滚）、军工级的权限与密级隔离。这一条和 [[forward-deployed-engineer]] 的\"FDE 是外部调节器\"互相印证：本体越深，越需要持续的人在客户现场调节。",
+          "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连",
+          "source": "Ontology系列01：本体不只是外键",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "Palantir 文档打的比方：link type 的定义\"相当于两个数据集之间的 join\"，一条 link\"相当于 join 之后的一行\"。Fabric IQ 的\"Use mapping table\"开关例子是用 `dimproducts` 的 `ProductId` 与 `SupplierId` 定义\"产品由谁供货\"。本体没有发明一种新的方式来存关系。",
+          "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "本体和第三范式的差别在\"意思写在哪里\"——本体在意思上更严（类有定义和层级，关系有名字、定义、方向和约束），真正松开的是和物理存储的绑定；本体是一层按业务含义组织、与存储解耦、映射回底层数据、让下游共用一套理解的语义层",
+          "source": "Ontology系列01：本体不只是外键",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "第三范式为不冗余把\"设备\"拆进 `equipment` 与 `equipment_spec`，`part_equipment` 到底是\"组成\"\"兼容\"还是\"备件清单\"，表结构里看不出来；本体里\"变压器是一种设备\"继承设备的属性，\"部件 —组成→ 设备\"两端类型写清，\"一台设备最多安装于一个变电站\"是约束，再绑回原来两张表。这修正了\"本体是比第三范式更松散的结构\"的说法：存储怎么拆表不影响本体怎么建模，本体改了也不用动表。它沉淀的是理解，不一定是数据——Fabric IQ 绑定数据\"without requiring the ontology to become a separate data store\"，Palantir 则把数据索引进自己的对象存储。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "关系要分两层维护——定义层由领域专家像代码一样评审、版本化，变化慢；实例层大多自动产生，来源有四种：从结构化数据映射、从文档抽取、由规则推出、专家手工补",
+          "source": "Ontology系列01：本体不只是外键",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "用 Palantir 的说法，link type 是关系的 schema，link 是它的一个实例。企业场景里从外键或关联表映射的实例占比最大，数据库一更新关系就跟着更新；从文档抽取的就是 GraphRAG、PIKE-RAG 在做的事，结果会错、需要校验；规则推出的（螺栓组成泵、泵组成机组 → 螺栓属于机组）能否落到数据库上执行受 OWL 2 QL 边界约束；专家手补的是数据和文档里都没有的经验关系。客户的难点是第二种没有受定义层约束——抽出来的关系既对不上专家的定义，也和映射出来的关系连不起来（见 [[graphrag]]）。Fabric IQ 在定义层提供命名版本、回滚和\"agent 只出提案、人确认后写入、补丁保留稳定 ID\"（见 [[fabric-iq]]）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "统一 ID 是本体的前提，不是本体的产物——把 ERP 的客户和 CRM 的客户认成同一个是主数据管理和实体解析的工作，没有本体也能做；本体需要它并给它一个明确位置",
+          "source": "Ontology系列01：本体不只是外键",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "Palantir 每个对象类型都有主键；Fabric IQ 新版允许实体类型不设主键，但这样的实体进不了物化图。ID 没统一，本体和 GraphRAG 两边的实体都对不上。OWL 2 QL 也把\"同一实体声明\"排除在外，交给事先处理（见下面执行路线一条）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "加一种关系的物理成本两边差不多，真正的差别是改完以后下游能不能共用同一套定义；数据早就在、只差一次声明时，本体确实更省事",
+          "source": "Ontology系列01：本体不只是外键",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "数据库加一张关联表或一列代价不大；底层数据本来没有时两边都得先把数据造出来。只改数据库，新表的意思只有建表的人知道，报表、API、Notebook、Agent 各自理解、各自写 join；在本体里定义一次（名字、含义、绑定哪张表），所有下游通过同一层看到它。Fabric IQ 文档把这作为本体的出发点：\"Instead of requiring every consumer to interpret tables, columns, measures, and joins independently, an ontology supplies reusable business concepts and source mappings across domains.\"",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的\"世界\"都是它的模型，推理结论是在每个模型里都成立的事；没写的算\"未知\"，和数据库\"查不到就是没有\"的封闭世界相反",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-05",
+          "last_updated": "2026-12-06",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成\"划定了一个解空间\"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是\"Ontology Web Language\"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；\"借《小熊维尼》里把名字拼成 WOL 的猫头鹰\"在原始邮件里没有，是后来附会的。",
+          "evidence_type": "理论（长效）",
+          "review": ""
+        },
+        {
+          "statement": "OWL 2 QL 为保证\"一定能改写成 SQL\"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。",
+          "evidence_type": "理论（长效）",
+          "review": "2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询\"no longer first order rewritable\"；查询可\"rewriting the query into an SQL query that is then answered by the RDBMS system\""
+        },
+        {
+          "statement": "本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "子类理论上也能翻译：查父类时把各子类的表 UNION 起来，但 Fabric IQ 目前不做（不支持多态查询）。`WITH RECURSIVE` 不是所有引擎都支持，数据一大就慢，Fabric IQ 把多跳、可达性、最短路径交给可选的图执行层。Fabric IQ 的业务规则是自然语言，根本不会被翻译成 SQL，执行对不对取决于模型；指标来自 Power BI 语义模型的 DAX 度量值，由语义模型计算，也不是 SQL。按这五条路逐元素标注，就是 [[ontology-coverage-testing]] 的第一步。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "语义模型回答\"怎么算\"，本体回答\"是什么\"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-05",
+          "last_updated": "2026-12-06",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "语义模型就是 Power BI 的数据集：事实表、维度表、表间关系，加一组为报表服务的计算；DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话\"the source semantic model remains the owner of the DAX expression\"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。",
           "evidence_type": "产品与服务",
           "review": ""
         }
@@ -6779,6 +6890,92 @@
           "evidence": "五原则：版本控制（环境定义与应用代码在同一 Git 仓库）、幂等创建（运行两次产生相同环境）、参数化（变量/overlay 适配不同上下文）、自动生命周期（PR 创建 → 创建环境，PR 合并 → 销毁环境）、密钥管理（永远不硬编码 secret）。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 ephemeral environment/Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章"
+        }
+      ]
+    },
+    {
+      "id": "fabric-iq",
+      "type": "concept",
+      "title": "Fabric IQ",
+      "summary": "Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterprise-ontology]] 在数据平台上的一个实例：它把实体类型、关系、规则和指标集中定义一次，绑定到 lakehouse、eventhouse 和语义模型里的数据上，数据留在原系统，本体自己不是查询引擎。当前是新版体验（preview，新建的本体默认就是新版）。\n\n新版的分工是：本体存定义与绑定，ontology agent 按实体绑在哪里选 SQL、KQL、DAX 或 GQL 生成查询并把查询亮出来；图执行是可选的、按需物化；改本体先出提案再写入。它不执行自然语言规则、不校验数据约束、暂不支持按父类做多态查询，也不提供覆盖测试，这些要在 PoC 里单独设计（见 [[ontology-coverage-testing]]）。2026-03 两篇旧版文章的 Claim 留在 [[enterprise-ontology]]，已按新版修订或加限定。",
+      "tags": [
+        "wiki",
+        "concept",
+        "fabric-iq",
+        "microsoft-fabric",
+        "ontology"
+      ],
+      "category": "数据本体论（Ontology）",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 6,
+      "avg_confidence": 0.82,
+      "claims": [
+        {
+          "statement": "Fabric IQ 是数据不动的虚拟层，查询由 Agent 生成——ontology agent 按绑定选引擎（eventhouse 用 KQL、lakehouse 用 SQL、语义模型用 DAX、有物化图时关系遍历用 GQL），展示实际执行的查询，但它是模型在生成查询，不是确定性的编译器",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "本体文档原话：\"it isn't itself a general-purpose data-query engine\"，数据\"remains in the system that owns it\"。agent 每次都展示查询、结果有上限、查不到就直说；Responsible AI FAQ 写明回答\"might not always be correct or complete\"，草稿、补丁和查询结果都要使用方自己审核——透明是它主要提供的保障。除内置 agent 外，Fabric data agent、operations agent、Foundry IQ、Copilot Studio 都能把本体当数据源，本体还能以 MCP server 开放给自建 agent，读的是同一份定义。对照 Palantir：Funnel 把数据索引进自己的对象数据库，查询和 Action 回写都走自己的引擎，多一份数据要同步，但查询正确性不依赖\"翻译\"这一步。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：Use the ontology agent 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent ：按绑定选 KQL / SQL / DAX / GQL，\"KQL, SQL, and GQL return up to 1,000 rows by default; DAX returns up to 200\"，\"it never invents data\""
+        },
+        {
+          "statement": "新版业务规则只存不执行——规则用自然语言写，ontology 不拿它跑数据也不执行动作，MCP 的 list_ontology_rules 只读；旧版的 Activator 集成新版没有，硬规则要在本体之外写成确定性检查",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "规则格式是\"什么必须成立 / 不能成立 / 通常应当成立\"，可挂到实体、属性和关系上（文档例子是冷链：冷柜温度高于商品最高储存温度超过 20 分钟即冷链异常）。想让规则动起来，现成选项是 Fabric operations agent，但规则仍由模型理解。\"温度超标必须告警\"这类硬规则要在数据管道或告警服务里落成确定性检查，自然语言规则只作软性指引。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：Define business rules 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules ：\"A business rule is a natural-language definition. Ontology doesn't run the rule against data or execute actions\"；\"The new ontology experience doesn't currently provide direct integration with Activator\"，迁移时要在本体之外另配 Activator"
+        },
+        {
+          "statement": "继承能建模但不能多态查询——查父类型不会自动返回派生类型的实例，经 MCP 查询也一样；层级多的本体要专门设计\"按父类提问\"的测试题",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "问\"设备\"不会自动带上\"变压器\"。理论上查父类可以把各子类的表 UNION 起来（OBDA 的做法），Fabric IQ 目前没有这么做。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：ontology agent 文档 Current limitations：\"Polymorphic queries aren't supported. Querying a parent entity type doesn't automatically return instances of derived entity types. This limitation also applies through MCP.\""
+        },
+        {
+          "statement": "图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "物化和数据库的物化视图是同一个思路：图结构起初像一个只有定义、没有数据的视图，物化之后 GQL 才有执行对象；要主键节点才有身份，要能从一张 delta 表读出来才谈得上搬，源数据变了图不会自己跟着变。适合依赖分析、多跳遍历、最短路径、供应链影响评估。另两个会影响 PoC 的已知问题：Fabric data agent 目前用不了绑定语义模型的本体；关系名重复会让自然语言查询出错（据文章，本次未逐条核对 troubleshooting 页）。这一条取代 [[enterprise-ontology]] 里 2026-08 写的\"创建 Ontology 时 Graph 作为子项目自动生成\"（旧版描述）。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：Materialize an ontology graph 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph ：\"ontology defines meaning and graph executes relationships\"，\"Fabric doesn't materialize it without your input\"；Limitations 列出 entity type key required、only delta tables from lakehouses or mirrored databases、semantic model 绑定不支持、无绑定与多底表不可投影；物化\"several minutes to several hours\"；agent \"uses graph only when it materially improves answer quality and explainability\""
+        },
+        {
+          "statement": "改本体先出提案再写入——默认 Plan 模式只发现、起草、校验、查询和预览，切到 Act 才写；补丁保留稳定 ID，命名版本可整体恢复，但不能单独撤销 agent 的某一步",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "从零建本体时 agent 浏览工作区、每张表抽样几行，起草实体、关系和绑定，跑结构和数据依据检查再给预览。发布后它可能提示\"Test the ontology\"，自己出一批代表性问题用查询回答——能当冒烟测试，但题目是模型出的、没有标准答案可比对，算不上覆盖测试。这是新版里做得最完整的一块，对应 [[enterprise-ontology]] \"关系定义像代码一样评审、有版本\"的要求。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：ontology agent 文档：\"Patches preserve stable identifiers (IDs), so downstream queries and integrations keep working\"；\"There's no per-operation undo… Restoring a version replaces the ontology definition rather than undoing an individual agent operation\""
+        },
+        {
+          "statement": "Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "按 [[ontology-coverage-testing]] 的六项做法逐项对照：覆盖清单要自己做，尤其标出继承、语义模型绑定、多底表这些会掉队的元素；绑定覆盖检查（孤儿、基数）平台只校验定义和能否进图，其余全靠自己；按关系路径的测试题平台只有 agent 自出题自测；硬规则检查全部自己做（Activator 或数据管道）；生成的查询每次都展示，但能否导出统计文档没写；多跳两条路对照平台有物化图和 GQL，对照测试要自己做。以上功能目前都是 preview，旧版体验据文章 2027-01-31 退役（本次未找到原文出处）。",
+          "evidence_type": "产品与服务",
+          "review": ""
         }
       ]
     },
@@ -7714,23 +7911,23 @@
           "statement": "\"知识图谱\"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示\"有一个链接\"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层",
           "source": "Obsidian里的三种知识图谱",
           "first_seen": "2026-12-01",
-          "last_updated": "2026-12-02",
+          "last_updated": "2026-12-06",
           "confidence": 0.7,
           "status": "active",
           "evidence": "Graph View 扫描 vault 里所有 `.md`，一个文件一个点、一个链接一条线，不知道链接是\"组成部分\"还是\"对比\"，也看不到页面里的论断与置信度；Filters 用 `path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions` 能滤掉日记和文章，但线照样没有类型。autograph 源码约 180 行：用 pygetpapers 从 Europe PMC 取论文（默认 500 篇），只取作者关键词 `keywordList`，一个关键词一个文件、同篇论文的其他关键词互链，再交给同一个 Graph View 显示。放到 AI 方向有四处不合适：数据源偏生命科学、N 个关键词两两互连使图挤成一个球、上百个无 frontmatter 的文件会混进 vault 与索引、2023 年后停更。按数据层比，它没有关系类型、Claim 和复核，取代现有方案是倒退。",
           "evidence_type": "实测经验",
-          "review": ""
+          "review": "2026-12-06 漂移复核——来源文章 12-03 补了 Galaxy View（3D 星空显示插件）截图、仓库链接与对比表一列；它读的仍是文件间链接、线不分类型，归入\"显示器\"一层，结论不变"
         },
         {
           "statement": "外部文献共现只能产出\"候选边\"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是\"值得看一眼\"，不能当证据直接进图",
           "source": "Obsidian里的三种知识图谱",
           "first_seen": "2026-12-01",
-          "last_updated": "2026-12-02",
+          "last_updated": "2026-12-06",
           "confidence": 0.5,
           "status": "active",
           "evidence": "autograph 的 README 说受 Manfred Kochen 启发，目标是找不同领域之间隐藏的联系；文献挖掘里常说的 ABC 模型，Swanson 曾据此从文献推出鱼油可能缓解雷诺病（据文章，未核原始文献）。借鉴方式三步：① 对 wiki 里尚未连线的两个概念，用 OpenAlex 或 Semantic Scholar 统计近两年共现论文数，超阈值列为候选；② 候选进知识差距报告或待审清单，由人定该不该连、连成哪种类型；③ 进入陌生领域时在 vault 外临时生成一张图看主题构成，看完即删。尚未实施。",
           "evidence_type": "理论",
-          "review": ""
+          "review": "2026-12-06 漂移复核——来源文章 12-03 的改动只涉及显示器一层（Galaxy View），与本条无关，结论不变"
         }
       ]
     },
@@ -7797,6 +7994,114 @@
           "evidence": "**现行结论（2026-11-07 修订）**：“GPT-Realtime 发音不可控”只对纯 S2S 路线成立；Voice Live 混合式（Realtime 出文本 + Azure TTS）可同时用 Lexicon，应改为“选对路线即可拿回发音控制”  以下为原记录： Azure Speech 提供 Hybrid G2P + SSML + Custom Lexicon（高可控性）；GPT-Realtime 内嵌 G2P 不可控（只能文本层面 hack）。涉及人名/品牌名/多语言混合/专业领域时，必须选择有发音控制权的技术栈。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 修订——依据：依据：Azure 文档 https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation 确认 SSML phoneme + Custom Lexicon；Azure/VoiceLive/Voice-Live系列04：GPT-Live-1对数字人方案的影响.md 第二节“混合式”可用 Realtime 当 Speech-LLM、再交给 Azure TTS"
+        }
+      ]
+    },
+    {
+      "id": "graphrag",
+      "type": "concept",
+      "title": "GraphRAG",
+      "summary": "GraphRAG 是在检索增强生成里引入\"实体—关系图\"的一类做法：用模型从文档里抽出实体和关系，在图上划分社区、生成社区报告，回答\"这批文档讲了什么\"这类全局问题。它和本体都用节点和边，但不在同一层——GraphRAG 的关系没有类型，含义全写在一段描述里，是\"有内容没栏目\"；本体规定类、关系类型和约束，是\"有栏目没内容\"。\n\n同一坐标上还有两条变体：LazyGraphRAG 把理解全部推迟到查询时，索引不调用 LLM；PIKE-RAG 的重心不在实体关系图，而在多层异构图、用原子问题做索引和按知识拆解任务。三者按\"理解发生在什么时候\"可以排成一条光谱，另一端是本体先行——索引前由专家把结构定下来。",
+      "tags": [
+        "wiki",
+        "concept",
+        "graphrag",
+        "rag",
+        "knowledge-graph"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 8,
+      "avg_confidence": 0.64,
+      "claims": [
+        {
+          "statement": "GraphRAG 的输出里实体有类型、关系没有类型——relationships 表只有 source、target、description 和 weight，一条边的含义全在那句描述里",
+          "source": "GraphRAG系列01：GraphRAG的图和本体的图",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "entities 表有 title、type、description（模型对该实体全部描述的汇总）和出现次数、度数。另有一张可选的 covariates 表抽取带类型的论断，但文档说它主要用来识别欺诈这类恶意行为，\"not useful for all datasets\"。GraphRAG 的目标是检索和生成摘要：在图上划分社区，再让模型给每个社区写报告，回答全局主题类问题。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：GraphRAG Outputs 文档 https://microsoft.github.io/graphrag/index/outputs/ ：entities 的 type 默认 organization / person / geo / event（可配置或自动调优），relationships 字段为 source、target、description、weight、combined_degree、text_unit_ids，\"This is also the edge list for the graph\""
+        },
+        {
+          "statement": "本体与 GraphRAG 的图是\"有栏目没内容\"与\"有内容没栏目\"——知识图谱领域本有类型层与事实层之分（TBox / ABox），GraphRAG 为省掉专家建模有意把 schema 做弱",
+          "source": "GraphRAG系列01：GraphRAG的图和本体的图",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "\"本体是骨架、GraphRAG 是血肉\"的比喻经不起追问：GraphRAG 里根本没有 schema。更准确的类比是：本体像登记表的栏目设计（有哪几栏、每栏填什么、哪些必填），本身不含任何一台具体设备；GraphRAG 的图像一堆手写便条，信息多但格式不统一，两张便条说的是不是同一件事、同一种关系，机器判断不了。Wikidata 的每个关系有编号和定义（P31 = \"是……的一个实例\"），图数据库的节点标签与关系类型也是一层轻量 schema——GraphRAG 只给实体类型列表、关系用文字描述，是有意的取舍而不是领域常态。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "PIKE-RAG 的核心不是实体关系图，而是多层异构图、用原子问题做索引和按知识拆解任务；问题按难度分 L1~L4，同一个问题属于哪一类会随知识库里有什么而变",
+          "source": "GraphRAG系列01：GraphRAG的图和本体的图",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "多层异构图分三层：信息来源层（文档引用）、语料层（章节与切块，表格和图片由模型写成描述后也作为切块）、提炼知识层（知识图谱、原子知识、表格知识——只有\"按指定类型和关系抽实体对\"的表格知识接近\"按栏目填\"）。知识原子化是让模型为每个切块生成尽可能多的可被它回答的问题，用问题做索引；复杂问题拆成原子问题，每步看知识库里能匹配上什么再决定下一步。题目分事实类、跨来源连接推理、预测、创造四类，对应 L1~L4，知识库构建算 L0；有现成的产品—获批日期表时\"有多少个\"是事实题，没有时就要先找全、逐个判断再计数。在 HotpotQA、2WikiMultiHopQA、MuSiQue 上，最简单的 HotpotQA 两者接近，越难差距越大；GraphRAG 的回答常重复问题、夹带图元信息，所以 EM 几乎为 0 而 GPT-4 判分并不低。对接本体的启发：PIKE-RAG 没有用本体，专业性来自问题分级和任务拆解，表格知识那一格正是本体能插进去的位置。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-06 确认——依据：arXiv 2501.11551v4 全文 Table 4~6：各数据集 dev 集随机抽 500 题，全部用 GPT-4（1106-Preview），GPT-4 判断正确性（抽样人工核对一致）；准确率 PIKE-RAG 87.60 / 82.00 / 59.60，GraphRAG Local 89.00 / 71.20 / 49.80；GraphRAG Local 的 EM 为 0.00 / 0.00 / 0.60"
+        },
+        {
+          "statement": "LazyGraphRAG 把理解全部推迟到查询时——索引只用 NLP 抽名词短语、按共现连边并划分社区，不调用 LLM；索引成本与向量 RAG 相同，是完整 GraphRAG 的 0.1%",
+          "source": "GraphRAG系列02：LazyGraphRAG与本体先行",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "查询时先让 LLM 把问题拆成三到五个子问题，按向量相似度给文本块和社区排序，再让便宜的模型逐句判断相关性，必要时深入子社区，直到用完\"相关性测试预算\"；预算越大质量越高、成本越高。它连实体和关系类型都没有，只有名词短语和\"一起出现过\"。Microsoft Discovery 的知识库索引就建在 LazyGraphRAG 上。按\"理解发生在什么时候\"排成光谱：LazyGraphRAG 在查询时理解，GraphRAG 在索引时让模型自己理解，本体先行在索引前由专家定结构、索引时让模型按结构填。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：Microsoft Research 博客 https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/ ：\"LazyGraphRAG data indexing costs are identical to vector RAG and 0.1% of the costs of full GraphRAG\"；相关性测试预算 500、用更强模型时查询成本为 GraphRAG 全局搜索 C2 的 4%。数字为厂商博客自述，非同行评审"
+        },
+        {
+          "statement": "LazyGraphRAG 的\"全面胜出\"量的是全面性、多样性、对读者的帮助，由 LLM 两两打分，不衡量事实准确率——不能直接搬到要求答案准确的专业场景",
+          "source": "GraphRAG系列02：LazyGraphRAG与本体先行",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "新闻摘要类问题看重覆盖面，这样评没有问题；\"这台设备该怎么处置\"\"这类故障的根因是什么\"看重的是对不对，评测里没有专家写的标准答案，也没有事实准确率这一项。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-06 确认——依据：同一博客：数据 5,590 篇美联社新闻，100 道合成题（局部、全局各 50），指标 Comprehensiveness、Diversity、Empowerment，\"an LLM used to compare pairs of answers head-to-head on each metric\""
+        },
+        {
+          "statement": "作者自己说\"不是所有图增强 RAG 都该 lazy\"，三条理由是判断而非实验结论；第三条\"为查询预先抽取论断和主题\"的前提是先知道哪些值得抽，专家本体恰好给出这个答案",
+          "source": "GraphRAG系列02：LazyGraphRAG与本体先行",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.45,
+          "status": "active",
+          "evidence": "博客原文三条：实体、关系与社区摘要组成的索引有问答以外的价值（可当报告阅读分享）；这种索引配上 Lazy 式查询，\"is likely to achieve better results than LazyGraphRAG alone\"；专门为 Lazy 式查询设计的新索引（\"pre-emptive claim and topic extraction\"）\"is likely to achieve the best possible results\"。用词是 we believe / likely to。对应到本体先行：按本体填好的图本身是可浏览、可审核的资产；\"本体约束抽取 + 查询时按需深入\"可以组合；要抽哪些论断，在客户场景里就是专家定义过的那些关系。最后这一步是文章作者的推论，原文没有提本体，置信度据此压低。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "把本体与 GraphRAG 接起来难在六处——类型漂移、实体对不齐、粒度不一致、没有标准答案、本体一改就要重抽、不是所有问题都需要图",
+          "source": "GraphRAG系列01：GraphRAG的图和本体的图",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.55,
+          "status": "active",
+          "evidence": "同一种关系模型这次写\"隶属于\"、下次写\"归属\"，实体类型被临时造出来，文档越多图越乱；同一台设备有编号、简称和口语叫法，抽取结果没挂到主数据的标准 ID 上；专家按业务逻辑划分（故障模式 → 原因 → 处置），模型按谁和谁一起出现连边；本体里的约束本可当校验规则，没用上；GraphRAG 索引本就贵（GraphRAG-Bench 全局查询每次 33 万多 token，转引自 [[graph-engineering]] 的来源文章）；简单事实查询上图方法不比向量检索好。方向是让抽取按本体的栏目填：实体类型从本体的类里选、关系从关系类型里选，填不进去的进候选池交专家判断要不要加栏目。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "本体先行与 LazyGraphRAG 按问题类型分工——核心业务文档按本体约束抽取、与结构化数据共用 ID，其余走 Lazy 或向量检索，Agent 先读本体再决定走哪条路；\"核心\"按三条判断划定，不按比例",
+          "source": "GraphRAG系列02：LazyGraphRAG与本体先行",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "三条判断：问的是业务里定义清楚的对象、答案要准确可追溯、同类问题会反复问，三条都满足才值得付按块调用 LLM 抽取的成本（这部分和标准 GraphRAG 同一量级，正是 Lazy 要避开的）。做法：不先建完整本体，从要回答的那批问题倒推子领域；设\"候选\"类给装不下的内容留出口、定期交专家审；填充是流水线（约束抽取 → 挂标准 ID → 按约束校验 → 低置信交人审 → 写入并绑定），最费功夫的是挂 ID；图已按本体分好类型时社区摘要不一定需要。边界从高频、高要求的那一小批问题倒推，再看线上哪类问题在 Lazy 那边反复答不准、又满足三条，就把对应文档挪过来。验证并排比四组：开放式 GraphRAG、LazyGraphRAG、本体约束抽取、本体约束抽取加一轮专家审核回流，用同一批专家题比准确率和成本，并按 [[ontology-coverage-testing]] 统计关系路径覆盖。目前只有推论、没有实测。",
+          "evidence_type": "理论",
+          "review": ""
         }
       ]
     },
@@ -8608,8 +8913,8 @@
       "category": "思考与认知",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.56,
+      "claims_count": 10,
+      "avg_confidence": 0.55,
       "claims": [
         {
           "statement": "主观与客观、实然与应然是两个维度——\"我很烦每次散会都晚\"内容是主观感受，但它描述的是我实际有什么感受，仍是实然；\"使然\"讲成因，不属于这一对概念",
@@ -8686,6 +8991,39 @@
           "status": "active",
           "evidence": "以\"我答应过今天还钱\"贯穿：亚里士多德、阿奎那从人特有的活动给出好生活的标准；休谟研究守约规则怎么来的，并区分\"人们为什么形成守约规范\"与\"这个人有什么理由履行这次承诺\"；康德用虚假承诺借钱检验行动原则能否普遍化；密尔把人们追求幸福当作幸福值得追求的证据；艾耶尔认为\"偷窃是错的\"是在表达谴责；塞尔（1964）认为认真说出\"我答应还你钱\"本身构成承诺、带来义务，争议在于认定\"作了承诺\"时已用上社会规则；富特（2001）追问关于人的事实能否说明某些品格是德性。各处出处按文章参考列表，未逐一核对原著。",
           "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "\"道理讲清楚了，对方就应该照做\"中间藏着一条原则——\"讲得通的道理，别人就有义务照做\"；这条原则自己信，对方不一定信，对方实际怎么做才是要面对的实然",
+          "source": "把实然与应然用在人身上",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "以前的默认是：事实摆在这里（分配不公平、道理已讲清），对方就应该照着做，不照做就生气或想不通。把中间这条原则说出来以后，不再停在\"他应该怎样\"，转去看他实际要什么、处境是什么、性格怎样，能走的路就多了：接、有条件地接、换个方式做、不接。这是第三条 Claim\"把中间原则说出口，它就能被追问\"用在人身上的版本。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "一把火起来要经过几步——事情发生、给对方定性、碰到心里的某条应然、掂量它对我有多重、起火；冥想旁观作用在起火之后，应激比觉察快，分清实然与应然动的是前面\"应然\"和\"分量\"两步",
+          "source": "把实然与应然用在人身上",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "火不大、心情好时旁观管用；一直被激怒或本来心情不好时，那一刻想不起要旁观——这是练了十几年冥想、当下仍管不住的原因。分清实然应然后，心里的\"他应该……\"\"我应该……\"平时就被改写，当下没有燃料；处境变了，那件事的分量也轻了。作者在六层的 L3 里给自己的解释打了折扣（见 [[six-layer-thinking-loop]] 的 2026-12-03 Practice），所以这条只到 0.5：链条是自省得出的模型，\"这个办法起了作用\"只占一份功劳。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "分清实然与应然以后，当下只做三件事——接受事情已经发生、接纳对方就是这样的做法、放下不反复转；这不是不作为，接住以后只问\"这件事我能做什么\"，能做就尽力，做不到不背负担",
+          "source": "把实然与应然用在人身上",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "以前应对难事是\"了解更多\"，把每个人的动机都弄清楚，好像就能掌控局面；但情况了解不完，当下琢磨\"他为什么这样\"很耗神，想出答案也只是给自己讨个说法。理解人是平时的功课，当下不在这上面用力。佛家\"无相布施\"、《金刚经》\"应无所住，行于布施\"在这里的读法是：不执着于\"他应该怎样对我\"\"我被怎样对待了\"这些相，理解人、帮助人不停。下次遇到时先想应然有几种可能、对方话里有什么潜台词，再照这个人一贯的习惯把对他的标准放低；取《论语》\"不贰过\"——同一件事不生第二次气。",
+          "evidence_type": "实测经验",
           "review": ""
         }
       ]
@@ -10685,12 +11023,12 @@
           "statement": "wiki 图谱的边全部来自自己写过的东西，只能反映\"已经想到的联系\"——这是编译式知识库的结构性局限，补法是让外部文献共现提示候选边、由自己定关系类型",
           "source": "Obsidian里的三种知识图谱",
           "first_seen": "2026-12-01",
-          "last_updated": "2026-12-02",
+          "last_updated": "2026-12-06",
           "confidence": 0.5,
           "status": "active",
           "evidence": "与 Graph View 比，wiki 图谱能说\"它们是什么关系、凭什么这么说、有多大把握\"（导出脚本只读概念、方法、决策三类页，解析节点、边的类型与描述、每条 Claim 的置信度）；但它看不到自己没写过的联系。补法与边界见 [[graph-engineering]] 的\"候选边\"Claim：外部共现只说明值得看一眼，不能直接进图，也不把生成的文件并进 vault。",
           "evidence_type": "理论",
-          "review": ""
+          "review": "2026-12-06 漂移复核——来源文章 12-03 只补了 Galaxy View 截图与对比表一列，结论不变"
         }
       ]
     },
@@ -15099,6 +15437,58 @@
       ]
     },
     {
+      "id": "ontology-coverage-testing",
+      "type": "method",
+      "title": "Ontology Coverage Testing",
+      "summary": "本体自己不执行查询，查询由 agent 按绑定生成（见 [[fabric-iq]]），于是\"本体里的关系和规则是否都被正确执行到了\"既没法靠平台保证，也没法靠模型证明。这个方法把问题拆开：确定性的部分（实体、属性、固定步数的关系、约束检查）做严、做到全覆盖；交给模型的部分（自然语言规则、模型生成的查询）只能测出来、管起来。\n\n做法参照代码测试里的分支覆盖：先给本体里每个元素标出执行方式，再对绑定写确定性检查，按关系路径设计带标准答案的测试题，硬规则另落确定性检查，最后用线上查询记录和多跳两条路对照来补漏。适用于本体 PoC 与上线前验收，也用在\"本体约束抽取 vs GraphRAG / LazyGraphRAG\"的对比实验里（见 [[graphrag]]）。目前只有设计，尚无实践记录。",
+      "tags": [
+        "wiki",
+        "method",
+        "ontology",
+        "evaluation"
+      ],
+      "category": "",
+      "method_type": "quality-gate",
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.62,
+      "claims": [
+        {
+          "statement": "模型生成查询这部分无法证明覆盖了所有分支，只能测出来、管起来——确定性部分做严到全覆盖，不确定部分用测试集和线上记录衡量",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[enterprise-ontology]] 里 OWL 2 QL 与五条执行路线那两条：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "只看平均准确率会掩盖没走到的分支——题目要按关系路径设计、统计\"哪些关系和路径从没被测到\"，才算这个场景下的分支覆盖率",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.55,
+          "status": "active",
+          "evidence": "平均分好看可能只是题目没走到难的分支。同一把尺子用在 [[graphrag]] 的四组对比里（开放式 GraphRAG、LazyGraphRAG、本体约束抽取、加一轮专家审核回流），用同一批专家题比准确率与成本，再按关系路径统计覆盖。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "平台自带的\"自测\"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补",
+          "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-06",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "逐项对照见 [[fabric-iq]] 最后一条 Claim：平台提供了按绑定选引擎、每次展示查询、物化图与 GQL，但清单本身、绑定检查、专家标准答案与路径覆盖统计、硬规则检查、查询日志统计、两条路对照测试都要自己做。",
+          "evidence_type": "产品与服务",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "openclaw-five-stage-gateway",
       "type": "method",
       "title": "OpenClaw Five-Stage Gateway",
@@ -19274,6 +19664,24 @@
       "description": "Ontology 是企业级 RAG 的语义基础层"
     },
     {
+      "source": "enterprise-ontology",
+      "target": "fabric-iq",
+      "relation_type": "part-of",
+      "description": "实例：Fabric 上数据不动的虚拟语义层（新版边界见该页）"
+    },
+    {
+      "source": "enterprise-ontology",
+      "target": "ontology-coverage-testing",
+      "relation_type": "part-of",
+      "description": "落地验证：按执行方式逐元素标注、绑定检查、按关系路径出题"
+    },
+    {
+      "source": "enterprise-ontology",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "有栏目没内容 vs 有内容没栏目；关系实例的\"从文档抽取\"一类"
+    },
+    {
       "source": "entra-agent-id",
       "target": "agent-platform",
       "relation_type": "part-of",
@@ -19320,6 +19728,30 @@
       "target": "testcontainers",
       "relation_type": "contrasts",
       "description": "Testcontainers 解决测试级隔离，Ephemeral Environment 解决 PR 级隔离"
+    },
+    {
+      "source": "fabric-iq",
+      "target": "enterprise-ontology",
+      "relation_type": "implements",
+      "description": "企业本体在数据平台上的实例：数据不动的虚拟语义层"
+    },
+    {
+      "source": "fabric-iq",
+      "target": "ontology-coverage-testing",
+      "relation_type": "contrasts",
+      "description": "平台兜住了统一语义与透明，覆盖测试的六项做法里大半要自己补"
+    },
+    {
+      "source": "fabric-iq",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "本体这一侧有栏目没内容；GraphRAG 的抽取若要受约束，栏目从这里来"
+    },
+    {
+      "source": "fabric-iq",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "\"Fabric IQ 定义含义、Foundry IQ 检索合成\"的企业 RAG 架构里定义含义的那一半"
     },
     {
       "source": "feedback-loop",
@@ -19574,6 +20006,12 @@
       "description": "图 vs 向量胜负域的独立基准数字为该决策补充\"按问题类型路由\"的支撑"
     },
     {
+      "source": "graph-engineering",
+      "target": "graphrag",
+      "relation_type": "part-of",
+      "description": "子项：含义③（知识图）在检索里的工程形态，关系无类型是它与本体的分界"
+    },
+    {
       "source": "grapheme-to-phoneme",
       "target": "speech-technology-stack",
       "relation_type": "part-of",
@@ -19596,6 +20034,36 @@
       "target": "cascaded-pipeline",
       "relation_type": "part-of",
       "description": "G2P 是级联 TTS 管线的内部组件"
+    },
+    {
+      "source": "graphrag",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "RAG 架构里\"在图上检索\"的那一支，与向量 RAG、AgenticRAG 并列"
+    },
+    {
+      "source": "graphrag",
+      "target": "graph-engineering",
+      "relation_type": "implements",
+      "description": "graph engineering 含义③（知识图）最常见的工程形态"
+    },
+    {
+      "source": "graphrag",
+      "target": "enterprise-ontology",
+      "relation_type": "contrasts",
+      "description": "有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填"
+    },
+    {
+      "source": "graphrag",
+      "target": "personal-knowledge-compiler",
+      "relation_type": "contrasts",
+      "description": "模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图"
+    },
+    {
+      "source": "graphrag",
+      "target": "ontology-coverage-testing",
+      "relation_type": "uses",
+      "description": "四组对比按关系路径统计覆盖，免得平均分好看只是因为题目没走到难的分支"
     },
     {
       "source": "harness-engineering",
@@ -20427,6 +20895,12 @@
     },
     {
       "source": "personal-knowledge-compiler",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "九类关系各带描述、自己写出来的图 vs 模型抽取、关系无类型的图"
+    },
+    {
+      "source": "personal-knowledge-compiler",
       "target": "spatial-intelligence",
       "relation_type": "contrasts",
       "description": "Spatial Memory 的\"数据库式消费\"与 PKC\"编译一次持续查询\"是同一原则在空间域与知识域的两个实例"
@@ -20514,6 +20988,18 @@
       "target": "context-engineering",
       "relation_type": "part-of",
       "description": "RAG 是上下文供应链里\"即时检索\"那一段；agentic 检索里的 Summarize 就是上下文压缩"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "graphrag",
+      "relation_type": "part-of",
+      "description": "子项：在图上检索的一支（GraphRAG、LazyGraphRAG、PIKE-RAG），与向量 RAG、AgenticRAG 并列"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "fabric-iq",
+      "relation_type": "part-of",
+      "description": "子项：企业 RAG 架构里\"定义数据含义\"的那一层"
     },
     {
       "source": "react-paradigm",
@@ -21722,6 +22208,24 @@
       "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查"
     },
     {
+      "source": "ontology-coverage-testing",
+      "target": "enterprise-ontology",
+      "relation_type": "part-of",
+      "description": "本体落地时的验证环节：把\"能不能全覆盖\"变成逐项可核对的清单"
+    },
+    {
+      "source": "ontology-coverage-testing",
+      "target": "fabric-iq",
+      "relation_type": "contrasts",
+      "description": "平台兜住统一语义与透明，覆盖测试大半要自己补"
+    },
+    {
+      "source": "ontology-coverage-testing",
+      "target": "video-model-test-plan",
+      "relation_type": "contrasts",
+      "description": "同为\"先定测试方案再比方案\"：视频模型按自己的素材定题，本体按关系路径定题"
+    },
+    {
       "source": "openclaw-five-stage-gateway",
       "target": "openclaw-agent-gateway",
       "relation_type": "implements",
@@ -22639,6 +23143,7 @@
       "members": [
         "azure-copilot-ecosystem",
         "rag-architecture-comparison",
+        "graphrag",
         "entra-agent-id",
         "global-secure-access",
         "foundry-agent-service",
@@ -22652,6 +23157,7 @@
       "name": "数据本体论（Ontology）",
       "members": [
         "enterprise-ontology",
+        "fabric-iq",
         "ontology-philosophy"
       ]
     },
