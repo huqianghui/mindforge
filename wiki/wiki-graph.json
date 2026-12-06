@@ -6573,7 +6573,7 @@
           "last_updated": "2026-12-06",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "语义模型就是 Power BI 的数据集：事实表、维度表、表间关系，加一组为报表服务的计算；DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话\"the source semantic model remains the owner of the DAX expression\"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。",
+          "evidence": "在微软语境里，语义模型指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，改名不改对象，底层是 Analysis Services 表格模型）：事实表、维度表、表间关系，加一组为报表服务的计算。它不只给 Power BI 报表用，Excel、XMLA 工具、Fabric notebook、data agent 与本体都能读；离开微软语境，\"语义模型 / 语义层\"是更宽的概念（dbt Semantic Layer、Cube、LookML 同类）。DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话\"the source semantic model remains the owner of the DAX expression\"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。",
           "evidence_type": "产品与服务",
           "review": ""
         }
