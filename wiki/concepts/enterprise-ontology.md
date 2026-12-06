@@ -13,7 +13,6 @@ tags:
 aliases:
   - "企业本体论"
   - "Enterprise Ontology"
-  - "语义层"
   - "Palantir Ontology"
 related:
   - "[[ontology-philosophy]]"
@@ -293,11 +292,11 @@ related:
 - **状态**：active
 - **证据类型**：产品与服务
 
-> 语义模型就是 Power BI 的数据集：事实表、维度表、表间关系，加一组为报表服务的计算；DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话"the source semantic model remains the owner of the DAX expression"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。
+> 在微软语境里，语义模型指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，改名不改对象，底层是 Analysis Services 表格模型）：事实表、维度表、表间关系，加一组为报表服务的计算。它不只给 Power BI 报表用，Excel、XMLA 工具、Fabric notebook、data agent 与本体都能读；离开微软语境，"语义模型 / 语义层"是更宽的概念（dbt Semantic Layer、Cube、LookML 同类）。DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话"the source semantic model remains the owner of the DAX expression"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。
 
 ## 冲突与演进
 
-- 2026-12-06：/extract-knowledge 收入 Ontology 系列 01、02（含 12-05 补充的 OWL 语义、传递与关系链、DAX 与语义模型段落）：新增 9 条（存储上即外键、意思写在哪与语义层定义、关系两层与实例四来源、统一 ID 是前提、加关系成本与共用定义、OWL 模型论语义、OWL 2 QL 边界、五条执行路线、语义模型 vs 本体）。Fabric IQ 新版内容拆到 [[fabric-iq]]（alias 随之移走，本页加 alias「语义层」）；旧版两条修订："可推理、可行动"加新版限定，"Graph 自动生成"改为按需物化。覆盖测试做法建方法页 [[ontology-coverage-testing]]。
+- 2026-12-06：/extract-knowledge 收入 Ontology 系列 01、02（含 12-05 补充的 OWL 语义、传递与关系链、DAX 与语义模型段落）：新增 9 条（存储上即外键、意思写在哪与语义层定义、关系两层与实例四来源、统一 ID 是前提、加关系成本与共用定义、OWL 模型论语义、OWL 2 QL 边界、五条执行路线、语义模型 vs 本体）。Fabric IQ 新版内容拆到 [[fabric-iq]]（alias 随之移走；同日一度加 alias「语义层」，又撤掉——语义层管"怎么算"、本体管"是什么"，不等同）；旧版两条修订："可推理、可行动"加新版限定，"Graph 自动生成"改为按需物化。覆盖测试做法建方法页 [[ontology-coverage-testing]]。
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Palantir 数据本体论 +3（与 DDD、Data Mesh 的分工，三步落地路径与三层活模型，深度实施与版本协调）。
 - 2026-11-24：/extract-knowledge 厚度补抽 Palantir Ontology 工程实践：新增四类构件与读写统一、在 AI 平台里的三重角色、与 Fabric IQ 的定位差别三条。
 - 2026-08-04：回补 Fabric IQ Graph 深潜章节——LPG 引擎、GQL、语义路由/计算层分工、表到图转换与当前限制；页面由 stale 注入新活跃证据。
