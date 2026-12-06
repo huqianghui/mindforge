@@ -1,7 +1,7 @@
 ---
 title: "Graph Engineering"
 created: "2026-08-16"
-updated: "2026-12-02"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -21,6 +21,7 @@ related:
   - "[[model-harness-codesign]]"
   - "[[personal-knowledge-compiler]]"
   - "[[wiki-over-rag-for-personal-knowledge]]"
+  - "[[graphrag]]"
 ---
 
 # Graph Engineering
@@ -83,9 +84,10 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 - **来源**：[[Obsidian里的三种知识图谱]]
 - **首次出现**：2026-12-01
-- **最近更新**：2026-12-02
+- **最近更新**：2026-12-06
 - **置信度**：0.7
 - **状态**：active
+- **复核**：2026-12-06 漂移复核——来源文章 12-03 补了 Galaxy View（3D 星空显示插件）截图、仓库链接与对比表一列；它读的仍是文件间链接、线不分类型，归入"显示器"一层，结论不变
 - **证据类型**：实测经验
 
 > Graph View 扫描 vault 里所有 `.md`，一个文件一个点、一个链接一条线，不知道链接是"组成部分"还是"对比"，也看不到页面里的论断与置信度；Filters 用 `path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions` 能滤掉日记和文章，但线照样没有类型。autograph 源码约 180 行：用 pygetpapers 从 Europe PMC 取论文（默认 500 篇），只取作者关键词 `keywordList`，一个关键词一个文件、同篇论文的其他关键词互链，再交给同一个 Graph View 显示。放到 AI 方向有四处不合适：数据源偏生命科学、N 个关键词两两互连使图挤成一个球、上百个无 frontmatter 的文件会混进 vault 与索引、2023 年后停更。按数据层比，它没有关系类型、Claim 和复核，取代现有方案是倒退。
@@ -94,15 +96,17 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 - **来源**：[[Obsidian里的三种知识图谱]]
 - **首次出现**：2026-12-01
-- **最近更新**：2026-12-02
+- **最近更新**：2026-12-06
 - **置信度**：0.5
 - **状态**：active
+- **复核**：2026-12-06 漂移复核——来源文章 12-03 的改动只涉及显示器一层（Galaxy View），与本条无关，结论不变
 - **证据类型**：理论
 
 > autograph 的 README 说受 Manfred Kochen 启发，目标是找不同领域之间隐藏的联系；文献挖掘里常说的 ABC 模型，Swanson 曾据此从文献推出鱼油可能缓解雷诺病（据文章，未核原始文献）。借鉴方式三步：① 对 wiki 里尚未连线的两个概念，用 OpenAlex 或 Semantic Scholar 统计近两年共现论文数，超阈值列为候选；② 候选进知识差距报告或待审清单，由人定该不该连、连成哪种类型；③ 进入陌生领域时在 vault 外临时生成一张图看主题构成，看完即删。尚未实施。
 
 ## 冲突与演进
 
+- 2026-12-06：含义③（知识图）的 GraphRAG 一支建 [[graphrag]] 子页；漂移复核 2 条（来源文章补 Galaxy View，结论不变）。
 - 2026-08-07：《Graph Engineering全景解析》成文，三含义拆分 + 考据（含伪造内容甄别）。
 - 2026-08-16：建页（用户裁决突破单篇门槛：与 loop-engineering 直接衔接 + 全文即深度专文）。本页定位为三含义的伞形索引页，量化论断已分散注入 loop-engineering / model-harness-codesign / personal-knowledge-compiler / wiki-over-rag 四页，本页不重复收录，以第 4 条 Claim 作路由。typed-edges 原子概念挂候选等第 2 篇引用。
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 2、长效 2
@@ -115,6 +119,7 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 - [[model-harness-codesign]] — `uses` 含义①（编排图）的两条实现路线（Claude 显式 vs Codex 隐式）是第一方 harness 的路线分歧新轴
 - [[personal-knowledge-compiler]] — `grounds` 含义③（类型化知识图）为 PKC 提供 GraphRAG 坐标系定位：wikilink vault 已是 80% 图索引，缺 linter + eval
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 图 vs 向量胜负域的独立基准数字为该决策补充"按问题类型路由"的支撑
+- [[graphrag]] — `part-of` 子项：含义③（知识图）在检索里的工程形态，关系无类型是它与本体的分界
 
 ## 来源日记
 

@@ -230,6 +230,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 - [[azure-copilot-ecosystem]] — 微软 Copilot / AI 生态总页：三个支柱（GitHub Copilot、Copilot Studio、Foundry Agent Service）的分工与汇合；Azure Copilot Agents、Skills、MCP Server
 - [[rag-architecture-comparison]] — RAG 架构对比：个人级 qmd vs 企业级 Foundry IQ
+- [[graphrag]] — GraphRAG：关系无类型的实体图、LazyGraphRAG 把理解推迟到查询时、PIKE-RAG 的原子问题索引与任务拆解、与本体"栏目与便条"之分、按问题类型分工
 - [[entra-agent-id]] — Entra Agent ID：Blueprint 管认证、Agent Identity 管授权与审计的 1:N 双层身份模型
 - [[global-secure-access]] — Global Secure Access（微软 SSE）：TCP 中心的 Web 网关、UDP 端口钉死、Private Access 的 /etc/resolver 规则残留与父域名截获、经通道每个新连接多约 1 秒
 - [[foundry-agent-service]] — Foundry Agent Service（Azure AI Agent）：Azure 上的 PaaS agent 运行时；Prompt（Foundry 帮你运行）/ Hosted（你运行、Foundry 托管）两类，Workflow 已移出官方类型（定于 2026-12-01 退役）；每 session VM 级沙箱 + 三种调用协议；Copilot harness 托管进 Foundry；与另两个支柱的接缝
@@ -239,7 +240,8 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### 数据本体论（Ontology）
 
-- [[enterprise-ontology]] — 企业本体论：Fabric IQ + Palantir Ontology
+- [[enterprise-ontology]] — 企业本体论：存储上即外键、意思写在哪的语义层、关系两层维护、OWL 2 QL 边界与五条执行路线、语义模型 vs 本体；Palantir Ontology
+- [[fabric-iq]] — Fabric IQ 新版本体：数据不动的虚拟层、agent 按绑定选 KQL / SQL / DAX / GQL、规则只存不执行、无多态查询、按需物化图、Plan / Act
 - [[ontology-philosophy]] — 本体论哲学根基：从 Parmenides 到 Aristotle
 
 ### 媒体生成（Media Generation）
@@ -327,6 +329,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 - [[harness-five-dimension-quality-gate]] — Harness 五维质量门禁
 - [[cybernetics-harness-design-sheet]] — 控制论 Harness Design Sheet：五层设计维度检查表
+- [[ontology-coverage-testing]] — 本体覆盖测试：覆盖清单 → 绑定检查 → 按关系路径出题 → 硬规则确定性检查 → 线上查询记录 → 多跳两条路对照（尚无实践）
 
 ### Pipeline（顺序流程）— 补充
 

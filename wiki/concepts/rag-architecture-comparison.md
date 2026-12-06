@@ -1,7 +1,7 @@
 ---
 title: "RAG Architecture Comparison"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -16,6 +16,8 @@ related:
   - "[[llm-wiki]]"
   - "[[wiki-over-rag-for-personal-knowledge]]"
   - "[[context-engineering]]"
+  - "[[graphrag]]"
+  - "[[fabric-iq]]"
 ---
 
 # RAG Architecture Comparison
@@ -114,6 +116,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-06：GraphRAG 系列 01、02 建 [[graphrag]] 作本页子页（GraphRAG / LazyGraphRAG / PIKE-RAG 归口该页）；Fabric IQ 新版建 [[fabric-iq]]，"Fabric IQ 与 Foundry IQ 互补"一条里定义含义那一半的细节见该页。
 - 2026-11-24：/revalidate——"Azure 企业级 LLM Wiki 架构"降级 0.5 → 0.4（图层产品选择变化、成本未核实）。
 - 2026-11-24：/extract-knowledge 补抽 AgenticRAG 论文笔记（按书、论文、文章按同一标准提取的原则补抽偏薄内容），新增消融与落地建议、Azure 产品对照两条。
 - 2026-11-16：完备性补抽 [[2026-05-28-AgenticRAG]]，新增 1 条 Claim。
@@ -125,9 +128,12 @@ related:
 - [[llm-wiki]] — `contrasts` LLM Wiki 是"编译式"知识而非"检索式"知识
 - [[wiki-over-rag-for-personal-knowledge]] — `contrasts` 该决策从个人知识管理角度论证 Wiki 优于 RAG 的选型逻辑
 - [[context-engineering]] — `part-of` RAG 是上下文供应链里"即时检索"那一段；agentic 检索里的 Summarize 就是上下文压缩
+- [[graphrag]] — `part-of` 子项：在图上检索的一支（GraphRAG、LazyGraphRAG、PIKE-RAG），与向量 RAG、AgenticRAG 并列
+- [[fabric-iq]] — `part-of` 子项：企业 RAG 架构里"定义数据含义"的那一层
 
 ## 来源日记
 
+- [[GraphRAG系列01：GraphRAG的图和本体的图]] — GraphRAG 与本体不在同一层（详见 [[graphrag]]）
 - [[2026-05-28-AgenticRAG]] — 把检索控制权交给模型：四工具迭代与消融
 - [[qmd与Foundry-IQ的RAG能力对比]] — RAG 对比分析
 - [[2026-04-12-周日]] — Azure 企业级 LLM Wiki 架构方案探索

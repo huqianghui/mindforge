@@ -1,7 +1,7 @@
 ---
 title: "Personal Knowledge Compiler"
 created: "2026-04-13"
-updated: "2026-12-02"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[notion-as-ai-layer]]"
   - "[[spatial-intelligence]]"
   - "[[graph-engineering]]"
+  - "[[graphrag]]"
 ---
 
 # Personal Knowledge Compiler
@@ -171,15 +172,17 @@ related:
 
 - **来源**：[[Obsidian里的三种知识图谱]]
 - **首次出现**：2026-12-01
-- **最近更新**：2026-12-02
+- **最近更新**：2026-12-06
 - **置信度**：0.5
 - **状态**：active
+- **复核**：2026-12-06 漂移复核——来源文章 12-03 只补了 Galaxy View 截图与对比表一列，结论不变
 - **证据类型**：理论
 
 > 与 Graph View 比，wiki 图谱能说"它们是什么关系、凭什么这么说、有多大把握"（导出脚本只读概念、方法、决策三类页，解析节点、边的类型与描述、每条 Claim 的置信度）；但它看不到自己没写过的联系。补法与边界见 [[graph-engineering]] 的"候选边"Claim：外部共现只说明值得看一眼，不能直接进图，也不把生成的文件并进 vault。
 
 ## 冲突与演进
 
+- 2026-12-06：与新建的 [[graphrag]] 互指 `contrasts`；"边只来自自己写过的东西"一条漂移复核，结论不变。
 - 2026-12-02：《Obsidian 里的三种知识图谱》补"边只来自自己写过的东西"这一局限；"知识图谱可视化"Claim 补 12-01 时点数字。
 - 2026-11-16：完备性补抽 [[与AI相处之道：从工具到认知伙伴]]，新增 1 条 Claim。
 - 2026-08-30：注入获取/编译分工 Claim（Computer Use 系列五 + inbox/codex 协议实际走通）。
@@ -190,6 +193,7 @@ related:
 
 - [[llm-wiki]] — `implements` PKC 是 LLM Wiki 的实践方法论
 - [[notion-as-ai-layer]] — `contrasts` Notion 在知识管理中的替代方案
+- [[graphrag]] — `contrasts` 九类关系各带描述、自己写出来的图 vs 模型抽取、关系无类型的图
 - [[spatial-intelligence]] — `contrasts` Spatial Memory 的"数据库式消费"与 PKC"编译一次持续查询"是同一原则在空间域与知识域的两个实例
 
 ## 来源日记

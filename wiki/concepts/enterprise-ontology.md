@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Ontology"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -9,14 +9,18 @@ tags:
   - data-platform
   - fabric-iq
   - palantir
+  - semantic-layer
 aliases:
   - "企业本体论"
   - "Enterprise Ontology"
-  - "Fabric IQ"
+  - "语义层"
   - "Palantir Ontology"
 related:
   - "[[ontology-philosophy]]"
   - "[[rag-architecture-comparison]]"
+  - "[[fabric-iq]]"
+  - "[[graphrag]]"
+  - "[[ontology-coverage-testing]]"
 ---
 
 # Enterprise Ontology
@@ -24,6 +28,8 @@ related:
 ## 摘要
 
 企业数据在数据湖中实现了物理统一，但语义仍然碎片化——不同团队对"客户"、"订单"、"产品"的解释不一致。Ontology 作为统一语义定义层，让所有下游工具（Power BI、Notebook、AI Agent）共享同一套业务词汇。Microsoft Fabric IQ 是微软首次在数据平台产品中正式采用"Ontology"一词。Palantir Ontology 则是从静态数据地图升级为实时导航系统，具有 Action Types 的行动闭环能力。
+
+落到存储上，本体的关系就是外键和关联表，和第三范式没有本质区别；差别在意思写在哪——本体按业务含义组织、意思更严，松开的是和物理存储的绑定，是一层与存储解耦的语义层。本体自己通常不是查询引擎：实体、属性、固定步数的关系能确定性地翻译成 SQL，传递和多跳要靠递归或图，约束只能校验，自然语言规则交给模型（OWL 2 QL 为"一定能改写成 SQL"主动砍掉了传递、函数性、关系链和同一实体声明）。Fabric IQ 的新版细节见 [[fabric-iq]]，覆盖程度怎么测见 [[ontology-coverage-testing]]，与 GraphRAG 的关系见 [[graphrag]]。
 
 ## Claims
 
@@ -58,12 +64,15 @@ related:
 
 - **来源**：[[Fabric-IQ本体管理实操]]
 - **首次出现**：2026-04-13
-- **最近更新**：2026-04-15
+- **最近更新**：2026-12-06
 - **置信度**：0.8
 - **状态**：active
 - **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过 enterprise-ontology、Fabric IQ、Palantir）
+- **复核**：2026-11-07 长效——依据：库内无矛盾（查过 enterprise-ontology、Fabric IQ、Palantir）；2026-12-06 修订——依据：Fabric IQ 新版 Define business rules 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules ："Ontology doesn't run the rule against data or execute actions"
 
+> **现行结论（2026-12-06 修订）**："可理解"成立；"可推理、可行动"在 Fabric IQ 新版里不由本体本身提供——规则只存不执行、不执行动作，推理靠读到规则的 agent，行动要另配 operations agent 或 Activator。Palantir 的 Action Type 才是本体自带的"可行动"。详见 [[fabric-iq]]。
+>
+> 以下为原记录：
 > 超越传统数据仓库的真正价值主张。
 
 ### Claim: Palantir Ontology 是操作语义层而非数据库
@@ -109,12 +118,15 @@ related:
 
 - **来源**：[[Microsoft-Fabric-IQ与本体论]]
 - **首次出现**：2026-07-24
-- **最近更新**：2026-11-07
+- **最近更新**：2026-12-06
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：Fabric graph 文档 https://learn.microsoft.com/en-us/fabric/graph/overview ：labeled property graph，用 ISO GQL；Fabric IQ overview https://learn.microsoft.com/en-us/fabric/iq/overview ：Ontology 创建后可选生成内置 graph model。路由到 Semantic Model 的细节与 'scale-out' 措辞本轮未逐句核对
+- **复核**：2026-11-07 确认——依据：Fabric graph 文档 https://learn.microsoft.com/en-us/fabric/graph/overview ：labeled property graph，用 ISO GQL；Fabric IQ overview https://learn.microsoft.com/en-us/fabric/iq/overview ：Ontology 创建后可选生成内置 graph model。路由到 Semantic Model 的细节与 'scale-out' 措辞本轮未逐句核对；2026-12-06 修订——依据：Materialize an ontology graph 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph ："The graph isn't required, and Fabric doesn't materialize it without your input"
 
+> **现行结论（2026-12-06 修订）**：LPG、GQL、"本体定义含义、图执行关系"的分工仍成立；"创建 Ontology 时 Graph 作为子项目自动生成"是旧版描述——新版每个本体只自动有一个 schema 图，实例数据要自己选范围物化，要求主键、只收 delta 表、绑定语义模型的实体进不了图；路由由 ontology agent 按绑定选 KQL / SQL / DAX / GQL，只在显著提升答案时走图。详见 [[fabric-iq]]。
+>
+> 以下为原记录：
 > Fabric IQ 的 Graph 与 Microsoft Graph（`graph.microsoft.com`，M365 REST API 网关）完全无关：它是原生 scale-out 图数据库引擎，实现 **Labeled Property Graph（LPG）**模型，查询语言用 ISO 标准 **GQL**（而非 Cypher/GraphQL）。与 Ontology 的分工是"语义层 + 计算层"：Ontology 作为语义路由层，把聚合类查询（KPI/DAX）路由到 Semantic Model、把多跳遍历和图算法路由到 Graph Engine。转换逻辑：关系表每行 → 节点，外键 → 带属性的边；创建 Ontology 时 Graph 作为子项目自动生成。价值边界清晰：单跳查询等价 SQL JOIN 不需要图，3 层以上关系穿越（"订单→发货→温度传感器→冷链违规"）才是 Graph 的主场。当前限制：不随上游自动刷新（需手动/定时）、不支持 Schema 演化（结构变更要重新 ingest）。
 
 ### Claim: Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别
@@ -183,8 +195,109 @@ related:
 
 > 把一个组织的业务完整映射成本体是极其复杂的工程。Palantir 的做法是向客户派驻 FDE，深入业务流程、手工建模；AIP 推出后部分建模可以由 AI 辅助，但核心的业务理解和决策仍依赖人类专家——这种重度定制化本身就是它的壁垒之一。本体被全组织共享以后的挑战是灵活性与版本冲突，对应手段是 AI 实时监测本体变更并预警冲突、自研的部署与版本管理平台（版本控制、灰度、回滚）、军工级的权限与密级隔离。这一条和 [[forward-deployed-engineer]] 的"FDE 是外部调节器"互相印证：本体越深，越需要持续的人在客户现场调节。
 
+### Claim: 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连
+
+- **来源**：[[Ontology系列01：本体不只是外键]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：产品与服务
+
+> Palantir 文档打的比方：link type 的定义"相当于两个数据集之间的 join"，一条 link"相当于 join 之后的一行"。Fabric IQ 的"Use mapping table"开关例子是用 `dimproducts` 的 `ProductId` 与 `SupplierId` 定义"产品由谁供货"。本体没有发明一种新的方式来存关系。
+
+### Claim: 本体和第三范式的差别在"意思写在哪里"——本体在意思上更严（类有定义和层级，关系有名字、定义、方向和约束），真正松开的是和物理存储的绑定；本体是一层按业务含义组织、与存储解耦、映射回底层数据、让下游共用一套理解的语义层
+
+- **来源**：[[Ontology系列01：本体不只是外键]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：理论
+
+> 第三范式为不冗余把"设备"拆进 `equipment` 与 `equipment_spec`，`part_equipment` 到底是"组成""兼容"还是"备件清单"，表结构里看不出来；本体里"变压器是一种设备"继承设备的属性，"部件 —组成→ 设备"两端类型写清，"一台设备最多安装于一个变电站"是约束，再绑回原来两张表。这修正了"本体是比第三范式更松散的结构"的说法：存储怎么拆表不影响本体怎么建模，本体改了也不用动表。它沉淀的是理解，不一定是数据——Fabric IQ 绑定数据"without requiring the ontology to become a separate data store"，Palantir 则把数据索引进自己的对象存储。
+
+### Claim: 关系要分两层维护——定义层由领域专家像代码一样评审、版本化，变化慢；实例层大多自动产生，来源有四种：从结构化数据映射、从文档抽取、由规则推出、专家手工补
+
+- **来源**：[[Ontology系列01：本体不只是外键]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.65
+- **状态**：active
+- **证据类型**：理论
+
+> 用 Palantir 的说法，link type 是关系的 schema，link 是它的一个实例。企业场景里从外键或关联表映射的实例占比最大，数据库一更新关系就跟着更新；从文档抽取的就是 GraphRAG、PIKE-RAG 在做的事，结果会错、需要校验；规则推出的（螺栓组成泵、泵组成机组 → 螺栓属于机组）能否落到数据库上执行受 OWL 2 QL 边界约束；专家手补的是数据和文档里都没有的经验关系。客户的难点是第二种没有受定义层约束——抽出来的关系既对不上专家的定义，也和映射出来的关系连不起来（见 [[graphrag]]）。Fabric IQ 在定义层提供命名版本、回滚和"agent 只出提案、人确认后写入、补丁保留稳定 ID"（见 [[fabric-iq]]）。
+
+### Claim: 统一 ID 是本体的前提，不是本体的产物——把 ERP 的客户和 CRM 的客户认成同一个是主数据管理和实体解析的工作，没有本体也能做；本体需要它并给它一个明确位置
+
+- **来源**：[[Ontology系列01：本体不只是外键]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：理论
+
+> Palantir 每个对象类型都有主键；Fabric IQ 新版允许实体类型不设主键，但这样的实体进不了物化图。ID 没统一，本体和 GraphRAG 两边的实体都对不上。OWL 2 QL 也把"同一实体声明"排除在外，交给事先处理（见下面执行路线一条）。
+
+### Claim: 加一种关系的物理成本两边差不多，真正的差别是改完以后下游能不能共用同一套定义；数据早就在、只差一次声明时，本体确实更省事
+
+- **来源**：[[Ontology系列01：本体不只是外键]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.6
+- **状态**：active
+- **证据类型**：理论
+
+> 数据库加一张关联表或一列代价不大；底层数据本来没有时两边都得先把数据造出来。只改数据库，新表的意思只有建表的人知道，报表、API、Notebook、Agent 各自理解、各自写 join；在本体里定义一次（名字、含义、绑定哪张表），所有下游通过同一层看到它。Fabric IQ 文档把这作为本体的出发点："Instead of requiring every consumer to interpret tables, columns, measures, and joins independently, an ontology supplies reusable business concepts and source mappings across domains."
+
+### Claim: OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的"世界"都是它的模型，推理结论是在每个模型里都成立的事；没写的算"未知"，和数据库"查不到就是没有"的封闭世界相反
+
+- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
+- **首次出现**：2026-12-05
+- **最近更新**：2026-12-06
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：理论（长效）
+
+> OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成"划定了一个解空间"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是"Ontology Web Language"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；"借《小熊维尼》里把名字拼成 WOL 的猫头鹰"在原始邮件里没有，是后来附会的。
+
+### Claim: OWL 2 QL 为保证"一定能改写成 SQL"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译
+
+- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.85
+- **状态**：active
+- **证据类型**：理论（长效）
+- **复核**：2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询"no longer first order rewritable"；查询可"rewriting the query into an SQL query that is then answered by the RDBMS system"
+
+> 传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。
+
+### Claim: 本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型
+
+- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：理论
+
+> 子类理论上也能翻译：查父类时把各子类的表 UNION 起来，但 Fabric IQ 目前不做（不支持多态查询）。`WITH RECURSIVE` 不是所有引擎都支持，数据一大就慢，Fabric IQ 把多跳、可达性、最短路径交给可选的图执行层。Fabric IQ 的业务规则是自然语言，根本不会被翻译成 SQL，执行对不对取决于模型；指标来自 Power BI 语义模型的 DAX 度量值，由语义模型计算，也不是 SQL。按这五条路逐元素标注，就是 [[ontology-coverage-testing]] 的第一步。
+
+### Claim: 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标
+
+- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
+- **首次出现**：2026-12-05
+- **最近更新**：2026-12-06
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：产品与服务
+
+> 语义模型就是 Power BI 的数据集：事实表、维度表、表间关系，加一组为报表服务的计算；DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话"the source semantic model remains the owner of the DAX expression"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。
+
 ## 冲突与演进
 
+- 2026-12-06：/extract-knowledge 收入 Ontology 系列 01、02（含 12-05 补充的 OWL 语义、传递与关系链、DAX 与语义模型段落）：新增 9 条（存储上即外键、意思写在哪与语义层定义、关系两层与实例四来源、统一 ID 是前提、加关系成本与共用定义、OWL 模型论语义、OWL 2 QL 边界、五条执行路线、语义模型 vs 本体）。Fabric IQ 新版内容拆到 [[fabric-iq]]（alias 随之移走，本页加 alias「语义层」）；旧版两条修订："可推理、可行动"加新版限定，"Graph 自动生成"改为按需物化。覆盖测试做法建方法页 [[ontology-coverage-testing]]。
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Palantir 数据本体论 +3（与 DDD、Data Mesh 的分工，三步落地路径与三层活模型，深度实施与版本协调）。
 - 2026-11-24：/extract-knowledge 厚度补抽 Palantir Ontology 工程实践：新增四类构件与读写统一、在 AI 平台里的三重角色、与 Fabric IQ 的定位差别三条。
 - 2026-08-04：回补 Fabric IQ Graph 深潜章节——LPG 引擎、GQL、语义路由/计算层分工、表到图转换与当前限制；页面由 stale 注入新活跃证据。
@@ -194,6 +307,9 @@ related:
 
 - [[ontology-philosophy]] — `implements` 本体论在企业数据语义层的落地
 - [[rag-architecture-comparison]] — `grounds` Ontology 是企业级 RAG 的语义基础层
+- [[fabric-iq]] — `part-of` 实例：Fabric 上数据不动的虚拟语义层（新版边界见该页）
+- [[ontology-coverage-testing]] — `part-of` 落地验证：按执行方式逐元素标注、绑定检查、按关系路径出题
+- [[graphrag]] — `contrasts` 有栏目没内容 vs 有内容没栏目；关系实例的"从文档抽取"一类
 
 ## 来源日记
 
@@ -201,3 +317,6 @@ related:
 - [[Fabric-IQ本体管理实操]] — 实操解析
 - [[Palantir-Ontology的工程实践]] — Palantir 实践
 - [[Palantir数据本体论：从概念到产品]] — 深度解析
+- [[Ontology系列01：本体不只是外键]] — 存储上即外键、意思写在哪、关系两层、统一 ID、加关系成本
+- [[Ontology系列02：本体能翻译成多少SQL]] — OWL 语义与 OWL 2 QL 边界、五条执行路线、语义模型与 DAX、两家产品路线
+- [[2026-12-03-周四]] — Ontology 系列 01~03 成文
