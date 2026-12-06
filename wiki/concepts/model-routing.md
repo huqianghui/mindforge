@@ -1,7 +1,7 @@
 ---
 title: "模型路由（Model Routing）"
 created: "2026-06-29"
-updated: "2026-11-24"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -38,11 +38,11 @@ related:
 
 - **来源**：[[CodexSaver：基于MCP的模型路由]]
 - **首次出现**：2026-05-11
-- **最近更新**：2026-06-29
+- **最近更新**：2026-12-06
 - **置信度**：0.85
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：来源文章的 78%/12% 为模拟估算，本轮未找到 CodexSaver 官方仓库复核，仅 vault 内部来源
+- **复核**：2026-12-06 确认——依据：[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) README 现把 "Say less"（压缩输出）、"Read less"（压缩工具输出）与 "Auto"（按请求选模型与 effort）列为可分别开关的独立功能——同一产品里两条轴分开实现、可叠加，正交性成立；78% / 12% 仍是来源文章的模拟估算，未核实
 
 > Caveman（压缩 LLM 输出）和 RTK（压缩工具输出）是**压缩策略**——让同一个模型处理更少的 token；CodexSaver 是**路由策略**——让不同价格的模型各做擅长的事。优化对象不同：压缩降 token *数量*，路由降 token *单价*（$/token）。两者正交可叠加：压缩把总量降 ~78%、再对剩余流量路由降价，三层联合最终成本约为原始的 12%（「原本支撑一周的预算现在能用两个月」）。
 
@@ -50,11 +50,11 @@ related:
 
 - **来源**：[[CodexSaver：基于MCP的模型路由]]
 - **首次出现**：2026-05-11
-- **最近更新**：2026-06-29
+- **最近更新**：2026-12-06
 - **置信度**：0.85
-- **状态**：stale
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：本轮未检索到 CodexSaver 官方仓库，16x 价差与 56% 无法核对（价格易变）
+- **复核**：2026-12-06 确认——依据：官方 [fendouai/CodexSaver](https://github.com/fendouai/CodexSaver) README："Use the expensive model for judgment"，Codex 负责 reasoning、ambiguity、protected domains、approval，worker 处理 low-risk throughput；路由状态仍为 `preview` / `delegated_execution` / `codex_takeover`；v3.4 起风险判断细化到任务内的动作级（action-level risk policy、partial handoff），方向不变。16x 价差与 56% 是价格相关的估算，本轮未核
 
 > 核心逻辑：「昂贵模型负责判断（reasoning），廉价模型负责执行（volume），永远不混淆两者」。留给旗舰模型：架构设计、安全审查、受保护域、最终审批、复杂多步推理；委派给廉价 worker：写单元测试、生成文档/注释、代码搜索与解释、样板填充、格式化。三种路由状态：`codex_takeover`（留宿主）/ `delegated_execution`（委派廉价模型）/ `preview`（仅展示决策）。DeepSeek vs OpenAI 旗舰输入 token 价差达 16x，假设 60% 是低风险执行类任务，单路由即省 ~56%。
 
@@ -128,6 +128,7 @@ related:
 - 2026-05-11：作为 Token 优化系列第三篇，确立路由是区别于压缩（Caveman/RTK）的正交优化轴。
 - 2026-09-28：注入 Codex Desktop 系列07 两条 Claim——路由粒度从 task 级子任务分派细化为"任务级绑定 + 缓存总账"（provider 层透明路由是 CodexSaver 之外的第二条实现路径），判断层从"规则"扩展为规则/轻量 LLM/typed 决策模型三选一可叠。页面自 06-29 起首次更新。
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 2、长效 2
+- 2026-12-06：/loop-revalidate（Loop⑥）——确认 2（CodexSaver 官方 README 风险分级与三种路由状态；Caveman 把压缩与选模型做成独立开关，正交性成立；78%/12%、16x/56% 仍是估算）
 
 ## 关联概念
 

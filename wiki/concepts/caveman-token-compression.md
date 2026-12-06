@@ -1,7 +1,7 @@
 ---
 title: "Caveman Token Compression"
 created: "2026-04-30"
-updated: "2026-11-07"
+updated: "2026-12-06"
 tags:
   - wiki
   - concept
@@ -59,11 +59,11 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 
 - **来源**：[[Caveman深度解析]]
 - **首次出现**：2026-04-30
-- **最近更新**：2026-04-30
-- **置信度**：0.7
-- **状态**：stale
+- **最近更新**：2026-12-06
+- **置信度**：0.8
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：本轮未取到 Caveman Auto-Clarity 机制的官方说明
+- **复核**：2026-12-06 确认——依据：官方 [caveman/skills/caveman/SKILL.md](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md)「Plain prose, then resume」列出安全警告、不可逆操作（先用完整句确认）、碎片会打乱的步骤顺序、用户困惑或重复提问等七种情形，仍是规则文本由模型自行判断、无确定性触发器；[README](https://github.com/JuliusBrussee/caveman) "Knows when to stop" 同口径
 
 > 安全警告、不可逆操作确认、多步骤序列、用户疑惑时自动退出简化模式。但退出判断仍依赖 LLM 自身，不存在确定性触发器。
 
@@ -83,6 +83,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 
 - 2026-04-30：首次系统研究。官方宣称 75% 节省与独立测试 13%--21% 存在差异——取决于基线是否已有简洁指令。
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 2、待定 2
+- 2026-12-06：/loop-revalidate（Loop⑥）——确认 1（Auto-Clarity 按官方 SKILL.md，0.7→0.8）；"三重防线"状态文件一层已改为按会话的 `.caveman-sessions/<id>.mode`、`.caveman-active` 只作旧版镜像，需修订，因待审区积压未提，仍为 stale
 
 ## 关联概念
 

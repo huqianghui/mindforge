@@ -1,7 +1,7 @@
 ---
 title: "规范驱动 vs 方法论框架：Vibe Coding 工具选型"
 created: "2026-04-13"
-updated: "2026-11-16"
+updated: "2026-12-06"
 tags:
   - wiki
   - decision
@@ -85,10 +85,11 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 - **置信度**：0.7
 - **状态**：stale
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：依据不足：improveandrepeat 的体验文章只是单人对比 https://improveandrepeat.com/2026/04/are-superpowers-or-gsd-better-than-openspec ，不足以判定“只能三选一”是否仍成立
+- **复核**：2026-12-06 待定——依据：本轮仍无官方表述：GSD 已迁 [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core)（topics 含 spec-driven-development，与 SpecKit / OpenSpec 同类重叠成立）；"一个规划工具 + Superpowers"的组合说法只见于第三方（spec-coding.dev、specroot.io、bswen，后者注明 Superpowers 与 OpenSpec 合用"not officially documented"），不能单独支撑结论。连续两轮待定
 
 > 三者功能高度重叠（都管"做什么"），Superpowers 管"怎么做"几乎必选搭配。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 1、待定 1
+- 2026-12-06：/loop-revalidate（Loop⑥）——待定 1（"只能三选一"仍无官方表述，组合用法只见第三方；连续两轮待定，建议用户裁决）
 
 ## 关联概念
 
