@@ -15,12 +15,12 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 | 维度 | 数量 |
 |------|------|
 | 文章与笔记 | 299（Notes 198 / paper 14 / book 9 / product 6 / Azure 72） |
-| 日记 | 202 |
+| 日记 | 203 |
 | Wiki 页面 | 153 concepts + 28 methods + 14 decisions |
 | Claims（带证据的论断） | 1225 |
 | 知识图谱 | 195 节点 / 914 关系 / 9 种关系类型 |
 
-> 统计由 `wiki/scripts/export-graph.py` 自动生成，更新于 2026-12-06。
+> 统计由 `wiki/scripts/export-graph.py` 自动生成，更新于 2026-12-07。
 <!-- STATS:END -->
 
 ### 知识图谱
