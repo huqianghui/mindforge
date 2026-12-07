@@ -64,6 +64,9 @@ topics:
   rag-retrieval:
     label: 检索与 RAG
     line: pkc
+  enterprise-ontology:
+    label: 企业本体与语义层
+    line: pkc
   context-engineering:
     label: Context Engineering 方法论
     line: engineering
