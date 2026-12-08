@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b8f3a"/></marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ece6d4" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="660" fill="#fffdf6"/>
+  <rect width="1200" height="660" fill="url(#grid)"/>
+  <text x="56" y="56" font-size="24" font-weight="700" fill="#2f3a1f">知识感知的分解：每一跳都对着原子问题库提问</text>
+  <text x="56" y="88" font-size="15" fill="#6d6a5c">示意问题："含成分 X-12 的产品里，最早在 A 市场上市的是哪一款？"</text>
+
+  <!-- column headers -->
+  <g font-size="14" font-weight="700" fill="#8a8470" letter-spacing="1">
+    <text x="140" y="132">分解器提的子问题</text>
+    <text x="510" y="132">命中的原子问题</text>
+    <text x="870" y="132">取回的分块（带出处路径）</text>
+  </g>
+
+  <!-- round 1 -->
+  <text x="56" y="196" font-size="16" font-weight="700" fill="#6b8f3a">第 1 轮</text>
+  <rect x="140" y="152" width="320" height="84" rx="10" fill="#f1f6e7" stroke="#b9cf94"/>
+  <text x="160" y="186" font-size="15" font-weight="700" fill="#2f3a1f">哪些产品含 X-12？</text>
+  <text x="160" y="212" font-size="13" fill="#6d6a5c">只问库里能答的</text>
+  <line x1="464" y1="194" x2="506" y2="194" stroke="#6b8f3a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="510" y="152" width="320" height="84" rx="10" fill="#ffffff" stroke="#d8d1bb"/>
+  <text x="530" y="184" font-size="14" fill="#2f3a1f">"P1 含哪些成分？"</text>
+  <text x="530" y="208" font-size="14" fill="#2f3a1f">"P3 含哪些成分？"</text>
+  <text x="530" y="228" font-size="13" fill="#8a8470">…… 共 3 条</text>
+  <line x1="834" y1="194" x2="866" y2="194" stroke="#6b8f3a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="870" y="152" width="290" height="84" rx="10" fill="#ffffff" stroke="#d8d1bb"/>
+  <text x="890" y="184" font-size="13" fill="#6b8f3a">[配方表 › P3 › 表 2 成分含量]</text>
+  <text x="890" y="208" font-size="14" fill="#2f3a1f">成分 = X-12，含量 = 180</text>
+  <text x="890" y="228" font-size="13" fill="#8a8470">P1、P7 同理</text>
+
+  <!-- round 2 -->
+  <text x="56" y="334" font-size="16" font-weight="700" fill="#6b8f3a">第 2 轮</text>
+  <rect x="140" y="290" width="320" height="84" rx="10" fill="#f1f6e7" stroke="#b9cf94"/>
+  <text x="160" y="324" font-size="15" font-weight="700" fill="#2f3a1f">P1 / P3 / P7 在 A 市场</text>
+  <text x="160" y="348" font-size="15" font-weight="700" fill="#2f3a1f">的上市日期？</text>
+  <line x1="464" y1="332" x2="506" y2="332" stroke="#6b8f3a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="510" y="290" width="320" height="84" rx="10" fill="#ffffff" stroke="#d8d1bb"/>
+  <text x="530" y="322" font-size="14" fill="#2f3a1f">"P3 何时在 A 市场上市？"</text>
+  <text x="530" y="346" font-size="14" fill="#2f3a1f">"P1 何时在 A 市场上市？"</text>
+  <text x="530" y="366" font-size="13" fill="#8a8470">…… 共 3 条</text>
+  <line x1="834" y1="332" x2="866" y2="332" stroke="#6b8f3a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="870" y="290" width="290" height="84" rx="10" fill="#ffffff" stroke="#d8d1bb"/>
+  <text x="890" y="322" font-size="13" fill="#6b8f3a">[市场文件 › A 市场 › 上市清单]</text>
+  <text x="890" y="346" font-size="14" fill="#2f3a1f">三款产品的上市日期</text>
+  <text x="890" y="366" font-size="13" fill="#8a8470">上下文持续累积</text>
+
+  <!-- loop arrow -->
+  <path d="M 120 236 C 96 260, 96 270, 120 300" stroke="#b9cf94" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M 120 374 C 96 398, 96 408, 120 438" stroke="#b9cf94" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+  <!-- round 3 -->
+  <text x="56" y="472" font-size="16" font-weight="700" fill="#c07a1c">第 3 轮</text>
+  <rect x="140" y="428" width="690" height="84" rx="10" fill="#fff4e2" stroke="#e8c48a"/>
+  <text x="160" y="462" font-size="15" font-weight="700" fill="#5a3d0f">分解器判断：信息已经够了，不再提新的子问题</text>
+  <text x="160" y="490" font-size="14" fill="#6d6a5c">比较三个日期 → 答案 P3。停止由证据决定，不是预设固定轮数</text>
+  <line x1="834" y1="470" x2="866" y2="470" stroke="#c07a1c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="870" y="428" width="290" height="84" rx="10" fill="#ffffff" stroke="#c07a1c" stroke-width="2"/>
+  <text x="890" y="462" font-size="15" font-weight="700" fill="#5a3d0f">答案：P3</text>
+  <text x="890" y="490" font-size="13" fill="#6d6a5c">附三处出处路径</text>
+
+  <!-- footer note -->
+  <rect x="56" y="548" width="1104" height="84" rx="12" fill="#f7f3e6" stroke="#e2dac2"/>
+  <text x="80" y="580" font-size="14" fill="#4a4636"><tspan font-weight="700">为什么命中率高：</tspan>子问题是问句，原子问题也是问句，问句对问句的匹配比问句对 500 字正文稳定得多。</text>
+  <text x="80" y="608" font-size="14" fill="#4a4636"><tspan font-weight="700">为什么可诊断：</tspan>子问题、命中的原子问题、分块、出处全是可读文本，哪一跳断了一眼能看出来。</text>
+</svg>
