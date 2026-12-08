@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <style>
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+    .flow { stroke-dasharray: 6 8; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28 } }
+  </style>
+  <rect width="1200" height="620" fill="#14202e"/>
+  <text x="56" y="56" font-size="24" font-weight="700" fill="#eef3f8">GraphRAG Global 查询：每份社区报告都要读一遍</text>
+  <text x="56" y="86" font-size="15" fill="#8aa0b6">Map 阶段对所选层级的每份报告单独调用一次模型，Reduce 阶段按评分筛选后汇总</text>
+
+  <!-- question -->
+  <rect x="56" y="262" width="190" height="96" rx="14" fill="#1f3247" stroke="#4d7ea8" stroke-width="1.6"/>
+  <text x="151" y="300" font-size="16" font-weight="700" fill="#eef3f8" text-anchor="middle">整体性问题</text>
+  <text x="151" y="326" font-size="14" fill="#a9bccd" text-anchor="middle">"反复出现的根因</text>
+  <text x="151" y="346" font-size="14" fill="#a9bccd" text-anchor="middle">有哪些？"</text>
+
+  <!-- fan out paths -->
+  <g fill="none" stroke="#4d7ea8" stroke-width="1.6" class="flow">
+    <path id="q1" d="M 246 310 C 300 310, 300 150, 352 150"/>
+    <path id="q2" d="M 246 310 C 300 310, 300 240, 352 240"/>
+    <path id="q3" d="M 246 310 C 300 310, 300 330, 352 330"/>
+    <path id="q4" d="M 246 310 C 300 310, 300 420, 352 420"/>
+    <path id="q5" d="M 246 310 C 300 310, 300 510, 352 510"/>
+  </g>
+
+  <text x="352" y="122" font-size="14" font-weight="700" fill="#8aa0b6" letter-spacing="1">社区报告（层级越细，份数越多）</text>
+  <g font-size="14" fill="#eef3f8">
+    <rect x="352" y="128" width="200" height="44" rx="8" fill="#22384f" stroke="#3b5f82"/><text x="368" y="155">报告 1 · 设备故障类</text>
+    <rect x="352" y="218" width="200" height="44" rx="8" fill="#22384f" stroke="#3b5f82"/><text x="368" y="245">报告 2 · 供应商来料</text>
+    <rect x="352" y="308" width="200" height="44" rx="8" fill="#22384f" stroke="#3b5f82"/><text x="368" y="335">报告 3 · 操作规程</text>
+    <rect x="352" y="398" width="200" height="44" rx="8" fill="#22384f" stroke="#3b5f82"/><text x="368" y="425">报告 4 · 环境温湿度</text>
+    <rect x="352" y="488" width="200" height="44" rx="8" fill="#22384f" stroke="#3b5f82" stroke-dasharray="5 4"/><text x="368" y="515" fill="#a9bccd">…… 报告 N</text>
+  </g>
+
+  <!-- map calls -->
+  <g fill="none" stroke="#f2b84b" stroke-width="1.6" class="flow">
+    <path id="m1" d="M 552 150 L 640 150"/>
+    <path id="m2" d="M 552 240 L 640 240"/>
+    <path id="m3" d="M 552 330 L 640 330"/>
+    <path id="m4" d="M 552 420 L 640 420"/>
+    <path id="m5" d="M 552 510 L 640 510"/>
+  </g>
+  <text x="640" y="122" font-size="14" font-weight="700" fill="#f2b84b">Map：每份一次调用</text>
+
+  <g font-size="14">
+    <rect x="640" y="128" width="190" height="44" rx="8" fill="#3a2f17" stroke="#f2b84b"/><text x="656" y="155" fill="#fbe3ae">部分答案 · 评分 82</text>
+    <rect x="640" y="218" width="190" height="44" rx="8" fill="#3a2f17" stroke="#f2b84b"/><text x="656" y="245" fill="#fbe3ae">部分答案 · 评分 64</text>
+    <rect x="640" y="308" width="190" height="44" rx="8" fill="#2a2a2a" stroke="#6b6b6b"/><text x="656" y="335" fill="#9a9a9a">无关 · 评分 0</text>
+    <rect x="640" y="398" width="190" height="44" rx="8" fill="#3a2f17" stroke="#f2b84b"/><text x="656" y="425" fill="#fbe3ae">部分答案 · 评分 41</text>
+    <rect x="640" y="488" width="190" height="44" rx="8" fill="#3a2f17" stroke="#f2b84b" stroke-dasharray="5 4"/><text x="656" y="515" fill="#fbe3ae">……</text>
+  </g>
+
+  <!-- reduce -->
+  <g fill="none" stroke="#2dd4bf" stroke-width="1.6" class="flow">
+    <path id="r1" d="M 830 150 C 880 150, 880 310, 920 310"/>
+    <path id="r2" d="M 830 240 C 880 240, 880 310, 920 310"/>
+    <path id="r4" d="M 830 420 C 880 420, 880 310, 920 310"/>
+    <path id="r5" d="M 830 510 C 880 510, 880 310, 920 310"/>
+  </g>
+  <text x="848" y="122" font-size="14" font-weight="700" fill="#2dd4bf">Reduce</text>
+
+  <rect x="920" y="236" width="230" height="150" rx="14" fill="#123c38" stroke="#2dd4bf" stroke-width="2" class="pulse"/>
+  <text x="1035" y="276" font-size="17" font-weight="700" fill="#e6fffb" text-anchor="middle">按评分筛选、汇总</text>
+  <text x="1035" y="306" font-size="14" fill="#a7e9df" text-anchor="middle">综述式回答，按重要性组织</text>
+  <text x="1035" y="330" font-size="14" fill="#a7e9df" text-anchor="middle">附 [Data: Reports (…)] 引用</text>
+  <text x="1035" y="362" font-size="13" fill="#7fc9be" text-anchor="middle">覆盖全部报告，不是 Top-K 段</text>
+
+  <!-- particles -->
+  <g fill="#7fb6e6">
+    <circle r="4"><animateMotion dur="1.8s" begin="-0.1s" repeatCount="indefinite"><mpath href="#q1"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.8s" begin="-0.2s" repeatCount="indefinite"><mpath href="#q2"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.8s" begin="-0.4s" repeatCount="indefinite"><mpath href="#q3"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.8s" begin="-0.6s" repeatCount="indefinite"><mpath href="#q4"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.8s" begin="-0.8s" repeatCount="indefinite"><mpath href="#q5"/></animateMotion></circle>
+  </g>
+  <g fill="#f2b84b">
+    <circle r="4"><animateMotion dur="1.2s" begin="-0.3s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="-0.5s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="-0.7s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="-0.9s" repeatCount="indefinite"><mpath href="#m4"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#m5"/></animateMotion></circle>
+  </g>
+  <g fill="#2dd4bf">
+    <circle r="4"><animateMotion dur="1.6s" begin="-0.4s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="1.6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#r5"/></animateMotion></circle>
+  </g>
+
+  <text x="56" y="590" font-size="14" fill="#8aa0b6">一次查询的成本 ≈ 报告份数 × 一次 map 调用 + 一次 reduce：所以它适合少量、高价值的问题，不适合高并发问答</text>
+</svg>
