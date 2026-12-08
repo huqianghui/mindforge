@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a6fa5"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f9d8a"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#f6f8fb"/>
+  <text x="56" y="56" font-size="24" font-weight="700" fill="#1f2d3d">叠加，而不是替换：离线改知识，在线按问题分流</text>
+  <text x="56" y="86" font-size="15" fill="#66788a">上半部分只跑一次（文档变了再局部重跑），下半部分每个问题都走一遍</text>
+
+  <!-- offline band -->
+  <rect x="40" y="110" width="1120" height="200" rx="16" fill="#ffffff" stroke="#d5dde7"/>
+  <text x="64" y="142" font-size="15" font-weight="700" fill="#4f9d8a" letter-spacing="2">离线 · 知识侧</text>
+
+  <rect x="64" y="162" width="190" height="118" rx="12" fill="#eef3f8" stroke="#c9d5e2"/>
+  <text x="159" y="210" font-size="17" font-weight="700" fill="#1f2d3d" text-anchor="middle">原始文档</text>
+  <text x="159" y="238" font-size="14" fill="#5b6b7b" text-anchor="middle">法规 · 手册 · 表格</text>
+  <text x="159" y="260" font-size="14" fill="#5b6b7b" text-anchor="middle">报告 · 工单</text>
+
+  <line x1="258" y1="221" x2="318" y2="221" stroke="#4f9d8a" stroke-width="2.2" marker-end="url(#g)"/>
+
+  <rect x="322" y="162" width="330" height="118" rx="12" fill="#e8f4f0" stroke="#a9d3c6"/>
+  <text x="487" y="196" font-size="16" font-weight="700" fill="#2c6b5c" text-anchor="middle">PIKE 式知识加工（04 篇）</text>
+  <text x="346" y="226" font-size="14" fill="#3d5a52">· 按结构切分 → 正文 + parent_path</text>
+  <text x="346" y="248" font-size="14" fill="#3d5a52">· 术语标签 → filterable 字段</text>
+  <text x="346" y="270" font-size="14" fill="#3d5a52">· 原子问题 → 向量字段 / 子文档</text>
+
+  <line x1="656" y1="221" x2="716" y2="221" stroke="#4f9d8a" stroke-width="2.2" marker-end="url(#g)"/>
+
+  <rect x="720" y="162" width="200" height="118" rx="12" fill="#ffffff" stroke="#4f9d8a" stroke-width="2"/>
+  <text x="820" y="210" font-size="17" font-weight="700" fill="#1f2d3d" text-anchor="middle">同一个检索索引</text>
+  <text x="820" y="238" font-size="14" fill="#5b6b7b" text-anchor="middle">向量 + BM25</text>
+  <text x="820" y="260" font-size="14" fill="#5b6b7b" text-anchor="middle">+ 新增的字段</text>
+
+  <rect x="950" y="162" width="186" height="118" rx="12" fill="#f3f0fa" stroke="#cfc4e6"/>
+  <text x="1043" y="200" font-size="16" font-weight="700" fill="#5a4a8a" text-anchor="middle">图 + 社区报告</text>
+  <text x="1043" y="230" font-size="14" fill="#5b6b7b" text-anchor="middle">只为全局型问题</text>
+  <text x="1043" y="252" font-size="14" fill="#5b6b7b" text-anchor="middle">小语料试建（03 篇）</text>
+  <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9d8fcf"/></marker><path d="M 159 282 C 159 302, 1043 302, 1043 288" stroke="#9d8fcf" stroke-width="1.6" fill="none" stroke-dasharray="5 5" marker-end="url(#p)"/>
+
+  <!-- online band -->
+  <rect x="40" y="330" width="1120" height="286" rx="16" fill="#ffffff" stroke="#d5dde7"/>
+  <text x="64" y="362" font-size="15" font-weight="700" fill="#4a6fa5" letter-spacing="2">在线 · 查询侧</text>
+
+  <rect x="64" y="440" width="150" height="80" rx="12" fill="#eef3f8" stroke="#c9d5e2"/>
+  <text x="139" y="486" font-size="17" font-weight="700" fill="#1f2d3d" text-anchor="middle">用户问题</text>
+  <line x1="218" y1="480" x2="270" y2="480" stroke="#4a6fa5" stroke-width="2.2" marker-end="url(#a)"/>
+
+  <rect x="274" y="430" width="170" height="100" rx="12" fill="#e9eff8" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="359" y="472" font-size="17" font-weight="700" fill="#1f2d3d" text-anchor="middle">路由</text>
+  <text x="359" y="500" font-size="14" fill="#5b6b7b" text-anchor="middle">先判断问题类型</text>
+
+  <line x1="448" y1="456" x2="560" y2="400" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="448" y1="480" x2="560" y2="480" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="448" y1="504" x2="560" y2="560" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="564" y="372" width="420" height="58" rx="10" fill="#f7f9fc" stroke="#d5dde7"/>
+  <text x="584" y="398" font-size="15" font-weight="700" fill="#1f2d3d">事实型 · 多条件 → 托管的 agentic 检索</text>
+  <text x="584" y="420" font-size="13" fill="#66788a">大多数问题走这里；子查询命中上面新增的字段</text>
+
+  <rect x="564" y="452" width="420" height="58" rx="10" fill="#f7f9fc" stroke="#d5dde7"/>
+  <text x="584" y="478" font-size="15" font-weight="700" fill="#1f2d3d">多跳依赖、要精确答案 → 知识感知的迭代分解</text>
+  <text x="584" y="500" font-size="13" fill="#66788a">每问 3~6 次模型调用，只给少数高价值问题</text>
+
+  <rect x="564" y="532" width="420" height="58" rx="10" fill="#f7f9fc" stroke="#d5dde7"/>
+  <text x="584" y="558" font-size="15" font-weight="700" fill="#1f2d3d">整体在讲什么、X 和哪些有关 → GraphRAG</text>
+  <text x="584" y="580" font-size="13" fill="#66788a">读离线建好的图和社区报告；Global 按报告数付费</text>
+
+  <line x1="820" y1="284" x2="820" y2="370" stroke="#4f9d8a" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#g)"/>
+
+  <rect x="1010" y="440" width="126" height="80" rx="12" fill="#eef3f8" stroke="#c9d5e2"/>
+  <text x="1073" y="476" font-size="15" font-weight="700" fill="#1f2d3d" text-anchor="middle">回答</text>
+  <text x="1073" y="500" font-size="13" fill="#5b6b7b" text-anchor="middle">带出处引用</text>
+  <line x1="988" y1="401" x2="1006" y2="462" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="988" y1="481" x2="1006" y2="481" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="988" y1="561" x2="1006" y2="500" stroke="#4a6fa5" stroke-width="2" marker-end="url(#a)"/>
+</svg>
