@@ -190,6 +190,7 @@
 - [RAG 系列 02：三种方案各改了哪一环](Notes/AI/RAG/RAG系列02：三种方案各改了哪一环.md)
 - [RAG 系列 03：GraphRAG 的适用边界](Notes/AI/RAG/RAG系列03：GraphRAG的适用边界.md)
 - [RAG 系列 04：PIKE-RAG 把专业知识写进知识库](Notes/AI/RAG/RAG系列04：PIKE-RAG把专业知识写进知识库.md)
+- [RAG 系列 05：LLM 抽取的知识怎么保证正确](Notes/AI/RAG/RAG系列05：LLM抽取的知识怎么保证正确.md)
 
 ### Notes/AI/inference
 

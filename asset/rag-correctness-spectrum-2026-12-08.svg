@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <linearGradient id="axis" gradientUnits="userSpaceOnUse" x1="80" x2="1160" y1="140" y2="140">
+      <stop offset="0" stop-color="#7c5cbf"/><stop offset="1" stop-color="#d0772f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="700" fill="#faf9fc"/>
+  <text x="56" y="56" font-size="24" font-weight="700" fill="#2a2440">谁来生产知识，决定了能检查到哪一层"对"</text>
+  <text x="56" y="86" font-size="15" fill="#6f6a80">越往左越快、覆盖面越大；越往右越可信、越慢。中间那一格是我想探索的组合</text>
+
+  <!-- axis -->
+  <line x1="80" y1="140" x2="1160" y2="140" stroke="url(#axis)" stroke-width="6" stroke-linecap="round"/>
+  <text x="80" y="124" font-size="15" font-weight="700" fill="#7c5cbf">LLM 自动生产</text>
+  <text x="1160" y="124" font-size="15" font-weight="700" fill="#d0772f" text-anchor="end">专家手工生产</text>
+
+  <!-- four positions -->
+  <g>
+    <circle cx="200" cy="140" r="11" fill="#7c5cbf"/>
+    <circle cx="460" cy="140" r="11" fill="#9a65a8"/>
+    <circle cx="760" cy="140" r="14" fill="#b86c78" stroke="#2a2440" stroke-width="2"/>
+    <circle cx="1040" cy="140" r="11" fill="#d0772f"/>
+  </g>
+
+  <!-- cards -->
+  <g font-size="14">
+    <rect x="80" y="172" width="240" height="250" rx="14" fill="#ffffff" stroke="#d9d3e8"/>
+    <text x="100" y="204" font-size="17" font-weight="700" fill="#2a2440">GraphRAG 开放抽取</text>
+    <text x="100" y="230" fill="#6f6a80">实体和关系类型由模型临场定</text>
+
+    <rect x="350" y="172" width="240" height="250" rx="14" fill="#ffffff" stroke="#d9d3e8"/>
+    <text x="370" y="204" font-size="17" font-weight="700" fill="#2a2440">PIKE-RAG 知识加工</text>
+    <text x="370" y="230" fill="#6f6a80">分块、标签、原子问题</text>
+
+    <rect x="620" y="172" width="290" height="250" rx="14" fill="#fff6f2" stroke="#b86c78" stroke-width="2"/>
+    <text x="640" y="204" font-size="17" font-weight="700" fill="#2a2440">本体约束抽取 + 候选池</text>
+    <text x="640" y="230" fill="#6f6a80">专家定栏目，LLM 往栏目里填</text>
+
+    <rect x="940" y="172" width="220" height="250" rx="14" fill="#ffffff" stroke="#d9d3e8"/>
+    <text x="960" y="204" font-size="17" font-weight="700" fill="#2a2440">专家手工本体</text>
+    <text x="960" y="230" fill="#6f6a80">类、关系、实例都由人定</text>
+  </g>
+
+  <!-- layer rows inside cards: 有据 忠实 合规 完整 规模 -->
+  <g font-size="14" fill="#3b3550">
+    <!-- labels per card -->
+    <g id="labels">
+      <text x="122" y="270">有据：能追溯到原文</text>
+      <text x="122" y="300">忠实：没歪曲原文</text>
+      <text x="122" y="330">合规：类型、粒度对</text>
+      <text x="122" y="360">完整：该抽的都抽了</text>
+      <text x="122" y="390">能跟上文档规模</text>
+    </g>
+    <use href="#labels" x="270"/>
+    <use href="#labels" x="540"/>
+    <use href="#labels" x="840"/>
+  </g>
+
+  <!-- dots: filled = 可机器检查/具备, half = 可抽样测, hollow = 没有依据 -->
+  <g>
+    <!-- GraphRAG -->
+    <circle cx="106" cy="265" r="7" fill="#2f9e74"/>
+    <circle cx="106" cy="295" r="7" fill="#e3a72f"/>
+    <circle cx="106" cy="325" r="7" fill="none" stroke="#c34a4a" stroke-width="2"/>
+    <circle cx="106" cy="355" r="7" fill="none" stroke="#c34a4a" stroke-width="2"/>
+    <circle cx="106" cy="385" r="7" fill="#2f9e74"/>
+    <!-- PIKE -->
+    <circle cx="376" cy="265" r="7" fill="#2f9e74"/>
+    <circle cx="376" cy="295" r="7" fill="#e3a72f"/>
+    <circle cx="376" cy="325" r="7" fill="none" stroke="#c34a4a" stroke-width="2"/>
+    <circle cx="376" cy="355" r="7" fill="#e3a72f"/>
+    <circle cx="376" cy="385" r="7" fill="#2f9e74"/>
+    <!-- ontology-constrained -->
+    <circle cx="646" cy="265" r="7" fill="#2f9e74"/>
+    <circle cx="646" cy="295" r="7" fill="#e3a72f"/>
+    <circle cx="646" cy="325" r="7" fill="#2f9e74"/>
+    <circle cx="646" cy="355" r="7" fill="#2f9e74"/>
+    <circle cx="646" cy="385" r="7" fill="#e3a72f"/>
+    <!-- expert -->
+    <circle cx="946" cy="265" r="7" fill="#2f9e74"/>
+    <circle cx="946" cy="295" r="7" fill="#2f9e74"/>
+    <circle cx="946" cy="325" r="7" fill="#2f9e74"/>
+    <circle cx="946" cy="355" r="7" fill="#e3a72f"/>
+    <circle cx="946" cy="385" r="7" fill="none" stroke="#c34a4a" stroke-width="2"/>
+  </g>
+
+  <!-- legend -->
+  <g font-size="13" fill="#6f6a80">
+    <circle cx="86" cy="452" r="7" fill="#2f9e74"/><text x="100" y="457">能机器检查或天然具备</text>
+    <circle cx="276" cy="452" r="7" fill="#e3a72f"/><text x="290" y="457">只能抽样测</text>
+    <circle cx="396" cy="452" r="7" fill="none" stroke="#c34a4a" stroke-width="2"/><text x="410" y="457">没有可对照的依据</text>
+  </g>
+
+  <!-- expert time band -->
+  <rect x="56" y="486" width="1128" height="186" rx="16" fill="#ffffff" stroke="#d9d3e8"/>
+  <text x="80" y="520" font-size="16" font-weight="700" fill="#2a2440">中间那一格里，专家的时间只花在三处</text>
+  <path d="M 760 424 L 760 486" stroke="#b86c78" stroke-width="2" stroke-dasharray="5 5"/>
+  <g font-size="14">
+    <rect x="80" y="538" width="340" height="112" rx="12" fill="#f4f1fa" stroke="#d9d3e8"/>
+    <text x="100" y="568" font-size="15" font-weight="700" fill="#2a2440">① 定栏目</text>
+    <text x="100" y="594" fill="#4b4560">5~10 个实体类型和关系，从主数据</text>
+    <text x="100" y="616" fill="#4b4560">倒推；LLM 起草，专家只删和合并</text>
+
+    <rect x="450" y="538" width="340" height="112" rx="12" fill="#f4f1fa" stroke="#d9d3e8"/>
+    <text x="470" y="568" font-size="15" font-weight="700" fill="#2a2440">② 裁决候选池</text>
+    <text x="470" y="594" fill="#4b4560">栏目装不下的新东西，决定是加栏目、</text>
+    <text x="470" y="616" fill="#4b4560">并进已有类，还是丢掉</text>
+
+    <rect x="820" y="538" width="340" height="112" rx="12" fill="#f4f1fa" stroke="#d9d3e8"/>
+    <text x="840" y="568" font-size="15" font-weight="700" fill="#2a2440">③ 给出判卷标准</text>
+    <text x="840" y="594" fill="#4b4560">黄金集（回答过的问题）＋ 按层抽样，</text>
+    <text x="840" y="616" fill="#4b4560">不逐条审三元组</text>
+  </g>
+</svg>
