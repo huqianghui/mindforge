@@ -186,6 +186,7 @@
 ### Notes/AI/RAG
 
 - [qmd 与 Foundry IQ 的 RAG 能力对比](Notes/AI/RAG/qmd与Foundry-IQ的RAG能力对比.md)
+- [RAG 系列 01：基础 RAG 的三个前提](Notes/AI/RAG/RAG系列01：基础RAG的三个前提.md)
 
 ### Notes/AI/inference
 

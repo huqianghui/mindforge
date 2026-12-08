@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="1200" height="600" fill="#fbf8f2"/>
+  <text x="60" y="58" font-size="24" font-weight="700" fill="#2b2a28">基础 RAG 默认成立的三个前提，各在什么情况下不成立</text>
+  <text x="60" y="88" font-size="15" fill="#7a746a">左边是前提，中间是它不成立时看到的现象，右边是对应的改法</text>
+
+  <!-- column headers -->
+  <text x="60" y="136" font-size="15" font-weight="700" fill="#9a8f7c" letter-spacing="2">前提</text>
+  <text x="470" y="136" font-size="15" font-weight="700" fill="#9a8f7c" letter-spacing="2">不成立时看到的</text>
+  <text x="880" y="136" font-size="15" font-weight="700" fill="#9a8f7c" letter-spacing="2">往哪个方向改</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="60" y="156" width="360" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <circle cx="96" cy="194" r="18" fill="#c8553d"/><text x="96" y="200" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="126" y="200" font-size="18" font-weight="700" fill="#2b2a28">答案在某一两段里</text>
+    <text x="84" y="236" font-size="14" fill="#5d574e">检索的单位是段落，</text>
+    <text x="84" y="258" font-size="14" fill="#5d574e">Top-K 段里应当有答案</text>
+
+    <path d="M 424 215 C 445 215, 448 215, 466 215" stroke="#c8553d" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <rect x="470" y="156" width="370" height="118" rx="14" fill="#fdf0ec" stroke="#e8b9ab" stroke-width="1.5"/>
+    <text x="494" y="196" font-size="16" font-weight="700" fill="#a63f2a">整体性问题答不了</text>
+    <text x="494" y="226" font-size="14" fill="#5d574e">"这两年的事件报告里反复出现的根因"</text>
+    <text x="494" y="250" font-size="14" fill="#5d574e">答案在全部报告的归纳里，不在任何一段</text>
+
+    <path d="M 844 215 L 876 215" stroke="#c8553d" stroke-width="2" fill="none"/>
+    <polygon points="876,209 888,215 876,221" fill="#c8553d"/>
+    <rect x="890" y="156" width="250" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <text x="914" y="200" font-size="17" font-weight="700" fill="#2b2a28">GraphRAG</text>
+    <text x="914" y="230" font-size="14" fill="#5d574e">把语料的整体结构</text>
+    <text x="914" y="252" font-size="14" fill="#5d574e">写进索引（03 篇）</text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="60" y="294" width="360" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <circle cx="96" cy="332" r="18" fill="#d29a2c"/><text x="96" y="338" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="126" y="338" font-size="18" font-weight="700" fill="#2b2a28">问题和正文长得像</text>
+    <text x="84" y="374" font-size="14" fill="#5d574e">向量只编码"像不像"，</text>
+    <text x="84" y="396" font-size="14" fill="#5d574e">不编码"是不是同一个东西"</text>
+
+    <path d="M 424 353 L 466 353" stroke="#d29a2c" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <rect x="470" y="294" width="370" height="118" rx="14" fill="#fdf5e6" stroke="#ead2a0" stroke-width="1.5"/>
+    <text x="494" y="334" font-size="16" font-weight="700" fill="#946a14">用业务说法问，检索不到</text>
+    <text x="494" y="364" font-size="14" fill="#5d574e">俗名、学名、代码、型号对不上</text>
+    <text x="494" y="388" font-size="14" fill="#5d574e">编号和条款号这类字面要求，向量常漏</text>
+
+    <path d="M 844 353 L 876 353" stroke="#d29a2c" stroke-width="2" fill="none"/>
+    <polygon points="876,347 888,353 876,359" fill="#d29a2c"/>
+    <rect x="890" y="294" width="250" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <text x="914" y="338" font-size="17" font-weight="700" fill="#2b2a28">Hybrid ＋ 术语标签</text>
+    <text x="914" y="368" font-size="14" fill="#5d574e">关键词补字面；</text>
+    <text x="914" y="390" font-size="14" fill="#5d574e">标签补术语（04 篇）</text>
+  </g>
+
+  <!-- row 3 -->
+  <g>
+    <rect x="60" y="432" width="360" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <circle cx="96" cy="470" r="18" fill="#3f7f74"/><text x="96" y="476" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="126" y="476" font-size="18" font-weight="700" fill="#2b2a28">Top-K 拼起来就能答</text>
+    <text x="84" y="512" font-size="14" fill="#5d574e">取回的几段放在一起，</text>
+    <text x="84" y="534" font-size="14" fill="#5d574e">模型就有足够的依据</text>
+
+    <path d="M 424 491 L 466 491" stroke="#3f7f74" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+    <rect x="470" y="432" width="370" height="118" rx="14" fill="#eaf4f1" stroke="#b5d6cd" stroke-width="1.5"/>
+    <text x="494" y="472" font-size="16" font-weight="700" fill="#2c6158">取回了相关段，答案仍然笼统</text>
+    <text x="494" y="502" font-size="14" fill="#5d574e">相似但无关的段混进来；条款被切成两半</text>
+    <text x="494" y="526" font-size="14" fill="#5d574e">多条件问题的信息散在好几处</text>
+
+    <path d="M 844 491 L 876 491" stroke="#3f7f74" stroke-width="2" fill="none"/>
+    <polygon points="876,485 888,491 876,497" fill="#3f7f74"/>
+    <rect x="890" y="432" width="250" height="118" rx="14" fill="#ffffff" stroke="#d9cfbd" stroke-width="1.5"/>
+    <text x="914" y="472" font-size="17" font-weight="700" fill="#2b2a28">重排 ＋ 切分 ＋ 分解</text>
+    <text x="914" y="502" font-size="14" fill="#5d574e">重排去噪；按结构切分；</text>
+    <text x="914" y="524" font-size="14" fill="#5d574e">Agentic 拆子问题（02 篇）</text>
+  </g>
+</svg>
