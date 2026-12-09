@@ -229,8 +229,10 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 ### Azure 与云平台
 
 - [[azure-copilot-ecosystem]] — 微软 Copilot / AI 生态总页：三个支柱（GitHub Copilot、Copilot Studio、Foundry Agent Service）的分工与汇合；Azure Copilot Agents、Skills、MCP Server
-- [[rag-architecture-comparison]] — RAG 架构对比：个人级 qmd vs 企业级 Foundry IQ
-- [[graphrag]] — GraphRAG：关系无类型的实体图、LazyGraphRAG 把理解推迟到查询时、PIKE-RAG 的原子问题索引与任务拆解、与本体"栏目与便条"之分、按问题类型分工
+- [[rag-architecture-comparison]] — RAG 根页：三个边界与三个前提、七种架构都是基础 RAG 加一个部件、四环节定位三种方案并叠加；个人级 qmd vs 企业级 Foundry IQ
+- [[agentic-rag]] — Agentic RAG：Router 与 Multi-Agent 两种结构，AI Search agentic retrieval 是托管形态，只改查询环、知识没变
+- [[pike-rag]] — PIKE-RAG：四种缺失对应四种离线手段、原子问题消融、还不是知识图谱、知识感知分解、失败可从中间产物诊断（开源仓库已归档）
+- [[graphrag]] — GraphRAG：关系无类型的实体图、为全局型与关联型问题设计、索引六步与四种查询、开源库进入维护模式、LazyGraphRAG 把理解推迟到查询时、与本体"栏目与便条"之分、按问题类型分工
 - [[entra-agent-id]] — Entra Agent ID：Blueprint 管认证、Agent Identity 管授权与审计的 1:N 双层身份模型
 - [[global-secure-access]] — Global Secure Access（微软 SSE）：TCP 中心的 Web 网关、UDP 端口钉死、Private Access 的 /etc/resolver 规则残留与父域名截获、经通道每个新连接多约 1 秒
 - [[foundry-agent-service]] — Foundry Agent Service（Azure AI Agent）：Azure 上的 PaaS agent 运行时；Prompt（Foundry 帮你运行）/ Hosted（你运行、Foundry 托管）两类，Workflow 已移出官方类型（定于 2026-12-01 退役）；每 session VM 级沙箱 + 三种调用协议；Copilot harness 托管进 Foundry；与另两个支柱的接缝
@@ -300,6 +302,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[ai-native-five-layer-pipeline]] — AI-Native 五层开发流水线
 - [[openclaw-five-stage-gateway]] — OpenClaw Agent 网关五阶段建设
 - [[sft-rejection-sampling-hands-on]] — SFT 拒绝采样微调实战流程（Azure GPU VM + unsloth）
+- [[rag-staged-rollout]] — RAG 分阶段演进：问题分级 → 黄金集与上线标准 → Hybrid + 重排基线 → 查询侧路由 → 知识侧字段 → GraphRAG 路由分支，每步写明停下的条件
 
 ### Decision Framework（决策框架）
 

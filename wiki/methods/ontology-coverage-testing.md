@@ -4,7 +4,7 @@ aliases:
   - "本体覆盖测试"
   - "本体分支覆盖"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-09"
 tags:
   - wiki
   - method
@@ -15,7 +15,8 @@ related_concepts:
   - "[[enterprise-ontology]]"
   - "[[fabric-iq]]"
   - "[[graphrag]]"
-related_methods: []
+related_methods:
+  - "[[rag-staged-rollout]]"
 ---
 
 # Ontology Coverage Testing（本体覆盖测试）
@@ -132,6 +133,7 @@ related_methods: []
 ## 关联方法
 
 - [[video-model-test-plan]] — `contrasts` 同为"先定测试方案再比方案"：视频模型按自己的素材定题，本体按关系路径定题
+- [[rag-staged-rollout]] — `contrasts` 同为"按类型统计、不看平均分"：本体按关系路径统计覆盖，RAG 按问题类型 A/B
 
 ## 来源
 

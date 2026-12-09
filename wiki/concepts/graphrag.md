@@ -1,7 +1,7 @@
 ---
 title: "GraphRAG"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-09"
 tags:
   - wiki
   - concept
@@ -12,9 +12,11 @@ aliases:
   - "图增强检索"
   - "GraphRAG"
   - "LazyGraphRAG"
-  - "PIKE-RAG"
   - "Graph RAG"
 related:
+  - "[[pike-rag]]"
+  - "[[agentic-rag]]"
+  - "[[rag-staged-rollout]]"
   - "[[rag-architecture-comparison]]"
   - "[[graph-engineering]]"
   - "[[enterprise-ontology]]"
@@ -29,7 +31,9 @@ related:
 
 GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：用模型从文档里抽出实体和关系，在图上划分社区、生成社区报告，回答"这批文档讲了什么"这类全局问题。它和本体都用节点和边，但不在同一层——GraphRAG 的关系没有类型，含义全写在一段描述里，是"有内容没栏目"；本体规定类、关系类型和约束，是"有栏目没内容"。
 
-同一坐标上还有两条变体：LazyGraphRAG 把理解全部推迟到查询时，索引不调用 LLM；PIKE-RAG 的重心不在实体关系图，而在多层异构图、用原子问题做索引和按知识拆解任务。三者按"理解发生在什么时候"可以排成一条光谱，另一端是本体先行——索引前由专家把结构定下来。
+同一坐标上还有两条变体：LazyGraphRAG 把理解全部推迟到查询时，索引不调用 LLM；PIKE-RAG 的重心不在实体关系图，而在多层异构图、用原子问题做索引和按知识拆解任务（2026-12-09 起另建 [[pike-rag]]）。三者按"理解发生在什么时候"可以排成一条光谱，另一端是本体先行——索引前由专家把结构定下来。
+
+它为两类问题设计：整体在讲什么的全局型问题，和围绕某个实体的关联型问题；精确事实型问题不是它的主场，回答是综述式的。开源库已进入维护模式，落地的做法是先数清问题占比、小语料试建，再作为路由下的一条分支接入（见 [[rag-staged-rollout]]）。
 
 ## Claims
 
@@ -125,8 +129,88 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 > 三条判断：问的是业务里定义清楚的对象、答案要准确可追溯、同类问题会反复问，三条都满足才值得付按块调用 LLM 抽取的成本（这部分和标准 GraphRAG 同一量级，正是 Lazy 要避开的）。做法：不先建完整本体，从要回答的那批问题倒推子领域；设"候选"类给装不下的内容留出口、定期交专家审；填充是流水线（约束抽取 → 挂标准 ID → 按约束校验 → 低置信交人审 → 写入并绑定），最费功夫的是挂 ID；图已按本体分好类型时社区摘要不一定需要。边界从高频、高要求的那一小批问题倒推，再看线上哪类问题在 Lazy 那边反复答不准、又满足三条，就把对应文档挪过来。验证并排比四组：开放式 GraphRAG、LazyGraphRAG、本体约束抽取、本体约束抽取加一轮专家审核回流，用同一批专家题比准确率和成本，并按 [[ontology-coverage-testing]] 统计关系路径覆盖。目前只有推论、没有实测。
 
+### Claim: 问题分三类，只有两类需要图——全局型（整体在讲什么、反复出现的模式，对应 Global）、关联型（某个实体和哪些有关，对应 Local / DRIFT）；精确事实型交给向量 RAG、Agentic RAG 或 PIKE-RAG
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.65
+- **状态**：active
+- **证据类型**：理论
+
+> 全局型就是 GraphRAG 论文说的 query-focused summarization：答案要先读完全部资料再归纳，是结构问题不是精度问题。多数企业知识库的问题日志里精确事实型占大头，全局型是少数，但往往是管理层最想问的。先看自己日志里三类各占多少，决定值不值得建图。
+
+### Claim: 索引六步——切文本单元、LLM 抽实体关系（可选 claims）、同实体描述归并、Leiden 多层社区检测、LLM 写社区报告、向量化；产物是一组可直接打开检查的 Parquet 表，图抽取约占索引成本的 75%
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-12-09 核对一致——依据：GraphRAG Indexing Methods 文档 https://microsoft.github.io/graphrag/index/methods/ ："We estimate graph extraction to constitute roughly 75% of indexing cost"；CLI 文档 `-m, --method <standard|fast|standard-update|fast-update>`
+
+> 表：documents、text_units、entities、relationships、communities、community_reports，以及可选的 covariates（claims）。图是从原文派生的：改一处原文，相关的实体描述、社区和报告都要重算，所以库里有 standard-update、fast-update 增量方法。
+
+### Claim: 四种查询模式——Global 对所选层级全部社区报告做 map-reduce、每份报告一次模型调用，层级越细越具体也越贵，适合少量高价值问题而非高并发；Local 从实体取邻域；DRIFT 先用社区报告扩大起点再逐步追问；Basic 是普通 Top-K，官方放进来作对照
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：产品与服务
+
+> Map 阶段对每份报告生成带相关性评分的部分答案，Reduce 按评分筛选汇总——覆盖全部报告而不是 Top-K 段，所以能回答"整体"。"官方把 Basic 也放进来做对照，本身就说明它不认为 GraphRAG 能回答所有问题。"
+
+### Claim: 开源库现状——microsoft/graphrag 已"largely in maintenance mode"、不再加新功能；Fast 索引用 NLP 名词短语与同块共现替代 LLM 抽取，默认 NLTK 主要适合英文；LazyGraphRAG 不在开源库、经 Microsoft Discovery 提供；Azure 上的 Solution Accelerator 2025-05-27 归档
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.85
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-12-09 核对一致——依据：microsoft/graphrag README（"This project is largely in maintenance mode, and won't be accepting new PRs or implementing new features"，"start small"）；Indexing Methods 文档（Fast 为 NLP 名词短语、同文本单元共现成边、分块 50~100 token，"NLTK + regular expressions … primarily suitable for English"）；Azure-Samples/graphrag-accelerator 页面 "archived by the owner on May 27, 2025"；LazyGraphRAG 博客 "more than 700 times lower query cost"（与 Global Search 质量相当的设置下）
+
+> Standard 与 Fast 的选择：要高保真实体和图探索用 Standard；主要用 Global 回答总结类问题，Fast 的总结质量也不错、模型成本低得多。中文语料要换 spaCy 中文模型或自写抽取，先小规模验证。作者建议：要"全局型 + 低成本"先用开源 Fast 验证价值，LazyGraphRAG 作为平台能力跟踪、不据此做架构承诺。Azure 上常见三种形态：自建开源库（Azure OpenAI + Blob 存 Parquet + AI Search 或 Cosmos DB 存向量）、PostgreSQL + Apache AGE 图与向量同库、只作 Agentic RAG 之下处理全局型问题的一个工具（作者最推荐）。与 [[pike-rag]] 仓库已归档同一处境。
+
+### Claim: 精确事实型问题不是 GraphRAG 的主场——它"答到了"但回答是一段综述，倾向复述问题、夹带图元信息，改 QA prompt 也压不住；要确定答案时是缺点，要"帮我理解这批资料"时是优点
+
+- **来源**：[[RAG系列02：三种方案各改了哪一环]]、[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：实验论文
+
+> 数字与上方 PIKE-RAG 一条同源（arXiv 2501.11551v4 表 4~6，2026-12-06 已核对）：GraphRAG Local EM 0 / 0 / 0.6、F1 10 左右，GPT-4 判准确率 HotpotQA 89.0 反而最高。论文表 7 的例子：问 Alsa Mall 和 Spencer Plaza 在哪个国家，标准答案 India，GraphRAG 回答"两者都位于印度金奈"并跟一串社区、实体、关系编号。一个客户案例里混评不优于基线、只路由擅长问题才提升，见 [[rag-staged-rollout]]。
+
+### Claim: 全局型问题没有唯一答案，按全面性、多样性、赋能性（加直接性作对照）由 LLM 两两比较，企业里再加人工抽样；答案不好先看中间产物，修法是 prompt tuning、调分块、调社区层级，而不是换模型
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.6
+- **状态**：active
+- **证据类型**：理论
+
+> 两两比较的维度出自 GraphRAG 论文（arXiv 2404.16130）。参考答案不必专门写：季度报告、审计、合规总结里已有的结论，管理层复盘会上反复被问的整体性问题都是现成来源。中间产物看三处：实体有没有抽出来、关系对不对、社区报告有没有覆盖这个主题。README 也强调按自己的数据调 prompt，开箱直接跑效果往往不好。两两比较只衡量全面性一类，不测事实准确率，见上方 LazyGraphRAG 评测一条。
+
+### Claim: 每条关系带来源文本单元 ID、回答引用能一路点回原文——这保证了"有据"，却挡不住开放抽取的粒度与类型漂移：鲁迅散文实测 1,368 节点、1,432 条关系，"鲁迅的父亲""鲁迅的书桌"被抽成独立实体，书桌类型是 GEO
+
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]、[[RAG系列05：LLM抽取的知识怎么保证正确]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：实测经验
+
+> 用自建的 graphrag-visualizer 直接上传 Parquet 查看。关系描述可能写错，但来源文本确定、可核对，这是评测和纠错的入口，也是相对"黑盒向量"的实际优势。没有栏目约束，实体粒度和类型由模型临场决定——"父亲"该是人物实体加一条父子关系，还是"鲁迅的父亲"这样一个实体？没有栏目，连"错"的定义都没有（见 [[enterprise-ontology]] 里正确性五层一条）。
+
 ## 冲突与演进
 
+- 2026-12-09：/extract-knowledge 收入 RAG 系列 02、03、05：新增 7 条（三类问题、索引六步与 75%、四种查询模式、开源库现状、综述式回答、全局型问题怎么评、有据与类型漂移）。PIKE-RAG 另建 [[pike-rag]]（RAG 04 专文触发 HOLD 阈值），alias 移走；本页出自 GraphRAG 系列 01 的 PIKE-RAG 一条保留。GraphRAG README、Indexing Methods、CLI、Accelerator 归档页、LazyGraphRAG 博客逐项核对一致。
 - 2026-12-06：/extract-knowledge 建页（GraphRAG 系列 01、02）。structural-gaps 第 1 节 `graphrag` 名词缺口（3 篇）。LazyGraphRAG（3 篇提到）、PIKE-RAG（2 篇）作本页 Claim 与 alias，不单独建页。PIKE-RAG、LazyGraphRAG、GraphRAG Outputs 三处数字与原文逐项核对一致。
 
 ## 关联概念
@@ -135,13 +219,20 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - [[graph-engineering]] — `implements` graph engineering 含义③（知识图）最常见的工程形态
 - [[enterprise-ontology]] — `contrasts` 有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填
 - [[personal-knowledge-compiler]] — `contrasts` 模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图
+- [[pike-rag]] — `contrasts` 都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写"知识怎么被找到"、答案短而确定
+- [[agentic-rag]] — `contrasts` 改知识 vs 改查询；作者推荐把 GraphRAG 作为 Agentic RAG 之下处理全局型问题的工具
 
 ## 关联方法
 
 - [[ontology-coverage-testing]] — `uses` 四组对比按关系路径统计覆盖，免得平均分好看只是因为题目没走到难的分支
+- [[rag-staged-rollout]] — `part-of` 演进路线第 4 步（结构侧）：小语料试建、只对全局型问题调用
 
 ## 来源日记
 
 - [[GraphRAG系列01：GraphRAG的图和本体的图]] — 输出表无关系类型、栏目与便条、TBox / ABox、PIKE-RAG 全文要点与数字、接起来的六个难点
 - [[GraphRAG系列02：LazyGraphRAG与本体先行]] — LazyGraphRAG 机制与成本、评测指标的适用范围、"不是都该 lazy"三条、本体先行做法与按问题分工
-- [[2026-12-03-周四]] — GraphRAG 系列 01、02 成文（追踪任务"对比 graphrag 和 ontology"下的 ✅ 行）
+- [[2026-12-03-周四]] — GraphRAG 系列 01、02 成文
+- [[RAG系列03：GraphRAG的适用边界]] — 三类问题、索引六步、四种查询、开源库现状、实测边界、全局型问题怎么评、三步落地
+- [[RAG系列02：三种方案各改了哪一环]] — 四环节里与 PIKE-RAG 的对照、综述式回答
+- [[RAG系列05：LLM抽取的知识怎么保证正确]] — 有据、忠实过关，合规、完整、真实无从对照
+- [[2026-12-08-周二]] — RAG 系列 01~05 成文（追踪任务"对比 graphrag 和 ontology"下的 ✅ 行）
