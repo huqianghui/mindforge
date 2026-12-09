@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-09",
   "stats": {
-    "nodes": 195,
-    "links": 914,
+    "nodes": 198,
+    "links": 934,
     "orphan_links_removed": 0,
-    "claims": 1225,
+    "claims": 1255,
     "categories": 16
   },
   "nodes": [
@@ -2298,6 +2298,59 @@
           "evidence": "**现行结论（2026-11-07 修订）**：SKILL.md 已是跨平台开放标准（agentskills.io，2025-12 发布，多家主流 agent/IDE 采纳），『尚无广泛采纳证据』已过时  以下为原记录： Agent Zero 引入的 SKILL.md 标准值得关注——如果这种格式被多个框架采纳，可能出现 agent-native 的 package ecosystem（类似 npm/pip 之于编程语言）。目前仍是早期观察，尚无广泛采纳证据。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 修订——依据：SKILL.md 已成为 Anthropic 于 2025-12-18 发布的 Agent Skills 开放标准（agentskills.io），Microsoft/OpenAI/GitHub/Cursor 等已采纳：https://www.unite.ai/anthropic-opens-agent-skills-standard-continuing-its-pattern-of-building-industry-infrastructure ；https://strapi.io/blog/what-are-agent-skills-and-ho"
+        }
+      ]
+    },
+    {
+      "id": "agentic-rag",
+      "type": "concept",
+      "title": "Agentic RAG",
+      "summary": "Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判断问题类型、改写或拆分查询、决定去哪个知识库，检索失败就换一条路再试。常见两种结构——Router（一个 Agent 做分类、改写和路由）和 Multi-Agent（规划、执行、合成三类 Agent，工具不限于知识库）。Azure AI Search 的 agentic retrieval 是它\"查询规划 + 并行子查询 + 合并带引用返回\"那一段的托管形态。\n\n它在 RAG 四个环节里只改第 ③ 环（查询），知识库和基础 RAG 一样：查得更聪明，知识没变。所以切分、术语这类第 ① 环的失败，会在每条子查询里照样发生——这是它和 [[graphrag]]、[[pike-rag]] 能叠加的原因。AgenticRAG 论文（四工具迭代检索、消融与 Azure 产品对照）的三条 Claim 记在 [[rag-architecture-comparison]]。",
+      "tags": [
+        "wiki",
+        "concept",
+        "agentic-rag",
+        "rag",
+        "azure-ai-search"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.67,
+      "claims": [
+        {
+          "statement": "Agentic RAG 有 Router 与 Multi-Agent 两种结构；Router 是让多种 RAG 共存最务实的方式，Multi-Agent 的代价是每问多次模型调用、延迟取最慢的一路，以及 Agent 以谁的身份访问业务系统、怎么观测",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "Router：判断问题类型、改写查询、决定去哪个知识库，检索失败就换路再试。Multi-Agent：规划、执行、合成三类 Agent，Web 搜索、协作工具、业务系统都可以当检索源。结构划分可参考 Weaviate 的 What Is Agentic RAG。身份与观测是 Multi-Agent 必须先解决的问题，和 agent 身份、出站治理同一类（见 [[agent-platform]]）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "Agentic RAG 查得更聪明，知识没变——它只改查询环，每条子查询仍在\"固定切块 + 向量\"的索引上检索，条款被切断、业务说法对不上术语、表格丢表头这些失败会照样发生",
+          "source": "RAG系列02：三种方案各改了哪一环",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "Azure AI Search 的 agentic retrieval 拿到问题和对话历史后，由 LLM 规划几条子查询，并行跑混合检索和语义排序，再合并、去重、带引用返回，Router 与 Multi-Agent 里\"查询规划、并行检索、结果合成\"这一段都托管了。对多条件、彼此不依赖的问题（\"同时满足 A 和 B 的产品\"）已经够用。但\"知识本身没进索引，查询侧改得再好也查不到\"——要改的是第 ① 环，见 [[pike-rag]]。产品行为按 2026-12 文章描述，未逐项对照当前官方文档。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "普通 agent 式多跳方法（Self-Ask、IRCoT、Iter-RetGen）的分解器不知道库里有什么，子问题常常落空；MuSiQue 上几种方法准确率在 49~56 之间，彼此接近",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "分解、反思这些能力 agent 式方法都有，提出的子问题却是\"库里可能没有\"的，检索落空再分解再落空，每一跳还会撞上基础 RAG 的切分与术语失败。把分解和知识侧的原子问题库耦合起来的 KAR3 到 62.6（见 [[pike-rag]]）——增量来自知识侧，不来自更会分解。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-09 核对一致——依据：ICML 2025 KAR3 论文 Table 1（GPT-4，MuSiQue Acc）：IRCoT 49.20、Self-Ask w/ R. 51.40、Iter-RetGen 55.60，Naive RAG 44.40"
         }
       ]
     },
@@ -6332,8 +6385,8 @@
       "category": "数据本体论（Ontology）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 22,
-      "avg_confidence": 0.71,
+      "claims_count": 26,
+      "avg_confidence": 0.67,
       "claims": [
         {
           "statement": "企业数据物理统一但语义碎片化",
@@ -6575,6 +6628,50 @@
           "status": "active",
           "evidence": "在微软语境里，语义模型指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，改名不改对象，底层是 Analysis Services 表格模型）：事实表、维度表、表间关系，加一组为报表服务的计算。它不只给 Power BI 报表用，Excel、XMLA 工具、Fabric notebook、data agent 与本体都能读；离开微软语境，\"语义模型 / 语义层\"是更宽的概念（dbt Semantic Layer、Cube、LookML 同类）。DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话\"the source semantic model remains the owner of the DAX expression\"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。",
           "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "LLM 抽取的知识\"对不对\"可拆成五层——有据、忠实、合规、完整、真实；开放抽取天然能做到有据、可抽样测忠实，合规与完整没有本体就无从判断，真实只有数据和业务的负责人能回答——本体先要做的是让\"错\"有定义",
+          "source": "RAG系列05：LLM抽取的知识怎么保证正确",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "五层的检查方式：有据——抽取时带来源片段再做字符串匹配；忠实——LLM 判定 + 人工抽样；合规——按定义域、值域、基数校验，要有本体；完整——按\"实体类型 × 属性\"列覆盖清单、与主数据对账，要有本体和主数据；真实——来源的权威等级、时效、与结构化数据对照，要有人对数据负责。GraphRAG 的关系能点回原文，回答的是有据（见 [[graphrag]]）；客户担心的是后三层。有了\"含有\"一端必须是产品、另一端必须是成分这类约束，违反了就是错，不需要专家逐条看；完整变成可机器统计的覆盖清单，与 [[ontology-coverage-testing]] 同一思路。作者自述\"是我目前的判断，不是结论\"。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "结构化主数据是最便宜的\"标准答案\"——ERP、PIM、物料主数据里的含量、代码、别名、上市日期，可以直接和文档抽取的同一事实对账；对账的前提是实体先挂上标准 ID",
+          "source": "RAG系列05：LLM抽取的知识怎么保证正确",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "对不上的标出来交给人看。这与本页\"统一 ID 是本体的前提，不是本体的产物\"一条呼应：只有实体挂上了主数据管理给出的标准 ID，对账才做得起来。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是\"本体做骨架、PIKE 供血\"",
+          "source": "RAG系列05：LLM抽取的知识怎么保证正确",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.35,
+          "status": "active",
+          "evidence": "对接五处：切分边界与实体边界对齐；标签类别取自实体类型、别名作\"问法 ↔ 术语\"映射种子；原子问题按\"实体类型 × 属性或关系\"模板生成，覆盖率第一次机器可判，schema 外保留开放原子问题兜底；蒸馏层按本体封闭抽取、做实体消解，定量与比较类问题走确定性查询；在线分解沿本体关系路径规划跳数。产品上：结构化事实进 Fabric IQ 本体（preview，见 [[fabric-iq]]），非结构化文档按 PIKE 方式进 AI Search，两者作 Foundry IQ 知识源并列路由。作者标为探索方向，下一步按 [[graphrag]] 里四组对照实验（开放抽取 / 本体约束 / 加专家回流）验证；尚无实测，置信度据此压低。PIKE-RAG 本身缺什么见 [[pike-rag]]。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "知识对了，答案也不一定对——黄金集始终检查端到端结果；精确型问题尽量让答案来自确定性路径（本体上固定步数的查询、带出处的原子问题命中），整体性问题的综述无法逐句验证，就把来源和覆盖范围告诉用户",
+          "source": "RAG系列05：LLM抽取的知识怎么保证正确",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "检索漏了、分解走偏了、模型把两条正确的知识拼出错误结论，都会让知识全对的系统答错。文章列出五个未解问题：候选池增长多快专家就审不过来、忠实率抽多少条才有可信区间（按实体类型还是按来源分层）、LLM 判忠实度的判官错误率怎么测（是否要人工小样本校准，见 [[llm-as-a-judge]]）、原文冲突时权威等级与时效元数据谁来维护、本体改版后已抽实例要不要重抽。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -8001,7 +8098,7 @@
       "id": "graphrag",
       "type": "concept",
       "title": "GraphRAG",
-      "summary": "GraphRAG 是在检索增强生成里引入\"实体—关系图\"的一类做法：用模型从文档里抽出实体和关系，在图上划分社区、生成社区报告，回答\"这批文档讲了什么\"这类全局问题。它和本体都用节点和边，但不在同一层——GraphRAG 的关系没有类型，含义全写在一段描述里，是\"有内容没栏目\"；本体规定类、关系类型和约束，是\"有栏目没内容\"。\n\n同一坐标上还有两条变体：LazyGraphRAG 把理解全部推迟到查询时，索引不调用 LLM；PIKE-RAG 的重心不在实体关系图，而在多层异构图、用原子问题做索引和按知识拆解任务。三者按\"理解发生在什么时候\"可以排成一条光谱，另一端是本体先行——索引前由专家把结构定下来。",
+      "summary": "GraphRAG 是在检索增强生成里引入\"实体—关系图\"的一类做法：用模型从文档里抽出实体和关系，在图上划分社区、生成社区报告，回答\"这批文档讲了什么\"这类全局问题。它和本体都用节点和边，但不在同一层——GraphRAG 的关系没有类型，含义全写在一段描述里，是\"有内容没栏目\"；本体规定类、关系类型和约束，是\"有栏目没内容\"。\n\n同一坐标上还有两条变体：LazyGraphRAG 把理解全部推迟到查询时，索引不调用 LLM；PIKE-RAG 的重心不在实体关系图，而在多层异构图、用原子问题做索引和按知识拆解任务（2026-12-09 起另建 [[pike-rag]]）。三者按\"理解发生在什么时候\"可以排成一条光谱，另一端是本体先行——索引前由专家把结构定下来。\n\n它为两类问题设计：整体在讲什么的全局型问题，和围绕某个实体的关联型问题；精确事实型问题不是它的主场，回答是综述式的。开源库已进入维护模式，落地的做法是先数清问题占比、小语料试建，再作为路由下的一条分支接入（见 [[rag-staged-rollout]]）。",
       "tags": [
         "wiki",
         "concept",
@@ -8012,8 +8109,8 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 8,
-      "avg_confidence": 0.64,
+      "claims_count": 15,
+      "avg_confidence": 0.68,
       "claims": [
         {
           "statement": "GraphRAG 的输出里实体有类型、关系没有类型——relationships 表只有 source、target、description 和 weight，一条边的含义全在那句描述里",
@@ -8101,6 +8198,83 @@
           "status": "active",
           "evidence": "三条判断：问的是业务里定义清楚的对象、答案要准确可追溯、同类问题会反复问，三条都满足才值得付按块调用 LLM 抽取的成本（这部分和标准 GraphRAG 同一量级，正是 Lazy 要避开的）。做法：不先建完整本体，从要回答的那批问题倒推子领域；设\"候选\"类给装不下的内容留出口、定期交专家审；填充是流水线（约束抽取 → 挂标准 ID → 按约束校验 → 低置信交人审 → 写入并绑定），最费功夫的是挂 ID；图已按本体分好类型时社区摘要不一定需要。边界从高频、高要求的那一小批问题倒推，再看线上哪类问题在 Lazy 那边反复答不准、又满足三条，就把对应文档挪过来。验证并排比四组：开放式 GraphRAG、LazyGraphRAG、本体约束抽取、本体约束抽取加一轮专家审核回流，用同一批专家题比准确率和成本，并按 [[ontology-coverage-testing]] 统计关系路径覆盖。目前只有推论、没有实测。",
           "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "问题分三类，只有两类需要图——全局型（整体在讲什么、反复出现的模式，对应 Global）、关联型（某个实体和哪些有关，对应 Local / DRIFT）；精确事实型交给向量 RAG、Agentic RAG 或 PIKE-RAG",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "全局型就是 GraphRAG 论文说的 query-focused summarization：答案要先读完全部资料再归纳，是结构问题不是精度问题。多数企业知识库的问题日志里精确事实型占大头，全局型是少数，但往往是管理层最想问的。先看自己日志里三类各占多少，决定值不值得建图。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "索引六步——切文本单元、LLM 抽实体关系（可选 claims）、同实体描述归并、Leiden 多层社区检测、LLM 写社区报告、向量化；产物是一组可直接打开检查的 Parquet 表，图抽取约占索引成本的 75%",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "表：documents、text_units、entities、relationships、communities、community_reports，以及可选的 covariates（claims）。图是从原文派生的：改一处原文，相关的实体描述、社区和报告都要重算，所以库里有 standard-update、fast-update 增量方法。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-09 核对一致——依据：GraphRAG Indexing Methods 文档 https://microsoft.github.io/graphrag/index/methods/ ：\"We estimate graph extraction to constitute roughly 75% of indexing cost\"；CLI 文档 `-m, --method <standard|fast|standard-update|fast-update>`"
+        },
+        {
+          "statement": "四种查询模式——Global 对所选层级全部社区报告做 map-reduce、每份报告一次模型调用，层级越细越具体也越贵，适合少量高价值问题而非高并发；Local 从实体取邻域；DRIFT 先用社区报告扩大起点再逐步追问；Basic 是普通 Top-K，官方放进来作对照",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Map 阶段对每份报告生成带相关性评分的部分答案，Reduce 按评分筛选汇总——覆盖全部报告而不是 Top-K 段，所以能回答\"整体\"。\"官方把 Basic 也放进来做对照，本身就说明它不认为 GraphRAG 能回答所有问题。\"",
+          "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "开源库现状——microsoft/graphrag 已\"largely in maintenance mode\"、不再加新功能；Fast 索引用 NLP 名词短语与同块共现替代 LLM 抽取，默认 NLTK 主要适合英文；LazyGraphRAG 不在开源库、经 Microsoft Discovery 提供；Azure 上的 Solution Accelerator 2025-05-27 归档",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "Standard 与 Fast 的选择：要高保真实体和图探索用 Standard；主要用 Global 回答总结类问题，Fast 的总结质量也不错、模型成本低得多。中文语料要换 spaCy 中文模型或自写抽取，先小规模验证。作者建议：要\"全局型 + 低成本\"先用开源 Fast 验证价值，LazyGraphRAG 作为平台能力跟踪、不据此做架构承诺。Azure 上常见三种形态：自建开源库（Azure OpenAI + Blob 存 Parquet + AI Search 或 Cosmos DB 存向量）、PostgreSQL + Apache AGE 图与向量同库、只作 Agentic RAG 之下处理全局型问题的一个工具（作者最推荐）。与 [[pike-rag]] 仓库已归档同一处境。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-09 核对一致——依据：microsoft/graphrag README（\"This project is largely in maintenance mode, and won't be accepting new PRs or implementing new features\"，\"start small\"）；Indexing Methods 文档（Fast 为 NLP 名词短语、同文本单元共现成边、分块 50~100 token，\"NLTK + regular expressions … primarily suitable for English\"）；Azure-Samples/graphrag-accelerator 页面 \"archived by the owner on May 27, 2025\"；LazyGraphRAG 博客 \"more than 700 times lower query cost\"（与 Global Search 质量相当的设置下）"
+        },
+        {
+          "statement": "精确事实型问题不是 GraphRAG 的主场——它\"答到了\"但回答是一段综述，倾向复述问题、夹带图元信息，改 QA prompt 也压不住；要确定答案时是缺点，要\"帮我理解这批资料\"时是优点",
+          "source": "RAG系列02：三种方案各改了哪一环",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "数字与上方 PIKE-RAG 一条同源（arXiv 2501.11551v4 表 4~6，2026-12-06 已核对）：GraphRAG Local EM 0 / 0 / 0.6、F1 10 左右，GPT-4 判准确率 HotpotQA 89.0 反而最高。论文表 7 的例子：问 Alsa Mall 和 Spencer Plaza 在哪个国家，标准答案 India，GraphRAG 回答\"两者都位于印度金奈\"并跟一串社区、实体、关系编号。一个客户案例里混评不优于基线、只路由擅长问题才提升，见 [[rag-staged-rollout]]。",
+          "evidence_type": "实验论文",
+          "review": ""
+        },
+        {
+          "statement": "全局型问题没有唯一答案，按全面性、多样性、赋能性（加直接性作对照）由 LLM 两两比较，企业里再加人工抽样；答案不好先看中间产物，修法是 prompt tuning、调分块、调社区层级，而不是换模型",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "两两比较的维度出自 GraphRAG 论文（arXiv 2404.16130）。参考答案不必专门写：季度报告、审计、合规总结里已有的结论，管理层复盘会上反复被问的整体性问题都是现成来源。中间产物看三处：实体有没有抽出来、关系对不对、社区报告有没有覆盖这个主题。README 也强调按自己的数据调 prompt，开箱直接跑效果往往不好。两两比较只衡量全面性一类，不测事实准确率，见上方 LazyGraphRAG 评测一条。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "每条关系带来源文本单元 ID、回答引用能一路点回原文——这保证了\"有据\"，却挡不住开放抽取的粒度与类型漂移：鲁迅散文实测 1,368 节点、1,432 条关系，\"鲁迅的父亲\"\"鲁迅的书桌\"被抽成独立实体，书桌类型是 GEO",
+          "source": "RAG系列03：GraphRAG的适用边界",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "用自建的 graphrag-visualizer 直接上传 Parquet 查看。关系描述可能写错，但来源文本确定、可核对，这是评测和纠错的入口，也是相对\"黑盒向量\"的实际优势。没有栏目约束，实体粒度和类型由模型临场决定——\"父亲\"该是人物实体加一条父子关系，还是\"鲁迅的父亲\"这样一个实体？没有栏目，连\"错\"的定义都没有（见 [[enterprise-ontology]] 里正确性五层一条）。",
+          "evidence_type": "实测经验",
           "review": ""
         }
       ]
@@ -11033,6 +11207,114 @@
       ]
     },
     {
+      "id": "pike-rag",
+      "type": "concept",
+      "title": "PIKE-RAG",
+      "summary": "PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软亚洲研究院针对专业领域问答的 RAG 方案。它的判断是：专业问题答不对，往往不是检索不够准，而是专业知识从一开始就没进知识库——文档结构、术语体系、\"这段话能回答什么\"、跨块关联四样都缺。对应的四种离线手段由 LLM 自动生产：按结构切分并记住出处路径、从语料归纳术语标签、为每个分块生成原子问题、蒸馏跨块知识；在线侧的知识感知分解让子问题对着原子问题库提。\n\n在 RAG 的四个环节（知识加工 / 索引 / 查询 / 生成）里，它和 [[graphrag]] 都重做了第 ① 环，但写进去的东西不同：GraphRAG 写语料的整体结构、为全局型问题设计，PIKE-RAG 写\"专业知识怎么被找到\"、为多跳精确答案设计。它的在线部分和 [[agentic-rag]] 同源，差别在知识侧。它也还不是知识图谱：没有实体节点、类型化的边和实体消解，这三样正是 [[enterprise-ontology]] 能补的。",
+      "tags": [
+        "wiki",
+        "concept",
+        "pike-rag",
+        "rag",
+        "knowledge-atomizing"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 8,
+      "avg_confidence": 0.69,
+      "claims": [
+        {
+          "statement": "专业问题答不对的四种缺失（文档结构 / 术语体系 / 可回答性 / 关联关系）对应 PIKE-RAG 的四种离线手段；开源仓库实现了前三种，前三种的产物都能作为字段写进现有检索索引",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "四种缺失的症状：固定长度切块破坏条款、表格和章节归属（检索到却缺上下文）；向量不编码俗名、学名、代码、别名的对应（业务说法检索不到）；索引单位是正文片段，没有\"这段能回答什么\"（子问题无从匹配）；同一产品的配方、法规、市场信息之间没有链接（答案笼统）。四种手段：① 让 LLM 读结构决定切分点，每切一块先生成前文摘要再切下一块，每块记\"文件 › 章节 › 分块\"路径；② 先让 LLM 从语料归纳标签类别再抽标签集，有历史问答对时学出\"问法 ↔ 语料标签\"的映射——人提供的是问过的问题，不是同义词表；③ 原子问题；④ 跨块实体关系、表格记录、归纳规则。出处路径作引用与过滤字段，标签作 filterable 字段，原子问题作独立向量字段或子文档，这部分投入不绑定 PIKE 的运行时。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-09 核对——依据：arXiv 2501.11551v4 5.2 节（迭代切分、标签）；microsoft/PIKE-RAG 仓库 `pikerag/workflows` 下有 chunking、tagging、qa_decompose 等工作流（2026-12-09 经 GitHub API 列目录）；表格知识、归纳知识仓库里未见现成实现"
+        },
+        {
+          "statement": "原子问题（知识原子化）是 PIKE-RAG 最独特的一步——为每个分块生成\"这段话能回答的问题\"，让问句对问句匹配；ICML 2025 消融里换成陈述文本，MuSiQue 准确率 62.6 → 55.2、2WikiMultiHopQA 82.2 → 69.8",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "用户的问题是问句，文档是陈述句，二者在向量空间里本来不是同一种形态；多跳分解出的子问题又是新的问句。把分块改写成问句，相当于给每一页资料预写一份 FAQ。GraphRAG 索引实体关系，Agentic RAG 索引正文，\"问题形态的索引\"是 PIKE 独有的。消融表里原文写的是\"plain texts\"，文章译作\"陈述句\"。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-09 核对一致——依据：ICML 2025《From Complex to Atomic: Enhancing Augmented Generation via Knowledge-Aware Dual Rewriting and Reasoning》（PMLR v267，方法名 KAR3）全文 Table 3：\"Atomizing to questions → Atomizing to plain texts\" 一行 2Wiki Acc 69.80、MuSiQue Acc 55.20，完整方法 82.20 / 62.60；GPT-4 下测得"
+        },
+        {
+          "statement": "单有原子问题库不够，要和分解耦合——不分解、只换成\"分块 + 原子问题\"的分层检索，与普通检索几乎持平；耦合之后，MuSiQue 上 KAR3 62.6，几种 agent 式多跳方法在 49~56 之间",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "原始的多跳问题和原子问题本来就不像，只有分解出的子问题才和原子问题同一形态。普通 agent 的分解器不知道库里有什么，提出的子问题常常落空；PIKE 的分解器能看到候选原子问题，提出的是\"库里能答的\"子问题，信息够了就停。文章的结论是\"PIKE 的在线部分和 agentic 思路同源，真正的差别在知识侧\"。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-09 核对一致——依据：arXiv 2501.11551v4 Table 4、6：Naive RAG w/ H-R（分层检索）HotpotQA Acc 81.60 对 Naive RAG w/ R 82.60，MuSiQue 43.40 对 44.40；ICML 2025 论文 Table 1（GPT-4，MuSiQue Acc）：Naive RAG 44.40、IRCoT 49.20、Self-Ask w/ R. 51.40、Iter-RetGen 55.60、KAR3 62.60"
+        },
+        {
+          "statement": "PIKE-RAG 还不是知识图谱——开源检索器把原子问题和分块放在两个向量集合里、靠来源分块 ID 关联，缺实体节点、类型化的边和实体消解；精确问答强、证据链清楚，按 schema 查询的问题只能靠逐步分解去凑",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "论文里叫\"多层异构图\"，代码里实际的边只有\"属于\"和\"来自\"。没有\"产品、成分、法规条款、市场\"这样的节点，配方表里的\"P3\"和法规文件里的\"P3\"是两个互不相关的字符串。\"所有含 X 的产品\"这类问题要 LLM 一步步分解去凑。这是定位而非缺陷：它解决的是\"文档如何被加工成可精确回答的知识\"。和 GraphRAG 的开放抽取一样，它没有用到本体（本体怎么做骨架见 [[enterprise-ontology]]）。对代码的描述出自文章作者读代码的结论，本轮未逐文件核对。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "PIKE-RAG 不需要专家审索引，只需要 30~50 条\"问过的问题 + 已知答案 + 出处\"；失败时能从中间产物看出哪一跳断了，三种断法各有确定的局部修法",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "同一份问答对两用：评测的黄金集，和手段② 学\"问法 ↔ 术语\"映射的样本。验证是\"跑 → 判 → 诊 → 改\"四步循环，改的是标签类别、原子问题风格、分解策略，而不是向量参数。诊断表：子问题合理却没有原子问题命中 → 手段③ 覆盖不足，按黄金集问法调生成、对相关分块重跑；命中了原子问题、取回的分块却答不了 → 手段① 切分问题，调切分规则重跑该文件；子问题用了业务说法、检索为空 → 手段② 映射缺失，把这条问答对加进映射样本重跑。传统 RAG 失败只留下一个相似度分数，只能换参数再试。这是作者按方法结构推出的做法，尚无实测记录。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "PIKE-RAG 越偏精确检索优势越大、越偏开放生成差距越小——中文 LawBench 法条背诵 GPT-4 判准确率 GraphRAG Local 16.6 对 PIKE 90.1，法律咨询 58.8 对 61.7",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "法律、法规、标签规范、SOP 这类知识库同构——条文多、术语严，问题要\"先找到条文、再套到情景\"。PIKE 强在 L1、L2，不是万能。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-09 核对一致——依据：arXiv 2501.11551v4 Table 10（Acc）：LawBench 1-1 为 16.60 / 90.12，3-8 为 58.80 / 61.72（列为 GraphRAG Local / Ours N=5）；README 写明已在 \"industrial manufacturing, mining, and pharmaceuticals\" 测试"
+        },
+        {
+          "statement": "成本量级——离线按每块 2~3 次 LLM 调用估，1 万页约 1.5~2 亿 token（mini 级模型百美元量级、GPT-4o 级千美元量级），更新只重跑变化的分块；在线迭代分解每问 3~6 次调用，只给 L2 多跳依赖问题",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "估算口径：每块 2~3k token、1 万页约 3 万块。没有社区摘要那种层层聚合，比 GraphRAG 建索引便宜得多。文章自述\"是估算方法和量级，不是报价\"，未按当前价格核实。ROI 按\"哪一类问题答错代价高\"算：这类问题的数量 × 每次答对省下的人工核查或避免的合规风险，减去离线 token、在线增量和工程工时。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "microsoft/PIKE-RAG 仓库已归档、只读，最后一次推送在 2025-09-10——引用它的代码作参考实现可以，不要指望上游继续演进",
+          "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
+          "first_seen": "2026-12-09",
+          "last_updated": "2026-12-09",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "与 GraphRAG 开源库\"进入维护模式\"同一处境（见 [[graphrag]]）：两条方法线的开源代码都不再长新能力，可留下来的是方法本身和写进自己索引的字段。文章建议\"产物写成 AI Search 字段、投入不绑定 PIKE 运行时\"，在仓库归档后更显必要。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-09 核对——依据：GitHub API `repos/microsoft/PIKE-RAG` 返回 archived: true、pushed_at 2025-09-10T09:10:28Z；仓库页显示只读。文章本身没有写这一点，是本次提取核对时发现的"
+        }
+      ]
+    },
+    {
       "id": "prefix-caching",
       "type": "concept",
       "title": "前缀缓存（Prefix Caching）",
@@ -11328,7 +11610,7 @@
       "id": "rag-architecture-comparison",
       "type": "concept",
       "title": "RAG Architecture Comparison",
-      "summary": "个人级 RAG（qmd）与企业级 RAG（Foundry IQ + Fabric IQ）在架构上有本质差异。qmd 使用 BM25 + vector + HyDE 三重混合检索实现\"个人文件最佳搜索\"；Foundry IQ 提供 LLM 驱动的查询分解和多源并行检索。Fabric IQ 定义数据含义（ontology + graph），Foundry IQ 检索与合成答案，两者构成互补的语义基础 + agentic 检索架构。",
+      "summary": "RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追溯的外部存储里，回答时按需取用，代价是答案质量的上限变成了检索质量。基础 RAG 隐含三个前提——答案在一两段里、问题和正文长得像、Top-K 拼起来就能答，常见架构都是在它上面加一个部件来补其中一个前提。按知识加工 / 索引 / 查询 / 生成四个环节看，[[agentic-rag]] 只改查询，[[graphrag]] 与 [[pike-rag]] 都重做知识加工但写进去的不同，三者是叠加而不是替代；落地方法见 [[rag-staged-rollout]]。\n\n个人级 RAG（qmd）与企业级 RAG（Foundry IQ + Fabric IQ）在架构上有本质差异。qmd 使用 BM25 + vector + HyDE 三重混合检索实现\"个人文件最佳搜索\"；Foundry IQ 提供 LLM 驱动的查询分解和多源并行检索。Fabric IQ 定义数据含义（ontology + graph），Foundry IQ 检索与合成答案，两者构成互补的语义基础 + agentic 检索架构。",
       "tags": [
         "wiki",
         "concept",
@@ -11340,7 +11622,7 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
+      "claims_count": 12,
       "avg_confidence": 0.64,
       "claims": [
         {
@@ -11418,6 +11700,61 @@
           "status": "active",
           "evidence": "按 2026-05 读论文时的对照：LLM 查询规划（问题拆解）和多子查询并行检索是 Agentic Retrieval 原生内置的；Find / Open 这种文档内动态定位与翻页要用 Function Calling 加 Blob 读取自己做（产品返回的是段落）；Summarize 只有对话历史摘要，没有任务中途压缩；\"最多 15 轮\"的有界循环要靠外部编排（Copilot agent 或 Semantic Kernel）。论文与产品可以看作同一方向的研究与产品两条线，产品先落地了召回侧。这是产品功能对照，Agentic Retrieval 之后的版本可能已补上部分能力，引用前要按官方文档复核。",
           "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "三点合起来：把知识从模型参数里拿出来，放到可检索、可更新、可追溯的外部存储里，回答时按需取用。检索不到、检索错了、检索到却缺上下文，模型再强也答不对，后面所有架构都是在抬高这个上限。",
+          "evidence_type": "理论（长效）",
+          "review": ""
+        },
+        {
+          "statement": "RAG、微调、长上下文分工不同——RAG 注入事实（可追溯、改文档即生效），微调改行为（风格、格式、术语用法、做题套路），长上下文适合文档少、一次性的任务；三者常叠加",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "事实会变、要能追溯，所以企业知识问答的主干是 RAG，微调在 RAG 之上调\"怎么说\"。上万页的知识库不可能每次都塞进上下文；长上下文里的内容可追溯程度居中——在上下文里但难定位。",
+          "evidence_type": "理论（长效）",
+          "review": ""
+        },
+        {
+          "statement": "基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "\"过去两年所有质量事件报告里反复出现的根因\"这类问题，答案在对全部报告的归纳里，Top-K 只会落在几份报告上——不是 embedding 不够好或 K 不够大，而是检索的单位不对。向量编码的是\"像不像\"，不是\"是不是同一个东西\"，型号、编号、条款号这类查询关键词检索一次命中、向量经常漏。七种常见架构（Retrieve-and-rerank、Hybrid、Multimodal、Graph、Agentic Router、Agentic Multi-Agent）都能对回到其中一个前提。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "七种常见架构都是\"基础 RAG 加一个部件\"；重排不改索引、性价比最高，Hybrid（向量 + BM25 + RRF，再加语义排序）是基线调优里收益最稳的一步",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "重排：先取 50 条，再用交叉编码器把问题和每个候选段一起打分，Azure AI Search 的语义排序器就是这一层，对已有索引直接打开。Hybrid 是 AI Search 默认推荐的组合，\"在我做过的基线调优里，这是收益最稳的一步\"——作者实测经验，未给数字。Multimodal 两条路里，先用视觉模型把图表转成结构化文本再走文本 RAG 在企业里更常见、更可控。作者判断企业知识库大部分问题在 L1，Hybrid + 重排就能解决；剩下一小部分需要图、分解或知识侧加工，却往往最有价值。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由",
+          "source": "RAG系列02：三种方案各改了哪一环",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "四种方案对照：基础 RAG 写等长切块 + 向量，擅长 L1、答案短；Agentic RAG（AI Search）写切块 + 混合索引，擅长 L1 + 多条件 L2；GraphRAG 写实体、关系、社区层级与报告，擅长整体总结与实体关联，答案长而综述式，更新要重算受影响社区；PIKE-RAG 写结构化分块、标签、原子问题，擅长多跳精确答案与术语专业，按分块局部重跑。推荐组合：离线用 PIKE 的手段生产出处路径、术语标签、原子问题字段写进现有 AI Search 索引，托管 agentic retrieval 不用改就能命中；在线事实型与多条件问题走 agentic retrieval，多跳依赖走 PIKE 迭代分解，全局型路由给 GraphRAG。共同的未决问题：GraphRAG 与 PIKE-RAG 写进知识库的东西都是 LLM 生成、没人担保，见 [[enterprise-ontology]] 里\"让错有定义\"一条。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -15881,6 +16218,58 @@
       ]
     },
     {
+      "id": "rag-staged-rollout",
+      "type": "method",
+      "title": "RAG Staged Rollout",
+      "summary": "没有\"最好的 RAG\"，只有\"对这类问题最合适、代价可以接受\"的 RAG。这个方法把 RAG 选型从\"挑一种架构\"改成\"按失效加部件\"：先给问题分级、数清各类占比，建一份 30~50 条的黄金集并在动手前定好上线标准；之后从 Hybrid + 重排的基线出发，每加一个部件（查询侧路由与子查询、知识侧字段、结构侧 GraphRAG）都在同一份黄金集上做 A/B，只看路由过去的那类问题，并事先写明\"满足什么条件就不再往下走\"。\n\n它的前提判断是\"路由比替换划算\"：新方案在企业里应该是多一条分支、多几个字段，而不是推倒重来。每一步的产出（问题分级、黄金集、索引字段）都留给下一步，即使停下来也不浪费。RAG 系列 01 给出整条路线，03、04 分别给 GraphRAG 与 PIKE-RAG 各写了一版三步落地。",
+      "tags": [
+        "wiki",
+        "method",
+        "rag",
+        "evaluation"
+      ],
+      "category": "",
+      "method_type": "pipeline",
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.58,
+      "claims": [
+        {
+          "statement": "路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "同一组真实问题分别用三套方案作答、LLM 打分；混评时 GraphRAG 的上下文得分和对标准答案的得分都没高于基线，因为问题集大多是精确事实型。公开基准指向同一结论：PIKE-RAG 论文里 GraphRAG Local 的 EM 是 0 / 0 / 0.6，准确率却不低（见 [[graphrag]]）。单一客户案例，具体数字未在文章中给出。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "每加一个部件就在同一份黄金集上做一次 A/B，只看对应的那类问题——加 Hybrid 看字面精确项的召回，加重排看 Top-5 命中，加路由、图或知识侧加工只看路由过去的那类问题",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "黄金集不需要专家专门写，30~50 条\"问过、知道答案、知道出处\"的真实问题就够起步。上线标准要在动手之前定好。与 [[ontology-coverage-testing]] 同一个思路：只看平均分会掩盖没走到的那类问题。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "每一步都事先写明停下的条件，产出（问题分级、黄金集、索引字段）留给下一步——停在任何一步都不浪费，知识侧字段写进现有索引，不绑定某个方案的运行时",
+          "source": "RAG系列01：基础RAG的三个前提",
+          "first_seen": "2026-12-08",
+          "last_updated": "2026-12-09",
+          "confidence": 0.55,
+          "status": "active",
+          "evidence": "三篇各给了一版三或四步的路径，每步都带停止条件和工期（GraphRAG：数清问题 1~2 周、小语料试建 2~3 周、作为路由分支接入 3~4 周；PIKE-RAG：选题 + 黄金集 1~2 周、知识加工写进 AI Search 2~3 周、多跳试点 3~4 周）。工期是作者经验估计。GraphRAG 与 PIKE-RAG 的开源库都已不再演进（见 [[graphrag]]、[[pike-rag]]），\"字段留在自己的索引里\"这一条因此更重要。",
+          "evidence_type": "理论",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "regulation-first-design",
       "type": "method",
       "title": "Regulation-First Design",
@@ -18494,6 +18883,30 @@
       "description": "SKILL.md standard 可能扩展 Skill Hub 生态"
     },
     {
+      "source": "agentic-rag",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "RAG 架构里只改查询环的一支，与 GraphRAG、PIKE-RAG 叠加"
+    },
+    {
+      "source": "agentic-rag",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "改查询 vs 改知识：GraphRAG 从第 ① 环重做，Agentic RAG 不碰知识"
+    },
+    {
+      "source": "agentic-rag",
+      "target": "agent-platform",
+      "relation_type": "uses",
+      "description": "Multi-Agent 结构里 Agent 以谁的身份访问业务系统、怎么观测，归平台层治理"
+    },
+    {
+      "source": "agentic-rag",
+      "target": "rag-staged-rollout",
+      "relation_type": "part-of",
+      "description": "演进路线第 2 步：多知识库路由、子查询并行；多条件问题占比低就不上"
+    },
+    {
       "source": "ai-gateway",
       "target": "workload-identity",
       "relation_type": "uses",
@@ -19682,6 +20095,12 @@
       "description": "有栏目没内容 vs 有内容没栏目；关系实例的\"从文档抽取\"一类"
     },
     {
+      "source": "enterprise-ontology",
+      "target": "pike-rag",
+      "relation_type": "contrasts",
+      "description": "本体给实体节点、类型化的边和实体消解，PIKE 给往栏目里填的内容——\"本体做骨架、PIKE 供血\""
+    },
+    {
       "source": "entra-agent-id",
       "target": "agent-platform",
       "relation_type": "part-of",
@@ -20061,9 +20480,27 @@
     },
     {
       "source": "graphrag",
+      "target": "pike-rag",
+      "relation_type": "contrasts",
+      "description": "都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写\"知识怎么被找到\"、答案短而确定"
+    },
+    {
+      "source": "graphrag",
+      "target": "agentic-rag",
+      "relation_type": "contrasts",
+      "description": "改知识 vs 改查询；作者推荐把 GraphRAG 作为 Agentic RAG 之下处理全局型问题的工具"
+    },
+    {
+      "source": "graphrag",
       "target": "ontology-coverage-testing",
       "relation_type": "uses",
       "description": "四组对比按关系路径统计覆盖，免得平均分好看只是因为题目没走到难的分支"
+    },
+    {
+      "source": "graphrag",
+      "target": "rag-staged-rollout",
+      "relation_type": "part-of",
+      "description": "演进路线第 4 步（结构侧）：小语料试建、只对全局型问题调用"
     },
     {
       "source": "harness-engineering",
@@ -20906,6 +21343,36 @@
       "description": "Spatial Memory 的\"数据库式消费\"与 PKC\"编译一次持续查询\"是同一原则在空间域与知识域的两个实例"
     },
     {
+      "source": "pike-rag",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "RAG 架构里重做知识加工、为多跳精确答案设计的一支"
+    },
+    {
+      "source": "pike-rag",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "都重做第 ① 环：PIKE 写\"知识怎么被找到\"、答案短而确定；GraphRAG 写整体结构、答案是综述式"
+    },
+    {
+      "source": "pike-rag",
+      "target": "agentic-rag",
+      "relation_type": "extends",
+      "description": "在线分解与 agentic 多跳同源，增量在分解对着原子问题库提"
+    },
+    {
+      "source": "pike-rag",
+      "target": "enterprise-ontology",
+      "relation_type": "contrasts",
+      "description": "有链接的文本，还不是知识图谱；本体补实体节点、类型化的边和实体消解"
+    },
+    {
+      "source": "pike-rag",
+      "target": "rag-staged-rollout",
+      "relation_type": "part-of",
+      "description": "演进路线第 3 步（知识侧）：切分、标签、原子问题作为字段写进现有索引，黄金集 A/B 不达门槛就停"
+    },
+    {
       "source": "prefix-caching",
       "target": "llm-serving",
       "relation_type": "part-of",
@@ -20993,13 +21460,31 @@
       "source": "rag-architecture-comparison",
       "target": "graphrag",
       "relation_type": "part-of",
-      "description": "子项：在图上检索的一支（GraphRAG、LazyGraphRAG、PIKE-RAG），与向量 RAG、AgenticRAG 并列"
+      "description": "子项：在图上检索的一支（GraphRAG、LazyGraphRAG），为全局型、关联型问题设计"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "agentic-rag",
+      "relation_type": "part-of",
+      "description": "子项：只改查询环的一支（Router / Multi-Agent / 托管 agentic retrieval）"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "pike-rag",
+      "relation_type": "part-of",
+      "description": "子项：重做知识加工、为多跳精确答案设计的一支"
     },
     {
       "source": "rag-architecture-comparison",
       "target": "fabric-iq",
       "relation_type": "part-of",
       "description": "子项：企业 RAG 架构里\"定义数据含义\"的那一层"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "rag-staged-rollout",
+      "relation_type": "part-of",
+      "description": "子项：问题分级、黄金集、按失效加部件、每步写明停下的条件"
     },
     {
       "source": "react-paradigm",
@@ -22226,6 +22711,12 @@
       "description": "同为\"先定测试方案再比方案\"：视频模型按自己的素材定题，本体按关系路径定题"
     },
     {
+      "source": "ontology-coverage-testing",
+      "target": "rag-staged-rollout",
+      "relation_type": "contrasts",
+      "description": "同为\"按类型统计、不看平均分\"：本体按关系路径统计覆盖，RAG 按问题类型 A/B"
+    },
+    {
       "source": "openclaw-five-stage-gateway",
       "target": "openclaw-agent-gateway",
       "relation_type": "implements",
@@ -22380,6 +22871,24 @@
       "target": "reward-design-three-inputs",
       "relation_type": "extends",
       "description": "L2 的 reward 怎么设计：三份输入与两本账分家"
+    },
+    {
+      "source": "rag-staged-rollout",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "RAG 选型落地的演进方法：七种架构都是基础 RAG 加一个部件，按失效决定先加哪个"
+    },
+    {
+      "source": "rag-staged-rollout",
+      "target": "llm-as-a-judge",
+      "relation_type": "uses",
+      "description": "答案层判定与全局型问题的两两比较都靠 LLM 裁判；判官本身的错误率要用人工小样本校准"
+    },
+    {
+      "source": "rag-staged-rollout",
+      "target": "ontology-coverage-testing",
+      "relation_type": "contrasts",
+      "description": "同为\"按类型统计、不看平均分\"：RAG 按问题类型 A/B，本体按关系路径统计覆盖"
     },
     {
       "source": "regulation-first-design",
@@ -23143,6 +23652,8 @@
       "members": [
         "azure-copilot-ecosystem",
         "rag-architecture-comparison",
+        "agentic-rag",
+        "pike-rag",
         "graphrag",
         "entra-agent-id",
         "global-secure-access",
