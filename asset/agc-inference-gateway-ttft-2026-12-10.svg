@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+<rect width="1000" height="560" fill="#fcfcfb"/>
+<text x="40" y="48" font-size="20" font-weight="600" fill="#1f1f1d">首 token 时间（TTFT）：中位数几乎一样，差距在尾部</text>
+<text x="40" y="76" font-size="14" fill="#5f5e58">Qwen2.5-3B-Instruct · 3 × A10 GPU · 5/10/15 req/s 各 30 秒 · 两种路由各 900 个请求</text>
+<rect x="520" y="93" width="14" height="14" rx="3" fill="#2a78d6"/>
+<text x="540" y="105" font-size="14" fill="#3b3a36">Inference Gateway（EPP 路由）</text>
+<rect x="750" y="93" width="14" height="14" rx="3" fill="#eb6834"/>
+<text x="770" y="105" font-size="14" fill="#3b3a36">Kubernetes Service（轮询）</text>
+<line x1="100" y1="450.0" x2="960" y2="450.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="88" y="455.0" font-size="13" fill="#6f6e68" text-anchor="end">0</text>
+<line x1="100" y1="358.6" x2="960" y2="358.6" stroke="#e6e5e0" stroke-width="1"/>
+<text x="88" y="363.6" font-size="13" fill="#6f6e68" text-anchor="end">100</text>
+<line x1="100" y1="267.1" x2="960" y2="267.1" stroke="#e6e5e0" stroke-width="1"/>
+<text x="88" y="272.1" font-size="13" fill="#6f6e68" text-anchor="end">200</text>
+<line x1="100" y1="175.7" x2="960" y2="175.7" stroke="#e6e5e0" stroke-width="1"/>
+<text x="88" y="180.7" font-size="13" fill="#6f6e68" text-anchor="end">300</text>
+<text x="40" y="290" font-size="13" fill="#6f6e68" transform="rotate(-90 40 290)" text-anchor="middle">毫秒（ms）</text>
+<path d="M135.0,450 L135.0,386.5 Q135.0,382.5 139.0,382.5 L181.0,382.5 Q185.0,382.5 185.0,386.5 L185.0,450 Z" fill="#2a78d6"/>
+<path d="M187.0,450 L187.0,367.9 Q187.0,363.9 191.0,363.9 L233.0,363.9 Q237.0,363.9 237.0,367.9 L237.0,450 Z" fill="#eb6834"/>
+<text x="160.0" y="374.5" font-size="13" fill="#3b3a36" text-anchor="middle">73.8</text>
+<text x="212.0" y="355.9" font-size="13" fill="#3b3a36" text-anchor="middle">94.2</text>
+<text x="186.0" y="476" font-size="15" fill="#1f1f1d" text-anchor="middle" font-weight="600">mean</text>
+<text x="186.0" y="500" font-size="14" fill="#5f5e58" text-anchor="middle">−22%</text>
+<path d="M307.0,450 L307.0,390.1 Q307.0,386.1 311.0,386.1 L353.0,386.1 Q357.0,386.1 357.0,390.1 L357.0,450 Z" fill="#2a78d6"/>
+<path d="M359.0,450 L359.0,387.3 Q359.0,383.3 363.0,383.3 L405.0,383.3 Q409.0,383.3 409.0,387.3 L409.0,450 Z" fill="#eb6834"/>
+<text x="332.0" y="378.1" font-size="13" fill="#3b3a36" text-anchor="middle">69.9</text>
+<text x="384.0" y="375.3" font-size="13" fill="#3b3a36" text-anchor="middle">73.0</text>
+<text x="358.0" y="476" font-size="15" fill="#1f1f1d" text-anchor="middle" font-weight="600">p50</text>
+<text x="358.0" y="500" font-size="14" fill="#5f5e58" text-anchor="middle">−4%</text>
+<path d="M479.0,450 L479.0,375.9 Q479.0,371.9 483.0,371.9 L525.0,371.9 Q529.0,371.9 529.0,375.9 L529.0,450 Z" fill="#2a78d6"/>
+<path d="M531.0,450 L531.0,304.4 Q531.0,300.4 535.0,300.4 L577.0,300.4 Q581.0,300.4 581.0,304.4 L581.0,450 Z" fill="#eb6834"/>
+<text x="504.0" y="363.9" font-size="13" fill="#3b3a36" text-anchor="middle">85.4</text>
+<text x="556.0" y="292.4" font-size="13" fill="#3b3a36" text-anchor="middle">163.6</text>
+<text x="530.0" y="476" font-size="15" fill="#1f1f1d" text-anchor="middle" font-weight="600">p90</text>
+<text x="530.0" y="500" font-size="14" fill="#5f5e58" text-anchor="middle">−48%</text>
+<path d="M651.0,450 L651.0,367.3 Q651.0,363.3 655.0,363.3 L697.0,363.3 Q701.0,363.3 701.0,367.3 L701.0,450 Z" fill="#2a78d6"/>
+<path d="M703.0,450 L703.0,265.7 Q703.0,261.7 707.0,261.7 L749.0,261.7 Q753.0,261.7 753.0,265.7 L753.0,450 Z" fill="#eb6834"/>
+<text x="676.0" y="355.3" font-size="13" fill="#3b3a36" text-anchor="middle">94.8</text>
+<text x="728.0" y="253.7" font-size="13" fill="#3b3a36" text-anchor="middle">205.9</text>
+<text x="702.0" y="476" font-size="15" fill="#1f1f1d" text-anchor="middle" font-weight="600">p95</text>
+<text x="702.0" y="500" font-size="14" fill="#5f5e58" text-anchor="middle">−54%</text>
+<path d="M823.0,450 L823.0,281.5 Q823.0,277.5 827.0,277.5 L869.0,277.5 Q873.0,277.5 873.0,281.5 L873.0,450 Z" fill="#2a78d6"/>
+<path d="M875.0,450 L875.0,157.6 Q875.0,153.6 879.0,153.6 L921.0,153.6 Q925.0,153.6 925.0,157.6 L925.0,450 Z" fill="#eb6834"/>
+<text x="848.0" y="269.5" font-size="13" fill="#3b3a36" text-anchor="middle">188.7</text>
+<text x="900.0" y="145.6" font-size="13" fill="#3b3a36" text-anchor="middle">324.2</text>
+<text x="874.0" y="476" font-size="15" fill="#1f1f1d" text-anchor="middle" font-weight="600">p99</text>
+<text x="874.0" y="500" font-size="14" fill="#5f5e58" text-anchor="middle">−42%</text>
+<line x1="100" y1="450" x2="960" y2="450" stroke="#9a998f" stroke-width="1"/>
+<text x="40" y="538" font-size="13" fill="#6f6e68">百分比为 Inference Gateway 相对 Service 的变化。吞吐两者持平（+0.3%），失败数相同（各 4 个，均为输入超过 4096 token）。</text>
+</svg>
