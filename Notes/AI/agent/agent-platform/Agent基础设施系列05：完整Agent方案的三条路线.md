@@ -217,6 +217,7 @@ blueprint 上的联合凭据大致长这样（字段含义与普通应用注册�
 - [Agent 基础设施系列 04：Framework 层与三层串联](../agent-framework/Agent基础设施系列04：Framework层与三层串联.md)——三层之间的接口
 - [agentgateway 的定位与扩展机制](../agent-gateway/agentgateway的定位与扩展机制.md)——开源网关这一层
 - [Entra Agent ID 的双层身份模型](../../../../Azure/Foundary-Agent/Entra-Agent-ID的双层身份模型.md)——blueprint 与 agent identity
+- [AGC 推理网关：托管边界与实测](../../../../Azure/Azure-Kubernetes-Service/AGC推理网关：托管边界与实测.md)——AGC 推理网关的托管边界、限制与 benchmark
 
 ## 参考资料
 

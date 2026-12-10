@@ -385,6 +385,7 @@
 - [AKS Agent Runtime 系列 12：常驻实例与会话调度](Azure/Azure-Kubernetes-Service/AKS-Agent-Runtime系列12：常驻实例与会话调度.md)
 - [AKS Agent Runtime 系列 13：Runtime 管控台与 LiteLLM 的分工](Azure/Azure-Kubernetes-Service/AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工.md)
 - [AKS Agent Runtime 系列 14：让 PoC 能交给别人部署](Azure/Azure-Kubernetes-Service/AKS-Agent-Runtime系列14：让PoC能交给别人部署.md)
+- [AGC 推理网关：托管边界与实测](Azure/Azure-Kubernetes-Service/AGC推理网关：托管边界与实测.md)
 
 #### Azure/Copilot-Managed-Runtime
 
