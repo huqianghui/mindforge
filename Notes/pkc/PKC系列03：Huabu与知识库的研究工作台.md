@@ -139,6 +139,7 @@ wiki 积累的是验证过的 Claim，衡量的是知识库对不对。它衡量
 - [Obsidian 里的三种知识图谱](../graph/Obsidian里的三种知识图谱.md)——显示器、数据生成器和自建图谱的区别
 - [Canvas 实践：从数字人到知识图谱](../tool/picture/Canvas实践：从数字人到知识图谱.md)——Obsidian Canvas 的空间化整理
 - [AGC 推理网关：托管边界与实测](../../Azure/Azure-Kubernetes-Service/AGC推理网关：托管边界与实测.md)——本文试验用到的那个开放问题
+- [与 AI 相处之道三：AI 时代的健脑房](../AI/AI-coporation/与AI相处之道三：AI时代的健脑房.md)——判断账本放进更大的能力训练里
 - [LLM Wiki](../../wiki/concepts/llm-wiki.md)
 - [从线性对话到二维协作，Huabu 探索 Agent 时代的"新桌面"](https://www.microsoft.com/en-us/research/articles/huabu?lang=zh-cn)
 - [Huabu User Handbook](https://microsoft.github.io/Huabu/docs/)

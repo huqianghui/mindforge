@@ -12,6 +12,7 @@
 
 - [与 AI 相处之道：从工具到认知伙伴](Notes/AI/AI-coporation/与AI相处之道：从工具到认知伙伴.md)
 - [与 AI 相处之道二：内容工程师](Notes/AI/AI-coporation/与AI相处之道二：内容工程师.md)
+- [与 AI 相处之道三：AI 时代的健脑房](Notes/AI/AI-coporation/与AI相处之道三：AI时代的健脑房.md)
 - [构建 AI Native CSU Team](Notes/AI/AI-coporation/构建AI-Native-CSU-Team.md)
 - [FDE 职业进化论](Notes/AI/AI-coporation/FDE职业进化论.md)
 
