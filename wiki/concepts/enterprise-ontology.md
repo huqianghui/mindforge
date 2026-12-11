@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Ontology"
 created: "2026-04-13"
-updated: "2026-12-09"
+updated: "2026-12-11"
 tags:
   - wiki
   - concept
@@ -260,6 +260,18 @@ related:
 - **证据类型**：理论（长效）
 
 > OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成"划定了一个解空间"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是"Ontology Web Language"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；"借《小熊维尼》里把名字拼成 WOL 的猫头鹰"在原始邮件里没有，是后来附会的。
+
+### Claim: OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译"Web 本体语言"，不译"本体描述语言"
+
+- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
+- **首次出现**：2026-12-11
+- **最近更新**：2026-12-11
+- **置信度**：0.9
+- **状态**：active
+- **证据类型**：理论（长效）
+- **复核**：2026-12-11 确认——依据：W3C OWL Overview 第 1 节 https://www.w3.org/TR/owl-features/ ："OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology."；经 W3C Translations 发布的中文译本均作"OWL Web 本体语言"（如 https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm ）
+
+> 用 OWL 把术语的含义和关系表示出来，表示出来的那份东西才叫本体：OWL 与本体的关系，相当于 SQL DDL 与它建出来的 schema、Java 与用它写的程序。"本体描述语言"把语言说成在描述一个已存在的本体，层次弄反了；而且"描述"在语义网里已有固定所指——RDF 是资源描述框架（Resource Description Framework），OWL 的形式基础是描述逻辑（Description Logic），再叫"描述语言"会让一个词在三个层次各指一物。英文名本身也不含 Description：正式名称是 Web Ontology Language，缩写 OWL 来自 Finin 的提议（见上一条），不是从用途逐词推出来的。同理，DTDL 是 Digital Twins Definition Language，也是"定义语言"。
 
 ### Claim: OWL 2 QL 为保证"一定能改写成 SQL"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译
 
