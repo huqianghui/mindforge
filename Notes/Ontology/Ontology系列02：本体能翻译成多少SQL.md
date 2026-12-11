@@ -20,11 +20,15 @@ tags:
 
 ## 规范早就划好了边界
 
-这个问题，W3C 在 OWL 2 的规范里其实已经回答过了。OWL 是语义网描述本体的标准语言，它专门定义了一个子集叫 **OWL 2 QL**，设计目标就是让存在关系数据库里的数据"can be queried through an ontology via a simple rewriting mechanism, i.e., by rewriting the query into an SQL query"，而且不用改动数据。
+这个问题，W3C 在 OWL 2 的规范里其实已经回答过了。OWL 是语义网里用来写本体的标准语言，它专门定义了一个子集叫 **OWL 2 QL**，设计目标就是让存在关系数据库里的数据"can be queried through an ontology via a simple rewriting mechanism, i.e., by rewriting the query into an SQL query"，而且不用改动数据。
 
 OWL（Web Ontology Language）是 W3C 的推荐标准，基础是描述逻辑。一份 OWL 本体由一组公理组成：有哪些类、类之间谁是谁的子类、有哪些关系、关系两端必须是什么类、某个关系最多几个值。它的语义是模型论的：本体本身不是一张数据清单，而是一组约束，**所有满足这组约束的"世界"都算它的模型**，推理机推出的结论，是在每个模型里都成立的那些事。从这个意义上说，把它理解成"划定了一个解空间"是对的。另外它默认开放世界：没写的事情算"未知"，不算"不成立"，这一点和数据库"查不到就是没有"正好相反。
 
 缩写是 OWL 而不是 WOL，有据可查。2001 年底工作组内部本来已经大体定了叫 WOL，也有人在用 SWOL。Tim Finin 在邮件列表里提议换成 OWL，信里写的全称是"Ontology Web Language"，按这个词序缩写正好是 OWL。他列了四条理由：只有一种读法，好听；好做 logo；猫头鹰象征智慧；还有一段背景故事：MIT 的 Bill Martin 在 1970 年代做过一个知识表示项目也叫 OWL（One World Language），想用一套概念体系表达几乎任何自然语言的意思，可以说是最早想给计算机一门表达意义的通用语言的尝试。常听到的"借《小熊维尼》里那只把自己名字拼成 WOL 的猫头鹰"，原始邮件里没有提，是后来附会的。记起来也简单：猫头鹰代表智慧，本体是让机器"懂"知识。
+
+名字里没有 Description，中文也就不该译成"本体描述语言"。这不只是字面问题，牵涉到语言和本体是什么关系。W3C 的 OWL 概述开头说得很清楚："OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology." 用 OWL 把术语的含义和术语之间的关系表示出来，**表示出来的这份东西才叫本体**。所以 OWL 是用来定义、表达本体的语言，本体是用它写出来的产物，就像 SQL 的 DDL 和它建出来的数据库 schema、Java 和用它写的程序。本体本身已经是对一个领域的描述，再把 OWL 叫作"描述本体的语言"，像是在描述一个已经存在的本体，把语言和产物的层次弄反了。
+
+"描述"这个词在语义网技术栈里也早有固定所指：RDF 是 Resource Description Framework，资源描述框架；OWL 的形式基础是描述逻辑（Description Logic）。OWL 再译成"描述语言"，同一个词就在三个层次上各指一样东西，读的人很难分清。W3C 收录的几份中文译本用的都是"OWL Web 本体语言"，和正式名称 Web Ontology Language 对得上，我在这个系列里也统一这么叫。
 
 为了保证"一定能改写成 SQL"，这个子集**主动去掉了几样能力**：
 
@@ -92,6 +96,7 @@ OWL（Web Ontology Language）是 W3C 的推荐标准，基础是描述逻辑。
 ## 参考
 
 - [OWL 2 Web Ontology Language Profiles (Second Edition)](https://www.w3.org/TR/owl2-profiles/)（W3C，第 3 节 OWL 2 QL）
+- [OWL Web Ontology Language Overview](https://www.w3.org/TR/owl-features/)（W3C，2004，第 1 节）、[OWL2 Web本体语言文档概述 中译文](https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm)（深圳大学图书馆 NKOS 研究室，经 W3C Translations 发布）
 - [Re: NAME: SWOL versus WOL](https://lists.w3.org/Archives/Public/www-webont-wg/2001Dec/0169.html)（Tim Finin，W3C WebOnt 工作组邮件列表，2001-12-27）、[Data Analysis Expressions](https://en.wikipedia.org/wiki/Data_Analysis_Expressions)（Wikipedia）
 - [What is ontology (preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)、[Define business rules](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules)、[Use the ontology agent](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)（Microsoft Fabric 文档）
 - [Object backend overview](https://www.palantir.com/docs/foundry/object-backend/overview)、[Create a link type](https://www.palantir.com/docs/foundry/object-link-types/create-link-type)（Palantir Foundry 文档）

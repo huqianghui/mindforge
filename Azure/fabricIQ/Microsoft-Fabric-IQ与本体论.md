@@ -396,7 +396,7 @@ Azure Digital Twins 使用 DTDL 定义数字孪生模型：
 - **Interface**：实体类型
 - **Property/Telemetry/Command**：属性和行为
 - **Relationship**：实体间关系
-- 基于 JSON-LD，这是一种本体描述语言
+- 基于 JSON-LD，是用来定义孪生模型的建模语言（名字里就是 Definition Language，不宜译成"本体描述语言"）
 
 ### 产品线 Ontology 理念演进图
 
@@ -407,7 +407,7 @@ Dataverse (2019)    → 实体建模 + 业务规则 + 运行时
   ↓
 Microsoft Graph     → 固定本体的知识图谱
   ↓
-Azure Digital Twins → DTDL 本体描述语言
+Azure Digital Twins → DTDL 模型定义语言
   ↓
 Fabric IQ (2025)    → 正式命名 Ontology，企业级自定义本体 + 图 + AI Agent
 ```
