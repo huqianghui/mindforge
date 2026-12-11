@@ -9,6 +9,7 @@ tags: [obsidian, oh-my-claudecode, llm-wiki, knowledge-management, personal-know
 > **PKC 系列文章**
 > 1. **本文：从日记到知识库**（痛点分析与初步方案）
 > 2. [PKC 系列 02：个人知识编译器进化](PKC系列02：个人知识编译器进化.md)（系统演进与实践）
+> 3. [PKC 系列 03：Huabu 与知识库的研究工作台](PKC系列03：Huabu与知识库的研究工作台.md)（从发现差距到拿到证据）
 
 每天写日记、记笔记、读论文，Obsidian vault 里的 `.md` 文件越堆越多。但当你想找"上个月关于 RAG 延迟优化的那个发现"时，要么靠记忆翻日记，要么全局搜索碰运气。知识在增长，但**知识的可用性**却在衰减。
 

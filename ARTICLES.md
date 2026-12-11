@@ -341,6 +341,7 @@
 
 - [PKC 系列 01：从日记到知识库](Notes/pkc/PKC系列01：从日记到知识库.md)
 - [PKC 系列 02：个人知识编译器进化](Notes/pkc/PKC系列02：个人知识编译器进化.md)
+- [PKC 系列 03：Huabu 与知识库的研究工作台](Notes/pkc/PKC系列03：Huabu与知识库的研究工作台.md)
 
 ### Notes/Ontology
 
