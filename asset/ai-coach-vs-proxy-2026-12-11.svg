@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a8f80"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2612f"/></marker>
+    <style>
+      .flowR { stroke-dasharray: 8 6; animation: dash 1.6s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#faf6ee"/>
+  <text x="600" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#3b342c">同一个任务，能力长在谁身上</text>
+  <text x="600" y="78" text-anchor="middle" font-size="15" fill="#7a7064">举重的是谁，肌肉就长在谁身上</text>
+
+  <!-- left panel -->
+  <rect x="40" y="104" width="540" height="520" rx="18" fill="#f1ede5" stroke="#cfc6b8" stroke-width="2"/>
+  <text x="70" y="146" font-size="22" font-weight="700" fill="#5e564c">代练：AI 替我举</text>
+
+  <g font-size="16" fill="#4a433b">
+    <rect x="70" y="172" width="480" height="58" rx="10" fill="#ffffff" stroke="#d8d0c3"/>
+    <text x="90" y="207">① 任务进来，直接交给 Agent</text>
+    <rect x="70" y="256" width="480" height="84" rx="10" fill="#e6e0d6" stroke="#cfc6b8"/>
+    <text x="90" y="290">② Agent 提方案、写代码、定位故障、</text>
+    <text x="114" y="318">解释原因、选取舍——全部包办</text>
+    <rect x="70" y="366" width="480" height="58" rx="10" fill="#ffffff" stroke="#d8d0c3"/>
+    <text x="90" y="401">③ 我看一眼结果，验收通过</text>
+  </g>
+  <line x1="310" y1="230" x2="310" y2="252" stroke="#9a8f80" stroke-width="2.5" marker-end="url(#arL)"/>
+  <line x1="310" y1="340" x2="310" y2="362" stroke="#9a8f80" stroke-width="2.5" marker-end="url(#arL)"/>
+
+  <g font-size="16">
+    <text x="70" y="474" fill="#5e564c" font-weight="700">这一轮的结果</text>
+    <text x="70" y="506" fill="#4a433b">交付：快</text>
+    <text x="70" y="536" fill="#4a433b">我做的判断：0 次</text>
+    <text x="70" y="566" fill="#4a433b">下次遇到相近问题：还是得交给 Agent</text>
+    <text x="70" y="598" fill="#8a7f72" font-size="15">练判断的机会，跟着活一起交了出去</text>
+  </g>
+
+  <!-- right panel -->
+  <rect x="620" y="104" width="540" height="520" rx="18" fill="#fdf0e4" stroke="#e2a57c" stroke-width="2"/>
+  <text x="650" y="146" font-size="22" font-weight="700" fill="#a94f22">教练：我自己举，AI 在旁边带</text>
+
+  <g font-size="16" fill="#4a3528">
+    <rect x="650" y="172" width="480" height="58" rx="10" fill="#ffffff" stroke="#e8c2a4"/>
+    <text x="670" y="207">① 看 AI 方案之前，我先写初判和几成把握</text>
+    <rect x="650" y="256" width="480" height="58" rx="10" fill="#ffffff" stroke="#e8c2a4"/>
+    <text x="670" y="291">② AI 一次给一条线索、一个反例，或搭对照实验</text>
+    <rect x="650" y="340" width="480" height="58" rx="10" fill="#ffffff" stroke="#e8c2a4"/>
+    <text x="670" y="375">③ 我决定改判还是坚持，并说出理由</text>
+    <rect x="650" y="424" width="480" height="58" rx="10" fill="#ffffff" stroke="#e8c2a4"/>
+    <text x="670" y="459">④ 结果回来，和 ① 的初判对一遍，再进下一题</text>
+  </g>
+  <g stroke="#c2612f" stroke-width="2.5" fill="none">
+    <line class="flowR" x1="890" y1="230" x2="890" y2="252" marker-end="url(#arR)"/>
+    <line class="flowR" x1="890" y1="314" x2="890" y2="336" marker-end="url(#arR)"/>
+    <line class="flowR" x1="890" y1="398" x2="890" y2="420" marker-end="url(#arR)"/>
+    <!-- loop back from 4 to 1 -->
+    <path class="flowR" d="M1130,453 C1158,453 1158,201 1134,201" marker-end="url(#arR)"/>
+  </g>
+
+  <g font-size="16">
+    <text x="650" y="520" fill="#a94f22" font-weight="700">这一轮的结果</text>
+    <text x="650" y="550" fill="#4a3528">交付：慢一点；我做的判断：1 次，而且有结果对照</text>
+    <text x="650" y="580" fill="#4a3528">AI 记下我在哪类问题上容易判断错，下次先在那里给证据</text>
+    <text x="650" y="608" fill="#a94f22" font-size="15" class="pulse">人和教练都在长</text>
+  </g>
+
+  <!-- bottom note -->
+  <rect x="40" y="650" width="1120" height="80" rx="14" fill="#ffffff" stroke="#d8d0c3"/>
+  <text x="70" y="684" font-size="16" fill="#3b342c"><tspan font-weight="700">不是每件事都要当训练：</tspan>熟悉、容易验收的活交给代练就好；</text>
+  <text x="70" y="712" font-size="16" fill="#3b342c">想让自己长出来的那一项能力，才换成教练模式。关键是每一段都清楚自己在交付，还是在训练。</text>
+</svg>
