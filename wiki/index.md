@@ -126,7 +126,8 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[recursive-self-improvement]] — 递归自我改进（RSI）：S_t=(M,H,D,T)+改进机制 I_t，三种"变好"、两套五级分级、APO/SkillOpt/RRSI 多属 L3、五个验证问题
 - [[hermes-agent]] — Hermes Agent：自我改进 Agent 框架（Skill 自动生成 + Curator 生命周期管理）
 - [[agent-zero]] — Agent Zero：极端自主 Agent 框架，从反面论证 Harness 必要性
-- [[ai-skill-formation]] — AI 对技能形成的影响：放大器而非均衡器
+- [[human-ai-collaboration]] — 人机协作（伞形页）：组合平均不如单方更强者、越信 AI 批判思考越少；评价看质量、成本、人的能力发展（认知经济学）；分清交付与训练；AI 从纠错里学会何时把决定权交还给人
+- [[ai-skill-formation]] — AI 对技能形成的影响：放大器而非均衡器；测到的多是新能力没长出来；健脑房——脚力可放手、核心力量自己练，AI 当教练不当代练，先做后看
 - [[negative-feedback]] — 负反馈：error = goal - current_state，Agent 收敛的核心机制
 - [[conjugate-transformation]] — 共轭变换：表示层设计，90% 的 Agent 失败是表示问题
 - [[feedback-loop]] — 反馈闭环：区分线性工具链和控制系统的关键判据
@@ -144,6 +145,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 ### LLM 推理与训练
 
 - [[llm-serving]] — LLM 推理服务：模型架构 / 单机引擎 / 分布式编排 / 托管 API / 硬件五层，缓存是贯穿主线；服务架构在拆分（控制面与引擎、Prefill 与 Decode）；选型带日期、读数先定工作点
+- [[inference-routing]] — 推理路由：InferencePool + EPP 两层选副本；v1.6 起规范与 llm-d 实现分开；EPP 在请求路径上、默认 FailClose；AGC 托管入口与 BBR、挂上 InferencePool 后失去一批网关能力；收益在尾部延迟
 - [[hybrid-linear-attention-architecture]] — Hybrid 线性注意力架构：Transformer/Mamba/GDN/Hybrid 的"记忆怎么存"差异
 - [[prefix-caching]] — 前缀缓存：两条隐含假设，及循环状态为何让 Hybrid 命中归零
 - [[automatic-prompt-optimization]] — APO：文本梯度 + Beam Search，不动权重的 prompt 优化
@@ -314,7 +316,8 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 ### Workflow（工作流）
 
 - [[agent-in-sandbox-remote-control]] — 把 coding agent 装进沙箱、本地只遥控：固化基线 → 凭据 → 起沙箱送代码 → 发任务 → 取回收尾；脚本与 Agents window 两种遥控器
-- [[personal-knowledge-compiler-workflow]] — 日记到知识库编译流程
+- [[personal-knowledge-compiler-workflow]] — 日记到知识库编译流程；跨几天的研究放在 wiki 之外的研究现场，结果用研究简报回到 Claim 流程
+- [[judgment-ledger]] — 判断账本：看结果前写预测 → 打类型 → 记改判 → 按类型季度汇总预测命中率、首查命中率、下场比例 → 换场景复测；不进 Claim
 - [[gsd-five-step-workflow]] — GSD 五步开发工作流
 - [[reward-design-three-inputs]] — Reward 设计三份输入与两本账分家：验收分不动、优化 reward 按信噪比设计、盲选反推权重
 - [[programmatic-video]] — 程序化视频：Remotion / HyperFrames 选型 + agent 工作流（帧和顺序写分镜 → 五层功能 → 内置浏览器预览闭环 → 选渲染位置导出 → WebP 嵌入）

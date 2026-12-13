@@ -1,7 +1,7 @@
 ---
 title: "Agent Harness"
 created: "2026-11-16"
-updated: "2026-11-29"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -146,8 +146,21 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 > Claude Code 刻意选"弱结构 + 强模型"：规则和结构只是提示增强而不是强制约束。后果逐项看——Memory 不是数据库、Rules 是模型决定是否采纳的"弱条件触发"、Skills 的触发时机由模型判断、loop 本身不判断该不该调工具或是否完成；只有 hooks 由代码直接执行，是整个系统里唯一能强制的机制；permission 是"模型做决策、高风险由人批"的平衡点。追求"强结构 + 可控行为"的用户会和这个选择持续冲突，很多"像 bug"的行为（规则没被遵守、skill 没触发）都出在这里。对 harness 设计的含义：要确定性的地方用代码（hook、外部门禁），不要指望在提示层写更多规则。Memory 的 framing 证据见 [[claude-code-memory-system]]。
 
+### Claim: 经 ACP 接入宿主的外部 Agent 带着自己的模型、工具、权限和账号进来——宿主提供上下文、对话界面和改动审查，但管不住 Agent 自己的审批设置：本身不做工具确认的 Agent，宿主怎么设都直接执行
+
+- **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
+- **首次出现**：2026-12-11
+- **最近更新**：2026-12-13
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：实测经验
+- **复核**：2026-12-13 核对一致——依据：Huabu 手册 External Agents（"An agent harness is the environment that runs your agent and provides its model access, tools, and permissions … Huabu supplies the Space context, conversation interface, and change review"；自动识别十种 ACP Agent，含 GitHub Copilot、Claude Agent、Gemini、Codex；"Claude and Codex require their ACP adapters, not only the native CLI"；"An agent with no confirmation of its own runs its tools without asking either way"）https://microsoft.github.io/Huabu/docs/ai/external-agents ；其余为作者 2026-12-11 本机实测
+
+> 实测：Copilot CLI 在 Huabu 默认的 Manual 权限下每次调用都要人批准，一次搭画布批了 18 次；Codex 经 `@agentclientprotocol/codex-acp` 接入后，读的是本机同一个 Codex 目录——同一账号、配置、全局规则和 Skill，配置里的"不审批、完全访问"照样继承，全程没弹批准，Huabu 的 Manual 权限对它不起作用。所以要把它的工作目录指向重要仓库，先给这个 Profile 单独收紧权限。会话写进了 Codex 同一个会话库，但桌面端 Recents 不显示（会话发起方字段不同），没法跨端接着聊；文件层是通的。这是"把别家 harness 纳入自己编排"的又一形态：宿主只包一层界面，harness 的边界原样带进来。
+
 ## 冲突与演进
 
+- 2026-12-13：/extract-knowledge 收入 PKC 系列 03：新增经 ACP 接入时权限随 harness 走一条（Huabu 手册 + 本机实测）。ACP 本身目前只在各文章中被提及、没有专文讲协议，不单独建页。
 - 2026-11-16：独立建页。本页 8 条 Claim 全部从既有页搬来，原文与置信度不变：7 条来自 [[harness-engineering]]（定义、与 framework / runtime 的边界、三类归属、托管平台打包、编排接入、职责边界），1 条来自 [[agent-infra-three-layers]]（不单列一层）。[[harness-engineering]] 保留"怎么把 harness 做好"的工程方法类 Claim。
 - harness 定义谱系三档：泛指"模型之外的一切"（LangChain）> 编排脚手架（OpenForge）> 信息管道（Meta-Harness），见 [[harness-engineering]] 与 [[meta-harness]]。
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 1 条
@@ -180,3 +193,4 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[Agent基础设施系列01：三层划分与自建路线]] — harness 不单列一层
 - [[Agent基础设施系列04：Framework层与三层串联]] — 三类归属、何时直接选 harness
 - [[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]] / [[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]] — 编码 harness 进沙箱与被控制面驱动
+- [[PKC系列03：Huabu与知识库的研究工作台]] — 经 ACP 接入 Huabu 的 Copilot 与 Codex：权限随 harness 走

@@ -1,7 +1,7 @@
 ---
 title: "Context Engineering"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -158,8 +158,33 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 
 > 原因是注意力不均：模型偏向上下文开头和结尾，中间的信息容易丢；用量超过一半后更偏向末尾，早期指令被"忘掉"。"提前宣布完成"的根因是没有外部验证纠正模型对完成度的高估。对策有三类：一是分层加载——系统指令始终加载、项目指令打开项目时加载、skill 按关键词触发、MCP 工具首次调用时动态发现；二是按工作区裁剪 MCP，文中案例从 15 个 server、187 个工具、每个任务约 26.5 万 token 降到 3 个 server、50 个工具、约 7.5 万 token，schema 开销少 72%（后端不需要设计稿工具，前端不需要数据库 schema）；三是插件的启用与禁用就是上下文开关，禁用后其中的 skill、MCP、hooks、agents 都不进上下文。数字是文中引用的案例，不是我自己的测量。与 [[mcp-vs-cli]] 里"tool search 延迟加载缓解了膨胀"是同一问题的两种解法。
 
+### Claim: 空间本身也可以是上下文——Huabu 把节点的位置、大小、分组（Frame）和连线一起交给 Agent，Agent Node 放进哪个 Frame 就从那里出发理解任务，不用再写"请参考以下材料"
+
+- **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
+- **首次出现**：2026-12-11
+- **最近更新**：2026-12-13
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-12-13 核对一致——依据：微软研究院《从线性对话到二维协作，Huabu 探索 Agent 时代的"新桌面"》（"在Huabu里，位置是信息，大小也是信息，和谁放在一起同样是信息"；Agent 读取周边节点并沿连线获取关联素材）https://www.microsoft.com/en-us/research/articles/huabu?lang=zh-cn ；Huabu 手册 Work with AI（"Huabu sends references to the nodes you select, and the AI can inspect their content and the surrounding Space"；"Put the Agent Node inside the Frame you want it to understand"；Chat 只读、Agent 可建改移连删、改动进审查卡片可逐条 Keep / Revert）https://microsoft.github.io/Huabu/docs/work-with-ai
+
+> 线性对话里想让 AI 聚焦某些素材，要手动复制、标注范围；空间上下文让选区、邻近和连线承担了指代。这和"上下文不是越多越好，而是边界清楚"一致——一个 Frame 就是一次任务的上下文边界。Obsidian Canvas 早有空间摆放，Huabu 多出来的是两件事：Agent 能把布局当上下文读，Agent 对画布的每处改动都能审查。
+
+### Claim: 让工作跨会话延续的单位有四种，按"靠什么组织工作"区分——ChatGPT project 围绕一组对话，Codex 的 local project 围绕本地目录，Copilot app 的 Projects 围绕一个持续推进的目标并负责调度，Huabu 的 Space 围绕一个问题、管资料之间的关系
+
+- **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
+- **首次出现**：2026-12-11
+- **最近更新**：2026-12-13
+- **置信度**：0.65
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-12-13 部分核对——依据：ChatGPT Learn《Projects and chats》（local project 可挂多个目录，主目录用于 Git 操作并自动发现 `AGENTS.md`、skills、`config.toml`，worktree 动作作用于主仓库）https://learn.chatgpt.com/docs/projects ；GitHub Docs《Working with projects in the GitHub Copilot app》（public preview；"Give Copilot a goal, and it coordinates the work"，可跨多个 repo 或不选 repo；Overview 按 Needs input / Open / Working / Done 分组；Library 分 Agent 产物与 User 材料）https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects 。ChatGPT project 的 Sources 部分本轮未逐项核对
+
+> 前两种把同一件事的资料和会话放在一起，Copilot app 再往前一步管调度，三者都假设资料是一堆文件、任务是交付；Space 管的是资料之间的关系和动手之前的判断。所以它们不冲突：Copilot、Codex 都在 Huabu 的接入列表里，Huabu 更像坐在这些 Agent 前面的一层工作台（接入方式见 [[agent-harness]]）。
+
 ## 冲突与演进
 
+- 2026-12-13：/extract-knowledge 收入 PKC 系列 03：新增"空间本身也可以是上下文"与"跨会话延续的四种组织单位"两条，Huabu 手册与三家文档逐项核对（ChatGPT project 的 Sources 部分未核）。Huabu 作产品证据，不单独建页。
 - 2026-11-24：/extract-knowledge 厚度补抽 Agentic Engineering：新增"上下文腐化的两种失败与三类对策"一条。
 - 2026-11-24：/extract-knowledge 厚度补抽 Claude Code 系列 01：新增"上下文组装顺序与关键信息写文件"一条，与压缩适用条件那条互相印证。
 - 2026-11-23：知识差距分析 2026-11-23 落实，新增上下文压缩两条（CompAct-Bench + You don't need long context；GrepMem），三篇均已读全文；两篇"压缩是否有损"的结论表面相反，按"任务状态存在哪里"统一。
@@ -186,3 +211,4 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 - [[05-Strategic-Implications-and-Future-Outlook]] — 战略展望
 - [[Claude-Code系列01：核心概念与设计哲学]] — 上下文组装顺序、压缩的触发与对策
 - [[Agentic-Engineering：质量与成本一体化]] — 上下文腐化、分层加载与 MCP 裁剪
+- [[PKC系列03：Huabu与知识库的研究工作台]] — 空间上下文、跨会话延续的四种组织单位

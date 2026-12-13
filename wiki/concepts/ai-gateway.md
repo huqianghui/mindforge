@@ -1,7 +1,7 @@
 ---
 title: "AI Gateway"
 created: "2026-11-15"
-updated: "2026-11-29"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -27,6 +27,7 @@ related:
   - "[[resident-vs-session-agent-runtime]]"
   - "[[llm-serving]]"
   - "[[openclaw-agent-gateway]]"
+  - "[[inference-routing]]"
 ---
 
 # AI Gateway（AI 流量网关）
@@ -185,6 +186,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 ## 冲突与演进
 
+- 2026-12-13：与新建的 [[inference-routing]] 划清分工：AGC 推理网关只管 Kubernetes 上自托管模型，托管端点归本页。
 - 2026-11-18：收入系列 12、13——LiteLLM 作为常驻实现的模型网关，新增 CRD 单向投影、月度预算软上限、Agents 模块定位三条；另从 Rust 学习系列 01 收入"网关热路径迁到 Rust 核心"一条（该文的所有权内容 HOLD，见 LOOP_STATE）。
 
 - 2026-11-15：候选自 11-15 harvest 提出（08 补充专文定义 + 07 / 10 / 04 使用 + 系列外 LiteLLM / APIM 用例），本次 `/extract-knowledge` 按三条门槛建页。产品对照只作 Claim 证据，不建产品页。
@@ -203,6 +205,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[agent-sandbox]] — `constrains` 沙箱网络策略只放行到网关，网关才是"出站唯一一条路"上的判断点
 - [[openclaw-agent-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
 - [[llm-serving]] — `contrasts` 网关认会话与限流，推理服务负责生成
+- [[inference-routing]] — `contrasts` 推理路由在自托管副本之间选 Pod；托管端点（Azure OpenAI、Foundry）不在它的范围内，归 AI 网关 / APIM
 
 ## 来源日记
 
@@ -216,3 +219,4 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[AKS-Agent-Runtime系列12：常驻实例与会话调度]] — 常驻实现基于 LiteLLM 的 AI 网关、每实例一把 Virtual Key、月度预算
 - [[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]] — CRD 单向投影、控制台该改什么、Agents 模块是 A2A 注册表
 - [[Rust学习系列01：从JVM视角理解所有权]] — 开头引的 LiteLLM 热路径迁 Rust 与开销数字
+- [[AGC推理网关：托管边界与实测]] — AGC 推理网关只管自托管模型，托管端点归 AI Gateway / APIM

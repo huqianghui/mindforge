@@ -1,7 +1,7 @@
 ---
 title: "前缀缓存（Prefix Caching）"
 created: "2026-06-29"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -178,15 +178,17 @@ related:
 
 - **来源**：[[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]]
 - **首次出现**：2026-05-13
-- **最近更新**：2026-11-16
+- **最近更新**：2026-12-13
 - **置信度**：0.6
 - **状态**：active
 - **证据类型**：产品与服务
+- **适用范围**：2026-12-13 补——"在 AKS 上经 Gateway API Inference Extension 嵌入 KV 路由"目前只有厂商材料；AGC 推理网关 preview 的测试计划没有排前缀缓存命中，按会话发回持有 KV 的副本在 AGC 上没有验证数据，见 [[inference-routing]]
 
 > 分层：Dynamo 是分布式推理的控制面（调度请求、分配 GPU、管理 KV），vLLM / SGLang 是单机数据面（生成 token、批处理、显存）。agent 负载的特征是多轮长上下文、一次任务串联多轮推理、前后台任务并行、要求 TTFT 低——单机引擎的前缀缓存在多副本下会被打散，路由不认会话就命中不了。Dynamo 1.0 的对应机制：请求携带 agent hints（延迟敏感度、预估输出长度、缓存控制）；KV 感知 + 优先级路由（共享前缀的请求送同一节点、实时对话优先、后台批处理延后）；KV pinning（关键块常驻，显存不够先迁到 CPU 内存而不是删）；按会话 ID 路由到持有对应 KV 的 worker；节点故障时迁移未完成请求。在 AKS 上经 Gateway API Inference Extension 把 KV 路由插件嵌进端点选择。来自厂商发布材料的整理，未实测。与 Foundry 托管缓存"只有路由到恰好持有条目的机器才命中"是同一个约束的两面：托管侧不可控，自托管侧要靠编排层解决。
 
 ## 冲突与演进
 
+- 2026-12-13：Dynamo 那条补适用范围——AGC 推理网关上前缀缓存亲和尚无验证数据（[[inference-routing]]）。
 - 2026-09-16：注入 Prompt Cache 系列01~03 四条 Claims（两代框架三换轨/写入计费经济学/单机缓存+智能路由/结构敏感性与 API 层分叉）——页面从推理引擎层扩展到服务化封装层，C 类 83% stale 获最强 active 回填；摘要补服务层一段。
 - 2026-09-04：注入六层降本文 Claim——缓存经济学获得首个跨厂商价格实证维度（此前 Claims 聚焦命中率机制，本条补商业面）。页面脱离 stale（08-21 曾跨线）。
 - 2026-06-22：从 Qwen3.5 缓存命中归零的真实客户问题出发，理清 prefix caching 的两条隐含假设、线性注意力循环状态如何三条全破、Hybrid 双缓存难题、多模态与 speculative decoding 两个叠加杀手。
