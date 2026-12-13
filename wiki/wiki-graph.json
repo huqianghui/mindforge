@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-13",
   "stats": {
-    "nodes": 198,
-    "links": 934,
+    "nodes": 201,
+    "links": 956,
     "orphan_links_removed": 0,
-    "claims": 1256,
+    "claims": 1283,
     "categories": 16
   },
   "nodes": [
@@ -725,7 +725,7 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 9,
+      "claims_count": 10,
       "avg_confidence": 0.73,
       "claims": [
         {
@@ -826,6 +826,17 @@
           "evidence": "Claude Code 刻意选\"弱结构 + 强模型\"：规则和结构只是提示增强而不是强制约束。后果逐项看——Memory 不是数据库、Rules 是模型决定是否采纳的\"弱条件触发\"、Skills 的触发时机由模型判断、loop 本身不判断该不该调工具或是否完成；只有 hooks 由代码直接执行，是整个系统里唯一能强制的机制；permission 是\"模型做决策、高风险由人批\"的平衡点。追求\"强结构 + 可控行为\"的用户会和这个选择持续冲突，很多\"像 bug\"的行为（规则没被遵守、skill 没触发）都出在这里。对 harness 设计的含义：要确定性的地方用代码（hook、外部门禁），不要指望在提示层写更多规则。Memory 的 framing 证据见 [[claude-code-memory-system]]。",
           "evidence_type": "理论（长效）",
           "review": ""
+        },
+        {
+          "statement": "经 ACP 接入宿主的外部 Agent 带着自己的模型、工具、权限和账号进来——宿主提供上下文、对话界面和改动审查，但管不住 Agent 自己的审批设置：本身不做工具确认的 Agent，宿主怎么设都直接执行",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "实测：Copilot CLI 在 Huabu 默认的 Manual 权限下每次调用都要人批准，一次搭画布批了 18 次；Codex 经 `@agentclientprotocol/codex-acp` 接入后，读的是本机同一个 Codex 目录——同一账号、配置、全局规则和 Skill，配置里的\"不审批、完全访问\"照样继承，全程没弹批准，Huabu 的 Manual 权限对它不起作用。所以要把它的工作目录指向重要仓库，先给这个 Profile 单独收紧权限。会话写进了 Codex 同一个会话库，但桌面端 Recents 不显示（会话发起方字段不同），没法跨端接着聊；文件层是通的。这是\"把别家 harness 纳入自己编排\"的又一形态：宿主只包一层界面，harness 的边界原样带进来。",
+          "evidence_type": "实测经验",
+          "review": "2026-12-13 核对一致——依据：Huabu 手册 External Agents（\"An agent harness is the environment that runs your agent and provides its model access, tools, and permissions … Huabu supplies the Space context, conversation interface, and change review\"；自动识别十种 ACP Agent，含 GitHub Copilot、Claude Agent、Gemini、Codex；\"Claude and Codex require their ACP adapters, not only the native CLI\"；\"An agent with no confirmation of its own runs its tools without asking either way\"）https://microsoft.github.io/Huabu/docs/ai/external-agents ；其余为作者 2026-12-11 本机实测"
         }
       ]
     },
@@ -2738,7 +2749,7 @@
       "id": "ai-skill-formation",
       "type": "concept",
       "title": "AI Impact on Skill Formation",
-      "summary": "研究表明 AI 辅助编程在提升完成速度的同时降低了约 17% 的技能形成——AI 交互时间抵消了编码速度增益。对常规知识工作，AI \"拉高下限\"（低技能者受益最多）；对复杂决策工作，AI \"放大差距\"（高手提升、新手反降）。AI 是现有能力的放大器而非均衡器。",
+      "summary": "研究表明 AI 辅助编程在提升完成速度的同时降低了约 17% 的技能形成——AI 交互时间抵消了编码速度增益。对常规知识工作，AI \"拉高下限\"（低技能者受益最多）；对复杂决策工作，AI \"放大差距\"（高手提升、新手反降）。AI 是现有能力的放大器而非均衡器。\n\n这些研究测到的多是\"新能力没长出来\"，不是已有能力退化。应对的思路是一间\"健脑房\"：分清可以放手的\"脚力\"和必须自己保持的\"核心力量\"，把\"先判断、再被结果纠正\"单独拿出来练，让 AI 当教练、不当代练。本页是 [[human-ai-collaboration]] 里人这一侧的部分。",
       "tags": [
         "wiki",
         "concept",
@@ -2749,8 +2760,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 6,
-      "avg_confidence": 0.72,
+      "claims_count": 12,
+      "avg_confidence": 0.67,
       "claims": [
         {
           "statement": "AI 辅助编程降低约 17% 的技能形成",
@@ -2817,6 +2828,72 @@
           "evidence": "论文的警告是：AI 越强、生成的代码越复杂，人理解代码的能力却在变弱，监督就越难，人就是最后那道护栏。它暗含的假设是\"护栏等于人亲自读代码\"。护栏可以分四层：L1 自动护栏（CI 的 lint、测试、类型检查），L2 AI 护栏（AI 评审、不同模型互相挑错），L3 流程护栏（TDD、Spec 对照验证），L4 人类护栏（架构审查、安全关键路径的人工审计）；人只需守住 L4。用 AI 审 AI 有三个条件：要求解释而不只给结论（高层总结、架构拆解、原理）、引入不同模型的辩论、人保留最终裁判权。论文的结论仍直接有效的四种情况：新人培训（先建立概念与调试基础，不要过早只靠 prompt 编程）、进入全新技术领域（用概念查询而非委托）、医疗金融航空等安全关键系统（L4 必须足够厚）、AI 给经营或战略建议时（低绩效者盲信反而恶化）。",
           "evidence_type": "理论",
           "review": ""
+        },
+        {
+          "statement": "Trio 实验说明的是新能力没长出来，不是已有能力在退化——它测的是学一个陌生库后的短期掌握，调试题差距最大；长期会怎样、能否迁移到架构判断，这项实验没有测",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "这是对本页首条\"降低约 17% 的技能形成\"的读法补充：17% 是\"本该长出来却没长出来\"的那部分，不能直接外推成\"老程序员的手艺在退化\"。对 Agent 时代的含义仍然要紧——Agent 越能干，越容易只拿到结果、拿不到练习。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-13 核对一致——依据：论文笔记与本页首条复核记录（52 名、以初级为主的开发者学 Python 异步库 Trio，AI 组事后测验 50%、手写组 67%，调试题差距最大；测验在任务后立即进行）https://arxiv.org/html/2601.20245v2"
+        },
+        {
+          "statement": "AI 时代需要一间\"健脑房\"——像健身房把劳动里长肌肉的刺激单独拿出来练，健脑房练的是\"先自己做判断、再被结果纠正\"那一下，而不是回去从零手写代码",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "有了车和机器，人不必靠体力谋生，却还要一副好身体，于是有了健身房和体育运动。以前写代码顺带练了\"判断—纠正\"：以为接口会这样用，写到一半发现假设错了；以为加重试能提高可靠性，上线后看到它放大了负载。Coding Agent 接手以后，这一下容易和代码一起交出去——提方案、写代码、定位故障、解释原因全由 Agent 包办，人只验收，判断一次也没做。类比不成立的地方：健身已和生存无关，判断力却仍直接决定工作做得好不好，所以健脑房有两层——为把工作做好的体能训练，和为自己的状态与乐趣的锻炼（专注、静坐、读与工作无关的书）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "能力分\"脚力\"和\"核心力量\"——记 API、写样板、排版、搬运资料、心算可以放手；专注、先想后看、定义问题、估算、表达、品味和对自己判断的觉察必须自己保持，因为驾驭 AI 本身就靠它们",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "七项各自不能交出去的理由：长文读不下去就审不了 AI 的长报告；没有初判就分不出 AI 说得对不对；问题问错了 AI 只是把错的事做快；第一眼看出\"这个数不对劲\"才会去查；讲不清往往是没想清；AI 一次给十个方案，挑选和删减成了关键；知道自己哪类问题容易错，才知道哪里不能放手。记忆不能全部交出去：只记得\"去哪里查\"，就判断不了查回来的东西对不对。被放手的能力也可能变成爱好——打字普及后手写成了书法。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "先自己做一遍再看 AI 讲解，学到的最多——1200 人的预注册实验里，LLM 讲解比只看正确答案学得更多，先尝试后看讲解的那组收益最大，先看讲解再做的也有收益但小一些",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "题材是高中数学，不是工程任务。放到工作里就是看 AI 方案之前，先花几分钟写下自己的判断（计量见 [[judgment-ledger]]）。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-13 核对一致——依据：Kumar、Rothschild、Goldstein、Hofman《Math Education with Large Language Models: Peril or Promise?》（微软研究院出版物页与 SSRN 摘要，AIED 2025）：\"a large, pre-registered experiment involving 1200 participants … benefits were largest for those who attempted problems on their own first before consulting LLM explanations, but surprisingly this trend held even for those participants who were exposed to LLM explanations before attempting\"；测验为无辅助的新题 https://www.microsoft.com/en-us/research/publication/math-education-with-large-language-models-peril-or-promise 。仅摘要与作者报告，未读全文效应量"
+        },
+        {
+          "statement": "让 AI 当教练、不当代练——\"举重的是谁，肌肉就长在谁身上\"；训练按先举再看、逐步加量、能计量、有乐趣四条设计",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "代练模式：任务直接交给 Agent，它提方案、写代码、定位故障、解释原因、选取舍，人看一眼就验收——交付快，判断 0 次，下次遇到相近问题还得交给它。教练模式：看 AI 方案前先写初判和几成把握 → AI 一次给一条线索、一个反例或搭对照实验 → 人决定改判还是坚持并说出理由 → 结果回来和初判对一遍，再进下一题。逐步加量指练习比现在水平稍难，AI 适合按上次表现调下一题的难度；能计量指看判断命中率（[[judgment-ledger]]）；有乐趣才练得下去。不是每件事都要当训练，分法见 [[human-ai-collaboration]]。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "被 AI 超越的领域，人不一定退场，也可能被带着往前走——AlphaGo 之后职业棋手的着法质量显著提高，没人下过的新着法变多，且新着法与高质量相关联",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "观察性研究，作者措辞是\"may have improved\"，因果方向不能说死。它给健脑房的\"有乐趣\"一条提供了现成的球场：围棋、国际象棋被 AI 超越后，人拿 AI 当陪练，下棋的人并没有走光。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-13 核对一致——依据：Shin、Kim、van Opheusden、Griffiths，PNAS 2023《Superhuman artificial intelligence can improve human decision-making by increasing novelty》摘要与 Significance：分析 1950—2021 年职业棋手 580 多万手棋，用超人 AI 估算决策质量；\"humans began to make significantly better decisions following the advent of superhuman AI\"，novel decisions \"occurred more frequently and became associated with higher decision quality\" https://www.pnas.org/doi/10.1073/pnas.2214840120"
         }
       ]
     },
@@ -4707,7 +4784,7 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 11,
+      "claims_count": 13,
       "avg_confidence": 0.71,
       "claims": [
         {
@@ -4830,6 +4907,28 @@
           "evidence": "原因是注意力不均：模型偏向上下文开头和结尾，中间的信息容易丢；用量超过一半后更偏向末尾，早期指令被\"忘掉\"。\"提前宣布完成\"的根因是没有外部验证纠正模型对完成度的高估。对策有三类：一是分层加载——系统指令始终加载、项目指令打开项目时加载、skill 按关键词触发、MCP 工具首次调用时动态发现；二是按工作区裁剪 MCP，文中案例从 15 个 server、187 个工具、每个任务约 26.5 万 token 降到 3 个 server、50 个工具、约 7.5 万 token，schema 开销少 72%（后端不需要设计稿工具，前端不需要数据库 schema）；三是插件的启用与禁用就是上下文开关，禁用后其中的 skill、MCP、hooks、agents 都不进上下文。数字是文中引用的案例，不是我自己的测量。与 [[mcp-vs-cli]] 里\"tool search 延迟加载缓解了膨胀\"是同一问题的两种解法。",
           "evidence_type": "理论",
           "review": ""
+        },
+        {
+          "statement": "空间本身也可以是上下文——Huabu 把节点的位置、大小、分组（Frame）和连线一起交给 Agent，Agent Node 放进哪个 Frame 就从那里出发理解任务，不用再写\"请参考以下材料\"",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "线性对话里想让 AI 聚焦某些素材，要手动复制、标注范围；空间上下文让选区、邻近和连线承担了指代。这和\"上下文不是越多越好，而是边界清楚\"一致——一个 Frame 就是一次任务的上下文边界。Obsidian Canvas 早有空间摆放，Huabu 多出来的是两件事：Agent 能把布局当上下文读，Agent 对画布的每处改动都能审查。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 核对一致——依据：微软研究院《从线性对话到二维协作，Huabu 探索 Agent 时代的\"新桌面\"》（\"在Huabu里，位置是信息，大小也是信息，和谁放在一起同样是信息\"；Agent 读取周边节点并沿连线获取关联素材）https://www.microsoft.com/en-us/research/articles/huabu?lang=zh-cn ；Huabu 手册 Work with AI（\"Huabu sends references to the nodes you select, and the AI can inspect their content and the surrounding Space\"；\"Put the Agent Node inside the Frame you want it to understand\"；Chat 只读、Agent 可建改移连删、改动进审查卡片可逐条 Keep / Revert）https://microsoft.github.io/Huabu/docs/work-with-ai"
+        },
+        {
+          "statement": "让工作跨会话延续的单位有四种，按\"靠什么组织工作\"区分——ChatGPT project 围绕一组对话，Codex 的 local project 围绕本地目录，Copilot app 的 Projects 围绕一个持续推进的目标并负责调度，Huabu 的 Space 围绕一个问题、管资料之间的关系",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "前两种把同一件事的资料和会话放在一起，Copilot app 再往前一步管调度，三者都假设资料是一堆文件、任务是交付；Space 管的是资料之间的关系和动手之前的判断。所以它们不冲突：Copilot、Codex 都在 Huabu 的接入列表里，Huabu 更像坐在这些 Agent 前面的一层工作台（接入方式见 [[agent-harness]]）。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 部分核对——依据：ChatGPT Learn《Projects and chats》（local project 可挂多个目录，主目录用于 Git 操作并自动发现 `AGENTS.md`、skills、`config.toml`，worktree 动作作用于主仓库）https://learn.chatgpt.com/docs/projects ；GitHub Docs《Working with projects in the GitHub Copilot app》（public preview；\"Give Copilot a goal, and it coordinates the work\"，可跨多个 repo 或不选 repo；Overview 按 Needs input / Open / Working / Done 分组；Library 分 Agent 产物与 User 材料）https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects 。ChatGPT project 的 Sources 部分本轮未逐项核对"
         }
       ]
     },
@@ -6590,7 +6689,7 @@
           "statement": "OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的\"世界\"都是它的模型，推理结论是在每个模型里都成立的事；没写的算\"未知\"，和数据库\"查不到就是没有\"的封闭世界相反",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-05",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
           "status": "active",
           "evidence": "OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成\"划定了一个解空间\"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是\"Ontology Web Language\"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；\"借《小熊维尼》里把名字拼成 WOL 的猫头鹰\"在原始邮件里没有，是后来附会的。",
@@ -6612,7 +6711,7 @@
           "statement": "OWL 2 QL 为保证\"一定能改写成 SQL\"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.85,
           "status": "active",
           "evidence": "传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。",
@@ -6623,7 +6722,7 @@
           "statement": "本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.7,
           "status": "active",
           "evidence": "子类理论上也能翻译：查父类时把各子类的表 UNION 起来，但 Fabric IQ 目前不做（不支持多态查询）。`WITH RECURSIVE` 不是所有引擎都支持，数据一大就慢，Fabric IQ 把多跳、可达性、最短路径交给可选的图执行层。Fabric IQ 的业务规则是自然语言，根本不会被翻译成 SQL，执行对不对取决于模型；指标来自 Power BI 语义模型的 DAX 度量值，由语义模型计算，也不是 SQL。按这五条路逐元素标注，就是 [[ontology-coverage-testing]] 的第一步。",
@@ -6634,7 +6733,7 @@
           "statement": "语义模型回答\"怎么算\"，本体回答\"是什么\"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-05",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.75,
           "status": "active",
           "evidence": "在微软语境里，语义模型指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，改名不改对象，底层是 Analysis Services 表格模型）：事实表、维度表、表间关系，加一组为报表服务的计算。它不只给 Power BI 报表用，Excel、XMLA 工具、Fabric notebook、data agent 与本体都能读；离开微软语境，\"语义模型 / 语义层\"是更宽的概念（dbt Semantic Layer、Cube、LookML 同类）。DAX 是写这些计算的公式语言（2009 年随 PowerPivot 推出，部分从 MDX 演化而来；DAX 而非 DAE 的缩写理由微软无正式说法，文中是推测）。属性是某台设备自己的值（额定功率），度量值是对一批设备算出的口径（华东区上月故障率）。文档原话\"the source semantic model remains the owner of the DAX expression\"，本体只记这个指标挂在哪个实体上、业务含义是什么，好让 agent 用组织定好的口径而不是自己再算。把知识库也建成本体时：概念、文章、Claim 是实体放 lakehouse 绑定，计数类做成度量值挂上去——但绑定语义模型的实体进不了物化图，简单计数 agent 生成聚合 SQL 也能答，做成度量值的意义在于口径固定。",
@@ -8833,6 +8932,81 @@
       ]
     },
     {
+      "id": "human-ai-collaboration",
+      "type": "concept",
+      "title": "Human-AI Collaboration",
+      "summary": "人机协作讨论的不是\"AI 能替人做多少\"，而是人和 AI 怎样配合，才能做得比任何一方单独更好，同时人自己的能力不在协作中流失。证据显示这并不会自然发生：人和 AI 组合起来，平均表现反而不如两者中单独更强的一方；人越信任 AI，投入的批判性思考越少。组合是加分还是减分，很大程度取决于人自己的底子和任务类型。\n\n因此评价一套人机协作不能只看任务做得快不快。微软亚洲研究院提出的认知经济学（Cognition Economics）要同时看三项：质量、成本（算力，加上人的时间与认知负担）和人的能力发展。落到个人做法上有两条线：一条是人这边——分清一段工作是在交付还是在训练，让 AI 当教练、不当代练（展开在 [[ai-skill-formation]]）；另一条是 AI 这边——从人的纠错里学会什么时候把决定权交还给人，并把纠错写成能验证的规则。两条线是同一个来回：教会 AI 怎么带自己，也逼着人把自己的判断说清楚。",
+      "tags": [
+        "wiki",
+        "concept",
+        "human-ai-collaboration",
+        "cognition",
+        "reflection"
+      ],
+      "category": "AI Agent 理论与架构",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 5,
+      "avg_confidence": 0.62,
+      "claims": [
+        {
+          "statement": "人和 AI 组合起来，平均表现不如两者中单独更强的一方——人本来强于 AI 时组合加分，AI 本来强于人时组合减分；做有限选项的决策任务容易减分，做开放的创作任务更可能加分",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "这是元分析（系统综述），不是单个实验。对个人的含义：人和 AI 合作得好不好，很大程度上取决于人自己的底子；健脑房要练的就是这份底子（[[ai-skill-formation]]）。创作任务的增益方向为正但统计上不显著，不宜说成\"创作任务一定加分\"。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-13 核对一致——依据：Vaccaro 等，Nature Human Behaviour 2024《When combinations of humans and AI are useful: A systematic review and meta-analysis》摘要与结果节：组合平均 Hedges' g = −0.23（95% CI −0.39 ~ −0.07）；决策任务 g = −0.27（显著），创作任务 g = 0.19（未达显著）；\"when humans outperformed AI alone, we found performance gains in the combination, but when AI outperformed humans alone, we found losses\"；作者自述局限为可能的发表偏倚与研究设计差异 https://www.nature.com/articles/s41562-024-02024-1"
+        },
+        {
+          "statement": "越信任 AI，投入的批判性思考越少；对自己越有把握，批判性思考越多——GenAI 把批判性思考的重心移到核对信息、整合回答和对任务负责上",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "自评调查，测的是相关不是因果。和上一条放在一起读：有底子的人才会去核对 AI，而\"核对\"恰恰是 GenAI 时代批判性思考的主要形态。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-13 核对一致——依据：Lee 等，CHI 2025《The Impact of Generative AI on Critical Thinking》摘要：调查 319 名知识工作者、936 个一手案例；\"higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking\" https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/"
+        },
+        {
+          "statement": "评价人机协作要同时看质量、成本和人的能力发展三项（认知经济学）——\"人的能力发展\"最容易被忽略，要隔一段时间换一道题测：在看 AI 建议之前，人能不能提出合理假设、选出最能分辨原因的验证、证据出来后愿不愿意改判",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "成本里人的那一半是时间和认知负担：读材料、纠错、返工。能力发展的关键是\"延迟 + 换题\"：能复述刚看过的报告测到的是记忆，换一个入口、换一套约束还能判断先查哪里才是能力。DPI 三维借过来：动态——任务做到一半证据变了，谁先发现、多快改方向；个性化——同样的工具，对赶交付的人和练归因的人分别带来了什么；交互——人的那次介入实际改变了哪个决定，而不是数聊了几轮。个人层面的计量办法见 [[judgment-ledger]]。",
+          "evidence_type": "理论",
+          "review": "2026-12-13 核对一致——依据：罗翀《AI 能力越强，人越不能退场》（微软亚洲研究院，2026-12-11）全文（Playwright 抓取，至参考文献结束）：\"评估这样的系统，需要同时关注三个维度：质量……成本……人的能力发展……这三个维度共同构成了认知经济学（Cognition Economics）的核心框架\"；DPI Eval（Dynamic、Personalized、Interactive）\"以'人 + AI + 任务'的完整系统为评估对象\" https://mp.weixin.qq.com/s/e3-TWdjVNqkYgO1M1ZYp1w 。原文是研究方向的立场文章，不是实验结果"
+        },
+        {
+          "statement": "每一段工作先分清是在交付还是在训练——熟悉、容易验收的直接交给 AI 做到能验收；有实质取舍的我先给约束和初判、AI 找反例补证据、最后我拍板；想让自己长出来的那项能力才换成刻意练习",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "选哪种按四个量：对这个领域熟不熟、出错代价多大、结果好不好验证、这次想不想借它学会一件事。同一个项目里三种方式来回切换，例子分别是整理来源和写测试脚本、比较两个 Azure 架构、在陌生系统里做故障归因。与 [[generation-evaluation-separation]] 里\"人做 reward model\"的角色纪律是同一个问题的两面：那边管人怎么评，这边管人什么时候自己出手。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "AI 这一侧的成长是学会两件事——带条件的偏好（在哪个环节把决定权交还给人）和把纠错写成能验证的规则；纠错本身也是人的判断练习，要把\"这里不对\"说成一条 AI 能执行的规矩，人得先想清楚错在哪里",
+          "source": "与AI相处之道三：AI时代的健脑房",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "实例来自作者自己的 Claude Code 规则文件：比\"我喜欢简洁\"更有用的是\"写文章之前先给配图初判、讨论后再做\"这类带条件的规矩；很多条规则后面标着日期和当时的原话，因为都来自一次具体纠错（例如 AI 把立场文章转引的数字当成原始发现，于是有了\"要下结论的论文必须读全文\"）；放在按需读取的 Memory 里还被违反的，就提到每次都加载的 CLAUDE.md 里（层级与强制力见 [[claude-code-memory-system]]）。验证方式是看同类错误还会不会再犯，换模型后用真实任务再检验。研究侧的对应物：罗翀文中的 APTI 用日常场景识别协作偏好，以 Skill 和 Hook 在输入端改写每轮指令；[[skillopt]] 把技能当可训练的说明书，修改必须过独立验证集才采纳。",
+          "evidence_type": "实测经验",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "hybrid-linear-attention-architecture",
       "type": "concept",
       "title": "Hybrid 线性注意力架构（Hybrid Linear-Attention Architecture）",
@@ -9015,6 +9189,126 @@
           "evidence": "ICE 用**一个本地端口**同时和三个对端通信：TURN（STUN 拿 srflx、Allocate）、TURN 以 `300 Try-Alternate` 重定向的备用服务器（拿 relay）、媒体服务器（连通检查）。Chrome 对每个回包核对两件事：事务 ID 对得上、**回包来自请求发往的那个地址**（RFC 8445 的防伪造要求）。macOS 透明代理把应用的一个 UDP socket 当作一条\"流\"交给扩展，Global Secure Access 扩展按第一个数据报的目标建流、做一次转发决定、自建 socket 并 `connect` 到该目标——之后同一应用 socket 发往任何地址的包都送到首个对端，回包也显示来自它。后果：发往备用 TURN 的 Allocate 被送回原 TURN、回包源不符被丢 → **没有 relay**；连通检查被送到 TURN、当无关响应丢弃 → `reqSent` 一直涨、`respRecv=0`，约 15 秒 `ice=failed`，DTLS 从未开始。这和\"relay 是企业网保底\"不矛盾：常见企业网问题是\"出向 UDP 到媒体服务器被挡、TURN 可达\"，保底接得住；这次是**端口语义被改**，保底依赖的前提不成立。应用侧无效：后端把 ICE 域名解析成 IP 下发无效（钉死与地址是否合成无关）；`iceTransportPolicy: \"relay\"` 无效（绕不开 300 重定向）；GSA 策略里配 bypass 也不一定有效（bypass 的 UDP 流同样由扩展代发、照样钉死）。**测量纪律**：每个目标新开 socket 的系统层 STUN 测试天然绕开钉死、会全部正常而误判\"网络没问题\"，必须用**同一个 socket 依次发往多个目标**的对照（发往无服务 IP 也收到回复 = 包被转发给首个对端，而非仅回包地址被改写）。凡\"一个端口对多个对端\"的 UDP 都在影响面内（浏览器 WebRTC、P2P/NAT 穿越、mesh VPN），一对一的 TCP 与单服务器 UDP 不受影响——所以\"看视频没问题、开视频会议就有问题\"。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-16 确认——依据：来源 [[Global-Secure-Access：微软SSE的设计与实时媒体问题]]（2026-10-21 修订），修订后原文仍含本条的数字与结论"
+        }
+      ]
+    },
+    {
+      "id": "inference-routing",
+      "type": "concept",
+      "title": "Inference Routing",
+      "summary": "Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义的两层路由：网关按 HTTPRoute 找到一个 InferencePool，再按 EPP 协议问这个 pool 的 Endpoint Picker（EPP）该发给哪个 Pod；EPP 看各副本的运行请求数、排队深度、KV cache 占用和前缀缓存，决定落点。普通负载均衡只看连接数或轮询，不知道哪台机器正忙、持有哪段前缀的缓存，所以多副本自托管模型的尾部延迟主要输在\"排到忙的副本后面\"。\n\n从 v1.6 起规范和实现分开：Inference Extension 只保留 InferencePool API、EPP 协议、一致性测试和轻量参考实现 LWEPP，完整功能的 EPP（打分插件、饱和检测、优先级排队、模型名改写）在 llm-d router。网关一侧有多家实现：agentgateway 这类自部署网关，以及 Azure 的 Application Gateway for Containers（AGC）推理网关（preview），后者托管 L7 入口、WAF 和按请求体取模型名的 BBR，InferencePool 与 EPP 仍由自己部署。EPP 在每个请求的关键路径上，挂上 InferencePool 的路由也会失去一批普通 Service 后端才有的网关能力，这两点是做方案时最需要提前说清的。",
+      "tags": [
+        "wiki",
+        "concept",
+        "inference-routing",
+        "llm-serving",
+        "gateway-api-inference-extension",
+        "kubernetes"
+      ],
+      "category": "LLM 推理与训练",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 9,
+      "avg_confidence": 0.69,
+      "claims": [
+        {
+          "statement": "Inference Routing 是两层路由——网关只负责找到 InferencePool，具体发给哪个 Pod 由 EPP 按 KV cache、LoRA、队列深度决定；它本身就是一个标准化的 ext_proc 扩展",
+          "source": "agentgateway的定位与扩展机制",
+          "first_seen": "2026-11-25",
+          "last_updated": "2026-11-29",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和 [[llm-serving]]\"编排层守住缓存命中\"一致。（2026-12-13 自 [[llm-serving]] 搬入，原文与置信度不变）",
+          "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "AGC 推理网关托管的是入口那一半——L7 入口、WAF 和 BBR 归 Azure，InferencePool、EPP、模型 Pod 和 GPU 节点池归自己；只有 HTTPRoute 的 backendRef 指向 InferencePool 才调用 EPP，同一组 Pod 挂在普通 Service 后面就是普通负载均衡",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "一次请求四步：客户端发 OpenAI 兼容请求 → BBR 读请求体 `model` 字段写进 `X-Gateway-Model-Name`，HTTPRoute 按它选 pool → AGC 经 EPP 协议问该 pool 的 EPP → 转发到选中的 Pod。社区方案里 BBR 是要自己部署、扩缩、打补丁的一层 payload processor，AGC 把它做进了网关。取不到模型名时直接拒绝，不会悄悄发到别的模型（Learn 原文：\"favors correctness\"）。网关和 EPP 本身不需要 GPU。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 核对一致——依据：Microsoft Learn《Application Gateway for Containers - Inference gateway》\"Building blocks\"节（\"Application Gateway for Containers provides the first part and a managed body-based routing processor. You provide the InferencePool and the endpoint picker in your cluster.\"）与\"How Application Gateway for Containers uses inference resources\"节（\"Routes that target Kubernetes Service backends don't invoke the EPP … even when the Service selects the same model server pods.\"）https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/inference-gateway"
+        },
+        {
+          "statement": "AGC 的 BBR 只读请求体前 8KB——`model` 放在开头时 100KB 以上的请求体也能正常路由，放在 8KB 之后请求被丢弃，缺 `model` 返回 400；客户端构造请求要把 `model` 放在最前面",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "读到模型名就不再往下读，体积变大没有带来性能下降。长 prompt 在前、`model` 在后的请求体会被拒，这在自己拼 JSON 的客户端里很容易出现。多个 InferencePool 服务不同模型时，BBR 按模型名分流到各自的 pool。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 待定——依据：Learn 公开页只写了\"取不到模型名就拒绝\"，8KB 窗口、400 状态码和 100KB 请求体的结果来自 AGC 团队 preview 阶段的边界测试，公开文档未列出；GA 前可能变化"
+        },
+        {
+          "statement": "Gateway API Inference Extension 从 v1.6 起只保留规范——InferencePool API、EPP 协议、一致性测试和轻量参考实现 LWEPP；完整功能的 EPP、InferenceObjective、InferenceModelRewrite、EndpointPickerConfig 与 BBR 移到 llm-d，旧 `v1alpha2` 资源要装 llm-d 的 CRD 重建",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "部署上的两个后果：要按 KV cache、队列深度、前缀缓存打分和按优先级排队，EPP 就选 llm-d router，LWEPP 只用来验证网关、pool 和模型服务接通没有；AGC、Inference Extension、llm-d 三方各自发版，清单要和集群里装的 CRD 对上。每个 InferencePool 对应一个 EPP，llm-d router 通常按 pool 用 Helm 装，一次建出 InferencePool、EPP 和它的配置。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 核对一致——依据：Learn 同页\"Changes in Gateway API Inference Extension v1.6\"表（InferenceObjective → `llm-d.ai/v1`，InferenceModelRewrite → `llm-d.ai/v1alpha2`，InferencePool `inference.networking.k8s.io/v1` 不变）与\"Endpoint picker implementations\"表（LWEPP 用于一致性测试与协议验证，不含打分插件、flow control）；Limitations 节要求三方 CRD 版本对齐"
+        },
+        {
+          "statement": "EPP 在每个请求的关键路径上，默认 FailClose——EPP 不响应时网关拒绝请求；FailOpen 保住可用性，但缓存亲和、优先级和模型名改写失效，用了 InferenceModelRewrite 的 pool 会把原始模型名打到模型服务上",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "EPP 不是旁路的指标系统，要按关键组件对待：生产 pool 跑多个副本、盯健康状态。选 FailOpen 还是 FailClose 取决于这个 pool 更看重可用性还是\"必须经过选路决策\"；做了模型名映射的 pool，要么让模型服务也认原始名字，要么保持 FailClose。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 核对一致——依据：Learn 同页\"Failure behavior\"节（\"FailClose is the default.\"；FailOpen \"loses EPP behaviors such as cache affinity, priority, and model rewrites until the EPP recovers\"；InferenceModelRewrite 下\"Ensure the model servers can serve that name, or use FailClose\"）与\"Operational considerations\"节（\"Size and monitor it like a critical application component, and run more than one replica for production pools.\"）"
+        },
+        {
+          "statement": "EPP 按加权打分选副本、用饱和检测把忙的 Pod 排除在外——AGC preview 测试里运行请求数权重 2、KV cache 与队列各权重 1，把一个副本灌到饱和后，探测请求全部落到空闲副本；前缀缓存命中、LoRA、按 SLO 路由在 AGC 上还没有验证数据",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "测试做法：两个刻意压小容量的 vLLM 副本（`--max-num-seqs 4`、`--gpu-memory-utilization 0.15`，A10），在容器里直接往其中一个灌请求、不经 EPP，再从网关发探测请求。热 Pod 运行 4 个、KV cache 20%、排队 16，冷 Pod 全 0；饱和阈值为排队数 > 1 或 KV cache > 50%，max-score-picker 每次都选冷 Pod。EPP 约每 15 秒抓一次模型服务指标。\"同一会话发回持有 KV cache 的副本\"这条在 AGC 上不能当成已验证能力写进方案，见 [[prefix-caching]]。",
+          "evidence_type": "实测经验",
+          "review": "2026-12-13 待定——依据：打分插件种类（prefix-cache affinity、queue depth、KV cache utilization、active requests）与饱和检测由 Learn\"Endpoint picker implementations\"表确认；权重、阈值和测试结果来自 AGC 团队 preview 测试（Inference Extension v1.4.0，拆分之前），非作者本人实测，公开文档未列"
+        },
+        {
+          "statement": "挂上 InferencePool 的路由会失去一批 Service 后端的网关能力——公开文档列出的是 JWT 校验（AuthPolicy）不可用；preview 阶段健康探测、gRPC 路由、会话亲和与路由超时、HTTPRoute 的 timeout / retry、端到端 TLS、负载均衡策略也都不扩展到 InferencePool",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "原因大多是\"选路交给了 EPP\"：InferencePool 后端默认视为健康，会话行为和负载均衡由 EPP 决定。落到方案上四点：长时间的 SSE 没有路由级超时可调，客户端和模型服务两边各设超时，端到端测试专门验证流会不会被 Envoy 默认超时切断；健康判断交给 EPP 和 Pod 的 readiness，readiness probe 要真实反映模型加载完成；网关到 Pod 这一段做不了端到端 TLS，合规要求要在集群网络层另想办法；身份校验放在更前一层或交给应用。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 部分核对——依据：Learn 同页 Limitations 节只列了 JWT（\"JWT validation defined by an AuthPolicy isn't currently supported on routes whose backend is an InferencePool.\"）、只管自托管模型、CRD 版本对齐三条；其余六项来自 AGC 团队 preview 测试，公开页未列，GA 前可能变化。Learn\"Operational considerations\"另有\"Validate streaming behavior when testing end-to-end latency and timeout settings\""
+        },
+        {
+          "statement": "按负载选副本的收益在尾部——AGC preview benchmark 中 EPP 路由的 p95 首 token 时间比 Service 轮询低 54%，中位数只低 4%，吞吐持平；这是 3B 小模型、3 张 A10、最高 15 req/s、共 90 秒的低负载测试，测到的主要是避开忙副本，不是前缀缓存亲和",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "TTFT 中位数 69.9ms 对 73.0ms，p95 94.8ms 对 205.9ms：轮询不看负载，总有请求排到正忙的 Pod 后面，EPP 绕开了这部分排队。整体请求延迟各分位低 7%~8%，每输出 token 时间 p99 低 28%；每秒 token 数只差 0.3%——GPU 总算力没变，路由只是把活分得更均匀；两边各 4 个失败，都是输入超过 `max-model-len`，与路由无关。至少说明多出 EPP 这一跳没有让延迟变差。负载更高、上下文更长、多轮共享前缀多的场景，这组数据回答不了；读数方法见 [[throughput-latency-operating-point]]。",
+          "evidence_type": "实测经验",
+          "review": "2026-12-13 待定——依据：转引 AGC 团队 preview 数据（inference-perf；Qwen2.5-3B-Instruct、vLLM、3 台 NV36ads_A10_v5、5/10/15 req/s 各 30 秒、两种路由各 900 请求），非作者实测，未公开发布；未写明 EPP 启用了哪些 scorer"
+        },
+        {
+          "statement": "推理路由只管 Kubernetes 上自托管的多副本模型——路由到 Azure OpenAI、Foundry 这类托管端点不在范围内，归 AI Gateway / APIM；只有一两个副本或模型全在云上，用不上 EPP",
+          "source": "AGC推理网关：托管边界与实测",
+          "first_seen": "2026-12-10",
+          "last_updated": "2026-12-13",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "三种情形：模型自托管在 AKS、多副本、入口想要托管的 L7 和 WAF，选 AGC 推理网关；同一网关还要代理 MCP、A2A，或集群不在 AKS 上，选 agentgateway 这类自部署网关，它同样能接 InferencePool 和 EPP；只有一两个副本或模型全在云上，普通负载均衡或 [[ai-gateway]] 就够。",
+          "evidence_type": "产品与服务",
+          "review": "2026-12-13 核对一致（范围部分）——依据：Learn 同页 Limitations 首条（\"Routing directly to public or managed model provider endpoints is outside the scope of this integration.\"）；网关选择的三分支是作者的方案判断"
         }
       ]
     },
@@ -9402,8 +9696,8 @@
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.68,
+      "claims_count": 4,
+      "avg_confidence": 0.7,
       "claims": [
         {
           "statement": "推理成本按五层归因——架构定长期价格下限，引擎与系统定可售吞吐，编排守住缓存命中，API 定计费口径，硬件定能效；理论 FLOPs 降低要穿过引擎与系统层才会变成账单降价",
@@ -9447,17 +9741,6 @@
           "status": "active",
           "evidence": "选型的具体分档（llama.cpp / SGLang / vLLM）与\"SGLang 领先是设计基因\"的论证在 [[hybrid-inference-framework-selection]]；这里补的是选型要带的两个前提。一是日期：SGLang 在 Hybrid 上的领先是先发优势与时间窗口，不是永久护城河，vLLM 在追（跟踪 Hybrid 前缀缓存的 tracking issue），所以选型结论要写明是哪个时间点的快照。二是读数：同一套硬件能同时给出 1.9× 与 104× 两个不矛盾的数，它们是吞吐—延迟曲线上不同工作点的读数；per-kW 与 per-chip、峰时与谷时是不同分母（[[throughput-latency-operating-point]]）。最后的口径是每成功任务成本——便宜模型重试三次就可能比一次做对的贵模型更贵（[[cost-per-task]]）。",
           "evidence_type": "产品与服务",
-          "review": ""
-        },
-        {
-          "statement": "Inference Routing 是两层路由——网关只负责找到 InferencePool，具体发给哪个 Pod 由 EPP 按 KV cache、LoRA、队列深度决定；它本身就是一个标准化的 ext_proc 扩展",
-          "source": "agentgateway的定位与扩展机制",
-          "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.6,
-          "status": "active",
-          "evidence": "普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和本页\"编排层守住缓存命中\"一致。",
-          "evidence_type": "",
           "review": ""
         }
       ]
@@ -11481,7 +11764,7 @@
           "statement": "agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示",
           "source": "Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure",
           "first_seen": "2026-05-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-13",
           "confidence": 0.6,
           "status": "active",
           "evidence": "分层：Dynamo 是分布式推理的控制面（调度请求、分配 GPU、管理 KV），vLLM / SGLang 是单机数据面（生成 token、批处理、显存）。agent 负载的特征是多轮长上下文、一次任务串联多轮推理、前后台任务并行、要求 TTFT 低——单机引擎的前缀缓存在多副本下会被打散，路由不认会话就命中不了。Dynamo 1.0 的对应机制：请求携带 agent hints（延迟敏感度、预估输出长度、缓存控制）；KV 感知 + 优先级路由（共享前缀的请求送同一节点、实时对话优先、后台批处理延后）；KV pinning（关键块常驻，显存不够先迁到 CPU 内存而不是删）；按会话 ID 路由到持有对应 KV 的 worker；节点故障时迁移未完成请求。在 AKS 上经 Gateway API Inference Extension 把 KV 路由插件嵌进端点选择。来自厂商发布材料的整理，未实测。与 Foundry 托管缓存\"只有路由到恰好持有条目的机器才命中\"是同一个约束的两面：托管侧不可控，自托管侧要靠编排层解决。",
@@ -15785,6 +16068,59 @@
       ]
     },
     {
+      "id": "judgment-ledger",
+      "type": "method",
+      "title": "Judgment Ledger",
+      "summary": "wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：用 Agent 久了，我自己的判断有没有变好。判断账本给重要问题记两条——看 Agent 结果之前的预测（答案、几成把握、打算先查哪里、为什么），和最后改判或确认的证据（是哪一条、靠文档和 Agent 定下来的，还是必须亲自部署运行才定得下来）——再按问题类型攒一个季度，看三个数：预测命中率、首查命中率、下场比例。\n\n它要回答的是一句话：**我的判断在哪类问题上变准了，又在哪类问题上仍然需要亲自下到实现和运行现场。** 前者可以更多交给 Agent、只审结论；后者不能因为 Agent 给了流畅的答案就跳过实测。账本记的是\"我怎么判断\"，不进 wiki 的 Claim（Claim 记的是世界是什么样），回看时按类型汇总。",
+      "tags": [
+        "wiki",
+        "method",
+        "pkc",
+        "human-ai-collaboration",
+        "calibration"
+      ],
+      "category": "",
+      "method_type": "workflow",
+      "decision_status": null,
+      "claims_count": 3,
+      "avg_confidence": 0.55,
+      "claims": [
+        {
+          "statement": "判断账本用三个数衡量人的判断——预测命中率看直觉靠不靠得住，首查命中率看知不知道先查哪里（最接近架构能力），下场比例看哪类问题还不能交给文档和 Agent",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "能复述刚看过的报告说明理解了、记住了；换一个入口、换一套约束，在看到 Agent 答案之前还能提出自己的解释，挑出最能分辨对错的那项验证，证据出来后愿意改判，这才接近架构能力。这组指标是设计，还没有攒满一个季度的数据。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "账本要防自我安慰，靠三条规矩——预测必须在看结果之前写下，样本少只看方向，隔一段时间换场景再考一次",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.55,
+          "status": "active",
+          "evidence": "三条分别防三种自欺：事后补写预测会被结果带偏；五条以内的比例波动大，看起来像进步其实是噪声；只在原题上准是记住了答案。健脑房一文把它作为\"能计量\"那条原则的具体做法，与\"隔一段时间、换一道题\"的能力评估一致（[[human-ai-collaboration]]）。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "账本记的是\"我怎么判断\"，不进 wiki 的 Claim——Claim 记世界是什么样，两者分开存、分开回看",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "混在一起会让 Claim 带上个人的犹豫和误判，也让账本没法按问题类型汇总。研究简报里预测和改判两栏单独存，其余字段交给知识编译流程改 Claim（[[personal-knowledge-compiler-workflow]]）。",
+          "evidence_type": "理论",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "ontology-coverage-testing",
       "type": "method",
       "title": "Ontology Coverage Testing",
@@ -15805,7 +16141,7 @@
           "statement": "模型生成查询这部分无法证明覆盖了所有分支，只能测出来、管起来——确定性部分做严到全覆盖，不确定部分用测试集和线上记录衡量",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.6,
           "status": "active",
           "evidence": "本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[enterprise-ontology]] 里 OWL 2 QL 与五条执行路线那两条：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。",
@@ -15816,7 +16152,7 @@
           "statement": "只看平均准确率会掩盖没走到的分支——题目要按关系路径设计、统计\"哪些关系和路径从没被测到\"，才算这个场景下的分支覆盖率",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.55,
           "status": "active",
           "evidence": "平均分好看可能只是题目没走到难的分支。同一把尺子用在 [[graphrag]] 的四组对比里（开放式 GraphRAG、LazyGraphRAG、本体约束抽取、加一轮专家审核回流），用同一批专家题比准确率与成本，再按关系路径统计覆盖。",
@@ -15946,8 +16282,8 @@
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
-      "claims_count": 2,
-      "avg_confidence": 0.7,
+      "claims_count": 4,
+      "avg_confidence": 0.62,
       "claims": [
         {
           "statement": "日记存在写入与消费的结构错配",
@@ -15970,6 +16306,28 @@
           "evidence": "\"RAG = search, LLM Wiki = writing a book\"。Karpathy 模型。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 LLM Wiki（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章"
+        },
+        {
+          "statement": "wiki 管住了\"知道什么\"，\"正在查什么\"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "简单问题（一个事实、一份 README、一次核对）走\"发现差距 → 更新 Claim\"已经走通，如 12-07 差距报告指出 GraphRAG 仓库进入维护模式，12-09 对照 README 复核写进复核记录。证据分三种（文档写了什么、实验观察到什么、方案里能承诺什么）、要跨几天、会分出几个方向的问题，研究过程需要单独的地方：wiki 的图谱是全局的、位置不表达意思，研究画布围绕一个问题、位置有意思但没有置信度、用完就散，一个负责发现和沉淀，一个负责中间的研究。简报字段：差距主题和原 Claim、要回答的问题、证据（来源、版本或日期、支持 / 限制 / 反例）、候选结论、适用条件、仍待验证；预测与改判两栏单独存（[[judgment-ledger]]）。2026-12-11 试跑时，Codex 桌面端读 Huabu 的 Space 目录后按五项写出了研究简报（见实践记录）。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "研究现场借三点——从差距切出一小块图开工（上下文边界清楚胜过多）、证据和结论并排并标出\"支持 / 限制适用范围 / 仍待验证\"、Agent 查到的东西回到对应位置而不是堆在对话末尾",
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "选一个待验证的 Claim，带上相关的 wiki 节点、原始来源和反例，再给一个明确的问题（\"这条结论适用于哪个版本和配置？\"）：全图负责发现关联，小范围材料负责让一次核查有边界，这和 Huabu 让 Agent 从所在 Frame 出发理解任务是一个道理（空间上下文见 [[context-engineering]]）。复核时直接看证据和判断之间的连线，几天后接着做也不用从头回忆。",
+          "evidence_type": "理论",
+          "review": ""
         }
       ]
     },
@@ -18984,6 +19342,12 @@
       "description": "网关认会话与限流，推理服务负责生成"
     },
     {
+      "source": "ai-gateway",
+      "target": "inference-routing",
+      "relation_type": "contrasts",
+      "description": "推理路由在自托管副本之间选 Pod；托管端点（Azure OpenAI、Foundry）不在它的范围内，归 AI 网关 / APIM"
+    },
+    {
       "source": "ai-inference-asic",
       "target": "llm-serving",
       "relation_type": "part-of",
@@ -19042,6 +19406,24 @@
       "target": "harness-engineering",
       "relation_type": "constrains",
       "description": "新人、新领域、安全关键场景下不能把验证全部交给 harness"
+    },
+    {
+      "source": "ai-skill-formation",
+      "target": "human-ai-collaboration",
+      "relation_type": "part-of",
+      "description": "人机协作里人这一侧：协作中人的能力会不会流失、怎么练"
+    },
+    {
+      "source": "ai-skill-formation",
+      "target": "critical-thinking",
+      "relation_type": "uses",
+      "description": "核心力量里的先想后看、定义问题、对自己判断的觉察，练法在思考训练那边"
+    },
+    {
+      "source": "ai-skill-formation",
+      "target": "judgment-ledger",
+      "relation_type": "uses",
+      "description": "健脑房里\"能计量\"那一条的具体做法"
     },
     {
       "source": "ai-writing-fingerprint",
@@ -20688,6 +21070,42 @@
       "description": "Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern"
     },
     {
+      "source": "human-ai-collaboration",
+      "target": "ai-skill-formation",
+      "relation_type": "part-of",
+      "description": "子项：人这一侧的能力会不会在协作中流失、怎么练"
+    },
+    {
+      "source": "human-ai-collaboration",
+      "target": "critical-thinking",
+      "relation_type": "uses",
+      "description": "人的判断底子：组合加分还是减分取决于它"
+    },
+    {
+      "source": "human-ai-collaboration",
+      "target": "skillopt",
+      "relation_type": "uses",
+      "description": "AI 这一侧把纠错变成能验证的技能改动"
+    },
+    {
+      "source": "human-ai-collaboration",
+      "target": "claude-code-memory-system",
+      "relation_type": "uses",
+      "description": "偏好与规则放在哪一层、强制力多大"
+    },
+    {
+      "source": "human-ai-collaboration",
+      "target": "generation-evaluation-separation",
+      "relation_type": "contrasts",
+      "description": "那边管人怎么评 AI 的输出，这边管人什么时候自己先出手"
+    },
+    {
+      "source": "human-ai-collaboration",
+      "target": "judgment-ledger",
+      "relation_type": "uses",
+      "description": "个人层面计量\"人的能力发展\"：看结果前写预测、按类型统计命中率"
+    },
+    {
       "source": "hybrid-linear-attention-architecture",
       "target": "llm-serving",
       "relation_type": "part-of",
@@ -20722,6 +21140,36 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "数字人 WebRTC 下行通道的建连层"
+    },
+    {
+      "source": "inference-routing",
+      "target": "llm-serving",
+      "relation_type": "part-of",
+      "description": "多副本推理服务的流量入口一层：在引擎之前决定请求落到哪个副本"
+    },
+    {
+      "source": "inference-routing",
+      "target": "prefix-caching",
+      "relation_type": "uses",
+      "description": "EPP 的前缀缓存亲和打分，让共享前缀的请求回到持有缓存的副本"
+    },
+    {
+      "source": "inference-routing",
+      "target": "ai-gateway",
+      "relation_type": "contrasts",
+      "description": "推理路由在自托管副本之间选 Pod，AI 网关在模型与供应商之间选端点、管会话与限流"
+    },
+    {
+      "source": "inference-routing",
+      "target": "model-routing",
+      "relation_type": "contrasts",
+      "description": "模型路由选用哪个模型，推理路由在同一模型的副本之间选落点"
+    },
+    {
+      "source": "inference-routing",
+      "target": "throughput-latency-operating-point",
+      "relation_type": "uses",
+      "description": "benchmark 读数要看负载档位与分位数"
     },
     {
       "source": "is-ought-problem",
@@ -20842,6 +21290,12 @@
       "target": "ai-gateway",
       "relation_type": "contrasts",
       "description": "网关认会话与限流，推理服务负责生成"
+    },
+    {
+      "source": "llm-serving",
+      "target": "inference-routing",
+      "relation_type": "part-of",
+      "description": "子项：多副本之间按负载与缓存选落点的入口一层（InferencePool + EPP）"
     },
     {
       "source": "llm-wiki",
@@ -22704,6 +23158,30 @@
       "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查"
     },
     {
+      "source": "judgment-ledger",
+      "target": "personal-knowledge-compiler-workflow",
+      "relation_type": "part-of",
+      "description": "研究阶段的一部分：预测与改判两栏随研究简报单独保存"
+    },
+    {
+      "source": "judgment-ledger",
+      "target": "ai-skill-formation",
+      "relation_type": "addresses",
+      "description": "针对\"用 Agent 久了判断会不会变差\"这个问题给出计量办法"
+    },
+    {
+      "source": "judgment-ledger",
+      "target": "confidence-calibration",
+      "relation_type": "uses",
+      "description": "记几成把握、按类型看命中率，是把校准的思路用在自己的判断上"
+    },
+    {
+      "source": "judgment-ledger",
+      "target": "critical-thinking",
+      "relation_type": "uses",
+      "description": "预测—取证—改判对应六层思考里的推演与反思"
+    },
+    {
       "source": "ontology-coverage-testing",
       "target": "enterprise-ontology",
       "relation_type": "part-of",
@@ -22774,6 +23252,18 @@
       "target": "llm-wiki",
       "relation_type": "grounds",
       "description": "LLM Wiki 是此工作流的理论基础"
+    },
+    {
+      "source": "personal-knowledge-compiler-workflow",
+      "target": "context-engineering",
+      "relation_type": "uses",
+      "description": "研究现场按一小块图给 Agent 上下文，边界清楚胜过多"
+    },
+    {
+      "source": "personal-knowledge-compiler-workflow",
+      "target": "judgment-ledger",
+      "relation_type": "part-of",
+      "description": "子项：研究阶段单独保存的预测与改判记录"
     },
     {
       "source": "pre-run-three-number-accounting",
@@ -23532,6 +24022,7 @@
         "recursive-self-improvement",
         "hermes-agent",
         "agent-zero",
+        "human-ai-collaboration",
         "ai-skill-formation",
         "negative-feedback",
         "conjugate-transformation",
@@ -23553,6 +24044,7 @@
       "name": "LLM 推理与训练",
       "members": [
         "llm-serving",
+        "inference-routing",
         "hybrid-linear-attention-architecture",
         "prefix-caching",
         "automatic-prompt-optimization",
