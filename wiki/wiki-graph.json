@@ -2893,7 +2893,7 @@
           "status": "active",
           "evidence": "观察性研究，作者措辞是\"may have improved\"，因果方向不能说死。它给健脑房的\"有乐趣\"一条提供了现成的球场：围棋、国际象棋被 AI 超越后，人拿 AI 当陪练，下棋的人并没有走光。",
           "evidence_type": "实验论文",
-          "review": "2026-12-13 核对一致——依据：Shin、Kim、van Opheusden、Griffiths，PNAS 2023《Superhuman artificial intelligence can improve human decision-making by increasing novelty》摘要与 Significance：分析 1950—2021 年职业棋手 580 多万手棋，用超人 AI 估算决策质量；\"humans began to make significantly better decisions following the advent of superhuman AI\"，novel decisions \"occurred more frequently and became associated with higher decision quality\" https://www.pnas.org/doi/10.1073/pnas.2214840120"
+          "review": "2026-12-13 核对一致——依据：Shin、Kim、van Opheusden、Griffiths，PNAS 2023《Superhuman artificial intelligence can improve human decision-making by increasing novelty》摘要与 Significance：分析 1950—2021 年职业棋手 580 多万手棋，用超人 AI 估算决策质量；\"humans began to make significantly better decisions following the advent of superhuman AI\"，novel decisions \"occurred more frequently and became associated with higher decision quality\" https://www.pnas.org/doi/10.1073/pnas.2214840120 。仅摘要与 Significance，未读全文"
         }
       ]
     },
@@ -8969,7 +8969,7 @@
           "status": "active",
           "evidence": "自评调查，测的是相关不是因果。和上一条放在一起读：有底子的人才会去核对 AI，而\"核对\"恰恰是 GenAI 时代批判性思考的主要形态。",
           "evidence_type": "实验论文",
-          "review": "2026-12-13 核对一致——依据：Lee 等，CHI 2025《The Impact of Generative AI on Critical Thinking》摘要：调查 319 名知识工作者、936 个一手案例；\"higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking\" https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/"
+          "review": "2026-12-13 核对一致——依据：Lee 等，CHI 2025《The Impact of Generative AI on Critical Thinking》摘要：调查 319 名知识工作者、936 个一手案例；\"higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking\" https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/ 。仅摘要，未读全文"
         },
         {
           "statement": "评价人机协作要同时看质量、成本和人的能力发展三项（认知经济学）——\"人的能力发展\"最容易被忽略，要隔一段时间换一道题测：在看 AI 建议之前，人能不能提出合理假设、选出最能分辨原因的验证、证据出来后愿不愿意改判",
