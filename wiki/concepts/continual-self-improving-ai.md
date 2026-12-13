@@ -1,7 +1,7 @@
 ---
 title: "Continually Self-Improving AI"
 created: "2026-04-13"
-updated: "2026-11-07"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -46,11 +46,11 @@ related:
 
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-04-13
-- **最近更新**：2026-07-06
+- **最近更新**：2026-12-13
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：arXiv 2409.07431 摘要可见 EntiGraph 与 RAG 结合，但『源语料小约 10,000 倍』与『接近 RAG』数字本轮页面未取到全文
+- **复核**：2026-12-13 确认——依据：[Synthetic continued pretraining（arXiv 2409.07431 全文）](https://arxiv.org/abs/2409.07431)：“we use a corpus that is 10,000× smaller than the smallest modern corpus for domain-adaptive CPT”（1.3M tokens）；§5 小节标题“EntiGraph continued pretraining alone approaches RAG performance”，455M 合成 token 拿到源文档在推理时可见情形下 80% 的准确率提升，且与 RAG 互补
 
 > 通过实体-关系合成语料 + 持续预训练，源语料可比传统 CPT 小约 10,000 倍。
 
@@ -97,11 +97,11 @@ related:
 
 - **来源**：[[2026-07-07-LifeSkill]]
 - **首次出现**：2026-07-07
-- **最近更新**：2026-07-07
+- **最近更新**：2026-12-13
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：LifeSkill 的 OSI 机制细节本轮仅确认论文存在，未取到正文
+- **复核**：2026-12-13 确认——依据：[Learning While Acting: LifeSkill（arXiv 2606.04815v2 全文）](https://arxiv.org/abs/2606.04815) §3.4：OSI “updates online using successful skill-conditioned trajectories after removing the explicit skill scaffold from the input, so that useful behaviors are absorbed into the model parameters”，目的是避免经验检索带来的 context 膨胀。“不可移植、灾难性遗忘”等代价是本条的推断，论文未作实验
 
 > LifeSkill 对 skill 生命周期的判断比它的算法更有启发：主流 skill-library/skill-injection 默认 skill 是持久外部资产（抽出→存库→检索注入 context，agent 一直依赖它）；LifeSkill 反过来主张 **skill 不该一直存在于 prompt 中，而应最终消失**。机制是 OSI（Online Skill Internalization）：用一条有效 skill 成功完成任务后，**把 skill 从输入里移除**，再用这条"已去掉提示"的成功轨迹训练 policy——skill 描述的本领被内化成模型自己的能力。类比人学开车：初学默念"离合、油门、看后视镜"（skill 在 prompt 里），熟练后消融进肌肉记忆（内化进权重）。这是它和整簇"不改参数"方法的分水岭：那三篇优化"如何更好地用外部拐杖"，LifeSkill 优化"如何把拐杖变成腿"。代价：不可移植、不可外科删除、有灾难性遗忘风险。
 
@@ -124,6 +124,7 @@ related:
 - 2026-09-28：注入 FinOps 系列 02 Claim——RSI 术语澄清 + 与数据飞轮三维对照 + "进内圈判据=写得出验证器"；RSI 作本页别名收入（维持 09-23 不独立建页裁决），[[data-flywheel]] 建页后本页承接"内圈"一侧。
 - 2026-10-24：[[recursive-self-improvement]] 独立建页（解除 RSI 别名 HOLD）。RSI / Recursive Self-Improvement / 递归自我改进三个别名移出；两条 RSI Claim（Dream-RSI 三层正交坐标、FinOps 02 术语澄清与飞轮对照）原样迁到新页。本页回到持续学习主题（EntiGraph/SBP、CL-RL 四篇、skill 内化、hybrid 架构）。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2、待定 2、确认 2
+- 2026-12-13：/loop-revalidate（Loop⑥）——确认 2（EntiGraph 与 LifeSkill OSI，arXiv 2409.07431、2606.04815 全文核对）
 
 ## 关联概念
 

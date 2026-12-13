@@ -55,7 +55,6 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 - **读**：[[skillopt]]、[[SkillOpt系列01：源码篇]]、[[SkillOpt系列04：APO与SkillOpt联合展望]]、[[2026-07-01-SkillOpt]]
 - **前置**：第 2 站
 - **用时**：约 2.5 小时
-- **⚠️ stale**：[[skillopt]] 1/11（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 SkillOpt 把 SGD 的哪四个机件搬进文本空间：有界学习率、拒绝记忆、慢权重、meta-learning
   - 能解释"分数当筛子不当梯度"为什么是 SkillOpt 与 RL 的真正分野
@@ -89,7 +88,6 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 - **读**：[[2026-09-22-Dream-RSI]]、[[continual-self-improving-ai]]、[[2026-07-07-LifeSkill]]
 - **前置**：第 3、5 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[continual-self-improving-ai]] 2/7（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 Dream-RSI 的"做梦"是什么：把探索历史变成可回放的仿真器，候选在上线前就能打分
   - 能对比"Dream-RSI 在梦里挑，Copilot Dreaming 在梦里写"
@@ -121,6 +119,6 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 
 ## 这条路径暴露的缺口
 
-- **stale 集中**：第 2~4 站的方法页几乎全部 stale，优先 `/revalidate skillopt`、`automatic-prompt-optimization`、`meta-harness`
+- **stale 余量**：2026-12-13 复核后 [[skillopt]]、[[continual-self-improving-ai]] 已清零，剩 [[automatic-prompt-optimization]] 1、[[prompt-optimization-tool-selection]] 1、[[hermes-agent]] 2，都已查到需修订的证据，等「🔁 待审复核」积压清空后提议
 - **缺概念页**：Harness²（递归 harness 优化）还没有独立页，目前只在知识差距报告里
 - **决策页**：[[prompt-optimization-tool-selection]] 需要补上"SkillOpt vs Harness² 类方法"的对照

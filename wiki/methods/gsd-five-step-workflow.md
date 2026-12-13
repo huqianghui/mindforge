@@ -4,7 +4,7 @@ aliases:
   - "GSD 五步开发工作流"
   - "Get Shit Done Workflow"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - method
@@ -100,7 +100,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 - **置信度**：0.7
 - **状态**：stale
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：属作者自己的融合实践，库内无更新实测，官方资料也未覆盖，无法独立验证
+- **复核**：2026-12-13 待定——依据：库内较新的 [[Vibe-Coding系列14：Harness框架的Skill化收敛]] 讲触发路径时，把确定性入口归于 slash command（“命令即路由，不靠模型猜”），自然语言触发靠 agent 的 `description` 自动匹配，没有直接验证“CLAUDE.md 路由表消除 skill 匹配歧义”；仍无独立实测。连续两轮待定，建议裁决
 
 > Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。
 
@@ -110,6 +110,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 （暂无实践记录）
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 1、待定 1
+- 2026-12-13：/loop-revalidate（Loop⑥）——待定 1（CLAUDE.md 声明式路由，连续两轮无独立实测，建议裁决）
 
 ## 关联概念
 

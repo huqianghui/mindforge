@@ -1,7 +1,7 @@
 ---
 title: "Agent Lightning"
 created: "2026-06-29"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -134,11 +134,11 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 - **来源**：[[Agent-Lightning系列04：APO源码剖析]]
 - **首次出现**：2026-06-26
-- **最近更新**：2026-06-29
+- **最近更新**：2026-12-13
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-22 待定——依据：v1.0 主干的 apo.py 原路径已 404（目录重组），本轮未取到新版 APO 源码，无法判断 0.3.1 结论是否仍成立
+- **复核**：2026-12-13 确认——依据：[microsoft/agent-lightning `archive/agl` 分支 apo.py](https://github.com/microsoft/agent-lightning/blob/archive/agl/agentlightning/algorithm/apo/apo.py)（该分支 `__version__` 为 0.3.1）：critique 与 edit 都是对 `gradient_model` / `apply_edit_model` 的一次 LLM 调用，选优是 `sorted(candidates, key=score, reverse=True)[:beam_width]`，没有独立 agent 进程。本条描述的是 0.3.1 源码；v1.0 main 已无 `algorithm/apo` 目录（见同页「0.3.1 内置算法只有 APO + VERL」Claim）
 
 > 逐行打开 `apo.py` 后戳破两个直觉误解：① APO 算法核心就是「LLM 调用 + `sorted`（按 reward 排序选优）」，没有神秘机制；② APO 内部的"多 agent 协作"（Judge/Critic/Editor/BeamSearch）是同一个 LLM 扮演的虚拟角色，不是多个独立 agent 进程。这与 [[rejection-sampling-finetuning]] 的「内核是 sorted」形成同构——APO 和 SFT 共享「采样 → 按 reward 排序 → 取优」的对称结构。
 
@@ -199,6 +199,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - 2026-09-04：注入 dsh session log 轨迹采集前端 Claim（五平台横评 + 日记 DSH 深挖场景 3）——框架首次获得"真实工作负载轨迹来源"的候选拼图，置信度 0.5 待 DSH 前置验证（headless/事件钩子）后调整。
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 4、长效 2、确认 1
 - 2026-11-22：loop-revalidate（Loop⑥）复核——确认 3、待定 1
+- 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（APO 算法本质，对照 `archive/agl` 分支 0.3.1 apo.py；v1.0 main 已移除 APO）
 
 ## 关联概念
 

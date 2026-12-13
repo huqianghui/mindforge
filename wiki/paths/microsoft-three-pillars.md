@@ -44,7 +44,6 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 - **读**：[[harness-engineering]]（Claim「选 harness 就是选行为语义」「harness 按归谁、能不能改分三类」「Agent framework 是 dev-time 概念，harness 是 run-time 实体」）、[[agent-infra-three-layers]]
 - **前置**：第 1 站
 - **用时**：约 1 小时
-- **⚠️ stale**：[[harness-engineering]] 1/20（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能用一句话区分 framework、harness、runtime、platform，并各举一个微软的例子
   - 能把三个支柱放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵，说出各自落在哪一格

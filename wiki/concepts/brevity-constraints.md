@@ -1,7 +1,7 @@
 ---
 title: "Brevity Constraints（简洁约束）"
 created: "2026-04-30"
-updated: "2026-11-07"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -46,11 +46,11 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 
 - **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
 - **首次出现**：2026-04-29
-- **最近更新**：2026-04-30
+- **最近更新**：2026-12-13
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：论文分类占比（27.1%/48.1%/7.7%）本轮未在论文原文核对
+- **复核**：2026-12-13 确认——依据：[Brevity Constraints Reverse Performance Hierarchies in Language Models（arXiv 2604.00025 全文）](https://arxiv.org/abs/2604.00025) §4.1：non-discriminative 27.1%（402/1,485）、normal scaling 48.1%（715/1,485）、inverse scaling 7.7%（115/1,485）；因果干预实验只在这 115 题上做，§5.3 建议“identify problem types prone to overthinking and apply brevity constraints selectively”；Direct 条件两类模型准确率都下降，作者据此认为“some reasoning is beneficial”
 
 > 论文将问题分为 non-discriminative（27.1%）、normal scaling（48.1%）、inverse scaling（7.7%），准确率提升仅在 inverse scaling 问题上显著。对需要深度推理的任务，简洁约束可能严重损害性能。
 
@@ -83,6 +83,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 - 2026-04-29：从论文中提取核心发现。与当前 Reasoning Model 主流趋势（CoT、extended thinking）存在范式矛盾——两者适用于不同问题类型。
 - **2026-08-16**：全部 4 条 Claims 证据停在 2026-04-30（frontmatter `updated` 07-07 但未更新证据），维护标 stale，等新证据复核。
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 2、长效 1、确认 1
+- 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（三类问题占比，arXiv 2604.00025 全文核对）；另 1 条（大小模型排序逆转）查到 Direct 条件数字与论文不符，待审区积压未清、按规则未提议，仍为 stale
 
 ## 关联概念
 

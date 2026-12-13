@@ -88,7 +88,7 @@ signals:
 - **读**：[[rejection-sampling-finetuning]]、[[sft-rejection-sampling-hands-on]]、[[Agent-Lightning系列05：SFT路线剖析]]、[[Agent-Lightning系列06：SFT实战]]
 - **前置**：第 5 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[rejection-sampling-finetuning]] 1/9、[[sft-rejection-sampling-hands-on]] 1/3（其余读物全部 active，读时以各 Claim 的复核行为准）
+- **⚠️ stale**：[[sft-rejection-sampling-hands-on]] 1/3（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能解释拒绝采样微调不是"喂标准答案"，而是"用 reward 造标签"，target 是评分键
   - 能说出"答对了为什么还要训练"：把 pass@k 压成 pass@1，把搜索成本内化进权重
@@ -99,7 +99,6 @@ signals:
 - **读**：[[agent-lightning]]、[[environment-agnostic]]、[[Agent-Lightning系列02：框架全景]]
 - **前置**：第 5 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[agent-lightning]] 1/12（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 agent-lightning 从 0.3.1（9 模块脊柱、store 控制平面、adapter 接缝）到 v1.0（Trainer / API Gateway / Rollout Controller）的架构变化，以及哪些设计思想没变（控制反转、method-agnostic）
   - 能说出 method-agnostic（换算法只换槽位）和 environment-agnostic（接新任务只写 EnvAdapter）各在哪一侧
@@ -111,7 +110,6 @@ signals:
 - **读**：[[verl]]、[[slime-rl-framework]]、[[rl-infra-framework-selection]]、[[distributed-training-parallelism]]、[[Slime与VERL架构对比]]
 - **前置**：第 7 站
 - **用时**：约 2.5 小时
-- **⚠️ stale**：[[rl-infra-framework-selection]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 TRL、OpenRLHF、VERL 是抽象层谱系而不是替代关系，以及 agent RL 为什么几乎必然选 VERL 类架构
   - 能说出 VERL 最大的瓶颈在 rollout，以及 Slime 用数据 buffer 解耦训练与采样的思路

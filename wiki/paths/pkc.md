@@ -100,7 +100,7 @@ signals:
 - **读**：[[graph-engineering]]、[[enterprise-ontology]]；[[enterprise-ontology]] 新增的几条（四类构件与读写统一、与 DDD 和 Data Mesh 的分工、三步落地路径、深度实施）
 - **前置**：第 2 站
 - **用时**：约 1.5 小时
-- **⚠️ stale**：[[graph-engineering]] 2/4（其余读物全部 active，读时以各 Claim 的复核行为准）
+- **⚠️ stale**：[[graph-engineering]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 graph engineering 一词的三种含义（编排图、循环网络、类型化知识图），以及只有哪一种有独立基准背书
   - 能说出何时值得上图：3 个以上独立验证步骤加复杂条件路由

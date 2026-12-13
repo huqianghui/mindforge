@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -184,11 +184,11 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-14
-- **最近更新**：2026-07-14
+- **最近更新**：2026-12-13
 - **置信度**：0.85
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：GitHub issue 状态需逐个核对，本轮未查
+- **复核**：2026-12-13 确认——依据：GitHub API 实查（2026-12-13）：microsoft/vscode 带 `~requires-eval-assessment` 标签的 PR 仍是 9 个（最新一个为 2026-05-23），其中 8 个由作者本人打标签、1 个（#316277）由 vs-code-engineering[bot] 打；[microsoft/vscode#312854](https://github.com/microsoft/vscode/pull/312854) 修 shell integration 中途断开导致的挂起，补的是 30 秒数据空闲回退（`30_000`），带该标签并已合并
 
 > 模型没换、代码没 bug，但改一个工具 description、动一行 system prompt，agent 就可能整体变笨——单元测试全绿、产品体验回归。判断标准不是"改没改 prompt"而是"会不会改变 agent 感知到的世界"：microsoft/vscode#312854 只修终端 shell integration 挂起 bug（加 30 秒定时器）也要过评测门禁，因为终端是 `run_in_terminal` 的行为地基。实证（GitHub API 查证，截至 2026-07）：`~requires-eval-assessment` 标签的 9 个 PR 里 8 个由作者本人手打、仅 1 个由 bot 自动打——本质是**自我申报制**，依赖资深成员的直觉与团队文化。当改 harness 的主力变成 agent，约束需分层：L1 确定性路径规则（保召回）、L2 语义指令（AGENTS.md 自评）、L3 独立 reviewer agent（never self-approve）；成本不对称（漏报=回归上线，误报=多跑一轮评测）决定默认值应是"不确定时打标签"。
 
@@ -295,6 +295,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 7、确认 1、长效 13
 - 2026-11-16：harness 作为实体的 7 条 Claim（OpenForge 定义、与 framework / runtime 的边界、三类归属、托管平台打包、编排接入两式、职责边界）搬到新页 [[agent-harness]]，本页只留"怎么把 harness 做好"的工程方法。
 - 2026-11-22：loop-revalidate（Loop⑥）复核——确认 2
+- 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（`~requires-eval-assessment` 9 个 PR 中 8 个作者自打，GitHub API 实查）
 
 ## 关联概念
 

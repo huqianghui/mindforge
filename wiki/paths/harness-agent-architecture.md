@@ -65,7 +65,6 @@ agent 的智能来自模型，可靠性来自 harness。这条路径从 30 行�
 - **读**：[[harness-engineering]]（Claim「Harness Engineering 是 Prompt 和 Context Engineering 的超集」「Agent 的智能来自 model，可靠性来自 harness」「harness 按归谁、能不能改分三类」）、[[generation-evaluation-separation]]
 - **前置**：第 2 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[harness-engineering]] 1/20（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能画出 Prompt < Context < Harness 的同心圆，说出每一圈多管了什么
   - 能说出 agent 的两种典型失败模式为什么是系统设计问题，以及级联失败为什么催生了 harness engineering
@@ -77,7 +76,6 @@ agent 的智能来自模型，可靠性来自 harness。这条路径从 30 行�
 - **读**：[[cybernetics-agent-design]]、[[feedback-loop]]、[[requisite-variety]]、[[cybernetics-harness-design-sheet]]；[[regulation-first-design]]（Regulation-First 五步与失败诊断表）
 - **前置**：第 3 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[feedback-loop]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能说出 agent 与控制系统为什么是结构同构而不是类比：负反馈、共轭变换、随机探索
   - 能解释"共轭变换是 agent 失败的首要原因"：表示错误比推理错误更常见
@@ -151,7 +149,6 @@ agent 的智能来自模型，可靠性来自 harness。这条路径从 30 行�
 - **读**：[[loop-engineering]]、[[harness-engineering]]（Claim「多模型 harness 必须自建三层评测体系」「Agent 行为回归是传统 CI 测不出的新回归类别」）
 - **前置**：第 3、4 站
 - **用时**：约 1.5 小时
-- **⚠️ stale**：[[harness-engineering]] 1/20（其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能区分内循环与外循环，说出外循环的最小内核（自动发现 + workflow + 重复 + 跨轮记忆）
   - 能解释"循环的形状由验证信号来源决定"，以及验证为什么要左移

@@ -1,7 +1,7 @@
 ---
 title: "反馈闭环（Feedback Loop）"
 created: "2026-04-17"
-updated: "2026-11-24"
+updated: "2026-12-13"
 tags:
   - wiki
   - concept
@@ -46,11 +46,11 @@ related:
 
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
-- **最近更新**：2026-04-17
+- **最近更新**：2026-12-13
 - **置信度**：0.8
-- **状态**：stale
+- **状态**：active
 - **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：Meta-Harness 50.0% vs 34.6% 数字本轮未查原论文
+- **复核**：2026-12-13 确认——依据：[Meta-Harness: End-to-End Optimization of Model Harnesses（arXiv 2603.28052v1 全文）](https://arxiv.org/abs/2603.28052) Figure 2：读取全部历史候选的代码、trace、分数 → 提出新 harness → 评测 → 日志写回文件系统并重复；Table 3（online text classification）中位准确率 scores-only 34.6、scores+summary 34.9、完整 trace 50.0（best 41.3 / 38.7 / 56.7）
 
 > Propose → Evaluate → Log → Repeat 搜索循环将手工 Harness 迭代自动化。完整执行 trace 是不可替代的诊断信号（50.0% vs 仅分数的 34.6%）。
 
@@ -81,6 +81,7 @@ related:
 - 2026-04-17：反馈闭环概念在三个领域（Agent 工程、知识管理、Meta-Harness）的统一视角首次建立。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2、待定 1
 - 2026-11-14：运维域调和实例升格为 [[reconciliation-loop]] 独立页，本页保留原 Claim 并指向。
+- 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（Meta-Harness 四步闭环与 50.0 / 34.6，arXiv 2603.28052 Table 3）
 
 ## 关联概念
 
