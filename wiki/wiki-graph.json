@@ -995,12 +995,12 @@
           "statement": "算法本质 = LLM 调用 + sorted，\"多 agent 协作\"是虚拟角色",
           "source": "Agent-Lightning系列04：APO源码剖析",
           "first_seen": "2026-06-26",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "逐行打开 `apo.py` 后戳破两个直觉误解：① APO 算法核心就是「LLM 调用 + `sorted`（按 reward 排序选优）」，没有神秘机制；② APO 内部的\"多 agent 协作\"（Judge/Critic/Editor/BeamSearch）是同一个 LLM 扮演的虚拟角色，不是多个独立 agent 进程。这与 [[rejection-sampling-finetuning]] 的「内核是 sorted」形成同构——APO 和 SFT 共享「采样 → 按 reward 排序 → 取优」的对称结构。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-22 待定——依据：v1.0 主干的 apo.py 原路径已 404（目录重组），本轮未取到新版 APO 源码，无法判断 0.3.1 结论是否仍成立"
+          "review": "2026-12-13 确认——依据：[microsoft/agent-lightning `archive/agl` 分支 apo.py](https://github.com/microsoft/agent-lightning/blob/archive/agl/agentlightning/algorithm/apo/apo.py)（该分支 `__version__` 为 0.3.1）：critique 与 edit 都是对 `gradient_model` / `apply_edit_model` 的一次 LLM 调用，选优是 `sorted(candidates, key=score, reverse=True)[:beam_width]`，没有独立 agent 进程。本条描述的是 0.3.1 源码；v1.0 main 已无 `algorithm/apo` 目录（见同页「0.3.1 内置算法只有 APO + VERL」Claim）"
         },
         {
           "statement": "对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题",
@@ -3516,12 +3516,12 @@
           "statement": "简洁约束仅适用于 ~7.7% 的 inverse scaling 问题",
           "source": "2026-04-29-简洁约束逆转模型性能层级",
           "first_seen": "2026-04-29",
-          "last_updated": "2026-04-30",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "论文将问题分为 non-discriminative（27.1%）、normal scaling（48.1%）、inverse scaling（7.7%），准确率提升仅在 inverse scaling 问题上显著。对需要深度推理的任务，简洁约束可能严重损害性能。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：论文分类占比（27.1%/48.1%/7.7%）本轮未在论文原文核对"
+          "review": "2026-12-13 确认——依据：[Brevity Constraints Reverse Performance Hierarchies in Language Models（arXiv 2604.00025 全文）](https://arxiv.org/abs/2604.00025) §4.1：non-discriminative 27.1%（402/1,485）、normal scaling 48.1%（715/1,485）、inverse scaling 7.7%（115/1,485）；因果干预实验只在这 115 题上做，§5.3 建议“identify problem types prone to overthinking and apply brevity constraints selectively”；Direct 条件两类模型准确率都下降，作者据此认为“some reasoning is beneficial”"
         },
         {
           "statement": "简洁约束与 Reasoning Model 范式存在根本矛盾",
@@ -5160,12 +5160,12 @@
           "statement": "EntiGraph 用极小源语料实现接近 RAG 的性能",
           "source": "2026-03-22-Continually-Self-Improving-AI",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-07-06",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "通过实体-关系合成语料 + 持续预训练，源语料可比传统 CPT 小约 10,000 倍。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：arXiv 2409.07431 摘要可见 EntiGraph 与 RAG 结合，但『源语料小约 10,000 倍』与『接近 RAG』数字本轮页面未取到全文"
+          "review": "2026-12-13 确认——依据：[Synthetic continued pretraining（arXiv 2409.07431 全文）](https://arxiv.org/abs/2409.07431)：“we use a corpus that is 10,000× smaller than the smallest modern corpus for domain-adaptive CPT”（1.3M tokens）；§5 小节标题“EntiGraph continued pretraining alone approaches RAG performance”，455M 合成 token 拿到源文档在推理时可见情形下 80% 的准确率提升，且与 RAG 互补"
         },
         {
           "statement": "EntiGraph + RAG 优于纯 RAG",
@@ -5204,12 +5204,12 @@
           "statement": "skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」",
           "source": "2026-07-07-LifeSkill",
           "first_seen": "2026-07-07",
-          "last_updated": "2026-07-07",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "LifeSkill 对 skill 生命周期的判断比它的算法更有启发：主流 skill-library/skill-injection 默认 skill 是持久外部资产（抽出→存库→检索注入 context，agent 一直依赖它）；LifeSkill 反过来主张 **skill 不该一直存在于 prompt 中，而应最终消失**。机制是 OSI（Online Skill Internalization）：用一条有效 skill 成功完成任务后，**把 skill 从输入里移除**，再用这条\"已去掉提示\"的成功轨迹训练 policy——skill 描述的本领被内化成模型自己的能力。类比人学开车：初学默念\"离合、油门、看后视镜\"（skill 在 prompt 里），熟练后消融进肌肉记忆（内化进权重）。这是它和整簇\"不改参数\"方法的分水岭：那三篇优化\"如何更好地用外部拐杖\"，LifeSkill 优化\"如何把拐杖变成腿\"。代价：不可移植、不可外科删除、有灾难性遗忘风险。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：LifeSkill 的 OSI 机制细节本轮仅确认论文存在，未取到正文"
+          "review": "2026-12-13 确认——依据：[Learning While Acting: LifeSkill（arXiv 2606.04815v2 全文）](https://arxiv.org/abs/2606.04815) §3.4：OSI “updates online using successful skill-conditioned trajectories after removing the explicit skill scaffold from the input, so that useful behaviors are absorbed into the model parameters”，目的是避免经验检索带来的 context 膨胀。“不可移植、灾难性遗忘”等代价是本条的推断，论文未作实验"
         },
         {
           "statement": "持续学习的最优架构很可能是 hybrid——短期 JitRL + 长期 LifeSkill",
@@ -7220,12 +7220,12 @@
           "statement": "Meta-Harness 的四步闭环是自动化 Harness 优化的核心",
           "source": "2026-04-16-Meta-Harness",
           "first_seen": "2026-04-16",
-          "last_updated": "2026-04-17",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "Propose → Evaluate → Log → Repeat 搜索循环将手工 Harness 迭代自动化。完整执行 trace 是不可替代的诊断信号（50.0% vs 仅分数的 34.6%）。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：Meta-Harness 50.0% vs 34.6% 数字本轮未查原论文"
+          "review": "2026-12-13 确认——依据：[Meta-Harness: End-to-End Optimization of Model Harnesses（arXiv 2603.28052v1 全文）](https://arxiv.org/abs/2603.28052) Figure 2：读取全部历史候选的代码、trace、分数 → 提出新 harness → 评测 → 日志写回文件系统并重复；Table 3（online text classification）中位准确率 scores-only 34.6、scores+summary 34.9、完整 trace 50.0（best 41.3 / 38.7 / 56.7）"
         },
         {
           "statement": "知识管理也需要反馈闭环——日记到 wiki 的循环",
@@ -8074,12 +8074,12 @@
           "statement": "graph engineering 一词裂成三个互相竞争的含义，只有\"知识图\"含义有十年研究与独立基准背书",
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
-          "last_updated": "2026-08-16",
+          "last_updated": "2026-12-13",
           "confidence": 0.85,
-          "status": "stale",
+          "status": "active",
           "evidence": "2026-07-18 Steinberger 发推 \"Are we still talking loops or did we shift to graphs yet?\"（本意是嘲讽名词跑步机：prompt→context→loop→graph engineering），48 小时内词义分裂为三：① 编排图——类型化节点、条件转移、checkpoint，**不新**，LangGraph/AutoGen/Temporal 既有地盘；② 循环之图——自我改进循环互相监督的网络（Perez），新视角但最抽象；③ 图结构知识记忆——GraphRAG/Graphiti，名词新实质不新（Foundation Capital 2025-12 已以 \"context graphs\" 命名同一事物，Gartner 预测 2028 年过半企业 agent 系统用图基上下文，SAP 已出货）。词源考据：最早书面使用是 Josh Simmons 2026-07-04 博客；热度中混有伪造内容（\"Stanford + Anthropic 310 万美元研究\"不存在，系 engagement bait）。三个含义中只有③背后有可用工具和经受过独立评测的基准数字。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：Steinberger 推文、词源与 Claude dynamic workflows 等本轮未查到官方来源"
+          "review": "2026-12-13 确认——依据：[Foundation Capital：AI's trillion-dollar opportunity: Context graphs](https://foundationcapital.com/ideas/perspectives)（2025-12，Gupta 与 Garg）；[Gartner 报告转载（Promethium）](https://promethium.ai/resources/gartner-report-the-new-essential-infrastructure-for-agentic-systems-how-context-graphs-are-solving-ais-institutional-memory-problem)：2028 年过半 AI agent 系统用 context graph；知识图一侧的独立基准见 [GraphRAG-Bench（arXiv 2506.05690 全文）](https://arxiv.org/abs/2506.05690)。推文日期与原话、Josh C. Simmons 2026-07-04 文章、48 小时三义与伪造的 Stanford 研究只查到第三方转述（如 [The AI Operator 的 graph engineering 指南](https://theaioperator.io/p/what-is-graph-engineering-a-field)），X 原帖需登录未直接打开"
         },
         {
           "statement": "与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级",
@@ -8543,12 +8543,12 @@
           "statement": "Agent 行为回归是传统 CI 测不出的新回归类别——今天的门禁靠作者自我申报触发",
           "source": "Agent=Model+Harness",
           "first_seen": "2026-07-14",
-          "last_updated": "2026-07-14",
+          "last_updated": "2026-12-13",
           "confidence": 0.85,
-          "status": "stale",
+          "status": "active",
           "evidence": "模型没换、代码没 bug，但改一个工具 description、动一行 system prompt，agent 就可能整体变笨——单元测试全绿、产品体验回归。判断标准不是\"改没改 prompt\"而是\"会不会改变 agent 感知到的世界\"：microsoft/vscode#312854 只修终端 shell integration 挂起 bug（加 30 秒定时器）也要过评测门禁，因为终端是 `run_in_terminal` 的行为地基。实证（GitHub API 查证，截至 2026-07）：`~requires-eval-assessment` 标签的 9 个 PR 里 8 个由作者本人手打、仅 1 个由 bot 自动打——本质是**自我申报制**，依赖资深成员的直觉与团队文化。当改 harness 的主力变成 agent，约束需分层：L1 确定性路径规则（保召回）、L2 语义指令（AGENTS.md 自评）、L3 独立 reviewer agent（never self-approve）；成本不对称（漏报=回归上线，误报=多跑一轮评测）决定默认值应是\"不确定时打标签\"。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：GitHub issue 状态需逐个核对，本轮未查"
+          "review": "2026-12-13 确认——依据：GitHub API 实查（2026-12-13）：microsoft/vscode 带 `~requires-eval-assessment` 标签的 PR 仍是 9 个（最新一个为 2026-05-23），其中 8 个由作者本人打标签、1 个（#316277）由 vs-code-engineering[bot] 打；[microsoft/vscode#312854](https://github.com/microsoft/vscode/pull/312854) 修 shell integration 中途断开导致的挂起，补的是 30 秒数据空闲回退（`30_000`），带该标签并已合并"
         },
         {
           "statement": "InkOS 在 AI 小说创作领域独立发现了 Harness Engineering 的核心范式——跨领域验证",
@@ -10876,7 +10876,7 @@
           "status": "stale",
           "evidence": "社区用户反馈使用 GSD 后 8 小时完成了相当于 2-3 天的工作量。适用于 L2 规模项目（见 [[framework-selection]]），L1 项目是纯开销，L3+ 项目需要补充 Skill Runtime。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：GSD 社区反馈为二手说法，本轮未查"
+          "review": "2026-12-13 待定——依据：“社区最推荐”与“8 小时完成 2~3 天工作量”仍只有二手社区说法，无官方或一手来源可核；GSD 已迁到 GSD Core（见 [[context-explosion]] 11-24 复核），本条基于旧版 GSD。连续两轮待定，建议裁决退役或按 GSD Core 重写"
         },
         {
           "statement": "团队形态收敛为 2-3 人精英组 + AI Agent 编队——协调通过 Spec 不通过会议",
@@ -12735,12 +12735,12 @@
           "statement": "demo 把 RAFT 退化成 K=1 greedy 二值 reward 非累积版，丢了\"K 大→收敛快\"红利",
           "source": "2026-06-28-RAFT拒绝采样微调",
           "first_seen": "2026-06-28",
-          "last_updated": "2026-06-28",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "论文用 K∈{8,16,32} + 温度 λ=1.0，K 大收敛快（K=16/32 约 10~12 轮，K=8 约 15~18 轮）。但 agent-lightning demo 把 RAFT 退化成最朴素版本：① **K=1 + temperature=0（greedy）**——每题只采一次，退化成 pass@1，没有 RAFT 赖以工作的采样多样性；② **二值 reward**——`compute_reward` 返回 0/1，sort 几乎没用（留下全是 1.0），更像 STaR 而非用 reward model 的 RAFT；③ **非累积**——每轮空列表重建，不像论文可累积扩充数据集。这解释了实测的\"慢爬\"：退化成 K=1 greedy 只能一阶一阶收割\"贪心路径刚翻对\"的题。要复现论文曲线就得把 K 拧上去（temp 0.7~1.0 + 每题采 K 次）——采样数才是数据增长主杠杆。`K` 来自重复采样次数不是温度，温度只负责让这 K 次分叉。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：依据：vault 内无更新实测，但所评 demo 属 agent-lightning 0.3.x 示例，v1.0 示例是否改动未查到官方说明"
+          "review": "2026-12-13 确认——依据：[RAFT（arXiv 2304.06767v4 全文）](https://arxiv.org/abs/2304.06767)：K=16 与 K=32 约 10~12 轮收敛、K=8 约 15~18 轮；agent-lightning 0.3.1 demo（[`archive/agl` 分支 examples/unsloth](https://github.com/microsoft/agent-lightning/tree/archive/agl/examples/unsloth)）：每条数据只 `enqueue_rollout` 一次、`temperature` 默认 0.0、`compute_reward` 返回 1.0 / 0.0、`all_triplets` 每轮新建。该示例已在 2026-08-12 随 v1.0 前的 legacy 清理从 main 移除"
         },
         {
           "statement": "对已后训练的强模型仍适用，但受自蒸馏天花板约束（pass@k）",
@@ -13641,12 +13641,12 @@
           "statement": "代码骨架 = environment-agnostic 的六阶段主循环，接新任务只写 EnvAdapter",
           "source": "SkillOpt系列01：源码篇",
           "first_seen": "2026-07-01",
-          "last_updated": "2026-07-01",
-          "confidence": 0.85,
-          "status": "stale",
+          "last_updated": "2026-12-13",
+          "confidence": 0.9,
+          "status": "active",
           "evidence": "`engine/trainer.py:ReflACTTrainer.train()` 是唯一\"发动机\"，编排六阶段流水线（ROLLOUT→REFLECT→AGGREGATE→SELECT→UPDATE→EVALUATE），但**不认识任何 benchmark**——所有 rollout/reflect/数据加载通过 `EnvAdapter` 接口回调。想接新任务不改 trainer，只写一个 adapter（`build_train_env`/`build_eval_env`/`rollout`/`get_task_types` 四个 abstract 方法）。这与 agent-lightning \"method-agnostic + 换算法只换槽位\"同构，区别是这里换的是 **environment** 不是 algorithm。两类模型两条独立后端通道：`chat_optimizer()`（REFLECT/AGGREGATE/SELECT/SLOW_UPDATE/META/REWRITE）走 optimizer_model；`chat_target()`（ROLLOUT/EVALUATE 的 sel-rollout）走 target_model。三大 memory 代码落点各异：rejected-buffer 活在内存变量、slow-update 嵌入 skill 文档围栏、meta_skill 存独立 JSON。⚠️ force-accept 模式下 slow_update 只改 `current_skill` 不改 `best_skill`，所以最终产物可能不含 slow_update 内容——除非经 gated 验证真涨了分。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：依据：SkillOpt 仓库官方文档检索被 Tavily 限流（429）未取到，无法核对六阶段循环与 EnvAdapter"
+          "review": "2026-12-13 确认——依据：上游 [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) main（2026-12-13 实查）：`skillopt/engine/trainer.py` 的 `ReflACTTrainer.train()` 按 `[1/6 ROLLOUT]`…`[6/6 EVALUATE]` 六阶段编排，经 `skillopt.envs.base.EnvAdapter` 回调；EnvAdapter 抽象方法仍是 `build_train_env` / `build_eval_env` / `rollout` / `get_task_types`；`skillopt.model` 分 `chat_optimizer` 与 `chat_target`；关闭 gate 时 force-accept 只替换 current_skill，slow update 注释写明“best_skill must remain”。原文核对的是 fork，本轮是上游官方仓库，置信度 0.85→0.9"
         },
         {
           "statement": "冒烟配置只验证\"管路通\"不验证\"效果\"——sel 太小时真帮到也显示打平被拒",
@@ -15967,7 +15967,7 @@
           "status": "stale",
           "evidence": "Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。",
           "evidence_type": "实测经验",
-          "review": "2026-11-07 待定——依据：属作者自己的融合实践，库内无更新实测，官方资料也未覆盖，无法独立验证"
+          "review": "2026-12-13 待定——依据：库内较新的 [[Vibe-Coding系列14：Harness框架的Skill化收敛]] 讲触发路径时，把确定性入口归于 slash command（“命令即路由，不靠模型猜”），自然语言触发靠 agent 的 `description` 自动匹配，没有直接验证“CLAUDE.md 路由表消除 skill 匹配歧义”；仍无独立实测。连续两轮待定，建议裁决"
         }
       ]
     },
@@ -17950,12 +17950,12 @@
           "statement": "Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好",
           "source": "Agent-Lightning系列07：强化学习与VERL入门",
           "first_seen": "2026-06-29",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-13",
           "confidence": 0.8,
-          "status": "stale",
+          "status": "active",
           "evidence": "Agent RL 的四个特征（多轮、有状态、异步、依赖外部环境）把瓶颈从算法迁到基础设施：rollout 是最重环节（占 80~90% 时间），若像 TRL 嵌在训练循环里则训练/rollout GPU 互相空转、无法 scale。必须 training-rollout 解耦（VERL 的 Server mode：rollout 独立成 worker、vLLM serving、异步批处理）。agent-lightning 对 VERL 是架构锁定——不是「兼容 VERL」而是「建立在 VERL 类架构假设之上」，隐式依赖 trajectory RL + async rollout + 分布式 rollout worker + 自定义 reward pipeline 四项能力。替换 VERL 等于替换一个分布式系统，替代成本远高于使用成本。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：“agent-lightning 对 VERL 是架构锁定”本轮未检索 agent-lightning 官方仓库，无法下结论"
+          "review": "2026-12-13 确认——依据：[microsoft/agent-lightning README（v1.0.4，2026-12-09）](https://github.com/microsoft/agent-lightning)：“Trainer: Runs `verl` and vLLM”，安装步骤 `scripts/setup_verl.sh 0.8.0`，rollout 由独立的 Rollout Controller 在本地或 Kubernetes Job 里跑；main 上算法目录只剩 `agentlightning/verl/`，APO 已移除——VERL 锁定在 v1.0 更强。“rollout 占 80~90% 时间”为原文归纳，本轮未找到官方数字"
         },
         {
           "statement": "VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性",
