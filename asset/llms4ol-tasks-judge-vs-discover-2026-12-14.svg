@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a7f6e"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7f7a"/></marker>
+  </defs>
+  <rect width="1280" height="820" fill="#f7f2e8"/>
+  <text x="28" y="40" font-size="22" font-weight="700" fill="#2b2620">LLMs4OL：六步里测了三步，而且测的是判断题</text>
+
+  <!-- ===== pipeline ===== -->
+  <g font-size="15" text-anchor="middle">
+    <!-- step boxes: x = 28 + i*206, w = 184 -->
+    <rect x="28" y="66" width="184" height="74" rx="12" fill="#efe8da" stroke="#c9bfae" stroke-dasharray="5 4"/>
+    <text x="120" y="96" font-weight="700" fill="#8a7f6e">1 语料准备</text><text x="120" y="122" font-size="13" fill="#a59c8a">未测</text>
+    <rect x="234" y="66" width="184" height="74" rx="12" fill="#efe8da" stroke="#c9bfae" stroke-dasharray="5 4"/>
+    <text x="326" y="96" font-weight="700" fill="#8a7f6e">2 术语抽取</text><text x="326" y="122" font-size="13" fill="#a59c8a">未测</text>
+    <rect x="440" y="66" width="184" height="74" rx="12" fill="#e6b8a2" stroke="#9a4a2c" stroke-width="2"/>
+    <text x="532" y="96" font-weight="700" fill="#2b2620">3 术语定型</text><text x="532" y="122" font-size="13" fill="#9a4a2c">任务 A</text>
+    <rect x="646" y="66" width="184" height="74" rx="12" fill="#e6b8a2" stroke="#9a4a2c" stroke-width="2"/>
+    <text x="738" y="96" font-weight="700" fill="#2b2620">4 层级构建</text><text x="738" y="122" font-size="13" fill="#9a4a2c">任务 B</text>
+    <rect x="852" y="66" width="184" height="74" rx="12" fill="#e6b8a2" stroke="#9a4a2c" stroke-width="2"/>
+    <text x="944" y="96" font-weight="700" fill="#2b2620">5 关系抽取</text><text x="944" y="122" font-size="13" fill="#9a4a2c">任务 C</text>
+    <rect x="1058" y="66" width="184" height="74" rx="12" fill="#efe8da" stroke="#c9bfae" stroke-dasharray="5 4"/>
+    <text x="1150" y="96" font-weight="700" fill="#8a7f6e">6 公理发现</text><text x="1150" y="122" font-size="13" fill="#a59c8a">未测</text>
+  </g>
+  <g stroke="#8a7f6e" stroke-width="2" marker-end="url(#ar)">
+    <line x1="212" y1="103" x2="230" y2="103"/><line x1="418" y1="103" x2="436" y2="103"/><line x1="624" y1="103" x2="642" y2="103"/>
+    <line x1="830" y1="103" x2="848" y2="103"/><line x1="1036" y1="103" x2="1054" y2="103"/>
+  </g>
+  <!-- connectors to cards -->
+  <g stroke="#9a4a2c" stroke-width="1.5" fill="none">
+    <path d="M532 140 V158 H230 V176"/>
+    <path d="M738 140 V176"/>
+    <path d="M944 140 V158 H1246 V176" stroke-opacity="0"/>
+    <path d="M944 140 V158 H1052 V176"/>
+  </g>
+
+  <!-- ===== task cards ===== -->
+  <!-- card A -->
+  <rect x="28" y="176" width="404" height="236" rx="14" fill="#ffffff" stroke="#e0d6c4"/>
+  <text x="48" y="206" font-size="16" font-weight="700" fill="#9a4a2c">任务 A　术语定型</text>
+  <text x="48" y="236" font-size="13" fill="#6b6255">给一个术语，问它属于哪个类型</text>
+  <rect x="48" y="250" width="364" height="62" rx="8" fill="#f7f2e8"/>
+  <text x="62" y="274" font-size="14" font-family="Menlo, Consolas, monospace" fill="#2b2620">dog part of speech is a</text>
+  <text x="62" y="298" font-size="14" font-family="Menlo, Consolas, monospace" fill="#9a4a2c">[ 填空 ]</text>
+  <text x="48" y="340" font-size="14" fill="#2b2620">输出：<tspan font-weight="700">noun</tspan>（WordNet 只有 4 类）</text>
+  <text x="48" y="366" font-size="13" fill="#6b6255">换成地理 680 类、医学 125 类，</text>
+  <text x="48" y="386" font-size="13" fill="#6b6255">最好成绩掉到四成和一成多</text>
+
+  <!-- card B -->
+  <rect x="452" y="176" width="374" height="236" rx="14" fill="#ffffff" stroke="#e0d6c4"/>
+  <text x="472" y="206" font-size="16" font-weight="700" fill="#9a4a2c">任务 B　层级发现</text>
+  <text x="472" y="236" font-size="13" fill="#6b6255">给两个类型，判断上下位是否成立</text>
+  <rect x="472" y="250" width="334" height="62" rx="8" fill="#f7f2e8"/>
+  <text x="486" y="274" font-size="14" font-family="Menlo, Consolas, monospace" fill="#2b2620">CreativeWork is the superclass</text>
+  <text x="486" y="298" font-size="14" font-family="Menlo, Consolas, monospace" fill="#2b2620">of Book. This is <tspan fill="#9a4a2c">[ 真/假 ]</tspan></text>
+  <text x="472" y="340" font-size="14" fill="#2b2620">输出：<tspan font-weight="700">true</tspan> 或 <tspan font-weight="700">false</tspan></text>
+  <text x="472" y="366" font-size="13" fill="#6b6255">正负样本各一半</text>
+  <text x="472" y="386" font-size="13" fill="#6b6255">（例子取自 schema.org）</text>
+
+  <!-- card C -->
+  <rect x="846" y="176" width="406" height="236" rx="14" fill="#ffffff" stroke="#e0d6c4"/>
+  <text x="866" y="206" font-size="16" font-weight="700" fill="#9a4a2c">任务 C　非分类关系</text>
+  <text x="866" y="236" font-size="13" fill="#6b6255">给两个类型和一个候选关系，判断三元组</text>
+  <rect x="866" y="250" width="366" height="62" rx="8" fill="#f7f2e8"/>
+  <text x="880" y="274" font-size="14" font-family="Menlo, Consolas, monospace" fill="#2b2620">Pharmacologic Substance treats</text>
+  <text x="880" y="298" font-size="14" font-family="Menlo, Consolas, monospace" fill="#2b2620">Disease or Syndrome. <tspan fill="#9a4a2c">[ 真/假 ]</tspan></text>
+  <text x="866" y="340" font-size="14" fill="#2b2620">输出：<tspan font-weight="700">true</tspan> 或 <tspan font-weight="700">false</tspan></text>
+  <text x="866" y="366" font-size="13" fill="#6b6255">53 种关系 × 全部类型对，只在 UMLS 上测</text>
+  <text x="866" y="386" font-size="13" fill="#6b6255">最好 F1 不到 0.5，微调后也只有 0.53</text>
+
+  <text x="640" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#9a4a2c">三项任务的共同点：候选都给好了，模型只填空或判真假</text>
+
+  <!-- ===== contrast ===== -->
+  <line x1="28" y1="470" x2="1252" y2="470" stroke="#d6ccb9"/>
+  <!-- left -->
+  <rect x="28" y="494" width="440" height="300" rx="14" fill="#ffffff" stroke="#9a4a2c" stroke-width="2"/>
+  <text x="48" y="526" font-size="17" font-weight="700" fill="#9a4a2c">LLMs4OL 测的：判断题</text>
+  <rect x="58" y="572" width="380" height="56" rx="28" fill="#e6b8a2"/>
+  <text x="248" y="607" font-size="17" text-anchor="middle" fill="#2b2620">水表 是不是 计量设备？</text>
+  <line x1="248" y1="628" x2="248" y2="664" stroke="#9a4a2c" stroke-width="2"/>
+  <rect x="188" y="664" width="120" height="44" rx="22" fill="#ffffff" stroke="#9a4a2c" stroke-width="2"/>
+  <text x="248" y="693" font-size="17" font-weight="700" text-anchor="middle" fill="#9a4a2c">是 ✓</text>
+  <text x="48" y="748" font-size="13" fill="#6b6255">"水表""计量设备"都已经给出，</text>
+  <text x="48" y="768" font-size="13" fill="#6b6255">问题本身已经划好了范围</text>
+
+  <!-- right -->
+  <rect x="490" y="494" width="762" height="300" rx="14" fill="#ffffff" stroke="#2f7f7a" stroke-width="2"/>
+  <text x="510" y="526" font-size="17" font-weight="700" fill="#2f7f7a">建本体真正要做的：从文档里自己发现</text>
+  <!-- document stack -->
+  <g>
+    <rect x="530" y="572" width="110" height="140" rx="6" fill="#efe8da" stroke="#c9bfae"/>
+    <rect x="520" y="582" width="110" height="140" rx="6" fill="#f7f2e8" stroke="#c9bfae"/>
+    <rect x="510" y="592" width="110" height="140" rx="6" fill="#ffffff" stroke="#c9bfae"/>
+    <g stroke="#d6ccb9" stroke-width="3">
+      <line x1="524" y1="616" x2="604" y2="616"/><line x1="524" y1="634" x2="596" y2="634"/><line x1="524" y1="652" x2="606" y2="652"/>
+      <line x1="524" y1="670" x2="590" y2="670"/><line x1="524" y1="688" x2="602" y2="688"/><line x1="524" y1="706" x2="580" y2="706"/>
+    </g>
+    <text x="565" y="752" font-size="13" text-anchor="middle" fill="#6b6255">制度、手册、台账</text>
+  </g>
+  <g stroke="#2f7f7a" stroke-width="2" fill="none" marker-end="url(#at)">
+    <path d="M650 640 C 690 640, 690 590, 722 590"/>
+    <path d="M650 652 L 722 652"/>
+    <path d="M650 664 C 690 664, 690 714, 722 714"/>
+  </g>
+  <g font-size="14">
+    <rect x="726" y="566" width="506" height="48" rx="10" fill="#e3efed"/>
+    <text x="742" y="587" font-weight="700" fill="#2f7f7a">该有哪些类？</text>
+    <text x="742" y="606" font-size="13" fill="#2b2620">水表、计量设备、安装位置……谁该独立成类，谁只是属性</text>
+    <rect x="726" y="628" width="506" height="48" rx="10" fill="#e3efed"/>
+    <text x="742" y="649" font-weight="700" fill="#2f7f7a">层级分多细？</text>
+    <text x="742" y="668" font-size="13" fill="#2b2620">水表 → 计量设备 → 设备，中间要不要再加"智能水表"</text>
+    <rect x="726" y="690" width="506" height="48" rx="10" fill="#e3efed"/>
+    <text x="742" y="711" font-weight="700" fill="#2f7f7a">关系怎么定义？</text>
+    <text x="742" y="730" font-size="13" fill="#2b2620">"安装于"连接哪两类，适用于哪些设备，有没有例外</text>
+  </g>
+  <text x="510" y="782" font-size="13" fill="#2f7f7a">自己提出候选、定粒度、定适用范围——对应第 1、2、6 步和"发现"本身，LLMs4OL 都没有测</text>
+</svg>
