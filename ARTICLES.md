@@ -497,3 +497,4 @@
 - [论文阅读：LifeSkill](paper/2026-07-07-LifeSkill.md)
 - [论文解读：语言模型中的全局工作空间](paper/2026-07-23-语言模型中的全局工作空间.md)
 - [论文初读：Dream-RSI](paper/2026-09-22-Dream-RSI.md)
+- [论文阅读：OA-RAG](paper/2026-12-14-OA-RAG.md)
