@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1200" height="560" rx="12" fill="#fcfcfb"/>
+<text x="28" y="42" font-size="20" font-weight="700" fill="#0b0b0b">给核验过的本体，每个 Agent 都明显变好；给它自己建的，几乎没变化</text>
+<text x="28" y="68" font-size="14" fill="#52514e">OntologyBench T2：5 个求解 Agent 在 311 道分析题上的总分（0~100）</text>
+<circle cx="36" cy="96" r="7" fill="#fcfcfb" stroke="#1baf7a" stroke-width="3"/>
+<text x="50" y="101" font-size="14" fill="#0b0b0b">不给本体</text>
+<circle cx="148" cy="96" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="162" y="101" font-size="14" fill="#0b0b0b">给自建本体</text>
+<circle cx="274" cy="96" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="288" y="101" font-size="14" fill="#0b0b0b">给核验过的金标准本体</text>
+<line x1="330" y1="124" x2="330" y2="484" stroke="#e6e3da"/>
+<text x="330" y="504" font-size="13" text-anchor="middle" fill="#52514e">70</text>
+<line x1="430" y1="124" x2="430" y2="484" stroke="#e6e3da"/>
+<text x="430" y="504" font-size="13" text-anchor="middle" fill="#52514e">75</text>
+<line x1="530" y1="124" x2="530" y2="484" stroke="#e6e3da"/>
+<text x="530" y="504" font-size="13" text-anchor="middle" fill="#52514e">80</text>
+<line x1="630" y1="124" x2="630" y2="484" stroke="#e6e3da"/>
+<text x="630" y="504" font-size="13" text-anchor="middle" fill="#52514e">85</text>
+<line x1="730" y1="124" x2="730" y2="484" stroke="#e6e3da"/>
+<text x="730" y="504" font-size="13" text-anchor="middle" fill="#52514e">90</text>
+<line x1="830" y1="124" x2="830" y2="484" stroke="#e6e3da"/>
+<text x="830" y="504" font-size="13" text-anchor="middle" fill="#52514e">95</text>
+<line x1="930" y1="124" x2="930" y2="484" stroke="#e6e3da"/>
+<text x="930" y="504" font-size="13" text-anchor="middle" fill="#52514e">100</text>
+<text x="970" y="140" font-size="13" font-weight="700" fill="#52514e">相对不给本体</text>
+<text x="970" y="158" font-size="13" fill="#52514e">自建 · 金标准</text>
+<text x="310" y="195" font-size="14" text-anchor="end" fill="#0b0b0b">Codex + GLM-5.3-Flash</text>
+<line x1="420.0" y1="190" x2="682.0" y2="190" stroke="#cfccc2" stroke-width="2"/>
+<circle cx="478.0" cy="190" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="682.0" cy="190" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="420.0" cy="190" r="9" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="420.0" y="176" font-size="13" text-anchor="middle" fill="#52514e">74.5</text>
+<text x="478.0" y="216" font-size="13" text-anchor="middle" fill="#52514e">77.4</text>
+<text x="682.0" y="176" font-size="13" font-weight="700" text-anchor="middle" fill="#0b0b0b">87.6</text>
+<text x="970" y="195" font-size="14" fill="#52514e">+3.0（不显著）</text>
+<text x="1100" y="195" font-size="14" font-weight="700" fill="#0b0b0b">+13.2</text>
+<text x="310" y="261" font-size="14" text-anchor="end" fill="#0b0b0b">Codex + DeepSeek-V4.1-Flash</text>
+<line x1="526.0" y1="256" x2="744.0" y2="256" stroke="#cfccc2" stroke-width="2"/>
+<circle cx="526.0" cy="256" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="744.0" cy="256" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="530.0" cy="256" r="9" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="526.0" y="242" font-size="13" text-anchor="middle" fill="#52514e">79.8</text>
+<text x="530.0" y="282" font-size="13" text-anchor="middle" fill="#52514e">80.0</text>
+<text x="744.0" y="242" font-size="13" font-weight="700" text-anchor="middle" fill="#0b0b0b">90.7</text>
+<text x="970" y="261" font-size="14" fill="#52514e">−0.3（不显著）</text>
+<text x="1100" y="261" font-size="14" font-weight="700" fill="#0b0b0b">+10.6</text>
+<text x="310" y="327" font-size="14" text-anchor="end" fill="#0b0b0b">Claude Code + DeepSeek-V4.1-Flash</text>
+<line x1="492.0" y1="322" x2="698.0" y2="322" stroke="#cfccc2" stroke-width="2"/>
+<circle cx="536.0" cy="322" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="698.0" cy="322" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="492.0" cy="322" r="9" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="492.0" y="308" font-size="13" text-anchor="middle" fill="#52514e">78.1</text>
+<text x="536.0" y="348" font-size="13" text-anchor="middle" fill="#52514e">80.3</text>
+<text x="698.0" y="308" font-size="13" font-weight="700" text-anchor="middle" fill="#0b0b0b">88.4</text>
+<text x="970" y="327" font-size="14" fill="#52514e">+2.2（不显著）</text>
+<text x="1100" y="327" font-size="14" font-weight="700" fill="#0b0b0b">+10.3</text>
+<text x="310" y="393" font-size="14" text-anchor="end" fill="#0b0b0b">Codex + GPT-6.1-sol</text>
+<line x1="622.0" y1="388" x2="834.0" y2="388" stroke="#cfccc2" stroke-width="2"/>
+<circle cx="622.0" cy="388" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="834.0" cy="388" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="668.0" cy="388" r="9" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="622.0" y="374" font-size="13" text-anchor="middle" fill="#52514e">84.6</text>
+<text x="668.0" y="414" font-size="13" text-anchor="middle" fill="#52514e">86.9</text>
+<text x="834.0" y="374" font-size="13" font-weight="700" text-anchor="middle" fill="#0b0b0b">95.2</text>
+<text x="970" y="393" font-size="14" fill="#52514e">−2.4（不显著）</text>
+<text x="1100" y="393" font-size="14" font-weight="700" fill="#0b0b0b">+8.2</text>
+<text x="310" y="459" font-size="14" text-anchor="end" fill="#0b0b0b">Claude Code + Claude Opus 5.5</text>
+<line x1="660.0" y1="454" x2="860.0" y2="454" stroke="#cfccc2" stroke-width="2"/>
+<circle cx="690.0" cy="454" r="8" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="860.0" cy="454" r="8" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="660.0" cy="454" r="9" fill="none" stroke="#1baf7a" stroke-width="3"/>
+<text x="660.0" y="440" font-size="13" text-anchor="middle" fill="#52514e">86.5</text>
+<text x="690.0" y="480" font-size="13" text-anchor="middle" fill="#52514e">88.0</text>
+<text x="860.0" y="440" font-size="13" font-weight="700" text-anchor="middle" fill="#0b0b0b">96.5</text>
+<text x="970" y="459" font-size="14" fill="#52514e">+1.5（不显著）</text>
+<text x="1100" y="459" font-size="14" font-weight="700" fill="#0b0b0b">+10.0</text>
+<text x="28" y="534" font-size="13" fill="#52514e">自建本体的变化全部不显著；金标准的提升全部显著（配对置换检验 p &lt; 0.05）。数据：OntologyBench 表 8（arXiv 2612.10226）</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 700" width="1360" height="700" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1360" height="700" fill="#f7f2e8"/>
+<text x="28" y="42" font-size="22" font-weight="700" fill="#2b2620">LLM 构建本体的评测，三年间测到了哪一步</text>
+<text x="28" y="68" font-size="14" fill="#6b6255">列是本体构建的环节（前六列按 LLMs4OL 的划分），行是四个评测；橙色是"给定候选做判断"，青色是"自己生成"，深色描边的格子是该评测暴露的短板</text>
+<text x="624" y="98" font-size="15" font-weight="700" text-anchor="middle" fill="#9a4a2c">本体学习六步（LLMs4OL）</text>
+<line x1="276" y1="106" x2="972" y2="106" stroke="#9a4a2c" stroke-width="2"/>
+<text x="1155.0" y="98" font-size="15" font-weight="700" text-anchor="middle" fill="#2f7f7a">企业数据场景新增</text>
+<line x1="984" y1="106" x2="1326" y2="106" stroke="#2f7f7a" stroke-width="2"/>
+<text x="329.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">1</text>
+<text x="329.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">语料准备</text>
+<text x="447.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">2</text>
+<text x="447.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">术语抽取</text>
+<text x="565.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">3</text>
+<text x="565.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">术语定型</text>
+<text x="683.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">4</text>
+<text x="683.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">层级</text>
+<text x="801.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">5</text>
+<text x="801.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">非分类关系</text>
+<text x="919.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255">6</text>
+<text x="919.0" y="144" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">公理 / 约束</text>
+<text x="1037.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255"></text>
+<text x="1037.0" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">绑定数据</text>
+<text x="1155.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255"></text>
+<text x="1155.0" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">下游使用</text>
+<text x="1273.0" y="128" font-size="13" text-anchor="middle" fill="#6b6255"></text>
+<text x="1273.0" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#2b2620">按反馈修复</text>
+<line x1="978" y1="112" x2="978" y2="582" stroke="#c9bfae" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="28" y="192" font-size="17" font-weight="700" fill="#2b2620">LLMs4OL</text>
+<text x="28" y="214" font-size="13" fill="#6b6255">2023 · 文本 / 公开本体</text>
+<text x="28" y="234" font-size="13" fill="#8a7f6e">对照参考本体：MAP@1、F1</text>
+<rect x="275" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="393" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="511" y="168" width="108" height="90" rx="10" fill="#e6b8a2" stroke="#2b2620" stroke-width="2.5"/>
+<text x="565.0" y="202" font-size="15" font-weight="700" text-anchor="middle" fill="#9a4a2c">判断</text>
+<text x="565.0" y="224" font-size="13" text-anchor="middle" fill="#9a4a2c">医学类型</text>
+<text x="565.0" y="241" font-size="13" text-anchor="middle" fill="#9a4a2c">16~33</text>
+<rect x="629" y="168" width="108" height="90" rx="10" fill="#e6b8a2"/>
+<text x="683.0" y="224" font-size="13" text-anchor="middle" fill="#9a4a2c">最好 F1 78</text>
+<text x="683.0" y="202" font-size="15" font-weight="700" text-anchor="middle" fill="#9a4a2c">判断</text>
+<rect x="747" y="168" width="108" height="90" rx="10" fill="#e6b8a2" stroke="#2b2620" stroke-width="2.5"/>
+<text x="801.0" y="202" font-size="15" font-weight="700" text-anchor="middle" fill="#9a4a2c">判断</text>
+<text x="801.0" y="224" font-size="13" text-anchor="middle" fill="#9a4a2c">F1 ≤ 53</text>
+<rect x="865" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="983" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1101" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1219" y="168" width="108" height="90" rx="10" fill="#efe8da"/>
+<text x="28" y="296" font-size="17" font-weight="700" fill="#2b2620">LLMs4OL 挑战赛</text>
+<text x="28" y="318" font-size="13" fill="#6b6255">2026 · 文本</text>
+<text x="28" y="338" font-size="13" fill="#8a7f6e">图相似度：扩展 0.87 / 从零 0.74</text>
+<rect x="275" y="272" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="393" y="272" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="447.0" y="306" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="511" y="272" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="565.0" y="306" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="629" y="272" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="683.0" y="306" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="747" y="272" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="801.0" y="306" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="801.0" y="328" font-size="13" text-anchor="middle" fill="#ffffff">该队未抽出</text>
+<rect x="865" y="272" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="983" y="272" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1101" y="272" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1219" y="272" width="108" height="90" rx="10" fill="#efe8da"/>
+<text x="28" y="400" font-size="17" font-weight="700" fill="#2b2620">CQ4OE</text>
+<text x="28" y="422" font-size="13" fill="#6b6255">2026 · 能力问题 → OWL</text>
+<text x="28" y="442" font-size="13" fill="#8a7f6e">逐题核对类、属性、公理</text>
+<rect x="275" y="376" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="393" y="376" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="447.0" y="410" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="511" y="376" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="629" y="376" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="683.0" y="410" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="747" y="376" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="801.0" y="410" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="865" y="376" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="919.0" y="410" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="919.0" y="432" font-size="13" text-anchor="middle" fill="#ffffff">全部找回</text>
+<text x="919.0" y="449" font-size="13" text-anchor="middle" fill="#ffffff">2.1%</text>
+<rect x="983" y="376" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1101" y="376" width="108" height="90" rx="10" fill="#efe8da"/>
+<rect x="1219" y="376" width="108" height="90" rx="10" fill="#efe8da"/>
+<text x="28" y="504" font-size="17" font-weight="700" fill="#2b2620">OntologyBench</text>
+<text x="28" y="526" font-size="13" fill="#6b6255">2026 · 企业原始数据</text>
+<text x="28" y="546" font-size="13" fill="#8a7f6e">按物理列锚定 + 下游答题</text>
+<rect x="275" y="480" width="108" height="90" rx="10" fill="#f6f1e7" stroke="#c9bfae" stroke-dasharray="4 4"/>
+<text x="329.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#a59c8a">不适用</text>
+<rect x="393" y="480" width="108" height="90" rx="10" fill="#f6f1e7" stroke="#c9bfae" stroke-dasharray="4 4"/>
+<text x="447.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#a59c8a">不适用</text>
+<rect x="511" y="480" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="565.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="629" y="480" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="683.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="747" y="480" width="108" height="90" rx="10" fill="#2f7f7a"/>
+<text x="801.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<rect x="865" y="480" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="919.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="919.0" y="536" font-size="13" text-anchor="middle" fill="#ffffff">专用工具常缺</text>
+<rect x="983" y="480" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="1037.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="1037.0" y="536" font-size="13" text-anchor="middle" fill="#ffffff">连接精确率</text>
+<text x="1037.0" y="553" font-size="13" text-anchor="middle" fill="#ffffff">&lt;0.8 即误导</text>
+<rect x="1101" y="480" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="1155.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="1155.0" y="536" font-size="13" text-anchor="middle" fill="#ffffff">自建无显著收益</text>
+<rect x="1219" y="480" width="108" height="90" rx="10" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/>
+<text x="1273.0" y="514" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">生成</text>
+<text x="1273.0" y="536" font-size="13" text-anchor="middle" fill="#ffffff">留出题不提升</text>
+<rect x="28" y="606" width="26" height="18" rx="4" fill="#e6b8a2" stroke="#c9bfae"/><text x="62" y="620" font-size="13" fill="#2b2620">给定候选，判断真假或类型</text>
+<rect x="358" y="606" width="26" height="18" rx="4" fill="#2f7f7a" stroke="#c9bfae"/><text x="392" y="620" font-size="13" fill="#2b2620">自己生成（从零或在已有本体上扩展）</text>
+<rect x="688" y="606" width="26" height="18" rx="4" fill="#efe8da" stroke="#c9bfae"/><text x="722" y="620" font-size="13" fill="#2b2620">未涉及</text>
+<rect x="1018" y="606" width="26" height="18" rx="4" fill="#f6f1e7" stroke="#c9bfae"/><text x="1052" y="620" font-size="13" fill="#2b2620">不适用：输入是数据文件，不是文本</text>
+<rect x="28" y="636" width="26" height="18" rx="4" fill="#2f7f7a" stroke="#2b2620" stroke-width="2.5"/><text x="62" y="650" font-size="13" fill="#2b2620">深色描边：该评测暴露的短板，格内是对应数字</text>
+</svg>
