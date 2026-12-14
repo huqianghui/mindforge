@@ -499,3 +499,4 @@
 - [论文初读：Dream-RSI](paper/2026-09-22-Dream-RSI.md)
 - [论文阅读：OA-RAG](paper/2026-12-14-OA-RAG.md)
 - [论文阅读：OG-RAG](paper/2026-12-14-OG-RAG.md)
+- [论文阅读：LLM 能把本体建到哪一步](paper/2026-12-14-LLM能把本体建到哪一步.md)
