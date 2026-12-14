@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1240" height="640" fill="#f6f7fb"/>
+  <text x="28" y="42" font-size="22" font-weight="700" fill="#1e2433">同样两条住宿规则：普通图 vs OG-RAG 超边</text>
+  <text x="28" y="68" font-size="14" fill="#475569">规则 A：2026 年正式员工去北京，住宿上限 600 元/晚；规则 B：2027 年同样条件，上限 800 元/晚</text>
+
+  <!-- ===== left panel: ordinary graph ===== -->
+  <rect x="20" y="88" width="580" height="480" rx="14" fill="#ffffff" stroke="#d6dae4"/>
+  <text x="40" y="120" font-size="17" font-weight="700" fill="#4f46e5">普通图（GraphRAG 式）：一条边只连两个节点</text>
+
+  <g stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#m)">
+    <!-- rule A edges -->
+    <line x1="210" y1="218" x2="110" y2="170"/>
+    <line x1="210" y1="232" x2="110" y2="262"/>
+    <line x1="245" y1="250" x2="300" y2="306"/>
+    <line x1="270" y1="218" x2="380" y2="178"/>
+    <!-- rule B edges -->
+    <line x1="210" y1="432" x2="110" y2="470"/>
+    <line x1="245" y1="414" x2="298" y2="348"/>
+    <line x1="270" y1="432" x2="380" y2="478"/>
+    <line x1="215" y1="410" x2="125" y2="288"/>
+  </g>
+  <!-- rule nodes -->
+  <rect x="190" y="200" width="100" height="48" rx="24" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="240" y="230" font-size="15" font-weight="700" text-anchor="middle" fill="#4f46e5">规则 A</text>
+  <rect x="190" y="414" width="100" height="48" rx="24" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="240" y="444" font-size="15" font-weight="700" text-anchor="middle" fill="#4f46e5">规则 B</text>
+  <!-- value nodes -->
+  <g font-size="15" text-anchor="middle" fill="#1e2433">
+    <rect x="40" y="148" width="72" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="76" y="172">2026</text>
+    <rect x="40" y="250" width="86" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="83" y="274">正式员工</text>
+    <rect x="262" y="306" width="76" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="300" y="330">北京</text>
+    <rect x="380" y="158" width="110" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="435" y="182">600 元/晚</text>
+    <rect x="40" y="456" width="72" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="76" y="480">2027</text>
+    <rect x="380" y="462" width="110" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/><text x="435" y="486">800 元/晚</text>
+  </g>
+  <!-- edge labels -->
+  <g font-size="13" fill="#64748b">
+    <text x="128" y="186">年份</text>
+    <text x="130" y="232">适用人群</text>
+    <text x="282" y="272">适用地区</text>
+    <text x="318" y="190">上限</text>
+    <text x="128" y="446">年份</text>
+    <text x="150" y="350">适用人群</text>
+    <text x="282" y="396">适用地区</text>
+    <text x="318" y="468">上限</text>
+  </g>
+  <text x="40" y="528" font-size="14" fill="#1e2433">存成一条条三元组：（规则 A，适用地区，北京）……</text>
+  <text x="40" y="550" font-size="14" fill="#475569">条件和结果靠"规则 A"这个中间节点串起来，要沿它走一圈才拿全</text>
+
+  <!-- ===== right panel: hyperedges ===== -->
+  <rect x="620" y="88" width="600" height="480" rx="14" fill="#ffffff" stroke="#d6dae4"/>
+  <text x="640" y="120" font-size="17" font-weight="700" fill="#e8590c">OG-RAG 超边：一条边就是一组键值对</text>
+
+  <!-- hyperedge A -->
+  <rect x="644" y="148" width="356" height="330" rx="26" fill="#4f46e5" fill-opacity="0.08" stroke="#4f46e5" stroke-width="2"/>
+  <text x="664" y="178" font-size="16" font-weight="700" fill="#4f46e5">超边 A</text>
+  <!-- hyperedge B -->
+  <rect x="830" y="168" width="370" height="330" rx="26" fill="#e8590c" fill-opacity="0.08" stroke="#e8590c" stroke-width="2"/>
+  <text x="1180" y="198" font-size="16" font-weight="700" text-anchor="end" fill="#e8590c">超边 B</text>
+
+  <g font-size="14" text-anchor="middle" fill="#1e2433">
+    <!-- A only -->
+    <rect x="660" y="236" width="156" height="36" rx="18" fill="#ffffff" stroke="#4f46e5"/><text x="738" y="259">年份＝2026</text>
+    <rect x="660" y="356" width="156" height="36" rx="18" fill="#ffffff" stroke="#4f46e5"/><text x="738" y="379">上限＝600 元/晚</text>
+    <!-- shared -->
+    <rect x="840" y="236" width="150" height="36" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><text x="915" y="259">地区＝北京</text>
+    <rect x="840" y="356" width="150" height="36" rx="18" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><text x="915" y="379">人群＝正式员工</text>
+    <!-- B only -->
+    <rect x="1022" y="236" width="160" height="36" rx="18" fill="#ffffff" stroke="#e8590c"/><text x="1102" y="259">年份＝2027</text>
+    <rect x="1022" y="356" width="160" height="36" rx="18" fill="#ffffff" stroke="#e8590c"/><text x="1102" y="379">上限＝800 元/晚</text>
+  </g>
+  <text x="915" y="316" font-size="13" text-anchor="middle" fill="#b45309">两条超边共享的节点</text>
+
+  <text x="640" y="528" font-size="14" fill="#1e2433">存成记录 + 倒排索引：地区＝北京 → [A, B]，年份＝2026 → [A]</text>
+  <text x="640" y="550" font-size="14" fill="#475569">命中"地区＝北京"时，整组拿回，年份和额度不会被拆散或张冠李戴</text>
+
+  <text x="28" y="606" font-size="14" fill="#1e2433">普通图也能表达同样的搭配（给每条规则建一个节点）。OG-RAG 真正的差别在检索单位：它召回的是整组事实。</text>
+</svg>
