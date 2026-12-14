@@ -1,12 +1,13 @@
 ---
 title: RAG 系列 02：三种方案各改了哪一环
-description: 把 RAG 拆成知识加工、索引、查询、生成四个环节，Agentic RAG、GraphRAG、PIKE-RAG 改动的位置一目了然。Agentic RAG 改的是怎么查，知识库和基础 RAG 一样，切分和术语问题在每条子查询里照样发生；GraphRAG 和 PIKE-RAG 都重做了知识加工，但写进去的东西不同——前者是实体关系、社区和社区报告，为整体性问题设计，答案是综述式的；后者是结构化分块、术语标签和原子问题，为精确回答设计。写进去什么决定了能回答什么，所以三者是叠加关系：离线把知识侧产物写成检索字段，在线按问题类型路由。
+description: 把 RAG 拆成知识加工、索引、查询、生成四个环节，Agentic RAG、GraphRAG、PIKE-RAG 改动的位置一目了然。Agentic RAG 改的是怎么查，知识库和基础 RAG 一样，切分和术语问题在每条子查询里照样发生；GraphRAG 和 PIKE-RAG 都重做了知识加工，但写进去的东西不同——前者是实体关系、社区和社区报告，为整体性问题设计，答案是综述式的；后者是结构化分块、术语标签和原子问题，为精确回答设计。写进去什么决定了能回答什么，所以三者是叠加关系：离线把知识侧产物写成检索字段，在线按问题类型路由。同样出自微软研究院的 OG-RAG 是第四种改法：先用本体规定一条事实由哪些字段组成，让 LLM 按这个模板抽取，检索时整组召回，结构由人定、实例由 LLM 填。
 created: 2026-12-08
 tags:
   - rag
   - agentic-rag
   - graphrag
   - pike-rag
+  - og-rag
   - azure-ai-search
 ---
 
@@ -37,16 +38,24 @@ Azure AI Search 的 agentic retrieval 是 Agentic RAG 的托管形态。它拿�
 
 写进去什么，就决定了能回答什么。四种方案放在一起看：
 
-| | 基础 RAG | Agentic RAG（AI Search） | GraphRAG | PIKE-RAG |
-|---|---|---|---|---|
-| 写进知识库的 | 等长切块 + 向量 | 切块 + 混合索引 | 实体、关系、社区层级、社区报告 | 结构化分块、标签、原子问题 |
-| 擅长的问题 | L1 精确事实 | L1 + 多条件 L2 | 整体总结、实体关联 | 多跳精确答案、术语专业 |
-| 答案风格 | 短，依赖命中的片段 | 短到中，带引用 | 长、综述式，引用报告 | 短而确定，带推理链 |
-| 更新 | 增量 | 托管、增量 | 要重算受影响的社区 | 按分块局部重跑 |
+| | 基础 RAG | Agentic RAG（AI Search） | GraphRAG | PIKE-RAG | OG-RAG |
+|---|---|---|---|---|---|
+| 写进知识库的 | 等长切块 + 向量 | 切块 + 混合索引 | 实体、关系、社区层级、社区报告 | 结构化分块、标签、原子问题 | 按本体抽出的事实组（键值对集合） |
+| 擅长的问题 | L1 精确事实 | L1 + 多条件 L2 | 整体总结、实体关联 | 多跳精确答案、术语专业 | 条件和结果要一起拿回的规则型事实 |
+| 答案风格 | 短，依赖命中的片段 | 短到中，带引用 | 长、综述式，引用报告 | 短而确定，带推理链 | 短，依据是成组的字段，便于核对 |
+| 更新 | 增量 | 托管、增量 | 要重算受影响的社区 | 按分块局部重跑 | 按文档重抽；本体改版要整体重抽 |
 
 "答案风格"这一行有公开数据可以对照。PIKE-RAG 论文在 HotpotQA、2WikiMultiHopQA、MuSiQue 三个多跳基准上，用同一个 GPT-4 对比了几种方法。GraphRAG Local 的 EM（与标准答案完全一致）分别是 0、0、0.6，F1 只有 10 左右；PIKE-RAG 的 EM 是 61.2、66.8、46.4。可 GraphRAG Local 的准确率（GPT-4 判定答案是否正确）并不低，在 HotpotQA 上甚至是最高的 89.0，PIKE-RAG 是 87.6。
 
 两组数字放在一起才说得通：GraphRAG **答到了**，但它的回答是一段综述，正确答案夹在大量相关信息里。论文举的例子是问"Alsa Mall 和 Spencer Plaza 在哪个国家"，标准答案是"India"，GraphRAG 回答"两者都位于印度金奈"，后面跟着一串社区、实体和关系的编号。要一个确定答案的业务场景里，这是缺点；要"帮我理解这批资料"时，这恰恰是优点。这一点在 [03 篇](RAG系列03：GraphRAG的适用边界.md)展开。
+
+## OG-RAG：先由本体定好结构
+
+GraphRAG 和 PIKE-RAG 写进去的结构，都是 LLM 从语料里自己归纳的。同样出自微软研究院的 [OG-RAG](../../../paper/2026-12-14-OG-RAG.md) 走另一条路：**结构事先定好**。它先用本体规定"一条事实由哪些字段组成"——比如一条住宿规则要有适用人群、地区、生效年份、上限——让 LLM 按这个模板把文档抽成 JSON-LD，再把每条事实展平成一组键值对（论文叫超边）。查询时用向量找到相关的键值对，再选出覆盖它们的几组事实，整组交给模型，查询阶段不调用 LLM。
+
+它改的也是第 ① 环，解决的是另一种失败：判断一件事要的几个条件散在不同段落，切块检索只拿回一两项，或者把不同地区、不同年份的数值拼错。论文里上下文召回明显高于 RAG、RAPTOR 和 GraphRAG，但题目和评分都由 LLM 生成，也没有消融，测到的是"本体指导抽取 + 整组召回"整条管线的效果。
+
+这三份工作出自微软不同的团队，时间上前后差不多：GraphRAG 2024 年 4 月，OG-RAG 2024 年 12 月，PIKE-RAG（微软亚洲研究院）2025 年 1 月。后两者都拿 GraphRAG 做基线，但彼此没有引用，代码也不互相依赖。与其说是一条演进线，不如说是对 GraphRAG 在专业领域短板的两种独立回应：OG-RAG 让人用本体定结构，PIKE-RAG 让 LLM 从语料里归纳结构。
 
 ## 叠加，而不是替代
 
@@ -54,7 +63,7 @@ Azure AI Search 的 agentic retrieval 是 Agentic RAG 的托管形态。它拿�
 
 ![离线改知识、在线按问题分流的叠加方式|900](../../../asset/rag-stacking-routing-2026-12-08.svg)
 
-**离线**：用 PIKE 的手段生产字段——出处路径做引用和过滤，术语标签做 filterable 字段，原子问题做独立的向量字段或子文档——写进现有的 AI Search 索引。这样托管的 agentic retrieval 不用改，子查询就能命中这些新字段。这份投入不绑定 PIKE 的运行时，就算以后不用 PIKE 的分解流水线，字段也留在索引里。GraphRAG 只在全局型问题确实值得的时候，挑一个主题域小规模试建。
+**离线**：用 PIKE 的手段生产字段——出处路径做引用和过滤，术语标签做 filterable 字段，原子问题做独立的向量字段或子文档——写进现有的 AI Search 索引。这样托管的 agentic retrieval 不用改，子查询就能命中这些新字段。这份投入不绑定 PIKE 的运行时，就算以后不用 PIKE 的分解流水线，字段也留在索引里。GraphRAG 只在全局型问题确实值得的时候，挑一个主题域小规模试建。制度、规程这类条件和结果必须一起拿回的文档，可以借 OG-RAG 的做法，按审定的字段模板抽成事实记录，作为子文档写进同一个索引。
 
 **在线**：先按问题类型路由。事实型、多条件问题占大多数，走托管的 agentic retrieval；少数多跳依赖、要精确答案的问题，走 PIKE 的迭代分解，每问 3~6 次模型调用，所以只给高价值的问题；"整体在讲什么""X 和哪些有关"这类问题，路由给 GraphRAG。
 
@@ -64,10 +73,11 @@ Azure AI Search 的 agentic retrieval 是 Agentic RAG 的托管形态。它拿�
 
 GraphRAG 和 PIKE-RAG 改知识的方式有个共同点：**写进知识库的东西都是 LLM 生成的**。实体、关系、社区报告、标签、原子问题，没有一样经过专家审核。这正是它们想解决的问题——专家不够用，就让 LLM 快速加工。可这也带来一个绕不开的问题：这些知识对不对，谁来保证？
 
-我给客户讲 GraphRAG 时，被质疑的正是这一点。本体走的是另一条路，由专家来构建，正确性有人负责，但慢、贵、覆盖面有限。两者怎么结合，是 [05 篇](RAG系列05：LLM抽取的知识怎么保证正确.md)要讨论的问题。
+我给客户讲 GraphRAG 时，被质疑的正是这一点。本体走的是另一条路，由专家来构建，正确性有人负责，但慢、贵、覆盖面有限。OG-RAG 算是一种折中：专家只审结构，实例交给 LLM 按结构填——但填出来的值对不对、全不全，论文没有单独评估。两者怎么结合，是 [05 篇](RAG系列05：LLM抽取的知识怎么保证正确.md)要讨论的问题。
 
 ## 参考
 
 - [PIKE-RAG: sPecIalized KnowledgE and Rationale Augmented Generation](https://arxiv.org/abs/2501.11551)（arXiv 2501.11551，实验论文；EM 与准确率见 v4 表 4~6，GraphRAG 回答示例见表 7）
-- [GraphRAG 文档](https://microsoft.github.io/graphrag/)
-- 相关文章：[GraphRAG 系列 01：GraphRAG 的图和本体的图](../../graph/GraphRAG系列01：GraphRAG的图和本体的图.md)
+- [GraphRAG 文档](https://microsoft.github.io/graphrag/)、[From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130)（arXiv 2404.16130）
+- [OG-RAG: Ontology-Grounded Retrieval-Augmented Generation For Large Language Models](https://arxiv.org/abs/2412.15235)（arXiv 2412.15235，EMNLP 2025）
+- 相关文章：[GraphRAG 系列 01：GraphRAG 的图和本体的图](../../graph/GraphRAG系列01：GraphRAG的图和本体的图.md)、[论文阅读：OG-RAG](../../../paper/2026-12-14-OG-RAG.md)
