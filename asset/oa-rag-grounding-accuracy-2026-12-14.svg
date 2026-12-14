@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" width="1040" height="440" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <rect width="1040" height="440" rx="12" fill="#fcfcfb"/>
+  <text x="32" y="44" font-size="20" font-weight="700" fill="#0b0b0b">依据强度越高，答案越可能正确</text>
+  <text x="32" y="70" font-size="14" fill="#52514e">OA-RAG（Qwen3.5-9B）在 Test 3 六个医学问答集上的准确率，按模型自评的依据强度分组，共 6,781 题</text>
+
+  <!-- axis: x from 260 (0%) to 960 (100%) ; 7px per % -->
+  <g stroke="#e6e3da" stroke-width="1">
+    <line x1="260" y1="100" x2="260" y2="360"/>
+    <line x1="435" y1="100" x2="435" y2="360"/>
+    <line x1="610" y1="100" x2="610" y2="360"/>
+    <line x1="785" y1="100" x2="785" y2="360"/>
+    <line x1="960" y1="100" x2="960" y2="360"/>
+  </g>
+  <g font-size="13" fill="#52514e" text-anchor="middle">
+    <text x="260" y="380">0%</text><text x="435" y="380">25%</text><text x="610" y="380">50%</text><text x="785" y="380">75%</text><text x="960" y="380">100%</text>
+  </g>
+
+  <!-- bars: 94.9 -> 664.3 ; 82.1 -> 574.7 ; 72.1 -> 504.7 -->
+  <g font-size="15">
+    <text x="244" y="138" text-anchor="end" font-weight="700" fill="#0b0b0b">可推出</text>
+    <text x="244" y="157" text-anchor="end" font-size="13" fill="#52514e">59 题</text>
+    <path d="M260,118 H920.3 a4,4 0 0 1 4,4 V150 a4,4 0 0 1 -4,4 H260 Z" fill="#184f95"/>
+    <text x="932" y="142" font-weight="700" fill="#0b0b0b">94.9%</text>
+
+    <text x="244" y="218" text-anchor="end" font-weight="700" fill="#0b0b0b">有支撑</text>
+    <text x="244" y="237" text-anchor="end" font-size="13" fill="#52514e">2,630 题</text>
+    <path d="M260,198 H830.7 a4,4 0 0 1 4,4 V230 a4,4 0 0 1 -4,4 H260 Z" fill="#2a78d6"/>
+    <text x="846" y="222" font-weight="700" fill="#0b0b0b">82.1%</text>
+
+    <text x="244" y="298" text-anchor="end" font-weight="700" fill="#0b0b0b">其余</text>
+    <text x="244" y="317" text-anchor="end" font-size="13" fill="#52514e">4,092 题</text>
+    <path d="M260,278 H760.7 a4,4 0 0 1 4,4 V310 a4,4 0 0 1 -4,4 H260 Z" fill="#86b6ef"/>
+    <text x="776" y="302" font-weight="700" fill="#0b0b0b">72.1%</text>
+  </g>
+
+  <text x="32" y="410" font-size="13" fill="#52514e">"其余"包括相关、无关和没有给出依据强度的答案。依据强度由模型自评，不是正确性的形式保证。</text>
+  <text x="32" y="430" font-size="13" fill="#8a877e">数据：OA-RAG 论文 §6.2 与图 3b（arXiv 2610.36335）</text>
+</svg>
