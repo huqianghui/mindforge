@@ -1,7 +1,7 @@
 ---
 title: "Agentic RAG"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -17,6 +17,7 @@ related:
   - "[[pike-rag]]"
   - "[[graphrag]]"
   - "[[rag-staged-rollout]]"
+  - "[[oa-rag]]"
 ---
 
 # Agentic RAG（智能体检索增强）
@@ -44,10 +45,11 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-08
-- **最近更新**：2026-12-09
+- **最近更新**：2026-12-15
 - **置信度**：0.65
 - **状态**：active
 - **证据类型**：理论
+- **漂移复核**：2026-12-15 确认——来源文章 12-14 只加了 OG-RAG 一节、对照表一列和叠加段一句（规则型文档按审定的字段模板抽成事实记录），本条内容不受影响
 
 > Azure AI Search 的 agentic retrieval 拿到问题和对话历史后，由 LLM 规划几条子查询，并行跑混合检索和语义排序，再合并、去重、带引用返回，Router 与 Multi-Agent 里"查询规划、并行检索、结果合成"这一段都托管了。对多条件、彼此不依赖的问题（"同时满足 A 和 B 的产品"）已经够用。但"知识本身没进索引，查询侧改得再好也查不到"——要改的是第 ① 环，见 [[pike-rag]]。产品行为按 2026-12 文章描述，未逐项对照当前官方文档。
 
@@ -65,6 +67,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 
 ## 冲突与演进
 
+- 2026-12-15：漂移复核——"查得更聪明，知识没变"一条确认；OA-RAG 作为本页的变种建页 [[oa-rag]]（查询对象换成本体服务）。
 - 2026-12-09：/extract-knowledge 建页。structural-gaps 第 1 节 `agentic-rag` 名词缺口（RAG 系列 01~03 打 tag，04 与论文精读 AgenticRAG 也正面讨论）。AgenticRAG 论文的三条 Claim 留在 [[rag-architecture-comparison]] 原处，不搬动。
 
 ## 关联概念
@@ -85,3 +88,4 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 - [[RAG系列04：PIKE-RAG把专业知识写进知识库]] — agent 式多跳方法的对照数字
 - [[2026-05-28-AgenticRAG]] — 论文精读（Claim 在 [[rag-architecture-comparison]]）
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文
+- [[2026-12-14-OA-RAG]] — 查询对象换成本体服务的变种（Claim 在 [[oa-rag]]）

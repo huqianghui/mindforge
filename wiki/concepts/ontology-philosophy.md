@@ -1,7 +1,7 @@
 ---
 title: "Ontology (Philosophy)"
 created: "2026-04-13"
-updated: "2026-11-24"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -12,6 +12,7 @@ aliases:
   - "本体论（哲学）"
 related:
   - "[[enterprise-ontology]]"
+  - "[[owl]]"
 ---
 
 # Ontology (Philosophy)
@@ -167,6 +168,7 @@ related:
 ## 关联概念
 
 - [[enterprise-ontology]] — `grounds` 哲学本体论在企业数据平台中的工程应用
+- [[owl]] — `grounds` 计算机本体论把"关于存在的追问"收窄成某个领域的形式化规范，OWL 是写这份规范的语言
 
 ## 来源日记
 

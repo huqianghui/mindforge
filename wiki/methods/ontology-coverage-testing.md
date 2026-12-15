@@ -4,7 +4,7 @@ aliases:
   - "本体覆盖测试"
   - "本体分支覆盖"
 created: "2026-12-06"
-updated: "2026-12-09"
+updated: "2026-12-15"
 tags:
   - wiki
   - method
@@ -17,6 +17,7 @@ related_concepts:
   - "[[graphrag]]"
 related_methods:
   - "[[rag-staged-rollout]]"
+  - "[[llm-ontology-construction]]"
 ---
 
 # Ontology Coverage Testing（本体覆盖测试）
@@ -98,7 +99,7 @@ related_methods:
 - **证据类型**：理论
 - **漂移复核**：2026-12-13 确认——来源文章 12-11 只补了 OWL 命名与译名两段、把"描述本体的标准语言"改为"写本体的标准语言"，本条内容不受影响
 
-> 本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[enterprise-ontology]] 里 OWL 2 QL 与五条执行路线那两条：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。
+> 本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[owl]] 里 OWL 2 QL 一条与 [[enterprise-ontology]] 里五条执行路线一条（OWL 那条 2026-12-15 移到 [[owl]]）：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。
 
 ### Claim: 只看平均准确率会掩盖没走到的分支——题目要按关系路径设计、统计"哪些关系和路径从没被测到"，才算这个场景下的分支覆盖率
 
@@ -136,6 +137,7 @@ related_methods:
 
 - [[video-model-test-plan]] — `contrasts` 同为"先定测试方案再比方案"：视频模型按自己的素材定题，本体按关系路径定题
 - [[rag-staged-rollout]] — `contrasts` 同为"按类型统计、不看平均分"：本体按关系路径统计覆盖，RAG 按问题类型 A/B
+- [[llm-ontology-construction]] — `contrasts` 同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移
 
 ## 来源
 

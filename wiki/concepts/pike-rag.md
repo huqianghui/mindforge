@@ -1,7 +1,7 @@
 ---
 title: "PIKE-RAG"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[rag-architecture-comparison]]"
   - "[[graphrag]]"
   - "[[agentic-rag]]"
+  - "[[og-rag]]"
   - "[[enterprise-ontology]]"
   - "[[rag-staged-rollout]]"
 ---
@@ -106,10 +107,11 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 
 - **来源**：[[RAG系列04：PIKE-RAG把专业知识写进知识库]]、[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-08
-- **最近更新**：2026-12-09
+- **最近更新**：2026-12-15
 - **置信度**：0.4
 - **状态**：active
 - **证据类型**：理论
+- **漂移复核**：2026-12-15 确认——来源文章 12-14 只加了 OG-RAG 一节、对照表一列和叠加段一句（规则型文档按审定的字段模板抽成事实记录），本条内容不受影响
 
 > 估算口径：每块 2~3k token、1 万页约 3 万块。没有社区摘要那种层层聚合，比 GraphRAG 建索引便宜得多。文章自述"是估算方法和量级，不是报价"，未按当前价格核实。ROI 按"哪一类问题答错代价高"算：这类问题的数量 × 每次答对省下的人工核查或避免的合规风险，减去离线 token、在线增量和工程工时。
 
@@ -127,12 +129,14 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 
 ## 冲突与演进
 
+- 2026-12-15：漂移复核——成本量级一条确认；补与 [[og-rag]] 的对照（两者互不引用，见该页）。
 - 2026-12-09：/extract-knowledge 建页（RAG 系列 04 为专文，解除 2026-12-06 HOLD；全库提到 PIKE-RAG 的文章 7 篇）。alias「PIKE-RAG」从 [[graphrag]] 移入本页；[[graphrag]] 里出自 GraphRAG 系列 01 的 PIKE-RAG 一条保留在原处。原子问题（knowledge-atomizing）不单独建页，作本页 Claim 与 alias。论文与 ICML 2025 数字逐项核对一致；仓库已归档为本次核对新发现。
 
 ## 关联概念
 
 - [[rag-architecture-comparison]] — `part-of` RAG 架构里重做知识加工、为多跳精确答案设计的一支
 - [[graphrag]] — `contrasts` 都重做第 ① 环：PIKE 写"知识怎么被找到"、答案短而确定；GraphRAG 写整体结构、答案是综述式
+- [[og-rag]] — `contrasts` 同为对 GraphRAG 短板的回应：LLM 从语料归纳结构 vs 人用本体定结构；论文与代码互不引用
 - [[agentic-rag]] — `extends` 在线分解与 agentic 多跳同源，增量在分解对着原子问题库提
 - [[enterprise-ontology]] — `contrasts` 有链接的文本，还不是知识图谱；本体补实体节点、类型化的边和实体消解
 

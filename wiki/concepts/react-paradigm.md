@@ -1,7 +1,7 @@
 ---
 title: "ReAct 范式（ReAct Paradigm）"
 created: "2026-04-17"
-updated: "2026-11-07"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -19,6 +19,7 @@ related:
   - "[[agent-paradigms]]"
   - "[[feedback-loop]]"
   - "[[negative-feedback]]"
+  - "[[oa-rag]]"
 ---
 
 # ReAct 范式（ReAct Paradigm）

@@ -235,6 +235,8 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[agentic-rag]] — Agentic RAG：Router 与 Multi-Agent 两种结构，AI Search agentic retrieval 是托管形态，只改查询环、知识没变
 - [[pike-rag]] — PIKE-RAG：四种缺失对应四种离线手段、原子问题消融、还不是知识图谱、知识感知分解、失败可从中间产物诊断（开源仓库已归档）
 - [[graphrag]] — GraphRAG：关系无类型的实体图、为全局型与关联型问题设计、索引六步与四种查询、开源库进入维护模式、LazyGraphRAG 把理解推迟到查询时、与本体"栏目与便条"之分、按问题类型分工
+- [[og-rag]] — OG-RAG：本体当抽取模板、超边即"描述同一事实的键值对集合"、贪心覆盖检索无查询语言、实验无消融测的是整条管线；与 GraphRAG、PIKE-RAG 同出微软但互不引用
+- [[oa-rag]] — OA-RAG：Agent 用简化 SPARQL 查 OWL 推理闭包与概念卡片、四档依据强度与正确率挂钩、瓶颈是检索不是推理、与 Text2SQL 差在规则由谁执行
 - [[entra-agent-id]] — Entra Agent ID：Blueprint 管认证、Agent Identity 管授权与审计的 1:N 双层身份模型
 - [[global-secure-access]] — Global Secure Access（微软 SSE）：TCP 中心的 Web 网关、UDP 端口钉死、Private Access 的 /etc/resolver 规则残留与父域名截获、经通道每个新连接多约 1 秒
 - [[foundry-agent-service]] — Foundry Agent Service（Azure AI Agent）：Azure 上的 PaaS agent 运行时；Prompt（Foundry 帮你运行）/ Hosted（你运行、Foundry 托管）两类，Workflow 已移出官方类型（定于 2026-12-01 退役）；每 session VM 级沙箱 + 三种调用协议；Copilot harness 托管进 Foundry；与另两个支柱的接缝
@@ -244,7 +246,9 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### 数据本体论（Ontology）
 
-- [[enterprise-ontology]] — 企业本体论：存储上即外键、意思写在哪的语义层、关系两层维护、OWL 2 QL 边界与五条执行路线、语义模型 vs 本体；Palantir Ontology
+- [[enterprise-ontology]] — 企业本体论：存储上即外键、意思写在哪的语义层、关系两层维护、五条执行路线、语义模型 vs 本体、三层企业本体（语义 / 映射 / 本体层）；Palantir Ontology
+- [[owl]] — OWL（Web 本体语言）：模型论与开放世界语义、译名、公理与注释、OWL 2 QL 为可译成 SQL 砍掉传递关系、EL 子集、推论物化成三元组供 SPARQL 查询
+- [[ontology-learning]] — 本体学习：LLMs4OL 六步只测了三步判断题、三年后扩展比从零容易、公理全找回仅 2.1%；OntologyBench 核验本体人人受益、自建本体无显著收益且会负迁移、修复只修见过的题
 - [[fabric-iq]] — Fabric IQ 新版本体：数据不动的虚拟层、agent 按绑定选 KQL / SQL / DAX / GQL、规则只存不执行、无多态查询、按需物化图、Plan / Act
 - [[ontology-philosophy]] — 本体论哲学根基：从 Parmenides 到 Aristotle
 
@@ -324,6 +328,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[regulation-first-design]] — Regulation-First 设计：先定被调节量（需求对齐度、功能可见性）→ 扰动 → 反馈 → 调节器 → 封装 harness；附启动清单与失败诊断表
 - [[presentation-preparation]] — 演讲准备：四个关键问题 → 头脑风暴归成罗马石柱 → 选叙述结构 → 开场 → 串联 → 逐页大纲；做成 PPT 前置讨论 skill（Inversion 模式）
 - [[six-layer-thinking-loop]] — 六层思考循环：观察 → 定义 → 质疑 → 建模 → 推演 → 反思，L6 回到 L1；L3 专项练"对方认可的反方"，"所以应该"写成三句话；做成 deep-thinking skill
+- [[llm-ontology-construction]] — LLM 辅助构建本体：已有资产优先扩展 → 编码 Agent 闭环起草 → 先做准物理层（连接精确率 ≥ 0.8）→ 人审四类高风险项 → 可执行核验 → 下游测负迁移 → 按失败修局部、概念模型由人主导（尚无实践）
 
 ### Layered Strategy（分层策略）
 

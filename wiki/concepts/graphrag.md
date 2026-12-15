@@ -1,7 +1,7 @@
 ---
 title: "GraphRAG"
 created: "2026-12-06"
-updated: "2026-12-09"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[agentic-rag]]"
   - "[[rag-staged-rollout]]"
   - "[[rag-architecture-comparison]]"
+  - "[[og-rag]]"
   - "[[graph-engineering]]"
   - "[[enterprise-ontology]]"
   - "[[fabric-iq]]"
@@ -179,10 +180,11 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]、[[RAG系列03：GraphRAG的适用边界]]
 - **首次出现**：2026-12-08
-- **最近更新**：2026-12-09
+- **最近更新**：2026-12-15
 - **置信度**：0.75
 - **状态**：active
 - **证据类型**：实验论文
+- **漂移复核**：2026-12-15 确认——来源文章 12-14 只加了 OG-RAG 一节、对照表一列和叠加段一句（规则型文档按审定的字段模板抽成事实记录），本条内容不受影响
 
 > 数字与上方 PIKE-RAG 一条同源（arXiv 2501.11551v4 表 4~6，2026-12-06 已核对）：GraphRAG Local EM 0 / 0 / 0.6、F1 10 左右，GPT-4 判准确率 HotpotQA 89.0 反而最高。论文表 7 的例子：问 Alsa Mall 和 Spencer Plaza 在哪个国家，标准答案 India，GraphRAG 回答"两者都位于印度金奈"并跟一串社区、实体、关系编号。一个客户案例里混评不优于基线、只路由擅长问题才提升，见 [[rag-staged-rollout]]。
 
@@ -210,6 +212,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 ## 冲突与演进
 
+- 2026-12-15：漂移复核——"精确事实型问题不是主场"一条确认；补与 [[og-rag]] 的对照（OG-RAG 以 GraphRAG 默认抽取为基线）。
 - 2026-12-09：/extract-knowledge 收入 RAG 系列 02、03、05：新增 7 条（三类问题、索引六步与 75%、四种查询模式、开源库现状、综述式回答、全局型问题怎么评、有据与类型漂移）。PIKE-RAG 另建 [[pike-rag]]（RAG 04 专文触发 HOLD 阈值），alias 移走；本页出自 GraphRAG 系列 01 的 PIKE-RAG 一条保留。GraphRAG README、Indexing Methods、CLI、Accelerator 归档页、LazyGraphRAG 博客逐项核对一致。
 - 2026-12-06：/extract-knowledge 建页（GraphRAG 系列 01、02）。structural-gaps 第 1 节 `graphrag` 名词缺口（3 篇）。LazyGraphRAG（3 篇提到）、PIKE-RAG（2 篇）作本页 Claim 与 alias，不单独建页。PIKE-RAG、LazyGraphRAG、GraphRAG Outputs 三处数字与原文逐项核对一致。
 
@@ -220,6 +223,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - [[enterprise-ontology]] — `contrasts` 有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填
 - [[personal-knowledge-compiler]] — `contrasts` 模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图
 - [[pike-rag]] — `contrasts` 都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写"知识怎么被找到"、答案短而确定
+- [[og-rag]] — `contrasts` LLM 通用抽取、关系无类型 vs 本体事先定字段、整组召回事实；OG-RAG 拿本页默认抽取做基线
 - [[agentic-rag]] — `contrasts` 改知识 vs 改查询；作者推荐把 GraphRAG 作为 Agentic RAG 之下处理全局型问题的工具
 
 ## 关联方法

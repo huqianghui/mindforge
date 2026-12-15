@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Ontology"
 created: "2026-04-13"
-updated: "2026-12-11"
+updated: "2026-12-15"
 tags:
   - wiki
   - concept
@@ -20,6 +20,10 @@ related:
   - "[[fabric-iq]]"
   - "[[graphrag]]"
   - "[[ontology-coverage-testing]]"
+  - "[[owl]]"
+  - "[[ontology-learning]]"
+  - "[[og-rag]]"
+  - "[[oa-rag]]"
   - "[[pike-rag]]"
 ---
 
@@ -250,43 +254,6 @@ related:
 
 > 数据库加一张关联表或一列代价不大；底层数据本来没有时两边都得先把数据造出来。只改数据库，新表的意思只有建表的人知道，报表、API、Notebook、Agent 各自理解、各自写 join；在本体里定义一次（名字、含义、绑定哪张表），所有下游通过同一层看到它。Fabric IQ 文档把这作为本体的出发点："Instead of requiring every consumer to interpret tables, columns, measures, and joins independently, an ontology supplies reusable business concepts and source mappings across domains."
 
-### Claim: OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的"世界"都是它的模型，推理结论是在每个模型里都成立的事；没写的算"未知"，和数据库"查不到就是没有"的封闭世界相反
-
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
-- **首次出现**：2026-12-05
-- **最近更新**：2026-12-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **漂移复核**：2026-12-13 确认——来源文章 12-11 只补了 OWL 命名与译名两段、把"描述本体的标准语言"改为"写本体的标准语言"，本条内容不受影响
-
-> OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成"划定了一个解空间"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是"Ontology Web Language"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；"借《小熊维尼》里把名字拼成 WOL 的猫头鹰"在原始邮件里没有，是后来附会的。
-
-### Claim: OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译"Web 本体语言"，不译"本体描述语言"
-
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]、[[Microsoft-Fabric-IQ与本体论]]（DTDL 是模型定义语言，12-11 同批改正）
-- **首次出现**：2026-12-11
-- **最近更新**：2026-12-11
-- **置信度**：0.9
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-12-11 确认——依据：W3C OWL Overview 第 1 节 https://www.w3.org/TR/owl-features/ ："OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology."；经 W3C Translations 发布的中文译本均作"OWL Web 本体语言"（如 https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm ）
-
-> 用 OWL 把术语的含义和关系表示出来，表示出来的那份东西才叫本体：OWL 与本体的关系，相当于 SQL DDL 与它建出来的 schema、Java 与用它写的程序。"本体描述语言"把语言说成在描述一个已存在的本体，层次弄反了；而且"描述"在语义网里已有固定所指——RDF 是资源描述框架（Resource Description Framework），OWL 的形式基础是描述逻辑（Description Logic），再叫"描述语言"会让一个词在三个层次各指一物。英文名本身也不含 Description：正式名称是 Web Ontology Language，缩写 OWL 来自 Finin 的提议（见上一条），不是从用途逐词推出来的。同理，DTDL 是 Digital Twins Definition Language，也是"定义语言"。
-
-### Claim: OWL 2 QL 为保证"一定能改写成 SQL"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译
-
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-13
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询"no longer first order rewritable"；查询可"rewriting the query into an SQL query that is then answered by the RDBMS system"
-- **漂移复核**：2026-12-13 确认——来源文章 12-11 只补了 OWL 命名与译名两段、把"描述本体的标准语言"改为"写本体的标准语言"，本条内容不受影响
-
-> 传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。
-
 ### Claim: 本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型
 
 - **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
@@ -355,8 +322,21 @@ related:
 
 > 检索漏了、分解走偏了、模型把两条正确的知识拼出错误结论，都会让知识全对的系统答错。文章列出五个未解问题：候选池增长多快专家就审不过来、忠实率抽多少条才有可信区间（按实体类型还是按来源分层）、LLM 判忠实度的判官错误率怎么测（是否要人工小样本校准，见 [[llm-as-a-judge]]）、原文冲突时权威等级与时效元数据谁来维护、本体改版后已抽实例要不要重抽。
 
+### Claim: OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是"关系"与"连接"，定义放在哪和谁来执行也是两件事
+
+- **来源**：[[2026-12-14-LLM能把本体建到哪一步]]
+- **首次出现**：2026-12-14
+- **最近更新**：2026-12-15
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：实验论文（定义）+ 判断（与 OWL 的对应）
+- **复核**：2026-12-14 核对——依据：arXiv 2612.10226v1 §3.1 与 §3.3：三层存成三个互相引用的 YAML（Ossie 的 semantic_model、mapping、ontology），原始数据湖需要的解析规则、非等值连接、编码含义、条件映射放在 Ossie 官方 custom_extensions 下；O 层写的 SQL 约束由 DuckDB 执行
+
+> 例：订单有"下单客户"关系是 O 层；`orders.customer_id` 指向下单客户、`bill_to_customer_id` 指向"账单客户"这个不同角色是 M 层；两表按哪个键 JOIN、一对多是 S 层。只知道两表能连上，仍可能把账单客户当成下单客户。按 OWL 的用法，最接近"本体"本身的是 O 层，S、M 让领域模型接上真实数据——和本页"本体是与存储解耦、映射回底层数据的语义层"一条一致，只是 OntologyBench 把映射和读取规则也算进了企业本体。换成 OWL 架构，公理给推理机、映射交给 R2RML 一类工具、连接和聚合交给 SQL 引擎；已有的数据库视图、数据目录、BI 语义模型能提供其中一部分。下游实验显示 S、M 层准确比 O 层丰富更重要，见 [[ontology-learning]]。
+
 ## 冲突与演进
 
+- 2026-12-15：/extract-knowledge 收入 LLMs4OL 与 OntologyBench 笔记：新增 1 条（三层企业本体）。OWL 三条（开放世界语义、译名、OWL 2 QL 边界）移到新建的 [[owl]]（structural-gaps 名词缺口），内容不变；"五条执行路线"讲企业本体落到执行层，留在本页。新建子页 [[owl]]、[[ontology-learning]]，方法 [[llm-ontology-construction]]。
 - 2026-12-09：/extract-knowledge 收入 RAG 系列 05：新增 4 条（正确性五层与"让错有定义"、主数据对账、专家三处投入与 PIKE 对接、答案层正确与未解问题）。"正确性五层"不单独建页（仅 1 篇，作者自述为判断），记入 HOLD。
 - 2026-12-06：/extract-knowledge 收入 Ontology 系列 01、02（含 12-05 补充的 OWL 语义、传递与关系链、DAX 与语义模型段落）：新增 9 条（存储上即外键、意思写在哪与语义层定义、关系两层与实例四来源、统一 ID 是前提、加关系成本与共用定义、OWL 模型论语义、OWL 2 QL 边界、五条执行路线、语义模型 vs 本体）。Fabric IQ 新版内容拆到 [[fabric-iq]]（alias 随之移走；同日一度加 alias「语义层」，又撤掉——语义层管"怎么算"、本体管"是什么"，不等同）；旧版两条修订："可推理、可行动"加新版限定，"Graph 自动生成"改为按需物化。覆盖测试做法建方法页 [[ontology-coverage-testing]]。
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Palantir 数据本体论 +3（与 DDD、Data Mesh 的分工，三步落地路径与三层活模型，深度实施与版本协调）。
@@ -372,6 +352,8 @@ related:
 - [[ontology-coverage-testing]] — `part-of` 落地验证：按执行方式逐元素标注、绑定检查、按关系路径出题
 - [[graphrag]] — `contrasts` 有栏目没内容 vs 有内容没栏目；关系实例的"从文档抽取"一类
 - [[pike-rag]] — `contrasts` 本体给实体节点、类型化的边和实体消解，PIKE 给往栏目里填的内容——"本体做骨架、PIKE 供血"
+- [[owl]] — `part-of` 子项：写本体的标准语言（开放世界语义、OWL 2 QL / EL 子集、推论物化）
+- [[ontology-learning]] — `part-of` 子项：本体从哪来、LLM 能建到哪一步
 
 ## 来源日记
 
@@ -380,7 +362,8 @@ related:
 - [[Palantir-Ontology的工程实践]] — Palantir 实践
 - [[Palantir数据本体论：从概念到产品]] — 深度解析
 - [[Ontology系列01：本体不只是外键]] — 存储上即外键、意思写在哪、关系两层、统一 ID、加关系成本
-- [[Ontology系列02：本体能翻译成多少SQL]] — OWL 语义与 OWL 2 QL 边界、五条执行路线、语义模型与 DAX、两家产品路线
+- [[Ontology系列02：本体能翻译成多少SQL]] — OWL 语义与 OWL 2 QL 边界（2026-12-15 移至 [[owl]]）、五条执行路线、语义模型与 DAX、两家产品路线
 - [[2026-12-03-周四]] — Ontology 系列 01~03 成文
+- [[2026-12-14-LLM能把本体建到哪一步]] — OntologyBench 三层企业本体（语义层 / 映射层 / 本体层）
 - [[RAG系列05：LLM抽取的知识怎么保证正确]] — 正确性五层、让错有定义、主数据对账、专家三处投入、本体做骨架 PIKE 供血
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文
