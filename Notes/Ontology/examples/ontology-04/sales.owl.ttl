@@ -1,0 +1,115 @@
+@prefix : <https://example.org/sales#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/sales> a owl:Ontology ;
+    rdfs:comment "Example covering orders, order lines, payment attempts, invoices, and payment allocations. All amounts in this example are in CNY."@en .
+
+# Object identity and required links
+
+:Order a owl:Class ;
+    owl:hasKey ( :orderNumber ) ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty :orderNumber ;
+        owl:someValuesFrom xsd:string
+    ] .
+
+:OrderLine a owl:Class ;
+    owl:hasKey ( :lineOrder :lineNumber ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :lineOrder ; owl:someValuesFrom :Order ],
+        [ a owl:Restriction ; owl:onProperty :lineNumber ; owl:someValuesFrom xsd:integer ] .
+
+:Payment a owl:Class ;
+    rdfs:comment "A payment attempt, including successful and failed attempts. This example has one payment provider."@en ;
+    owl:hasKey ( :paymentNumber ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :paymentNumber ; owl:someValuesFrom xsd:string ],
+        [ a owl:Restriction ; owl:onProperty :paymentOrder ; owl:someValuesFrom :Order ] .
+
+:Invoice a owl:Class ;
+    owl:hasKey ( :invoiceNumber ) ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :invoiceNumber ; owl:someValuesFrom xsd:string ] .
+
+:PaymentAllocation a owl:Class ;
+    rdfs:comment "One aggregated allocation amount for a given payment and invoice pair."@en ;
+    owl:hasKey ( :allocationPayment :allocationInvoice ) ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :allocationPayment ; owl:someValuesFrom :Payment ],
+        [ a owl:Restriction ; owl:onProperty :allocationInvoice ; owl:someValuesFrom :Invoice ],
+        [ a owl:Restriction ; owl:onProperty :allocationAmount ; owl:someValuesFrom xsd:decimal ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Order :OrderLine :Payment :Invoice :PaymentAllocation ) .
+
+# Functional properties express at most one value for a given subject.
+
+:lineOrder a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :OrderLine ; rdfs:range :Order .
+:paymentOrder a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Payment ; rdfs:range :Order .
+:allocationPayment a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :PaymentAllocation ; rdfs:range :Payment .
+:allocationInvoice a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :PaymentAllocation ; rdfs:range :Invoice .
+
+:orderNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:string .
+:orderDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:string ;
+    rdfs:comment "Calendar date in ISO YYYY-MM-DD form, encoded as a string in this demo."@en .
+:bookedAmount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Order ; rdfs:range xsd:decimal .
+
+:lineNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :OrderLine ; rdfs:range xsd:integer .
+:quantity a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :OrderLine ; rdfs:range xsd:integer .
+
+:paymentNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Payment ; rdfs:range xsd:string .
+:paymentEventDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Payment ; rdfs:range xsd:string ;
+    rdfs:comment "Calendar date in ISO YYYY-MM-DD form, encoded as a string in this demo."@en .
+:paymentStatus a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Payment ; rdfs:range xsd:string .
+:paymentAmount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Payment ; rdfs:range xsd:decimal .
+
+:invoiceNumber a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Invoice ; rdfs:range xsd:string .
+:allocationAmount a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :PaymentAllocation ; rdfs:range xsd:decimal .
+
+# Named example individuals
+
+:A123 a owl:NamedIndividual, :Order ;
+    :orderNumber "A123" ; :orderDate "2026-12-01" ; :bookedAmount 120.00 .
+:B456 a owl:NamedIndividual, :Order ;
+    :orderNumber "B456" ; :orderDate "2026-12-01" ; :bookedAmount 50.00 .
+
+:A123-line-1 a owl:NamedIndividual, :OrderLine ;
+    :lineOrder :A123 ; :lineNumber 1 ; :quantity 2 .
+:A123-line-2 a owl:NamedIndividual, :OrderLine ;
+    :lineOrder :A123 ; :lineNumber 2 ; :quantity 1 .
+:B456-line-1 a owl:NamedIndividual, :OrderLine ;
+    :lineOrder :B456 ; :lineNumber 1 ; :quantity 1 .
+
+:P10 a owl:NamedIndividual, :Payment ;
+    :paymentNumber "P10" ; :paymentOrder :A123 ;
+    :paymentEventDate "2026-12-02" ; :paymentStatus "CAPTURED" ; :paymentAmount 80.00 .
+:P11 a owl:NamedIndividual, :Payment ;
+    :paymentNumber "P11" ; :paymentOrder :A123 ;
+    :paymentEventDate "2026-12-03" ; :paymentStatus "CAPTURED" ; :paymentAmount 40.00 .
+:P12 a owl:NamedIndividual, :Payment ;
+    :paymentNumber "P12" ; :paymentOrder :B456 ;
+    :paymentEventDate "2026-12-02" ; :paymentStatus "FAILED" ; :paymentAmount 50.00 .
+
+:I01 a owl:NamedIndividual, :Invoice ; :invoiceNumber "I01" .
+:I02 a owl:NamedIndividual, :Invoice ; :invoiceNumber "I02" .
+:P10-I01 a owl:NamedIndividual, :PaymentAllocation ;
+    :allocationPayment :P10 ; :allocationInvoice :I01 ; :allocationAmount 80.00 .
+:P11-I02 a owl:NamedIndividual, :PaymentAllocation ;
+    :allocationPayment :P11 ; :allocationInvoice :I02 ; :allocationAmount 40.00 .

@@ -1,0 +1,66 @@
+version: "0.3.0.dev0"
+name: sales_ontology
+description: The business concepts for orders, order lines, and payment attempts.
+
+concepts:
+  - name: Order
+    type: EntityType
+    identify_by: [order_number]
+    relationships:
+      - name: order_number
+        roles: [{concept: String}]
+        multiplicity: OneToOne
+        verbalizes: ["{Order} 的订单编号为 {String}"]
+      - name: order_date
+        roles: [{concept: Date}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Order} 的下单日期为 {Date}"]
+      - name: booked_amount
+        roles: [{concept: Decimal}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Order} 的下单金额为 {Decimal} 元"]
+
+  - name: OrderLine
+    type: EntityType
+    identify_by: [order, line_number]
+    requires: ["OrderLine.order", "OrderLine.line_number"]
+    relationships:
+      - name: order
+        roles: [{concept: Order}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OrderLine} 属于 {Order}"]
+      - name: line_number
+        roles: [{concept: Integer}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OrderLine} 在其订单内的行号为 {Integer}"]
+      - name: quantity
+        roles: [{concept: Integer}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OrderLine} 的订购件数为 {Integer}"]
+
+  - name: Payment
+    type: EntityType
+    description: A payment attempt, whether captured or failed.
+    identify_by: [payment_number]
+    requires: ["Payment.order"]
+    relationships:
+      - name: payment_number
+        roles: [{concept: String}]
+        multiplicity: OneToOne
+        verbalizes: ["{Payment} 的交易编号为 {String}"]
+      - name: order
+        roles: [{concept: Order}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Payment} 对应 {Order}"]
+      - name: event_date
+        roles: [{concept: Date}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Payment} 的处理日期为 {Date}"]
+      - name: status
+        roles: [{concept: String}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Payment} 的处理结果为 {String}"]
+      - name: amount
+        roles: [{concept: Decimal}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Payment} 尝试处理 {Decimal} 元"]

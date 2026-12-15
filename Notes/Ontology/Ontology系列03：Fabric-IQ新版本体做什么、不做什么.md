@@ -89,3 +89,4 @@ tags:
 - [What is ontology (preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)、[Use the ontology agent](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)、[Agent integration options](https://learn.microsoft.com/en-us/fabric/iq/ontology/concepts-agent-integration)
 - [Define business rules](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules)、[Materialize an ontology graph](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph)、[Bind data](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-bind-data)
 - [Troubleshoot ontology](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)、[Responsible AI FAQ for the ontology agent](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-responsible-ai-faq)
+- 下一篇：[Ontology 系列 04：语义模型、本体、映射和图](Ontology系列04：语义模型、本体、映射和图.md)

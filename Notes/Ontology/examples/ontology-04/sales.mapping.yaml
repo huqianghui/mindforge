@@ -1,0 +1,65 @@
+version: "0.3.0.dev0"
+name: sales_mapping
+semantic_model_ref:
+  name: sales_analytics
+  iri: ./sales_analytics.ossie.yaml
+ontology_ref:
+  name: sales_ontology
+  iri: ./sales.ontology.yaml
+
+concept_mappings:
+  - concept: Order
+    object_mappings:
+      - expression: orders.order_id
+    link_mappings:
+      - object_mapping: {expression: orders.order_id}
+        children:
+          - relationship: order_number
+            object_mapping: {concept: String, expression: orders.order_id}
+          - relationship: order_date
+            object_mapping: {concept: Date, expression: orders.order_date}
+          - relationship: booked_amount
+            object_mapping: {concept: Decimal, expression: orders.booked_amount}
+
+  - concept: OrderLine
+    object_mappings:
+      - referent_mappings:
+          - relationship: order
+            referent_mappings:
+              - relationship: Order.order_number
+                expression: order_lines.order_id
+          - relationship: line_number
+            expression: order_lines.line_number
+    link_mappings:
+      - object_mapping:
+          referent_mappings:
+            - relationship: order
+              referent_mappings:
+                - relationship: Order.order_number
+                  expression: order_lines.order_id
+            - relationship: line_number
+              expression: order_lines.line_number
+        children:
+          - relationship: order
+            object_mapping: {concept: Order, expression: order_lines.order_id}
+          - relationship: line_number
+            object_mapping: {concept: Integer, expression: order_lines.line_number}
+          - relationship: quantity
+            object_mapping: {concept: Integer, expression: order_lines.quantity}
+
+  - concept: Payment
+    object_mappings:
+      - expression: payments.payment_id
+    link_mappings:
+      - object_mapping: {expression: payments.payment_id}
+        children:
+          - relationship: payment_number
+            object_mapping: {concept: String, expression: payments.payment_id}
+          - relationship: order
+            object_mapping: {concept: Order, expression: payments.merchant_order_ref}
+          - relationship: event_date
+            object_mapping: {concept: Date, expression: payments.event_date}
+          - relationship: status
+            object_mapping: {concept: String, expression: payments.status}
+          - relationship: amount
+            object_mapping: {concept: Decimal, expression: payments.payment_amount}

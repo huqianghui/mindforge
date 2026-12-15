@@ -349,6 +349,7 @@
 - [Ontology 系列 01：本体不只是外键](Notes/Ontology/Ontology系列01：本体不只是外键.md)
 - [Ontology 系列 02：本体能翻译成多少 SQL](Notes/Ontology/Ontology系列02：本体能翻译成多少SQL.md)
 - [Ontology 系列 03：Fabric IQ 新版本体做什么、不做什么](Notes/Ontology/Ontology系列03：Fabric-IQ新版本体做什么、不做什么.md)
+- [Ontology 系列 04：语义模型、本体、映射和图](Notes/Ontology/Ontology系列04：语义模型、本体、映射和图.md)
 
 ### Notes/graph
 

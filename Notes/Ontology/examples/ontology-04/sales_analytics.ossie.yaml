@@ -1,0 +1,91 @@
+version: "0.3.0.dev0"
+name: sales_analytics
+description: Order, order line, and payment analytics. Demo amounts are all in CNY.
+
+datasets:
+  - name: orders
+    source: sales.public.orders
+    description: One row per order. The amount is the amount booked on the order.
+    primary_key: [order_id]
+    fields:
+      - name: order_id
+        expression: {sql: order_no}
+        datatype: String
+      - name: order_date
+        expression: {sql: o_date}
+        datatype: Date
+        dimension: {is_time: true}
+      - name: booked_amount
+        expression: {sql: amount}
+        datatype: Decimal
+    metrics:
+      - name: order_revenue
+        description: Sum of order amounts at the order grain.
+        expression: {sql: "SUM(booked_amount)"}
+        datatype: Decimal
+
+  - name: order_lines
+    source: fulfillment.public.order_lines
+    description: One row per order and line number.
+    primary_key: [order_id, line_number]
+    fields:
+      - name: order_id
+        expression: {sql: parent_order_no}
+        datatype: String
+      - name: line_number
+        expression: {sql: line_no}
+        datatype: Integer
+      - name: quantity
+        expression: {sql: qty}
+        datatype: Integer
+    metrics:
+      - name: units_ordered
+        expression: {sql: "SUM(quantity)"}
+        datatype: Integer
+
+  - name: payments
+    source: billing.public.payments
+    description: One row per payment attempt. Event date is recorded for each attempt.
+    primary_key: [payment_id]
+    fields:
+      - name: payment_id
+        expression: {sql: txn_id}
+        datatype: String
+      - name: merchant_order_ref
+        expression: {sql: merchant_ref}
+        datatype: String
+      - name: event_date
+        expression: {sql: processing_date}
+        datatype: Date
+        dimension: {is_time: true}
+      - name: status
+        expression: {sql: result}
+        datatype: String
+      - name: payment_amount
+        expression: {sql: amount}
+        datatype: Decimal
+    metrics:
+      - name: captured_amount
+        expression: {sql: "SUM(payment_amount) FILTER (WHERE status = 'CAPTURED')"}
+        datatype: Decimal
+
+relationships:
+  - name: order_lines_to_orders
+    from: order_lines
+    to: orders
+    from_columns: [order_id]
+    to_columns: [order_id]
+    cardinality: ManyToOne
+  - name: payments_to_orders
+    from: payments
+    to: orders
+    from_columns: [merchant_order_ref]
+    to_columns: [order_id]
+    cardinality: ManyToOne
+
+metrics:
+  - name: orders_with_captured_payment
+    description: Count each order with at least one captured payment once, including partial captures.
+    expression:
+      sql: "COUNT(DISTINCT orders.order_id) FILTER (WHERE payments.status = 'CAPTURED')"
+    datatype: Integer
