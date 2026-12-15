@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f5c"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a3e6e"/></marker>
+  </defs>
+  <rect width="1320" height="820" fill="#fbfaf7"/>
+  <text x="24" y="40" font-size="22" font-weight="700" fill="#1d2330">接到 Apache Ossie 上的实现：方向、损失与版本</text>
+  <text x="24" y="66" font-size="14" fill="#5b6472">左边是语义模型 / BI 一侧，右边是本体 / 知识图谱一侧；箭头表示转换方向，标签是该实现对应的 Ossie 版本</text>
+
+  <!-- hub -->
+  <circle cx="660" cy="380" r="118" fill="#e3f0ec" stroke="#1f6f5c" stroke-width="3"/>
+  <text x="660" y="352" font-size="20" font-weight="700" text-anchor="middle" fill="#1f6f5c">Apache Ossie</text>
+  <text x="660" y="378" font-size="14" text-anchor="middle" fill="#1d2330">语义模型 + 本体 + 映射</text>
+  <text x="660" y="400" font-size="14" text-anchor="middle" fill="#1d2330">的交换格式</text>
+  <text x="660" y="428" font-size="13" text-anchor="middle" fill="#5b6472">2026-06 进入 Apache 孵化</text>
+
+  <!-- side headers -->
+  <text x="40" y="110" font-size="16" font-weight="700" fill="#3c4452">语义模型 / BI</text>
+  <text x="1280" y="110" font-size="16" font-weight="700" text-anchor="end" fill="#3c4452">本体 / 知识图谱</text>
+
+  <!-- left nodes: x 40..380 -->
+  <g font-size="15">
+    <rect x="40" y="130" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="58" y="158" font-weight="700" fill="#1d2330">dbt MetricFlow</text><text x="58" y="182" font-size="13" fill="#5b6472">semantic_manifest.json ⇄ Ossie</text>
+    <rect x="40" y="220" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="58" y="248" font-weight="700" fill="#1d2330">Cube</text><text x="58" y="272" font-size="13" fill="#5b6472">一目录 YAML（cubes + view）⇄ Ossie</text>
+    <rect x="40" y="310" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="58" y="338" font-weight="700" fill="#1d2330">Power BI / Fabric 语义模型</text><text x="58" y="362" font-size="13" fill="#5b6472">TMSL、TMDL、PBIP ⇄ Ossie，离线转换</text>
+    <rect x="40" y="400" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="58" y="428" font-weight="700" fill="#1d2330">Fabric 语义视图（预览）</text><text x="58" y="452" font-size="13" fill="#5b6472">原生读 YAML，发布成只读 Direct Lake 模型</text>
+    <rect x="40" y="490" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="58" y="518" font-weight="700" fill="#1d2330">Snowflake 语义视图</text><text x="58" y="542" font-size="13" fill="#5b6472">导出 Ossie 文档（据 Microsoft 转换器说明）</text>
+  </g>
+  <!-- left version badges -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="290" y="306" width="104" height="22" rx="11" fill="#1f6f5c"/><text x="342" y="322" fill="#ffffff">0.3.0.dev0</text>
+    <rect x="290" y="396" width="104" height="22" rx="11" fill="#c8841a"/><text x="342" y="412" fill="#ffffff">0.2.0.dev0 子集</text>
+    <rect x="290" y="486" width="104" height="22" rx="11" fill="#8a909a"/><text x="342" y="502" fill="#ffffff">0.1.1</text>
+  </g>
+  <!-- left arrows -->
+  <g stroke="#1f6f5c" stroke-width="2.2" fill="none">
+    <path d="M380 163 C 470 170, 520 260, 552 318" marker-start="url(#e)" marker-end="url(#e)"/>
+    <path d="M380 253 C 450 260, 500 320, 545 345" marker-start="url(#e)" marker-end="url(#e)"/>
+    <path d="M380 343 L 542 370" marker-start="url(#e)" marker-end="url(#e)"/>
+    <path d="M545 410 C 480 420, 430 430, 384 433" marker-end="url(#e)"/>
+    <path d="M384 523 C 470 520, 520 470, 560 440" marker-end="url(#e)"/>
+  </g>
+
+  <!-- right nodes: x 940..1280 -->
+  <g font-size="15">
+    <rect x="940" y="130" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="958" y="158" font-weight="700" fill="#1d2330">NVIDIA Auto Ontology</text><text x="958" y="182" font-size="13" fill="#5b6472">往返一圈保留 ID、SQL 与原生元数据</text>
+    <rect x="940" y="220" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="958" y="248" font-weight="700" fill="#1d2330">OWL 2（经 LinkML 中转）</text><text x="958" y="272" font-size="13" fill="#7a3e6e">Ossie → OWL 丢掉 derived_by 与映射</text>
+    <rect x="940" y="310" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="958" y="338" font-weight="700" fill="#1d2330">LinkML · RDFS</text><text x="958" y="362" font-size="13" fill="#5b6472">双向</text>
+    <rect x="940" y="400" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="958" y="428" font-weight="700" fill="#1d2330">SHACL</text><text x="958" y="452" font-size="13" fill="#5b6472">只生成：实体类型 → 节点形状，多重性 → 计数</text>
+    <rect x="940" y="490" width="340" height="66" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+    <text x="958" y="518" font-weight="700" fill="#1d2330">Palantir 本体</text><text x="958" y="542" font-size="13" fill="#5b6472">只导入：Palantir 导出 → Ossie</text>
+  </g>
+  <!-- right arrows -->
+  <g fill="none" stroke-width="2.2">
+    <path d="M772 330 C 820 270, 880 170, 936 163" stroke="#1f6f5c" marker-start="url(#e)" marker-end="url(#e)"/>
+    <path d="M776 352 C 840 330, 890 260, 936 253" stroke="#7a3e6e" stroke-dasharray="7 5" marker-start="url(#p)" marker-end="url(#p)"/>
+    <path d="M778 375 L 936 343" stroke="#1f6f5c" marker-start="url(#e)" marker-end="url(#e)"/>
+    <path d="M776 405 C 840 420, 890 433, 936 433" stroke="#1f6f5c" marker-end="url(#e)"/>
+    <path d="M936 523 C 860 520, 800 470, 758 440" stroke="#1f6f5c" marker-end="url(#e)"/>
+  </g>
+
+  <!-- version timeline -->
+  <line x1="24" y1="600" x2="1296" y2="600" stroke="#dcd8cf"/>
+  <text x="40" y="636" font-size="16" font-weight="700" fill="#3c4452">规范版本</text>
+  <line x1="200" y1="690" x2="1180" y2="690" stroke="#c7cbd2" stroke-width="3"/>
+  <g font-size="14" text-anchor="middle">
+    <circle cx="260" cy="690" r="10" fill="#8a909a"/>
+    <text x="260" y="664" font-weight="700" fill="#1d2330">0.1.1</text>
+    <text x="260" y="720" fill="#5b6472">2025-12-11 发布</text>
+    <text x="260" y="740" fill="#5b6472">唯一正式版</text>
+    <circle cx="660" cy="690" r="10" fill="#c8841a"/>
+    <text x="660" y="664" font-weight="700" fill="#1d2330">0.2.0.dev0</text>
+    <text x="660" y="720" fill="#5b6472">本体与映射规范 2026-05-29 以此版本起步</text>
+    <text x="660" y="740" fill="#5b6472">没有正式发布，已并入 0.3.0.dev0</text>
+    <circle cx="1080" cy="690" r="10" fill="#1f6f5c"/>
+    <text x="1080" y="664" font-weight="700" fill="#1d2330">0.3.0.dev0</text>
+    <text x="1080" y="720" fill="#5b6472">当前开发草案，带不兼容修改</text>
+    <text x="1080" y="740" fill="#5b6472">custom_extensions → nonportable_extensions</text>
+  </g>
+  <text x="40" y="784" font-size="13" fill="#5b6472">实线双箭头：双向转换；单箭头：单向；紫色虚线：有损。OntologyBench 的金标准也基于 0.2.0.dev0、用 custom_extensions。"都支持 Ossie"不等于能直接互换，接入前先对版本。</text>
+</svg>

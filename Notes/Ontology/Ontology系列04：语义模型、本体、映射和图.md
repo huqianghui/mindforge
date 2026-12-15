@@ -29,6 +29,10 @@ tags:
 
 再加一步：P10 给发票 I01 分摊 ¥80，P11 给 I02 分摊 ¥40。一条分摊代表某个"付款 + 发票"组合的汇总金额。
 
+四个问题分别落在四层上，先看全貌，下面逐个展开：
+
+![同一组订单数据，四层各回答一个问题|900](../../asset/ontology-four-layers-one-order-2026-12-15.svg)
+
 文中的四份示例文件放在 [examples/ontology-04](examples/ontology-04/) 下：Ossie 的语义模型、本体、映射三份，和一份 OWL 2 Turtle。三份 Ossie 文件用官方验证器（规范 `0.3.0.dev0`）验证通过；OWL 文件用 HermiT 推理机检查过。下文的数字也都在 SQLite 上算过。
 
 ## 第一问：报表算几笔——语义模型
@@ -221,6 +225,8 @@ Ossie 正在把这些实现接到同一种格式上。[ossie-converters](https:/
 - **Palantir 只有一个方向**：Palantir 本体导出 → Ossie；
 - **OWL 双向，但经过 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射**（数据集、连接路径、指标）；
 - **SHACL 只从 Ossie 生成**：每个实体类型变成一个节点形状，多重性和 `requires` 变成属性形状上的计数。
+
+![接到 Apache Ossie 上的实现：方向、损失与版本|900](../../asset/ossie-converter-landscape-2026-12-15.svg)
 
 另一个现实问题是**版本**。Ossie 唯一正式发布的是 `0.1.1`（2025-12-11）；当前开发草案是 `0.3.0.dev0`，规范写明没有 0.2.0 正式版，声明 `0.2.0.dev0` 的文档都要改成 `0.3.0.dev0`，而且带了一批不兼容修改——`custom_extensions` 改名 `nonportable_extensions`，表达式里的 `dialects` 改名 `nonportable_dialects`，一份文档只放一个模型。可现在各家停在不同的位置：按 Microsoft 转换器的说明，Snowflake 语义视图返回的是 `0.1.1`；Fabric 语义视图支持的是 `0.2.0.dev0` 子集；OntologyBench 引用的也是 `0.2.0.dev0`，用的还是 `custom_extensions`；Microsoft 转换器已经跟到 `0.3.0.dev0`。**"都支持 Ossie"不等于能直接互换**，接之前要先对版本。
 

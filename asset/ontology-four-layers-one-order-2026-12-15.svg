@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f5c"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8841a"/></marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/></marker>
+  </defs>
+  <rect width="1320" height="900" fill="#fbfaf7"/>
+  <text x="24" y="40" font-size="22" font-weight="700" fill="#1d2330">同一组订单数据，四层各回答一个问题</text>
+
+  <!-- data strip -->
+  <rect x="24" y="60" width="1272" height="92" rx="12" fill="#ffffff" stroke="#dcd8cf"/>
+  <text x="44" y="88" font-size="14" font-weight="700" fill="#5b6472">数据</text>
+  <g font-size="14" fill="#1d2330">
+    <text x="100" y="88"><tspan font-weight="700">A123</tspan>　12-01 下单 ¥120 · 明细第 1 行 2 件、第 2 行 1 件 · P10 12-02 成功 ¥80 · P11 12-03 成功 ¥40</text>
+    <text x="100" y="112"><tspan font-weight="700">B456</tspan>　12-01 下单 ¥50 · 明细第 1 行 1 件 · P12 12-02 失败 ¥50</text>
+    <text x="100" y="136">分摊：P10 → 发票 I01 ¥80，P11 → 发票 I02 ¥40</text>
+  </g>
+
+  <!-- ===== S panel ===== -->
+  <rect x="24" y="172" width="626" height="340" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="2"/>
+  <rect x="24" y="172" width="626" height="44" rx="14" fill="#e3f0ec"/>
+  <rect x="24" y="200" width="626" height="16" fill="#e3f0ec"/>
+  <text x="44" y="201" font-size="17" font-weight="700" fill="#1f6f5c">S 语义模型</text>
+  <text x="168" y="201" font-size="15" fill="#1d2330">报表该算几笔？——粒度与口径</text>
+
+  <text x="44" y="246" font-size="14" font-weight="700" fill="#1d2330">订单 ⨝ 成功支付</text>
+  <g font-size="14" font-family="Menlo, Consolas, monospace" fill="#1d2330">
+    <rect x="44" y="258" width="200" height="30" fill="#f4f2ec"/><text x="56" y="278">A123 · P10</text>
+    <rect x="44" y="290" width="200" height="30" fill="#f4f2ec"/><text x="56" y="310">A123 · P11</text>
+  </g>
+  <line x1="252" y1="289" x2="292" y2="270" stroke="#5b6472" stroke-width="1.5" marker-end="url(#s)"/>
+  <line x1="252" y1="289" x2="292" y2="312" stroke="#5b6472" stroke-width="1.5" marker-end="url(#s)"/>
+  <text x="300" y="275" font-size="14" fill="#7a3e6e">COUNT(*) = 2 行</text>
+  <text x="300" y="317" font-size="14" fill="#1f6f5c" font-weight="700">COUNT(DISTINCT 订单) = 1 单 ✓</text>
+
+  <text x="44" y="366" font-size="14" font-weight="700" fill="#1d2330">订单 ⨝ 明细 ⨝ 支付，再 SUM(下单金额)</text>
+  <g font-size="14" fill="#1d2330">
+    <text x="44" y="394">A123：2 条明细 × 2 笔支付 = 4 行 × ¥120 = ¥480</text>
+    <text x="44" y="418">B456：1 × 1 = 1 行 × ¥50 = ¥50</text>
+  </g>
+  <rect x="44" y="432" width="160" height="34" rx="17" fill="#f6e7ef"/>
+  <text x="124" y="455" font-size="15" font-weight="700" text-anchor="middle" fill="#7a3e6e">扇出：¥530 ✗</text>
+  <rect x="220" y="432" width="200" height="34" rx="17" fill="#e3f0ec"/>
+  <text x="320" y="455" font-size="15" font-weight="700" text-anchor="middle" fill="#1f6f5c">订单粒度：¥170 ✓</text>
+  <text x="44" y="494" font-size="13" fill="#5b6472">一行代表什么、表怎么连、度量怎么算——视图或语义模型就能管好</text>
+
+  <!-- ===== O panel ===== -->
+  <rect x="670" y="172" width="626" height="340" rx="14" fill="#ffffff" stroke="#c8841a" stroke-width="2"/>
+  <rect x="670" y="172" width="626" height="44" rx="14" fill="#f7ecd8"/>
+  <rect x="670" y="200" width="626" height="16" fill="#f7ecd8"/>
+  <text x="690" y="201" font-size="17" font-weight="700" fill="#a86a0c">O 本体</text>
+  <text x="764" y="201" font-size="15" fill="#1d2330">付款和订单是什么？——类型、身份、角色</text>
+
+  <!-- type boxes -->
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#1d2330">
+    <rect x="690" y="250" width="150" height="58" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="765" y="276">OrderLine</text>
+    <rect x="910" y="250" width="150" height="58" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="985" y="276">Order</text>
+    <rect x="1126" y="250" width="150" height="58" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="1201" y="276">Payment</text>
+    <rect x="1112" y="384" width="178" height="58" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="1201" y="410">PaymentAllocation</text>
+    <rect x="880" y="384" width="150" height="58" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="955" y="410">Invoice</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#5b6472">
+    <text x="765" y="298">身份：订单 + 行号</text>
+    <text x="985" y="298">身份：订单号</text>
+    <text x="1201" y="298">身份：交易号</text>
+    <text x="1201" y="432">身份：付款 + 发票</text>
+    <text x="955" y="432">身份：发票号</text>
+  </g>
+  <g stroke="#c8841a" stroke-width="2" fill="none">
+    <line x1="840" y1="279" x2="906" y2="279" marker-end="url(#o)"/>
+    <line x1="1126" y1="279" x2="1064" y2="279" marker-end="url(#o)"/>
+    <line x1="1201" y1="384" x2="1201" y2="312" marker-end="url(#o)"/>
+    <line x1="1112" y1="413" x2="1034" y2="413" marker-end="url(#o)"/>
+  </g>
+  <g font-size="13" fill="#a86a0c">
+    <text x="852" y="270">属于</text>
+    <text x="1072" y="270">对应</text>
+    <text x="1210" y="352">付款</text>
+    <text x="1058" y="404">发票</text>
+  </g>
+  <text x="690" y="350" font-size="13" fill="#1d2330">两个"日期"是两条关系：</text>
+  <text x="690" y="370" font-size="13" fill="#1d2330">Order 的<tspan font-weight="700">下单日</tspan>，Payment 的<tspan font-weight="700">处理日</tspan></text>
+  <text x="690" y="470" font-size="13" fill="#5b6472">P12 失败了，仍然是一次 Payment；</text>
+  <text x="690" y="490" font-size="13" fill="#5b6472">三元的"分摊"要单独成一个类型</text>
+
+  <!-- ===== M panel ===== -->
+  <rect x="24" y="532" width="626" height="350" rx="14" fill="#ffffff" stroke="#7a3e6e" stroke-width="2"/>
+  <rect x="24" y="532" width="626" height="44" rx="14" fill="#f3e6ee"/>
+  <rect x="24" y="560" width="626" height="16" fill="#f3e6ee"/>
+  <text x="44" y="561" font-size="17" font-weight="700" fill="#7a3e6e">M 映射</text>
+  <text x="122" y="561" font-size="15" fill="#1d2330">哪一列识别哪个对象、表达哪条关系？</text>
+
+  <g font-size="13" font-family="Menlo, Consolas, monospace" fill="#1d2330">
+    <rect x="44" y="600" width="250" height="34" rx="6" fill="#f4f2ec"/><text x="56" y="622">orders.order_no</text>
+    <rect x="44" y="650" width="250" height="34" rx="6" fill="#f4f2ec"/><text x="56" y="672">order_lines.(订单号, 行号)</text>
+    <rect x="44" y="700" width="250" height="34" rx="6" fill="#f4f2ec"/><text x="56" y="722">payments.txn_id</text>
+    <rect x="44" y="750" width="250" height="34" rx="6" fill="#f4f2ec"/><text x="56" y="772">payments.merchant_ref</text>
+  </g>
+  <g stroke="#7a3e6e" stroke-width="2" marker-end="url(#g)">
+    <line x1="300" y1="617" x2="360" y2="617" stroke="#7a3e6e"/>
+    <line x1="300" y1="667" x2="360" y2="667" stroke="#7a3e6e"/>
+    <line x1="300" y1="717" x2="360" y2="717" stroke="#7a3e6e"/>
+    <line x1="300" y1="767" x2="360" y2="767" stroke="#7a3e6e"/>
+  </g>
+  <g font-size="14" fill="#1d2330">
+    <text x="370" y="622">识别 <tspan font-weight="700">Order(A123)</tspan></text>
+    <text x="370" y="672">识别 <tspan font-weight="700">OrderLine(A123, 1)</tspan></text>
+    <text x="370" y="722">识别 <tspan font-weight="700">Payment(P10)</tspan></text>
+    <text x="370" y="772">Payment(P10) <tspan font-weight="700">对应</tspan> Order(A123)</text>
+  </g>
+  <text x="44" y="822" font-size="13" fill="#5b6472">语义模型先把 txn_id 暴露成 payment_id，映射再用它识别对象；</text>
+  <text x="44" y="842" font-size="13" fill="#5b6472">几个来源各有内部键时，还要一步对照或实体解析</text>
+
+  <!-- ===== Graph panel ===== -->
+  <rect x="670" y="532" width="626" height="350" rx="14" fill="#ffffff" stroke="#5b6472" stroke-width="2"/>
+  <rect x="670" y="532" width="626" height="44" rx="14" fill="#eceef2"/>
+  <rect x="670" y="560" width="626" height="16" fill="#eceef2"/>
+  <text x="690" y="561" font-size="17" font-weight="700" fill="#3c4452">图</text>
+  <text x="720" y="561" font-size="15" fill="#1d2330">这笔钱从哪张订单走到哪张发票？——实例路径</text>
+
+  <!-- nodes -->
+  <g font-size="14" text-anchor="middle">
+    <circle cx="740" cy="700" r="40" fill="#fdf8ef" stroke="#c8841a" stroke-width="2.5"/><text x="740" y="698" font-weight="700" fill="#1d2330">A123</text><text x="740" y="716" font-size="13" fill="#5b6472">Order</text>
+    <circle cx="880" cy="640" r="36" fill="#fdf8ef" stroke="#c8841a" stroke-width="2.5"/><text x="880" y="638" font-weight="700" fill="#1d2330">P10</text><text x="880" y="655" font-size="13" fill="#5b6472">Payment</text>
+    <circle cx="880" cy="780" r="36" fill="#fdf8ef" stroke="#c8841a"/><text x="880" y="778" font-weight="700" fill="#1d2330">P11</text><text x="880" y="795" font-size="13" fill="#5b6472">Payment</text>
+    <rect x="970" y="612" width="124" height="56" rx="10" fill="#fdf8ef" stroke="#c8841a" stroke-width="2.5"/><text x="1032" y="636" font-weight="700" fill="#1d2330">P10-I01</text><text x="1032" y="656" font-size="13" fill="#5b6472">分摊 ¥80</text>
+    <rect x="970" y="752" width="124" height="56" rx="10" fill="#fdf8ef" stroke="#c8841a"/><text x="1032" y="776" font-weight="700" fill="#1d2330">P11-I02</text><text x="1032" y="796" font-size="13" fill="#5b6472">分摊 ¥40</text>
+    <circle cx="1196" cy="640" r="36" fill="#fdf8ef" stroke="#c8841a" stroke-width="2.5"/><text x="1196" y="638" font-weight="700" fill="#1d2330">I01</text><text x="1196" y="655" font-size="13" fill="#5b6472">Invoice</text>
+    <circle cx="1196" cy="780" r="36" fill="#fdf8ef" stroke="#c8841a"/><text x="1196" y="778" font-weight="700" fill="#1d2330">I02</text><text x="1196" y="795" font-size="13" fill="#5b6472">Invoice</text>
+  </g>
+  <!-- edges (defined direction) -->
+  <g stroke="#5b6472" stroke-width="1.6" fill="none" marker-end="url(#s)">
+    <line x1="846" y1="654" x2="780" y2="684"/>
+    <line x1="846" y1="766" x2="778" y2="718"/>
+    <line x1="970" y1="640" x2="920" y2="640"/>
+    <line x1="1094" y1="640" x2="1156" y2="640"/>
+    <line x1="970" y1="780" x2="920" y2="780"/>
+    <line x1="1094" y1="780" x2="1156" y2="780"/>
+  </g>
+  <!-- highlighted traversal path -->
+  <path d="M 744 656 C 790 600, 850 596, 880 598 C 960 596, 1010 596, 1032 606 C 1100 596, 1170 596, 1196 600" fill="none" stroke="#1f6f5c" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#g)"/>
+  <text x="690" y="842" font-size="13" fill="#1f6f5c">绿色虚线：查询 A123 → P10 → P10-I01 → I01，可以逆着边的方向走</text>
+  <text x="690" y="862" font-size="13" fill="#5b6472">灰色箭头是定义的边方向；分摊节点带着金额</text>
+</svg>
