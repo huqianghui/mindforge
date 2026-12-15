@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-15",
   "stats": {
-    "nodes": 201,
-    "links": 956,
+    "nodes": 206,
+    "links": 983,
     "orphan_links_removed": 0,
-    "claims": 1283,
+    "claims": 1315,
     "categories": 16
   },
   "nodes": [
@@ -2345,7 +2345,7 @@
           "statement": "Agentic RAG 查得更聪明，知识没变——它只改查询环，每条子查询仍在\"固定切块 + 向量\"的索引上检索，条款被切断、业务说法对不上术语、表格丢表头这些失败会照样发生",
           "source": "RAG系列02：三种方案各改了哪一环",
           "first_seen": "2026-12-08",
-          "last_updated": "2026-12-09",
+          "last_updated": "2026-12-15",
           "confidence": 0.65,
           "status": "active",
           "evidence": "Azure AI Search 的 agentic retrieval 拿到问题和对话历史后，由 LLM 规划几条子查询，并行跑混合检索和语义排序，再合并、去重、带引用返回，Router 与 Multi-Agent 里\"查询规划、并行检索、结果合成\"这一段都托管了。对多条件、彼此不依赖的问题（\"同时满足 A 和 B 的产品\"）已经够用。但\"知识本身没进索引，查询侧改得再好也查不到\"——要改的是第 ① 环，见 [[pike-rag]]。产品行为按 2026-12 文章描述，未逐项对照当前官方文档。",
@@ -6484,8 +6484,8 @@
       "category": "数据本体论（Ontology）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 27,
-      "avg_confidence": 0.68,
+      "claims_count": 25,
+      "avg_confidence": 0.66,
       "claims": [
         {
           "statement": "企业数据物理统一但语义碎片化",
@@ -6686,39 +6686,6 @@
           "review": ""
         },
         {
-          "statement": "OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的\"世界\"都是它的模型，推理结论是在每个模型里都成立的事；没写的算\"未知\"，和数据库\"查不到就是没有\"的封闭世界相反",
-          "source": "Ontology系列02：本体能翻译成多少SQL",
-          "first_seen": "2026-12-05",
-          "last_updated": "2026-12-13",
-          "confidence": 0.8,
-          "status": "active",
-          "evidence": "OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成\"划定了一个解空间\"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是\"Ontology Web Language\"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；\"借《小熊维尼》里把名字拼成 WOL 的猫头鹰\"在原始邮件里没有，是后来附会的。",
-          "evidence_type": "理论（长效）",
-          "review": ""
-        },
-        {
-          "statement": "OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译\"Web 本体语言\"，不译\"本体描述语言\"",
-          "source": "Ontology系列02：本体能翻译成多少SQL",
-          "first_seen": "2026-12-11",
-          "last_updated": "2026-12-11",
-          "confidence": 0.9,
-          "status": "active",
-          "evidence": "用 OWL 把术语的含义和关系表示出来，表示出来的那份东西才叫本体：OWL 与本体的关系，相当于 SQL DDL 与它建出来的 schema、Java 与用它写的程序。\"本体描述语言\"把语言说成在描述一个已存在的本体，层次弄反了；而且\"描述\"在语义网里已有固定所指——RDF 是资源描述框架（Resource Description Framework），OWL 的形式基础是描述逻辑（Description Logic），再叫\"描述语言\"会让一个词在三个层次各指一物。英文名本身也不含 Description：正式名称是 Web Ontology Language，缩写 OWL 来自 Finin 的提议（见上一条），不是从用途逐词推出来的。同理，DTDL 是 Digital Twins Definition Language，也是\"定义语言\"。",
-          "evidence_type": "理论（长效）",
-          "review": "2026-12-11 确认——依据：W3C OWL Overview 第 1 节 https://www.w3.org/TR/owl-features/ ：\"OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology.\"；经 W3C Translations 发布的中文译本均作\"OWL Web 本体语言\"（如 https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm ）"
-        },
-        {
-          "statement": "OWL 2 QL 为保证\"一定能改写成 SQL\"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译",
-          "source": "Ontology系列02：本体能翻译成多少SQL",
-          "first_seen": "2026-12-03",
-          "last_updated": "2026-12-13",
-          "confidence": 0.85,
-          "status": "active",
-          "evidence": "传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。",
-          "evidence_type": "理论（长效）",
-          "review": "2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询\"no longer first order rewritable\"；查询可\"rewriting the query into an SQL query that is then answered by the RDBMS system\""
-        },
-        {
           "statement": "本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型",
           "source": "Ontology系列02：本体能翻译成多少SQL",
           "first_seen": "2026-12-03",
@@ -6783,6 +6750,17 @@
           "evidence": "检索漏了、分解走偏了、模型把两条正确的知识拼出错误结论，都会让知识全对的系统答错。文章列出五个未解问题：候选池增长多快专家就审不过来、忠实率抽多少条才有可信区间（按实体类型还是按来源分层）、LLM 判忠实度的判官错误率怎么测（是否要人工小样本校准，见 [[llm-as-a-judge]]）、原文冲突时权威等级与时效元数据谁来维护、本体改版后已抽实例要不要重抽。",
           "evidence_type": "理论",
           "review": ""
+        },
+        {
+          "statement": "OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是\"关系\"与\"连接\"，定义放在哪和谁来执行也是两件事",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "例：订单有\"下单客户\"关系是 O 层；`orders.customer_id` 指向下单客户、`bill_to_customer_id` 指向\"账单客户\"这个不同角色是 M 层；两表按哪个键 JOIN、一对多是 S 层。只知道两表能连上，仍可能把账单客户当成下单客户。按 OWL 的用法，最接近\"本体\"本身的是 O 层，S、M 让领域模型接上真实数据——和本页\"本体是与存储解耦、映射回底层数据的语义层\"一条一致，只是 OntologyBench 把映射和读取规则也算进了企业本体。换成 OWL 架构，公理给推理机、映射交给 R2RML 一类工具、连接和聚合交给 SQL 引擎；已有的数据库视图、数据目录、BI 语义模型能提供其中一部分。下游实验显示 S、M 层准确比 O 层丰富更重要，见 [[ontology-learning]]。",
+          "evidence_type": "实验论文（定义）+ 判断（与 OWL 的对应）",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 §3.1 与 §3.3：三层存成三个互相引用的 YAML（Ossie 的 semantic_model、mapping、ontology），原始数据湖需要的解析规则、非等值连接、编码含义、条件映射放在 Ossie 官方 custom_extensions 下；O 层写的 SQL 约束由 DuckDB 执行"
         }
       ]
     },
@@ -8358,7 +8336,7 @@
           "statement": "精确事实型问题不是 GraphRAG 的主场——它\"答到了\"但回答是一段综述，倾向复述问题、夹带图元信息，改 QA prompt 也压不住；要确定答案时是缺点，要\"帮我理解这批资料\"时是优点",
           "source": "RAG系列02：三种方案各改了哪一环",
           "first_seen": "2026-12-08",
-          "last_updated": "2026-12-09",
+          "last_updated": "2026-12-15",
           "confidence": 0.75,
           "status": "active",
           "evidence": "数字与上方 PIKE-RAG 一条同源（arXiv 2501.11551v4 表 4~6，2026-12-06 已核对）：GraphRAG Local EM 0 / 0 / 0.6、F1 10 左右，GPT-4 判准确率 HotpotQA 89.0 反而最高。论文表 7 的例子：问 Alsa Mall 和 Spencer Plaza 在哪个国家，标准答案 India，GraphRAG 回答\"两者都位于印度金奈\"并跟一串社区、实体、关系编号。一个客户案例里混评不优于基线、只路由擅长问题才提升，见 [[rag-staged-rollout]]。",
@@ -10765,6 +10743,225 @@
       ]
     },
     {
+      "id": "oa-rag",
+      "type": "concept",
+      "title": "OA-RAG",
+      "summary": "OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED International 2026 年 10 月提出的方法：让 ReAct Agent 在回答时用 SPARQL 查询一个本体服务，服务背后是推理机预先算好的全部推论，加上每个概念一张文字卡片；回答最后列出用到的本体证据，并给出可推出、有支撑、相关、无关四档依据强度。它面向的问题是：RAG 已经会用文本、表格、知识图谱，逻辑知识却几乎没被用上，推理仍全靠 LLM，答案不一定忠实于给定知识。\n\n它是 [[agentic-rag]] 的一个变种——改的是\"查什么、用什么推\"：能形式推理的交给 [[owl]] 推理机，只写在注释里的交给 LLM 读，剩下的靠模型自身知识。和 [[og-rag]] 相比，OG-RAG 用本体整理文档事实、一次检索，OA-RAG 直接查本体本身、按需多轮查；两者都假设本体已经存在（GO、FoodOn、SNOMED CT 这类社区维护了几十年的资源）。",
+      "tags": [
+        "wiki",
+        "concept",
+        "oa-rag",
+        "rag",
+        "agentic-rag",
+        "ontology",
+        "neuro-symbolic"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 8,
+      "avg_confidence": 0.73,
+      "claims": [
+        {
+          "statement": "用本体回答领域问题分三种情况——形式推理（推理机能算）、基于本体的 LLM 推理（前提一部分只在定义文字里）、本体辅助的 LLM 推理（主要靠模型自身知识）；一个问题属于哪种事先不知道，所以要做成 Agent 自适应，四档依据强度正好对应这三种情况",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "依据强度是模型在作答后追问一轮\"你的答案依据的是哪几条\"时自评的，论文明说它不是正确性的形式保证。",
+          "evidence_type": "实验论文（方法定义）",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §1 图 1 与 §4.1.3：entailed（能从观察到的事实逻辑推出）、supported（能合理推出、可能用到模型知识）、related（相关但不足以决定答案）、unrelated（无关），分别对应形式推理、基于本体的 LLM 推理、本体辅助的 LLM 推理"
+        },
+        {
+          "statement": "架构是三段 Agent 加一个本体服务——先不查、自己想一遍；ReAct 循环每步写一条 DESCRIBE / ASK / SELECT（每题最多 10 次）；最后丢掉报错和空结果、用证据摘要作答并列出引用与依据强度。服务做四件事：推论预先物化、概念卡片、名称对齐、查不到时的兜底检索",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "这里的\"SPARQL\"是一个很小的子集：三元组模式里直接写带引号的自然语言名字（如 `ASK {\"blind staggers\" \"Causative agent\" \"Selenium\"}`），由服务映射到本体实体。它没让 8B、9B 的小模型去写完整 SPARQL 和 IRI，查询语言的难度被服务吸收掉了。ASK 返回 Not Entailed 只表示推不出，提示词里专门说明了开放世界假设。",
+          "evidence_type": "实验论文（方法描述）",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §4 与附录 A：Whelk（OWL EL 推理机）预算推理闭包存入 Oxigraph；概念卡片字段为名称、定义、推理后的直接父类与子类、写明的关系、注释；名称对齐先规范化精确匹配，歧义返回候选，匹配不上用 BM25 粗召 200 个、按字符串相似度取前 5；SELECT 为空时用 BM25 在概念卡片上取 top-k"
+        },
+        {
+          "statement": "在三个本体自动生成的题上，OA-RAG 比最强基线平均高 10~15 个百分点；在六个医学问答集上和 i-MedRAG 持平，但每题 token 只有后者的十分之一，同样 8k 窗口下 84.9% 对 66.7%",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "题目全部从本体自动生成：Test 1 取推理机能推出的公理\"A 经由 r 关联到 B\"遮住一项做选择题和开放题（每个本体 300 + 200 道）；Test 2 题目不变、改本体——把存在限制从公理删掉、改写成自然语言追加到定义里，逐题核对\"公理加文字能答、只靠公理答不了\"，剔除 23 道；Test 3 沿用 OntoTune 的 6,781 道医学题。只做一次文本检索时，检索本体卡片也比检索教科书效果好。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 表 1 与 §6.2、附录 A：前两类题平均 Llama-3-8B 44.3% 对 28.9%、Qwen3.5-9B 59.7% 对 49.7%；Test 1 开放题 Qwen 62.0% 对 ReAct 31.5%、Llama 45.0% 对 OntoTune-sft 11.2%；Test 3 每题 9.7k token、5.8 次调用（本体观察约 1.0k），i-MedRAG（262k 窗口）96.7k、22 次；同 8k 窗口 i-MedRAG 66.7%"
+        },
+        {
+          "statement": "依据强度虽是模型自评，却和正确率挂钩——Qwen 在医学题上标\"可推出\"的答案 94.9% 正确、\"有支撑\"82.1%、其余 72.1%，可以当作给用户看的可靠性信号",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "\"无关\"一档论文没拿来比，因为它多出现在本体本来就管不到的题上（阅读理解、计算）。企业问答里能告诉用户\"这个答案是从规则直接推出的\"还是\"只找到了相关材料\"，比笼统的引用列表有用。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §6.2 与图 3b：可推出 59 题、有支撑 2,630 题，两者合计占 6,781 题的 39.7%"
+        },
+        {
+          "statement": "OA-RAG 的瓶颈是检索不是推理——选择题完整找到标准证据 61.7%、开放题只有 23.6%，而一旦找到，选择题 95.1%~98.4% 会被引用进答案；知识只写在定义文字里时精确查询常常空手而归，GO 的 Test 2 开放题只有 15/200 题查到正确概念，62.5% 的题直接没给答案",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "前两类题能追溯标准证据，所以能把\"该找的证据找到没有\"单独量出来。OA-RAG 输的几个设置集中在 Test 2 开放题，做文本检索的 ReAct 基线反而不受影响；兜底检索本来是补这个洞的，从消融看补得有限。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §6.3.1 图 4、附录 C 表 3（GO Test 2 开放题 Qwen OA-RAG 22.0% 对 ReAct 本体卡片 42.0%；Test 1 为 106/200）"
+        },
+        {
+          "statement": "消融看各部分贡献（Qwen 平均）——只保留\"先自己想一遍\"掉 15.5 个点、前两类题 59.7% 掉到 36.5%；去掉两步作答掉 2.9；去掉兜底只掉 0.4，在 Test 1 选择题上去掉反而略好",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "本体结构已经够用时，模糊检索带进来的是噪声。案例：模型先把术后肝损伤归因于输血溶血，查到 Halothane hepatitis 的致病物是氟烷后改选\"麻醉药不良反应\"；blind staggers 先选钼，本体里它是硒中毒的别名、ASK 也确认。本体里有一条直接相关的关系时，工具阶段最有用——它能推翻模型基于松散联想的错误答案。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 表 2 与 §6.3.2（Llama 对应为 13.8、5.8、1.8）"
+        },
+        {
+          "statement": "OA-RAG 和 Text2SQL 骨架相同（LLM 把自然语言翻成形式查询、交给确定性引擎），差别有二——规则放在哪、由谁执行（数据字典里的规则每次靠模型正确应用，本体公理由推理机统一解释、预先算好）；以及前提从哪来（Text2SQL 假设问题能完全用库的词汇表达，OA-RAG 研究前提分散在公理、注释和模型知识里的混合情况）",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "Text2SQL 配上数据字典也能写递归 SQL 沿分类层级往上查，但规则每次都要模型自己写对；OWL 2 QL 为了能改写成 SQL 恰好砍掉传递关系和关系链（见 [[owl]]），这正是 Text2SQL 最吃力、推理机最擅长的部分。两者可以叠加：把推理机算出的分类结果同步进关系表，前端照样用 Text2SQL，查到的已经包含推理结果。",
+          "evidence_type": "文献（相关工作）+ 判断",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §2：\"Most existing methods, however, assume a fully symbolic problem representation ... we study a hybrid setting in which the relevant premises span formal axioms, informal annotations, and the LLM's parametric knowledge\""
+        },
+        {
+          "statement": "OA-RAG 的优势要打折看——前两类题从同一批本体生成，题目与查询空间天然对齐它的工具，真正和外部方法公平比较的 Test 3 上是持平、优势在成本；只测了 8B、9B 两个小模型；本体都是现成的，企业要用得先把概念、关系和规则建模出来",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "大模型上 CoT 基线会强很多，差距能剩多少不知道。本体从哪来见 [[ontology-learning]]。可借鉴的工程做法：推论预先物化让小模型一跳查到多步结论；查询语言替模型降难度（名字进、服务对齐、匹配不上返回候选）；概念卡片是好的检索单元；评测时把检索失败和推理失败分开看。",
+          "evidence_type": "判断",
+          "review": ""
+        }
+      ]
+    },
+    {
+      "id": "og-rag",
+      "type": "concept",
+      "title": "OG-RAG",
+      "summary": "OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2024 年 12 月提出的 RAG 方法（EMNLP 2025）。它先用本体规定\"一条事实由哪些字段组成\"，让 LLM 按这个模板把文档抽成 JSON-LD，再把每条事实展平成一组键值对——论文叫超边；查询时用向量找相关键值对，再贪心选出覆盖它们的几组事实整组交给模型，查询阶段不调用 LLM。\n\n它和 [[graphrag]]、[[pike-rag]] 一样重做知识加工这一环，区别在**结构由谁定**：GraphRAG、PIKE-RAG 让 LLM 从语料里归纳结构，OG-RAG 让人用本体事先定好、LLM 只往栏目里填。它的\"本体\"只是嵌套的实体—属性模板，没有公理和推理，和 [[oa-rag]] 查询的 OWL 本体不是一类东西。",
+      "tags": [
+        "wiki",
+        "concept",
+        "og-rag",
+        "rag",
+        "ontology",
+        "hypergraph"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 8,
+      "avg_confidence": 0.69,
+      "claims": [
+        {
+          "statement": "OG-RAG 的本体只是一份嵌套的实体—属性模板（三元组的值要么指向另一实体、要么留给文档填），没有公理和推理；构建分三步——本体定字段、LLM 按本体把文档填成 JSON-LD 事实块、程序把嵌套路径拼成键、展平成键值对集合",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "例：作物有\"名称\"（待填）和\"种植区\"（指向实体\"作物种植区\"，它又有\"名称\"）；展平后得到 `作物 has name = 大豆`、`作物 has growing zone 作物种植区 with name = 西北地区`，这一组就是一条超边、每个键值对是一个超节点。",
+          "evidence_type": "实验论文（方法描述）",
+          "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 §4.1（定义 1 本体 O ⊆ S × A × (S ∪ {φ})、定义 2 本体映射数据、算法 1 展平）与附录 B.1 抽取提示词；预处理用 GPT-4o，查询阶段\"We do not make any additional LLM calls\""
+        },
+        {
+          "statement": "超边说穿了是\"共同描述同一条事实的一组键值对\"——图论里简单图的边恰好包含两个节点，超边放宽为任意多个；完全可以实现成\"事实记录 + 倒排索引\"。普通图给每条规则建一个节点也能保留同样的搭配，OG-RAG 真正起作用的差别是检索单位：整组事实，而不是单个实体或社区摘要",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "两条住宿规则：A = {地区＝北京，年份＝2026，上限＝600 元/晚}，B = {地区＝北京，年份＝2027，上限＝800 元/晚}，\"地区＝北京\"同属两条超边。要分清三样东西：本体关系是有业务含义的关系（住宿规则 适用于 员工类型）；GraphRAG 的普通图是两端的边；超边不表达某个关系，而是把描述同一事实的键值对绑成一组。规则也要和约束分开：超边让\"600 元/晚\"连同适用条件一起找回，\"这笔 700 元是否超标\"要写成\"适用条件 + 规则结果 + 校验条件\"由代码或决策表判断，OG-RAG 只做前一半。",
+          "evidence_type": "理论（定义）+ 判断（\"真正差别在检索单位\"）",
+          "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 定义 3（超图 H = (N, E)，每条超边是任意长度的节点集合）与定义 4（超边是一条可验真假的复合事实）"
+        },
+        {
+          "statement": "OG-RAG 没有查询语言——问题和每个超节点的\"键\"\"值\"各算一次向量相似度、各取 top-k，再每轮选覆盖最多未覆盖相关节点的超边直到覆盖完或达到 L 条；执行它的是公开仓库里的 Python 类 OntoHyperGraphQueryEngine，不是标准中间件",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "和 SPARQL 对照：SPARQL 是公开标准，不同客户端用同一套语法查 RDF 图；OG-RAG 的接口只是一个 Python 方法，检索策略写死在代码里。要让多个应用复用，得自己把\"问题 + 返回条数 → 事实组\"包成 API。把\"超边—节点\"成员关系存进关系表，也能直接用 SQL 查\"哪条超边同时包含北京和 2026 年\"。",
+          "evidence_type": "实验论文 + 代码核对",
+          "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 §4.2 与算法 2；microsoft/ograg2 仓库 `query_engine/ontograph_query_engine.py`：`get_relevant_hyperedges` 用 NumPy 统计每条超边覆盖的相关节点数、平局取字段更多的那条；`OntoHyperGraphQueryEngine.query()` 接收超图、向量模型和 LLM"
+        },
+        {
+          "statement": "论文称最少超边覆盖\"在拟阵约束下线性、贪心解最优\"说过头了——用最少的集合覆盖给定元素是经典集合覆盖问题，一般情况下贪心只保证近似；实际影响不大，因为每次只选几条超边",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "论文 §4.2.2 原话：\"Since the objective of minimizing the number of hyperedges is linear under a matroid constraint, the solution can be shown to be optimal\"。集合覆盖是 NP 难问题，贪心算法的近似比是对数级。另一处细节：论文算法 2 的循环条件写的是\"或\"，代码实现是\"全部覆盖或达到上限即停\"。",
+          "evidence_type": "理论（算法复杂度常识）",
+          "review": ""
+        },
+        {
+          "statement": "实验里上下文召回明显高于 RAG、RAPTOR、GraphRAG，但题目、标准答案和评分都由 LLM 生成，农业数据是专有的，GraphRAG 用默认抽取提示词，而且没有消融——测到的是\"本体指导抽取 + 超边检索\"整条管线的效果，超边本身贡献多少不知道",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "摘要里\"事实召回提升 55%、答案正确度提升 40%\"是相对基线的平均提升比例，不是百分点。新闻是知识工作场景，事实结构不如农业规程整齐，本体的优势变小。想单独测超边，应固定同一套本体和抽取结果，只比较普通图检索与超边检索。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 表 1（GPT-4o：大豆上下文召回 RAG 0.22、RAPTOR 0.54、GraphRAG 0.41、OG-RAG 0.84；小麦 0.14 / 0.85 / 0.78 / 0.95；新闻 RAPTOR 与 OG-RAG 均 0.82，GraphRAG 一天内未跑完）、表 3（大豆预处理 29.6 秒 vs RAPTOR 71.7、GraphRAG 157）、表 4（16 人核对：43.5 秒 vs 61.2 秒，支持度 3.46 vs 2.67）、表 5（规则推理 10 道题）；问题由 RAGAS 生成、指标由 GPT-4o 评判"
+        },
+        {
+          "statement": "论文的规则推理是把规则和检索到的超边拼进提示词、由 LLM 一次完成\"判断证据是否适用\"和\"代入公式计算\"；今天可以拆成三步——OG-RAG 找证据、决策模型判断适用 / 不适用 / 证据不足、代码执行公式。核心假设（把关联事实整组召回能给下游更完整的依据）仍成立，但收益要用新基线重测",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "最值得加决策模型的是第 2 步——\"这段话说的是不是当前场景\"需要理解语义，第 3 步直接计算即可；拆开后能看清错在召回、选证据还是规则执行。如果今天的混合检索、重排和按需补查已能稳定凑齐事实，超边的额外收益可能缩小；关键条件分散在多个片段、或相似条款易把不同地区与版本的数值混在一起时，整组召回仍有价值。验证方法：固定决策模型和规则执行层，只换检索方式，比关键证据齐全率、决策正确率和补查次数。",
+          "evidence_type": "代码核对（拼进提示词）+ 判断（拆分与重测）",
+          "review": "2026-12-14 核对——依据：microsoft/ograg2 `OntoHyperGraphQueryEngine.query()` 中 `context=relevant_context + rules`；DMN 1.0 由 OMG 于 2015 年发布"
+        },
+        {
+          "statement": "OG-RAG、GraphRAG、PIKE-RAG 都出自微软，但来自不同团队，不是一条演进线——GraphRAG（微软研究院，2024-04）先打底，OG-RAG（微软研究院西雅图，2024-12）与 PIKE-RAG（微软亚洲研究院，2025-01）都拿 GraphRAG 做基线，彼此没有引用、代码也不互相依赖，是对 GraphRAG 专业领域短板的两种独立回应：一个让人用本体定结构，一个让 LLM 从语料里归纳结构",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "三者都重做知识加工这一环，差别在写进去的东西和由谁定结构：GraphRAG 是 LLM 通用抽取的实体关系、社区与社区报告，为\"整个语料在讲什么\"设计；OG-RAG 是按本体模板抽取的事实组，为领域事实被切散、张冠李戴设计；PIKE-RAG 是结构化分块、术语标签和原子问题，为\"专业知识没进知识库\"设计。团队间有无内部联系，公开资料没有提及。",
+          "evidence_type": "文献核对",
+          "review": "2026-12-14 核对——依据：PIKE-RAG arXiv 2501.11551 v1~v4 全文均无\"OG-RAG / Ontology-Grounded / ontology / hypergraph\"；microsoft/PIKE-RAG 仓库 222 个文件名无相关项；OG-RAG EMNLP 2025 正式版（aclanthology 2025.emnlp-main.1674）未引用 PIKE-RAG，只把 SiReRAG 列为同期工作；两者都以 GraphRAG（Edge 等，arXiv 2404.16130）为基线"
+        },
+        {
+          "statement": "本体审过了，LLM 按本体填出来的值仍可能错或漏，抽取质量要单独验收——从留出文档反查三件事：抽得对不对（金额、单位、日期对且挂在正确的条款上）、符不符合业务（政策含义由业务负责人验算）、覆盖够不够（按关键类别单看）；漏项还要分清是本体缺了关系还是抽取漏了",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "论文没有单独评估抽取质量，它的 Context Recall 衡量的是\"标准答案里的论断有多少能被召回的上下文支持\"，是检索加抽取的综合结果。样本要有普通条款，也要有例外、跨页表格、新旧版本并存。把北京条款的 600 元/晚挂到上海，金额抄对了，整条事实也算错；普通条款几乎全中、会议例外普遍漏掉，整体数字再高也不能用。本体缺了关系要改本体，关系定义了而结果里没有要改抽取流程。和 [[enterprise-ontology]] 里\"正确性五层\"一条是同一件事。",
+          "evidence_type": "判断",
+          "review": ""
+        }
+      ]
+    },
+    {
       "id": "oh-my-claude-code",
       "type": "concept",
       "title": "oh-my-claude-code (OMC)",
@@ -11042,6 +11239,127 @@
           "evidence": "概念映射表的持续学习行：软件侧 RLHF/用户反馈 ↔ 具身侧真机反馈、遥操作纠正后的持续学习（Rho-alpha 宣称支持部署中从人类遥操作反馈持续学习）。关键差异：反馈信号来自物理世界，采集成本高一个量级——这决定了具身域的\"在线\"多为准在线（收集-离线迭代-再部署），与本页\"工程在线=理论在线+适应延迟\"判据一致。",
           "evidence_type": "",
           "review": ""
+        }
+      ]
+    },
+    {
+      "id": "ontology-learning",
+      "type": "concept",
+      "title": "Ontology Learning",
+      "summary": "本体学习（Ontology Learning）是从文本或数据里自动或半自动地得到本体：找出术语、归类、建层级、抽关系、发现公理。[[og-rag]]、[[oa-rag]] 这类方法都假设本体已经存在，而企业里通常既没有现成本体，也没有专职本体工程师，所以\"LLM 能把本体建到哪一步\"决定了这些方法能不能落地。\n\n两篇评测从两头回答。LLMs4OL（2023）面向文本和公开本体，测的是\"给定候选、判断真假或类型\"；OntologyBench（2026）面向企业原始数据和三层本体（语义层 / 映射层 / 本体层），测的是\"建出来的本体能不能让 Agent 答对题\"，并专门测被错误本体带偏的负迁移。两边的发现一致：LLM 擅长词汇和层级，弱在关系、公理以及与真实数据的绑定；核验过的本体对每个 Agent 都有效，自动构建的还没有显著帮助。具体做法见方法页 [[llm-ontology-construction]]。",
+      "tags": [
+        "wiki",
+        "concept",
+        "ontology-learning",
+        "ontology",
+        "llm",
+        "benchmark",
+        "data-agent"
+      ],
+      "category": "数据本体论（Ontology）",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 9,
+      "avg_confidence": 0.76,
+      "claims": [
+        {
+          "statement": "本体学习按 LLMs4OL 的划分是六步——语料准备、术语抽取、术语定型、层级构建、关系抽取、公理发现；LLMs4OL 实际只测了中间三步，而且候选都给好了、模型只做判断，从文档里自己发现该有哪些类、层级多细、关系怎么定义没有被测",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "判断\"水表是不是计量设备\"是一回事；从一批文档里发现该有\"水表\"\"计量设备\"这两个类、决定层级粒度、再定义\"安装于\"的适用范围，是另一回事。任务 B 的正负样本各一半，任务 C 穷举全部类型对，和真实建模时\"从一大片可能性里发现少数真关系\"的难度不同；每项任务 8 个提示模板报告最好的一个，看起来是在测试集上选的，分数偏乐观（笔记判断）。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2307.16648v2 §3（五种本体要素 L、T、H_T、R、A 与六项任务）、§4（任务 A 术语定型用填空模板、任务 B 判断\"a 是 b 的上位类\"真假、任务 C 判断三元组真假）"
+        },
+        {
+          "statement": "2023 年 LLMs4OL 的结论——基座模型还不足以胜任需要推理和领域知识的本体构建，有效微调后\"或许\"能当助手；类型越多越难、层级比关系容易，非分类关系最弱，指令微调明显有效",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "测了 11 个模型（BERT、BART、Flan-T5、BLOOM、LLaMA-7B、GPT-3/3.5/4、PubMedBERT），微调用的是 Flan-T5 的指令微调，3B 的 Flan-T5 在不少任务上胜过参数多上千倍的模型。作者设想的理想状态是\"专家只出现在审核环节\"。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2307.16648v2 摘要、表 3 与 §4.3：WordNet（4 类）零样本最好 91.7（GPT-3.5），NCI（125 类）16.1（GPT-4）；任务 B UMLS 78.1（GPT-4）、schema.org 微调后 91.7；任务 C UMLS 零样本 49.5、微调后 53.1；微调平均提升 A 25%、B 18%、C 3%。注意 GeoNames 的 GPT-4 成绩正文写 39.4%、表 3 写 43.3，论文自相矛盾"
+        },
+        {
+          "statement": "三年后 LLM 已经可以起草本体骨架，不只做判断题；但在已有本体上扩展明显比从零构建容易，非分类关系和公理仍是最大短板——CQ4OE 里每道能力问题所需公理全部找回的只有 2.1%",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.65,
+          "status": "active",
+          "evidence": "挑战赛 2024 年起在 ISWC 举办，2026 届加了端到端（从文本生成本体）和扩展（在已有本体上补）两类任务。数字是一支参赛队的，不是全场最好。CQ4OE 的结论是模型找回显式词汇比真正建出本体可靠得多，尤其弱在属性建模、层级和公理。今天应在同一任务上比较直接提示、检索增强和微调，不只看模型规模。",
+          "evidence_type": "实验论文（单队成绩 + 基准）",
+          "review": "2026-12-14 核对——依据：arXiv 2608.27101 摘要（LLMs4OL 2026 参赛队，Qwen2.5-14B 检索增强少样本：端到端任务图相似度 0.7416，扩展任务 0.8692，且\"no non-taxonomic relations are extracted\"）；arXiv 2609.26029 全文 §5（CQ4OE，9 个模型：Axioms@1 63.0%、Axioms-Mean 20.2%、Axioms-Full 2.1%）。2026 挑战赛官方总结报告未找到，冠军成绩未采用"
+        },
+        {
+          "statement": "核验过的本体让每个求解 Agent 都显著变好（+8.2 到 +13.2 分，几乎不增加计算开销）；Agent 自己建的本体从未带来显著改善——编码 Agent 答题时本来就会顺手做一遍 schema 发现，自建本体只是重复这一步",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "求解 Agent 是 Codex 与 Claude Code 配四种模型（GLM-5.3-Flash、DeepSeek-V4.1-Flash、GPT-6.1-sol、Claude Opus 5.5）。金标准起作用的地方是原始数据里没有的运营语义：清洗规则、隐含的指标公式、维度该从哪张查找表取。数据单元来自 BI-Bench、FDABench、RelBench、KramaBench 四个公开源，109 个单元、2,748 个原始文件。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 表 8（5 个求解 Agent × 311 题，配对置换检验：金标准全部显著，自建 −2.4 到 +3.0 全部不显著）、§6（\"不给本体\"时 100% 先看 schema、95% 以上探查文件与连接键；最好的自动本体只拿回金标准收益的 3%~43%，中位数 31%）"
+        },
+        {
+          "statement": "不准的本体会误导 Agent——金标准与自建本体的差距里超过三分之一是负迁移（不给本体本来答对、被错误本体带偏）；本体客观分低于 0.50、连接精确率低于 0.80 时都会拉低准确率，物理层（解析、粒度、连接）比概念层重要",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "论文案例：本体把\"州\"定义得过宽，Agent 把波多黎各算进美国 50 州；映射层把源数据里拼错的列名 Sesason \"纠正\"了，五个 Agent 都跟着改取值、精确匹配全错；解析错误的本体把两个前沿 Agent 引到一张无关的表。部分正确的连接路径看起来足够可信，Agent 会照着走。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 §6 与图 4：185 次\"金标准答对、自建答错\"中约三分之二是缺知识、三分之一以上是负迁移（Codex + GPT-6.1-sol 接近一半）；强 Agent 上客观分 < 0.50 有害；\"downstream gains materialize only once semantic join precision reaches at least 0.80\"；O 层分数高而 S、M 层不准与负迁移相关"
+        },
+        {
+          "statement": "从企业原始数据建三层本体，通用编码 Agent（Codex、Claude Code）全面胜过专用构建工具（Auto Ontology、OGDA）——它们先用代码给数据做画像、再程序化生成、最后反复自检；但最好的客观分也只有约 0.59，异构数据湖最难",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "评分不按名字匹配，而是把每条声明锚定到\"哪个原始文件的哪一列\"，再算 S 层 5 项、M 层 3 项、O 层 3 项共 11 项指标，另有两个 LLM 评委按覆盖率打主观分。专用工具是开环流水线，整类构件缺失（派生指标、条件映射、值约束、层级）。OGDA 出自评测作者团队之前的工作，却排在编码 Agent 后面。Auto Ontology 覆盖原始列广、成本最低，概念绑定和 S 层语义弱；它的 README 也说名字里的 Auto 只管初稿，业务逻辑要专家修改和认证。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 表 6、表 7 与 §5：客观平均 Claude Code + Claude Opus 5.5 0.588、Codex + GPT-6.1-sol 0.571，OGDA 最好 0.324、Auto Ontology 约 0.25；专用工具 O 层 0.08~0.11；KramaBench 上所有工具客观分 0.05~0.27；开源权重模型配编码 Agent 每单元约 0.5 美元"
+        },
+        {
+          "statement": "按下游失败反馈修复本体，只能修好见过的题——训练题平均 82.2% → 88.7%（接近金标准 90.5%），同单元与跨单元留出题都停在重跑噪声带（±4.4 个点）以内；能跨库迁移的只有解析和格式类规则，概念边界、继承层级几乎没被改过",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "连接、实体关系、约束、派生指标的修复只对同一数据库有用；单个问题的失败很少促使 Agent 重组整个概念模型。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 表 12、表 13 与 §7：9 组修复配置，同单元留出 82.8% → 82.9%，跨单元 80.9% → 80.5%，9 组均不显著（McNemar）；修复不限时、给出题目、求解答案与推理笔记、正确答案和差异说明"
+        },
+        {
+          "statement": "两篇评测共同指向一件事——LLM 擅长词汇和层级，弱在非分类关系、公理和与真实数据的绑定；三年间问法从\"给定候选判断真假\"变成\"从零建出可执行定义\"，标准从\"和参考本体对得上\"变成\"能不能让 Agent 答对题\"",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "证据：LLMs4OL 任务 C 最好 F1 不到 0.5；CQ4OE 公理全部找回 2.1%；OntologyBench 专用工具 O 层约 0.1、自建本体最常错在连接和映射上。语料准备这一步至今没有评测覆盖。",
+          "evidence_type": "判断（基于三个实验来源）",
+          "review": ""
+        },
+        {
+          "statement": "半自动构建是现实起点——OG-RAG 的农业本体由专有本体学习模块生成、多位作物栽培专家审核，新闻本体在现成的 SNaP 本体上裁剪；作者明说本体学习的意义是给专家一个可修改的初稿，而不是从零构建",
+          "source": "2026-12-14-OG-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "新闻本体的裁剪：去掉图片、视频等类别，简化部分层级，允许一篇新闻关联多个事件、一个事件关联多个人物和机构。OG-RAG 引用的 LLMs4OL 把本体学习拆成术语归类、上下位关系发现、其他语义关系发现三个子任务。企业里的小循环做法见 [[llm-ontology-construction]]。",
+          "evidence_type": "实验论文（方法描述）",
+          "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 §4.1.1 局限段与 §5 Ontology 段（\"semi-automated approach\"、\"proprietary ontology learning module, which was then reviewed and verified by multiple experts\"）；模块算法论文没有披露，公开仓库 microsoft/ograg2 只有成品本体和按本体填值的提示词"
         }
       ]
     },
@@ -11349,6 +11667,93 @@
       ]
     },
     {
+      "id": "owl",
+      "type": "concept",
+      "title": "OWL",
+      "summary": "OWL（Web Ontology Language）是 W3C 用来写本体的标准语言，形式基础是描述逻辑（Description Logic）。一份 OWL 本体由两部分组成：**公理**（有哪些类、谁是谁的子类、关系两端是什么类、某关系最多几个值），推理机可以据此严格推出隐含关系；**注释**（名称、同义词、定义、说明），写给人看，推理机不读。它的语义是模型论的、默认开放世界——没写的算\"未知\"，不算\"假\"。\n\nOWL 2 按计算代价划出几个子集（profile）：QL 为了\"一定能改写成 SQL\"砍掉了传递关系等能力，EL 为大型生物医学本体（SNOMED CT、Gene Ontology）设计，推理是多项式时间。工程上常见的用法是让推理机把全部推论先算好、物化成 RDF 三元组，再用 SPARQL 查询——[[oa-rag]] 就是这么接给 Agent 的。OWL 在企业本体里的位置见 [[enterprise-ontology]]。",
+      "tags": [
+        "wiki",
+        "concept",
+        "owl",
+        "ontology",
+        "description-logic",
+        "semantic-web"
+      ],
+      "category": "数据本体论（Ontology）",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 6,
+      "avg_confidence": 0.81,
+      "claims": [
+        {
+          "statement": "OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的\"世界\"都是它的模型，推理结论是在每个模型里都成立的事；没写的算\"未知\"，和数据库\"查不到就是没有\"的封闭世界相反",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-05",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成\"划定了一个解空间\"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是\"Ontology Web Language\"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；\"借《小熊维尼》里把名字拼成 WOL 的猫头鹰\"在原始邮件里没有，是后来附会的。工程含义：OA-RAG 的 ASK 查询返回 Not Entailed 只表示\"推不出\"，本体可能不完整，论文专门在提示词里告诉模型这一点。（2026-12-15 由 [[enterprise-ontology]] 移入）",
+          "evidence_type": "理论（长效）",
+          "review": ""
+        },
+        {
+          "statement": "OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译\"Web 本体语言\"，不译\"本体描述语言\"",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-11",
+          "confidence": 0.9,
+          "status": "active",
+          "evidence": "用 OWL 把术语的含义和关系表示出来，表示出来的那份东西才叫本体：OWL 与本体的关系，相当于 SQL DDL 与它建出来的 schema、Java 与用它写的程序。\"本体描述语言\"把语言说成在描述一个已存在的本体，层次弄反了；而且\"描述\"在语义网里已有固定所指——RDF 是资源描述框架（Resource Description Framework），OWL 的形式基础是描述逻辑（Description Logic），再叫\"描述语言\"会让一个词在三个层次各指一物。英文名本身也不含 Description：正式名称是 Web Ontology Language，缩写 OWL 来自 Finin 的提议（见上一条），不是从用途逐词推出来的。同理，DTDL 是 Digital Twins Definition Language，也是\"定义语言\"。（2026-12-15 由 [[enterprise-ontology]] 移入）",
+          "evidence_type": "理论（长效）",
+          "review": "2026-12-11 确认——依据：W3C OWL Overview 第 1 节 https://www.w3.org/TR/owl-features/ ：\"OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology.\"；经 W3C Translations 发布的中文译本均作\"OWL Web 本体语言\"（如 https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm ）"
+        },
+        {
+          "statement": "OWL 2 QL 为保证\"一定能改写成 SQL\"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译",
+          "source": "Ontology系列02：本体能翻译成多少SQL",
+          "first_seen": "2026-12-03",
+          "last_updated": "2026-12-13",
+          "confidence": 0.85,
+          "status": "active",
+          "evidence": "传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。（2026-12-15 由 [[enterprise-ontology]] 移入）",
+          "evidence_type": "理论（长效）",
+          "review": "2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询\"no longer first order rewritable\"；查询可\"rewriting the query into an SQL query that is then answered by the RDBMS system\""
+        },
+        {
+          "statement": "OWL 本体同时有形式公理和文字注释两部分——在 OWL 直接语义下注释不影响推理结论、推理机直接忽略；所以\"推理机能算出来\"与\"要读定义文字才知道\"是两类不同的问题",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "例：Graduate ⊑ Student、Student ⊑ ∃affiliatedWith.Department，可推出 Graduate ⊑ ∃affiliatedWith.Department。注释（rdfs:label、rdfs:comment、定义、同义词、交叉引用）提供词汇与说明，是\"非形式但重要\"的领域知识。OA-RAG 正是利用这一区分造了两套题：同一批题，把存在限制从公理里删掉、改写成自然语言追加到定义里，信息仍在本体里，但推理机单靠剩下的公理推不出答案。",
+          "evidence_type": "理论（长效）",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §3：\"Under OWL direct semantics, annotations do not affect DL entailments and are therefore ignored by DL reasoners\"；轻量描述逻辑 EL+ 的概念构造为 ⊤、原子概念、合取、存在限制，公理含一般概念包含、等价与角色包含"
+        },
+        {
+          "statement": "推理机可以把 A ⊑ ∃r.B 形式的推论预先物化成类级三元组 (A, r, B)、和注释一起存进同一张 RDF 图，再用 SPARQL 的 SELECT / ASK / DESCRIBE 查——查询方只查一条边，拿到的可能是多步推理才得到的结论",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "SELECT 返回变量绑定，ASK 检查模式是否存在，DESCRIBE 返回资源描述。推论物化之后，Agent 不必会写推理规则，也不必等推理机在线运行；代价是本体一改就要重算闭包。和 Text2SQL 的对照见 [[oa-rag]]。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §3 与附录 A：\"decides ASK and SELECT queries over the entailment closure of the ontology, precomputed with the OWL EL reasoner Whelk and stored in Oxigraph\"；数据集用 ELK 与 HermiT 构建和校验"
+        },
+        {
+          "statement": "OWL 2 EL 是大型生物医学本体的常用子集——SNOMED CT 属于 EL，Gene Ontology 除一条逆属性公理外也在 EL 内，FoodOn 用到全称限制、否定、并集和基数限制，属于更强的 SRIQ；用 EL 推理机服务 FoodOn 时，EL 之外的那部分推理是否完整要另外确认",
+          "source": "2026-12-14-OA-RAG",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "不同 profile 的取舍不一样：QL 为了能改写成 SQL 砍掉传递关系，EL 保留存在限制和合取、推理是多项式时间，适合几十万概念的术语体系。选推理机时要先看本体实际用了哪些构造。",
+          "evidence_type": "实验论文（规模与表达力）+ 判断（完整性一句）",
+          "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 附录 C 与表 4（GO 51,986 个命名概念、9 个角色、82,950 条公理；FoodOn 30,995 / 69 / 44,986；SNOMED CT 374,546 / 126 / 375,261）；\"FoodOn 部分推理是否完整\"论文没有讨论，是笔记的判断"
+        }
+      ]
+    },
+    {
       "id": "personal-knowledge-compiler",
       "type": "concept",
       "title": "Personal Knowledge Compiler",
@@ -11588,7 +11993,7 @@
           "statement": "成本量级——离线按每块 2~3 次 LLM 调用估，1 万页约 1.5~2 亿 token（mini 级模型百美元量级、GPT-4o 级千美元量级），更新只重跑变化的分块；在线迭代分解每问 3~6 次调用，只给 L2 多跳依赖问题",
           "source": "RAG系列04：PIKE-RAG把专业知识写进知识库",
           "first_seen": "2026-12-08",
-          "last_updated": "2026-12-09",
+          "last_updated": "2026-12-15",
           "confidence": 0.4,
           "status": "active",
           "evidence": "估算口径：每块 2~3k token、1 万页约 3 万块。没有社区摘要那种层层聚合，比 GraphRAG 建索引便宜得多。文章自述\"是估算方法和量级，不是报价\"，未按当前价格核实。ROI 按\"哪一类问题答错代价高\"算：这类问题的数量 × 每次答对省下的人工核查或避免的合规风险，减去离线 token、在线增量和工程工时。",
@@ -11916,8 +12321,8 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 12,
-      "avg_confidence": 0.64,
+      "claims_count": 13,
+      "avg_confidence": 0.65,
       "claims": [
         {
           "statement": "qmd 与 Foundry IQ 定位不同",
@@ -12044,11 +12449,22 @@
           "statement": "按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由",
           "source": "RAG系列02：三种方案各改了哪一环",
           "first_seen": "2026-12-08",
-          "last_updated": "2026-12-09",
+          "last_updated": "2026-12-15",
           "confidence": 0.6,
           "status": "active",
           "evidence": "四种方案对照：基础 RAG 写等长切块 + 向量，擅长 L1、答案短；Agentic RAG（AI Search）写切块 + 混合索引，擅长 L1 + 多条件 L2；GraphRAG 写实体、关系、社区层级与报告，擅长整体总结与实体关联，答案长而综述式，更新要重算受影响社区；PIKE-RAG 写结构化分块、标签、原子问题，擅长多跳精确答案与术语专业，按分块局部重跑。推荐组合：离线用 PIKE 的手段生产出处路径、术语标签、原子问题字段写进现有 AI Search 索引，托管 agentic retrieval 不用改就能命中；在线事实型与多条件问题走 agentic retrieval，多跳依赖走 PIKE 迭代分解，全局型路由给 GraphRAG。共同的未决问题：GraphRAG 与 PIKE-RAG 写进知识库的东西都是 LLM 生成、没人担保，见 [[enterprise-ontology]] 里\"让错有定义\"一条。",
           "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应",
+          "source": "RAG系列02：三种方案各改了哪一环",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "四环节对照表加一列：OG-RAG 写进知识库的是按本体抽出的事实组（键值对集合），擅长条件和结果要一起拿回的规则型事实，答案短、依据是成组的字段，更新按文档重抽、本体改版要整体重抽。叠加做法里，制度、规程这类文档可以借 OG-RAG 按审定的字段模板抽成事实记录，作为子文档写进同一个索引。它算是\"让错有定义\"的一种折中：专家只审结构，但填出来的值对不对、全不全，论文没有单独评估。引用与代码核对见 [[og-rag]]。",
+          "evidence_type": "文献核对 + 理论",
           "review": ""
         }
       ]
@@ -16121,6 +16537,49 @@
       ]
     },
     {
+      "id": "llm-ontology-construction",
+      "type": "method",
+      "title": "LLM-Assisted Ontology Construction",
+      "summary": "把 LLMs4OL、OntologyBench 和几项后续基准的结论落成做法：LLM 负责起草和自检，人负责高风险项的裁决，评测看\"能不能让 Agent 答对题、有没有把它带偏\"。核心判断是 LLM 擅长词汇和层级、弱在关系、公理和与数据的绑定，所以顺序是先用已有资产、先做准物理层，再丰富概念层；每条声明带置信度和证据，没核验过的只能当假设给 Agent。\n\nOntologyBench 造金标准的过程本身就是这套做法的一次完整演示：Claude Code 起草 12,902 条声明并逐条对数据核验，7 位审核者只看 2,105 条高风险项，再跑 22,368 项可执行检查。",
+      "tags": [
+        "wiki",
+        "method",
+        "ontology-learning",
+        "ontology",
+        "coding-agent",
+        "data-agent"
+      ],
+      "category": "",
+      "method_type": "workflow",
+      "decision_status": null,
+      "claims_count": 2,
+      "avg_confidence": 0.75,
+      "claims": [
+        {
+          "statement": "金标准本身可以用\"LLM 起草 + 高风险项人审 + 可执行核验\"三步造出来——人只审 2,105 / 12,902 条，其中 34.3% 被修改或驳回；最初草稿与最终金标准的客观分已是 0.998，但人审改掉的恰恰是单位、哨兵值、基数、粒度这类高风险错误",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "三条裁决规则：基数严格按表粒度之间的实际关系记；没有正面证据的货币、单位、代码断言删掉或标为推测；只因算术上对得上而推断的无键连接一律驳回。作者也检查了金标准源自 Claude 草稿是否偏向 Claude 系模型，结论是排名反映真实差异。",
+          "evidence_type": "实验论文",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 §3.4 与表 3：Claude Code（Claude Opus 5.5）起草，12,464 条（96.6%）置信度 ≥ 0.8；人审全部低置信项、380 条 AI 推断连接、183 条只有自然语言的规则与复现不了的题；22,368 项可执行检查全部通过、修掉 51 个结构缺陷；审核中发现 258 道被审题目里 124 道源参考答案有误"
+        },
+        {
+          "statement": "本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）",
+          "source": "2026-12-14-LLM能把本体建到哪一步",
+          "first_seen": "2026-12-14",
+          "last_updated": "2026-12-15",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "七步做法是笔记作者综合两篇论文与相关基准给出的，尚无自己的实践记录；阈值（连接精确率 0.8、客观分 0.5）来自 OntologyBench 的强求解 Agent，换场景要重新测。",
+          "evidence_type": "实验论文 + 官方文档",
+          "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 §4.2（沙箱隔离、去掉标注元数据防泄题、按源基准官方指标评分）；github.com/NVIDIA/auto-ontology README：\"The Auto in the name covers the first draft. Expert edits and certification remain essential\"、\"Judge an ontology by the lift it gives agent answers over the same agent without it\""
+        }
+      ]
+    },
+    {
       "id": "ontology-coverage-testing",
       "type": "method",
       "title": "Ontology Coverage Testing",
@@ -16144,7 +16603,7 @@
           "last_updated": "2026-12-13",
           "confidence": 0.6,
           "status": "active",
-          "evidence": "本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[enterprise-ontology]] 里 OWL 2 QL 与五条执行路线那两条：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。",
+          "evidence": "本体里的实体、关系、约束检查可以确定性地翻译，能做到全覆盖；传递和多跳靠递归或图；自然语言规则交给模型。依据是 [[owl]] 里 OWL 2 QL 一条与 [[enterprise-ontology]] 里五条执行路线一条（OWL 那条 2026-12-15 移到 [[owl]]）：能改写成 SQL 的子集是规范刻意砍出来的，砍掉的那部分只能走别的路。",
           "evidence_type": "理论",
           "review": ""
         },
@@ -20494,6 +20953,18 @@
       "description": "本体给实体节点、类型化的边和实体消解，PIKE 给往栏目里填的内容——\"本体做骨架、PIKE 供血\""
     },
     {
+      "source": "enterprise-ontology",
+      "target": "owl",
+      "relation_type": "part-of",
+      "description": "子项：写本体的标准语言（开放世界语义、OWL 2 QL / EL 子集、推论物化）"
+    },
+    {
+      "source": "enterprise-ontology",
+      "target": "ontology-learning",
+      "relation_type": "part-of",
+      "description": "子项：本体从哪来、LLM 能建到哪一步"
+    },
+    {
       "source": "entra-agent-id",
       "target": "agent-platform",
       "relation_type": "part-of",
@@ -20876,6 +21347,12 @@
       "target": "pike-rag",
       "relation_type": "contrasts",
       "description": "都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写\"知识怎么被找到\"、答案短而确定"
+    },
+    {
+      "source": "graphrag",
+      "target": "og-rag",
+      "relation_type": "contrasts",
+      "description": "LLM 通用抽取、关系无类型 vs 本体事先定字段、整组召回事实；OG-RAG 拿本页默认抽取做基线"
     },
     {
       "source": "graphrag",
@@ -21670,6 +22147,66 @@
       "description": "Notion 与 Obsidian 在知识管理中的定位对比"
     },
     {
+      "source": "oa-rag",
+      "target": "agentic-rag",
+      "relation_type": "extends",
+      "description": "Agentic RAG 的变种：查询对象换成本体服务，能形式推理的交给推理机"
+    },
+    {
+      "source": "oa-rag",
+      "target": "owl",
+      "relation_type": "uses",
+      "description": "Whelk 推理机预算 OWL EL 推理闭包、存成 RDF 三元组供 SPARQL 查询"
+    },
+    {
+      "source": "oa-rag",
+      "target": "react-paradigm",
+      "relation_type": "uses",
+      "description": "三段式里的第二段是标准 ReAct 循环"
+    },
+    {
+      "source": "oa-rag",
+      "target": "og-rag",
+      "relation_type": "contrasts",
+      "description": "多轮查询本体本身与推理结果 vs 用本体整理文档事实、一次检索"
+    },
+    {
+      "source": "oa-rag",
+      "target": "enterprise-ontology",
+      "relation_type": "uses",
+      "description": "依赖现成的领域本体；企业落地前要先建模"
+    },
+    {
+      "source": "og-rag",
+      "target": "rag-architecture-comparison",
+      "relation_type": "part-of",
+      "description": "RAG 架构里重做知识加工、由本体事先定结构的一支"
+    },
+    {
+      "source": "og-rag",
+      "target": "enterprise-ontology",
+      "relation_type": "uses",
+      "description": "本体在这里只当抽取模板：规定一条事实由哪些字段组成"
+    },
+    {
+      "source": "og-rag",
+      "target": "graphrag",
+      "relation_type": "contrasts",
+      "description": "结构由人定 vs LLM 通用抽取；整组事实召回 vs 实体邻域与社区报告"
+    },
+    {
+      "source": "og-rag",
+      "target": "pike-rag",
+      "relation_type": "contrasts",
+      "description": "同为对 GraphRAG 短板的回应：人用本体定结构 vs LLM 从语料归纳结构；彼此无引用"
+    },
+    {
+      "source": "og-rag",
+      "target": "oa-rag",
+      "relation_type": "contrasts",
+      "description": "用本体整理文档事实、一次检索 vs Agent 多轮查询 OWL 本体与推理结果"
+    },
+    {
       "source": "oh-my-claude-code",
       "target": "claude-code-agent-subagent",
       "relation_type": "uses",
@@ -21736,10 +22273,46 @@
       "description": "storage-locus（学到的知识存哪）与 compute-locus（画面在哪算）是\"位面判据\"家族在不同域的应用：一个问持久化位置、一个问计算位置"
     },
     {
+      "source": "ontology-learning",
+      "target": "enterprise-ontology",
+      "relation_type": "part-of",
+      "description": "企业本体的构建环节：本体从哪来、LLM 能做到哪一步"
+    },
+    {
+      "source": "ontology-learning",
+      "target": "llm-ontology-construction",
+      "relation_type": "part-of",
+      "description": "子项：用 LLM 建本体的七步做法（方法页以 `implements` 指向本页）"
+    },
+    {
+      "source": "ontology-learning",
+      "target": "og-rag",
+      "relation_type": "contrasts",
+      "description": "本体学习产出本体，OG-RAG 消费本体指导抽取"
+    },
+    {
+      "source": "ontology-learning",
+      "target": "owl",
+      "relation_type": "uses",
+      "description": "公理发现与 CQ4OE 的产物是 OWL 本体"
+    },
+    {
+      "source": "ontology-learning",
+      "target": "ontology-coverage-testing",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "ontology-philosophy",
       "target": "enterprise-ontology",
       "relation_type": "grounds",
       "description": "哲学本体论在企业数据平台中的工程应用"
+    },
+    {
+      "source": "ontology-philosophy",
+      "target": "owl",
+      "relation_type": "grounds",
+      "description": "计算机本体论把\"关于存在的追问\"收窄成某个领域的形式化规范，OWL 是写这份规范的语言"
     },
     {
       "source": "openclaw-agent-gateway",
@@ -21784,6 +22357,12 @@
       "description": "OpenCLI 为 CLI 路线提供标准化接口描述，与 MCP 协议路线互为替代"
     },
     {
+      "source": "owl",
+      "target": "enterprise-ontology",
+      "relation_type": "part-of",
+      "description": "计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页"
+    },
+    {
       "source": "personal-knowledge-compiler",
       "target": "llm-wiki",
       "relation_type": "implements",
@@ -21818,6 +22397,12 @@
       "target": "graphrag",
       "relation_type": "contrasts",
       "description": "都重做第 ① 环：PIKE 写\"知识怎么被找到\"、答案短而确定；GraphRAG 写整体结构、答案是综述式"
+    },
+    {
+      "source": "pike-rag",
+      "target": "og-rag",
+      "relation_type": "contrasts",
+      "description": "同为对 GraphRAG 短板的回应：LLM 从语料归纳结构 vs 人用本体定结构；论文与代码互不引用"
     },
     {
       "source": "pike-rag",
@@ -21938,6 +22523,12 @@
       "target": "pike-rag",
       "relation_type": "part-of",
       "description": "子项：重做知识加工、为多跳精确答案设计的一支"
+    },
+    {
+      "source": "rag-architecture-comparison",
+      "target": "og-rag",
+      "relation_type": "part-of",
+      "description": "子项：重做知识加工、由本体事先定结构、整组召回事实的一支"
     },
     {
       "source": "rag-architecture-comparison",
@@ -23182,6 +23773,30 @@
       "description": "预测—取证—改判对应六层思考里的推演与反思"
     },
     {
+      "source": "llm-ontology-construction",
+      "target": "ontology-learning",
+      "relation_type": "implements",
+      "description": "把本体学习评测的结论落成七步做法"
+    },
+    {
+      "source": "llm-ontology-construction",
+      "target": "enterprise-ontology",
+      "relation_type": "produces",
+      "description": "产出企业三层本体（语义层 / 映射层 / 本体层）"
+    },
+    {
+      "source": "llm-ontology-construction",
+      "target": "owl",
+      "relation_type": "uses",
+      "description": "需要可推理的公理时用 OWL 推理机查一致性"
+    },
+    {
+      "source": "llm-ontology-construction",
+      "target": "ontology-coverage-testing",
+      "relation_type": "contrasts",
+      "description": "同为\"本体落地前的验证\"：覆盖测试按关系路径出题、查执行方式，本方法按物理锚点评分、测下游提升与负迁移"
+    },
+    {
       "source": "ontology-coverage-testing",
       "target": "enterprise-ontology",
       "relation_type": "part-of",
@@ -23204,6 +23819,12 @@
       "target": "rag-staged-rollout",
       "relation_type": "contrasts",
       "description": "同为\"按类型统计、不看平均分\"：本体按关系路径统计覆盖，RAG 按问题类型 A/B"
+    },
+    {
+      "source": "ontology-coverage-testing",
+      "target": "llm-ontology-construction",
+      "relation_type": "contrasts",
+      "description": "同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移"
     },
     {
       "source": "openclaw-five-stage-gateway",
@@ -24158,6 +24779,8 @@
         "agentic-rag",
         "pike-rag",
         "graphrag",
+        "og-rag",
+        "oa-rag",
         "entra-agent-id",
         "global-secure-access",
         "foundry-agent-service",
@@ -24171,6 +24794,8 @@
       "name": "数据本体论（Ontology）",
       "members": [
         "enterprise-ontology",
+        "owl",
+        "ontology-learning",
         "fabric-iq",
         "ontology-philosophy"
       ]
