@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" width="1240" height="660" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="dn" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,0 L5,10 z" fill="#8c8273"/>
+    </marker>
+    <style>
+      .h{fill:#2a2118;font-size:22px;font-weight:600}
+      .card{fill:#ffffff;stroke:#e6dfd2;stroke-width:1.5}
+      .dom{fill:#ffffff;font-size:19px;font-weight:600}
+      .k{font-size:12px;font-weight:600;letter-spacing:1px}
+      .v{fill:#2a2118;font-size:14px}
+      .lim{fill:#8a1c1c;font-size:14px}
+      .con{stroke:#b9ae9c;stroke-width:1.8;fill:none;marker-end:url(#dn)}
+      .ct{fill:#ffffff;font-size:17px;font-weight:600}
+      .cs{fill:#f4ecdd;font-size:14px}
+      .foot{fill:#6b5e48;font-size:15px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1240" height="660" fill="#fbfaf7"/>
+  <text x="620" y="42" text-anchor="middle" class="h">三个社区各做了一块，Skydive 把它们合进一个模型</text>
+
+  <!-- 卡片 1：流式视频理解 -->
+  <g transform="translate(40,70)">
+    <rect width="360" height="350" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 346,0 Q 360,0 360,14 L 360,52 L 0,52 Z" fill="#0e7490"/>
+    <text x="18" y="34" class="dom">流式视频理解</text>
+    <text x="18" y="84" class="k" fill="#0e7490">解的问题：边看边说</text>
+    <text x="18" y="106" class="v">无限长视频流下保持理解、控制延迟，</text>
+    <text x="18" y="126" class="v">并自己决定何时开口</text>
+    <text x="18" y="160" class="k" fill="#0e7490">代表工作</text>
+    <text x="18" y="182" class="v">VideoLLM-online · StreamingVLM ·</text>
+    <text x="18" y="202" class="v">ThinkStream · StreamingClaw · Event-VStream</text>
+    <text x="18" y="236" class="k" fill="#0e7490">关键做法</text>
+    <text x="18" y="258" class="v">KV cache 滚动（sink + 短视觉窗 + 长文本窗）；</text>
+    <text x="18" y="278" class="v">用推理轨迹替换过期帧；触发 token 决定何时响应</text>
+    <text x="18" y="312" class="k" fill="#8a1c1c">缺的一块</text>
+    <text x="18" y="334" class="lim">输出是文字或语音，不动手</text>
+  </g>
+
+  <!-- 卡片 2：GUI agent -->
+  <g transform="translate(440,70)">
+    <rect width="360" height="350" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 346,0 Q 360,0 360,14 L 360,52 L 0,52 Z" fill="#6d28d9"/>
+    <text x="18" y="34" class="dom">GUI agent</text>
+    <text x="18" y="84" class="k" fill="#6d28d9">解的问题：看懂界面</text>
+    <text x="18" y="106" class="v">从截图里定位按钮、输入框，</text>
+    <text x="18" y="126" class="v">输出下一个动作</text>
+    <text x="18" y="160" class="k" fill="#6d28d9">代表工作</text>
+    <text x="18" y="182" class="v">ShowUI · UI-TARS 一类 GUI VLA ·</text>
+    <text x="18" y="202" class="v">OSWorld 等回合制基准</text>
+    <text x="18" y="236" class="k" fill="#6d28d9">关键做法</text>
+    <text x="18" y="258" class="v">视觉 token 按 UI 结构裁剪；动作 JSON 化；</text>
+    <text x="18" y="278" class="v">截图与动作交错组成训练序列</text>
+    <text x="18" y="312" class="k" fill="#8a1c1c">缺的一块</text>
+    <text x="18" y="334" class="lim">推理仍是一帧一动作的回合制，基准也是</text>
+  </g>
+
+  <!-- 卡片 3：机器人 VLA -->
+  <g transform="translate(840,70)">
+    <rect width="360" height="350" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 346,0 Q 360,0 360,14 L 360,52 L 0,52 Z" fill="#c2410c"/>
+    <text x="18" y="34" class="dom">机器人 VLA</text>
+    <text x="18" y="84" class="k" fill="#c2410c">解的问题：边做边想</text>
+    <text x="18" y="106" class="v">模型推理比控制周期慢，</text>
+    <text x="18" y="126" class="v">怎么边执行边推理还不停顿、不错位</text>
+    <text x="18" y="160" class="k" fill="#c2410c">代表工作</text>
+    <text x="18" y="182" class="v">Real-Time Chunking · VLASH · FASTER ·</text>
+    <text x="18" y="202" class="v">StreamingVLA · FlashVLA · 事件触发式推理</text>
+    <text x="18" y="236" class="k" fill="#c2410c">关键做法</text>
+    <text x="18" y="258" class="v">异步推理 + 动作块衔接；条件化在未来状态；</text>
+    <text x="18" y="278" class="v">动作流匹配；场景变了才重推理</text>
+    <text x="18" y="312" class="k" fill="#8a1c1c">缺的一块</text>
+    <text x="18" y="334" class="lim">2B~7B 边缘模型；云端延迟不可接受</text>
+  </g>
+
+  <!-- 汇聚箭头 -->
+  <path d="M 220,422 C 220,460 480,450 540,478" class="con"/>
+  <path d="M 620,422 L 620,478" class="con"/>
+  <path d="M 1020,422 C 1020,460 760,450 700,478" class="con"/>
+
+  <!-- 中心：Skydive -->
+  <rect x="320" y="482" width="600" height="110" rx="14" fill="#2a2118"/>
+  <text x="620" y="514" text-anchor="middle" class="ct">Skydive：前沿大模型 + 整桌面视频流 + 音频流 + 动作流</text>
+  <text x="620" y="542" text-anchor="middle" class="cs">边看边说（流式视频）＋ 边做边想（VLA）＋ 看懂界面（GUI）</text>
+  <text x="620" y="568" text-anchor="middle" class="cs">云端推理、桌面执行；准确率不变、反应快 17~26 倍</text>
+
+  <text x="620" y="632" text-anchor="middle" class="foot">开源缺的不是认识，是把三样东西合到一起的模型和算力</text>
+</svg>

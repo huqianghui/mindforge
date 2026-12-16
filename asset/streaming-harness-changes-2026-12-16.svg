@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .h{fill:#0f2a47;font-size:22px;font-weight:600}
+      .ph{fill:#0f2a47;font-size:18px;font-weight:600}
+      .col{fill:#5b6b7f;font-size:12px;font-weight:600;letter-spacing:1px}
+      .name{fill:#0f2a47;font-size:15px;font-weight:600}
+      .old{fill:#5b6b7f;font-size:14px}
+      .new{fill:#0f2a47;font-size:14px}
+      .arrow{stroke:#1d4ed8;stroke-width:2;fill:none;marker-end:url(#ra)}
+      .sep{stroke:#dde4ec;stroke-width:1}
+      .keep{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.5}
+      .kn{fill:#0f766e;font-size:15px;font-weight:600}
+      .kd{fill:#334155;font-size:14px}
+    </style>
+  </defs>
+  <rect width="1240" height="600" fill="#eef2f6"/>
+  <text x="620" y="42" text-anchor="middle" class="h">流式之后，harness 哪些变了、哪些没变</text>
+
+  <!-- 左：变了的五处 -->
+  <rect x="40" y="70" width="780" height="500" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="102" class="ph">变了的五处</text>
+  <text x="190" y="130" class="col">轮询式</text>
+  <text x="500" y="130" class="col">流式</text>
+  <line x1="60" y1="140" x2="800" y2="140" class="sep"/>
+
+  <!-- 行 1 -->
+  <text x="60" y="176" class="name">接口</text>
+  <text x="190" y="170" class="old">请求应答式工具调用：</text>
+  <text x="190" y="190" class="old">发"截图"拿图，发"点击"拿结果</text>
+  <path d="M 450,178 L 485,178" class="arrow"/>
+  <text x="500" y="170" class="new">双向流会话：视频 + 音频持续进，</text>
+  <text x="500" y="190" class="new">文本、批注、动作混成一条 token 流出</text>
+  <line x1="60" y1="208" x2="800" y2="208" class="sep"/>
+
+  <!-- 行 2 -->
+  <text x="60" y="244" class="name">时钟</text>
+  <text x="190" y="238" class="old">harness 是时钟：</text>
+  <text x="190" y="258" class="old">每一轮由它决定何时看一眼</text>
+  <path d="M 450,246 L 485,246" class="arrow"/>
+  <text x="500" y="238" class="new">世界是时钟：帧按帧率来，</text>
+  <text x="500" y="258" class="new">模型自己决定何时出手</text>
+  <line x1="60" y1="276" x2="800" y2="276" class="sep"/>
+
+  <!-- 行 3 -->
+  <text x="60" y="312" class="name">harness 角色</text>
+  <text x="190" y="306" class="old">编排"想、做、看"的循环，</text>
+  <text x="190" y="326" class="old">按轮做安全检查</text>
+  <path d="M 450,314 L 485,314" class="arrow"/>
+  <text x="500" y="306" class="new">采集与注入驱动 + 低延迟传输 +</text>
+  <text x="500" y="326" class="new">跟上流速的同步安全门（两级探针）</text>
+  <line x1="60" y1="344" x2="800" y2="344" class="sep"/>
+
+  <!-- 行 4 -->
+  <text x="60" y="380" class="name">观察策略</text>
+  <text x="190" y="374" class="old">选截图 / DOM / AX Tree，选时机；</text>
+  <text x="190" y="394" class="old">token 由观察策略决定</text>
+  <path d="M 450,382 L 485,382" class="arrow"/>
+  <text x="500" y="374" class="new">固定为整桌面视频，</text>
+  <text x="500" y="394" class="new">成本按时间流走（额度按小时算）</text>
+  <line x1="60" y1="412" x2="800" y2="412" class="sep"/>
+
+  <!-- 行 5 -->
+  <text x="60" y="448" class="name">模型</text>
+  <text x="190" y="442" class="old">截图式 harness 换哪家模型都能跑，</text>
+  <text x="190" y="462" class="old">多模型路线成立</text>
+  <path d="M 450,450 L 485,450" class="arrow"/>
+  <text x="500" y="442" class="new">需要原生吃视频流、吐动作 token 的模型，</text>
+  <text x="500" y="462" class="new">不可插拔；第一方绑定优势再进一格</text>
+
+  <text x="60" y="520" class="old">共同点：能力从 harness 代码和 prompt 移进模型权重与推理栈，harness 往执行、传输、安全那一端收缩。</text>
+  <text x="60" y="545" class="old">这与"后训练把多轮循环内化进权重"是同一条线的两个域。</text>
+
+  <!-- 右：没变的三处 -->
+  <rect x="850" y="70" width="350" height="500" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="870" y="102" class="ph">没变的三处</text>
+
+  <rect x="870" y="130" width="310" height="120" rx="10" class="keep"/>
+  <text x="886" y="158" class="kn">执行器仍在本地</text>
+  <text x="886" y="184" class="kd">仍要屏幕录制和辅助功能两项</text>
+  <text x="886" y="204" class="kd">系统权限；"执行位置决定能力</text>
+  <text x="886" y="224" class="kd">归属"照样成立</text>
+
+  <rect x="870" y="268" width="310" height="120" rx="10" class="keep"/>
+  <text x="886" y="296" class="kn">动作成功 ≠ 效果达成</text>
+  <text x="886" y="322" class="kd">仍要验证写入是否生效，</text>
+  <text x="886" y="342" class="kd">只是验证从"显式再截图"</text>
+  <text x="886" y="362" class="kd">变成了连续观察</text>
+
+  <rect x="870" y="406" width="310" height="120" rx="10" class="keep"/>
+  <text x="886" y="434" class="kn">上限仍在被操作的应用</text>
+  <text x="886" y="460" class="kd">页面加载、应用渲染、操作限速，</text>
+  <text x="886" y="480" class="kd">流式解决不了；还有按小时计的</text>
+  <text x="886" y="500" class="kd">token 成本</text>
+</svg>

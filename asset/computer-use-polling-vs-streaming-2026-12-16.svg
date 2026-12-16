@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <pattern id="frames" width="14" height="22" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="22" rx="2" fill="#5aa9e6"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c9c2b6" stroke-width="3"/>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .h{fill:#2a2622;font-size:22px;font-weight:600}
+      .ph{fill:#2a2622;font-size:17px;font-weight:600}
+      .tl{fill:#6b6258;font-size:14px;font-weight:600}
+      .bl{fill:#ffffff;font-size:13px;font-weight:600}
+      .bd{fill:#5a5248;font-size:13px}
+      .note{fill:#4a433b;font-size:14px}
+      .call{fill:#b45309;font-size:13px;font-weight:600}
+      .speech{fill:#1f7a4d;font-size:13px;font-style:italic}
+      .vis{fill:#ffffff;font-size:13px;font-weight:600}
+      .audio{stroke:#2f9e6a;stroke-width:6;stroke-linecap:round;stroke-dasharray:12 8;animation:fl 1.2s linear infinite}
+      .head{stroke:#d64545;stroke-width:2}
+      @keyframes fl{to{stroke-dashoffset:-40}}
+    </style>
+    <g id="cycle">
+      <rect x="0" y="150" width="40" height="40" rx="5" fill="#8a8f96"/>
+      <text x="20" y="175" text-anchor="middle" class="bl">截图</text>
+      <line x1="40" y1="170" x2="70" y2="170" stroke="#8a8f96" stroke-width="2" stroke-dasharray="3 3"/>
+      <rect x="70" y="150" width="140" height="40" rx="5" fill="#7c6ff0"/>
+      <text x="140" y="175" text-anchor="middle" class="bl">思考（一次往返）</text>
+      <rect x="210" y="150" width="40" height="40" rx="5" fill="#f29b38"/>
+      <text x="230" y="175" text-anchor="middle" class="bl">点击</text>
+      <rect x="250" y="150" width="80" height="40" rx="5" fill="url(#hatch)" stroke="#d9d2c6"/>
+      <text x="290" y="175" text-anchor="middle" class="bd">等渲染</text>
+      <rect x="0" y="236" width="40" height="14" rx="3" fill="#2f9e6a"/>
+      <rect x="40" y="236" width="290" height="14" rx="3" fill="#d9d2c6"/>
+      <text x="185" y="247" text-anchor="middle" class="bd">看不见（盲区）</text>
+    </g>
+  </defs>
+  <rect width="1240" height="700" fill="#f6f4ef"/>
+  <text x="620" y="42" text-anchor="middle" class="h">轮询式 vs 流式：同一段时间，模型在做什么、能看见什么</text>
+
+  <!-- 顶部：轮询式 -->
+  <rect x="40" y="68" width="1160" height="232" rx="14" fill="#ffffff" stroke="#e2ddd3"/>
+  <text x="60" y="98" class="ph">轮询式：截图 → 思考 → 动作 → 等渲染 → 再截图</text>
+  <text x="60" y="176" class="tl">模型</text>
+  <text x="60" y="248" class="tl">能看见屏幕？</text>
+  <line x1="170" y1="215" x2="1175" y2="215" stroke="#8a8278" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="1178" y="200" class="bd">时间</text>
+  <text x="1180" y="130" text-anchor="end" class="tl">这段时间里共 3 个动作</text>
+
+  <!-- 三个周期 -->
+  <use href="#cycle" transform="translate(170,0)"/>
+  <use href="#cycle" transform="translate(500,0)"/>
+  <use href="#cycle" transform="translate(830,0)"/>
+  <text x="60" y="284" class="note">每一步付一次往返；动作执行和页面渲染期间模型是盲的；何时看一眼由 harness 决定（harness 是时钟）</text>
+  <g>
+    <line x1="170" y1="140" x2="170" y2="256" class="head"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="990 0" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 底部：流式 -->
+  <rect x="40" y="318" width="1160" height="362" rx="14" fill="#ffffff" stroke="#e2ddd3"/>
+  <text x="60" y="348" class="ph">流式（Skydive）：视频流与音频流持续进，思考与动作交错出</text>
+  <text x="60" y="405" class="tl">视频帧 →</text>
+  <text x="60" y="455" class="tl">语音 →</text>
+  <text x="60" y="505" class="tl">思考</text>
+  <text x="60" y="555" class="tl">动作 ←</text>
+
+  <!-- 视频帧轨道 -->
+  <rect x="150" y="389" width="1020" height="22" fill="url(#frames)"/>
+  <!-- 语音轨道 -->
+  <line x1="150" y1="450" x2="620" y2="450" class="audio"/>
+  <line x1="980" y1="450" x2="1170" y2="450" class="audio"/>
+  <text x="160" y="440" class="speech">「把这张表导出成 CSV，然后发给小王……」</text>
+  <text x="985" y="440" class="speech">「等等，改成 Excel」</text>
+  <!-- 思考轨道 -->
+  <g fill="#7c6ff0">
+    <rect x="160" y="489" width="100" height="22" rx="4"/>
+    <rect x="300" y="489" width="120" height="22" rx="4"/>
+    <rect x="460" y="489" width="80" height="22" rx="4"/>
+    <rect x="600" y="489" width="100" height="22" rx="4"/>
+    <rect x="760" y="489" width="100" height="22" rx="4"/>
+    <rect x="900" y="489" width="100" height="22" rx="4"/>
+    <rect x="1040" y="489" width="110" height="22" rx="4"/>
+  </g>
+  <!-- 动作轨道 -->
+  <g fill="#f29b38">
+    <rect x="250" y="539" width="24" height="22" rx="4"/>
+    <rect x="290" y="539" width="24" height="22" rx="4"/>
+    <rect x="330" y="539" width="24" height="22" rx="4"/>
+    <rect x="410" y="539" width="24" height="22" rx="4"/>
+    <rect x="450" y="539" width="24" height="22" rx="4"/>
+    <rect x="530" y="539" width="24" height="22" rx="4"/>
+    <rect x="560" y="539" width="24" height="22" rx="4"/>
+    <rect x="650" y="539" width="24" height="22" rx="4"/>
+    <rect x="690" y="539" width="24" height="22" rx="4"/>
+    <rect x="730" y="539" width="24" height="22" rx="4"/>
+    <rect x="820" y="539" width="24" height="22" rx="4"/>
+    <rect x="860" y="539" width="24" height="22" rx="4"/>
+    <rect x="950" y="539" width="24" height="22" rx="4"/>
+    <rect x="1040" y="539" width="24" height="22" rx="4"/>
+    <rect x="1080" y="539" width="24" height="22" rx="4"/>
+    <rect x="1120" y="539" width="24" height="22" rx="4"/>
+  </g>
+  <!-- 标注 -->
+  <text x="250" y="582" class="call">① 话没说完就开始第一步</text>
+  <text x="600" y="582" class="call">② 看到渲染完成的那一帧立刻接着动</text>
+  <text x="985" y="582" class="call">③ 中途改口直接接上</text>
+  <!-- 可见性 -->
+  <rect x="150" y="600" width="1020" height="16" rx="4" fill="#2f9e6a"/>
+  <text x="660" y="612" text-anchor="middle" class="vis">模型全程看着屏幕，没有盲区；帧按帧率来，模型自己决定何时出手（世界是时钟）</text>
+  <text x="60" y="655" class="note">同一段时间：轮询式 3 个动作，流式十几个。准确率没变，变的是循环，不是模型。</text>
+  <g>
+    <line x1="150" y1="380" x2="150" y2="620" class="head"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="1020 0" dur="10s" repeatCount="indefinite"/>
+  </g>
+</svg>
