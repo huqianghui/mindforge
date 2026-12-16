@@ -130,6 +130,10 @@
 - [Evaluator 概念全景](Notes/AI/evaluation/Evaluator概念全景.md)
 - [从 Evaluator 到 Reward Function](Notes/AI/evaluation/从Evaluator到Reward-Function.md)
 
+### Notes/AI/post-training
+
+- [GPT-6.3 Astra 升级背后的后训练逻辑](Notes/AI/post-training/GPT-6.3-Astra升级背后的后训练逻辑.md)
+
 ### Notes/AI/ms-swift
 
 - [ms-swift 全景](Notes/AI/ms-swift/ms-swift全景.md)
