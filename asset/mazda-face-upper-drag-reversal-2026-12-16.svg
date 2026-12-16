@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 620" width="1240" height="620" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cfdcea" stroke-width="0.8"/>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e3a5f"/>
+    </marker>
+    <g id="car">
+      <path d="M 0,95 L 6,62 Q 14,50 50,46 L 120,40 L 165,12 Q 180,4 230,4 L 330,4 Q 368,6 380,30 L 400,78 Q 410,100 402,118 L 385,122 L 30,122 L 12,118 Q 0,112 0,95 Z" fill="#f4f8fc" stroke="#1e3a5f" stroke-width="2.4"/>
+      <path d="M 132,40 L 168,16 L 228,13 L 230,40 Z" fill="#d7e5f3" stroke="#1e3a5f" stroke-width="1.4"/>
+      <path d="M 244,13 L 326,13 Q 352,15 362,40 L 244,40 Z" fill="#d7e5f3" stroke="#1e3a5f" stroke-width="1.4"/>
+      <circle cx="82" cy="122" r="26" fill="#f4f8fc" stroke="#1e3a5f" stroke-width="2.4"/>
+      <circle cx="82" cy="122" r="11" fill="none" stroke="#1e3a5f" stroke-width="1.6"/>
+      <circle cx="338" cy="122" r="26" fill="#f4f8fc" stroke="#1e3a5f" stroke-width="2.4"/>
+      <circle cx="338" cy="122" r="11" fill="none" stroke="#1e3a5f" stroke-width="1.6"/>
+      <line x1="-60" y1="148" x2="520" y2="148" stroke="#1e3a5f" stroke-width="1.2" stroke-dasharray="6 5"/>
+    </g>
+    <style>
+      .h{fill:#0f2a47;font-size:22px;font-weight:600}
+      .ph{fill:#0f2a47;font-size:18px;font-weight:600}
+      .lab{fill:#1e3a5f;font-size:14px}
+      .em{fill:#b91c1c;font-size:15px;font-weight:600}
+      .ok{fill:#0f766e;font-size:15px;font-weight:600}
+      .sl{fill:none;stroke:#3b82f6;stroke-width:2;stroke-dasharray:10 8;animation:fl 1.4s linear infinite}
+      .sl2{fill:none;stroke:#1d4ed8;stroke-width:2.6;stroke-dasharray:10 8;animation:fl 0.9s linear infinite}
+      .eddy{fill:none;stroke:#60a5fa;stroke-width:1.6;stroke-dasharray:5 5;animation:fl 1.6s linear infinite}
+      .swirl{fill:none;stroke:#dc2626;stroke-width:2.6;stroke-dasharray:9 7;animation:fl 1.0s linear infinite}
+      .face{fill:none;stroke:#f59e0b;stroke-width:6;stroke-linecap:round}
+      .verdict{fill:#0f2a47;font-size:16px;font-weight:600}
+      .sub{fill:#334155;font-size:14px}
+      @keyframes fl{to{stroke-dashoffset:-36}}
+    </style>
+  </defs>
+  <rect width="1240" height="620" fill="#eaf1f8"/>
+  <rect width="1240" height="620" fill="url(#grid)"/>
+  <text x="620" y="42" text-anchor="middle" class="h">车头局部指标降了，整车阻力却升了：优化器做对了，错的是指标</text>
+
+  <!-- 左：基线 -->
+  <text x="300" y="86" text-anchor="middle" class="ph">量产车头面板（基线）</text>
+  <g transform="translate(110,160)">
+    <use href="#car"/>
+    <!-- 气流：在引擎盖前分离 -->
+    <path d="M -90,-6 L -10,-6 Q 30,-10 60,-2 Q 90,8 130,12" class="sl"/>
+    <path d="M -90,-26 L -10,-26 Q 40,-30 90,-24 Q 140,-18 180,-14 Q 230,-20 330,-20 Q 390,-16 430,10" class="sl"/>
+    <path d="M -90,-44 L 0,-44 Q 120,-50 220,-44 Q 330,-40 440,-34" class="sl"/>
+    <path d="M 56,30 a 10,10 0 1 1 20,0 a 10,10 0 1 1 -20,0" class="eddy"/>
+    <path d="M 90,24 a 7,7 0 1 1 14,0 a 7,7 0 1 1 -14,0" class="eddy"/>
+    <!-- 尾流：正常 -->
+    <path d="M 420,60 a 14,14 0 1 1 28,0 a 14,14 0 1 1 -28,0" class="eddy"/>
+    <path d="M 440,96 a 10,10 0 1 1 20,0 a 10,10 0 1 1 -20,0" class="eddy"/>
+  </g>
+  <text x="150" y="340" class="lab">车头：气流在引擎盖前分离，局部能量损失</text>
+  <text x="560" y="340" text-anchor="end" class="lab">尾流：正常</text>
+
+  <!-- 右：优化后 -->
+  <text x="930" y="86" text-anchor="middle" class="ph">Astra 优化后的车头面板</text>
+  <g transform="translate(740,160)">
+    <use href="#car"/>
+    <path d="M 6,62 Q 14,50 50,46 L 120,40" class="face"/>
+    <!-- 气流贴附车头，沿车身更有能量，卷进车尾 -->
+    <path d="M -90,-6 L -10,-6 Q 20,0 50,-10 Q 90,-20 125,-6 Q 160,-20 190,-26" class="sl2"/>
+    <path d="M -90,-26 L -10,-26 Q 50,-32 100,-28 Q 170,-24 230,-24 L 330,-24 Q 380,-20 410,0 Q 430,20 450,40" class="sl2"/>
+    <path d="M -90,-44 L 0,-44 Q 130,-50 240,-44 Q 350,-42 420,-30 Q 470,-12 480,30" class="sl2"/>
+    <!-- 车尾大涡 -->
+    <path d="M 450,62 a 12,12 0 1 1 24,0 a 20,20 0 1 1 -40,0 a 30,30 0 1 1 60,0 a 40,40 0 1 1 -80,0" class="swirl"/>
+  </g>
+  <text x="700" y="340" class="ok">车头：局部总压损失 −12.8%</text>
+  <text x="700" y="362" class="lab">OpenFOAM 车头仿真，约 24 小时试了几十个设计</text>
+  <text x="1230" y="340" text-anchor="end" class="em">整车总阻力 ↑</text>
+  <text x="1230" y="362" text-anchor="end" class="lab">STAR-CCM+ 整车瞬态仿真</text>
+  <text x="930" y="394" text-anchor="middle" class="lab">带着更多能量的气流被导向车身两侧，卷进车尾、扰乱尾流，车尾新增阻力压过车头收益</text>
+
+  <!-- 中间分隔 -->
+  <line x1="630" y1="100" x2="630" y2="410" stroke="#9fb3c8" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+  <!-- 结论条 -->
+  <rect x="60" y="430" width="1120" height="150" rx="14" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6"/>
+  <text x="90" y="468" class="verdict">优化器严格执行了给它的目标，错的是目标本身：局部代理指标 ≠ 整车目标</text>
+  <text x="90" y="498" class="sub">奖励只量了车头的能量损失，没有量整车阻力。一旦局部代理被当成最终目标，优化器一定找到让代理涨、目标不涨甚至反转的路。</text>
+  <text x="90" y="528" class="sub">OpenAI 的后续：4 组 × 4 个 agent 各管车身不同区域、通过共享留言板交换发现，组合出的方案估计整车降阻 9.3%。</text>
+  <text x="90" y="558" class="sub">注意：驱动 agent 的是未发布的内部模型，9.3% 仍是仿真估计；OpenAI 自己的结论是「生成变快后，瓶颈转到了评估」。</text>
+</svg>

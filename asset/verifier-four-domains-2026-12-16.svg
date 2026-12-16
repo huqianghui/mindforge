@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="dn" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,0 L5,10 z" fill="#7c6f5a"/>
+    </marker>
+    <style>
+      .h{fill:#2a2118;font-size:22px;font-weight:600}
+      .sub{fill:#6b5e48;font-size:15px}
+      .card{fill:#ffffff;stroke:#e7dccb;stroke-width:1.5}
+      .dom{fill:#ffffff;font-size:19px;font-weight:600}
+      .k{font-size:12px;font-weight:600;letter-spacing:1px}
+      .v{fill:#2a2118;font-size:14px}
+      .blind{fill:#fff1f0;stroke:#fecaca;stroke-width:1}
+      .bk{fill:#b91c1c;font-size:12px;font-weight:600;letter-spacing:1px}
+      .bv{fill:#7f1d1d;font-size:14px}
+      .band{fill:#fdf3e3;stroke:#e3c79a;stroke-width:1.5}
+      .bt{fill:#2a2118;font-size:17px;font-weight:600}
+      .bs{fill:#6b5e48;font-size:14px}
+      .con{stroke:#c9b99c;stroke-width:1.6;fill:none;marker-end:url(#dn)}
+    </style>
+  </defs>
+  <rect width="1240" height="640" fill="#fffaf3"/>
+  <text x="620" y="44" text-anchor="middle" class="h">四个领域、一套训练假说</text>
+  <text x="620" y="72" text-anchor="middle" class="sub">人看是四个互不相干的行业，训练者看是同一件事：都有一个确定、可量化、能自动跑的验证环境</text>
+
+  <!-- 卡片 1：CG 建模 -->
+  <g transform="translate(40,100)">
+    <rect width="275" height="380" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 261,0 Q 275,0 275,14 L 275,58 L 0,58 Z" fill="#0e7490"/>
+    <path d="M 24,22 L 40,14 L 56,22 L 56,40 L 40,48 L 24,40 Z M 24,22 L 40,30 L 56,22 M 40,30 L 40,48" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <text x="72" y="36" class="dom">CG 建模</text>
+    <text x="20" y="92" class="k" fill="#0e7490">验证环境</text>
+    <text x="20" y="116" class="v">Blender / Three.js 渲染后</text>
+    <text x="20" y="138" class="v">与参考图比对视觉特征</text>
+    <text x="20" y="180" class="k" fill="#0e7490">奖励信号</text>
+    <text x="20" y="204" class="v">视觉特征一致性</text>
+    <text x="20" y="226" class="v">（DINO 特征、相对深度）</text>
+    <rect x="12" y="258" width="251" height="108" rx="10" class="blind"/>
+    <text x="24" y="284" class="bk">验证器覆盖不到</text>
+    <text x="24" y="310" class="bv">没有参考图时，</text>
+    <text x="24" y="332" class="bv">「好不好看」没有定义</text>
+    <text x="24" y="354" class="bv">→ 复刻强，从零设计弱</text>
+  </g>
+
+  <!-- 卡片 2：PCB 设计 -->
+  <g transform="translate(335,100)">
+    <rect width="275" height="380" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 261,0 Q 275,0 275,14 L 275,58 L 0,58 Z" fill="#15803d"/>
+    <rect x="26" y="16" width="30" height="26" rx="3" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 20,22 L 26,22 M 20,30 L 26,30 M 20,38 L 26,38 M 56,22 L 62,22 M 56,30 L 62,30 M 56,38 L 62,38" stroke="#ffffff" stroke-width="1.8"/>
+    <text x="72" y="36" class="dom">PCB 设计</text>
+    <text x="20" y="92" class="k" fill="#15803d">验证环境</text>
+    <text x="20" y="116" class="v">设计规则检查（DRC / ERC）</text>
+    <text x="20" y="138" class="v">电路仿真</text>
+    <text x="20" y="180" class="k" fill="#15803d">奖励信号</text>
+    <text x="20" y="204" class="v">规则通过率、电气指标</text>
+    <rect x="12" y="258" width="251" height="108" rx="10" class="blind"/>
+    <text x="24" y="284" class="bk">验证器覆盖不到</text>
+    <text x="24" y="310" class="bv">规则只管「合法」，</text>
+    <text x="24" y="332" class="bv">不管可制造性和成本</text>
+    <text x="24" y="354" class="bv">→ 能过检查，未必能量产</text>
+  </g>
+
+  <!-- 卡片 3：编程 -->
+  <g transform="translate(630,100)">
+    <rect width="275" height="380" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 261,0 Q 275,0 275,14 L 275,58 L 0,58 Z" fill="#6d28d9"/>
+    <text x="22" y="38" fill="#ffffff" font-size="20" font-weight="700" font-family="Menlo, Consolas, monospace">&lt;/&gt;</text>
+    <text x="72" y="36" class="dom">编程</text>
+    <text x="20" y="92" class="k" fill="#6d28d9">验证环境</text>
+    <text x="20" y="116" class="v">编译、单元测试、运行</text>
+    <text x="20" y="180" class="k" fill="#6d28d9">奖励信号</text>
+    <text x="20" y="204" class="v">测试通过率</text>
+    <rect x="12" y="258" width="251" height="108" rx="10" class="blind"/>
+    <text x="24" y="284" class="bk">验证器覆盖不到</text>
+    <text x="24" y="310" class="bv">测试没覆盖的行为</text>
+    <text x="24" y="332" class="bv">→ 测试覆盖决定能力上限，</text>
+    <text x="24" y="354" class="bv">模型会学会「只让测试过」</text>
+  </g>
+
+  <!-- 卡片 4：机器人 -->
+  <g transform="translate(925,100)">
+    <rect width="275" height="380" rx="14" class="card"/>
+    <path d="M 0,14 Q 0,0 14,0 L 261,0 Q 275,0 275,14 L 275,58 L 0,58 Z" fill="#c2410c"/>
+    <path d="M 24,46 L 36,46 L 36,30 L 50,18 L 60,26 M 50,18 m -5,0 a 5,5 0 1 0 10,0 a 5,5 0 1 0 -10,0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="72" y="36" class="dom">机器人</text>
+    <text x="20" y="92" class="k" fill="#c2410c">验证环境</text>
+    <text x="20" y="116" class="v">物理仿真器</text>
+    <text x="20" y="180" class="k" fill="#c2410c">奖励信号</text>
+    <text x="20" y="204" class="v">任务完成度、物理指标</text>
+    <rect x="12" y="258" width="251" height="108" rx="10" class="blind"/>
+    <text x="24" y="284" class="bk">验证器覆盖不到</text>
+    <text x="24" y="310" class="bv">仿真与真机的差距</text>
+    <text x="24" y="332" class="bv">→ 仿真里学会的，</text>
+    <text x="24" y="354" class="bv">真机上要重新验证</text>
+  </g>
+
+  <!-- 连接线 -->
+  <path d="M 177,482 L 177,512" class="con"/>
+  <path d="M 472,482 L 472,512" class="con"/>
+  <path d="M 767,482 L 767,512" class="con"/>
+  <path d="M 1062,482 L 1062,512" class="con"/>
+
+  <!-- 底部结论带 -->
+  <rect x="40" y="520" width="1160" height="88" rx="14" class="band"/>
+  <text x="620" y="556" text-anchor="middle" class="bt">验证器能量化什么，模型就在什么上变强；量化不了的，后训练帮不上忙</text>
+  <text x="620" y="586" text-anchor="middle" class="bs">GPT-6.3 Astra 恰好在这四处进步最大，不是巧合——每张卡片最下面那一格，就是它今天还做不好的地方</text>
+</svg>

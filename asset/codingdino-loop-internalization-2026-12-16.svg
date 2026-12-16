@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="PingFang SC, Hiragino Sans GB, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b3b3b"/>
+    </marker>
+    <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .box{fill:#fffdf7;stroke:#3b3b3b;stroke-width:2.2;filter:url(#wob)}
+      .region{fill:none;stroke:#a89a80;stroke-width:1.8;stroke-dasharray:9 7}
+      .h{fill:#262626;font-size:22px;font-weight:600}
+      .rl{fill:#6b5e48;font-size:16px;font-weight:600}
+      .t{fill:#262626;font-size:16px;font-weight:600}
+      .s{fill:#555;font-size:13px}
+      .lab{fill:#444;font-size:13px}
+      .arr{fill:none;stroke:#3b3b3b;stroke-width:2;marker-end:url(#ah)}
+      .flow{stroke-dasharray:7 6;animation:dash 1.1s linear infinite}
+      .teal{stroke:#0f766e;marker-end:url(#aht)}
+      .note{fill:#6b5e48;font-size:15px;font-weight:600}
+      @keyframes dash{to{stroke-dashoffset:-26}}
+      @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+      .pulse{animation:breathe 2.4s ease-in-out infinite}
+    </style>
+  </defs>
+  <rect width="1240" height="700" fill="#faf6ee"/>
+  <text x="620" y="42" text-anchor="middle" class="h">CodingDINO：训练时在循环里学，推理时循环可以少转</text>
+
+  <!-- 训练区 -->
+  <rect x="30" y="70" width="760" height="590" rx="18" class="region"/>
+  <text x="50" y="100" class="rl">训练时：多轮 agentic RL（GRPO，每个 prompt 8 条 rollout）</text>
+
+  <!-- 目标图 -->
+  <rect x="70" y="118" width="230" height="56" rx="10" class="box"/>
+  <text x="185" y="152" text-anchor="middle" class="t">目标图 / 视频（监督信号）</text>
+  <path d="M 185,174 L 185,228" class="arr"/>
+  <path d="M 300,146 L 780,146 L 780,525 L 752,525" fill="none" stroke="#3b3b3b" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#ah)"/>
+  <text x="540" y="138" text-anchor="middle" class="lab">比对基准：不需要标准答案代码</text>
+
+  <!-- ① 模型写程序 -->
+  <rect x="70" y="230" width="230" height="86" rx="12" class="box"/>
+  <text x="185" y="265" text-anchor="middle" class="t">① 模型写程序</text>
+  <text x="185" y="293" text-anchor="middle" class="s">SVG / HTML / Three.js / Blender</text>
+
+  <!-- ② Harness -->
+  <rect x="500" y="230" width="250" height="86" rx="12" class="box"/>
+  <text x="625" y="265" text-anchor="middle" class="t">② Harness 执行并渲染</text>
+  <text x="625" y="293" text-anchor="middle" class="s">返回渲染图 + 执行诊断</text>
+
+  <!-- ③ 比对 -->
+  <rect x="500" y="470" width="250" height="110" rx="12" class="box"/>
+  <text x="625" y="503" text-anchor="middle" class="t">③ 与目标图比对</text>
+  <text x="625" y="531" text-anchor="middle" class="s">DINOv2-L + DINOv3-L 特征相似度</text>
+  <text x="625" y="555" text-anchor="middle" class="s">Three.js / Blender 再加相对深度</text>
+
+  <!-- ④ 奖励 -->
+  <rect x="70" y="470" width="230" height="110" rx="12" class="box"/>
+  <text x="185" y="503" text-anchor="middle" class="t">④ 奖励</text>
+  <text x="185" y="531" text-anchor="middle" class="s">失败或未提交渲染 = 0</text>
+  <text x="185" y="555" text-anchor="middle" class="s">成功 = 相似度均值（0 ~ 1）</text>
+
+  <!-- 主循环箭头 -->
+  <path d="M 300,273 L 498,273" class="arr flow"/>
+  <text x="400" y="263" text-anchor="middle" class="lab">程序</text>
+  <path d="M 625,316 L 625,468" class="arr flow"/>
+  <text x="640" y="398" class="lab">渲染图</text>
+  <path d="M 500,525 L 302,525" class="arr flow"/>
+  <text x="400" y="515" text-anchor="middle" class="lab">分数</text>
+  <path d="M 185,470 L 185,318" class="arr flow teal"/>
+  <text x="172" y="388" text-anchor="end" class="lab" fill="#0f766e" font-weight="600">⑤ GRPO</text>
+  <text x="172" y="406" text-anchor="end" class="lab" fill="#0f766e" font-weight="600">更新权重</text>
+
+  <!-- 内层修改循环 -->
+  <path d="M 560,316 C 520,400 290,400 262,318" class="arr" stroke-dasharray="3 4"/>
+  <text x="410" y="412" text-anchor="middle" class="lab">看渲染图、改代码、再渲染（最多 6 次）</text>
+
+  <text x="410" y="632" text-anchor="middle" class="note">循环里学到的东西存进权重 → 推理时循环可以少转，甚至不转</text>
+
+  <!-- 推理区 -->
+  <rect x="820" y="70" width="390" height="590" rx="18" class="region"/>
+  <text x="840" y="100" class="rl">推理时：同一份权重</text>
+
+  <rect x="905" y="140" width="220" height="70" rx="12" class="box"/>
+  <text x="1015" y="170" text-anchor="middle" class="t">训练后的权重</text>
+  <text x="1015" y="195" text-anchor="middle" class="s">多轮与单次共用</text>
+
+  <path d="M 960,210 L 960,258" class="arr"/>
+  <path d="M 1070,210 L 1070,232 L 1196,232 L 1196,424 L 1015,424 L 1015,436" class="arr"/>
+
+  <!-- 多轮 -->
+  <rect x="850" y="260" width="330" height="70" rx="12" class="box"/>
+  <text x="1015" y="288" text-anchor="middle" class="t">CodingDINO（多轮）</text>
+  <text x="1015" y="314" text-anchor="middle" class="s">推理时看渲染图再改，harness 仍要在线跑</text>
+  <rect x="850" y="346" width="330" height="18" rx="9" fill="#0f766e"/>
+  <text x="850" y="386" class="lab">质量基准 100%，token 成本比老师低 5 ~ 7 倍</text>
+
+  <!-- 单次 -->
+  <rect x="850" y="438" width="330" height="70" rx="12" class="box"/>
+  <text x="1015" y="466" text-anchor="middle" class="t">CodingDINO-Single（单次）</text>
+  <text x="1015" y="492" text-anchor="middle" class="s">不看渲染，一次写出首稿，循环不转</text>
+  <rect x="850" y="524" width="330" height="18" rx="9" fill="#e5ddd0"/>
+  <rect x="850" y="524" width="282" height="18" rx="9" fill="#d97706" class="pulse"/>
+  <text x="850" y="564" class="lab" fill="#b45309" font-weight="600">平均保留 85.4%</text>
+  <text x="850" y="584" class="lab">首稿在 12 项主指标中 10 项超过老师</text>
+
+  <text x="850" y="622" class="lab">仍需多轮的地方：元素会动、轮廓要精确对齐</text>
+  <text x="850" y="642" class="lab">动画速度 0.241 → 0.371，边缘 F1 0.341 → 0.510</text>
+</svg>
