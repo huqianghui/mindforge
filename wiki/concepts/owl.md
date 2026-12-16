@@ -1,7 +1,7 @@
 ---
 title: "OWL"
 created: "2026-12-15"
-updated: "2026-12-15"
+updated: "2026-12-16"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[enterprise-ontology]]"
   - "[[oa-rag]]"
   - "[[ontology-learning]]"
+  - "[[apache-ossie]]"
 ---
 
 # OWL（Web 本体语言）
@@ -103,13 +104,50 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 
 > 不同 profile 的取舍不一样：QL 为了能改写成 SQL 砍掉传递关系，EL 保留存在限制和合取、推理是多项式时间，适合几十万概念的术语体系。选推理机时要先看本体实际用了哪些构造。
 
+### Claim: `owl:hasKey` 会产生身份推理，和数据库 `UNIQUE` 拒绝写入不同——两个不同的 IRI 只要键值相同，推理机就认为它们是同一个对象；键相同、单值属性取值不同时才不一致。HermiT 四种情况：原样一致；加一条键同金额同的重复分摊仍一致（两个名字被认作同一个分摊）；键同金额一个 80 一个 81 不一致（合并后的对象有两个不同的单值金额）；加一笔没写订单的支付仍一致
+
+- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
+- **首次出现**：2026-12-15
+- **最近更新**：2026-12-16
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：实测经验（作者用 HermiT 跑四种情况）+ 规范
+- **复核**：2026-12-16 核对——依据：W3C OWL 2 Structural Specification §9.5 Keys https://www.w3.org/TR/owl2-syntax/#Keys ："no two distinct (named) instances of CE can coincide on the values of all object property expressions OPE_i and all data property expressions DPE_j"；键公理只对本体里显式命名的个体生效，这是它与 `InverseFunctionalObjectProperty` 的主要差别
+
+> 例子：`:PaymentAllocation` 声明 `owl:hasKey ( :allocationPayment :allocationInvoice )`，`:allocationAmount` 是 `owl:FunctionalProperty`。`hasKey` 的作用是"认同"而不是"拒绝"：想在写入时阻止重复，仍要靠数据库的 `UNIQUE`；想在 RDF 图上发现同键记录，SHACL 的 `sh:maxCount` 一类校验才是报错的那一边。两套机制各有用途，不能互相替代。
+
+### Claim: 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验
+
+- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
+- **首次出现**：2026-12-15
+- **最近更新**：2026-12-16
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：实测经验（HermiT 第四种情况）+ 理论（长效）
+
+> 这是本页第一条"默认开放世界"的工程后果：OA-RAG 那边是 ASK 返回 Not Entailed 不等于假，这边是缺链接不等于不一致。最容易误会的正是这一条——"本体里写了必须有"和"数据里确实有"要分开看。[[fabric-iq]] 的做法是把"每笔支付必须关联一笔订单"写成自然语言规则、平台不执行，缺失外键也要由数据处理或校验流程来查，殊途同归。
+
+### Claim: OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）
+
+- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
+- **首次出现**：2026-12-15
+- **最近更新**：2026-12-16
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：规范（W3C 多元关系模式）+ 实例
+
+> 中间类的写法：`:P10-I01 a :PaymentAllocation ; :allocationPayment :P10 ; :allocationInvoice :I01 ; :allocationAmount 80.00`，`rdfs:subClassOf` 两条 `someValuesFrom` 限制要求分摊必须指向一笔支付和一张发票。对照 [[apache-ossie]]：Ossie 的关系可以直接是多元的，前 n−1 个角色决定第 n 个；对照 [[fabric-iq]]：新版本体里要在关系上保留金额，就把分摊表做成实体而不是 junction table。三家为什么写法不同见 [[enterprise-ontology]]。
+
 ## 冲突与演进
+
+- 2026-12-16：/extract-knowledge 收入 Ontology 系列 04：新增 3 条（`hasKey` 身份推理与 HermiT 四种情况、开放世界下存在性 ≠ 完整性、二元属性与多元关系模式 / OWL 的边界）。新建 [[apache-ossie]] 作对照页。
 
 - 2026-12-15：/extract-knowledge 建页（structural-gaps 第 1 节名词缺口 `owl`，3 篇文章）。从 [[enterprise-ontology]] 移入 3 条（开放世界语义、译名、OWL 2 QL 边界），内容与来源不变，开放世界一条补 OA-RAG 的工程含义；新增 3 条（公理与注释、推论物化成三元组、EL 子集）。"五条执行路线"一条讲的是企业本体落到执行层，仍留在 [[enterprise-ontology]]。
 
 ## 关联概念
 
 - [[enterprise-ontology]] — `part-of` 计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页
+- [[apache-ossie]] — `contrasts` OWL 是逻辑语言、开放世界、键与基数参与推理；Ossie 是交换格式、约束是函数依赖与表达式、由接收方执行；经 LinkML 互转会丢推导规则与映射
 
 （[[oa-rag]] 以 `uses` 指向本页：用 Whelk 物化推论、SPARQL 查询；[[ontology-philosophy]] 以 `grounds` 指向本页。）
 
@@ -120,3 +158,5 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 - [[本体论：从哲学到计算机科学]] — 计算机本体论与 OWL 的位置
 - [[2026-12-14-OA-RAG]] — 公理与注释、描述逻辑 EL、推论物化与 SPARQL、三个本体的表达力
 - [[2026-12-14-周一]] — OA-RAG 论文笔记成文
+- [[Ontology系列04：语义模型、本体、映射和图]] — `hasKey` 身份推理与 HermiT 四种情况、开放世界下缺链接不报错、多元关系模式、OWL 不管口径与来源
+- [[2026-12-15-周二]] — Ontology 系列 04 成文

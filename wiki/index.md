@@ -246,10 +246,12 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### 数据本体论（Ontology）
 
-- [[enterprise-ontology]] — 企业本体论：存储上即外键、意思写在哪的语义层、关系两层维护、五条执行路线、语义模型 vs 本体、三层企业本体（语义 / 映射 / 本体层）；Palantir Ontology
+- [[enterprise-ontology]] — 企业本体论：存储上即外键、意思写在哪的语义层、关系两层维护、五条执行路线、语义模型 vs 本体、三层企业本体（语义 / 映射 / 本体层）、四层分工与何时需要哪层、同叫约束执行者不同；Palantir Ontology
+- [[semantic-layer]] — 语义层 / 语义模型：回答"怎么算"——粒度、连接、口径；`COUNT(*)` 数行不数订单、扇出把 ¥170 算成 ¥530；微软语境内外所指不同；Ossie 核心规范 / dbt MetricFlow / Power BI 语义模型与语义视图三列对照；OntologyBench 的 S 层
+- [[apache-ossie]] — Apache Ossie：交换语义模型、本体与映射的开放 YAML 格式（前身 OSI）；函数依赖式约束不参与推理；唯一正式版 0.1.1、0.3.0.dev0 不兼容改名、各家版本碎片；转换器方向与损失不对称（OWL 经 LinkML 丢推导规则与映射、SHACL 只出不进）
 - [[owl]] — OWL（Web 本体语言）：模型论与开放世界语义、译名、公理与注释、OWL 2 QL 为可译成 SQL 砍掉传递关系、EL 子集、推论物化成三元组供 SPARQL 查询
 - [[ontology-learning]] — 本体学习：LLMs4OL 六步只测了三步判断题、三年后扩展比从零容易、公理全找回仅 2.1%；OntologyBench 核验本体人人受益、自建本体无显著收益且会负迁移、修复只修见过的题
-- [[fabric-iq]] — Fabric IQ 新版本体：数据不动的虚拟层、agent 按绑定选 KQL / SQL / DAX / GQL、规则只存不执行、无多态查询、按需物化图、Plan / Act
+- [[fabric-iq]] — Fabric IQ 新版本体：数据不动的虚拟层、agent 按绑定选 KQL / SQL / DAX / GQL、规则只存不执行、无多态查询、按需物化图、Plan / Act、键只能单值与一表一绑定、从语义模型生成本体的边界
 - [[ontology-philosophy]] — 本体论哲学根基：从 Parmenides 到 Aristotle
 
 ### 媒体生成（Media Generation）
