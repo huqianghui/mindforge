@@ -109,6 +109,7 @@
 - [Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界](Notes/AI/computer-use/Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
 - [Computer Use 与 Browser Use 系列八：Jev 与 Codex 实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列八：Jev与Codex实践.md)
 - [Computer Use 与 Browser Use 系列九：三条执行路径对比](Notes/AI/computer-use/Computer-Use与Browser-Use系列九：三条执行路径对比.md)
+- [Computer Use 与 Browser Use 系列十：从轮询到流式](Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
 
 ### Notes/AI/agent-lightning
 

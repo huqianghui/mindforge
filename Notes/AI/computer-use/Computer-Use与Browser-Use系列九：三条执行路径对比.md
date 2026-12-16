@@ -159,6 +159,7 @@ Token 消耗包括工具说明、任务与历史上下文、状态观察、模�
 - [Computer Use 与 Browser Use 系列六：Codex CLI 与 App 的分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)
 - [Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
 - [Computer Use 与 Browser Use 系列八：Jev 与 Codex 实践](Computer-Use与Browser-Use系列八：Jev与Codex实践.md)
+- [Computer Use 与 Browser Use 系列十：从轮询到流式](Computer-Use与Browser-Use系列十：从轮询到流式.md)
 - [Chrome Browser Use remote navigation depends on ChatGPT auth and breaks in API-key/custom-provider mode](https://github.com/openai/codex/issues/21710)
 - [Windows 用户的认证与网络处理后续报告](https://github.com/openai/codex/issues/21710#issuecomment-6012021227)
 - [macOS 下 ChatGPT 账号与 Azure OpenAI provider 共存的验证评论](https://github.com/openai/codex/issues/21710#issuecomment-6139534638)
