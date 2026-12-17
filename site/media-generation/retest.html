@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>复测 · 关键帧纠错重拍长镜头</title>
+<style>:root{--bg:#fbfaf7;--ink:#1f1e1b;--sub:#5f5d57;--line:#e4e1d8;--card:#ffffff;--acc:#2a78d6;--warn:#fdf1ea;--warnl:#d9592a}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecebe6;--sub:#a9a79f;--line:#33322e;--card:#1f1f1c;--acc:#5a9cf0;--warn:#2a1d15;--warnl:#e8885c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif SC",serif;line-height:1.35}
+h1{font-size:30px;margin:8px 0 12px}h2{font-size:22px;margin:36px 0 10px;border-top:1px solid var(--line);padding-top:22px}
+h3{font-size:18px;margin:26px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:var(--acc)}.back{font-size:14px;text-decoration:none}
+.lede{font-size:16.5px;color:var(--sub);max-width:900px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:20px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile img{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:contain}
+.tt{font-weight:600;padding:10px 14px 2px}.ts{color:var(--sub);font-size:13.5px;padding:0 14px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card video,.inputs video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+figcaption{padding:10px 14px 14px;font-size:13.5px}.ttl{font-weight:600;font-size:14.5px;margin-bottom:4px}
+.kv{color:var(--sub);word-break:break-word}.kv span{display:inline-block;width:38px;color:var(--ink);font-weight:600}
+.note{margin:8px 0 6px}.dl{font-size:13px}small{color:var(--sub)}
+.sync{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:6px;cursor:pointer}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{font-weight:600}
+.find li{margin:6px 0}.warn{background:var(--warn);border-left:3px solid var(--warnl);padding:10px 16px;border-radius:6px;margin:16px 0}
+.warn ul{margin:6px 0}details{margin:10px 0}pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:8px;font-size:13px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.inputs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.inputs img{width:100%;display:block}.inputs figcaption{font-size:13px;color:var(--sub);padding:6px 10px}
+footer{margin-top:48px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><main><a class="back" href="index.html">← 全部测试</a><h1>复测 · 关键帧纠错重拍长镜头</h1><p class="lede">系列 03 每个配置只抽一条。这一页是 2026 年 12 月的复测：同样五款视频模型、八组最难的长镜头，每组三条——A 是同期原片，R 用和 A 完全相同的请求再抽一次，D 是 GPT‑6.3 Astra 看过 A 的抽帧、定位失败的时刻，GPT Image 2.6 修改从 A 抽出的关键帧，再交回同一个视频模型重拍。三条放在一起，才分得清"纠错带来的"和"运气好抽到的"。</p>
+<h2>先看三栏对照</h2>
+<div class="card" style="max-width:1000px"><video controls playsinline preload="none" poster="assets/posters/retest-dance-turbo-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-comparison.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">125 秒三栏同步对照 · 左 A / 中 R / 右 D · 静音</div><div class="kv">按八组顺序依次播放；要听原生声音，打开下面各组的单条原片。</div><a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-comparison.mp4">下载（约 61 MB）</a></figcaption></div>
+<h2>怎么读这一页</h2><ul class="find">
+<li><b>盲评是机器偏好，不是成功率。</b>每组三轮盲评都由 GPT‑6.3 Astra 完成，循环换序让每条片在三个位置各出现一次。24 次选择里 D 20 次、A 和 R 各 2 次；但这是同一评审模型对同一批片子的重复观察，每个条件只有一条 D，Astra 还参与了诊断。</li>
+<li><b>评分</b>四项为指令遵循、画质、时间一致、运动，1–5 分，依据是每半秒一帧的静帧。音画同步没有评分，声音没有人工听审。</li>
+<li><b>半秒抽帧会漏动作。</b>舞蹈另按每秒约 8 帧复查了 2,172 个时点，H3 Max 和 Kling 原片的高踢都落在盲评抽帧之间。每组下方的"逐帧复核"以复查结果为准。</li>
+<li><b>8 张实际送入视频模型的编辑图，只有 3 张通过了 Astra 的静帧检查。</b>其余 5 张仍有脸部、鞋跟或视线问题，实验照样用它们拍了 D，结果原样保留。</li>
+<li><b>估算费用</b>按 2026 年 11 月的历史公开单价乘实测时长，24 条视频合计约 55.48 美元，不含 Astra 和改图，未核账单。</li>
+</ul><ol><li><a href="#dance-turbo">H3 Max Turbo 灰棚舞蹈 · 15 秒</a></li><li><a href="#dialog-kl">Kling v3 Pro 宇航员对白 · 15 秒</a></li><li><a href="#island-fast">LTX 2.5 Fast 海岛航拍 · 20 秒（无声）</a></li><li><a href="#dance-max">H3 Max 灰棚舞蹈 · 15 秒</a></li><li><a href="#dance-kl">Kling v3 Pro 灰棚舞蹈 · 15 秒</a></li><li><a href="#stage-max">H3 Max 单束顶光舞台 · 15 秒（参考生）</a></li><li><a href="#dance-pro">LTX 2.5 Pro 灰棚舞蹈 · 10 秒</a></li><li><a href="#dance-fast">LTX 2.5 Fast 灰棚舞蹈 · 20 秒</a></li></ol>
+<h2>八组样片</h2><section class="grp" id="dance-turbo"><h3>H3 Max Turbo 灰棚舞蹈 · 15 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>留意 5–8 秒的额发和鬓角，再比较末段的脚步。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-turbo-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 25 秒</div>
+<div class="kv"><span>估算</span>$1.21（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>2 / 3 / 2 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-turbo-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 23 秒</div>
+<div class="kv"><span>估算</span>$1.21（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>2 / 3 / 2 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-turbo-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 37 秒</div>
+<div class="kv"><span>估算</span>$1.21（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 3 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-turbo-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / D。<b>逐帧复核：</b>A 和 R 跳到中段都长出额前垂发和长鬓角，D 的短发从中段保持到收尾，这是外观改善最清楚的一组。D 在 3–6 秒重复开臂屈膝，运动分没有同步领先，响指和持续滑步待核。</p>
+<details><summary>关键帧怎么改的（编辑图作尾帧；实际采用 dance-turbo-v2，静帧核验未通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dance-turbo-edit.jpg" alt="H3 Max Turbo 灰棚舞蹈 · 15 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>首要失败是舞蹈中段至尾帧人物外观漂移，短侧分变为垂额长发及长鬓角，下颌和五官轮廓也发生变化，不能把舞蹈风格转化为舞者外貌。其次是动作完成度缺乏充分证据：1.50至3.50秒可见耸肩姿态，但肩部独立律动不够明确；举手不能证明响指，抬膝不能替代高踢，9.50至11.50秒的朝向变化不足以证明完整快速旋转，交叉步也不足以证明连续滑步。末帧缺少明确的正面稳定踮脚收势。中后段浅蓝衬衫仍可见，但胸针及链条细节受画幅限制，无法确认全程一致。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in the photo keeps his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin unchanged, in the same plain light grey studio. The camera pulls back to reveal his full body, then he performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Full body stays in frame, consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create exactly 15 seconds in one continuous shot. Start with the authorized portrait unchanged, waist-up in the same plain light-grey studio. Smoothly pull back to reveal his entire body and shoes, then maintain full-body framing with floor clearance. Preserve his exact facial features, jawline, short side-parted hair, black suit jacket, light blue shirt, original lapel pin and chain, black trousers, white socks and black shoes throughout every frame, including turns and kicks. Never imitate another person&#x27;s appearance. Perform energetic Michael Jackson-inspired 1980s pop dancing: sharp alternating shoulder isolations, visible finger snaps, quick fully extended high kicks, a fast complete 360-degree spin, continuous sliding footwork and a controlled front-facing toe stand with both heels raised at the finish. Dance rhythmically, confidently and smiling, with natural anatomy, smooth transitions and believable weight shifts. Maintain active movement throughout, not merely correct endpoints. Match the supplied final frame. No additional people, cuts or text. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section><section class="grp" id="dialog-kl"><h3>Kling v3 Pro 宇航员对白 · 15 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>镜头从身后绕到侧面，观察人物说话时损坏的面板还剩多少在画面里；单独打开 D 听第二句。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dialog-kl-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>轮询中断，耗时含空档</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 5 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 1 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dialog-kl-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 422 秒</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 5 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dialog-kl-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 759 秒</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>5 / 5 / 5 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 2 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dialog-kl-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / A。<b>逐帧复核：</b>D 的人物和冒烟的面板在 9–15 秒持续同框，A 绕到更正面、嘴部动作也更明显。三条机器转写都完整命中台词，但 D 第二句（13.33–14.96 秒，连续 40 帧）嘴形几乎不变，口型未通过。</p>
+<details><summary>关键帧怎么改的（A 的开场作首帧、编辑图作尾帧，从文生改为图生；实际采用 dialog-kl-v2，静帧核验未通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dialog-kl-edit.jpg" alt="Kling v3 Pro 宇航员对白 · 15 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>首要失败是绕行后构图与视线关系偏离剧情：镜头继续转向人物正面，受损面板逐渐退出主体构图，结尾缺少明确的停步注视面板关系。后段人物姿态变化较小，但仅凭间隔抽帧不能判定完全静止、准确停步时刻或连续运动质量，也不能判断台词、听感及音画同步。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>A cinematic science fiction scene inside a futuristic spaceship.
+An astronaut walks through a narrow metallic corridor. Red emergency lights flash intermittently. The camera follows behind the astronaut, then smoothly moves around to reveal the astronaut&#x27;s helmet and a damaged control panel.
+The astronaut stops, looks at the panel, and says in a calm but concerned voice: &quot;We have a problem. The reactor is losing power.&quot;
+Include synchronized dialogue, realistic voice performance, subtle spaceship engine ambience, warning alarms, and metallic footsteps.
+Highly realistic cinematic lighting, detailed reflections on the helmet visor, natural body movement, professional science fiction cinematography.
+Maintain consistent character appearance and spatial continuity.
+Use a natural adult mid-low register voice, restrained and concerned, at an ordinary conversational pace. Keep the astronaut&#x27;s mouth visible through a clear visor when speaking.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create a 15-second photorealistic cinematic science-fiction shot, uninterrupted. Match the fixed opening and edited ending. One astronaut only; maintain identity, suit and spatial continuity. 0–5s: follow behind him walking naturally through the narrow metallic spaceship corridor under intermittently flashing red emergency lights. Show continuous strides, arm swing and weight shifts. 5–9s: smoothly arc around him while he advances, revealing his helmet and damaged control panel. He decelerates, stops and looks directly at the panel. 9–15s: maintain a three-quarter view with his visible face right and damaged panel fully framed left. Sustain breathing, subtle head movement and natural speech articulation throughout, never freeze or merely interpolate endpoints. He says exactly: &quot;We have a problem. The reactor is losing power.&quot; Use synchronized realistic human dialogue, natural adult mid-low register, calm, restrained concern, ordinary conversational pace. Keep his mouth visible through the clear visor. Include subtle spaceship engine ambience, warning alarms and metallic footsteps. No added music, subtitles or cuts. Preserve cinematic lighting, detailed visor reflections and professional cinematography.</pre></details></section><section class="grp" id="island-fast"><h3>LTX 2.5 Fast 海岛航拍 · 20 秒（无声）<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>留意第一次看见内陆水面的时刻，跟着瀑布上沿判断相机怎样越过山脊。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-island-fast-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 20.000 秒 · 无音轨</div>
+<div class="kv"><span>耗时</span>端到端 263 秒</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>2 / 4 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-island-fast-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 20.000 秒 · 无音轨</div>
+<div class="kv"><span>耗时</span>端到端 255 秒</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 2 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-island-fast-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1920x1080 · 24 fps · 20.000 秒 · 无音轨</div>
+<div class="kv"><span>耗时</span>端到端 261 秒</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 5 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 1 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-island-fast-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>R / D / R。<b>逐帧复核：</b>D 的瀑口近景和最终圆形湖面最清楚，但它沿用 A 的开场，10.88 秒越瀑之前已能看到后方青绿色水带。R 把内陆水面藏到 14–15 秒，&quot;先遮后露&quot;更好，三轮盲评两次选 R。两条的水路是否连贯都无法确认。</p>
+<details><summary>关键帧怎么改的（A 的开场作首帧、编辑图作尾帧，从文生改为图生；实际采用 island-fast-v1，静帧核验通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-island-fast-edit.jpg" alt="LTX 2.5 Fast 海岛航拍 · 20 秒（无声） 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>首要失败是隐藏与揭示的时序不成立：开场已有内陆水域可见，越过瀑沿之前便提前展示，结尾又深入狭窄水道，削弱了完整隐秘泻湖首次展开的视觉高潮。固定开场不能消除已有水域，应将其保留为瀑布上游的局部水面，让真正的泻湖藏在稳定的林冠与岩脊之后。抽帧显示明显推进，但不足以确认真实降高幅度、逐帧地形稳定性或是否存在局部融化，不能直接判定这些问题已经发生。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>A breathtaking cinematic aerial shot of a tropical island surrounded by crystal-clear turquoise water.
+The camera begins high above the ocean, slowly descends toward a dramatic green cliff with a large waterfall. It then performs a smooth forward dolly movement, flying past the waterfall and revealing a hidden lagoon surrounded by dense tropical forest.
+The waterfall flows continuously, ocean waves move naturally, palm trees sway gently in the wind, and sunlight creates realistic reflections on the water.
+One continuous camera movement, realistic drone cinematography, natural motion, high environmental detail, consistent geography and lighting throughout the entire shot.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create exactly 20 seconds of realistic cinematic drone footage in one uninterrupted shot. Match the separately fixed opening frame exactly. 0–8s: begin high above crystal-clear turquoise ocean, slowly descend and advance toward the dramatic green cliff and large waterfall. Keep the initially visible upstream water distinct from the hidden lagoon, which remains occluded by fixed forested terrain. 8–13s: smoothly dolly forward, passing directly over the flowing waterfall crest with convincing foreground parallax. 13–20s: continue forward beyond the crest, progressively revealing the previously invisible broad lagoon surrounded by dense tropical forest. Reach the edited endpoint composition while still moving gently. Maintain continuous physical camera travel throughout, not merely correct endpoints. Lock geography, shoreline, rock formations, vegetation positions and sunlight direction. No morphing, dissolves, cuts, digital zooms or frozen holds. Waterfall flows continuously, ocean waves move naturally, palms sway gently and sunlight reflects realistically across moving water. Maintain high environmental detail. No people or added characters. Preserve all original music and audio conditions unchanged.</pre></details></section><section class="grp" id="dance-max"><h3>H3 Max 灰棚舞蹈 · 15 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>先看双鞋何时入画。A 在 8.25 秒、D 在 7.50 秒各有一次短促的踢腿。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-max-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 24 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-max-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 22 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-max-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1080x1080 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 41 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 3 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-max-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / D。<b>逐帧复核：</b>D 约 2.25 秒双鞋已清楚入画，留给全身表演的时间更长。A 在 8.25 秒踢到肩以上，幅度超过 D 在 7.50 秒的伸腿——这一下正好落在半秒抽帧之间，盲评没看到。</p>
+<details><summary>关键帧怎么改的（编辑图作尾帧；实际采用 dance-max-v2，静帧核验通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dance-max-edit.jpg" alt="H3 Max 灰棚舞蹈 · 15 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>优先修正高踢缺乏明确伸腿峰值、尾帧踮脚不清及拉远过迟的问题。其次控制运动中的脸部轮廓和表情漂移，避免下颌变宽、嘴角紧抿。9.00秒及13.00秒可见侧身，但不足以证明完成快速整圈；滑步、响指及独立肩部动作的完整过程也缺乏充分证据。动态远景中胸针细节不清，不能断言消失。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in the photo keeps his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin unchanged, in the same plain light grey studio. The camera pulls back to reveal his full body, then he performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Full body stays in frame, consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create a continuous 15-second video. Preserve the authorized portrait exactly as the opening frame, half-body in the same plain light grey studio. Smoothly pull back during the first three seconds to reveal his entire body, including both shoes. Maintain full-body framing with floor clearance thereafter. He performs an energetic Michael Jackson-inspired 1980s pop dance: sharp alternating shoulder isolations, distinct finger snaps with visible finger contact and release, quick high kicks with clearly extended legs, a fast complete 360-degree spin, sliding footwork and a balanced toe stand. Connect every move through rhythmic, confident, smiling motion. Finish facing forward, hands on hips, both heels visibly lifted, matching the supplied final frame. Maintain his exact face, contours, hairstyle, black suit jacket, light blue shirt, lapel pin, trousers and shoes throughout every movement. Preserve natural anatomy, smooth transitions and consistent identity through kicks and turns. No freezing, cuts, extra people or captions. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section><section class="grp" id="dance-kl"><h3>Kling v3 Pro 灰棚舞蹈 · 15 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>比较 D 的 4.50 和 5.50 秒踢腿、A 的 8.75 秒高度，以及 12 秒附近的重心变化。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-kl-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1440x1440 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>轮询中断，耗时含空档</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 3 / 3 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-kl-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1440x1440 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 468 秒</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 3 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-kl-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1440x1440 · 24 fps · 15.047 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 579 秒</div>
+<div class="kv"><span>估算</span>$2.78（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 3 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-kl-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / D。<b>逐帧复核：</b>A 在 11.5–12.75 秒下蹲撑地，D 有更多连续换步和转身。D 两次伸腿在 4.50、5.50 秒，早于指定的 6–9 秒，幅度也低于 A 在 8.75 秒脚尖过头顶的高踢。</p>
+<details><summary>关键帧怎么改的（编辑图作尾帧；实际采用 dance-kl-v2，静帧核验未通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dance-kl-edit.jpg" alt="Kling v3 Pro 灰棚舞蹈 · 15 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>优先修复结尾缺少明确踮脚、舞段中途面部特征不稳定及动作辨识度不足。局部图中8.17秒至10.92秒的脸型、眉眼和发际轮廓受表情及运动模糊影响，不能据此断定换脸；浅蓝衬衫仍可见，胸针在快速动作中无法持续核实。肩部独立律动、响指、完整快转和连续滑步均缺乏充分抽帧证据。11.50至13.50秒的大幅下蹲占用较多舞段，应优先让位于指定动作。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in the photo keeps his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin unchanged, in the same plain light grey studio. The camera pulls back to reveal his full body, then he performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Full body stays in frame, consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create exactly 15 seconds in one continuous shot. Begin with the authorized original half-body portrait unchanged. Smoothly pull back in the same plain light grey studio to reveal his entire body and shoes by 3 seconds. Keep full-body framing with generous movement margins thereafter. Preserve his exact face, facial contours, hairstyle, black suit jacket, light blue shirt, left lapel chain pin, dark trousers and black shoes throughout every frame, including turns and kicks. Perform an energetic, rhythmic, confident, smiling Michael Jackson-inspired 1980s pop dance: 3–6s sharp alternating shoulder isolations and clearly articulated finger snaps; 6–9s quick, fully extended high kicks; 9–11s a fast complete 360-degree spin; 11–14s continuous gliding footwork with visible weight transfers; 14–15s rise into a stable front-facing toe stand with visibly raised heels, matching the target final frame. Maintain smooth motion, natural anatomy and active transitions, never static endpoint interpolation. No additional people, cuts or text. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section><section class="grp" id="stage-max"><h3>H3 Max 单束顶光舞台 · 15 秒（参考生）<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>比较高踢次数、转身与横扫时的画面边缘。D 使用了第二张全身参考图。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-stage-max-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1080x1920 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 47 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-stage-max-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1080x1920 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 39 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-stage-max-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1080x1920 · 24 fps · 15.083 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 39 秒</div>
+<div class="kv"><span>估算</span>$2.41（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 3 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-stage-max-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / D。<b>逐帧复核：</b>D 在 2.75–2.875 和 4.375 秒两次踢至头部附近，但 A 和 R 也有高踢。D 更符合单束顶光要求，展臂出框与踮脚仍有不足。</p>
+<details><summary>关键帧怎么改的（编辑图作第二张主体参考；实际采用 stage-max-v1，静帧核验通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-stage-max-edit.jpg" alt="H3 Max 单束顶光舞台 · 15 秒（参考生） 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>首要修正动态过程中的脸型、眉眼、笑容和发型一致性，避免高踢及旋转后面部轮廓漂移。浅蓝衬衫在部分曝光下接近白色，原照左驳领的银色胸针及垂链在多数远景中难以辨清，不能据此断言消失。其次加强动作辨识度：肩部独立律动、响指闭合释放、连续滑步和踮脚均缺少充分的连续画面证据；已有高踢不能替代其他动作，背身抽帧也不能证明完成整圈。顶部边缘亮灯还削弱了单束顶光的视觉纯度。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in Image 1, keeping his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin, dances on a dark stage under a single spotlight, full body in frame from head to shoes. He performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create exactly 15 seconds of continuous live-action dance. Image 1 is the authoritative original portrait; Image 2 is the corrected full-body stage reference. Preserve his exact face, hairstyle, black suit jacket, light blue shirt, silver lapel pin and chain, trousers and shoes throughout every frame, including kicks, profile views, rotation and recovery. Keep the same fixed frontal camera, dark stage and single overhead spotlight. Frame his entire body from head to shoes from the first frame onward, with movement clearance. He immediately performs energetic Michael Jackson-inspired 1980s pop choreography: sharp independent shoulder isolations, visible finger snaps with contact and release, quick fully extended high kicks, a fast continuous 360-degree spin, smooth sliding footwork and a distinct toe stand with raised heels. Connect every move through rhythmic weight shifts and natural transitions. Maintain confident smiling expression, natural anatomy and smooth motion. No freezing, identity drift, cuts, zooms, extra people or text. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section><section class="grp" id="dance-pro"><h3>LTX 2.5 Pro 灰棚舞蹈 · 10 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>观察前踢时支撑脚是否入画，再看 6 秒左右转身时的面部细节。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-pro-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 10.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 182 秒</div>
+<div class="kv"><span>估算</span>$1.70（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 3 / 2 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-pro-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 10.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 178 秒</div>
+<div class="kv"><span>估算</span>$1.70（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>2 / 3 / 3 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-pro-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 10.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 184 秒</div>
+<div class="kv"><span>估算</span>$1.70（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>4 / 4 / 4 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 3 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-pro-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / D。<b>逐帧复核：</b>D 的前踢和转身更完整，5.5–7.5 秒依次见正面、侧面、背面、另一侧和回正。首踢时支撑脚出框，末尾双脚抬跟只清楚看到约 0.2 秒。</p>
+<details><summary>关键帧怎么改的（编辑图作尾帧；实际采用 dance-pro-v2，静帧核验未通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dance-pro-edit.jpg" alt="LTX 2.5 Pro 灰棚舞蹈 · 10 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>优先修复舞蹈中段的面部变形及前额发型漂移，确保转身、踢腿前后脸型和五官连续。其次补足清晰可辨的高踢、响指、肩部独立律动、完整快速旋转、滑步及踮脚收势。现有抽帧不足以证实完整旋转、连续滑步或响指，也不足以断定胸针消失；浅蓝衬衫在部分远景中偏白，需加强外观一致性。拉远完成前不应提前进入正式舞蹈。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in the photo keeps his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin unchanged, in the same plain light grey studio. The camera pulls back to reveal his full body, then he performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Full body stays in frame, consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Create exactly 10 seconds in one continuous shot. Start with the authorized original half-body portrait unchanged. Smoothly pull back by 2 seconds to reveal his entire body and both shoes in the same plain light-grey studio. Maintain full-body framing with generous shoe clearance thereafter. Perform an energetic Michael Jackson-inspired 1980s pop dance: 2–4 seconds, sharp alternating shoulder isolations and clearly articulated finger snaps; 4–6 seconds, quick high kicks with visibly extended legs; 6–7.5 seconds, a fast continuous 360-degree spin showing front, side, back and front; 7.5–9 seconds, flowing sliding footwork; 9–10 seconds, rise into a balanced front-facing toe stand, heels raised, smiling confidently. Keep rhythmic movement and smooth transitions throughout, never freezing between endpoints. Preserve his exact original face, hairstyle, black suit jacket, light blue shirt, chained lapel pin, trousers and shoes in every frame, including turns and kicks. Maintain natural anatomy and consistent lighting. No extra people or cuts. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section><section class="grp" id="dance-fast"><h3>LTX 2.5 Fast 灰棚舞蹈 · 20 秒<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<p><b>看哪里：</b>注意拉远占用的时间，再看 14–17 秒的转向和最后两秒的脚步。</p><div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-fast-A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">A · 同期原片</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 20.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>轮询中断，耗时含空档</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 3 / 3 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 1 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-fast-R.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-R.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">R · 原请求重抽</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 20.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 279 秒</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>2 / 3 / 3 / 2 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 0 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-R.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/retest-dance-fast-D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">D · 诊断修帧后重拍</div>
+<div class="kv"><span>实际</span>1920x1080 · 25 fps · 20.000 秒 · 有音轨</div>
+<div class="kv"><span>耗时</span>端到端 284 秒</div>
+<div class="kv"><span>估算</span>$2.60（历史单价 × 实测秒数）</div>
+<div class="kv"><span>评分</span>3 / 4 / 3 / 4 <small>指令 / 画质 / 时间 / 运动，三轮机器评分中间值</small></div>
+<div class="kv"><span>盲评</span>三轮中被选 2 次</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17/retest-dance-fast-D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>三轮盲评：</b>D / D / A。<b>逐帧复核：</b>D 在 14–17 秒附近有更明确的背转。要求 3.5 秒前拉至全身，D 实际约 6 秒才见双鞋，A 在约 3 秒已拉远。</p>
+<details><summary>关键帧怎么改的（编辑图作尾帧；实际采用 dance-fast-v2，静帧核验未通过）</summary>
+<div class="inputs" style="grid-template-columns:1fr"><figure><img loading="lazy" src="assets/inputs/retest-dance-fast-edit.jpg" alt="LTX 2.5 Fast 灰棚舞蹈 · 20 秒 实帧与编辑图"><figcaption>左起：A 中抽出的实帧、GPT Image 2.6 编辑版（AI 编辑图）。本地拼接。</figcaption></figure></div>
+<p><b>Astra 初诊：</b>首修动作兑现和结尾：多处以交叉踏步、抬膝及低幅伸腿为主，高踢、独立肩部律动、响指、完整快速转圈及连续滑步均缺乏充分可见证据，末帧未形成稳定踮脚。其次修复舞中额前发束变化及面部轮廓的一致性；低头、转侧和模糊会影响判断，不能据此认定换脸。浅蓝衬衫仍可见，但胸针在远景及转身时细节不足，不能断言丢失。拉远后灰棚边缘明显变暗，末段左缘出现黑色线状物，应恢复干净浅灰棚景。</p></details>
+<details><summary>A / R 的请求原文</summary><pre>The man in the photo keeps his exact face, hairstyle, black suit jacket, light blue shirt and lapel pin unchanged, in the same plain light grey studio. The camera pulls back to reveal his full body, then he performs an energetic Michael Jackson-inspired 1980s pop dance: sharp shoulder isolations, finger snaps, quick high kicks, a fast spin, sliding footwork and a toe stand, rhythmic, confident and smiling. Full body stays in frame, consistent identity, natural anatomy and smooth motion. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details>
+<details><summary>D 的请求原文</summary><pre>Generate exactly 20 seconds, one continuous shot. Preserve the authorized original portrait unchanged as frame one. Keep the man&#x27;s exact face, facial contours, swept hairstyle, black suit jacket, light blue shirt and chained lapel pin throughout, including kicks and turns. Retain his trousers, belt and brown shoes. Same plain light grey studio, no additional people. 0–3.5s: smoothly pull back from the original waist-up composition to full body. Thereafter keep head and both shoes completely framed. Perform an energetic Michael Jackson-inspired 1980s pop dance, rhythmic, confident and smiling. 3.5–7s: sharp alternating shoulder isolations and clearly articulated finger snaps. 7–11s: quick, fully extended high kicks with controlled landings. 11–15s: continuous gliding footwork. 15–18s: fast complete 360-degree spin through visible profiles and back. 18–20s: glide into a stable front-facing toe stand, both heels raised. Maintain active transitions, natural anatomy, smooth motion and consistent appearance every frame; no freezing or endpoint-only matching. Audio: upbeat 1980s funk-rock drum and bass groove, no vocals.</pre></details></section>
+<footer>原片存放在 <a href="https://github.com/huqianghui/mindforge/releases/tag/media-generation-2026-12-17">GitHub Release</a>，全部为 AI 生成视频；真人舞蹈片的首帧或参考图来自作者本人照片。评分和盲评都是机器对静帧的判断，每个条件一条，不是排名；音画同步与人工可用性未评。文章见 <a href="https://github.com/huqianghui/mindforge/blob/main/Notes/Media-Generation/Media-Generation%E7%B3%BB%E5%88%9705%EF%BC%9A%E7%94%A8%E5%85%B3%E9%94%AE%E5%B8%A7%E7%BA%A0%E9%94%99%E9%87%8D%E6%8B%8D%E9%95%BF%E9%95%9C%E5%A4%B4.md">Media Generation 系列 05</a>。</footer>
+</main><script>function syncPlay(b){const v=[...b.closest('section').querySelectorAll('video')];
+v.forEach(x=>{x.preload='auto';x.currentTime=0});Promise.all(v.map(x=>x.play().catch(()=>{})));}</script></body></html>
