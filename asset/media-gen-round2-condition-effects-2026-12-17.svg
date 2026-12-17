@@ -1,0 +1,116 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='1110' viewBox='0 0 1200 1110' font-family='PingFang SC, Hiragino Sans GB, sans-serif'>
+<rect width='1200' height='1110' fill='#fbfaf7'/>
+<text x='40' y='46' font-size='20' fill='#1f1e1b' text-anchor='start' font-weight='600'>四种做法的机器视觉评分（八个场景等权，每种做法每场景 3 次生成）</text>
+<text x='40' y='72' font-size='14' fill='#5f5d57' text-anchor='start' font-weight='400'>每条视频四次换序评分取中位数，1–5 分。只看抽帧，不含声音和口型。</text>
+<circle cx='48' cy='102' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<text x='64' y='107' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>原文原图</text>
+<circle cx='188' cy='102' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<text x='204' y='107' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>只改文字</text>
+<rect x='321' y='95' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<text x='344' y='107' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>只改画面</text>
+<path d='M468,92 L478,102 L468,112 L458,102 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='484' y='107' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>两者都改</text>
+<line x1='285.00000000000006' y1='136' x2='285.00000000000006' y2='448' stroke='#e4e1d8' stroke-width='1'/>
+<text x='285.00000000000006' y='470' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>3.0</text>
+<line x1='560.0' y1='136' x2='560.0' y2='448' stroke='#e4e1d8' stroke-width='1'/>
+<text x='560.0' y='470' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>3.5</text>
+<line x1='835.0' y1='136' x2='835.0' y2='448' stroke='#e4e1d8' stroke-width='1'/>
+<text x='835.0' y='470' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>4.0</text>
+<line x1='1110.0' y1='136' x2='1110.0' y2='448' stroke='#e4e1d8' stroke-width='1'/>
+<text x='1110.0' y='470' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>4.5</text>
+<text x='40' y='165' font-size='16' fill='#1f1e1b' text-anchor='start' font-weight='400'>遵循要求</text>
+<line x1='330.8333333333335' y1='160' x2='766.25' y2='160' stroke='#e4e1d8' stroke-width='3'/>
+<circle cx='330.8333333333335' cy='160' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<circle cx='525.625' cy='160' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<rect x='575.9166666666666' y='153' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<path d='M766.25,150 L776.25,160 L766.25,170 L756.25,160 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='782.25' y='165' font-size='13' fill='#5f5d57' text-anchor='start' font-weight='400'>两者都改 3.88</text>
+<text x='40' y='231' font-size='16' fill='#1f1e1b' text-anchor='start' font-weight='400'>画质</text>
+<line x1='766.25' y1='226' x2='1041.25' y2='226' stroke='#e4e1d8' stroke-width='3'/>
+<circle cx='777.7083333333335' cy='226' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<circle cx='766.25' cy='226' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<rect x='1034.25' y='219' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<path d='M1018.3333333333331,216 L1028.333333333333,226 L1018.3333333333331,236 L1008.3333333333331,226 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='1057.25' y='231' font-size='13' fill='#5f5d57' text-anchor='start' font-weight='400'>只改画面 4.38</text>
+<text x='40' y='297' font-size='16' fill='#1f1e1b' text-anchor='start' font-weight='400'>时间一致性</text>
+<line x1='651.6666666666666' y1='292' x2='1052.708333333333' y2='292' stroke='#e4e1d8' stroke-width='3'/>
+<circle cx='651.6666666666666' cy='292' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<circle cx='720.4166666666666' cy='292' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<rect x='976.9583333333331' y='285' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<path d='M1052.708333333333,282 L1062.708333333333,292 L1052.708333333333,302 L1042.708333333333,292 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='1068.708333333333' y='297' font-size='13' fill='#5f5d57' text-anchor='start' font-weight='400'>两者都改 4.40</text>
+<text x='40' y='363' font-size='16' fill='#1f1e1b' text-anchor='start' font-weight='400'>运动</text>
+<line x1='514.1666666666669' y1='358' x2='915.2083333333331' y2='358' stroke='#e4e1d8' stroke-width='3'/>
+<circle cx='514.1666666666669' cy='358' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<circle cx='915.2083333333331' cy='358' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<rect x='701.9583333333335' y='351' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<path d='M880.8333333333331,348 L890.8333333333331,358 L880.8333333333331,368 L870.8333333333331,358 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='931.2083333333331' y='363' font-size='13' fill='#5f5d57' text-anchor='start' font-weight='400'>只改文字 4.15</text>
+<line x1='40' y1='391' x2='1110' y2='391' stroke='#e4e1d8' stroke-width='1.5'/>
+<text x='40' y='429' font-size='16' fill='#1f1e1b' text-anchor='start' font-weight='600'>四项均值</text>
+<line x1='568.59375' y1='424' x2='929.53125' y2='424' stroke='#e4e1d8' stroke-width='3'/>
+<circle cx='568.59375' cy='424' r='7' fill='#fbfaf7' stroke='#8a877f' stroke-width='3'/>
+<circle cx='731.875' cy='424' r='8' fill='#257de0' stroke='#fbfaf7' stroke-width='2'/>
+<rect x='822.2708333333335' y='417' width='14' height='14' rx='2' fill='#f47230' stroke='#fbfaf7' stroke-width='2'/>
+<path d='M929.53125,414 L939.53125,424 L929.53125,434 L919.53125,424 Z' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='945.53125' y='429' font-size='13' fill='#5f5d57' text-anchor='start' font-weight='400'>两者都改 4.17</text>
+<text x='40' y='500' font-size='14' fill='#5f5d57' text-anchor='start' font-weight='400'>只改文字主要抬高运动（+0.73），只改画面主要抬高时间一致性（+0.60）；两者都改均值最高，运动分略低于只改文字。</text>
+<text x='40' y='560' font-size='20' fill='#1f1e1b' text-anchor='start' font-weight='600'>三次重拍各自的"两者都改 − 原文原图"（四项均值之差）</text>
+<text x='40' y='586' font-size='14' fill='#5f5d57' text-anchor='start' font-weight='400'>每个点是一批四条片里的一次生成；竖线是三次的平均。点落在 0 左边，表示那一次联改反而更低。</text>
+<line x1='300.0' y1='612' x2='300.0' y2='1002' stroke='#e4e1d8' stroke-width='1'/>
+<text x='300.0' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>-1.0</text>
+<line x1='454.54545454545456' y1='612' x2='454.54545454545456' y2='1002' stroke='#e4e1d8' stroke-width='1'/>
+<text x='454.54545454545456' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>-0.5</text>
+<line x1='609.0909090909091' y1='612' x2='609.0909090909091' y2='1002' stroke='#8a877f' stroke-width='1.5'/>
+<text x='609.0909090909091' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>0</text>
+<line x1='763.6363636363636' y1='612' x2='763.6363636363636' y2='1002' stroke='#e4e1d8' stroke-width='1'/>
+<text x='763.6363636363636' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>+0.5</text>
+<line x1='918.1818181818182' y1='612' x2='918.1818181818182' y2='1002' stroke='#e4e1d8' stroke-width='1'/>
+<text x='918.1818181818182' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>+1.0</text>
+<line x1='1072.7272727272727' y1='612' x2='1072.7272727272727' y2='1002' stroke='#e4e1d8' stroke-width='1'/>
+<text x='1072.7272727272727' y='1024' font-size='13' fill='#5f5d57' text-anchor='middle' font-weight='400'>+1.5</text>
+<text x='40' y='637' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>灰棚 · H3 Max Turbo</text>
+<line x1='905.3030303030304' y1='614' x2='905.3030303030304' y2='650' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='995.4545454545455' cy='632' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='956.8181818181818' cy='632' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='763.6363636363636' cy='632' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='687' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>灰棚 · Kling v3 Pro</text>
+<line x1='879.5454545454545' y1='664' x2='879.5454545454545' y2='700' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='918.1818181818182' cy='673' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='802.2727272727273' cy='682' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='918.1818181818182' cy='691' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='737' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>宇航员 · Kling v3 Pro</text>
+<line x1='840.9090909090909' y1='714' x2='840.9090909090909' y2='750' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='918.1818181818182' cy='732' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='840.9090909090909' cy='732' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='763.6363636363636' cy='732' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='787' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>灰棚 · LTX 2.5 Pro</text>
+<line x1='866.6666666666667' y1='764' x2='866.6666666666667' y2='800' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='840.9090909090909' cy='782' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='686.3636363636364' cy='782' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='1072.7272727272727' cy='782' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='837' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>灰棚 · LTX 2.5 Fast</text>
+<line x1='853.7878787878788' y1='814' x2='853.7878787878788' y2='850' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='918.1818181818182' cy='832' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='647.7272727272727' cy='832' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='995.4545454545455' cy='832' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='887' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>竖屏舞台 · H3 Max</text>
+<line x1='815.1515151515151' y1='864' x2='815.1515151515151' y2='900' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='840.9090909090909' cy='873' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='763.6363636363636' cy='882' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='840.9090909090909' cy='891' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='40' y='937' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='400'>灰棚 · H3 Max</text>
+<line x1='712.121212121212' y1='914' x2='712.121212121212' y2='950' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='840.9090909090909' cy='932' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='725.0' cy='932' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='570.4545454545455' cy='932' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='570.4545454545455' y='918' font-size='12' fill='#5f5d57' text-anchor='middle' font-weight='400'>第 22 批 -0.125</text>
+<text x='40' y='987' font-size='15' fill='#1f1e1b' text-anchor='start' font-weight='600'>海岛航拍 · LTX 2.5 Fast</text>
+<line x1='621.969696969697' y1='964' x2='621.969696969697' y2='1000' stroke='#1f1e1b' stroke-width='2.5'/>
+<circle cx='377.27272727272725' cy='982' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='377.27272727272725' y='968' font-size='12' fill='#5f5d57' text-anchor='middle' font-weight='400'>第 06 批 -0.750</text>
+<circle cx='918.1818181818182' cy='982' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<circle cx='570.4545454545455' cy='982' r='8' fill='#00b894' stroke='#fbfaf7' stroke-width='2'/>
+<text x='570.4545454545455' y='968' font-size='12' fill='#5f5d57' text-anchor='middle' font-weight='400'>第 19 批 -0.125</text>
+<text x='40' y='1054' font-size='14' fill='#5f5d57' text-anchor='start' font-weight='400'>24 次里 3 次为负：海岛航拍第 06、19 批，H3 Max 灰棚第 22 批。海岛三次平均只高 0.04。</text>
+</svg>

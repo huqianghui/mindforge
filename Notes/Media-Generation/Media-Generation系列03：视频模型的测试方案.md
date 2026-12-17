@@ -13,7 +13,7 @@ tags:
 
 # Media Generation 系列 03：视频模型的测试方案
 
-> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ 本篇 ｜ [系列 04：十五秒开经偈短片](Media-Generation系列04：十五秒开经偈短片.md) ｜ [系列 05：用关键帧纠错重拍长镜头](Media-Generation系列05：用关键帧纠错重拍长镜头.md)
+> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ 本篇 ｜ [系列 04：十五秒开经偈短片](Media-Generation系列04：十五秒开经偈短片.md) ｜ [系列 05：用关键帧纠错重拍长镜头](Media-Generation系列05：用关键帧纠错重拍长镜头.md) ｜ [系列 06：只改文字，还是只改画面](Media-Generation系列06：只改文字还是只改画面.md)
 
 上一篇按文档列了一组场景假设：H3 Max Turbo 适合低成本批量出片、LTX Fast 适合长镜头和 4K、H3 Max 适合参考驱动、Kling 适合人物表演。这些都只是定位，要自己跑一遍样片才知道哪条成立。
 
