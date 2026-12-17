@@ -1,0 +1,670 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>第二轮 · 只改文字还是只改画面</title>
+<style>:root{--bg:#fbfaf7;--ink:#1f1e1b;--sub:#5f5d57;--line:#e4e1d8;--card:#ffffff;--acc:#2a78d6;--warn:#fdf1ea;--warnl:#d9592a}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--ink:#ecebe6;--sub:#a9a79f;--line:#33322e;--card:#1f1f1c;--acc:#5a9cf0;--warn:#2a1d15;--warnl:#e8885c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 60px}
+h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif SC",serif;line-height:1.35}
+h1{font-size:30px;margin:8px 0 12px}h2{font-size:22px;margin:36px 0 10px;border-top:1px solid var(--line);padding-top:22px}
+h3{font-size:18px;margin:26px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:var(--acc)}.back{font-size:14px;text-decoration:none}
+.lede{font-size:16.5px;color:var(--sub);max-width:900px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:20px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile img{width:100%;display:block;background:#000;aspect-ratio:16/9;object-fit:contain}
+.tt{font-weight:600;padding:10px 14px 2px}.ts{color:var(--sub);font-size:13.5px;padding:0 14px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card video,.inputs video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+figcaption{padding:10px 14px 14px;font-size:13.5px}.ttl{font-weight:600;font-size:14.5px;margin-bottom:4px}
+.kv{color:var(--sub);word-break:break-word}.kv span{display:inline-block;width:38px;color:var(--ink);font-weight:600}
+.note{margin:8px 0 6px}.dl{font-size:13px}small{color:var(--sub)}
+.sync{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:6px;cursor:pointer}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{font-weight:600}
+.find li{margin:6px 0}.warn{background:var(--warn);border-left:3px solid var(--warnl);padding:10px 16px;border-radius:6px;margin:16px 0}
+.warn ul{margin:6px 0}details{margin:10px 0}pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:8px;font-size:13px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.inputs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.inputs img{width:100%;display:block}.inputs figcaption{font-size:13px;color:var(--sub);padding:6px 10px}
+footer{margin-top:48px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+
+.cond{display:none}.reveal .cond{display:inline}.reveal div.cond{display:block}
+.revealbtn{font:inherit;padding:6px 14px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;cursor:pointer;margin:6px 0 10px}
+.scene{margin-top:34px}.grp .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}</style></head><body><main><a class="back" href="index.html">← 全部测试</a><h1>第二轮 · 只改文字还是只改画面</h1><p class="lede">上一轮把修订文字和修订图一起交给视频模型，分不清改善来自哪一边。这一轮每个场景拍四种做法——原文原图、只改文字、只改画面、两者都改——每种独立生成三次，5 款模型、8 组场景共 96 条原片。每批四条用 A–D 匿名编号，下一批重新分配。<b>可以先不揭晓，自己看、听、选一遍</b>，再按下面的按钮看每条的制作条件和机器评分。</p>
+<button class="revealbtn" onclick="document.body.classList.toggle('reveal');this.textContent=document.body.classList.contains('reveal')?'隐藏制作条件与机器评分':'揭晓制作条件与机器评分'">揭晓制作条件与机器评分</button>
+<h2>怎么读这一页</h2><ul class="find">
+<li><b>人工评审只覆盖 6 批</b>（01、02、03、04、16、17），其余 18 批未人工评审，数值分一项都没有填。页面上的"作者"一栏只是原话摘录。</li>
+<li><b>机器评审</b>是 GPT‑6.3 Astra 对每批四条做四次换序，每条在四个位置各出现一次；它只看抽帧（常规每 0.5 秒一帧，后半段加密到 0.25 秒），不听声音、不判口型。同一批四次选择看的是同样四条片，不是独立样本。</li>
+<li><b>四种做法都带图</b>：对照组用上一轮未编辑的真实帧，改图组用 GPT Image 2.6 编辑过的同一帧，放在同一个位置（尾帧或第二张参考图）。差值只说明"在已有图像约束下，编辑这张图"的作用。</li>
+<li><b>自动转写</b>：12 条对白都逐词命中台词；口型、声线和情绪另需人工判断。</li>
+<li><b>费用</b>按 2026 年 11 月历史公开单价乘媒体时长估算，96 条约 221.93 美元，不含 Astra，未核账单。</li></ul>
+<h2>按场景看</h2><div class="scene"><h2>灰棚舞蹈 · H3 Max Turbo · 15 秒</h2><section class="grp" id="b01"><h3>第 01 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-01A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">01A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 3.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>后段发型和五官变化明显，尤其眉毛、酒窝。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-01B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">01B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>发型、五官保持较好，踩点比 01C 好。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-01C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">01C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+<div class="kv"><span>作者</span>发型、五官保持较好，踩点不如 01B。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-01D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">01D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 2.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>后段发型和五官变化明显，尤其眉毛、酒窝。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-01D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者首选 01B。<span class="cond"><b>机器四次换序选择：</b>01C、01C、01C、01C。<b>条件：</b>01A = 只改文字 · 01B = 只改画面 · 01C = 两者都改 · 01D = 原文原图。</span></p></section><section class="grp" id="b11"><h3>第 11 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-11A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">11A <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 2.0 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-11B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">11B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 2.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-11C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">11C <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-11D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">11D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-11D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>11C、11C、11C、11D。<b>条件：</b>11A = 原文原图 · 11B = 只改文字 · 11C = 只改画面 · 11D = 两者都改。</span></p></section><section class="grp" id="b24"><h3>第 24 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-24A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">24A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-24B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">24B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 2.5 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-24C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">24C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 3.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-24D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">24D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 5.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-24D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>24A、24C、24C、24C。<b>条件：</b>24A = 两者都改 · 24B = 原文原图 · 24C = 只改文字 · 24D = 只改画面。</span></p></section></div><div class="scene"><h2>灰棚舞蹈 · H3 Max · 15 秒</h2><section class="grp" id="b03"><h3>第 03 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-03A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">03A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-03B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">03B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-03C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">03C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-03D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">03D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者：四条都不错，难分高下。<span class="cond"><b>机器四次换序选择：</b>03B、03B、03D、03D。<b>条件：</b>03A = 只改文字 · 03B = 只改画面 · 03C = 原文原图 · 03D = 两者都改。</span></p><div class="card" style="max-width:900px;margin-top:14px"><video controls playsinline preload="none" poster="assets/posters/r2-03-beat-replay.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03-beat-replay.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">第 03 批踩点回放（衍生合辑，保留原声原速）</div><div class="kv">四段按 03A–03D 排列，起点约 0、15.08、30.17、45.25 秒。绿色竖线是音乐主拍，橙色圆点是全身减速或换向的时刻，由逐帧姿态估算，可能漏掉短促动作。03D 的高踢在合辑约 51.8 秒，与主拍相差不足一帧。</div><a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-03-beat-replay.mp4">下载回放</a></figcaption></div></section><section class="grp" id="b10"><h3>第 10 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-10A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">10A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.5 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-10B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">10B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-10C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">10C <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-10D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">10D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-10D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>10B、10B、10B、10A。<b>条件：</b>10A = 两者都改 · 10B = 只改文字 · 10C = 只改画面 · 10D = 原文原图。</span></p></section><section class="grp" id="b22"><h3>第 22 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-22A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">22A <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-22B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">22B <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-22C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">22C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-22D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">22D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1080 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-22D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>22C、22C、22C、22C。<b>条件：</b>22A = 原文原图 · 22B = 两者都改 · 22C = 只改文字 · 22D = 只改画面。</span></p></section></div><div class="scene"><h2>灰棚舞蹈 · Kling v3 Pro · 15 秒</h2><section class="grp" id="b05"><h3>第 05 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-05A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">05A <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.0 / 3.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-05B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">05B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-05C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">05C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-05D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">05D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-05D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>05B、05B、05B、05B。<b>条件：</b>05A = 原文原图 · 05B = 只改文字 · 05C = 两者都改 · 05D = 只改画面。</span></p></section><section class="grp" id="b14"><h3>第 14 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-14A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">14A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.5 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-14B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">14B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-14C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">14C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-14D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">14D <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-14D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>14A、14A、14A、14A。<b>条件：</b>14A = 两者都改 · 14B = 只改画面 · 14C = 原文原图 · 14D = 只改文字。</span></p></section><section class="grp" id="b18"><h3>第 18 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-18A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">18A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-18B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">18B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.0 / 3.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-18C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">18C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-18D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">18D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1440×1440 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-18D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>18D、18C、18C、18D。<b>条件：</b>18A = 只改画面 · 18B = 原文原图 · 18C = 只改文字 · 18D = 两者都改。</span></p></section></div><div class="scene"><h2>灰棚舞蹈 · LTX 2.5 Pro · 10 秒</h2><section class="grp" id="b04"><h3>第 04 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-04A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">04A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+<div class="kv"><span>作者</span>人物面部变形。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-04B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">04B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>人物面部变形。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-04C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">04C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.0 / 3.5 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>人物面部变形。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-04D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">04D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>2.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>人物面部变形。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-04D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者：四条都不选，人物面部变形。<span class="cond"><b>机器四次换序选择：</b>04A、04A、04A、04A。<b>条件：</b>04A = 两者都改 · 04B = 只改画面 · 04C = 只改文字 · 04D = 原文原图。</span></p></section><section class="grp" id="b15"><h3>第 15 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-15A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">15A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>2.0 / 3.0 / 3.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-15B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">15B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-15C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">15C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-15D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">15D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-15D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>15C、15C、15C、15C。<b>条件：</b>15A = 只改文字 · 15B = 原文原图 · 15C = 两者都改 · 15D = 只改画面。</span></p></section><section class="grp" id="b21"><h3>第 21 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-21A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">21A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 5.0 / 5.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-21B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">21B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.0 / 3.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-21C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">21C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.0 / 3.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-21D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">21D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 10.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-21D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>21D、21D、21D、21D。<b>条件：</b>21A = 只改画面 · 21B = 只改文字 · 21C = 原文原图 · 21D = 两者都改。</span></p></section></div><div class="scene"><h2>灰棚舞蹈 · LTX 2.5 Fast · 20 秒</h2><section class="grp" id="b08"><h3>第 08 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-08A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">08A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-08B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">08B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-08C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">08C <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 5.0 / 4.5 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-08D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">08D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 3.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-08D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>08A、08A、08A、08A。<b>条件：</b>08A = 两者都改 · 08B = 只改文字 · 08C = 只改画面 · 08D = 原文原图。</span></p></section><section class="grp" id="b09"><h3>第 09 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-09A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">09A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.5 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-09B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">09B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-09C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">09C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-09D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">09D <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>2.0 / 3.5 / 3.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-09D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>09B、09B、09B、09B。<b>条件：</b>09A = 只改画面 · 09B = 原文原图 · 09C = 两者都改 · 09D = 只改文字。</span></p></section><section class="grp" id="b20"><h3>第 20 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-20A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">20A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-20B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">20B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 5.0 / 5.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-20C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">20C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>2.5 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-20D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">20D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 25 fps · 20.000 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-20D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>20D、20D、20D、20D。<b>条件：</b>20A = 只改文字 · 20B = 只改画面 · 20C = 原文原图 · 20D = 两者都改。</span></p></section></div><div class="scene"><h2>竖屏舞台 · H3 Max · 15 秒</h2><section class="grp" id="b07"><h3>第 07 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-07A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">07A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-07B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">07B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.5 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-07C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">07C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 3.5 / 3.5 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-07D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">07D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-07D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>07A、07A、07A、07B。<b>条件：</b>07A = 两者都改 · 07B = 只改画面 · 07C = 只改文字 · 07D = 原文原图。</span></p></section><section class="grp" id="b12"><h3>第 12 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-12A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">12A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-12B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">12B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-12C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">12C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-12D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">12D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.5 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-12D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>12C、12D、12C、12C。<b>条件：</b>12A = 只改文字 · 12B = 原文原图 · 12C = 两者都改 · 12D = 只改画面。</span></p></section><section class="grp" id="b23"><h3>第 23 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-23A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">23A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-23B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">23B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-23C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">23C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-23D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">23D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1080×1920 · 24 fps · 15.083 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-23D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>23D、23D、23D、23D。<b>条件：</b>23A = 只改画面 · 23B = 只改文字 · 23C = 原文原图 · 23D = 两者都改。</span></p></section></div><div class="scene"><h2>宇航员对白 · Kling v3 Pro · 15 秒</h2><section class="grp" id="b02"><h3>第 02 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-02A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">02A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 3 次</div>
+<div class="kv"><span>作者</span>嘴唇与台词没有对齐。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-02B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">02B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>前段嘴部被遮挡，无法判断同步；认可这种遮挡处理。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-02C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">02C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+<div class="kv"><span>作者</span>额外背景音与环境相配，是加分点；嘴唇与台词没有对齐。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-02D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">02D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.5 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 1 次</div>
+<div class="kv"><span>作者</span>嘴唇与台词没有对齐。</div>
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-02D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者只给评语，未指定首选。<span class="cond"><b>机器四次换序选择：</b>02D、02A、02A、02A。<b>条件：</b>02A = 两者都改 · 02B = 只改文字 · 02C = 原文原图 · 02D = 只改画面。</span></p></section><section class="grp" id="b16"><h3>第 16 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-16A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">16A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-16B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">16B <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>5.0 / 5.0 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-16C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">16C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.5 / 5.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-16D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">16D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.5 / 5.0 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-16D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者首选 16A（未附理由）。<span class="cond"><b>机器四次换序选择：</b>16B、16B、16B、16B。<b>条件：</b>16A = 只改画面 · 16B = 两者都改 · 16C = 只改文字 · 16D = 原文原图。</span></p></section><section class="grp" id="b17"><h3>第 17 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-17A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">17A <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-17B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">17B <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 5.0 / 4.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-17C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">17C <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>4.5 / 4.5 / 4.5 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 2 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-17D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">17D <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 15.047 秒 · 原声</div>
+<div class="kv cond"><span>评分</span>3.5 / 4.5 / 5.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-17D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>作者首选 17C（未附理由）。<span class="cond"><b>机器四次换序选择：</b>17C、17B、17B、17C。<b>条件：</b>17A = 原文原图 · 17B = 只改画面 · 17C = 两者都改 · 17D = 只改文字。</span></p></section></div><div class="scene"><h2>海岛航拍 · LTX 2.5 Fast · 20 秒（静音）</h2><section class="grp" id="b06"><h3>第 06 批 · 第 1 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-06A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">06A <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>2.5 / 4.0 / 4.0 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-06B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">06B <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-06C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">06C <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>4.0 / 4.0 / 3.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-06D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">06D <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 2.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-06D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>06C、06C、06C、06C。<b>条件：</b>06A = 只改文字 · 06B = 原文原图 · 06C = 只改画面 · 06D = 两者都改。</span></p></section><section class="grp" id="b13"><h3>第 13 批 · 第 2 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-13A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">13A <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 5.0 / 3.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-13B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">13B <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-13C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">13C <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-13D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">13D <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-13D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>13B、13B、13B、13B。<b>条件：</b>13A = 只改画面 · 13B = 两者都改 · 13C = 只改文字 · 13D = 原文原图。</span></p></section><section class="grp" id="b19"><h3>第 19 批 · 第 3 次生成<button class="sync" onclick="syncPlay(this)">▶ 同步播放这一组</button></h3>
+<div class="grid"><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-19A.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19A.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">19A <span class="cond">· 两者都改</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 2.5 / 3.5 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19A.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-19B.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19B.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">19B <span class="cond">· 只改文字</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>3.0 / 4.0 / 4.0 / 4.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19B.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-19C.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19C.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">19C <span class="cond">· 原文原图</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>2.0 / 4.0 / 4.5 / 3.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 0 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19C.mp4">下载原片</a></figcaption></figure><figure class="card"><video controls playsinline preload="none" poster="assets/posters/r2-19D.jpg"><source src="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19D.mp4" type="video/mp4"></video>
+<figcaption><div class="ttl">19D <span class="cond">· 只改画面</span></div>
+<div class="kv"><span>实际</span>1920×1080 · 24 fps · 20.000 秒 · 无声</div>
+<div class="kv cond"><span>评分</span>4.0 / 5.0 / 4.0 / 5.0 <small>遵循 / 画质 / 时间 / 运动，四次换序中位数</small></div>
+<div class="kv cond"><span>机器</span>四次换序中被选 4 次</div>
+
+<a class="dl" href="https://github.com/huqianghui/mindforge/releases/download/media-generation-2026-12-17-round2/r2-19D.mp4">下载原片</a></figcaption></figure></div>
+<p><b>人工：</b>未人工评审。<span class="cond"><b>机器四次换序选择：</b>19D、19D、19D、19D。<b>条件：</b>19A = 两者都改 · 19B = 只改文字 · 19C = 原文原图 · 19D = 只改画面。</span></p></section></div>
+<footer>96 条原片和第 03 批踩点回放存放在 <a href="https://github.com/huqianghui/mindforge/releases/tag/media-generation-2026-12-17-round2">GitHub Release</a>，全部为 AI 生成视频；真人舞蹈片的首帧或参考图来自作者本人照片。机器评分只看抽帧，人工意见只覆盖 6 批，不能推算通过率。文章见 <a href="https://github.com/huqianghui/mindforge/blob/main/Notes/Media-Generation/">Media Generation 系列</a>。</footer>
+</main><script>function syncPlay(b){const v=[...b.closest('section').querySelectorAll('.grid video')];
+v.forEach(x=>{x.preload='auto';x.currentTime=0});Promise.all(v.map(x=>x.play().catch(()=>{})));}</script></body></html>
