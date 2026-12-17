@@ -13,7 +13,7 @@ tags:
 
 # Media Generation 系列 03：视频模型的测试方案
 
-> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ 本篇 ｜ [系列 04：十五秒开经偈短片](Media-Generation系列04：十五秒开经偈短片.md)
+> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ 本篇 ｜ [系列 04：十五秒开经偈短片](Media-Generation系列04：十五秒开经偈短片.md) ｜ [系列 05：用关键帧纠错重拍长镜头](Media-Generation系列05：用关键帧纠错重拍长镜头.md)
 
 上一篇按文档列了一组场景假设：H3 Max Turbo 适合低成本批量出片、LTX Fast 适合长镜头和 4K、H3 Max 适合参考驱动、Kling 适合人物表演。这些都只是定位，要自己跑一遍样片才知道哪条成立。
 
@@ -299,6 +299,8 @@ H3 Max 用 `target_audio` 的三条，与输入录音的波形相关 0.9997、�
 
 > [!IMPORTANT]
 > 人工听审（声线、情绪、口型）、逐帧动作和音画同步、每条可用成片的实际成本（需要账单和可用阈值）、"草稿关键帧作首帧"的迁移做法、Kling `elements` 在写实首帧、带 `reference_images` 时是否生效。要报 P50 / P95 和成功率，同一组合还要累计到 20 条以上。
+
+2026 年 12 月用 GPT‑6.3 Astra 诊断、GPT Image 2.6 修关键帧，对这里最难的八组长镜头做了一轮复测，同期原片、原请求重抽和纠错重拍并排比较，口型和逐帧动作也补查了一部分，见 [系列 05：用关键帧纠错重拍长镜头](Media-Generation系列05：用关键帧纠错重拍长镜头.md)。
 
 ## 参考
 

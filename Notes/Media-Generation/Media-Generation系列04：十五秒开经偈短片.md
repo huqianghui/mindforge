@@ -12,7 +12,7 @@ tags:
 
 # Media Generation 系列 04：十五秒开经偈短片
 
-> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ [系列 03：视频模型的测试方案](Media-Generation系列03：视频模型的测试方案.md) ｜ 本篇
+> 系列导航：[系列 01：Foundry 上的视频模型为什么经过 fal](Media-Generation系列01：Foundry上的视频模型为什么经过fal.md) ｜ [系列 02：五个视频模型对比](Media-Generation系列02：五个视频模型对比.md) ｜ [系列 03：视频模型的测试方案](Media-Generation系列03：视频模型的测试方案.md) ｜ 本篇 ｜ [系列 05：用关键帧纠错重拍长镜头](Media-Generation系列05：用关键帧纠错重拍长镜头.md)
 
 前三篇都在比参数、比样片。这一篇换个方向，用这几个模型真正做一条片子：15 秒，配佛教画面，读出《金刚经》的四句开经偈——
 
