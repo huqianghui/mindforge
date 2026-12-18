@@ -1,7 +1,7 @@
 ---
 title: "生成-评估分离（Generation-Evaluation Separation）"
 created: "2026-04-17"
-updated: "2026-11-29"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[negative-feedback]]"
   - "[[ai-writing-fingerprint]]"
   - "[[cost-per-task]]"
+  - "[[rlvr]]"
 ---
 
 # 生成-评估分离（Generation-Evaluation Separation）
@@ -213,6 +214,17 @@ related:
 
 > 经 Work IQ 传 `agentId` 调 Copilot Studio agent 曾被判可行并上线：格式是调用方提示词要求的（生成方自己产出了"证据"）、`agentId` 对任意值回显、变慢另有解释——评估方读的全是生成方能伪造的信号。纠正法：选 agent 指令才会产生的指纹（`RELATED` 行）、去掉提示词里的格式要求、在"直接用 agent / 待测路径 / 不经过 agent"三处问并按矩阵判读，结论 `agentId` 被忽略。后续反例补一条纪律：被测方挂了知识源时，"资料外问题"可能已被写进资料（本库的实验记录又成了知识库 agent 的知识源，agent 合法答出），测试题要先 grep 知识文件。属"有能力执行 vs 本次确实执行"分开陈述的同族。
 
+### Claim: 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪
+
+- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：产品与服务
+
+> OpenAI 马自达博客的原话（2026-12-18 全文核对）："generating new designs becomes faster and less costly, and the bottleneck shifts to evaluating those designs through high-fidelity physics simulations"。agent 团队并行探索得越多，仿真时间越成为瓶颈；换成代理模型提速后，代理的准确性与适用范围又成了新瓶颈，且可能被钻空子。博客给出的研究方向是让 agent 学会何时信近似预测、何时花钱跑高保真仿真。和 [[model-harness-codesign]] 新增的"harness 价值往评估侧移"是同一判断在两个层面：训练侧（验证器决定后训练能力边界，见 [[rlvr]]）与使用侧（评估决定 agent 能被放手多远）。
+
 ## 冲突与演进
 
 - 2026-04-02：从三家公司的实践中识别出共同模式。
@@ -230,6 +242,7 @@ related:
 - 2026-11-24：/revalidate——确认 2（三家公司分离原则、Orca 移动端评估侧 0.7 → 0.8）、降级 1（Guides/Sensors 出处改为 Böckeler 文章，只有 Sensors 对应评估，0.8 → 0.65）；摘要同步修改。
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 3 条
 - 2026-11-29：/loop-revalidate（Loop⑥）——确认 3（验证陈述纪律标理论长效；缓存与延迟两条测量纪律按库内后续实测续证）
+- 2026-12-18：注入工程优化域实例（马自达博客：生成变便宜后瓶颈转到评估）。
 
 ## 关联概念
 
@@ -258,3 +271,5 @@ related:
 - [[Voice-Live系列14：模型接入的三条路径]] — 第九节：judge 用模型与 create_response 用模型不是同一个杠杆
 - [[Copilot-Studio系列07：如何确认是Agent在回答]] — 指纹 + 两组对照判定 agent 是否接手（agent 路由域实例）
 - [[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]] — 拒答测试题要先确认不在知识源里
+- [[GPT-6.3-Astra升级背后的后训练逻辑]] — 生成变快后评估成为瓶颈、代理模型的可信度
+

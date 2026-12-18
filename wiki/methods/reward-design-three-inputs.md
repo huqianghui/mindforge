@@ -4,7 +4,7 @@ aliases:
   - "Reward 设计三份输入与两本账分家"
   - "Two Ledgers of Reward Design"
 created: "2026-07-16"
-updated: "2026-11-07"
+updated: "2026-12-18"
 tags:
   - wiki
   - method
@@ -16,6 +16,7 @@ related_concepts:
   - "[[automatic-prompt-optimization]]"
   - "[[skillopt]]"
   - "[[generation-evaluation-separation]]"
+  - "[[rlvr]]"
 related_methods: []
 ---
 
@@ -163,6 +164,17 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 
 > [[cost-per-task]] 的 success 字段由接收方判定（生产方不得自评），这份验收分逐字节不动作业务口径与历史比较基准；用于训练/优化的 reward 单独设计——可拆 judge、约束饱和分量、加确定性规则。不分家的后果是 Goodhart：把 cost per task 直接当优化目标，agent 学到省钱但降质（少验证、缩输出、模糊情况直接宣告完成），生产方看 cost 在降接收方看错误成本在升。三份输入之外补一条 FinOps 侧纪律：先把 reward 做稳再让轮子转快——客户侧 APO 摆动主因是评估噪声，同一 reward 进 RL/RSI 后噪声仍是第一大不稳定源，扩大评估集、同 prompt 多次采样取均值、拆 judge 降分母噪声要在加速内圈前完成。RLVR 式信号（对源单据规则校验、测试结果、对账结论）是"确定性规则分白送零噪声"的业务侧来源；其延迟与稀疏用 [[process-reward-model]] / 规则校验 / 抽样人工复核作近端代理。左栏桶（无 ground truth）只能 LLM judge + 抽样人工校准。
 
+### Claim: 局部代理指标被当成最终目标，优化器会找到代理改善、目标反转的路——马自达车头面板局部总压损失降 12.8%，整车高精度仿真总阻力反而上升；用代理模型加速评估同样会被钻空子
+
+- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：产品与服务
+
+> 2026-12-18 打开 OpenAI 博客 [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra) 全文核对：Astra 约 24 小时试了几十种 face upper（连接格栅与引擎盖的面板）形状，在 OpenFOAM 车头仿真里找到局部总压损失比量产件低 12.8% 的方案，安装点不变、外扩受限；马自达用 STAR-CCM+ 做整车瞬态仿真后，车头改善保住了，整车阻力上升——车头气流保留更多能量，被导到车身两侧卷进车尾、扰乱尾流，车尾新增阻力超过车头收益。之后改为 4 组、每组 4 个 agent（未发布的内部模型）按车身区域分工、共享留言板，较长 OpenFOAM 仿真估计降阻 9.3%（仍是仿真估计）。博客也写了下一个坑：用代理模型（surrogate）预测性能后可在 4 小时内试 1,200 多个设计，但 agent 可能找到利用代理误差而非真正改善气动的设计。这是"两本账分家"放大到整车物理的版本：优化用的局部指标与验收用的整车指标不是一回事，代理越便宜，越要定期回到高保真验收对账。
+
 ## 实践记录
 
 ### Practice: 2026-07-15 — video2frames reward v2 设计稿
@@ -179,6 +191,7 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 - [[automatic-prompt-optimization]] — `implements` APO 页"真正瓶颈是 reward 设计 + 评估噪声 + 数据量"的教训在此落为可执行工作流；reward 是 APO/SkillOpt/RL 共享的地基
 - [[skillopt]] — `constrains` 优化 reward 的信噪比直接决定 SkillOpt 门控是否可分辨（δ_min 减半 → gate 的 reject 重新有意义）
 - [[generation-evaluation-separation]] — `implements` judge 分字段 rubric + temperature=0 + 多次取中位数是生成-评估分离在 reward 层的工程化
+- [[rlvr]] — `constrains` 验证器若是代理指标，RLVR 会沿代理与目标的缝隙优化，两本账规则同样适用于训练侧
 
 ## 来源
 
@@ -187,3 +200,5 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 - [[与AI相处之道二：内容工程师]] — 偏好差分/BARS/kappa/受控改写的量化语感闭环（2026-07-28）
 - [[FinOps系列01：从token价格到任务花费]] — ROI 站接收方、验收口径与优化口径分开（2026-09-26）
 - [[FinOps系列02：数据飞轮与RSI]] — 两本账分家作内圈安全阀、先把 reward 做稳、RLVR 近端代理（2026-09-26）
+- [[GPT-6.3-Astra升级背后的后训练逻辑]] — 马自达车头面板的代理指标反转、多 agent 分区协作、代理模型被钻空子
+

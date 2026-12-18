@@ -1,7 +1,7 @@
 ---
 title: "拒绝采样微调（Rejection Sampling Fine-tuning / RAFT / STaR）"
 created: "2026-06-29"
-updated: "2026-12-13"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -31,6 +31,7 @@ related:
   - "[[reinforcement-learning]]"
   - "[[skillopt]]"
   - "[[diffusion-model]]"
+  - "[[rlvr]]"
 ---
 
 # 拒绝采样微调（Rejection Sampling Fine-tuning / RAFT / STaR）
@@ -149,6 +150,17 @@ related:
 
 > 专家经验固化的第三条路线（除 pipeline 化、reward 化外）是轨迹蒸馏：把专家完整的工作过程——包括犹豫（"这个角度试了又放弃"）、否决（"这段删掉，理由是…"）、改写（改前改后对照）——记录成示范轨迹当 SFT 数据，让模型模仿的不是最终产出而是决策过程。与本页拒绝采样的衔接：筛选标准从"结果对"（ORM 级）升级为"过程和结果都好"（PRM 级，见 [[process-reward-model]]）——结果侥幸正确但中间过程不可靠的轨迹不进训练集，否则会把"碰运气"固化进权重。这把"用 reward 造标签"扩展到主观领域：没有精确匹配 grader 时，专家的步骤级判断就是造标签的 reward。
 
+### Claim: "把搜索成本内化进权重"在多轮 agent 上有了量化实证——CodingDINO 同一份权重推理时不看渲染、只生成一次，平均保留多轮版 85.4% 的质量；仍需多轮的是会动的元素与要精确对齐的轮廓
+
+- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：实验论文
+
+> 2026-12-18 打开论文 HTML 版核对（[arXiv 2611.40817 v2](https://arxiv.org/html/2611.40817v2)）：CodingDINO-Single 与 CodingDINO 共享权重，12 项主指标上首稿平均保留 85.4%，其中 10 项超过轨迹老师 DeepSeek-V4.1-Flash；反馈仍带来增益的地方是 AnimWeb-Bench 速度 0.241→0.371、DrawAI-Bench 边缘 F1 0.341→0.510；带交互的推理 token 比老师少 5.0~6.9 倍（90 个配对任务上平均 0.528M 对 2.635M）。论文自己的结论是 "training in the loop reduces reliance on the loop at inference"。这是本页"答对了为什么还训练"一条（pass@k→pass@1）在多轮 agentic RL 上的续证：训练时在写、渲染、看图、改的循环里学，推理时大部分能力已在首稿里；更新机制是 GRPO 不是 RAFT，数据哲学相同（见 [[rlvr]]）。
+
 ## 冲突与演进
 
 - 2026-06-26：从 agent-lightning 源码逐行剖析 SFT 路线，确立"用 reward 造标签"、自蒸馏 vs 强→弱蒸馏、与 RL 的场景边界。
@@ -156,6 +168,7 @@ related:
 - 2026-08-04：从内容工程师篇补充主观领域延伸——专家示范轨迹（含犹豫/否决/改写）当 SFT 数据，筛选标准从 ORM 级升级为 PRM 级。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 7、确认 1、待定 1
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（RAFT 收敛轮数与 0.3.1 demo 的 K=1 / greedy / 二值 / 非累积）
+- 2026-12-18：注入 CodingDINO 单次保留 85.4% 一条，为"pass@k→pass@1、搜索成本内化进权重"补多轮 agent 场景的量化证据（论文全文核对）。
 
 ## 关联概念
 
@@ -170,6 +183,7 @@ related:
 - [[advantage-function]] — `contrasts` RAFT 的 reward 只当接受/拒绝阈值（无基线、选完即弃），在 reward 用法光谱最左；advantage 在最右（减基线进梯度）
 - [[prompt-optimization-tool-selection]] — `contrasts` "是否走向权重微调（SFT/RL）"是该决策的关键前提
 - [[diffusion-model]] — `contrasts` 同为生成方法选型语境：RAFT 适用范围讨论曾浅提扩散（跨域仅此一处独立引用）
+- [[rlvr]] — `contrasts` 同一数据哲学，RLVR 用策略梯度更新、RAFT 用 SFT 更新；CodingDINO 的单次保留率是两者共同的"内化"证据
 
 ## 来源日记
 
@@ -177,3 +191,5 @@ related:
 - [[2026-06-28-RAFT拒绝采样微调]] — RAFT 三步框架、reward 只检票、RAFT vs STaR、demo 退化诊断、社区现状
 - [[Agent-Lightning系列06：SFT实战]] — 实战跑通、动态飞轮实验、K=1 慢爬复盘
 - [[与AI相处之道二：内容工程师]] — 专家示范轨迹当 SFT 数据、"过程和结果都好"的 PRM 级筛选（2026-07-28）
+- [[GPT-6.3-Astra升级背后的后训练逻辑]] — CodingDINO-Single 保留多轮质量 85.4%、仍需多轮的动画与边缘、token 成本低 5~7 倍
+

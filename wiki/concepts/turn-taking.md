@@ -1,7 +1,7 @@
 ---
 title: "话轮转换（Turn-Taking）"
 created: "2026-04-17"
-updated: "2026-11-29"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -18,6 +18,7 @@ related:
   - "[[speech-technology-stack]]"
   - "[[voice-live-agent]]"
   - "[[end-of-turn-detection]]"
+  - "[[computer-use]]"
 ---
 
 # 话轮转换（Turn-Taking）
@@ -122,6 +123,17 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 
 > 实测时序：`response.done status=completed` 后 10 ms 候选人开口触发 `speech_started`，随后连续说 5.1 秒 Azure 没有任何事件。根因是**投递与播放的时间尺度不同**——Azure 在 783 ms 内投递了 4275 ms 的音频，候选人开口时服务端眼里早已没有"正在进行的 response"，要截断的内容全在**客户端播放队列**里，服务端碰不到。所以「取消正在播的 response」这一判起动作在 WS PCM 路上不成立。限定范围：数字人在场时音频走 WebRTC 音轨、RTP 由 Azure 持续推送可随时停，机制不同，原结论在那条路上很可能成立但未测（有形象时不发 `response.audio.delta`，实验做不出来）。产品侧后果是「候选人插话要不要掐掉已排队音频」变成纯客户端决定，该项目选择不掐（重叠最多约 4 秒，听两个声音比漏半道题可接受）。
 
+### Claim: 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构
+
+- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.5
+- **状态**：active
+- **证据类型**：理论
+
+> 本页"半双工卡在模型与对话层的轮次状态机，而非传输层"与"端到端架构把 turn-taking 内化为模型能力"两条，在 Skydive 上换了个域重现：回合制里 harness 决定每轮何时看一眼，流式后模型自己决定何时出手，所以能在用户话没说完时就开始第一步、在动画播完那一刻接着动（Meet Skydive 原文）。Meet Skydive 原文写的是"always prioritize user inputs over agent inputs, so you can take control at any time by moving your mouse"（2026-12-18 核对）；仲裁放在独立于模型的客户端逻辑里是作者推断，官方未公开实现。Voice Live 里的双通道传输、事件协议与打断处理，会原样出现在流式 computer use 的客户端与传输层（见 [[realtime-protocol-selection]]）。
+
 ## 冲突与演进
 
 - 2026-04-11：首次系统定义 Turn-Taking 的深层机制。
@@ -130,6 +142,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 1 条
 - 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（对话轮次延迟分解，证据类型标实测经验）
+- 2026-12-18：注入 GUI 域实例（Computer Use 系列十，Skydive）。
 
 ## 关联概念
 
@@ -138,6 +151,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - [[voice-live-agent]] — `uses` Voice Agent 的对话自然度依赖 Turn-Taking 质量
 - [[speech-technology-stack]] — `part-of` Turn-Taking 是 Core Processing 层的关键组件
 - [[grapheme-to-phoneme]] — `contrasts` Semantic VAD 决定"什么时候说"，G2P 决定"怎么说"——不同层级但存在间接耦合
+- [[computer-use]] — `contrasts` 同一轮次状态机问题的 GUI 域版本：截图式 computer use 是半双工，流式 computer use 把轮次内化进模型
 
 ## 来源日记
 
@@ -146,3 +160,5 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - [[Voice-Live系列03：数字人出场延迟优化]] — 对话轮次延迟分解与多轮稳定性生产实测（第六节）
 - [[Voice-Live系列09：脚本朗读的机制化]] — 3.3 节"它算不算一个 turn"三分法与"中途交给模型时历史是否完整"
 - [[Voice-Live系列06：轮次控制的五道关卡]] — 2026-10-03 实测更正：WS PCM 下行上 `interrupt_response` 空转，截断只能客户端做
+- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — 截图式 computer use 即半双工、用户接管的客户端仲裁与 barge-in 同构
+

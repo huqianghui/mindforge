@@ -1,7 +1,7 @@
 ---
 title: "强化学习（Reinforcement Learning）"
 created: "2026-04-17"
-updated: "2026-11-24"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -25,6 +25,7 @@ related:
   - "[[rejection-sampling-finetuning]]"
   - "[[skillopt]]"
   - "[[world-model]]"
+  - "[[rlvr]]"
 ---
 
 # 强化学习（Reinforcement Learning）
@@ -185,6 +186,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - 2026-09-06：镜像冗余边清理——删除本页指向 [[advantage-function]] 的 `uses` 行（对方页已声明 `part-of`，有向关系单侧保留）。
 - 2026-09-28：注入 FinOps 系列 02 + Jev 文 Claim——RLHF/RLVR 从训练方法对照升到"决定 AI 在哪些任务上好用"的解释框架，并补 RLCD 为第三条训练目标；07-14 GRPO/RLVR 数据流 Claim 获应用侧续证。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 9
+- 2026-12-18：新建子页 [[rlvr]]（解除 09-28 HOLD）；本页 RLHF / RLVR 对照与 GRPO / RLVR 数据流两条 Claim 保留，子页收验证器边界、目标即监督、仿真器即验证器三条。
 
 ## 关联概念
 
@@ -199,6 +201,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - [[online-learning]] — `contrasts` RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient
 - [[skillopt]] — `contrasts` SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）
 - [[world-model]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
+- [[rlvr]] — `part-of` 子项：reward 来自程序化验证器的一支，与 RLHF、RLCD 按 reward 来源并列
 
 ## 来源日记
 

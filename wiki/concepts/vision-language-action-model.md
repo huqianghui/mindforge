@@ -1,7 +1,7 @@
 ---
 title: "VLA（Vision-Language-Action Model）"
 created: "2026-09-25"
-updated: "2026-11-24"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -98,9 +98,21 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 
 > 人形/Isaac 生态/快速 POC 选 GR00T N1.7（cross-embodiment 设计：relative end-effector action space、state/action 132 维、horizon 40；Policy Server 形态嵌控制回路，TensorRT 加速 H100 上 11.7→35.9Hz——无 NIM 是产品形态差异非能力缺陷）；研究 flow policy 选 π0；改架构做 baseline 选 OpenVLA；机械臂先 benchmark 再定。单篇咨询讨论成文，无自身实测。
 
+### Claim: Skydive 对 VLA 是"印证并加速"而非"改变"——第一次在前沿通用推理模型的规模上证明连续流进、动作流出可行；但云端推理容忍得了 GUI 的百毫秒延迟，容忍不了 50 Hz 的机械臂，机器人侧仍会落成边缘小模型加云端大模型的快慢分工
+
+- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.4
+- **状态**：active
+- **证据类型**：理论
+
+> 机器人 VLA 在 Skydive 之前就在走"边做边想"（见 [[action-chunking]] 的五种实时推理解法，均为 2025~2026 年工作）；Skydive 说明大模型做机器人大脑的"慢"正在被解决，"贵"没有（额度按小时算）。桌面是没有物理、传感器完美、动作确定的理想具身环境，所以真正会被改变的是 GUI agent 的基准、训练与 harness 形态。这条与本页"分层是能力结构，不必然是部署结构"一致：Skydive 更像把慢系统也拉到流式速度，而不是取消快慢分层。整条是作者判断，待机器人侧出现前沿规模的流式模型后验证。
+
 ## 冲突与演进
 
 - "structured output 在物理控制域不成立"（VLA01，09-17）被 FAST（VLA04，09-21）修正强度为"离散可行但代价在推理侧、瓶颈在分词"——两条 Claim 并存记录演进。
+- 2026-12-18：注入 Skydive 对 VLA 方向的影响一条（Computer Use 系列十）。
 
 ## 关联概念
 
@@ -108,9 +120,12 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 - [[action-chunking]] — `uses` 动作块是 VLA 输出的基本单位（块内并行去噪、块间闭环重规划）
 - [[computer-use]] — `contrasts` 同为"模型操作世界"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号
 - [[world-model]] — `contrasts` 信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果
+- [[computer-use]] — `contrasts` 桌面是没有物理与传感器噪声的具身环境：流式 computer use 与 VLA 同为"连续感知、连续动作"，延迟约束差一到两个数量级
 
 ## 来源日记
 
 - [[2026-09-17-周四]] — VLA 输出架构演进两篇成文
 - [[2026-09-20-周日]] — 分层选型决策
 - [[2026-09-21-周一]] — π 系列（π0/FAST/Hi Robot/π0.5/KI/RTC）两篇成文
+- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — 印证并加速、云端延迟与 50 Hz 控制的差距、快慢分工仍在
+

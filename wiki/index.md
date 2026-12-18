@@ -150,6 +150,7 @@ wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[prefix-caching]] — 前缀缓存：两条隐含假设，及循环状态为何让 Hybrid 命中归零
 - [[automatic-prompt-optimization]] — APO：文本梯度 + Beam Search，不动权重的 prompt 优化
 - [[rejection-sampling-finetuning]] — 拒绝采样微调（RAFT/STaR）：用 reward 造标签的自蒸馏式 SFT
+- [[rlvr]] — RLVR（可验证奖励强化学习）：解题难判题易的不对称、验证器的边界就是能力的边界、目标即监督（CodingDINO）、仿真器即验证器
 - [[skillopt]] — SkillOpt：把 agent skill 当 frozen agent 的可训练外部状态，把 SGD 纪律搬进文本空间
 - [[agent-lightning]] — Agent Lightning：method-agnostic 训练框架，APO→SFT→RL 三级阶梯换槽位不换框架
 - [[method-agnostic]] — 方法无关设计：换优化方法只换 algorithm 槽位、agent 与 reward 不改；store 控制平面是其物理基础

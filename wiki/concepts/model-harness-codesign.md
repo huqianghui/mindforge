@@ -1,7 +1,7 @@
 ---
 title: "Model-Harness Codesign（模型-Harness 协同设计）"
 created: "2026-07-14"
-updated: "2026-11-29"
+updated: "2026-12-18"
 tags:
   - wiki
   - concept
@@ -21,6 +21,7 @@ related:
   - "[[agent-loop-architecture]]"
   - "[[meta-harness]]"
   - "[[reinforcement-learning]]"
+  - "[[rlvr]]"
 ---
 
 # Model-Harness Codesign（模型-Harness 协同设计）
@@ -184,6 +185,28 @@ related:
 
 > Claw-SWE-Bench 用 350 个真实 issue（8 种语言、43 个仓库）和一套统一的适配协议，把通用 harness 放在同样的提示、运行预算、工作区约定和补丁提取方式下比较；v2 是 7 个 harness × 3 个模型、每个配置跑三遍取平均（v1 只有 5 个 harness × 2 个模型、单次运行，引用时注意版本）。以 GLM 5.1 为例，Pass@1 从 GenericAgent 的 62.9% 到 Hermes Agent 的 73.1%，总成本从 86 美元到 525 美元；DeepSeek-V4.1-Flash 下 Hermes Agent 以 36 美元做到 81.7%。适配层的影响更大：同一个 GLM 5.1，裸适配器 Pass@1 只有 19.3%（69.1% 的补丁打不上），完整适配器是 71.2%。HF 上同期出现反方向的证据：针对 pi harness 用强化学习训的 LoRA，关掉思考时 Terminal-Bench 2.1 从 39.5% 到 55.8%、SWE-bench Pro 难题集从 39.2% 到 64.7%，但模型卡的数字全部在 pi harness 下测得，换 harness 是否保留收益没有给。两边合起来：模型和 harness 的成绩是成对的，单报一个模型的分数不说 harness，信息是残缺的。与 [[meta-harness]] 里"同一模型换一层 harness 排名可跳 28 位"一致。
 
+### Claim: 会被后训练吃掉的推理端循环，是验证器便宜、公开、厂商也拿得到的那部分（编译、单测、渲染比对、物理仿真）；留下来的是验证器在自己手里的部分——业务口径、客户数据、专家判断、私有评估集
+
+- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.5
+- **状态**：active
+- **证据类型**：理论
+
+> 推理端多轮循环（harness）和训练端内化（后训练）的差别：搜索成本前者每次调用的用户付、后者训练一次所有用户摊；验证器前者每次推理都跑、后者只在训练时跑；能力前者存在 harness 代码和 prompt、后者存在权重；换模型后前者循环还在但要重调、后者能力随权重走、harness 可以变薄；前提前者是验证器能在线跑得起、后者是能大规模离线跑。CodingDINO 证明渲染比对这类循环能压进 27B 模型（单次保留 85.4%，见 [[rejection-sampling-finetuning]]），厂商更有理由做。由此本页"第一方绑定的优势在训练时对齐"会继续扩大；对做 harness 的人，评估集是唯一不会被下一个模型版本抹掉的资产。解读视频给的"简单 harness 窗口期 6~12 个月"是推断，未采信具体时长；哪些循环会先被内化也是作者判断，待后续模型版本验证。
+
+### Claim: 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上
+
+- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **首次出现**：2026-12-16
+- **最近更新**：2026-12-18
+- **置信度**：0.4
+- **状态**：active
+- **证据类型**：理论
+
+> Skydive 由 GPT-6.1 Terra 驱动；"只能用 Terra、不开放换模型"出自文章转述，2026-12-18 在 Meet Skydive 正文里没有找到这句（可能在 Help Center，未核对）。本页"第一方绑定的结构性优势在训练时对齐"又推进一格：能力层差异推理时适配不了，而流式输入输出本身就是能力层。作者估计开源 harness 有一年上下的时间差，这是推测；Realtime API 当前只有音频，没有公开模型能吃视频流出动作流。
+
 ## 冲突与演进
 
 - 2026-11-23：知识差距分析 2026-11-23 落实，新增"harness 当受控变量"一条（Claw-SWE-Bench v2 已读全文，pi-adapted 读模型卡原文）。
@@ -201,6 +224,8 @@ related:
 - 2026-11-24：/revalidate——确认 3（显式图 vs 隐式图 0.8 → 0.9、搜索挂载点、可分解四型）、修订 2（ChatGPT Work 现为 Chat / Work / Codex 三种体验、GPT-5.5 已退役；tool_mode 分布由"只有最强模型 code_mode_only"变为当代模型整代 code_mode_only）
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 2 条
 - 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（harness 按模型条目实例化，按 openai/codex main 重核、Ultra 回退代码位置更新）；"co-design 下沉到硅层"拟修订，进 LOOP_STATE 待审
+- 2026-12-18：注入"哪些推理端循环会被后训练吃掉"一条（Astra 后训练解读）。
+- 2026-12-18：注入流式 computer use 的不可插拔一条（Computer Use 系列十）。
 
 ## 关联概念
 
@@ -218,3 +243,6 @@ related:
 - [[Graph-Engineering的三重含义]] — 显式图 vs 隐式图路线对垒、"图的运维才是护城河"教训、模型写图的新特征
 - [[Codex-Desktop系列05：模型条目里的Harness]] — gpt-6-astra 条目九层解剖：per-model harness 实例化的直接证据
 - [[Codex-Desktop系列06：ModelInfo字段手册]] — rust-v0.153.1 源码逐字段核实：alias 化石、tool_mode 光谱、Ultra 语义、审批模型常量
+- [[GPT-6.3-Astra升级背后的后训练逻辑]] — 推理端循环与训练端内化五维对照、验证器在谁手里决定 harness 的留存价值
+- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — 流式形态下模型不可插拔、开源 harness 的时间差
+
