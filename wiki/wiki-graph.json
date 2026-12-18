@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-18",
   "stats": {
-    "nodes": 208,
-    "links": 995,
+    "nodes": 209,
+    "links": 1009,
     "orphan_links_removed": 0,
-    "claims": 1335,
+    "claims": 1361,
     "categories": 16
   },
   "nodes": [
@@ -326,8 +326,8 @@
       "category": "具身智能（Embodied AI）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 3,
-      "avg_confidence": 0.73,
+      "claims_count": 4,
+      "avg_confidence": 0.68,
       "claims": [
         {
           "statement": "块内并行去噪 + 块间闭环重规划的分工——因果依赖由重规划承担，不由生成顺序承担",
@@ -360,6 +360,17 @@
           "status": "active",
           "evidence": "π0 附录 D 一手数字：动作块生成延迟本机约 73ms（14+32+27），换算的\"10Hz\"只是最大串行推理调用速率；控制执行频率是 50Hz 级（块内动作逐步执行）；重规划频率是实验设置（20Hz 平台 16 步重规划 ≈1.25Hz），\"实验设置非架构上限\"。对照：π0 整块 flow matching 联合生成（10 步积分）vs π0-FAST 串行解码 30–60 token——生成方式决定延迟结构。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "实时推理的两难——同步推理每个动作块之间要停、异步推理不停但新块基于过期观察——已有五种解法：RTC 冻结必执行的动作补全其余、VLASH 条件化在推演出的未来状态、FASTER 把反应时间定义为首动作时间与执行步长共同决定、StreamingVLA 放弃分块改动作流匹配、事件触发式推理按场景变化调推理间隔",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "仅摘要：2026-12-18 逐篇打开 arXiv 摘要核对（[2506.07339](https://arxiv.org/abs/2506.07339)、[2512.01031](https://arxiv.org/abs/2512.01031)、[2603.19199](https://arxiv.org/abs/2603.19199)、[2603.28565](https://arxiv.org/abs/2603.28565)、[2609.22587](https://arxiv.org/abs/2609.22587)），描述与文章一致。RTC 不需重训，适用于任何扩散或流匹配 VLA，在执行当前块时生成下一块；VLASH 用上一块动作把机器人状态推演到执行时刻，摘要称反应延迟比同步推理最多低 11.8 倍；FASTER 指出反应时间服从由 TTFA 与执行步长共同决定的均匀分布，并用 Horizon-Aware Schedule 把即时反应的去噪压到一步；StreamingVLA 摘要称延迟加速 2.4 倍、执行停顿减少 6.5 倍；事件触发式推理按上次推理以来的场景变化调推理间隔，摘要称真实环境平均成功率 95%、比最强基线高 55 个百分点。这些数字都在各自实验设置下，未读全文，不跨论文比较。这一串工作是 Skydive\"边做边想\"在机器人侧的对应（见 [[computer-use]]）。",
+          "evidence_type": "实验论文",
           "review": ""
         }
       ]
@@ -4481,8 +4492,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 21,
-      "avg_confidence": 0.74,
+      "claims_count": 25,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "statement": "广义 Computer Use ⊃ Browser Use——操作 UI 层而非 API 层；Chrome integration 是接入方式而非中间层，狭义\"原生桌面 Computer Use\"与 Browser Use 是并列执行路径",
@@ -4712,6 +4723,50 @@
           "confidence": 0.6,
           "status": "active",
           "evidence": "客户端承载长驻的 agent loop、完整 UI（对话、技能栏、报告）、本地文件读写，不受标签页关闭影响；扩展穿透浏览器沙箱读写页面 DOM，复用用户已登录的会话（不需要 API 凭证），操作过程用户看得见。替代方案的问题：纯 Web 应用不能长驻、不能读本地文件；纯扩展 UI 空间有限、MV3 后台脚本有生命周期限制，撑不住复杂多轮对话；纯 API 要求平台开放完整接口，卖家后台没有；无头浏览器用户看不到过程、资源开销大、容易被反爬识别。这是 [[computer-use]] 里 Browser Use 路线在产品上的一种落法：执行位置贴近用户的浏览器状态，所以能力只能放在客户端。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "从轮询到流式：同一个模型，换掉\"截图、思考、动作、再截图\"的循环，反应时间快 17~26 倍、OSWorld 2.1 每任务从约 11 分钟降到约 2 分钟，准确率相近——速度来自取消轮次等待，不来自模型变强",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "2026-12-18 打开 OpenAI [Meet Skydive](https://openai.com/index/meet-skydive) 核对：反应时间口径是\"看到新信息到据此点击\"，Default 档快 17 倍、Fastest 档快 26 倍，基线是同一个 GPT-6.1 Terra 跑旧的 ChatGPT computer use（Fast 档）；OSWorld 2.1 上准确率与旧方式\"similar\"、未公布分数，用时约 2 分钟对 11 分钟，人类平均约 1.6 小时。做法是把整个桌面以连续视频送进模型、执行动作时也在看，语音以音频 token 直接进模型不经转写；图像、视频、音频不存储。回合制里 harness 是时钟、每一轮由它决定何时看一眼，等待期间模型是盲的；流式后世界是时钟，模型自己决定何时出手。发布方还说模型、网络、客户端三层任何一层慢整体就慢，推理栈与客户端都重建过——流式是端到端系统工程。",
+          "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "用前九篇的分层对照 Skydive：模型与 harness 之间从工具调用变成 Realtime 式的双向流会话，流里多了视频输入与动作输出；\"模型提议、策略放行、执行器落地\"三权分立还在，放行那一权从按轮检查变成在线探针；系列九\"token 由观察策略决定\"在这里退化为整桌面视频，额度因此按小时算。不变的三条直接沿用已有 Claim（额度按每周小时数折算：Pro 100 约 5 小时、Pro 500 Default 约 25 小时、Fastest 约 2.7 小时，与 ChatGPT、Codex 共用，Meet Skydive 核对）：执行位置决定能力归属、写入要能读回才算验证（验证从显式再截图变成连续观察）、OpenAI 自己承认仍要等页面加载与应用渲染、有些应用限制操作频率。Skydive 闭源、无论文，五处变化里的实现细节（会话级 KV cache、帧稀疏化、动作与感知 token 交错、WebRTC 类传输、用户输入优先的客户端仲裁）是作者推测。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "连续流没有停顿点，按轮检查的安全机制要重做成两级同步监控——快探针加推理复核，跑在动作发生之前；新系统召回率在多数类别持平或更高，第一级生物风险探针是唯一明显低于旧系统的一项",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "2026-12-18 打开 [GPT-6.1 Terra 系统卡 Skydive 附录](https://deploymentsafety.openai.com/gpt-6-1-terra/skydive) §10.4 核对：为生物、网络安全、misalignment、auto-review 各建了更快的第一级探针，标记内容升级到新的第二级推理系统（取代原来的推理模型监控步骤），两级对所有用户同步运行，能在有害回复或动作发生前介入。Table 15：第一级生物 90.3% 对旧系统 94.6%、网络安全 90.2% 对 90.6%（官方称接近持平）、misalignment 82.1% 对 80.7%；第二级生物 95.3% 对 80.0%、网络安全 90.3% 对 77.3%。发消息、永久删文件等动作会暂停几秒等用户确认。文章写\"只有第一级生物略低\"，按原表网络安全第一级也低 0.4 个点，官方归为持平，本条照原表写。",
+          "evidence_type": "产品与服务",
+          "review": ""
+        },
+        {
+          "statement": "\"桌面上的流式感知加动作\"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做\"边看边说\"、GUI agent 做\"看懂界面\"、机器人 VLA 做\"边做边想\"；GUI agent 停在回合制，主因是基准是回合制的",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "GUI agent 的主流基准（OSWorld 一类）都是\"给状态、出动作\"，论文自然也是回合制；ShowUI 名字里有 interleaved streaming，指的是训练序列里截图与动作交错，推理仍是一帧一动作。作者列的另外三个原因：难点在系统而非算法（连续视频的 KV cache、整桌面 token 预算、低延迟传输、客户端注入，发不了论文也付不起算力）；没有同时满足桌面分辨率、连续视频输入、动作输出与推理能力的开源模型；发布太新。社区划分与归因是作者的综述判断，各论文只按其摘要与文章转述；机器人侧的实时推理解法见 [[action-chunking]]。流式感知—动作循环本身暂不单独建页（HOLD，单篇定义）。",
           "evidence_type": "理论",
           "review": ""
         }
@@ -7731,8 +7786,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 16,
-      "avg_confidence": 0.76,
+      "claims_count": 17,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "statement": "三家公司独立演化出同一个分离原则",
@@ -7908,6 +7963,17 @@
           "status": "active",
           "evidence": "经 Work IQ 传 `agentId` 调 Copilot Studio agent 曾被判可行并上线：格式是调用方提示词要求的（生成方自己产出了\"证据\"）、`agentId` 对任意值回显、变慢另有解释——评估方读的全是生成方能伪造的信号。纠正法：选 agent 指令才会产生的指纹（`RELATED` 行）、去掉提示词里的格式要求、在\"直接用 agent / 待测路径 / 不经过 agent\"三处问并按矩阵判读，结论 `agentId` 被忽略。后续反例补一条纪律：被测方挂了知识源时，\"资料外问题\"可能已被写进资料（本库的实验记录又成了知识库 agent 的知识源，agent 合法答出），测试题要先 grep 知识文件。属\"有能力执行 vs 本次确实执行\"分开陈述的同族。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "OpenAI 马自达博客的原话（2026-12-18 全文核对）：\"generating new designs becomes faster and less costly, and the bottleneck shifts to evaluating those designs through high-fidelity physics simulations\"。agent 团队并行探索得越多，仿真时间越成为瓶颈；换成代理模型提速后，代理的准确性与适用范围又成了新瓶颈，且可能被钻空子。博客给出的研究方向是让 agent 学会何时信近似预测、何时花钱跑高保真仿真。和 [[model-harness-codesign]] 新增的\"harness 价值往评估侧移\"是同一判断在两个层面：训练侧（验证器决定后训练能力边界，见 [[rlvr]]）与使用侧（评估决定 agent 能被放手多远）。",
+          "evidence_type": "产品与服务",
           "review": ""
         }
       ]
@@ -9719,8 +9785,8 @@
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.72,
+      "claims_count": 8,
+      "avg_confidence": 0.71,
       "claims": [
         {
           "statement": "Evaluator 有三个正交维度——Judge（谁评）× Strategy（怎么评）× Criteria（评什么），不应压成一棵树",
@@ -9797,6 +9863,17 @@
           "status": "active",
           "evidence": "两变量坐标（[[cost-per-task]]）下：研究报告、代码风格、对话质量等左栏任务无 ground truth，评估只能是主观分——LLM-as-a-Judge 就是 RLHF learned reward model 在推理时的形态，覆盖面宽但可被投机、在离线回放里无法重新获得，因此难驱动 RL/RSI；右栏任务（报税 accept/reject、数据录入对源单据、QA 测试结果）有客观信号，评估应优先接 RLVR 式验证器，\"客服回复是否得体\"这类写不出验证器的才退回 judge。落地（FinOps 系列 03）：左栏桶 judge + 抽样人工校准，右栏桶每桶回答\"写得出验证器吗、信号延迟多久\"，答不出的暂不进优化阶梯 L2。另一维对照：judge 通过 LLM 生成文字做评估（有 rationale、可思维链、秒级、RLHF 训练的自报置信不与正确率对应），[[system-one-model]] 通过 typed decision 做判断（无理由、单次前向、校准是训练目标）——同一判断层的两种实现，DataCamp 的组合建议是 typed 决策做快速分类/路由层，困难 case 交 reasoning 模型。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "机器偏好不等于可用——视频评审模型每批都能选出一条，包括人一条都不要的批次；它只看静帧，看不见脸的变形、听不到节拍、判断不了口型，重复换序也不增加样本",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "06 作者明确选了三次首选，只有一次与 Astra 部分一致（2/4），另两次 0/4；第 04 批 Astra 四次换序都选同一条，理由谈的是踢腿、转向、鞋是否出框，提到外观只说\"较稳定\"，作者因四条人脸都变形全部否决；作者偏好 01B 是因为踩点，Astra 看不到声音。口径上：每批四次看的是同样四条片，96 次换序不是 96 个样本；评审模型兼任诊断者与修订文字的作者，隐藏标签挡不住对自己改过的画面的偏好；四个展示位置被选次数也不均（第三位 30 次、第一位 19 次）。05 的 20/24、06 的 58/96 都不能报成生成成功率。这是 [[generation-evaluation-separation]] 的反面实证：评估者与生成者没分开时，评估只剩相对排序。",
+          "evidence_type": "实测经验",
           "review": ""
         }
       ]
@@ -10487,8 +10564,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 13,
-      "avg_confidence": 0.81,
+      "claims_count": 15,
+      "avg_confidence": 0.76,
       "claims": [
         {
           "statement": "Agent = Model + Harness——模型是引擎，harness 是整辆车",
@@ -10630,6 +10707,28 @@
           "confidence": 0.7,
           "status": "active",
           "evidence": "Claw-SWE-Bench 用 350 个真实 issue（8 种语言、43 个仓库）和一套统一的适配协议，把通用 harness 放在同样的提示、运行预算、工作区约定和补丁提取方式下比较；v2 是 7 个 harness × 3 个模型、每个配置跑三遍取平均（v1 只有 5 个 harness × 2 个模型、单次运行，引用时注意版本）。以 GLM 5.1 为例，Pass@1 从 GenericAgent 的 62.9% 到 Hermes Agent 的 73.1%，总成本从 86 美元到 525 美元；DeepSeek-V4.1-Flash 下 Hermes Agent 以 36 美元做到 81.7%。适配层的影响更大：同一个 GLM 5.1，裸适配器 Pass@1 只有 19.3%（69.1% 的补丁打不上），完整适配器是 71.2%。HF 上同期出现反方向的证据：针对 pi harness 用强化学习训的 LoRA，关掉思考时 Terminal-Bench 2.1 从 39.5% 到 55.8%、SWE-bench Pro 难题集从 39.2% 到 64.7%，但模型卡的数字全部在 pi harness 下测得，换 harness 是否保留收益没有给。两边合起来：模型和 harness 的成绩是成对的，单报一个模型的分数不说 harness，信息是残缺的。与 [[meta-harness]] 里\"同一模型换一层 harness 排名可跳 28 位\"一致。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "会被后训练吃掉的推理端循环，是验证器便宜、公开、厂商也拿得到的那部分（编译、单测、渲染比对、物理仿真）；留下来的是验证器在自己手里的部分——业务口径、客户数据、专家判断、私有评估集",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "推理端多轮循环（harness）和训练端内化（后训练）的差别：搜索成本前者每次调用的用户付、后者训练一次所有用户摊；验证器前者每次推理都跑、后者只在训练时跑；能力前者存在 harness 代码和 prompt、后者存在权重；换模型后前者循环还在但要重调、后者能力随权重走、harness 可以变薄；前提前者是验证器能在线跑得起、后者是能大规模离线跑。CodingDINO 证明渲染比对这类循环能压进 27B 模型（单次保留 85.4%，见 [[rejection-sampling-finetuning]]），厂商更有理由做。由此本页\"第一方绑定的优势在训练时对齐\"会继续扩大；对做 harness 的人，评估集是唯一不会被下一个模型版本抹掉的资产。解读视频给的\"简单 harness 窗口期 6~12 个月\"是推断，未采信具体时长；哪些循环会先被内化也是作者判断，待后续模型版本验证。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "Skydive 由 GPT-6.1 Terra 驱动；\"只能用 Terra、不开放换模型\"出自文章转述，2026-12-18 在 Meet Skydive 正文里没有找到这句（可能在 Help Center，未核对）。本页\"第一方绑定的结构性优势在训练时对齐\"又推进一格：能力层差异推理时适配不了，而流式输入输出本身就是能力层。作者估计开源 harness 有一年上下的时间差，这是推测；Realtime API 当前只有音频，没有公开模型能吃视频流出动作流。",
           "evidence_type": "理论",
           "review": ""
         }
@@ -13254,7 +13353,7 @@
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 9,
+      "claims_count": 10,
       "avg_confidence": 0.82,
       "claims": [
         {
@@ -13355,6 +13454,17 @@
           "evidence": "专家经验固化的第三条路线（除 pipeline 化、reward 化外）是轨迹蒸馏：把专家完整的工作过程——包括犹豫（\"这个角度试了又放弃\"）、否决（\"这段删掉，理由是…\"）、改写（改前改后对照）——记录成示范轨迹当 SFT 数据，让模型模仿的不是最终产出而是决策过程。与本页拒绝采样的衔接：筛选标准从\"结果对\"（ORM 级）升级为\"过程和结果都好\"（PRM 级，见 [[process-reward-model]]）——结果侥幸正确但中间过程不可靠的轨迹不进训练集，否则会把\"碰运气\"固化进权重。这把\"用 reward 造标签\"扩展到主观领域：没有精确匹配 grader 时，专家的步骤级判断就是造标签的 reward。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：专家示范 SFT 轨迹"
+        },
+        {
+          "statement": "\"把搜索成本内化进权重\"在多轮 agent 上有了量化实证——CodingDINO 同一份权重推理时不看渲染、只生成一次，平均保留多轮版 85.4% 的质量；仍需多轮的是会动的元素与要精确对齐的轮廓",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "2026-12-18 打开论文 HTML 版核对（[arXiv 2611.40817 v2](https://arxiv.org/html/2611.40817v2)）：CodingDINO-Single 与 CodingDINO 共享权重，12 项主指标上首稿平均保留 85.4%，其中 10 项超过轨迹老师 DeepSeek-V4.1-Flash；反馈仍带来增益的地方是 AnimWeb-Bench 速度 0.241→0.371、DrawAI-Bench 边缘 F1 0.341→0.510；带交互的推理 token 比老师少 5.0~6.9 倍（90 个配对任务上平均 0.528M 对 2.635M）。论文自己的结论是 \"training in the loop reduces reliance on the loop at inference\"。这是本页\"答对了为什么还训练\"一条（pass@k→pass@1）在多轮 agentic RL 上的续证：训练时在写、渲染、看图、改的循环里学，推理时大部分能力已在首稿里；更新机制是 GRPO 不是 RAFT，数据哲学相同（见 [[rlvr]]）。",
+          "evidence_type": "实验论文",
+          "review": ""
         }
       ]
     },
@@ -13579,6 +13689,71 @@
           "status": "active",
           "evidence": "GitHub 显示 README 时去掉 JS，Canvas 图谱是空白——把坐标提前算好写进 SVG，\"镜头巡游\"用 SMIL `<animate>` 实现（约 120 KB、66 个动画元素），外包链接跳到可交互版本。PowerPoint / Keynote 插入 SVG 只显示静态图形，SMIL 与 CSS 动画都不播：静态图按 2 倍分辨率转 PNG；动画逐帧渲染成 MP4（暂停全部动画、按帧设时间后截图，见 [[clock-driven-rendering]]）。只用 SMIL 与 CSS、不写 JS 的动态 SVG 在 Obsidian 与 GitHub 上都能直接播放。",
           "evidence_type": "",
+          "review": ""
+        }
+      ]
+    },
+    {
+      "id": "rlvr",
+      "type": "concept",
+      "title": "RLVR (Reinforcement Learning with Verifiable Rewards)",
+      "summary": "RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那一类：数学答案对不对、代码过不过测试、渲染图像不像目标图、仿真里阻力降没降。它和 RLHF 的区别在 reward 的来源——RLHF 用人对两条回复的偏好训练出一个 learned reward model，给主观分；RLVR 不需要 reward model，验证器给客观信号。两者再加 TypeSafe 的 RLCD（以参考概率分布为目标）构成三种 reward 来源，对照放在 [[reinforcement-learning]] 与 [[system-one-model]]。\n\n它能成立靠一个不对称：解题难、判题易。写出通过所有测试的代码很难，跑一遍测试几秒钟。只要这个不对称存在，就能让模型在大量题目上反复尝试、按验证结果更新，把\"偶尔做对\"拉成\"稳定做对\"。代价也由同一个不对称决定：**只有写得出验证器的任务才有信号**，验证器量化不了的维度，后训练帮不上；验证器本身的偏差（代理指标、仿真近似）会被优化器放大。",
+      "tags": [
+        "wiki",
+        "concept",
+        "reinforcement-learning",
+        "post-training",
+        "verifier",
+        "reward-design"
+      ],
+      "category": "LLM 推理与训练",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 4,
+      "avg_confidence": 0.68,
+      "claims": [
+        {
+          "statement": "RLVR 的前提是\"解题难、判题易\"的不对称——reward 来自程序化验证器，不需要 learned reward model；覆盖面因此等于\"写得出验证器的任务\"",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-09-26",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "编程、数学、渲染比对、物理仿真都有自动、便宜、准确的判题器，RL 就能把推理时靠多次采样才找到的好答案在训练时找到并写进权重（与 [[rejection-sampling-finetuning]] 的 pass@k→pass@1 是同一数据哲学，区别只在更新机制）。FinOps 02 把同一条线放到业务上：报税有 accept/reject、数据录入能对源单据，这些\"too bad to be useful\"栏的任务反而 reward 最充足；\"客服回复是否得体\"没有验证器，只能退回 [[llm-as-a-judge]]，即 RLHF 的推理时版本。工程上的两个限制（覆盖面、真实信号延迟且稀疏需要近端代理）见 [[process-reward-model]]。",
+          "evidence_type": "理论（长效）",
+          "review": ""
+        },
+        {
+          "statement": "验证器的边界就是能力的边界——CG 建模、PCB、编程、机器人对训练者是同一件事：各有确定、可量化、能自动跑的验证环境；验证器量化不了的，模型就不在那上面变强",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "6.3 Astra 进步最明显的四个领域在行业上互不相干，共同点是验证环境：CG 有\"渲染结果对参考图\"的视觉特征差距，编程有测试，PCB 有设计规则检查，机器人有仿真。由此推出 CG 上\"给参考图能精确复刻、从零设计质感一般\"——有参考图才有奖励，\"设计得好\"没有量化定义，模型学到的是\"像\"不是\"好\"。这一条是对后训练路线的解释性判断：四领域的划分与\"复刻强、从零弱\"的观察来自解读视频与作者自己的使用，OpenAI 未公布 6.3 的后训练细节；版本号从 6.2 到 6.3 而非 GPT-7 也只是旁证。",
+          "evidence_type": "理论",
+          "review": ""
+        },
+        {
+          "statement": "目标本身就能当监督信号——CodingDINO 不需要标准答案代码，reward 只看执行是否成功与渲染是否像目标；硬规则是失败一律 0 分",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "2026-12-18 打开论文 HTML 版核对（[arXiv 2611.40817 v2](https://arxiv.org/html/2611.40817v2) §7.3 与训练设置）：对每对目标图与渲染图，冻结的 DINOv2-L 与 DINOv3-L/16 编码整帧，取最后一层 CLS token 的余弦相似度；Three.js 与 Blender 另用 Depth Anything V2 Small 估相对深度，归一化后比一致性；GRPO 对每个目标比较 8 条 rollout，执行失败的 episode 以 0 分进入组内比较。基座 Qwen3.8-27B，先用 DeepSeek-V4.1-Flash 生成并验证过的轨迹做 SFT，再做多轮 agentic RL。这是 RLVR 在感知型任务上的一个完整公开样本：验证器是\"执行器 + 冻结的视觉编码器\"，不是规则或单测。",
+          "evidence_type": "实验论文",
+          "review": ""
+        },
+        {
+          "statement": "仿真器就是验证器、工作流就是训练任务——OpenAI 把流体、结构、机器人的仿真优化做成训练任务，未见任务上内部模型给更多推理时间后 0.26→0.52，Astra 停在 0.21~0.25",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "2026-12-18 打开 OpenAI 博客 [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra) 全文核对：未见任务包括整车降阻、承受多种载荷的自行车车架、能操作物体的机械手，产出用仿真工具按功能目标打分，数字与文章一致。限定条件要一起记：是未发布的内部模型、厂商自报、仿真打分而非实物；它说明的是方向（仿真优化工作流可以直接当 RLVR 环境），不是可复现的基准结果。同一篇博客也给出了反面：用代理模型（surrogate）加速评估后，agent 可能找到钻代理误差而非真正改善气动的设计——验证器的偏差会被优化放大，见 [[reward-design-three-inputs]]。",
+          "evidence_type": "产品与服务",
           "review": ""
         }
       ]
@@ -15156,8 +15331,8 @@
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 8,
-      "avg_confidence": 0.78,
+      "claims_count": 9,
+      "avg_confidence": 0.74,
       "claims": [
         {
           "statement": "Turn-Taking 不等于端点检测",
@@ -15245,6 +15420,17 @@
           "status": "active",
           "evidence": "实测时序：`response.done status=completed` 后 10 ms 候选人开口触发 `speech_started`，随后连续说 5.1 秒 Azure 没有任何事件。根因是**投递与播放的时间尺度不同**——Azure 在 783 ms 内投递了 4275 ms 的音频，候选人开口时服务端眼里早已没有\"正在进行的 response\"，要截断的内容全在**客户端播放队列**里，服务端碰不到。所以「取消正在播的 response」这一判起动作在 WS PCM 路上不成立。限定范围：数字人在场时音频走 WebRTC 音轨、RTP 由 Azure 持续推送可随时停，机制不同，原结论在那条路上很可能成立但未测（有形象时不发 `response.audio.delta`，实验做不出来）。产品侧后果是「候选人插话要不要掐掉已排队音频」变成纯客户端决定，该项目选择不掐（重叠最多约 4 秒，听两个声音比漏半道题可接受）。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "截图式 computer use 是半双工在 GUI 域的翻版——\"截图、思考、动作、再截图\"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "本页\"半双工卡在模型与对话层的轮次状态机，而非传输层\"与\"端到端架构把 turn-taking 内化为模型能力\"两条，在 Skydive 上换了个域重现：回合制里 harness 决定每轮何时看一眼，流式后模型自己决定何时出手，所以能在用户话没说完时就开始第一步、在动画播完那一刻接着动（Meet Skydive 原文）。Meet Skydive 原文写的是\"always prioritize user inputs over agent inputs, so you can take control at any time by moving your mouse\"（2026-12-18 核对）；仲裁放在独立于模型的客户端逻辑里是作者推断，官方未公开实现。Voice Live 里的双通道传输、事件协议与打断处理，会原样出现在流式 computer use 的客户端与传输层（见 [[realtime-protocol-selection]]）。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -15374,8 +15560,8 @@
       "category": "媒体生成（Media Generation）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 6,
-      "avg_confidence": 0.63,
+      "claims_count": 10,
+      "avg_confidence": 0.62,
       "claims": [
         {
           "statement": "研发方、后训练方、推理服务方、接入平台是四个不同角色——Foundry 上的视频模型由 fal 推理，fal 一段在 Microsoft 设施之外，Microsoft 的产品条款与 DPA 不覆盖它",
@@ -15440,6 +15626,50 @@
           "confidence": 0.6,
           "status": "active",
           "evidence": "用参考视频让 H3 Max 迁移一个\"单手挥动\"，三条都成了\"双手举起\"；LTX Fast 的 12 秒长镜头越过了终点。与\"保住长相差别很大\"那条合起来，就是选型时视频模型只接\"只要好看\"的部分，必须精确的交给代码或 3D（见 [[video-production-route-selection]]）。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "关键帧纠错只修得了能在一帧里画清楚的问题——人物外观漂移、道具在不在画面、收尾停在什么姿势；在时间上展开的东西（高踢的幅度与时机、先遮后露、说话时的嘴）由视频模型自己决定，关键帧只定住两头",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "05 用 GPT‑6.3 Astra 看 A 的抽帧找出失败的那一秒、GPT Image 2.6 改那一帧、再交回同一视频部署重拍，5 款模型 8 组长镜头各 A（原片）/R（逐字节重抽）/D（纠错）一条：H3 Max Turbo 的短发从中段保持到收尾，Kling 对白人物与损坏面板持续同框；但 Kling 灰棚 D 的伸腿早于指令的 6~9 秒且低于原片，LTX Fast 要求 3.5 秒拉到全身实际约 6 秒，对白 D 第二句嘴几乎不动，航拍 D 越瀑之前已露出湖面。按测试约定\"原片至少一项关键失败在中后段被修好且没有同样严重的新问题\"逐组对，只有外观一组达标。每个条件只有一条 D，人工未做可用性评分。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "给了尾帧，终点就会被执行，过程不会——7 组 D 的末帧与目标图的 RGB 平均绝对差 1.87~5.60，没拿到目标图的 A、R 为 17.93~48.66；同一批 D 的中段动作照样提前、偏晚或缩水",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "画面等比缩到 320 宽、按 RGB 三通道算与目标图的平均绝对差（0~255）。A、R 从未收到目标图，这个差只说明指定终点确实被采用，不能用来给整条片打分；拉近、构图、背景亮度都会改变数值。五条灰棚 D 结尾都出现了指令写明的正面双脚抬跟，A、R 原指令只要求\"踮脚\"，不能据此判它们失败；LTX Pro 的 D 这个姿势只清楚保持约 0.2 秒。测试约定本来就规定给了首尾帧后中间 20%~80% 权重最高。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "拆开测时，修订文字主要抬高运动、编辑过的图主要抬高时间一致性与画质，两者都改均值最高但不是两份加分相加——8 个场景 6 个交互为负，两个 LTX 舞蹈是修订文字依赖编辑图才起作用",
+          "source": "Media-Generation系列06：只改文字还是只改画面",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "06 在同一部署、同一动作清单、同一图片位置下拍四种做法（原文原图 / 只改文字 / 只改画面 / 两者都改），每种独立生成三次、共 96 条。Astra 四次换序评分取中位数、三次平均、八场景等权：四项均值 3.516 / 3.812 / 3.990 / 4.172；只改文字运动 +0.729、画质 −0.021，只改画面时间一致性 +0.604、画质 +0.479，两者都改的运动分 4.083 低于只改文字的 4.146；LTX 2.5 Pro 只改文字 −0.208、只改画面 +0.292、两者都改 +0.833。限定：机器只看抽帧、1~5 等级分、每格三次、八场景六个是舞蹈；对照组本身也带未编辑的真实帧，所以\"只改画面\"说的是在已有图像约束下编辑这张图的作用。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "人物外观跟着编辑过的图走，不跟着文字走——H3 Max Turbo 三次重拍里，用编辑图的两种做法时间一致性三次都是满分，未编辑帧的两种在 2~3；指令里写\"保持原来的脸和短发\"保不住",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "06 第 01 批作者盲看记下\"A、D 后段发型和五官（眉毛、酒窝）变化明显，B、C 好一些\"，揭晓后保住外观的两条恰是只改画面与两者都改；第 24 批面部拼图同样是用编辑图的两条保持短发，另两条分别从约 7.5 秒、12.8 秒长出长发。05 的 Turbo 原片与逐字节重抽也都在第 5~8 秒长出长鬓角，D 保住。机器打分与两批人工 / 拼图复核方向一致；第 11 批只有机器分。",
           "evidence_type": "实测经验",
           "review": ""
         }
@@ -15523,8 +15753,8 @@
       "category": "具身智能（Embodied AI）",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.72,
+      "claims_count": 8,
+      "avg_confidence": 0.68,
       "claims": [
         {
           "statement": "动作输出从离散 token 转向连续动作头的四个原因——精度平滑性、频率延迟、多峰分布（最本质）、维度间耦合；主流系统仍是分层的",
@@ -15601,6 +15831,17 @@
           "status": "active",
           "evidence": "人形/Isaac 生态/快速 POC 选 GR00T N1.7（cross-embodiment 设计：relative end-effector action space、state/action 132 维、horizon 40；Policy Server 形态嵌控制回路，TensorRT 加速 H100 上 11.7→35.9Hz——无 NIM 是产品形态差异非能力缺陷）；研究 flow policy 选 π0；改架构做 baseline 选 OpenVLA；机械臂先 benchmark 再定。单篇咨询讨论成文，无自身实测。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "Skydive 对 VLA 是\"印证并加速\"而非\"改变\"——第一次在前沿通用推理模型的规模上证明连续流进、动作流出可行；但云端推理容忍得了 GUI 的百毫秒延迟，容忍不了 50 Hz 的机械臂，机器人侧仍会落成边缘小模型加云端大模型的快慢分工",
+          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.4,
+          "status": "active",
+          "evidence": "机器人 VLA 在 Skydive 之前就在走\"边做边想\"（见 [[action-chunking]] 的五种实时推理解法，均为 2025~2026 年工作）；Skydive 说明大模型做机器人大脑的\"慢\"正在被解决，\"贵\"没有（额度按小时算）。桌面是没有物理、传感器完美、动作确定的理想具身环境，所以真正会被改变的是 GUI agent 的基准、训练与 harness 形态。这条与本页\"分层是能力结构，不必然是部署结构\"一致：Skydive 更像把慢系统也拉到流式速度，而不是取消快慢分层。整条是作者判断，待机器人侧出现前沿规模的流式模型后验证。",
+          "evidence_type": "理论",
           "review": ""
         }
       ]
@@ -17440,8 +17681,8 @@
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
-      "claims_count": 7,
-      "avg_confidence": 0.75,
+      "claims_count": 8,
+      "avg_confidence": 0.76,
       "claims": [
         {
           "statement": "reward 设计不是写规格是做实验——第一天就需要三份输入，只用业务直觉拍权重是可在设计当时发现的缺陷",
@@ -17518,6 +17759,17 @@
           "status": "active",
           "evidence": "[[cost-per-task]] 的 success 字段由接收方判定（生产方不得自评），这份验收分逐字节不动作业务口径与历史比较基准；用于训练/优化的 reward 单独设计——可拆 judge、约束饱和分量、加确定性规则。不分家的后果是 Goodhart：把 cost per task 直接当优化目标，agent 学到省钱但降质（少验证、缩输出、模糊情况直接宣告完成），生产方看 cost 在降接收方看错误成本在升。三份输入之外补一条 FinOps 侧纪律：先把 reward 做稳再让轮子转快——客户侧 APO 摆动主因是评估噪声，同一 reward 进 RL/RSI 后噪声仍是第一大不稳定源，扩大评估集、同 prompt 多次采样取均值、拆 judge 降分母噪声要在加速内圈前完成。RLVR 式信号（对源单据规则校验、测试结果、对账结论）是\"确定性规则分白送零噪声\"的业务侧来源；其延迟与稀疏用 [[process-reward-model]] / 规则校验 / 抽样人工复核作近端代理。左栏桶（无 ground truth）只能 LLM judge + 抽样人工校准。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "局部代理指标被当成最终目标，优化器会找到代理改善、目标反转的路——马自达车头面板局部总压损失降 12.8%，整车高精度仿真总阻力反而上升；用代理模型加速评估同样会被钻空子",
+          "source": "GPT-6.3-Astra升级背后的后训练逻辑",
+          "first_seen": "2026-12-16",
+          "last_updated": "2026-12-18",
+          "confidence": 0.8,
+          "status": "active",
+          "evidence": "2026-12-18 打开 OpenAI 博客 [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra) 全文核对：Astra 约 24 小时试了几十种 face upper（连接格栅与引擎盖的面板）形状，在 OpenFOAM 车头仿真里找到局部总压损失比量产件低 12.8% 的方案，安装点不变、外扩受限；马自达用 STAR-CCM+ 做整车瞬态仿真后，车头改善保住了，整车阻力上升——车头气流保留更多能量，被导到车身两侧卷进车尾、扰乱尾流，车尾新增阻力超过车头收益。之后改为 4 组、每组 4 个 agent（未发布的内部模型）按车身区域分工、共享留言板，较长 OpenFOAM 仿真估计降阻 9.3%（仍是仿真估计）。博客也写了下一个坑：用代理模型（surrogate）预测性能后可在 4 小时内试 1,200 多个设计，但 agent 可能找到利用代理误差而非真正改善气动的设计。这是\"两本账分家\"放大到整车物理的版本：优化用的局部指标与验收用的整车指标不是一回事，代理越便宜，越要定期回到高保真验收对账。",
+          "evidence_type": "产品与服务",
           "review": ""
         }
       ]
@@ -17750,7 +18002,7 @@
       "id": "video-model-test-plan",
       "type": "method",
       "title": "Video Model Test Plan",
-      "summary": "视频模型榜单名次一换榜就变，厂商公布的速度多是推理时间，单价也不等于每条能用的视频要花多少。要在自己的场景里选模型，得用一套小而完整的测试：先确认接口能通，再用同一条 Prompt 拉齐基线，然后按能力分项测；每次生成按同一组字段记录，计时把推理、提交到完成、端到端分开，按抽卡率把单价折算成每条可用视频的成本再比。\n\n这套方案在 Foundry 上的五个视频模型跑完过一遍（93 次请求、90 条成片）。",
+      "summary": "视频模型榜单名次一换榜就变，厂商公布的速度多是推理时间，单价也不等于每条能用的视频要花多少。要在自己的场景里选模型，得用一套小而完整的测试：先确认接口能通，再用同一条 Prompt 拉齐基线，然后按能力分项测；每次生成按同一组字段记录，计时把推理、提交到完成、端到端分开，按抽卡率把单价折算成每条可用视频的成本再比。\n\n这套方案在 Foundry 上的五个视频模型跑完过一遍（93 次请求、90 条成片）。2026-12-17 又加了第 5 步纠错复测，跑了两轮：先是 8 组长镜头各一条原片、逐字节重抽、关键帧纠错重拍（24 条），再把修订文字与编辑图拆开、四种做法各重拍三次（96 条）。",
       "tags": [
         "wiki",
         "method",
@@ -17761,7 +18013,7 @@
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
-      "claims_count": 1,
+      "claims_count": 6,
       "avg_confidence": 0.6,
       "claims": [
         {
@@ -17773,6 +18025,61 @@
           "status": "active",
           "evidence": "同为 1080p 的 10 秒视频单价差一倍多，但一次出可用片的比例不同，可用片成本的排序可能反过来；计时拆成推理、提交到完成、取结果、下载、端到端五段，选型对比只用端到端。和 [[cost-per-task]] 的\"每成功任务成本\"是同一个思路。",
           "evidence_type": "",
+          "review": ""
+        },
+        {
+          "statement": "一个配置只跑一条，看到的是一次样本——要判断改动有没有用，同批必须带\"原请求逐字节重抽\"对照",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "系列 03 每个配置只取一条时，H3 Max Turbo 是保住长相最好的一个；05 用同一张照片同样要求重跑，原片与逐字节相同的重抽都在第 5~8 秒长出长鬓角。两次都漂不能说明模型退步，上次稳也只说明那次抽到了稳的。航拍组里普通重抽反而在\"先遮后露\"上胜过纠错片，没有 R 就会把 D 的终景改善全算成纠错的功劳。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "抽帧密度决定结论——半秒一帧的评审漏掉了原片里落在两个采样点之间的高踢，动作类验收要回到原始帧率",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.7,
+          "status": "active",
+          "evidence": "H3 Max 原片 8.25 秒踢过肩、Kling 原片 8.75 秒脚尖过头顶，都比各自的纠错片高，也都正好落在 8.00 / 8.50、8.50 / 9.00 之间；18 条舞蹈按每秒约 8 帧复查 2,172 个时点才发现。姿态检测也帮不上：片长 20%~90% 的 1,524 个样点里，按阈值判出高踢的只有 6 条片的 8 个点，H3 Max 原片与舞台组 A、R 原帧里清清楚楚的高踢都是零命中。原始盲评保留不改，逐帧复核单列。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "台词转写逐词命中，不等于画面里的人在说——对白要分开记\"说没说对、嘴看不看得见、看得见时对不对得上、声音与环境配不配\"，被遮住的那段只能记为不可判断",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "05 三条 15 秒对白 Whisper tiny 都完整识别出台词，纠错片第二句 13.33~14.96 秒连续 40 帧嘴几乎停在同一个半张姿势；06 的 12 条对白转写全部逐词命中，作者听看第 02 批判 A、C、D 三条口型都没对上，B 前段嘴被挡住——作为镜头处理是加分，作为口型证据只能记不可判断（原指令要求说话时能透过面罩看见嘴）；C 的环境音另获肯定，与口型不合是两条独立评价。系列 03\"单段对白 15 条转写全中\"一条结论因此要加\"口型未经检查\"的保留。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "先遮后露的镜头，先查首帧有没有提前把答案露出来——共用一张已露出湖面的开场时，改尾帧和改文字都救不回\"越过瀑布才看见\"",
+          "source": "Media-Generation系列05：用关键帧纠错重拍长镜头",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.6,
+          "status": "active",
+          "evidence": "05 的航拍纠错片沿用原片开场，Astra 诊断已指出开场露出内陆水面、并要求 13 秒后才揭示，拍出来 10.88 秒越瀑之前就看到后方青绿色水带；普通重抽把湖藏到 14~15 秒，盲评两次选它。06 四种做法共用同一张开场，三次重拍里两者都改减原文原图为 −0.750、+1.000、−0.125，平均只高 0.04，机器评语写明\"四条开场均可见岛内亮色水面\"。",
+          "evidence_type": "实测经验",
+          "review": ""
+        },
+        {
+          "statement": "测踩点要带随机基线，并把\"单个动作贴拍\"和\"整段贴拍\"分开——主拍半秒一个时，正负两帧的窗口约占六分之一拍，动作和音乐无关也有约三分之一的机会碰上",
+          "source": "Media-Generation系列06：只改文字还是只改画面",
+          "first_seen": "2026-12-17",
+          "last_updated": "2026-12-18",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "06 第 03 批作者四条都觉得不错、分不出好坏，交给 AI 测：估出主拍（118~120 BPM）与逐帧姿态的全身减速点，3.5~12.5 秒窗口里 03C 有 6/14 个动作落在两帧以内最多，03A 时差中位数最小（95 毫秒），03D 的高踢与主拍相差不足一帧；把音乐整体错开一个周期内 240 个位置，03C 有 53 个位置达到或超过原来的 6 次。03B 一串动作都比主拍早约 0.2 秒、按半拍计反而贴拍——听着有节奏与踩在主拍上是两回事。共同窗口只有九秒，给不出整段第一名，与人工\"难分高下\"一致。",
+          "evidence_type": "实测经验",
           "review": ""
         }
       ]
@@ -22027,6 +22334,12 @@
       "description": "两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）"
     },
     {
+      "source": "llm-as-a-judge",
+      "target": "video-model-test-plan",
+      "relation_type": "constrains",
+      "description": "视频复测里机器评审只能给相对偏好，可用性门槛要由人工定"
+    },
+    {
       "source": "llm-serving",
       "target": "hybrid-linear-attention-architecture",
       "relation_type": "part-of",
@@ -23035,6 +23348,12 @@
       "description": "共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）"
     },
     {
+      "source": "reinforcement-learning",
+      "target": "rlvr",
+      "relation_type": "part-of",
+      "description": "子项：reward 来自程序化验证器的一支，与 RLHF、RLCD 按 reward 来源并列"
+    },
+    {
       "source": "rejection-sampling-finetuning",
       "target": "agent-lightning",
       "relation_type": "part-of",
@@ -23099,6 +23418,12 @@
       "target": "diffusion-model",
       "relation_type": "contrasts",
       "description": "同为生成方法选型语境：RAFT 适用范围讨论曾浅提扩散（跨域仅此一处独立引用）"
+    },
+    {
+      "source": "rejection-sampling-finetuning",
+      "target": "rlvr",
+      "relation_type": "contrasts",
+      "description": "同一数据哲学，RLVR 用策略梯度更新、RAFT 用 SFT 更新；CodingDINO 的单次保留率是两者共同的\"内化\"证据"
     },
     {
       "source": "relationship-based-access-control",
@@ -23183,6 +23508,42 @@
       "target": "frame-driven-rendering",
       "relation_type": "uses",
       "description": "立即模式内容进视频要按帧号重画（Remotion 无头浏览器逐帧截图）"
+    },
+    {
+      "source": "rlvr",
+      "target": "reinforcement-learning",
+      "relation_type": "part-of",
+      "description": "LLM RL 按 reward 来源分出的一支（另两支是 RLHF 与 RLCD）"
+    },
+    {
+      "source": "rlvr",
+      "target": "rejection-sampling-finetuning",
+      "relation_type": "contrasts",
+      "description": "同一数据哲学（验证器挑出好答案写进权重），RAFT 用 SFT 更新、RLVR 用策略梯度"
+    },
+    {
+      "source": "rlvr",
+      "target": "process-reward-model",
+      "relation_type": "uses",
+      "description": "终点信号延迟稀疏时用 PRM 作近端代理"
+    },
+    {
+      "source": "rlvr",
+      "target": "generation-evaluation-separation",
+      "relation_type": "implements",
+      "description": "生成由策略做、判定交给独立验证器，是分离原则在训练循环里的落点"
+    },
+    {
+      "source": "rlvr",
+      "target": "model-harness-codesign",
+      "relation_type": "grounds",
+      "description": "厂商拿得到验证器的推理端循环会被后训练内化，harness 的价值往评估侧移"
+    },
+    {
+      "source": "rlvr",
+      "target": "llm-as-a-judge",
+      "relation_type": "contrasts",
+      "description": "写不出验证器的任务退回 judge 打分，即 RLHF 的推理时版本"
     },
     {
       "source": "rtk-token-compression",
@@ -23593,6 +23954,12 @@
       "description": "Semantic VAD 决定\"什么时候说\"，G2P 决定\"怎么说\"——不同层级但存在间接耦合"
     },
     {
+      "source": "turn-taking",
+      "target": "computer-use",
+      "relation_type": "contrasts",
+      "description": "同一轮次状态机问题的 GUI 域版本：截图式 computer use 是半双工，流式 computer use 把轮次内化进模型"
+    },
+    {
       "source": "verl",
       "target": "reinforcement-learning",
       "relation_type": "implements",
@@ -23647,6 +24014,12 @@
       "description": "视频模型的选型与评估做法"
     },
     {
+      "source": "video-generation-model",
+      "target": "llm-as-a-judge",
+      "relation_type": "uses",
+      "description": "两轮复测用 Astra 做诊断与换序盲评；机器偏好与人能不能用要分开记"
+    },
+    {
       "source": "viseme",
       "target": "speech-technology-stack",
       "relation_type": "part-of",
@@ -23687,6 +24060,12 @@
       "target": "world-model",
       "relation_type": "contrasts",
       "description": "信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果"
+    },
+    {
+      "source": "vision-language-action-model",
+      "target": "computer-use",
+      "relation_type": "contrasts",
+      "description": "桌面是没有物理与传感器噪声的具身环境：流式 computer use 与 VLA 同为\"连续感知、连续动作\"，延迟约束差一到两个数量级"
     },
     {
       "source": "voice-activity-detection",
@@ -24391,6 +24770,12 @@
       "description": "judge 分字段 rubric + temperature=0 + 多次取中位数是生成-评估分离在 reward 层的工程化"
     },
     {
+      "source": "reward-design-three-inputs",
+      "target": "rlvr",
+      "relation_type": "constrains",
+      "description": "验证器若是代理指标，RLVR 会沿代理与目标的缝隙优化，两本账规则同样适用于训练侧"
+    },
+    {
       "source": "sft-rejection-sampling-hands-on",
       "target": "rejection-sampling-finetuning",
       "relation_type": "implements",
@@ -24473,6 +24858,12 @@
       "target": "cost-per-task",
       "relation_type": "uses",
       "description": "按可用产出折算成本"
+    },
+    {
+      "source": "video-model-test-plan",
+      "target": "llm-as-a-judge",
+      "relation_type": "uses",
+      "description": "纠错复测用评审模型做诊断、静帧核验与换序盲评；它的偏好要和人工可用性分开记"
     },
     {
       "source": "voice-cascaded-pipeline",
@@ -25006,6 +25397,7 @@
         "prefix-caching",
         "automatic-prompt-optimization",
         "rejection-sampling-finetuning",
+        "rlvr",
         "skillopt",
         "agent-lightning",
         "method-agnostic",
