@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="900" fill="#fbf6ea"/>
+
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">同样叫 Realtime / Duplex，背后的状态管理完全不同</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">vLLM-Omni 复用 vLLM 的引擎能力，再按模型架构和交互方式各写一个插件；勾叉取自各插件在正式版里声明的能力字段</text>
+
+  <!-- app -->
+  <g filter="url(#rough)">
+    <rect x="420" y="112" width="400" height="46" rx="23" fill="#ffffff" stroke="#3d3a35" stroke-width="2"/>
+  </g>
+  <text x="620" y="142" text-anchor="middle" font-size="17" fill="#2f2c28">应用 / AI Agent</text>
+  <path d="M620 160 L620 182" stroke="#3d3a35" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- vllm-omni serving -->
+  <g filter="url(#rough)">
+    <rect x="60" y="186" width="1120" height="86" rx="12" fill="#fff3e3" stroke="#c46a1b" stroke-width="2.2"/>
+  </g>
+  <text x="84" y="220" font-size="19" font-weight="700" fill="#8a4410">vLLM-Omni：服务、会话与多阶段编排</text>
+  <text x="84" y="252" font-size="15" fill="#2f2c28">/v1/video/chat/stream（Qwen3-Omni 视频 WebSocket）　·　/v1/realtime?duplex=1（双工会话）　·　Pipeline Orchestrator 多阶段调度与数据传递</text>
+
+  <g stroke="#3d3a35" stroke-width="2" fill="none" filter="url(#rough2)">
+    <path d="M250 274 L250 300" marker-end="url(#arr)"/>
+    <path d="M620 274 L620 300" marker-end="url(#arr)"/>
+    <path d="M990 274 L990 300" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- three plugin cards -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="60" y="304" width="370" height="372" rx="14" fill="#ffffff" stroke="#2f7aa8"/>
+    <rect x="435" y="304" width="370" height="372" rx="14" fill="#ffffff" stroke="#3a8a4a"/>
+    <rect x="810" y="304" width="370" height="372" rx="14" fill="#ffffff" stroke="#6b4bb0"/>
+  </g>
+  <g filter="url(#rough2)">
+    <rect x="60" y="304" width="370" height="56" rx="14" fill="#d6ecf7"/>
+    <rect x="435" y="304" width="370" height="56" rx="14" fill="#d9efdc"/>
+    <rect x="810" y="304" width="370" height="56" rx="14" fill="#e5dcf5"/>
+  </g>
+  <text x="245" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5677">Qwen3-Omni 插件</text>
+  <text x="620" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="#2a6537">MiniCPM-o 4.5 插件</text>
+  <text x="995" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="#4a2f86">JoyAI-VL 插件</text>
+
+  <!-- flag rows -->
+  <g font-size="15" fill="#2f2c28">
+    <text x="84" y="396">会话可追加输入</text><text x="406" y="396" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="84" y="430">续接同一个核心推理请求</text><text x="406" y="430" text-anchor="end" font-size="18" fill="#b0413e">✗</text>
+    <text x="84" y="464">模型原生决定何时开口</text><text x="406" y="464" text-anchor="end" font-size="18" fill="#b0413e">✗</text>
+    <text x="84" y="498">每轮重新编码上下文</text><text x="406" y="498" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="84" y="532">提交一轮后才处理</text><text x="406" y="532" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+
+    <text x="459" y="396">会话可追加输入</text><text x="781" y="396" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="459" y="430">续接同一个核心推理请求</text><text x="781" y="430" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="459" y="464">模型原生决定何时开口</text><text x="781" y="464" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="459" y="498">每轮重新编码上下文</text><text x="781" y="498" text-anchor="end" font-size="18" fill="#b0413e">✗</text>
+    <text x="459" y="532">提交一轮后才处理</text><text x="781" y="532" text-anchor="end" font-size="18" fill="#b0413e">✗</text>
+
+    <text x="834" y="396">会话可追加输入</text><text x="1156" y="396" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="834" y="430">续接同一个核心推理请求</text><text x="1156" y="430" text-anchor="end" font-size="18" fill="#b0413e">✗</text>
+    <text x="834" y="464">模型原生决定何时开口</text><text x="1156" y="464" text-anchor="end" font-size="15" fill="#6b4bb0">每轮输出决策</text>
+    <text x="834" y="498">每轮重新编码上下文</text><text x="1156" y="498" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+    <text x="834" y="532">提交一轮后才处理</text><text x="1156" y="532" text-anchor="end" font-size="18" fill="#3a8a4a">✓</text>
+  </g>
+  <g stroke-width="1.4">
+    <line x1="84" y1="556" x2="406" y2="556" stroke="#bcd6e6"/>
+    <line x1="459" y1="556" x2="781" y2="556" stroke="#c4e0c8"/>
+    <line x1="834" y1="556" x2="1156" y2="556" stroke="#d6cbec"/>
+  </g>
+  <g font-size="15">
+    <text x="84" y="586" fill="#1f5677" font-weight="700">每次提交一轮，就是一个新请求</text>
+    <text x="84" y="612" fill="#2f2c28">靠相同前缀复用缓存；帧缓冲满了</text>
+    <text x="84" y="638" fill="#2f2c28">丢掉最旧的一半；要客户端发 query</text>
+
+    <text x="459" y="586" fill="#2a6537" font-weight="700">一个长请求持续追加</text>
+    <text x="459" y="612" fill="#2f2c28">KV 块对齐滑窗 + 原地 Re-RoPE，</text>
+    <text x="459" y="638" fill="#2f2c28">机制上最接近 StreamingVLM</text>
+
+    <text x="834" y="586" fill="#4a2f86" font-weight="700">每轮新请求 + 三层视觉记忆</text>
+    <text x="834" y="612" fill="#2f2c28">近期原始帧 → 片段摘要 → 长期摘要；</text>
+    <text x="834" y="638" fill="#2f2c28">每轮决定沉默、回应或转交</text>
+  </g>
+
+  <g stroke="#3d3a35" stroke-width="2" fill="none" filter="url(#rough2)">
+    <path d="M245 678 L245 712" marker-end="url(#arr)"/>
+    <path d="M620 678 L620 712" marker-end="url(#arr)"/>
+    <path d="M995 678 L995 712" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- vllm core -->
+  <g filter="url(#rough)">
+    <rect x="60" y="716" width="1120" height="150" rx="12" fill="#f1ede4" stroke="#5a5348" stroke-width="2.2"/>
+  </g>
+  <text x="84" y="752" font-size="19" font-weight="700" fill="#3d3a35">vLLM 核心：所有插件共用的引擎能力</text>
+  <g filter="url(#rough2)" stroke="#8a8174" stroke-width="1.6" fill="#ffffff">
+    <rect x="84" y="770" width="250" height="74" rx="10"/>
+    <rect x="352" y="770" width="250" height="74" rx="10"/>
+    <rect x="620" y="770" width="250" height="74" rx="10"/>
+    <rect x="888" y="770" width="268" height="74" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#2f2c28">
+    <text x="209" y="800" font-size="16" font-weight="700">StreamingInput</text>
+    <text x="209" y="826" font-size="14">请求可续接，可追加多模态特征</text>
+    <text x="477" y="800" font-size="16" font-weight="700">Scheduler / Batching</text>
+    <text x="477" y="826" font-size="14">新输入排队，当前轮结束再续接</text>
+    <text x="745" y="800" font-size="16" font-weight="700">KV cache / PagedAttention</text>
+    <text x="745" y="826" font-size="14">活跃会话里淘汰旧 KV 仍在推进</text>
+    <text x="1022" y="800" font-size="16" font-weight="700">Model Runner / Kernel</text>
+    <text x="1022" y="826" font-size="14">融合算子、量化、并行</text>
+  </g>
+</svg>

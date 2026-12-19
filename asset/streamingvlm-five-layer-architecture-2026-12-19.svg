@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 960" width="1240" height="960" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="960" fill="#fbf6ea"/>
+
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">把普通 VLM 改成流式 VLM：系统分五层，四种能力各落在哪</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">每层右侧的标签是这一层主要负责的能力；图中按功能分组，实际实现里调度器、注意力和 KV 会在每层 Transformer 里交织</text>
+
+  <!-- legend chips -->
+  <g font-size="15" font-weight="700">
+    <g filter="url(#rough2)">
+      <rect x="50" y="108" width="150" height="32" rx="8" fill="#fde2c8" stroke="#c46a1b" stroke-width="2"/>
+      <rect x="212" y="108" width="178" height="32" rx="8" fill="#d6ecf7" stroke="#2f7aa8" stroke-width="2"/>
+      <rect x="402" y="108" width="190" height="32" rx="8" fill="#e5dcf5" stroke="#6b4bb0" stroke-width="2"/>
+      <rect x="604" y="108" width="196" height="32" rx="8" fill="#d9efdc" stroke="#3a8a4a" stroke-width="2"/>
+    </g>
+    <text x="125" y="130" text-anchor="middle" fill="#8a4410">① 持续输入</text>
+    <text x="301" y="130" text-anchor="middle" fill="#1f5677">② 增量推理</text>
+    <text x="497" y="130" text-anchor="middle" fill="#4a2f86">③ 主动感知</text>
+    <text x="702" y="130" text-anchor="middle" fill="#2a6537">④ 长期运行与记忆</text>
+  </g>
+
+  <!-- input source -->
+  <g filter="url(#rough)">
+    <rect x="300" y="160" width="360" height="44" rx="22" fill="#ffffff" stroke="#3d3a35" stroke-width="2"/>
+  </g>
+  <text x="480" y="188" text-anchor="middle" font-size="16" fill="#2f2c28">摄像头 / RTSP / 屏幕 / 麦克风</text>
+  <path d="M480 206 L480 226" stroke="#3d3a35" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- layer bands -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="110" y="230" width="740" height="118" rx="12" fill="#fff3e3" stroke="#c46a1b"/>
+    <rect x="110" y="368" width="740" height="118" rx="12" fill="#eef6fb" stroke="#2f7aa8"/>
+    <rect x="110" y="506" width="740" height="118" rx="12" fill="#f3eefb" stroke="#6b4bb0"/>
+    <rect x="110" y="644" width="740" height="118" rx="12" fill="#fdecec" stroke="#b0413e"/>
+    <rect x="110" y="782" width="740" height="118" rx="12" fill="#eef7ef" stroke="#3a8a4a"/>
+  </g>
+
+  <!-- layer text -->
+  <g fill="#2f2c28">
+    <text x="134" y="264" font-size="19" font-weight="700">⑴ 服务与会话层</text>
+    <text x="134" y="294" font-size="15">WebSocket / API Server：接收持续输入、维护会话生命周期</text>
+    <text x="134" y="320" font-size="15">输入缓冲、抽帧、时间戳、音视频同步、限流与断线重连</text>
+
+    <text x="134" y="402" font-size="19" font-weight="700">⑵ 多模态编码层</text>
+    <text x="134" y="432" font-size="15">Processor 缩放、分块、采样 → 视觉 / 音频 Encoder → Projector</text>
+    <text x="134" y="458" font-size="15">能否只编码新到的那一帧，取决于模型怎么切时间块</text>
+
+    <text x="134" y="540" font-size="19" font-weight="700">⑶ 推理引擎层</text>
+    <text x="134" y="570" font-size="15">Scheduler 追加输入、调度、并发 → Prefill 只算新增的画面和文字</text>
+    <text x="134" y="596" font-size="15">Decode 生成文字或控制 token：这一秒说不说、说几个字</text>
+
+    <text x="134" y="678" font-size="19" font-weight="700">⑷ 推理状态层（KV cache）</text>
+    <text x="134" y="708" font-size="15">KV Manager 分配、复用、按模态淘汰；Block Table 删中间区间</text>
+    <text x="134" y="734" font-size="15">Attention 与 RoPE：淘汰后留下的 Key 怎样对上新位置</text>
+
+    <text x="134" y="816" font-size="19" font-weight="700">⑸ 响应与记忆层</text>
+    <text x="134" y="846" font-size="15">是否需要响应？→ 文字 / 语音 / 工具调用；否则继续观察</text>
+    <text x="134" y="872" font-size="15">事件记录、摘要、检索：比 KV 窗口更长的历史放在这里</text>
+  </g>
+
+  <!-- capability chips per layer (right side inside band) -->
+  <g filter="url(#rough2)" stroke-width="1.8">
+    <!-- L1: input -->
+    <rect x="700" y="248" width="130" height="30" rx="8" fill="#fde2c8" stroke="#c46a1b"/>
+    <!-- L2: input + inference -->
+    <rect x="700" y="386" width="130" height="30" rx="8" fill="#fde2c8" stroke="#c46a1b"/>
+    <rect x="700" y="424" width="130" height="30" rx="8" fill="#d6ecf7" stroke="#2f7aa8"/>
+    <!-- L3: all four -->
+    <rect x="610" y="524" width="104" height="30" rx="8" fill="#fde2c8" stroke="#c46a1b"/>
+    <rect x="726" y="524" width="104" height="30" rx="8" fill="#d6ecf7" stroke="#2f7aa8"/>
+    <rect x="610" y="562" width="104" height="30" rx="8" fill="#e5dcf5" stroke="#6b4bb0"/>
+    <rect x="726" y="562" width="104" height="30" rx="8" fill="#d9efdc" stroke="#3a8a4a"/>
+    <!-- L4: inference + memory -->
+    <rect x="700" y="662" width="130" height="30" rx="8" fill="#d6ecf7" stroke="#2f7aa8"/>
+    <rect x="700" y="700" width="130" height="30" rx="8" fill="#d9efdc" stroke="#3a8a4a"/>
+    <!-- L5: proactive + memory -->
+    <rect x="700" y="800" width="130" height="30" rx="8" fill="#e5dcf5" stroke="#6b4bb0"/>
+    <rect x="700" y="838" width="130" height="30" rx="8" fill="#d9efdc" stroke="#3a8a4a"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="765" y="268" fill="#8a4410">① 持续输入</text>
+    <text x="765" y="406" fill="#8a4410">① 持续输入</text>
+    <text x="765" y="444" fill="#1f5677">② 增量推理</text>
+    <text x="662" y="544" fill="#8a4410">①</text>
+    <text x="778" y="544" fill="#1f5677">②</text>
+    <text x="662" y="582" fill="#4a2f86">③</text>
+    <text x="778" y="582" fill="#2a6537">④</text>
+    <text x="765" y="682" fill="#1f5677">② 增量推理</text>
+    <text x="765" y="720" fill="#2a6537">④ 长期运行</text>
+    <text x="765" y="820" fill="#4a2f86">③ 主动感知</text>
+    <text x="765" y="858" fill="#2a6537">④ 外部记忆</text>
+  </g>
+
+  <!-- down arrows between layers -->
+  <g stroke="#3d3a35" stroke-width="2" fill="none" filter="url(#rough2)">
+    <path d="M480 348 L480 366" marker-end="url(#arr)"/>
+    <path d="M480 486 L480 504" marker-end="url(#arr)"/>
+    <path d="M440 624 L440 642" marker-end="url(#arr)"/>
+    <path d="M520 642 L520 624" marker-end="url(#arr)"/>
+    <path d="M480 762 L480 780" marker-end="url(#arr)"/>
+  </g>
+  <text x="532" y="638" font-size="13" fill="#6d665b">Prefill / Decode 读写 KV</text>
+
+  <!-- loop back arrow on left: continue observing -->
+  <path d="M110 850 C 60 850, 60 280, 106 280" fill="none" stroke="#3a8a4a" stroke-width="2.4" stroke-dasharray="8 6" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <text x="34" y="560" font-size="15" fill="#2a6537" transform="rotate(-90 34 560)" text-anchor="middle">没必要说话 → 继续观察下一秒</text>
+
+  <!-- side bar: model & training -->
+  <g filter="url(#rough)">
+    <rect x="890" y="230" width="300" height="670" rx="14" fill="#fffdf6" stroke="#8a6d3b" stroke-width="2.2" stroke-dasharray="10 6"/>
+  </g>
+  <text x="1040" y="268" text-anchor="middle" font-size="19" font-weight="700" fill="#6a4f1f">横跨各层：</text>
+  <text x="1040" y="296" text-anchor="middle" font-size="19" font-weight="700" fill="#6a4f1f">模型架构与训练</text>
+  <g font-size="15" fill="#2f2c28">
+    <text x="914" y="346">· 位置编码规则（M-RoPE）</text>
+    <text x="914" y="374">　决定 ⑷ 能怎样重排位置</text>
+    <text x="914" y="420">· 交错的画面—文字格式</text>
+    <text x="914" y="448">　决定 ⑵ ⑶ 怎样组织输入</text>
+    <text x="914" y="494">· "..." 占位与控制 token</text>
+    <text x="914" y="522">　决定 ⑶ 何时开口、何时沉默</text>
+    <text x="914" y="568">· 训练时见过的残缺上下文</text>
+    <text x="914" y="596">　决定 ⑷ 淘汰之后还答不答得好</text>
+  </g>
+  <g filter="url(#rough2)">
+    <rect x="910" y="636" width="260" height="30" rx="8" fill="#e5dcf5" stroke="#6b4bb0" stroke-width="1.8"/>
+  </g>
+  <text x="1040" y="656" text-anchor="middle" font-size="14" font-weight="700" fill="#4a2f86">③ 主动感知主要靠训练</text>
+  <text x="914" y="712" font-size="15" fill="#6d665b">运行时机制都具备，</text>
+  <text x="914" y="740" font-size="15" fill="#6d665b">模型没在这种格式下训练过，</text>
+  <text x="914" y="768" font-size="15" fill="#6d665b">一样用不好——</text>
+  <text x="914" y="796" font-size="15" fill="#6d665b">这是 StreamingVLM 要做 SFT</text>
+  <text x="914" y="824" font-size="15" fill="#6d665b">的原因。</text>
+</svg>

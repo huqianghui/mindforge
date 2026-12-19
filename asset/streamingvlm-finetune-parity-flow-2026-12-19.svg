@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="13" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#b0413e" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="900" fill="#fbf6ea"/>
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">微调好的模型换引擎：先过一致性评估，再谈性能优化</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">跨推理框架兼容性提前放进训练平台；每次迁移、版本升级和性能优化都重新过一遍，确认没有明显损害模型能力</text>
+
+  <!-- top row: base + data -> training -> export -> repo -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="50" y="122" width="210" height="62" rx="12" fill="#ffffff" stroke="#5a5348"/>
+    <rect x="50" y="200" width="210" height="62" rx="12" fill="#ffffff" stroke="#5a5348"/>
+    <rect x="320" y="150" width="250" height="84" rx="12" fill="#fff3e3" stroke="#c46a1b"/>
+    <rect x="630" y="150" width="250" height="84" rx="12" fill="#fff3e3" stroke="#c46a1b"/>
+    <rect x="940" y="140" width="250" height="104" rx="12" fill="#fdf0d8" stroke="#8a6d3b"/>
+  </g>
+  <g fill="#2f2c28" text-anchor="middle">
+    <text x="155" y="150" font-size="17" font-weight="700">标准基础模型</text>
+    <text x="155" y="173" font-size="14">已被引擎支持的架构</text>
+    <text x="155" y="228" font-size="17" font-weight="700">企业数据与任务</text>
+    <text x="155" y="251" font-size="14">创新放在这里</text>
+    <text x="445" y="180" font-size="17" font-weight="700">训练框架</text>
+    <text x="445" y="204" font-size="14">Transformers / DeepSpeed</text>
+    <text x="445" y="224" font-size="14">LLaMA-Factory</text>
+    <text x="755" y="184" font-size="17" font-weight="700">模型导出</text>
+    <text x="755" y="210" font-size="14">完整权重，或先合并 LoRA</text>
+    <text x="1065" y="172" font-size="17" font-weight="700">统一模型仓库</text>
+    <text x="1065" y="198" font-size="14">权重、config、Tokenizer、</text>
+    <text x="1065" y="220" font-size="14">Processor、chat template</text>
+  </g>
+  <g stroke="#3d3a35" stroke-width="2" fill="none" filter="url(#rough2)">
+    <path d="M262 153 C 290 160, 300 175, 318 185" marker-end="url(#arr)"/>
+    <path d="M262 231 C 290 225, 300 212, 318 202" marker-end="url(#arr)"/>
+    <path d="M572 192 C 590 189, 610 195, 628 192" marker-end="url(#arr)"/>
+    <path d="M882 192 C 900 189, 920 195, 938 192" marker-end="url(#arr)"/>
+    <path d="M1065 246 C 1065 290, 620 270, 620 300" marker-end="url(#arr)"/>
+  </g>
+  <text x="742" y="134" font-size="13" fill="#6d665b" text-anchor="middle">ZeRO-3 / FSDP 要先聚合分片</text>
+
+  <!-- engines row -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="200" y="304" width="250" height="70" rx="12" fill="#eef6fb" stroke="#2f7aa8"/>
+    <rect x="495" y="304" width="250" height="70" rx="12" fill="#eef6fb" stroke="#2f7aa8"/>
+    <rect x="790" y="304" width="250" height="70" rx="12" fill="#eef6fb" stroke="#2f7aa8"/>
+  </g>
+  <g text-anchor="middle" fill="#1f5677">
+    <text x="325" y="336" font-size="18" font-weight="700">Transformers</text>
+    <text x="325" y="360" font-size="14" fill="#2f2c28">参考实现（训练同源）</text>
+    <text x="620" y="336" font-size="18" font-weight="700">vLLM</text>
+    <text x="620" y="360" font-size="14" fill="#2f2c28">部署候选</text>
+    <text x="915" y="336" font-size="18" font-weight="700">SGLang</text>
+    <text x="915" y="360" font-size="14" fill="#2f2c28">部署候选</text>
+  </g>
+  <g stroke="#3d3a35" stroke-width="2" fill="none" filter="url(#rough2)">
+    <path d="M325 376 L 480 414" marker-end="url(#arr)"/>
+    <path d="M620 376 L 620 412" marker-end="url(#arr)"/>
+    <path d="M915 376 L 760 414" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- evaluation box with three levels -->
+  <g filter="url(#rough)">
+    <rect x="150" y="418" width="940" height="208" rx="14" fill="#f3eefb" stroke="#6b4bb0" stroke-width="2.4"/>
+  </g>
+  <text x="174" y="452" font-size="19" font-weight="700" fill="#4a2f86">自动化一致性评估：三层逐层过</text>
+  <g filter="url(#rough2)" stroke-width="1.8">
+    <rect x="174" y="470" width="280" height="136" rx="10" fill="#ffffff" stroke="#6b4bb0"/>
+    <rect x="480" y="470" width="280" height="136" rx="10" fill="#ffffff" stroke="#6b4bb0"/>
+    <rect x="786" y="470" width="280" height="136" rx="10" fill="#ffffff" stroke="#6b4bb0"/>
+  </g>
+  <g stroke="#6b4bb0" stroke-width="2" fill="none">
+    <path d="M456 538 L478 538" marker-end="url(#arr)"/>
+    <path d="M762 538 L784 538" marker-end="url(#arr)"/>
+  </g>
+  <g fill="#2f2c28">
+    <text x="194" y="500" font-size="17" font-weight="700" fill="#4a2f86">① 输入一致</text>
+    <text x="194" y="528" font-size="14">模板、FPS、分辨率与像素预算</text>
+    <text x="194" y="552" font-size="14">每帧视觉 token 数</text>
+    <text x="194" y="576" font-size="14">M-RoPE 时间与空间位置</text>
+    <text x="500" y="500" font-size="17" font-weight="700" fill="#4a2f86">② 概率一致</text>
+    <text x="500" y="528" font-size="14">BF16、不量化、温度 0</text>
+    <text x="500" y="552" font-size="14">同一题候选答案的概率</text>
+    <text x="500" y="576" font-size="14">各后端是否接近</text>
+    <text x="806" y="500" font-size="17" font-weight="700" fill="#4a2f86">③ 收益一致</text>
+    <text x="806" y="528" font-size="14">基座和微调模型各跑一遍</text>
+    <text x="806" y="552" font-size="14">看"微调带来的提升"</text>
+    <text x="806" y="576" font-size="14">是否在每个引擎都保留</text>
+  </g>
+
+  <!-- decision -->
+  <path d="M620 628 L620 660" stroke="#3d3a35" stroke-width="2" marker-end="url(#arr)" filter="url(#rough2)"/>
+  <g filter="url(#rough)">
+    <path d="M620 664 L760 720 L620 776 L480 720 Z" fill="#fffdf6" stroke="#3d3a35" stroke-width="2.2"/>
+  </g>
+  <text x="620" y="715" text-anchor="middle" font-size="16" font-weight="700" fill="#2f2c28">准确率与微调收益</text>
+  <text x="620" y="738" text-anchor="middle" font-size="16" font-weight="700" fill="#2f2c28">达到要求？</text>
+
+  <!-- pass branch -->
+  <g stroke="#3a8a4a" stroke-width="2.2" fill="none">
+    <path d="M762 720 L 830 720" marker-end="url(#arr)"/>
+    <path d="M1000 720 L 1040 720" marker-end="url(#arr)"/>
+  </g>
+  <text x="796" y="708" font-size="14" fill="#2a6537" text-anchor="middle">通过</text>
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="834" y="684" width="166" height="72" rx="12" fill="#eef7ef" stroke="#3a8a4a"/>
+    <rect x="1044" y="684" width="150" height="72" rx="12" fill="#d9efdc" stroke="#3a8a4a"/>
+  </g>
+  <text x="917" y="714" text-anchor="middle" font-size="16" font-weight="700" fill="#2a6537">性能与成本优化</text>
+  <text x="917" y="738" text-anchor="middle" font-size="13" fill="#2f2c28">量化、并发、吞吐</text>
+  <text x="1119" y="726" text-anchor="middle" font-size="17" font-weight="700" fill="#2a6537">正式部署</text>
+
+  <!-- fail branch -->
+  <path d="M478 720 L 390 720" stroke="#b0413e" stroke-width="2.2" fill="none" marker-end="url(#arrR)"/>
+  <text x="440" y="708" font-size="14" fill="#b0413e" text-anchor="middle">有差异</text>
+  <g filter="url(#rough)">
+    <rect x="60" y="672" width="326" height="132" rx="12" fill="#fdecec" stroke="#b0413e" stroke-width="2.2"/>
+  </g>
+  <text x="82" y="704" font-size="17" font-weight="700" fill="#8f2f2c">逐项排查</text>
+  <g font-size="14" fill="#2f2c28">
+    <text x="82" y="732">预处理与模板是否相同</text>
+    <text x="82" y="756">权重映射、LoRA 是否加载到目标层</text>
+    <text x="82" y="780">注意力、位置编号与缓存策略</text>
+  </g>
+  <path d="M110 670 C 96 610, 112 560, 146 540" stroke="#b0413e" stroke-width="2.2" fill="none" stroke-dasharray="7 5" marker-end="url(#arrR)" filter="url(#rough2)"/>
+  <text x="36" y="600" font-size="14" fill="#b0413e">修完</text><text x="36" y="620" font-size="14" fill="#b0413e">重测</text>
+
+  <text x="620" y="852" text-anchor="middle" font-size="15" fill="#6d665b">模型权重定义学到了什么，架构定义怎样计算，引擎负责高效执行，运行时策略决定执行中能用到哪些信息</text>
+</svg>
