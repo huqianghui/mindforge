@@ -508,3 +508,4 @@
 - [论文阅读：OA-RAG](paper/2026-12-14-OA-RAG.md)
 - [论文阅读：OG-RAG](paper/2026-12-14-OG-RAG.md)
 - [论文阅读：LLM 能把本体建到哪一步](paper/2026-12-14-LLM能把本体建到哪一步.md)
+- [论文阅读：StreamingVLM——微调之后为什么还要改推理框架](paper/2026-12-19-StreamingVLM-微调之后为什么还要改推理框架.md)

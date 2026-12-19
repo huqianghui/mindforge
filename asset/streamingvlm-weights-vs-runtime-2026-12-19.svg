@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="800" fill="#faf7f0"/>
+
+  <!-- title -->
+  <text x="40" y="58" font-size="24" font-weight="700" fill="#2b2a28">微调好的模型换到 vLLM / SGLang：哪些跟着权重走，哪些要在运行时重做</text>
+  <text x="40" y="88" font-size="15" fill="#6b665e">以 StreamingVLM 为例。左边存在 safetensors 里，右边是每生成一秒都要执行的代码，中间是两边必须一致的输入约定</text>
+
+  <!-- left card: weights -->
+  <rect x="40" y="120" width="450" height="470" rx="14" fill="#ffffff" stroke="#3f8f6b" stroke-width="2"/>
+  <rect x="40" y="120" width="450" height="64" rx="14" fill="#e3f2ea"/>
+  <rect x="40" y="168" width="450" height="16" fill="#e3f2ea"/>
+  <text x="64" y="160" font-size="20" font-weight="700" fill="#24684b">装进权重文件　θ → θ′</text>
+
+  <g font-size="16" fill="#2b2a28">
+    <circle cx="70" cy="222" r="5" fill="#3f8f6b"/>
+    <text x="86" y="228">语言模型的参数：Q/K/V、MLP、输出头</text>
+    <text x="86" y="252" font-size="14" fill="#6b665e">视觉编码器冻结，语言侧整体参与两阶段 SFT</text>
+
+    <circle cx="70" cy="296" r="5" fill="#3f8f6b"/>
+    <text x="86" y="302">看懂动作的起止和先后顺序</text>
+    <text x="86" y="326" font-size="14" fill="#6b665e">逐秒解说是很密的时间监督</text>
+
+    <circle cx="70" cy="370" r="5" fill="#3f8f6b"/>
+    <text x="86" y="376">画面和解说按秒交替时，何时开口、</text>
+    <text x="86" y="400">何时只输出占位的 "..."</text>
+
+    <circle cx="70" cy="444" r="5" fill="#3f8f6b"/>
+    <text x="86" y="450">习惯残缺的历史：旧画面没了，</text>
+    <text x="86" y="474">只剩开头和最近的旧解说</text>
+  </g>
+  <line x1="64" y1="508" x2="466" y2="508" stroke="#cfe3d8" stroke-width="1.5"/>
+  <text x="64" y="538" font-size="15" fill="#24684b">导出完整模型，引擎用现成的权重映射加载</text>
+  <text x="64" y="564" font-size="15" font-weight="700" fill="#24684b">表 3 的 VQA 提升走的是这条路</text>
+
+  <!-- middle card: interface -->
+  <rect x="510" y="120" width="180" height="470" rx="14" fill="#fff8e6" stroke="#c98a12" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="600" y="160" font-size="19" font-weight="700" fill="#8a5c00" text-anchor="middle">两边要对齐</text>
+  <g font-size="15" fill="#2b2a28" text-anchor="middle">
+    <text x="600" y="216">Chat Template</text>
+    <text x="600" y="262">抽帧 FPS</text>
+    <text x="600" y="308">分辨率与像素预算</text>
+    <text x="600" y="354">每帧视觉 token 数</text>
+    <text x="600" y="400">M-RoPE 时间坐标</text>
+    <text x="600" y="446">采样与停止参数</text>
+  </g>
+  <line x1="530" y1="508" x2="670" y2="508" stroke="#ecd9a8" stroke-width="1.5"/>
+  <text x="600" y="538" font-size="14" fill="#8a5c00" text-anchor="middle">对不齐时，</text>
+  <text x="600" y="562" font-size="14" fill="#8a5c00" text-anchor="middle">权重没错也会答偏</text>
+
+  <!-- arrows -->
+  <path d="M492 355 L508 355" stroke="#9a948a" stroke-width="2"/>
+  <path d="M692 355 L708 355" stroke="#9a948a" stroke-width="2"/>
+
+  <!-- right card: runtime -->
+  <rect x="710" y="120" width="450" height="470" rx="14" fill="#ffffff" stroke="#3b6ea8" stroke-width="2"/>
+  <rect x="710" y="120" width="450" height="64" rx="14" fill="#e4edf7"/>
+  <rect x="710" y="168" width="450" height="16" fill="#e4edf7"/>
+  <text x="734" y="160" font-size="20" font-weight="700" fill="#2b5383">运行时每一步执行　F → F_stream</text>
+
+  <g font-size="16" fill="#2b2a28">
+    <rect x="735" y="216" width="10" height="10" fill="#3b6ea8"/>
+    <text x="756" y="228">按模态淘汰 KV：开头 512 个文字 token、</text>
+    <text x="756" y="252">最近 512 个文字 token、最近 16 秒画面</text>
+
+    <rect x="735" y="290" width="10" height="10" fill="#3b6ea8"/>
+    <text x="756" y="302">淘汰之后，给留下的 Key 重新排位置</text>
+    <text x="756" y="326" font-size="14" fill="#6b665e">连续 3D RoPE，位置编号不再无限增长</text>
+
+    <rect x="735" y="364" width="10" height="10" fill="#3b6ea8"/>
+    <text x="756" y="376">复用历史 KV，每秒只 prefill 新画面</text>
+    <text x="756" y="400" font-size="14" fill="#6b665e">不像重叠滑窗那样反复重算整个窗口</text>
+
+    <rect x="735" y="438" width="10" height="10" fill="#3b6ea8"/>
+    <text x="756" y="450">长期会话：推入一秒画面 → 生成 →</text>
+    <text x="756" y="474">并入历史，连续跑几个小时</text>
+  </g>
+  <line x1="734" y1="508" x2="1136" y2="508" stroke="#cfdcec" stroke-width="1.5"/>
+  <text x="734" y="538" font-size="15" fill="#2b5383">作者用运行时补丁换掉了生成、前向、注意力和位置计算</text>
+  <text x="734" y="564" font-size="15" font-weight="700" fill="#2b5383">表 4 和表 2 的差距出在这一侧</text>
+
+  <!-- evidence strip -->
+  <text x="40" y="640" font-size="17" font-weight="700" fill="#2b2a28">论文里把两侧分开看的三组实验（Inf-Streams-Eval，对 GPT-4o mini 的解说胜率）</text>
+  <g font-size="15">
+    <rect x="40" y="662" width="360" height="96" rx="10" fill="#e4edf7"/>
+    <text x="60" y="694" fill="#2b5383" font-weight="700">只换位置规则（表 4）</text>
+    <text x="60" y="722" fill="#2b2a28">原生 RoPE 持续推理　25.09%</text>
+    <text x="60" y="746" fill="#2b2a28">连续 RoPE 持续推理　66.18%</text>
+
+    <rect x="420" y="662" width="360" height="96" rx="10" fill="#e4edf7"/>
+    <text x="440" y="694" fill="#2b5383" font-weight="700">只换淘汰策略（表 2）</text>
+    <text x="440" y="722" fill="#2b2a28">同一份微调权重 + ReKV　0.00%</text>
+    <text x="440" y="746" fill="#2b2a28">同一份微调权重 + 作者策略　66.18%</text>
+
+    <rect x="800" y="662" width="360" height="96" rx="10" fill="#e3f2ea"/>
+    <text x="820" y="694" fill="#24684b" font-weight="700">只换训练切片（表 7）</text>
+    <text x="820" y="722" fill="#2b2a28">同样数据，不重叠切片　62.51%</text>
+    <text x="820" y="746" fill="#2b2a28">同样数据，重叠切片　66.18%</text>
+  </g>
+</svg>
