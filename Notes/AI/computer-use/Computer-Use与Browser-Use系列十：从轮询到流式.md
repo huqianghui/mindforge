@@ -142,6 +142,7 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 - [Computer Use 与 Browser Use 系列九：三条执行路径对比](Computer-Use与Browser-Use系列九：三条执行路径对比.md)：观察策略决定 token 成本
 - [GPT-6.3 Astra 升级背后的后训练逻辑](../post-training/GPT-6.3-Astra升级背后的后训练逻辑.md)：另一种"循环内化"，把生成、校验、修改压进权重
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md)：第一方绑定与多模型路线之争
+- [论文阅读：StreamingVLM——微调之后为什么还要改推理框架](../../../paper/2026-12-19-StreamingVLM-微调之后为什么还要改推理框架.md)：第四节"注意力公式不变、能看到的 token 变了"的公开案例，权重与运行时各管什么
 - Wiki：[Computer Use](../../../wiki/concepts/computer-use.md)、[Turn-Taking](../../../wiki/concepts/turn-taking.md)、[实时协议选型](../../../wiki/concepts/realtime-protocol-selection.md)、[Voice Live Agent](../../../wiki/concepts/voice-live-agent.md)、[Model-Harness Codesign](../../../wiki/concepts/model-harness-codesign.md)、[System One Model](../../../wiki/concepts/system-one-model.md)、[VLA 模型](../../../wiki/concepts/vision-language-action-model.md)
 
 ## 参考
