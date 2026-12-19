@@ -16,9 +16,9 @@ status: 已读全文
 
 # 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）
 
-> 本系列共三篇，按我读这篇论文时依次冒出来的问题展开。上篇（本篇）：这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)：流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)：表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
+> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)讲论文本身和总的结论；上篇（本篇）讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
 
-去读 [StreamingVLM: Real-Time Understanding for Infinite Video Streams](https://arxiv.org/html/2510.09608v2)（MIT 与 NVIDIA，v2），起因是[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)里留下的一个问题：OpenAI 说 Skydive 和旧的截图式 computer use 用的是同一个 GPT-6.1 Terra，反应却快了十几倍，官方只说"优化了推理栈、重建了连接模型和电脑的软件"。Skydive 闭源，StreamingVLM 是一个能查到训练代码、权重和推理代码的公开案例：拿现成的 Qwen2.5-VL-7B-Instruct，让它对平均两个多小时的体育比赛逐秒解说，单张 H100 上稳定实时。
+论文本身——它要解决什么、推理时怎样留缓存、训练时怎样切片、主要结果和读数时要注意的地方——见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)。
 
 摘要和结论里反复出现的一句话，是我读这篇论文的第一个卡点：
 
@@ -43,56 +43,9 @@ status: 已读全文
 | 分布式推理 | 论文没有系统评估 | TP、PP、DP 等并行机制 |
 | 性能目标 | 持续感知、低延迟、长时间稳定 | 吞吐、延迟、并发、GPU 利用率、成本 |
 
-两者的交集恰好是 **KV cache 和注意力**。这也是为什么 StreamingVLM 既能和 vLLM 共存，又没法完全独立于引擎的底层实现——它要改的正是引擎管的那块。
+两者的交集恰好是 **KV cache 和注意力**。这也是为什么 StreamingVLM 既能和 vLLM 共存，又没法完全独立于引擎的底层实现——它要改的正是引擎管的那块：推理时只保留开头 512 个文字 token、最近 512 个文字 token 和最近 16 秒画面，淘汰后用连续 RoPE 重排位置（机制和训练方法见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)第二、三节）。
 
-## 二、它统一了什么：训练时就让模型习惯推理时的残缺
-
-作者的出发点是训练和推理不一致。传统 VLM 训练时看的是一段有限长的视频，然后回答或描述；实时视频流里，模型要第 1 秒看画面、出解说，第 2 秒结合已有上下文接着说，一直说到第 7200 秒。这个过程里不可能无限保留历史。既然推理时必须不断丢掉历史，训练时就该让模型提前适应这种信息不全的环境。
-
-### 推理：三段缓存，视觉和文字分开留
-
-| 缓存区域 | 保留量 | 用途 |
-|---|---:|---|
-| Attention sink | 开头 512 个文字 token | 稳定注意力，保留最初的上下文（系统提示和最早的文字） |
-| 文字窗口 | 最近 512 个文字 token | 保持解说连贯和近期的语义信息 |
-| 视觉窗口 | 最近 16 秒的视觉 token | 理解正在发生的连续动作 |
-
-这里我觉得最重要的一个思想是：**视觉信息和语言信息的保留价值不同。** 新画面进来时最先淘汰的是旧画面，文字超出预算才淘汰早期文字。留下来的 token 不重算，直接复用之前的 KV。
-
-淘汰之后还要处理位置编号。按原样往上数，跑几个小时后位置会远远超出训练见过的范围。作者的 **Contiguous RoPE** 在每次淘汰后把后面 token 的位置左移，和最后一个保留的 token 首尾相接，视频再长，有效位置也停在固定范围里。Qwen-VL 的视觉 token 用三维位置（时间、高、宽），所以做的是三维版本的连续重排。
-
-![StreamingVLM 推理时的缓存窗口：绿色为 attention sink，黄色为视觉 token，蓝色为历史文字，红色为当前文字，灰色为已淘汰；格子里的数字是重排后的 RoPE 位置|900](../asset/streamingvlm-paper-fig3-inference-2026-12-19.png)
-
-*图：论文图 3（Xu et al., 2026，CC BY 4.0）。第 2～4 轮里灰色格子被淘汰后，后面格子的编号仍然连续。*
-
-这套规则意味着什么，用一个假设的例子看最直观。比赛第 60 分钟，蓝队 7 号吃到一张黄牌，解说只在这一刻提了一句。按每秒 4 个文字 token 的示意语速，最近 512 个文字 token 大约覆盖 128 秒：
-
-![黄牌发生后，16 秒画面窗口和 512 token 解说窗口随时间推移：出牌画面 16 秒后移出，黄牌那句解说要到约 128 秒后才移出|900](../asset/streamingvlm-yellow-card-memory-2026-12-19.webp)
-
-*图：示意动画，比赛情节和语速都是教学假设，真实窗口按 token 数而不是秒数移动。*
-
-出牌 16 秒后那一帧画面就不在了，黄牌这件事只靠那句解说留在上下文里；两分钟后那句话也被挤出窗口，除非它落在开头的 512 个 token 里。所以论文标题里的 Infinite Video Streams，准确的意思是**能持续接收任意长的视频输入，但模型直接保留的上下文始终有限**。更早的信息可能借后续文字和隐藏状态间接传下去，论文没有证明它能准确回忆任意历史事件。
-
-还有一个理论细节：保留下来的第 2 秒画面的 KV，计算时曾经受过第 1 秒的影响。所以直接复用它，和删掉第 1 秒后重新计算整个窗口，并不严格等价。作者靠训练和实验来验证这种近似在任务里是否够用。
-
-### 训练：重叠的短片段，模仿推理时的上下文
-
-- 把长视频切成 **24 秒的片段，相邻片段重叠 12 秒**；
-- 片段内画面和文字**每秒交替**，而不是常见的视觉 token 全放在前面；
-- 某一秒没有解说，就放一个 `...` 占位，保持交替格式，模型由此学会什么时候开口、什么时候不说；
-- 损失只算在文字位置上；
-- 片段之前的全部解说作为历史文字，只取**开头 512 个 token 和最后 512 个 token**，对应推理时的两段文字窗口；
-- 片段内用完整注意力、原生 RoPE，训练代价和普通短视频 SFT 差不多，不需要逐步重演推理时的每一次淘汰。
-
-![左：推理时的注意力图；中：重叠切片的四个训练样本；右：四个样本拼起来后的训练注意力图，形状与左图接近|900](../asset/streamingvlm-paper-fig4-training-2026-12-19.png)
-
-*图：论文图 4（Xu et al., 2026，CC BY 4.0）。左右两张注意力图对照着看，就是作者说的 unified：训练时构造的上下文形状，就是推理时会出现的形状。*
-
-数据是五种运动共 2,449 场比赛，WhisperX 转写出 6,000 多小时解说，用 GPT-5 逐句判断保留、修改还是删除；第一阶段用自建的 525K 样本加 LiveCC 的 Live-WhisperX-526K，第二阶段用 14,786 条精选的实时动作解说退火，总计算约 128 H100·天。
-
-所以作者说的"统一"，是**训练与推理对齐**（Training–Inference Alignment）。它没有要求模型部署后继续训练，也没有提出一套取代现有训练集群和推理集群的通用基础设施。
-
-## 三、为什么直接放进 vLLM 或 SGLang 还不够
+## 二、为什么直接放进 vLLM 或 SGLang 还不够
 
 ### 前缀缓存复用不了滑动窗口
 
@@ -131,7 +84,7 @@ StreamingVLM 要做的更具体：已经算好的 `[P][V1]…[V16]` 里淘汰 V1
 
 至于引擎这边做到了哪一步：vLLM 社区 2026 年 8 月有一份 [Bounded-memory video sessions RFC](https://github.com/vllm-project/vllm/issues/51948)，明确说自己是"a serving-side adaptation of StreamingVLM"，要把有界缓存和持续视频流融进 vLLM 现有的调度器和 KV 管理里，拆出的几个 PR 截至 2026-12-19 都没合入。作者仓库里也有人问过[能否支持 vLLM 或 SGLang](https://github.com/mit-han-lab/streaming-vlm/issues/27)，仍未关闭。这些进展放到中篇细讲。
 
-## 四、性能能不能达到 vLLM、SGLang 的水平
+## 三、性能能不能达到 vLLM、SGLang 的水平
 
 这个问题要拆成三个维度，答案各不相同。
 
@@ -169,7 +122,7 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 
 这组数据最值得琢磨的是：**prefill 减少了 97%，最终延迟只降了 2.2%。** 一次完整推理的时间大致是视频处理、视觉编码、prefill、decode 和其他开销之和。StreamingVLM 类的方法省的是历史上下文的重复计算，如果 decode 已经占了大头，端到端延迟的收益就有限。反过来，在分辨率更高、窗口更长、输出更短、并发会话更多的情况下，这种优化可能释放出更多算力和显存，提升整体服务容量——这一点是我的推断，要靠压测确认。而且这组数据来自 Cosmos3 Nano 的 vLLM 改编原型，不能当成 MIT StreamingVLM 本身的成绩。
 
-## 五、它是不是只在小众场景胜出
+## 四、它是不是只在小众场景胜出
 
 我的看法是分两层。
 
@@ -191,7 +144,7 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 
 对企业应用，我觉得它很适合和另一类技术搭配：**StreamingVLM 负责实时感知，外部记忆系统负责长期历史。** 一条生产线连续运行 24 小时，模型不需要每次推理都把过去 24 小时的画面重新装进来，它持续看当前画面，把有价值的事件结构化写进事件库、时序库或知识图谱；有人问历史事件时，再通过检索和原始视频回放拿证据。这比单纯追求越来越大的上下文窗口，更符合大多数企业应用对成本和准确性的要求。
 
-## 六、要接进已有的推理平台，我会怎么做
+## 五、要接进已有的推理平台，我会怎么做
 
 如果已经有 vLLM 或 SGLang 作为通用推理基础设施，要加上流式视频能力，有三条路线：
 
@@ -215,7 +168,7 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 
 其中我最关心的是这一个：**在满足指定的事件识别准确率和 P95 响应延迟的前提下，一张 GPU 最多能持续处理多少路实时视频？** 这个数比论文里的单路 8 FPS，更能决定一套企业视频 AI 方案有没有商业可行性。
 
-## 七、回到我最初的问题
+## 六、回到我最初的问题
 
 - **共用还是替代？** 共用。StreamingVLM 是"训练方法 + 推理规则"，不是推理引擎；它的推理规则最终要进到引擎的 KV 管理和注意力里。
 - **性能能不能达到？** 单路长视频的持续推理，它的算法优势明确；通用服务的吞吐、并发、成本，论文没有给证据，参考实现也不是为此做的。
@@ -227,6 +180,7 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 
 ## 相关
 
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
 - [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)

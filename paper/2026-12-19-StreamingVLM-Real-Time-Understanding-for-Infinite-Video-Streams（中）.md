@@ -16,7 +16,7 @@ status: 已读全文
 
 # 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）
 
-> 本系列共三篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的问题展开。[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)：这个训练推理一体框架和 vLLM、SGLang 是什么关系；中篇（本篇）：流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)：表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
+> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；中篇（本篇）讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
 
 上篇的结论是 StreamingVLM 不替代推理引擎，而是要成为引擎里的一种推理模式。查引擎现状时，有一条线索让我停下来：**vLLM 本身已经具备 streaming input 的基础能力，vLLM-Omni 也有面向 Qwen3-Omni 的 streaming video input API。** 如果这些都已经有了，那和 StreamingVLM 相比，最新的 vLLM、vLLM-Omni 还差哪些？社区在推进哪些？作为一般用户，是不是用 vLLM-Omni 就够了？
 
@@ -358,6 +358,7 @@ Qwen3-Omni 的[插件](https://github.com/vllm-project/vllm-omni/blob/v0.34.0/vl
 
 ## 相关
 
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
 - [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)

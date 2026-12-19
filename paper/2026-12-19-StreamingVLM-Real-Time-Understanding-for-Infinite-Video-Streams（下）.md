@@ -17,7 +17,7 @@ status: 已读全文
 
 # 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）
 
-> 本系列共三篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的问题展开。[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)：这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)：流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；下篇（本篇）：表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
+> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；下篇（本篇）讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
 
 前两篇讲的是引擎，剩下的问题都落在模型本身。
 
@@ -484,7 +484,7 @@ AutoProcessor.from_pretrained("Qwen/Qwen2.5-VL-7B-Instruct").save_pretrained("./
 
 **如果我来负责一个企业模型微调项目，会优先把创新放在数据、训练目标、训练策略和模型权重上，尽量保留标准模型的推理架构。** 这样能最大程度享受 vLLM、SGLang 社区持续带来的 kernel、量化、并发和显存优化，也少维护一套专用推理框架。业务确实需要 StreamingVLM 这种持续状态、特殊注意力或历史记忆机制时，再把这些功能当作独立的推理能力去研发和验证。
 
-## 四、回到 Skydive
+## 四、这些证据对 Skydive 说明了什么
 
 读到这里我又想起系列十的那个问题。Skydive 的说法和 StreamingVLM 有相似的地方：都说用的是同一个基础模型，体验却完全不一样。我的感觉是**整体都有修改**——就算微调了，整体也都应该有一些变化。
 
@@ -509,18 +509,11 @@ StreamingVLM 不能拿来反推 Skydive 的实现：它做连续解说，Skydive
 - **反过来，权重一旦为某种运行方式训练过，就离不开那套运行方式。** 表 2 里换一种淘汰策略就归零。这和 Skydive 不开放换模型是一致的：别家模型没在这种上下文形状下训练过，服务层改得再好也接不上。
 - 所以我对"整体都有修改"的判断可以说得更具体：推理栈和交互软件一定改了，这一点有官方说法；权重是否也动过，公开资料分不出来。即使动过，学的东西也很可能是"适应新的运行时"，而不是"变得更聪明"——就像 StreamingVLM 的 SFT，主要教会模型在残缺的历史里接着说。
 
-## 五、模型能力有多少在权重里
-
-这次阅读最大的收获，是开始重新理解平时说的"模型能力"。我现在把它拆成三个问题：
-
-1. **模型学会了什么**——取决于训练数据、训练目标、模型结构和参数更新，存在权重里，可以带走；
-2. **模型运行时能看到什么**——取决于输入组织、注意力、位置编码和历史状态管理，存在推理代码里，换引擎要重写；
-3. **模型最终以什么方式工作**——还取决于推理引擎、调度机制、服务接口和上层应用。
-
-当我们说一个 AI 模型具备某种能力时，究竟有多少能力存在于权重里，又有多少依赖模型运行时所处的整个系统？StreamingVLM 给的答案是：连续解说这个能力，一半在 θ′ 里，一半在 F_stream 里，而且两半是一起设计出来的。这和我之前记的[模型与执行框架协同设计](../wiki/concepts/model-harness-codesign.md)是同一个道理，只是从 harness 往里推了一层，推到了训练与推理之间（Training–Inference Co-design）。
+模型能力有多少在权重里、有多少在运行时，这个总的结论放在[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)第七节。
 
 ## 相关
 
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)

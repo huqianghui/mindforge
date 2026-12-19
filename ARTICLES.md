@@ -508,6 +508,7 @@
 - [论文阅读：OA-RAG](paper/2026-12-14-OA-RAG.md)
 - [论文阅读：OG-RAG](paper/2026-12-14-OG-RAG.md)
 - [论文阅读：LLM 能把本体建到哪一步](paper/2026-12-14-LLM能把本体建到哪一步.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
