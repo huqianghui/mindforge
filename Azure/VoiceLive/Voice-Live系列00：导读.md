@@ -91,6 +91,7 @@ description: Voice Live 数字人语音 Agent 系列的导读页，不含新内�
 | 判停与开轮之间的四个判断：EOU、LLM judge、两段式提交、频率策略 | [08](Voice-Live系列08：应答门控.md) |
 | 逐字读题：pre_generated 直接 TTS，宿主模型的角色，代码与 prompt 分工 | [09](Voice-Live系列09：脚本朗读的机制化.md) |
 | 全双工 GPT-Live-1 对轮次机器的影响 | [04 四](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md#四全双工-gpt-live-1发布事实与它吃掉的轮次机器)、[04 五](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md#五数字人方案影响评估与产品组答疑的五个落点) |
+| 全双工下谁来决定一题答完了，学员重新开口后如何处理迟到的提示 | [18 二](Voice-Live系列18：从AI面试官到AI教练.md#二面试官为什么要忍住两次)、[18 四](Voice-Live系列18：从AI面试官到AI教练.md#四模型看见了后台拿到了吗) |
 | EoU 两种实现：文本型只在级联可用、音频型到处可用；五组合矩阵；分段行为实测等价、timeout 1000 持平、700 变质；中文素材坑 | [15 三](Voice-Live系列15：realtime模型与数字人.md#三eou-有两种实现文本型只在级联可用)、[15 3.1](Voice-Live系列15：realtime模型与数字人.md#31-两种-eou-的分段行为实测等价判定延迟可调回持平) |
 | 一次会话的全链路图：浏览器、代理、会话装配、两条管线、说与数字人、推理腿；两条管线只差一个检测器 | [15 3.2](Voice-Live系列15：realtime模型与数字人.md#32-一次会话的全链路两条管线只差一个检测器) |
 
@@ -160,12 +161,13 @@ description: Voice Live 数字人语音 Agent 系列的导读页，不含新内�
 | realtime 能产文本但只走自己的协议，HTTP 与 Responses 全拒；judge 与打分留 chat 模型 | [15 七](Voice-Live系列15：realtime模型与数字人.md#七realtime-能产文本但-judge-与打分留在-chat-模型) |
 | 「realtime 不用 STT 不用 TTS」的两个后果：失去逐字念题与作答转写；可行的路是混合式 | [15 八](Voice-Live系列15：realtime模型与数字人.md#八realtime-不用-stt-也不用-tts这条需求的两个后果) |
 | GPT-Live-1 八项待测清单与测法 | [15 九](Voice-Live系列15：realtime模型与数字人.md#九gpt-live-1-的待测清单) |
+| GPT-Live-1.2 共享屏幕与数字人视频的方向，AI Interview 和 AI Coach 如何分开改 | [18 一](Voice-Live系列18：从AI面试官到AI教练.md#一这次视频走了相反的方向)、[18 五](Voice-Live系列18：从AI面试官到AI教练.md#五ai-interview-接下来怎么改) |
 
 ## 二、首次阅读顺序
 
 - **只想看懂架构**：[01](Voice-Live系列01：Agent实现架构.md) → [02](Voice-Live系列02：解耦Agent-Service后的架构演进.md) → [06](Voice-Live系列06：轮次控制的五道关卡.md)。
 - **要做数字人延迟与弱网**：先读传输层前置 [16](Voice-Live系列16：传输层概念对齐.md)，再 [03](Voice-Live系列03：数字人出场延迟优化.md) → [10](Voice-Live系列10：ICE、STUN与TURN.md) → [12](Voice-Live系列12：数字人弱网表现.md)，需要自建中继再看 [11](Voice-Live系列11：自建TURN中继.md)。
-- **要做轮次与读题**：[06](Voice-Live系列06：轮次控制的五道关卡.md) → [07](Voice-Live系列07：重复致谢排查.md) → [08](Voice-Live系列08：应答门控.md) → [09](Voice-Live系列09：脚本朗读的机制化.md)。
+- **要做轮次与读题**：[06](Voice-Live系列06：轮次控制的五道关卡.md) → [07](Voice-Live系列07：重复致谢排查.md) → [08](Voice-Live系列08：应答门控.md) → [09](Voice-Live系列09：脚本朗读的机制化.md)；全双工下的停顿、提示时机和练习产品再看 [18](Voice-Live系列18：从AI面试官到AI教练.md)。
 - **要选模型或接自带模型**：[14](Voice-Live系列14：模型接入的三条路径.md)，背景先看 [02 五](Voice-Live系列02：解耦Agent-Service后的架构演进.md#五模型组合原生-realtime-vs-级联性能与能力的取舍) 与 [09 四](Voice-Live系列09：脚本朗读的机制化.md#四不走-llm-了为什么建连还必须配模型能不配吗)。
 - **要做选型汇报**：[02](Voice-Live系列02：解耦Agent-Service后的架构演进.md) → [04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) → [05](Voice-Live系列05：两类数字人头像.md)，realtime 与数字人、全双工待测再看 [15](Voice-Live系列15：realtime模型与数字人.md)。
 
@@ -184,6 +186,7 @@ description: Voice Live 数字人语音 Agent 系列的导读页，不含新内�
 - [14 十二](Voice-Live系列14：模型接入的三条路径.md#十二待验)：BYOM 直通与 anthropic profile 未实测（本资源无 realtime / Claude 部署）；foundry-resource-override 跨资源；invalid_model 歧义需对照 Foundry 模型目录；BYOM 下五道关卡控制权是否与原生一致；级联延迟增量；region 清单变化节奏与 6 小时缓存是否合适
 - [15 十一](Voice-Live系列15：realtime模型与数字人.md#十一待验)：模型自产音频下口型是否对词（录屏人眼 / CV）；realtime 延迟同日各 3 次；音频型 EoU @1000 持平重复确认、700 变质机理；真人录音；GPT-Live-1 八项（[15 九](Voice-Live系列15：realtime模型与数字人.md#九gpt-live-1-的待测清单)）
 - [17 九](Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析.md#九待验)：企业安全客户端 UDP 端口钉死的复现与反馈、WebSocket 下发数字人的弱网表现与首帧延迟、自建 TURN over TLS 能否绕开。
+- [18 七](Voice-Live系列18：从AI面试官到AI教练.md#七待验与待定)：GPT-Live-1.2 在目标订阅的区域、配额与视频协商；共享单窗口的识别程度；数字人下行与视频上行能否共存；七条时序回归样例（含正式面试“请继续”压在重新开口上的时间窗）；三组输入对照与一周后换题复测尚无数据。
 - [16 九](Voice-Live系列16：传输层概念对齐.md#九待验)：最终选中候选对类型多网络复测（补系列10 的 n=3）；直连可行时 relay 为何仍胜出；answer 是否 `a=ice-lite`（对端为 srflx 且主动检测，已基本排除 lite）；封 UDP 后 TURN 的 TCP / TLS 能否恢复画面；语音 WebRTC 是否下发 TURN；WebRTC 音轨路上打断是否生效。
 
 ## 四、已定决策与不做项速查
