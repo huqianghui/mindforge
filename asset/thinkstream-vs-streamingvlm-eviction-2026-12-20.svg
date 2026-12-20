@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 980" width="1240" height="980" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="980" fill="#fbf6ea"/>
+
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">淘汰一段旧画面之后：留下什么、位置怎么编</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">简化示意：S 系统提示与开头文字，V 一秒画面的视觉 token，T 解说文字，R 中间推理与响应；格子下方数字是 RoPE 位置</text>
+
+  <!-- legend -->
+  <g filter="url(#rough)" stroke-width="1.8">
+    <rect x="50" y="108" width="34" height="26" rx="5" fill="#e8f3e4" stroke="#4f8a3e"/>
+    <rect x="210" y="108" width="34" height="26" rx="5" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="360" y="108" width="34" height="26" rx="5" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="520" y="108" width="34" height="26" rx="5" fill="#efe3f7" stroke="#7a4fae"/>
+  </g>
+  <g font-size="15" fill="#2f2c28">
+    <text x="92" y="127">S 开头 / 提示</text>
+    <text x="252" y="127">V 画面</text>
+    <text x="402" y="127">T 解说文字</text>
+    <text x="562" y="127">R 推理 + 响应</text>
+  </g>
+
+  <!-- ===== Panel A: StreamingVLM ===== -->
+  <g filter="url(#rough)">
+    <rect x="40" y="156" width="1160" height="330" rx="14" fill="#ffffff" stroke="#3b6ea8" stroke-width="2.2"/>
+  </g>
+  <text x="64" y="192" font-size="21" font-weight="700" fill="#2b5383">StreamingVLM：按规则分模态留，淘汰后位置连续重排</text>
+
+  <text x="64" y="252" font-size="16" fill="#6d665b">淘汰前</text>
+  <g filter="url(#rough)" stroke-width="1.8">
+    <rect x="150" y="224" width="86" height="46" rx="6" fill="#e8f3e4" stroke="#4f8a3e"/>
+    <rect x="246" y="224" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="342" y="224" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="438" y="224" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="534" y="224" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="630" y="224" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="726" y="224" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#2f2c28">
+    <text x="193" y="253">S</text><text x="289" y="253">V1</text><text x="385" y="253">T1</text><text x="481" y="253">V2</text><text x="577" y="253">T2</text><text x="673" y="253">V3</text><text x="769" y="253">T3</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#6d665b">
+    <text x="193" y="290">0</text><text x="289" y="290">1</text><text x="385" y="290">2</text><text x="481" y="290">3</text><text x="577" y="290">4</text><text x="673" y="290">5</text><text x="769" y="290">6</text>
+  </g>
+  <path d="M252 230 L326 264 M326 230 L252 264" stroke="#b0413e" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="289" y="309" font-size="13" fill="#b0413e" text-anchor="middle">超出 16 秒，淘汰</text>
+
+  <text x="64" y="352" font-size="16" fill="#6d665b">淘汰后</text>
+  <g filter="url(#rough)" stroke-width="1.8">
+    <rect x="150" y="324" width="86" height="46" rx="6" fill="#e8f3e4" stroke="#4f8a3e"/>
+    <rect x="246" y="324" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="342" y="324" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="438" y="324" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="534" y="324" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="630" y="324" width="86" height="46" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="726" y="324" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e" stroke-dasharray="6 4"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#2f2c28">
+    <text x="193" y="353">S</text><text x="289" y="353">T1</text><text x="385" y="353">V2</text><text x="481" y="353">T2</text><text x="577" y="353">V3</text><text x="673" y="353">T3</text><text x="769" y="353">V4 新</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#2b5383" font-weight="700">
+    <text x="193" y="390">0</text><text x="289" y="390">1</text><text x="385" y="390">2</text><text x="481" y="390">3</text><text x="577" y="390">4</text><text x="673" y="390">5</text><text x="769" y="390">6</text>
+  </g>
+  <text x="840" y="352" font-size="15" fill="#2b5383">位置左移，首尾相接</text>
+  <text x="840" y="376" font-size="15" fill="#2b5383">（Contiguous RoPE）</text>
+  <text x="64" y="430" font-size="15" fill="#2f2c28">文字也有上限：只留开头 512 + 最近 512 个 token，超出就淘汰。谁留谁走由规则定，留下的是"当时说过的话"。</text>
+  <text x="64" y="458" font-size="15" fill="#2f2c28">结果：缓存总量有界，位置编号停在固定范围内，理论上可以无限跑下去。</text>
+
+  <!-- ===== Panel B: ThinkStream ===== -->
+  <g filter="url(#rough)">
+    <rect x="40" y="508" width="1160" height="330" rx="14" fill="#ffffff" stroke="#7a4fae" stroke-width="2.2"/>
+  </g>
+  <text x="64" y="544" font-size="21" font-weight="700" fill="#5a3787">ThinkStream（RCSM）：只淘汰画面，推理全留，位置保持原编号</text>
+
+  <text x="64" y="604" font-size="16" fill="#6d665b">淘汰前</text>
+  <g filter="url(#rough)" stroke-width="1.8">
+    <rect x="150" y="576" width="86" height="46" rx="6" fill="#e8f3e4" stroke="#4f8a3e"/>
+    <rect x="246" y="576" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="342" y="576" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="438" y="576" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="534" y="576" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="630" y="576" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="726" y="576" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#2f2c28">
+    <text x="193" y="605">S</text><text x="289" y="605">V1</text><text x="385" y="605">R1</text><text x="481" y="605">V2</text><text x="577" y="605">R2</text><text x="673" y="605">V3</text><text x="769" y="605">R3</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#6d665b">
+    <text x="193" y="642">0</text><text x="289" y="642">1</text><text x="385" y="642">2</text><text x="481" y="642">3</text><text x="577" y="642">4</text><text x="673" y="642">5</text><text x="769" y="642">6</text>
+  </g>
+  <path d="M252 582 L326 616 M326 582 L252 616" stroke="#b0413e" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="289" y="661" font-size="13" fill="#b0413e" text-anchor="middle">超出 20 个块，淘汰</text>
+
+  <text x="64" y="704" font-size="16" fill="#6d665b">淘汰后</text>
+  <g filter="url(#rough)" stroke-width="1.8">
+    <rect x="150" y="676" width="86" height="46" rx="6" fill="#e8f3e4" stroke="#4f8a3e"/>
+    <rect x="246" y="676" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="342" y="676" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="438" y="676" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="534" y="676" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="630" y="676" width="86" height="46" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="726" y="676" width="86" height="46" rx="6" fill="#fdf0c8" stroke="#b78a1e" stroke-dasharray="6 4"/>
+  </g>
+  <g font-size="17" text-anchor="middle" fill="#2f2c28">
+    <text x="193" y="705">S</text><text x="289" y="705">R1</text><text x="385" y="705">V2</text><text x="481" y="705">R2</text><text x="577" y="705">V3</text><text x="673" y="705">R3</text><text x="769" y="705">V4 新</text>
+  </g>
+  <g font-size="14" text-anchor="middle" fill="#5a3787" font-weight="700">
+    <text x="193" y="742">0</text><text x="289" y="742">2</text><text x="385" y="742">3</text><text x="481" y="742">4</text><text x="577" y="742">5</text><text x="673" y="742">6</text><text x="769" y="742">7</text>
+  </g>
+  <text x="840" y="696" font-size="15" fill="#5a3787">物理上搬到一起，</text>
+  <text x="840" y="720" font-size="15" fill="#5a3787">位置 1 留空缺，编号继续往上走</text>
+  <text x="64" y="782" font-size="15" fill="#2f2c28">推理与响应 token 从第 1 步一直累积，没有上限；留下什么由模型生成的推理决定，留下的是"它想过的东西"。</text>
+  <text x="64" y="810" font-size="15" fill="#2f2c28">结果：视觉部分有界，文字部分和位置编号都随时间增长；公开实现是预分配 16,384 个位置的静态缓存。</text>
+
+  <!-- bottom takeaway -->
+  <g filter="url(#rough)">
+    <rect x="40" y="862" width="1160" height="92" rx="12" fill="#fff8e6" stroke="#c98a12" stroke-width="2" stroke-dasharray="8 5"/>
+  </g>
+  <text x="64" y="898" font-size="17" font-weight="700" fill="#8a5c00">一句话对照</text>
+  <text x="64" y="930" font-size="16" fill="#2f2c28">StreamingVLM 把"无限跑下去"做得更彻底；ThinkStream 把"留下的东西有没有用"做得更深。两篇都靠训练让模型适应自己的淘汰规则。</text>
+</svg>

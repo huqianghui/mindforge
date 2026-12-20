@@ -143,6 +143,7 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 - [GPT-6.3 Astra 升级背后的后训练逻辑](../post-training/GPT-6.3-Astra升级背后的后训练逻辑.md)：另一种"循环内化"，把生成、校验、修改压进权重
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md)：第一方绑定与多模型路线之争
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)、[上](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)、[中](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)、[下](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)：第四节"注意力公式不变、能看到的 token 变了"的公开案例，权重与运行时各管什么
+- [论文阅读：Thinking in Streaming Video（上）](../../../paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)、[中](../../../paper/2026-12-20-Thinking-in-Streaming-Video（中）.md)、[下](../../../paper/2026-12-20-Thinking-in-Streaming-Video（下）.md)：Watch–Think–Speak 与推理压缩记忆，奖励设计与 Skydive 式开放交互的边界
 - Wiki：[Computer Use](../../../wiki/concepts/computer-use.md)、[Turn-Taking](../../../wiki/concepts/turn-taking.md)、[实时协议选型](../../../wiki/concepts/realtime-protocol-selection.md)、[Voice Live Agent](../../../wiki/concepts/voice-live-agent.md)、[Model-Harness Codesign](../../../wiki/concepts/model-harness-codesign.md)、[System One Model](../../../wiki/concepts/system-one-model.md)、[VLA 模型](../../../wiki/concepts/vision-language-action-model.md)
 
 ## 参考

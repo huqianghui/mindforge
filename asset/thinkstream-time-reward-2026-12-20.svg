@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="760" fill="#fbf6ea"/>
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">时间奖励：说早了、说晚了都扣分，代码比论文公式宽容</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">横轴是回答时刻与标注时刻相差几个视频块（每块 1 秒时就是秒数），纵轴是这一项的得分；数值取自论文公式与公开代码的默认参数</text>
+
+  <!-- chart frame -->
+  <g filter="url(#rough)">
+    <rect x="40" y="114" width="760" height="600" rx="14" fill="#ffffff" stroke="#8a8174" stroke-width="2"/>
+  </g>
+  <!-- axes: x0=110, x scale 62 px per chunk (0..10 -> 110..730); y: 1.0 at 170, 0 at 610 -->
+  <g stroke="#cfc6b6" stroke-width="1">
+    <line x1="110" y1="170" x2="740" y2="170"/>
+    <line x1="110" y1="280" x2="740" y2="280"/>
+    <line x1="110" y1="390" x2="740" y2="390"/>
+    <line x1="110" y1="500" x2="740" y2="500"/>
+  </g>
+  <g stroke="#3d3a35" stroke-width="2">
+    <line x1="110" y1="610" x2="745" y2="610"/>
+    <line x1="110" y1="160" x2="110" y2="610"/>
+  </g>
+  <g font-size="14" fill="#6d665b" text-anchor="end">
+    <text x="100" y="175">1.0</text><text x="100" y="285">0.75</text><text x="100" y="395">0.5</text><text x="100" y="505">0.25</text><text x="100" y="615">0</text>
+  </g>
+  <g font-size="14" fill="#6d665b" text-anchor="middle">
+    <text x="110" y="634">0</text><text x="172" y="634">1</text><text x="234" y="634">2</text><text x="296" y="634">3</text><text x="358" y="634">4</text><text x="420" y="634">5</text><text x="482" y="634">6</text><text x="544" y="634">7</text><text x="606" y="634">8</text><text x="668" y="634">9</text><text x="730" y="634">10</text>
+  </g>
+  <text x="420" y="668" font-size="15" fill="#2f2c28" text-anchor="middle">|回答时刻 − 标注时刻|（视频块）</text>
+
+  <!-- grace band -->
+  <rect x="110" y="160" width="186" height="450" fill="#e8f3e4" opacity="0.6"/>
+  <text x="203" y="200" font-size="14" fill="#2f6b2a" text-anchor="middle">代码宽限期 3 秒</text>
+  <text x="203" y="220" font-size="14" fill="#2f6b2a" text-anchor="middle">内一律满分</text>
+
+  <!-- paper formula: (0,1)->(5,0)->(10,0) -->
+  <polyline points="110,170 420,610 730,610" fill="none" stroke="#b0413e" stroke-width="3" stroke-dasharray="10 6"/>
+  <!-- code: (0,1)->(3,1)->(8,0)->(10,0) -->
+  <polyline points="110,170 296,170 606,610 730,610" fill="none" stroke="#3b6ea8" stroke-width="3.5"/>
+  <g fill="#3b6ea8"><circle cx="296" cy="170" r="5"/><circle cx="606" cy="610" r="5"/></g>
+  <g fill="#b0413e"><circle cx="420" cy="610" r="5"/></g>
+
+  <!-- legend -->
+  <g filter="url(#rough)">
+    <rect x="430" y="190" width="350" height="104" rx="10" fill="#fffdf6" stroke="#cfc6b6" stroke-width="1.6"/>
+  </g>
+  <line x1="450" y1="224" x2="500" y2="224" stroke="#b0413e" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="512" y="229" font-size="15" fill="#2f2c28">论文：max(0, 1 − |Δt| / w)，w=5</text>
+  <line x1="450" y1="266" x2="500" y2="266" stroke="#3b6ea8" stroke-width="3.5"/>
+  <text x="512" y="271" font-size="15" fill="#2f2c28">代码：宽限 3 秒，再线性衰减 5 块</text>
+
+  <!-- right panel: weights -->
+  <g filter="url(#rough)">
+    <rect x="830" y="114" width="370" height="600" rx="14" fill="#ffffff" stroke="#7a4fae" stroke-width="2"/>
+  </g>
+  <text x="854" y="152" font-size="19" font-weight="700" fill="#5a3787">总奖励怎么加</text>
+  <text x="854" y="182" font-size="14" fill="#6d665b">论文：三项直接相加</text>
+  <text x="854" y="204" font-size="15" fill="#2f2c28">R = R_format + R_time + R_acc</text>
+  <text x="854" y="244" font-size="14" fill="#6d665b">公开代码：四项加权</text>
+
+  <g filter="url(#rough)" stroke-width="1.6">
+    <rect x="854" y="260" width="320" height="40" rx="6" fill="#efe3f7" stroke="#7a4fae"/>
+    <rect x="854" y="310" width="160" height="40" rx="6" fill="#dceaf6" stroke="#3b6ea8"/>
+    <rect x="854" y="360" width="160" height="40" rx="6" fill="#fdf0c8" stroke="#b78a1e"/>
+    <rect x="854" y="410" width="160" height="40" rx="6" fill="#e8f3e4" stroke="#4f8a3e"/>
+  </g>
+  <g font-size="15" fill="#2f2c28">
+    <text x="868" y="286">答案正确 0.4</text>
+    <text x="868" y="336">时间 0.2</text>
+    <text x="868" y="386">格式 0.2</text>
+    <text x="868" y="436">回答效率 0.2</text>
+  </g>
+  <g font-size="14" fill="#2f2c28">
+    <text x="1024" y="336">见左图</text>
+    <text x="1024" y="380">每块输出符合</text>
+    <text x="1024" y="398">协议的比例</text>
+    <text x="1024" y="430">思考长度 ×</text>
+    <text x="1024" y="448">回答次数</text>
+  </g>
+  <text x="854" y="494" font-size="15" font-weight="700" fill="#5a3787">回答次数因子</text>
+  <g font-size="14" fill="#2f2c28">
+    <text x="854" y="522">0 次 → 0　　1 次 → 1.0</text>
+    <text x="854" y="546">2～4 次 → 0.75　5～7 次 → 0.5</text>
+    <text x="854" y="570">8～10 次 → 0.25　超过 10 次 → 0</text>
+  </g>
+  <text x="854" y="610" font-size="15" font-weight="700" fill="#5a3787">思考长度因子</text>
+  <g font-size="14" fill="#2f2c28">
+    <text x="854" y="638">预算 20 token，平均到 15 即满分</text>
+    <text x="854" y="662">只看长度，不看内容对不对</text>
+    <text x="854" y="686">正确性只取第一次可解析的回答</text>
+  </g>
+</svg>

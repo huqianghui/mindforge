@@ -512,3 +512,6 @@
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
+- [论文阅读：Thinking in Streaming Video（上）](paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)
+- [论文阅读：Thinking in Streaming Video（中）](paper/2026-12-20-Thinking-in-Streaming-Video（中）.md)
+- [论文阅读：Thinking in Streaming Video（下）](paper/2026-12-20-Thinking-in-Streaming-Video（下）.md)

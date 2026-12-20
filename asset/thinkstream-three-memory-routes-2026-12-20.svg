@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 860" width="1240" height="860" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="1240" height="860" fill="#fbf6ea"/>
+  <text x="50" y="56" font-size="26" font-weight="700" fill="#2f2c28">旧画面被淘汰之前，怎样把有用的东西留下来：三条路</text>
+  <text x="50" y="88" font-size="15" fill="#6d665b">同一个难题：第 1 分钟有人悄悄拿走了红杯子，第 10 分钟用户才问"是谁拿的"。看到的时候并不知道将来会问什么</text>
+
+  <!-- timeline -->
+  <g filter="url(#rough)">
+    <rect x="50" y="112" width="1140" height="70" rx="12" fill="#ffffff" stroke="#8a8174" stroke-width="1.8"/>
+  </g>
+  <path d="M90 152 C 400 150, 800 154, 1150 152" stroke="#3d3a35" stroke-width="2.4" fill="none"/>
+  <g filter="url(#rough)">
+    <circle cx="200" cy="152" r="11" fill="#fdecec" stroke="#b0413e" stroke-width="2"/>
+    <circle cx="1080" cy="152" r="11" fill="#dceaf6" stroke="#3b6ea8" stroke-width="2"/>
+  </g>
+  <text x="222" y="140" font-size="15" fill="#8f2f2c">第 1 分钟：红杯子被拿走（没人说话）</text>
+  <text x="1060" y="140" font-size="15" fill="#2b5383" text-anchor="end">第 10 分钟：是谁拿的？</text>
+  <text x="620" y="174" font-size="13" fill="#6d665b" text-anchor="middle">中间几分钟：原始画面早已滑出窗口</text>
+
+  <!-- three columns -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="50" y="210" width="364" height="500" rx="14" fill="#ffffff" stroke="#7a4fae"/>
+    <rect x="438" y="210" width="364" height="500" rx="14" fill="#ffffff" stroke="#3a8a4a"/>
+    <rect x="826" y="210" width="364" height="500" rx="14" fill="#ffffff" stroke="#c46a1b"/>
+  </g>
+  <g filter="url(#rough)">
+    <rect x="50" y="210" width="364" height="70" rx="14" fill="#efe3f7"/>
+    <rect x="438" y="210" width="364" height="70" rx="14" fill="#e3f2e6"/>
+    <rect x="826" y="210" width="364" height="70" rx="14" fill="#fff0de"/>
+  </g>
+  <text x="232" y="242" font-size="19" font-weight="700" fill="#5a3787" text-anchor="middle">ThinkStream：推理当记忆</text>
+  <text x="232" y="266" font-size="14" fill="#5a3787" text-anchor="middle">论文的 RCSM</text>
+  <text x="620" y="242" font-size="19" font-weight="700" fill="#2a6537" text-anchor="middle">MiniCPM-o 4.5：挑原始片段</text>
+  <text x="620" y="266" font-size="14" fill="#2a6537" text-anchor="middle">vLLM-Omni 双片段保留，默认关闭</text>
+  <text x="1008" y="242" font-size="19" font-weight="700" fill="#8a4410" text-anchor="middle">JoyAI：分层摘要</text>
+  <text x="1008" y="266" font-size="14" fill="#8a4410" text-anchor="middle">vLLM-Omni 三级视觉记忆</text>
+
+  <g font-size="15" fill="#2f2c28">
+    <text x="72" y="314" font-weight="700">留下的是什么</text>
+    <text x="72" y="340">每秒生成的那段 think 文字的 KV，</text>
+    <text x="72" y="364">从第 1 步一直留着</text>
+    <text x="72" y="404" font-weight="700">谁来挑</text>
+    <text x="72" y="430">模型自己：当下写了什么就留什么，</text>
+    <text x="72" y="454">靠 SFT + RLVR 学会写有用的</text>
+    <text x="72" y="494" font-weight="700">代价</text>
+    <text x="72" y="520">不需要额外调用；每秒多解码 20 token，</text>
+    <text x="72" y="544">延迟 130 → 380 ms</text>
+    <text x="72" y="584" font-weight="700">红杯子的命运</text>
+    <text x="72" y="610">当时写下"有人拿走了红杯子"就答得出；</text>
+    <text x="72" y="634">没写，画面一走就没了</text>
+    <text x="72" y="678" fill="#5a3787">OVO 历史回溯 52.3（表 6）</text>
+
+    <text x="460" y="314" font-weight="700">留下的是什么</text>
+    <text x="460" y="340">最多两段更早的原始媒体 KV，</text>
+    <text x="460" y="364">合计不超过 800 token</text>
+    <text x="460" y="404" font-weight="700">谁来挑</text>
+    <text x="460" y="430">服务端规则：按画面变化程度</text>
+    <text x="460" y="454">和音频能量给完整单元打分</text>
+    <text x="460" y="494" font-weight="700">代价</text>
+    <text x="460" y="520">不用模型写摘要；KV 原地搬移，</text>
+    <text x="460" y="544">只在触发窗口裁剪时才挑</text>
+    <text x="460" y="584" font-weight="700">红杯子的命运</text>
+    <text x="460" y="610">那一段画面变化够大就被留下，</text>
+    <text x="460" y="634">留的是原始证据；没被挑中就没了</text>
+    <text x="460" y="678" fill="#2a6537">MemInStream 单并发 18/72 → 26/72</text>
+
+    <text x="848" y="314" font-weight="700">留下的是什么</text>
+    <text x="848" y="340">近期原始帧 → 片段摘要（≤100 帧一段）</text>
+    <text x="848" y="364">→ 每 5 段汇总成长期块，最多 15 块</text>
+    <text x="848" y="404" font-weight="700">谁来挑</text>
+    <text x="848" y="430">同一个 VLM 另做摘要请求，</text>
+    <text x="848" y="454">预算不够时提前摘要</text>
+    <text x="848" y="494" font-weight="700">代价</text>
+    <text x="848" y="520">要额外的摘要调用；摘要有损，</text>
+    <text x="848" y="544">但历史大小可控</text>
+    <text x="848" y="584" font-weight="700">红杯子的命运</text>
+    <text x="848" y="610">片段摘要里提到了就答得出；</text>
+    <text x="848" y="634">摘要里没写，细节就丢了</text>
+    <text x="848" y="670" fill="#8a4410">16 题：摘要 7 题 28 分钟；</text>
+    <text x="848" y="692" fill="#8a4410">完整视觉历史 8 题 55 分钟</text>
+  </g>
+
+  <g filter="url(#rough)">
+    <rect x="50" y="736" width="1140" height="94" rx="12" fill="#fff8e6" stroke="#c98a12" stroke-width="2" stroke-dasharray="8 5"/>
+  </g>
+  <text x="74" y="770" font-size="17" font-weight="700" fill="#8a5c00">三条路都绕不开同一件事</text>
+  <text x="74" y="802" font-size="15" fill="#2f2c28">将来的问题未知、记忆容量有限时，任何压缩都在做选择：写进什么（模型）、留多少（规则）、能不能回到原始证据（系统）。三者可以组合。</text>
+</svg>
