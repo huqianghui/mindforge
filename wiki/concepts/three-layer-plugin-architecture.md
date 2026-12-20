@@ -1,7 +1,7 @@
 ---
 title: "Three-Layer Plugin Architecture"
 created: "2026-04-13"
-updated: "2026-11-07"
+updated: "2026-12-20"
 tags:
   - wiki
   - concept
@@ -40,11 +40,11 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 
 - **来源**：[[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]]
 - **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：stale
+- **最近更新**：2026-12-20
+- **置信度**：0.9
+- **状态**：active
 - **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：GSD 与 gstack 的当前定位本轮未取到官方资料
+- **复核**：2026-12-20 确认——依据：三家官方仓库的自我定位与三层分工一致：[GSD Core](https://github.com/open-gsd/gsd-core)（GSD 已迁至 open-gsd，"context-engineering and spec-driven development framework"，用阶段循环驱动 agent）、[Superpowers](https://github.com/obra/superpowers)（"a complete software development methodology for your coding agents"）、[gstack](https://github.com/garrytan/gstack)（"Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs"）；三个官方来源是新的独立来源，置信度 +0.1
 
 > GSD 管"做对的事情"，Superpowers 管"做事情的方法对"，gstack 管"做完能交付"。
 
@@ -76,6 +76,7 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 
 （暂无）
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 3、待定 1
+- 2026-12-20：/loop-revalidate（Loop⑥）——确认 1（三层定位：GSD Core / Superpowers / gstack 官方自我定位与原文一致，0.8→0.9；上一轮复核为 11-07 待定，留作历史）
 
 ## 关联概念
 
