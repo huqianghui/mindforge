@@ -78,7 +78,7 @@ Core rules that apply everywhere:
 - 冲突检测 → `conflict-detector`（via `/detect-conflict`）
 - 文章润色 → `editor-agent`
 - 修行/锻炼/个人日记/情绪管理 → `cultivation-master`（via `/guru`）
-- 写论文阅读文章（含用 inbox 讨论素材或分享链接成文）→ `paper-reading` skill（via `/paper-reading`）：以用户的疑问为主线，先列疑问与赞许点映射给用户确认再动笔，复杂的写成"总览 + 上中下"，标题用论文原题（2026-12-20 用户确认）
+- 写论文阅读文章（含用 inbox 讨论素材或分享链接成文）→ `paper-reading` skill（via `/paper-reading`）：以用户的疑问为主线，先列疑问与赞许点映射给用户确认再动笔；写几篇按内容量、复杂度和疑问的组织关系决定，不固定为"总览 + 上中下"；标题用论文原题（2026-12-20 用户确认）
 
 ## Codex Handoff（inbox/codex 取料协议）
 
