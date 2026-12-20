@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-20",
   "stats": {
     "nodes": 209,
     "links": 1009,
@@ -15267,7 +15267,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.8,
+      "avg_confidence": 0.82,
       "claims": [
         {
           "statement": "Superpowers 是 workflow-first，gstack 是 tool-first",
@@ -15284,12 +15284,12 @@
           "statement": "三层定位——GSD/Superpowers/gstack",
           "source": "Vibe-Coding系列08：三层插件架构|Vibe Coding系列08",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
-          "confidence": 0.8,
-          "status": "stale",
+          "last_updated": "2026-12-20",
+          "confidence": 0.9,
+          "status": "active",
           "evidence": "GSD 管\"做对的事情\"，Superpowers 管\"做事情的方法对\"，gstack 管\"做完能交付\"。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-07 待定——依据：GSD 与 gstack 的当前定位本轮未取到官方资料"
+          "review": "2026-12-20 确认——依据：三家官方仓库的自我定位与三层分工一致：[GSD Core](https://github.com/open-gsd/gsd-core)（GSD 已迁至 open-gsd，\"context-engineering and spec-driven development framework\"，用阶段循环驱动 agent）、[Superpowers](https://github.com/obra/superpowers)（\"a complete software development methodology for your coding agents\"）、[gstack](https://github.com/garrytan/gstack)（\"Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs\"）；三个官方来源是新的独立来源，置信度 +0.1"
         },
         {
           "statement": "没有一个框架能独立覆盖全链路",
