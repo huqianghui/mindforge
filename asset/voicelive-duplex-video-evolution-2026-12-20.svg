@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="900" fill="#fbf6ea"/>
+  <text x="44" y="56" font-size="26" font-weight="700" fill="#2f2c28">从持续地看到闭环行动：四者各往前走了哪一步</text>
+  <text x="44" y="88" font-size="15" fill="#6d665b">上半部分是每一步多解决的问题，下半部分是改动落在哪一层；● 公开资料能确认有改动，○ 没有公开，— 不涉及</text>
+
+  <!-- four cards -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="40" y="114" width="262" height="330" rx="14" fill="#ffffff" stroke="#3b6ea8"/>
+    <rect x="344" y="114" width="262" height="330" rx="14" fill="#ffffff" stroke="#7a4fae"/>
+    <rect x="648" y="114" width="262" height="330" rx="14" fill="#ffffff" stroke="#2f8a5a"/>
+    <rect x="952" y="114" width="248" height="330" rx="14" fill="#ffffff" stroke="#c46a1b"/>
+  </g>
+  <g filter="url(#rough)">
+    <rect x="40" y="114" width="262" height="78" rx="14" fill="#dceaf6"/>
+    <rect x="344" y="114" width="262" height="78" rx="14" fill="#efe3f7"/>
+    <rect x="648" y="114" width="262" height="78" rx="14" fill="#dff1e6"/>
+    <rect x="952" y="114" width="248" height="78" rx="14" fill="#fff0de"/>
+  </g>
+  <g text-anchor="middle" font-weight="700">
+    <text x="171" y="148" font-size="20" fill="#2b5383">StreamingVLM</text>
+    <text x="475" y="148" font-size="20" fill="#5a3787">ThinkStream</text>
+    <text x="779" y="148" font-size="20" fill="#226b44">GPT-Live-1.2</text>
+    <text x="1076" y="148" font-size="20" fill="#8a4410">Skydive</text>
+  </g>
+  <g text-anchor="middle" font-size="15">
+    <text x="171" y="176" fill="#2b5383">怎样持续地看下去</text>
+    <text x="475" y="176" fill="#5a3787">怎样边看边想</text>
+    <text x="779" y="176" fill="#226b44">边听边说，直接看视频</text>
+    <text x="1076" y="176" fill="#8a4410">边看边做</text>
+  </g>
+  <g font-size="15" fill="#2f2c28">
+    <text x="60" y="226">· 视觉、文字分开留窗口</text>
+    <text x="60" y="254">· 淘汰后连续重排位置</text>
+    <text x="60" y="282">· 逐秒解说或 "..." 沉默</text>
+    <text x="60" y="310">· SFT 让模型适应残缺历史</text>
+    <text x="60" y="352" fill="#6d665b">计算持续下去，</text>
+    <text x="60" y="376" fill="#6d665b">缓存有界</text>
+
+    <text x="364" y="226">· 每块先 think，再 silent</text>
+    <text x="364" y="250">　或 response</text>
+    <text x="364" y="278">· 推理文字当记忆，淘汰画面</text>
+    <text x="364" y="306">· SFT + RLVR，奖励含时机</text>
+    <text x="364" y="334">· 自写流式推理引擎</text>
+    <text x="364" y="376" fill="#6d665b">思考也持续下去</text>
+
+    <text x="668" y="226">· 生成输出时持续处理输入</text>
+    <text x="668" y="254">· 音频和视频同一条 WebRTC</text>
+    <text x="668" y="282">· 前台听说，后台推理和工具</text>
+    <text x="668" y="310">· 会话摘要、换语音引擎</text>
+    <text x="668" y="338">· 静默时也能按画面委派</text>
+    <text x="668" y="376" fill="#6d665b">做成公开 API</text>
+
+    <text x="972" y="226">· 整个桌面视频持续送入</text>
+    <text x="972" y="254">· 语音以音频 token 进模型</text>
+    <text x="972" y="282">· 动作执行时也在看</text>
+    <text x="972" y="310">· 推理栈与连接软件重建</text>
+    <text x="972" y="376" fill="#6d665b">动作改变下一帧</text>
+  </g>
+  <g filter="url(#rough)" stroke-width="1.6">
+    <rect x="60" y="398" width="222" height="30" rx="8" fill="#eef4fa" stroke="#3b6ea8"/>
+    <rect x="364" y="398" width="222" height="30" rx="8" fill="#f5eefa" stroke="#7a4fae"/>
+    <rect x="668" y="398" width="222" height="30" rx="8" fill="#e8f5ed" stroke="#2f8a5a"/>
+    <rect x="972" y="398" width="208" height="30" rx="8" fill="#fff6ea" stroke="#c46a1b"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="171" y="418" fill="#2b5383">论文 + 开源代码</text>
+    <text x="475" y="418" fill="#5a3787">论文 + 开源代码</text>
+    <text x="779" y="418" fill="#226b44">公开 API（v1/live/sessions）</text>
+    <text x="1076" y="418" fill="#8a4410">ChatGPT 产品，无同等接口</text>
+  </g>
+  <g stroke="#3d3a35" stroke-width="2.2" fill="none">
+    <path d="M304 278 C 316 274, 330 282, 342 278" marker-end="url(#arr)"/>
+    <path d="M608 278 C 620 274, 634 282, 646 278" marker-end="url(#arr)"/>
+    <path d="M912 278 C 924 274, 938 282, 950 278" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- layer matrix -->
+  <g filter="url(#rough)">
+    <rect x="40" y="474" width="1160" height="350" rx="14" fill="#ffffff" stroke="#8a8174" stroke-width="2"/>
+  </g>
+  <text x="64" y="510" font-size="19" font-weight="700" fill="#2f2c28">改动落在哪一层</text>
+  <g font-size="16" fill="#2f2c28">
+    <text x="64" y="560">训练（权重）</text>
+    <text x="64" y="620">推理运行时</text>
+    <text x="64" y="680">模型接口与输入输出</text>
+    <text x="64" y="740">交互与执行架构</text>
+  </g>
+  <g stroke="#e3ddd0" stroke-width="1">
+    <line x1="60" y1="586" x2="1180" y2="586"/>
+    <line x1="60" y1="646" x2="1180" y2="646"/>
+    <line x1="60" y1="706" x2="1180" y2="706"/>
+  </g>
+  <g font-size="14" fill="#2f2c28">
+    <text x="250" y="560">● 两阶段 SFT</text>
+    <text x="250" y="620">● KV 窗口、连续 RoPE</text>
+    <text x="250" y="680">● 画面与解说逐秒交错</text>
+    <text x="250" y="740">— 论文不涉及</text>
+
+    <text x="485" y="560">● 冷启动 SFT + RLVR</text>
+    <text x="485" y="620">● 视觉淘汰、CUDA Graph</text>
+    <text x="485" y="680">● think / silent / response</text>
+    <text x="485" y="740">— 论文不涉及</text>
+
+    <text x="730" y="560">○ 训练方法未公开</text>
+    <text x="730" y="620">● 摘要、超九成换语音引擎</text>
+    <text x="730" y="680">● 音频、文字、视频进；音频、文字出</text>
+    <text x="730" y="740">● 前台委派，后台推理与工具</text>
+
+    <text x="1000" y="560">○ 是否专门训练未披露</text>
+    <text x="1000" y="620">● 推理栈为实时音视频优化</text>
+    <text x="1000" y="680">● 桌面视频 + 原生音频</text>
+    <text x="1000" y="740">● 连接电脑的软件重建</text>
+  </g>
+  <text x="64" y="796" font-size="14" fill="#6d665b">Skydive 用的 GPT-6.1 Terra，在公开 API 里音频和视频都标为不支持：同一个模型名，产品里能接的输入和 API 开放的不是一回事。</text>
+  <text x="64" y="860" font-size="14" fill="#6d665b">资料：两篇论文与代码、OpenAI GPT-Live 文档与模型页、Meet Skydive、GPT-6.1 Terra 模型页；GPT-Live 与 Skydive 的内部实现均未公开</text>
+</svg>

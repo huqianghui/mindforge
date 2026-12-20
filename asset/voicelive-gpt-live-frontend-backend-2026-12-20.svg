@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 940" width="1240" height="940" font-family="'LXGW WenKai','Kaiti SC','STKaiti','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#3d3a35" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#2f8a5a" stroke-width="1.8" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="940" fill="#fbf6ea"/>
+  <text x="44" y="56" font-size="26" font-weight="700" fill="#2f2c28">GPT-Live-1.2：前台连续地看和说，后台按需拿几帧</text>
+  <text x="44" y="88" font-size="15" fill="#6d665b">按 OpenAI 的 GPT-Live 模型页、WebRTC、委派与会话管理文档整理；画面采样频率和前台的视觉窗口没有公开</text>
+
+  <!-- user -->
+  <g filter="url(#rough)">
+    <rect x="40" y="128" width="250" height="230" rx="14" fill="#ffffff" stroke="#5a5348" stroke-width="2.2"/>
+  </g>
+  <text x="165" y="164" text-anchor="middle" font-size="19" font-weight="700" fill="#2f2c28">用户这一端</text>
+  <g font-size="15" fill="#2f2c28">
+    <text x="62" y="200">· 麦克风音频</text>
+    <text x="62" y="230">· 摄像头，或</text>
+    <text x="62" y="256">　getDisplayMedia 共享窗口，</text>
+    <text x="62" y="282">　或 canvas.captureStream</text>
+    <text x="62" y="312">· 通话中可开关摄像头、</text>
+    <text x="62" y="338">　换视频源，不用重新协商</text>
+  </g>
+
+  <!-- webrtc arrow -->
+  <path d="M292 244 C 330 240, 360 248, 398 244" stroke="#3d3a35" stroke-width="2.4" fill="none" marker-end="url(#arr)"/>
+  <text x="345" y="226" font-size="14" fill="#6d665b" text-anchor="middle">同一条</text>
+  <text x="345" y="272" font-size="14" fill="#6d665b" text-anchor="middle">WebRTC</text>
+
+  <!-- frontend -->
+  <g filter="url(#rough)">
+    <rect x="402" y="118" width="436" height="380" rx="14" fill="#ffffff" stroke="#2f8a5a" stroke-width="2.4"/>
+    <rect x="402" y="118" width="436" height="64" rx="14" fill="#dff1e6"/>
+  </g>
+  <text x="620" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#226b44">GPT-Live-1.2 前台</text>
+  <text x="620" y="172" text-anchor="middle" font-size="14" fill="#226b44">全双工语音模型</text>
+  <g font-size="15" fill="#2f2c28">
+    <text x="424" y="214" font-weight="700">边听边说</text>
+    <text x="424" y="238">生成输出的同时持续处理输入，每秒多次决定</text>
+    <text x="424" y="262">说、继续听、停、插话，还是交给后台</text>
+    <text x="424" y="302" font-weight="700">直接看视频</text>
+    <text x="424" y="326">持续收到采样、缩放后的画面；可能漏掉</text>
+    <text x="424" y="350">短暂动作、看错小字，数值回到应用核对</text>
+    <text x="424" y="390" font-weight="700">不能直接调用工具</text>
+    <text x="424" y="414">能做的只有委派或结束通话；用户不说话时，</text>
+    <text x="424" y="438">也可以按指令里列的画面事件委派</text>
+  </g>
+  <g filter="url(#rough)">
+    <rect x="424" y="456" width="392" height="30" rx="8" fill="#e8f5ed" stroke="#2f8a5a" stroke-width="1.6"/>
+  </g>
+  <text x="620" y="476" text-anchor="middle" font-size="14" fill="#226b44">计费：音频 $0.05 / 分钟，带视频 $0.07，待机 $0.02</text>
+
+  <!-- delegation arrow -->
+  <path d="M840 300 C 880 296, 900 304, 938 300" stroke="#2f8a5a" stroke-width="2.4" fill="none" marker-end="url(#arrG)"/>
+  <text x="889" y="284" font-size="14" fill="#226b44" text-anchor="middle">委派</text>
+
+  <!-- backends -->
+  <g filter="url(#rough)" stroke-width="2.2">
+    <rect x="942" y="118" width="258" height="188" rx="14" fill="#ffffff" stroke="#3b6ea8"/>
+    <rect x="942" y="320" width="258" height="178" rx="14" fill="#ffffff" stroke="#7a4fae"/>
+  </g>
+  <text x="962" y="150" font-size="17" font-weight="700" fill="#2b5383">Responses 委派</text>
+  <g font-size="14" fill="#2f2c28">
+    <text x="962" y="178">OpenAI 运行后台模型</text>
+    <text x="962" y="204">每次自动带最多 8 张采样画面，</text>
+    <text x="962" y="226">后续委派不重放</text>
+    <text x="962" y="254">工具：函数、MCP、computer_call、</text>
+    <text x="962" y="276">shell、apply_patch、搜索等</text>
+  </g>
+  <text x="962" y="352" font-size="17" font-weight="700" fill="#5a3787">客户端委派</text>
+  <g font-size="14" fill="#2f2c28">
+    <text x="962" y="380">应用自己跑任何模型、Agent</text>
+    <text x="962" y="402">或服务</text>
+    <text x="962" y="430">不自动给画面：需要的图像</text>
+    <text x="962" y="452">和状态由应用提供</text>
+  </g>
+  <text x="1071" y="532" font-size="14" fill="#b0413e" text-anchor="middle">两种方式都收不到实时视频轨</text>
+
+  <!-- app bar -->
+  <g filter="url(#rough)">
+    <rect x="40" y="566" width="1160" height="170" rx="14" fill="#fff8e6" stroke="#c98a12" stroke-width="2" stroke-dasharray="8 5"/>
+  </g>
+  <text x="64" y="602" font-size="19" font-weight="700" fill="#8a5c00">应用：管权限、确认、业务记录和任务状态</text>
+  <g font-size="15" fill="#2f2c28">
+    <text x="64" y="636">· 用户打断助手时，后台工作可以继续，由应用决定完成还是取消</text>
+    <text x="64" y="664">· 往运行中的会话补上下文：</text>
+  </g>
+  <g filter="url(#rough)" stroke-width="1.6">
+    <rect x="84" y="680" width="330" height="38" rx="8" fill="#ffffff" stroke="#8a8174"/>
+    <rect x="434" y="680" width="350" height="38" rx="8" fill="#ffffff" stroke="#8a8174"/>
+    <rect x="804" y="680" width="376" height="38" rx="8" fill="#ffffff" stroke="#8a8174"/>
+  </g>
+  <g font-size="14" fill="#2f2c28" text-anchor="middle">
+    <text x="249" y="704">instructions.append：追加行为指令</text>
+    <text x="609" y="704">thinking.append：静默补给模型的事实</text>
+    <text x="992" y="704">commentary.append：要说给用户听的结果</text>
+  </g>
+  <path d="M620 564 C 622 540, 618 520, 620 502" stroke="#8a5c00" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+
+  <!-- long session -->
+  <g filter="url(#rough)">
+    <rect x="40" y="760" width="1160" height="150" rx="14" fill="#ffffff" stroke="#8a8174" stroke-width="2"/>
+  </g>
+  <text x="64" y="796" font-size="19" font-weight="700" fill="#2f2c28">长会话</text>
+  <g font-size="15" fill="#2f2c28">
+    <text x="64" y="830">默认上下文 128K token，后台给较早的历史做摘要；用量超过九成时，同一个会话里启动替换的语音引擎，</text>
+    <text x="64" y="858">带过去原始指令和最多 8,192 个 token 的历史。摘要只带文字，不带画面；之前给用户看过的东西，事实要由应用自己留着。</text>
+    <text x="64" y="886" fill="#6d665b">追加事件的确认时间描述的是上下文送达的位置，不是播出；模型也可能在用上这条更新之前就开口。</text>
+  </g>
+</svg>

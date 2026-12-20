@@ -461,7 +461,7 @@
 - [Voice Live 系列 15：realtime 模型与数字人](Azure/VoiceLive/Voice-Live系列15：realtime模型与数字人.md)
 - [Voice Live 系列 16：传输层概念对齐](Azure/VoiceLive/Voice-Live系列16：传输层概念对齐.md)
 - [Voice Live 系列 17：Global Secure Access 下数字人的网络问题解析](Azure/VoiceLive/Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析.md)
-- [Voice Live 系列 18：从 AI 面试官到 AI 教练](Azure/VoiceLive/Voice-Live系列18：从AI面试官到AI教练.md)
+- [Voice Live 系列 18：走向全双工与视频流输入](Azure/VoiceLive/Voice-Live系列18：走向全双工与视频流输入.md)
 
 #### Azure/Foundary-Agent
 
