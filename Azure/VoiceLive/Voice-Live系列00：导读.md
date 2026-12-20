@@ -186,7 +186,7 @@ description: Voice Live 数字人语音 Agent 系列的导读页，不含新内�
 - [14 十二](Voice-Live系列14：模型接入的三条路径.md#十二待验)：BYOM 直通与 anthropic profile 未实测（本资源无 realtime / Claude 部署）；foundry-resource-override 跨资源；invalid_model 歧义需对照 Foundry 模型目录；BYOM 下五道关卡控制权是否与原生一致；级联延迟增量；region 清单变化节奏与 6 小时缓存是否合适
 - [15 十一](Voice-Live系列15：realtime模型与数字人.md#十一待验)：模型自产音频下口型是否对词（录屏人眼 / CV）；realtime 延迟同日各 3 次；音频型 EoU @1000 持平重复确认、700 变质机理；真人录音；GPT-Live-1 八项（[15 九](Voice-Live系列15：realtime模型与数字人.md#九gpt-live-1-的待测清单)）
 - [17 九](Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析.md#九待验)：企业安全客户端 UDP 端口钉死的复现与反馈、WebSocket 下发数字人的弱网表现与首帧延迟、自建 TURN over TLS 能否绕开。
-- [18 七](Voice-Live系列18：从AI面试官到AI教练.md#七待验与待定)：GPT-Live-1.2 在目标订阅的区域、配额与视频协商；共享单窗口的识别程度；数字人下行与视频上行能否共存；七条时序回归样例（含正式面试“请继续”压在重新开口上的时间窗）；三组输入对照与一周后换题复测尚无数据。
+- [18 七](Voice-Live系列18：从AI面试官到AI教练.md#七待验与待定)：GPT-Live-1.2 在目标订阅的区域、配额与视频协商；共享单窗口的识别程度；数字人下行与视频上行能否共存；八帧委派的成本；读代码看到的“请继续”压在重新开口上的时间窗。改造路线与三组对照尚是方案，实现后回填。
 - [16 九](Voice-Live系列16：传输层概念对齐.md#九待验)：最终选中候选对类型多网络复测（补系列10 的 n=3）；直连可行时 relay 为何仍胜出；answer 是否 `a=ice-lite`（对端为 srflx 且主动检测，已基本排除 lite）；封 UDP 后 TURN 的 TCP / TLS 能否恢复画面；语音 WebRTC 是否下发 TURN；WebRTC 音轨路上打断是否生效。
 
 ## 四、已定决策与不做项速查
