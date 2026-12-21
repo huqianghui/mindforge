@@ -30,15 +30,22 @@ tags:
 
 **知识图谱**（Knowledge Graph）是实例和边：这台变压器、那个变电站、它们之间的一条"安装于"。它填的是**内容**。一个像样的知识图谱通常带一个 schema 来规定节点和边能是什么，这个 schema 就是本体，只是往往比较轻。2012 年谷歌知识图谱之后，大多数图谱里的本体就是这种轻量 schema。
 
+这两者的分界，描述逻辑里有一对现成的术语：
+
+- **TBox**（Terminological Box，术语部分）：有哪些类、哪些关系、什么约束，比如"变压器是一种设备""安装于的两端是设备和变电站"；
+- **ABox**（Assertional Box，断言部分）：关于具体个体的陈述，比如"T-01 是一台变压器""T-01 安装于 A 站"。
+
+严格说，**本体指的是 TBox**；**知识图谱是 ABox，再加上它所依据的那个 TBox**，描述逻辑里把两者合起来叫一个知识库。实际用法要松一些：OWL 文件里常常顺手写几个个体，产品里也常把 TBox 和绑定的数据合起来叫"本体"，比如 Palantir 会把实例数据索引进自己的对象存储，它说的 Ontology 就包含实例。所以听到"本体"时先问一句：说的是定义那一层，还是连数据一起？下文说"本体"都指 TBox。
+
 **GraphRAG 的图**是一种特殊的知识图谱：实体有类型，关系只有起点、终点、一段描述和权重，没有关系类型。[GraphRAG 系列 01](../graph/GraphRAG系列01：GraphRAG的图和本体的图.md) 里我把它和本体对照过：一边有内容没栏目，一边有栏目没内容。所以"GraphRAG 本质上是本体加图谱"这个说法不成立，它恰恰缺了本体那一层。
 
 剩下几个词是写这些东西用的**语言和词汇**，都是 W3C 的标准：
 
-- **RDF**：数据模型。一切都写成"主语、谓语、宾语"三元组。本体和知识图谱都能用它写。
-- **RDFS**（RDF Schema）：写轻量本体的词汇，提供类、属性、子类、定义域、值域。
-- **OWL**（Web 本体语言）：在 RDFS 之上加推理能力，比如传递、对称、互斥、基数。
-- **SKOS**（简单知识组织系统）：给叙词表、分类表、主题词表用的词汇，有"概念""别名""上位 / 下位"。
-- **SHACL**（形状约束语言）：校验数据是否符合规定，违反就报出来。
+- **RDF**（Resource Description Framework，资源描述框架）：数据模型。一切都写成"主语、谓语、宾语"三元组。本体和知识图谱都能用它写。
+- **RDFS**（RDF Schema，规范标题里也叫 RDF Vocabulary Description Language）：写轻量本体的词汇，提供类、属性、子类、定义域、值域。
+- **OWL**（Web Ontology Language，Web 本体语言）：在 RDFS 之上加推理能力，比如传递、对称、互斥、基数。
+- **SKOS**（Simple Knowledge Organization System，简单知识组织系统）：给叙词表、分类表、主题词表用的词汇，有"概念""别名""上位 / 下位"。
+- **SHACL**（Shapes Constraint Language，形状约束语言）：校验数据是否符合规定，违反就报出来。
 
 把 Mindforge 放进来一起比：
 
@@ -80,7 +87,7 @@ tags:
 | 每条 Claim | `mf:Claim` 的一个实例 | 一个单独的类，见后文 |
 | 置信度、来源、状态、日期 | Claim 的属性 | 不是概念的属性 |
 
-`_relations.md` 写成 Turtle（RDF 最常用的文本写法），开头几行是这样：
+`_relations.md` 写成 Turtle（Terse RDF Triple Language，RDF 最常用的文本写法），开头几行是这样：
 
 ```turtle
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -107,7 +114,7 @@ mf:partOf   a rdf:Property ;
 
 ### 前缀是网址的缩写
 
-`rdf:`、`rdfs:`、`mf:` 这些前缀都在文件开头用 `@prefix` 声明，每个前缀代表一个长网址，冒号后面的部分接到网址后面，拼起来就是一个全局唯一的名字（IRI）。`rdfs:domain` 就是 `http://www.w3.org/2000/01/rdf-schema#domain`，`wiki:graphrag` 就是 `https://huqianghui.github.io/mindforge/wiki/graphrag`。
+`rdf:`、`rdfs:`、`mf:` 这些前缀都在文件开头用 `@prefix` 声明，每个前缀代表一个长网址，冒号后面的部分接到网址后面，拼起来就是一个全局唯一的名字（IRI，Internationalized Resource Identifier，国际化资源标识符，可以理解为允许中文等字符的 URI）。`rdfs:domain` 就是 `http://www.w3.org/2000/01/rdf-schema#domain`，`wiki:graphrag` 就是 `https://huqianghui.github.io/mindforge/wiki/graphrag`。
 
 用网址当名字，是为了全局唯一：两家都定义一个 `Concept`，只要域名不同就不会撞。这个网址不要求一定能打开，但好的做法是让它能打开，并且返回这些词的定义。
 
@@ -175,7 +182,7 @@ mf:confidence  rdfs:range   xsd:decimal .  # 值是什么：一个小数
 
 有了 domain 和 range，数据里写一条 `wiki:graphrag mf:partOf wiki:rag-architecture-comparison .`，按 RDFS 的规则能推出两条新陈述：两边都是 `mf:Concept`。也就是说，没写"GraphRAG 是概念"也没关系，用了 partOf 就意味着它是。
 
-反过来，如果 graphrag 其实是方法页，RDFS **不会报错**，只会得出"它既是方法又是概念"。OWL 也一样，它基于开放世界假设，不拒绝数据，只推出新结论。想要"违反就报出来"，要用 SHACL；像"part-of 不能成环"这种整条路径上的规则，用 SHACL 的 SPARQL 约束或者一段校验脚本来查。
+反过来，如果 graphrag 其实是方法页，RDFS **不会报错**，只会得出"它既是方法又是概念"。OWL 也一样，它基于开放世界假设，不拒绝数据，只推出新结论。想要"违反就报出来"，要用 SHACL；像"part-of 不能成环"这种整条路径上的规则，用 SHACL 的 SPARQL（SPARQL Protocol and RDF Query Language，RDF 的查询语言）约束或者一段校验脚本来查。
 
 ## 类本身也是实例：三层
 
@@ -233,7 +240,7 @@ wiki:graphrag-c01  a mf:Claim ;
 
 还有一层：Claim 的正文没有拆成三元组。"GraphRAG 的关系没有类型"并没有写成 `graphrag hasTypedRelations false`。这是有意的取舍：骨架是形式化的（类、关系、Claim 的元数据），内容保留成自然语言，理解和推理交给 LLM，不交给推理机。那篇文章说未来的本体是"核心骨架保留严格语义，外围允许概率化表示"的混合体，Mindforge 其实已经是这样一个例子。
 
-"一条论断 + 它的出处 + 发布信息"这种结构，学界有现成的对应物，叫 **nanopublication**（Groth 等人 2010 年提出），出处部分常用 W3C 的 PROV-O 词汇描述。Claim 的设计不是凭空想出来的，往外讲时可以拿它来对标。
+"一条论断 + 它的出处 + 发布信息"这种结构，学界有现成的对应物，叫 **nanopublication**（Groth 等人 2010 年提出），出处部分常用 W3C 的 PROV-O（PROV Ontology，溯源本体）词汇描述。Claim 的设计不是凭空想出来的，往外讲时可以拿它来对标。
 
 ### 给 Claim 补上稳定 ID
 
