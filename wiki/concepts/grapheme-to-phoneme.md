@@ -31,56 +31,16 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 
 ## Claims
 
-### Claim: G2P 有三种实现方式，工程最常用 Hybrid 方案
-- **ID**：grapheme-to-phoneme-c01
-- **来源**：[[Speech-Out深入：从G2P到SSML]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-04-30
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：G2P hybrid explicit implicit
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[grapheme-to-phoneme-c01]] G2P 有三种实现方式，工程最常用 Hybrid 方案（0.7 · active）
+- [[grapheme-to-phoneme-c02]] Lexicon 是 G2P 的 Override 层而非普通词典（0.8 · active）
+- [[grapheme-to-phoneme-c03]] Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML（0.7 · active）
+- [[grapheme-to-phoneme-c04]] G2P 控制能力决定 Voice Agent "做大之后会不会崩"（0.7 · active）
 
-> 显式 G2P（独立模块输出 phoneme，可控性强但增加延迟）、隐式 G2P（End-to-End TTS 内部完成，如 VITS/Tacotron，简单但发音不可控）、Hybrid（规则+字典+fallback G2P，最常见的工程选择）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: Lexicon 是 G2P 的 Override 层而非普通词典
-- **ID**：grapheme-to-phoneme-c02
-- **来源**：[[Speech-Out深入：从G2P到SSML]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-04-30
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：Lexicon override phoneme；Azure 文档 https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation 与之相容，但未规定优先级
-
-> Custom Lexicon 在 G2P 之前介入，对命中词直接返回预定义 phoneme，跳过 G2P 推断。本质是"接管 G2P 对特定词汇的决策权"。SSML `<phoneme>` 标签是局部 override，Lexicon 是全局规则，G2P 是兜底推断——三者构成层级化发音控制体系。
-
-### Claim: Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML
-- **ID**：grapheme-to-phoneme-c03
-- **来源**：[[Speech-Out深入：从G2P到SSML]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-04-30
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：Pronunciation Control Layer SSML streaming
-
-> SSML + Streaming 天然冲突（XML 要完整结构，streaming 是 token 流）；LLM 不会稳定生成 SSML。正确方案：LLM 和 TTS 之间构建 Pronunciation Control Layer（Text Normalization → Lexicon Match → Phoneme Override → Fallback），80% 发音问题来自 20% 的词。
-
-### Claim: G2P 控制能力决定 Voice Agent "做大之后会不会崩"
-- **ID**：grapheme-to-phoneme-c04
-- **来源**：[[Speech-Out深入：从G2P到SSML]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-11-07
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 修订——依据：依据：Azure 文档 https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation 确认 SSML phoneme + Custom Lexicon；Azure/VoiceLive/Voice-Live系列04：GPT-Live-1对数字人方案的影响.md 第二节“混合式”可用 Realtime 当 Speech-LLM、再交给 Azure TTS
-
-> **现行结论（2026-11-07 修订）**：“GPT-Realtime 发音不可控”只对纯 S2S 路线成立；Voice Live 混合式（Realtime 出文本 + Azure TTS）可同时用 Lexicon，应改为“选对路线即可拿回发音控制”
->
-> 以下为原记录：
-> Azure Speech 提供 Hybrid G2P + SSML + Custom Lexicon（高可控性）；GPT-Realtime 内嵌 G2P 不可控（只能文本层面 hack）。涉及人名/品牌名/多语言混合/专业领域时，必须选择有发音控制权的技术栈。
+- [[speech-technology-stack-c04]] Speech Out 层核心是 G2P 转换与发音控制体系（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

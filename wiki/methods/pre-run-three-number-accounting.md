@@ -74,41 +74,11 @@ related_methods:
 
 ## Claims
 
-### Claim: 配对比较的全部价值是把任务难度这个最大噪声源从比较中剔除——σ_d 显著小于 σ
-- **ID**：pre-run-three-number-accounting-c01
-- **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
-- **首次出现**：2026-07-15
-- **最近更新**：2026-07-15
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 δ_min/配对比较（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 难题上两个候选**都低**，逐任务相减后"这题难"这个共同因素被抵消，所以 σ_d（video2frames 实测 ≈0.12）显著小于 σ（≈0.20）。且 σ_d 受低分尾影响更小：两个 prompt 往往在同一个半失败任务上一起失败（难度共享），配对相减后尾巴也大幅抵消。关键事实藏在差值列里：单任务差值（±0.03~0.08）比真实平均优势（+0.02）大好几倍——看单个任务分不清是真强还是碰巧，只能靠 n 个任务取平均把不确定度按 σ_d/√n 收缩。评分或 target 模型一换，两个数都要重估。
-
-### Claim: 小于 δ_min 的真实提升在门控眼里与噪声无法区分——accept/reject 退化成抛硬币
-- **ID**：pre-run-three-number-accounting-c02
-- **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
-- **首次出现**：2026-07-15
-- **最近更新**：2026-07-15
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 δ_min/配对比较（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> `δ_min ≈ 2×σ_d/√n`（95% 置信）是 gate 能"看见"的最小真实差异。val=100、σ_d=0.12 时 δ_min≈0.024——比 video2frames 的整个剩余空间（≤0.02）还大，训练就是在烧 token 原地踏步（实战篇 149 万 token 事故的统计学版本）。反解 `n ≈ (1.96×σ_d/δ)²`：想分辨 +0.01 需要约 550 条 val，每步 gate 评估成本完全不成比例。这与 [[automatic-prompt-optimization]] 页"要可靠确认 Δ 需 SE ≤ Δ/2"的教训同源，但把它前移成了**开跑前的例行判断式**而非事后复盘。
-
-### Claim: 三个数全部从已有 eval 产物免费算出——"先算账再开跑"是几分钟算术换百万 token
-- **ID**：pre-run-three-number-accounting-c03
-- **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
-- **首次出现**：2026-07-15
-- **最近更新**：2026-07-15
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 δ_min/配对比较（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> σ_d 来自两列已有分数的对齐相减，δ_min 是一行公式，δ_remain 来自分量饱和度分解——没有任何一个数需要新训练。时点卡在"上一段结束后、下一段开跑前"。video2frames 把账走完：δ_remain（≤0.02）< δ_min（0.024）→ 停，且"停"字一半是任务天花板、另一半是 reward 结构自己造成的（0.4 死权重压缩分子、合并 judge 噪声撑大分母）——算账的价值不止于省钱，还把矛头指回了正确的瓶颈。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[pre-run-three-number-accounting-c01]] 配对比较的全部价值是把任务难度这个最大噪声源从比较中剔除——σ_d 显著小于 σ（0.85 · active）
+- [[pre-run-three-number-accounting-c02]] 小于 δ_min 的真实提升在门控眼里与噪声无法区分——accept/reject 退化成抛硬币（0.85 · active）
+- [[pre-run-three-number-accounting-c03]] 三个数全部从已有 eval 产物免费算出——"先算账再开跑"是几分钟算术换百万 token（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

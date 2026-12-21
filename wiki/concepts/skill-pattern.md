@@ -29,76 +29,34 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 
 ## Claims
 
-### Claim: Skill 与 Tool 本质不同
-- **ID**：skill-pattern-c01
-- **来源**：[[从Skill-Pattern到Agent-Runtime]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[skill-pattern-c01]] Skill 与 Tool 本质不同（0.8 · active）
+- [[skill-pattern-c02]] 五种 Skill Patterns 构成分层控制模型（0.7 · active）
+- [[skill-pattern-c03]] Skill Pattern 和 Agent Pattern 是两个正交系统（0.8 · active）
+- [[skill-pattern-c04]] Inversion 模式是需求分析和架构设计阶段的关键模式（0.7 · active）
+- [[skill-pattern-c05]] Skill 的核心价值是让模型"看到正确信息"（0.7 · active）
+- [[skill-pattern-c06]] SKILL.md 是被 agent 当指令读的文本，恶意指令可以藏在里面；只靠规则扫描或只靠 LLM 判断都会大量误报，要加上执行期的行为证据（0.6 · active）
 
-> Tool 是确定性函数，Skill 是可复用的认知模式（"thinking + execution structure"）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 五种 Skill Patterns 构成分层控制模型
-- **ID**：skill-pattern-c02
-- **来源**：[[从Skill-Pattern到Agent-Runtime]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> Level 0 = Tool Wrapper（知识获取）、Level 1 = Generator + Reviewer（输出控制）、Level 2 = Inversion（输入控制）、Level 3 = Pipeline（流程控制）。
-
-### Claim: Skill Pattern 和 Agent Pattern 是两个正交系统
-- **ID**：skill-pattern-c03
-- **来源**：[[从Skill-Pattern到Agent-Runtime]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> Skill Patterns 定义认知能力，Agent Patterns 定义运行时行为。类比：厨师技能（刀工、火候）vs 烹饪流程（备料、翻炒、摆盘）。
-
-### Claim: Inversion 模式是需求分析和架构设计阶段的关键模式
-- **ID**：skill-pattern-c04
-- **来源**：[[从Skill-Pattern到Agent-Runtime]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> 强制 Agent 先提问再行动，解决最常见的失败模式："wild assumption + direct generation"。
-
-### Claim: Skill 的核心价值是让模型"看到正确信息"
-- **ID**：skill-pattern-c05
-- **来源**：[[从Skill-Pattern到Agent-Runtime]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> 不是让模型更聪明，而是作为动态 context loader 定位在 context window 尾部（attention 优势位置）。
-
-### Claim: SKILL.md 是被 agent 当指令读的文本，恶意指令可以藏在里面；只靠规则扫描或只靠 LLM 判断都会大量误报，要加上执行期的行为证据
-- **ID**：skill-pattern-c06
-- **来源**：[The Devil Wears Markdown: Detecting Malicious Intent Hidden in AI Agent Skill Instructions through Hybrid Static, Dynamic, and Agentic Analysis](https://arxiv.org/abs/2611.10830)
-- **首次出现**：2026-11-23
-- **最近更新**：2026-11-23
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：理论
-
-> 在留出测试集（80 个恶意 skill、60 个正常 skill）上比较现有扫描器：YARA 和默认配置的 Cisco Skill Scanner 召回都是 0.91，但 60 个正常 skill 里分别误报 49 个和 33 个；Cisco 加上 LLM 分析（本地 Qwen3:8B）后召回 0.85、误报 40 个，语义更强并没有换来更好的取舍；OSS-Detect-Backdoor 只抓到 80 个里的 26 个。作者的静态 + 动态 + agent 三段式流水线召回同为 0.85，误报降到 5 个（准确率 0.88、F1 0.89），比 Cisco 加 LLM 少 87.5% 的误报。含义：skill 让模型"看到正确信息"的同一个机制，也让它看到攻击者写的指令；装第三方 skill 前的检查不能只做文本扫描。这一条讲的是 skill 的分发与安装环节，和本页其余几条讲的认知结构不同层。
+- [[agent-zero-c05]] SKILL.md 已成跨平台开放标准，正在催生 agent-native package ecosystem（0.5 · active）
+- [[azure-copilot-ecosystem-c08]] Foundry Agents 侧 Skill 加载三路径均未文档化打通——toolbox 不可变版本 + 显式 publish 是治理特征（0.75 · outdated）
+- [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（0.8 · active）
+- [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.7 · active）
+- [[computer-use-c05]] Skill 是说明书、Runtime 才是手脚——CLI/App 共享 Skill 发现机制但执行 runtime 不对等（0.7 · active）
+- [[continual-self-improving-ai-c06]] skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」（0.8 · active）
+- [[foundry-agent-service-c05]] Foundry 的 skill 是文本而不是可执行代码，能不能用 skill、怎么装进上下文取决于 harness 归谁——换上 Copilot harness 的 Prompt Agent 才能直接挂 skill（0.7 · active）
+- [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（0.75 · active）
+- [[harness-engineering-c18]] 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端（0.9 · active）
+- [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.8 · active）
+- [[harness-portability-spectrum-c02]] skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证（0.9 · active）
+- [[harness-portability-spectrum-c04]] 纯文本资产的维护成本低一个量级——收敛到 skill 后测试从"跑代码"变成"eval campaign"（0.75 · active）
+- [[hermes-agent-c01]] Hermes Skill 自动生成由复杂任务、错误恢复、用户纠正等事件触发，非 cron 定时（0.8 · active）
+- [[hermes-agent-c02]] Curator 系统管理 Agent 自动创建的 Skill 生命周期（active → stale → archived）（0.9 · active）
+- [[hermes-agent-c03]] Hermes 支持手动触发 Skill 生成（skill_manage 工具 + CLI + 对话指令）（0.9 · active）
+- [[hermes-agent-c04]] Hermes 的 Skill Validation（自动化质量检查）尚未完善（Issue #416）（0.7 · stale）
+- [[presentation-preparation-c02]] 这套准备流程适合做成"先提问、确认再往下"的分阶段 skill，放在 PPT 生成之前（0.6 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

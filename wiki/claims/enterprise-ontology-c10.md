@@ -1,0 +1,19 @@
+---
+title: "Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端"
+id: enterprise-ontology-c10
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端
+- **ID**：enterprise-ontology-c10
+- **关于**：[[enterprise-ontology]]、[[fabric-iq]]
+- **来源**：[[Palantir-Ontology的工程实践]]
+- **首次出现**：2026-03-18
+- **最近更新**：2026-11-24
+- **置信度**：0.5
+- **状态**：active
+- **证据类型**：产品与服务
+
+> 按 2026-03 的对照：Palantir 读写统一（Action Type），AIP 深度集成，可写回操作系统，平台封闭、通过 OSDK 对外，客户偏政府、国防和大型企业；Fabric IQ 偏重为分析和 agent 提供语义，Copilot 与 agent 通过本体取上下文，写回能力较弱（Operations Agent 当时在预览），生态开放、与 Power BI 和 Notebook 集成，面向更广的企业用户。这是产品对照，Fabric IQ 的动作能力在之后的版本里可能已经变化，引用前按官方文档复核。

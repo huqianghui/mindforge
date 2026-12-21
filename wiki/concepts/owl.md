@@ -31,112 +31,27 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 
 ## Claims
 
-### Claim: OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的"世界"都是它的模型，推理结论是在每个模型里都成立的事；没写的算"未知"，和数据库"查不到就是没有"的封闭世界相反
-- **ID**：owl-c01
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]、[[2026-12-14-OA-RAG]]（ASK 返回 Not Entailed 不等于假）
-- **首次出现**：2026-12-05
-- **最近更新**：2026-12-15
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **漂移复核**：2026-12-13 确认——来源文章 12-11 只补了 OWL 命名与译名两段、把"描述本体的标准语言"改为"写本体的标准语言"，本条内容不受影响
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[owl-c01]] OWL 的语义是模型论的、默认开放世界——本体是一组约束，所有满足约束的"世界"都是它的模型，推理结论是在每个模型里都成立的事；没写的算"未知"，和数据库"查不到就是没有"的封闭世界相反（0.8 · active）
+- [[owl-c02]] OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译"Web 本体语言"，不译"本体描述语言"（0.9 · active）
+- [[owl-c03]] OWL 2 QL 为保证"一定能改写成 SQL"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译（0.85 · active）
+- [[owl-c04]] OWL 本体同时有形式公理和文字注释两部分——在 OWL 直接语义下注释不影响推理结论、推理机直接忽略；所以"推理机能算出来"与"要读定义文字才知道"是两类不同的问题（0.8 · active）
+- [[owl-c05]] 推理机可以把 A ⊑ ∃r.B 形式的推论预先物化成类级三元组 (A, r, B)、和注释一起存进同一张 RDF 图，再用 SPARQL 的 SELECT / ASK / DESCRIBE 查——查询方只查一条边，拿到的可能是多步推理才得到的结论（0.8 · active）
+- [[owl-c06]] OWL 2 EL 是大型生物医学本体的常用子集——SNOMED CT 属于 EL，Gene Ontology 除一条逆属性公理外也在 EL 内，FoodOn 用到全称限制、否定、并集和基数限制，属于更强的 SRIQ；用 EL 推理机服务 FoodOn 时，EL 之外的那部分推理是否完整要另外确认（0.7 · active）
+- [[owl-c07]] `owl:hasKey` 会产生身份推理，和数据库 `UNIQUE` 拒绝写入不同——两个不同的 IRI 只要键值相同，推理机就认为它们是同一个对象；键相同、单值属性取值不同时才不一致。HermiT 四种情况：原样一致；加一条键同金额同的重复分摊仍一致（两个名字被认作同一个分摊）；键同金额一个 80 一个 81 不一致（合并后的对象有两个不同的单值金额）；加一笔没写订单的支付仍一致（0.8 · active）
+- [[owl-c08]] 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验（0.8 · active）
+- [[owl-c09]] OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）（0.8 · active）
 
-> OWL 是 W3C 推荐标准，基础是描述逻辑，一份本体由公理组成：有哪些类、谁是谁的子类、有哪些关系、两端是什么类、某关系最多几个值。把它理解成"划定了一个解空间"是对的。缩写由来：2001 年底 WebOnt 工作组本已大体定名 WOL，Tim Finin 在邮件列表提议改 OWL（信里写的是"Ontology Web Language"），理由是读法唯一、好做 logo、猫头鹰象征智慧，并提到 Bill Martin 1970 年代的知识表示项目 OWL（One World Language）；"借《小熊维尼》里把名字拼成 WOL 的猫头鹰"在原始邮件里没有，是后来附会的。工程含义：OA-RAG 的 ASK 查询返回 Not Entailed 只表示"推不出"，本体可能不完整，论文专门在提示词里告诉模型这一点。（2026-12-15 由 [[enterprise-ontology]] 移入）
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: OWL 是用来定义、表达本体的语言，本体是用它写出来的产物——中文应译"Web 本体语言"，不译"本体描述语言"
-- **ID**：owl-c02
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]、[[Microsoft-Fabric-IQ与本体论]]（DTDL 是模型定义语言，12-11 同批改正）
-- **首次出现**：2026-12-11
-- **最近更新**：2026-12-11
-- **置信度**：0.9
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-12-11 确认——依据：W3C OWL Overview 第 1 节 https://www.w3.org/TR/owl-features/ ："OWL can be used to explicitly represent the meaning of terms in vocabularies and the relationships between those terms. This representation of terms and their interrelationships is called an ontology."；经 W3C Translations 发布的中文译本均作"OWL Web 本体语言"（如 https://www.lib.szu.edu.cn/nkos/OWL2/OWL2OverviewSimplifiedChinese.htm ）
-
-> 用 OWL 把术语的含义和关系表示出来，表示出来的那份东西才叫本体：OWL 与本体的关系，相当于 SQL DDL 与它建出来的 schema、Java 与用它写的程序。"本体描述语言"把语言说成在描述一个已存在的本体，层次弄反了；而且"描述"在语义网里已有固定所指——RDF 是资源描述框架（Resource Description Framework），OWL 的形式基础是描述逻辑（Description Logic），再叫"描述语言"会让一个词在三个层次各指一物。英文名本身也不含 Description：正式名称是 Web Ontology Language，缩写 OWL 来自 Finin 的提议（见上一条），不是从用途逐词推出来的。同理，DTDL 是 Digital Twins Definition Language，也是"定义语言"。（2026-12-15 由 [[enterprise-ontology]] 移入）
-
-### Claim: OWL 2 QL 为保证"一定能改写成 SQL"主动去掉了传递关系、函数性关系、关系链和同一实体声明等能力——本体能表达的比单条 SQL 多，是规范刻意砍掉这些才换来可翻译
-- **ID**：owl-c03
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-13
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-12-06 确认——依据：W3C OWL 2 Profiles 第 3 节 https://www.w3.org/TR/owl2-profiles/ ：不支持 TransitiveObjectProperty、Functional / InverseFunctional 属性、property chains、SameIndividual（还有基数限制、HasKey、并集等）；加入同一实体断言会让查询"no longer first order rewritable"；查询可"rewriting the query into an SQL query that is then answered by the RDBMS system"
-- **漂移复核**：2026-12-13 确认——来源文章 12-11 只补了 OWL 命名与译名两段、把"描述本体的标准语言"改为"写本体的标准语言"，本条内容不受影响
-
-> 传递关系和关系链容易混：传递是同一条关系接自己（组成 ∘ 组成 ⊑ 组成），步数不固定；关系链是几条不同关系按固定顺序接起来得到另一条关系（安装于 ∘ 属于 ⊑ 位于），传递是链的特例。难处不同——固定长度的链本身只是几次 JOIN，麻烦在它能和别的公理叠加、递归展开；传递从一开始就要求不定步数，单条非递归 SQL 写不出来。（2026-12-15 由 [[enterprise-ontology]] 移入）
-
-### Claim: OWL 本体同时有形式公理和文字注释两部分——在 OWL 直接语义下注释不影响推理结论、推理机直接忽略；所以"推理机能算出来"与"要读定义文字才知道"是两类不同的问题
-- **ID**：owl-c04
-- **来源**：[[2026-12-14-OA-RAG]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-15
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-12-14 核对——依据：arXiv 2610.36335v1 §3："Under OWL direct semantics, annotations do not affect DL entailments and are therefore ignored by DL reasoners"；轻量描述逻辑 EL+ 的概念构造为 ⊤、原子概念、合取、存在限制，公理含一般概念包含、等价与角色包含
-
-> 例：Graduate ⊑ Student、Student ⊑ ∃affiliatedWith.Department，可推出 Graduate ⊑ ∃affiliatedWith.Department。注释（rdfs:label、rdfs:comment、定义、同义词、交叉引用）提供词汇与说明，是"非形式但重要"的领域知识。OA-RAG 正是利用这一区分造了两套题：同一批题，把存在限制从公理里删掉、改写成自然语言追加到定义里，信息仍在本体里，但推理机单靠剩下的公理推不出答案。
-
-### Claim: 推理机可以把 A ⊑ ∃r.B 形式的推论预先物化成类级三元组 (A, r, B)、和注释一起存进同一张 RDF 图，再用 SPARQL 的 SELECT / ASK / DESCRIBE 查——查询方只查一条边，拿到的可能是多步推理才得到的结论
-- **ID**：owl-c05
-- **来源**：[[2026-12-14-OA-RAG]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-15
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实验论文
-- **复核**：2026-12-14 核对——依据：arXiv 2610.36335v1 §3 与附录 A："decides ASK and SELECT queries over the entailment closure of the ontology, precomputed with the OWL EL reasoner Whelk and stored in Oxigraph"；数据集用 ELK 与 HermiT 构建和校验
-
-> SELECT 返回变量绑定，ASK 检查模式是否存在，DESCRIBE 返回资源描述。推论物化之后，Agent 不必会写推理规则，也不必等推理机在线运行；代价是本体一改就要重算闭包。和 Text2SQL 的对照见 [[oa-rag]]。
-
-### Claim: OWL 2 EL 是大型生物医学本体的常用子集——SNOMED CT 属于 EL，Gene Ontology 除一条逆属性公理外也在 EL 内，FoodOn 用到全称限制、否定、并集和基数限制，属于更强的 SRIQ；用 EL 推理机服务 FoodOn 时，EL 之外的那部分推理是否完整要另外确认
-- **ID**：owl-c06
-- **来源**：[[2026-12-14-OA-RAG]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-15
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：实验论文（规模与表达力）+ 判断（完整性一句）
-- **复核**：2026-12-14 核对——依据：arXiv 2610.36335v1 附录 C 与表 4（GO 51,986 个命名概念、9 个角色、82,950 条公理；FoodOn 30,995 / 69 / 44,986；SNOMED CT 374,546 / 126 / 375,261）；"FoodOn 部分推理是否完整"论文没有讨论，是笔记的判断
-
-> 不同 profile 的取舍不一样：QL 为了能改写成 SQL 砍掉传递关系，EL 保留存在限制和合取、推理是多项式时间，适合几十万概念的术语体系。选推理机时要先看本体实际用了哪些构造。
-
-### Claim: `owl:hasKey` 会产生身份推理，和数据库 `UNIQUE` 拒绝写入不同——两个不同的 IRI 只要键值相同，推理机就认为它们是同一个对象；键相同、单值属性取值不同时才不一致。HermiT 四种情况：原样一致；加一条键同金额同的重复分摊仍一致（两个名字被认作同一个分摊）；键同金额一个 80 一个 81 不一致（合并后的对象有两个不同的单值金额）；加一笔没写订单的支付仍一致
-- **ID**：owl-c07
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实测经验（作者用 HermiT 跑四种情况）+ 规范
-- **复核**：2026-12-16 核对——依据：W3C OWL 2 Structural Specification §9.5 Keys https://www.w3.org/TR/owl2-syntax/#Keys ："no two distinct (named) instances of CE can coincide on the values of all object property expressions OPE_i and all data property expressions DPE_j"；键公理只对本体里显式命名的个体生效，这是它与 `InverseFunctionalObjectProperty` 的主要差别
-
-> 例子：`:PaymentAllocation` 声明 `owl:hasKey ( :allocationPayment :allocationInvoice )`，`:allocationAmount` 是 `owl:FunctionalProperty`。`hasKey` 的作用是"认同"而不是"拒绝"：想在写入时阻止重复，仍要靠数据库的 `UNIQUE`；想在 RDF 图上发现同键记录，SHACL 的 `sh:maxCount` 一类校验才是报错的那一边。两套机制各有用途，不能互相替代。
-
-### Claim: 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验
-- **ID**：owl-c08
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实测经验（HermiT 第四种情况）+ 理论（长效）
-
-> 这是本页第一条"默认开放世界"的工程后果：OA-RAG 那边是 ASK 返回 Not Entailed 不等于假，这边是缺链接不等于不一致。最容易误会的正是这一条——"本体里写了必须有"和"数据里确实有"要分开看。[[fabric-iq]] 的做法是把"每笔支付必须关联一笔订单"写成自然语言规则、平台不执行，缺失外键也要由数据处理或校验流程来查，殊途同归。
-
-### Claim: OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）
-- **ID**：owl-c09
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：规范（W3C 多元关系模式）+ 实例
-
-> 中间类的写法：`:P10-I01 a :PaymentAllocation ; :allocationPayment :P10 ; :allocationInvoice :I01 ; :allocationAmount 80.00`，`rdfs:subClassOf` 两条 `someValuesFrom` 限制要求分摊必须指向一笔支付和一张发票。对照 [[apache-ossie]]：Ossie 的关系可以直接是多元的，前 n−1 个角色决定第 n 个；对照 [[fabric-iq]]：新版本体里要在关系上保留金额，就把分摊表做成实体而不是 junction table。三家为什么写法不同见 [[enterprise-ontology]]。
+- [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（0.8 · active）
+- [[apache-ossie-c03]] Ossie 的约束建立在函数依赖与逻辑表达式上——`ManyToOne` 表示"至多一个"（每个订单至多一个下单日，多张订单可同一天下单），要求"每个都有"得另加存在性约束 `requires`；三元以上关系表示前 n−1 个角色决定第 n 个；官方验证器会提示 `requires` 和 `derived_by` 里的表达式不做语法检查，这类表达式跨工具怎么执行曾在规范仓库专门讨论（0.7 · active）
+- [[apache-ossie-c06]] 与 OWL 互转保住的是信息、不是推理——FOAF 导入示例把 `owl:Person` 写成 `EntityType`，用 IRI 连回来源，把 `owl:equivalentClass` 的原文存进 `annotations`（支持注释的 PR 于 2026-11-19 合入）；等价类推理要由能解释这条公理的工具来做，Ossie 文档本身不执行（0.75 · active）
+- [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（0.7 · active）
+- [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（0.75 · active）
+- [[fabric-iq-c07]] 新版本体的键只能是单值、一张表只能有一种绑定用途——`keyProperty` 只能写一个属性（规范写明 scalar and singular），复合身份要在上游生成稳定键；同一张表不能既是某个实体的 backing table、又是关系的 junction table，否则报 `BackingTableBoundMoreThanOnce`；要在关系上保留属性（如分摊金额），就把中间表做成实体，用两条有向关系连两端（0.75 · active）
+- [[oa-rag-c07]] OA-RAG 和 Text2SQL 骨架相同（LLM 把自然语言翻成形式查询、交给确定性引擎），差别有二——规则放在哪、由谁执行（数据字典里的规则每次靠模型正确应用，本体公理由推理机统一解释、预先算好）；以及前提从哪来（Text2SQL 假设问题能完全用库的词汇表达，OA-RAG 研究前提分散在公理、注释和模型知识里的混合情况）（0.6 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -30,25 +30,16 @@ related:
 
 ## Claims
 
-### Claim: 同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联
-- **ID**：workload-identity-c01
-- **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]
-- **首次出现**：2026-11-26
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[workload-identity-c01]] 同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联（0.6 · active）
+- [[workload-identity-c02]] SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent（0.6 · active）
 
-> Agent Grid 签发的是它自己信任域下的 SPIFFE 身份。两套身份不关联，意味着网络层的放行与资源层的授权要分别配置和审计，上线前要先想清楚两者怎么对应。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent
-- **ID**：workload-identity-c02
-- **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]、[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]、[[Agent基础设施系列05：完整Agent方案的三条路线]]
-- **首次出现**：2026-11-25
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
-
-> Google 的 Agent Gateway 给每个 agent 一个 SPIFFE ID，默认用 mTLS 和 DPoP 做端到端认证；开源第四类方案身份用 SPIFFE/SPIRE 加 Keycloak。它解决"这个 agent 是谁"，不解决"谁对它负责、何时退役"，后者是目录身份（见 [[entra-agent-id]]）的事。
+- [[ai-gateway-c12]] Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝（0.6 · active）
+- [[entra-agent-id-c04]] 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App（0.7 · active）
+- [[entra-agent-id-c08]] agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读（0.55 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -1,0 +1,18 @@
+---
+title: "程序化视频为光谱补\"离线逐帧端\"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断"
+id: compute-locus-spectrum-c09
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断
+- **ID**：compute-locus-spectrum-c09
+- **关于**：[[compute-locus-spectrum]]、[[frame-driven-rendering]]、[[clock-driven-rendering]]、[[programmatic-video]]
+- **来源**：[[Remotion系列02：快速上手]]、[[Remotion系列03：从洛杉矶飞到上海]]
+- **首次出现**：2026-10-13
+- **最近更新**：2026-10-14
+- **置信度**：0.75
+- **状态**：active
+
+> Remotion / HyperFrames 的画面计算落在第 ③ 层（本地 JS/GPU 涂像素：DOM、Canvas、WebGL），但目标不是实时显示而是导出文件——无头浏览器逐帧截图后由 FFmpeg 编码。这给光谱加了一个正交维度：**同一层内，实时播放用时钟、离线导出用帧号**（见 [[frame-driven-rendering]] / [[clock-driven-rendering]]），离线时单帧耗时不限，所以可拆帧段并行到云函数（Lambda）——计算位置可以从本机挪到云端而画面不变，这是第 ④ 层云端推流做不到的（推流必须实时）。判断渲染位置有两个易混点：① **图形技术不等于渲染位置**——WebGL/WebGPU 在服务端无头 Chromium 中同样可用，只是硬件加速取决于环境；② **操作入口不等于渲染位置**——在内置浏览器的 Studio 里点 Render on the server，实际是本机 Node.js + 无头 Chromium，属服务端；真正的客户端渲染是 WebCodecs 在用户浏览器里编码（仅支持部分 HTML 元素）。跨工具分工实例：Blender 只负责生成可编辑的 GLB 资产，主片 1080 帧的 3D 画面由浏览器经 MapLibre + Three.js 共享 WebGL context 实时光栅化后截图——与 Blender 系列"本地 DCC 离线渲染成片"是同一资产在不同位面的两种用法。

@@ -1,0 +1,21 @@
+---
+title: "图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新"
+id: fabric-iq-c04
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新
+- **ID**：fabric-iq-c04
+- **关于**：[[fabric-iq]]
+- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
+- **首次出现**：2026-12-03
+- **最近更新**：2026-12-06
+- **置信度**：0.85
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-12-06 确认——依据：Materialize an ontology graph 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph ："ontology defines meaning and graph executes relationships"，"Fabric doesn't materialize it without your input"；Limitations 列出 entity type key required、only delta tables from lakehouses or mirrored databases、semantic model 绑定不支持、无绑定与多底表不可投影；物化"several minutes to several hours"；agent "uses graph only when it materially improves answer quality and explainability"
+- **反驳**：[[enterprise-ontology-c07]] — 旧版"创建 Ontology 时 Graph 作为子项目自动生成"已不成立，现为按需物化
+
+> 物化和数据库的物化视图是同一个思路：图结构起初像一个只有定义、没有数据的视图，物化之后 GQL 才有执行对象；要主键节点才有身份，要能从一张 delta 表读出来才谈得上搬，源数据变了图不会自己跟着变。适合依赖分析、多跳遍历、最短路径、供应链影响评估。另两个会影响 PoC 的已知问题：Fabric data agent 目前用不了绑定语义模型的本体；关系名重复会让自然语言查询出错（据文章，本次未逐条核对 troubleshooting 页）。这一条取代 [[enterprise-ontology]] 里 2026-08 写的"创建 Ontology 时 Graph 作为子项目自动生成"（旧版描述）。

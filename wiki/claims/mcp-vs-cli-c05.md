@@ -1,0 +1,20 @@
+---
+title: "Azure Skills 是 MCP/CLI 共存互补的最佳实战案例"
+id: mcp-vs-cli-c05
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: Azure Skills 是 MCP/CLI 共存互补的最佳实战案例
+- **ID**：mcp-vs-cli-c05
+- **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
+- **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
+- **首次出现**：2026-05-14
+- **最近更新**：2026-11-22
+- **置信度**：0.9
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-11-22 确认——依据：[microsoft/azure-skills](https://github.com/microsoft/azure-skills)：官方插件把 skills（何时用哪条 Azure 工作流）与 Azure MCP（操作在线资源）打包，部署依赖 az / azd CLI
+
+> Azure Skills 在剧本中预编排了 MCP/CLI 分工：关键专有 API（AppLens 诊断、Resource Health）走 MCP，常见成熟命令（azd up、terraform apply、kubectl）走 CLI。选择标准：模型是否熟悉 + CLI 有无等价命令 + 操作复杂度 + 安全敏感度。MCP 用上下文空间换取调用精确度；CLI 用模型内置知识换取上下文节省。

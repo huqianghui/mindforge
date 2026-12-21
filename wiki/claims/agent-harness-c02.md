@@ -1,0 +1,20 @@
+---
+title: "Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是\"造 harness 的工具包\""
+id: agent-harness-c02
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"
+- **ID**：agent-harness-c02
+- **关于**：[[agent-harness]]、[[agent-framework]]
+- **来源**：[[2026-08-10-周一]]
+- **首次出现**：2026-08-10
+- **最近更新**：2026-08-10
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：理论（长效）
+- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
+
+> Agent framework（LangGraph/CrewAI/AutoGen）提供 loop 原语、状态管理、工具注册等零件，但行为语义的关键决策（system prompt、终止条件、context 压缩）留给开发者——你用 framework 的产出物才是 harness；Claude Code / GitHub Copilot 是决策已做完的**成品 harness**。判别测试：**开箱能否直接完成任务**——Claude Code 装上就能改代码（harness），LangGraph 装上什么都不发生（framework）。三层链条：Framework —(你开发)→ Harness —(部署于)→ Runtime。中间形态是"harness 提取物"：Claude Agent SDK / OpenAI Agents SDK 是把成品 harness 的 loop/compaction/permission 抽成库，framework 形态但内含近完整 harness。两词来自不同部落：harness 流行于 coding agent/评测圈（价值主张"帮模型接触世界"），framework 流行于应用开发圈（价值主张"帮开发者抽象模型"）——方向相反，"Agent = Model, Not Framework" 正是对重 framework 封装路线的立场表态。OpenForge 三元结构里没有 framework 的位置，因为运行期它已消融在 harness 里。

@@ -1,0 +1,18 @@
+---
+title: "每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关\"状态正常但其实不通\""
+id: copilot-managed-runtime-c07
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关"状态正常但其实不通"
+- **ID**：copilot-managed-runtime-c07
+- **关于**：[[copilot-managed-runtime]]
+- **来源**：[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]、[[Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型]]
+- **首次出现**：2026-10-28
+- **最近更新**：2026-10-29
+- **置信度**：0.75
+- **状态**：active
+
+> "状态正常但不通"的两关：Azure OpenAI 资源名填成完整网址时连接仍显示 Connected、调用一直 502；共享连接部署时平台强制要求 `allowedActions`，而 `ms app dev` 不查这项、本地能跑不代表能部署。其余：留意 "Skipped N of M actions due to your organization's connector policy"；生成的返回类型可能是 `void`/`any`，先在宿主里打印一次；首次授权的等待会算进计时；宿主外 SDK 调用悬空需超时判断。

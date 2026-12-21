@@ -1,0 +1,20 @@
+---
+title: "纯 prompt 调优首选 DSPy，不推荐 agent-lightning"
+id: prompt-optimization-tool-selection-c01
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 纯 prompt 调优首选 DSPy，不推荐 agent-lightning
+- **ID**：prompt-optimization-tool-selection-c01
+- **关于**：[[prompt-optimization-tool-selection]]、[[agent-lightning]]
+- **来源**：[[Prompt优化工具选型]]
+- **首次出现**：2026-06-24
+- **最近更新**：2026-06-24
+- **置信度**：0.8
+- **状态**：stale
+- **证据类型**：产品与服务
+- **复核**：2026-11-07 待定——依据：本轮未对 DSPy 与 agent-lightning 最新版本能力做一手核查（只检索了 prompt-optimizer），无法下结论
+
+> 如果主要目标是 prompt 调优、寻找最优 prompt 且明确不碰权重微调，首选 DSPy。agent-lightning 的差异化价值是 method-agnostic（APO↔RL↔SFT 可换）+ RL 级 rollout 基础设施——只做 prompt 优化时这两个最大卖点完全用不上，等于付出"装一个偏 RL 训练框架"的复杂度却拿不到值钱的部分。agent-lightning 只在一种情况值得提前押注：客户预期会从 prompt 调优走向权重微调，需要"一套 reward / rollout 复用到多种优化方法"。一句话：只做 prompt → DSPy；既调 prompt 又要 RL 微调 → agent-lightning。

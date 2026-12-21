@@ -1,0 +1,23 @@
+---
+title: "store（控制平面）是 method-agnostic 能成立的物理基础（0.x 设计）"
+id: method-agnostic-c03
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: store（控制平面）是 method-agnostic 能成立的物理基础（0.x 设计）
+- **ID**：method-agnostic-c03
+- **关于**：[[method-agnostic]]
+- **来源**：[[Agent-Lightning系列02：框架全景]]
+- **首次出现**：2026-06
+- **最近更新**：2026-11-07
+- **置信度**：0.7
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-11-07 降级——依据：依据：v1.0 README 架构不再列 Store：https://github.com/microsoft/agent-lightning（v1.0 README 架构：Trainer 跑 verl+vLLM / API Gateway / Rollout Controller）
+
+> **现行结论（2026-11-07 降级）**：限定为 0.x 的 store 设计；method-agnostic 原则本身不变
+>
+> 以下为原记录：
+> 自定义算法不依赖内置 `APO`/`VERL` 类，自己写优化循环，核心接入契约就是一组 store 动作（`enqueue_rollout` 等 5 个）。store 不是被动存储，而是 runner↔algorithm 之间的协调中枢——正因为有这个居中的控制平面，生产者与消费者才能各自替换而互不影响。没有 store，method-agnostic 只是愿望；有了 store，它才有物理支点。

@@ -66,42 +66,11 @@ related_methods: []
 
 ## Claims
 
-### Claim: 低延迟关键在于组件重叠执行
-- **ID**：voice-cascaded-pipeline-c01
-- **来源**：[[Voice-Live系列01：Agent实现架构]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 streaming（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 不是让单个组件更快，而是 streaming + pipelining。sentence buffer 是 LLM token 输出到 TTS 句子输入的关键管线节点。
-
-### Claim: 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优
-- **ID**：voice-cascaded-pipeline-c02
-- **来源**：[[2026-04-06-企业级实时语音Agent]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-11-07
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 降级——依据：（同名 Claim，处理一致）依据：Microsoft Learn Build a voice agent with hosted agents 把 speech-to-speech（GPT-4o Realtime、gpt-realtime）与级联并列为官方支持的路径 https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent ；Migrate from Voice Live 文档 https://learn.microsoft.com/en-us/azu
-
-> **现行结论（2026-11-07 降级）**：“唯一生产可行架构仍是级联”过强：Foundry voice agent 已把 gpt-realtime 类 speech-to-speech 作为一等选项，只是 interim response 等能力仅级联支持。
->
-> 以下为原记录：
-> 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。
-
-### Claim: Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机
-- **ID**：voice-cascaded-pipeline-c03
-- **来源**：[[Voice-Live系列08：应答门控]]
-- **首次出现**：2026-09-24
-- **最近更新**：2026-09-25
-- **置信度**：0.75
-- **状态**：active
-
-> 级联流水线 ASR→NLU→DM→NLG→TTS 中的 Dialog Manager 层，在 Voice Live `create_response=true` 默认配置下被折叠成一个布尔开关（VAD 判停即开轮）。应答门控是把 DM 重新展开：EOU（说完了没）→ LLM judge（答完了没）→ 跨轮状态规则（要不要致谢）→ 分档内容源（说什么），配两段式提交状态机（LISTENING→PENDING→COMPLETE）。十三步完整流程在 Voice Live 事件流上的三段对应：门控段（VAD→EOU→judge→提交→竞态复查，全在应用侧）、开轮生成段（组装约束→response.create→推理→TTS/viseme）、播出段（播放→打断→response.done→acked 复位）——级联流水线各层与 Realtime 事件的映射表。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（0.8 · active）
+- [[voice-cascaded-pipeline-c02]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.6 · active）
+- [[voice-cascaded-pipeline-c03]] Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

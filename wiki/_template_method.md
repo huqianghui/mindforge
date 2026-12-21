@@ -55,17 +55,11 @@ related_methods:
 
 ## Claims
 
-### Claim: {{claim_statement}}
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+（本页暂无以它为主页面的 Claim）
+<!-- CLAIMS:END -->
 
-- **来源**：[[source]]
-- **首次出现**：{{YYYY-MM-DD}}
-- **最近更新**：{{YYYY-MM-DD}}
-- **置信度**：{{0.0-1.0}}
-- **状态**：{{active / conflicting / outdated / stale}}
-
-> {{supporting evidence, quote, or reasoning}}
-
-<!-- 重复上述 Claim 块添加更多论断；不手写 ID 行，写完运行 python3 wiki/scripts/claim-ids.py assign 自动插入 -->
+<!-- Claim 写成 wiki/claims/ 下的单独文件（模板 _template_claim.md），「关于」第一个填本页；写完运行 python3 wiki/scripts/claims.py assign -->
 
 ## 实践记录
 

@@ -32,100 +32,34 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 
 ## Claims
 
-### Claim: Fabric IQ 是数据不动的虚拟层，查询由 Agent 生成——ontology agent 按绑定选引擎（eventhouse 用 KQL、lakehouse 用 SQL、语义模型用 DAX、有物化图时关系遍历用 GQL），展示实际执行的查询，但它是模型在生成查询，不是确定性的编译器
-- **ID**：fabric-iq-c01
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：Use the ontology agent 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent ：按绑定选 KQL / SQL / DAX / GQL，"KQL, SQL, and GQL return up to 1,000 rows by default; DAX returns up to 200"，"it never invents data"
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[fabric-iq-c01]] Fabric IQ 是数据不动的虚拟层，查询由 Agent 生成——ontology agent 按绑定选引擎（eventhouse 用 KQL、lakehouse 用 SQL、语义模型用 DAX、有物化图时关系遍历用 GQL），展示实际执行的查询，但它是模型在生成查询，不是确定性的编译器（0.8 · active）
+- [[fabric-iq-c02]] 新版业务规则只存不执行——规则用自然语言写，ontology 不拿它跑数据也不执行动作，MCP 的 list_ontology_rules 只读；旧版的 Activator 集成新版没有，硬规则要在本体之外写成确定性检查（0.85 · active）
+- [[fabric-iq-c03]] 继承能建模但不能多态查询——查父类型不会自动返回派生类型的实例，经 MCP 查询也一样；层级多的本体要专门设计"按父类提问"的测试题（0.85 · active）
+- [[fabric-iq-c04]] 图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新（0.85 · active）
+- [[fabric-iq-c05]] 改本体先出提案再写入——默认 Plan 模式只发现、起草、校验、查询和预览，切到 Act 才写；补丁保留稳定 ID，命名版本可整体恢复，但不能单独撤销 agent 的某一步（0.85 · active）
+- [[fabric-iq-c06]] Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住（0.7 · active）
+- [[fabric-iq-c07]] 新版本体的键只能是单值、一张表只能有一种绑定用途——`keyProperty` 只能写一个属性（规范写明 scalar and singular），复合身份要在上游生成稳定键；同一张表不能既是某个实体的 backing table、又是关系的 junction table，否则报 `BackingTableBoundMoreThanOnce`；要在关系上保留属性（如分摊金额），就把中间表做成实体，用两条有向关系连两端（0.75 · active）
+- [[fabric-iq-c08]] 从语义模型一键生成本体的边界——表变实体类型、列变属性、已定义的关系变关系类型、DAX 度量变本体指标（公式仍由源模型维护）；生成后要手动复核实体键（尤其多键场景）、给关系类型绑定数据、重命名、整体复查，时序属性不自动建；"下单客户还是付款客户"这类角色歧义生成器不知道，要人确认；语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体（0.8 · active）
 
-> 本体文档原话："it isn't itself a general-purpose data-query engine"，数据"remains in the system that owns it"。agent 每次都展示查询、结果有上限、查不到就直说；Responsible AI FAQ 写明回答"might not always be correct or complete"，草稿、补丁和查询结果都要使用方自己审核——透明是它主要提供的保障。除内置 agent 外，Fabric data agent、operations agent、Foundry IQ、Copilot Studio 都能把本体当数据源，本体还能以 MCP server 开放给自建 agent，读的是同一份定义。对照 Palantir：Funnel 把数据索引进自己的对象数据库，查询和 Action 回写都走自己的引擎，多一份数据要同步，但查询正确性不依赖"翻译"这一步。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 新版业务规则只存不执行——规则用自然语言写，ontology 不拿它跑数据也不执行动作，MCP 的 list_ontology_rules 只读；旧版的 Activator 集成新版没有，硬规则要在本体之外写成确定性检查
-- **ID**：fabric-iq-c02
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：Define business rules 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules ："A business rule is a natural-language definition. Ontology doesn't run the rule against data or execute actions"；"The new ontology experience doesn't currently provide direct integration with Activator"，迁移时要在本体之外另配 Activator
-
-> 规则格式是"什么必须成立 / 不能成立 / 通常应当成立"，可挂到实体、属性和关系上（文档例子是冷链：冷柜温度高于商品最高储存温度超过 20 分钟即冷链异常）。想让规则动起来，现成选项是 Fabric operations agent，但规则仍由模型理解。"温度超标必须告警"这类硬规则要在数据管道或告警服务里落成确定性检查，自然语言规则只作软性指引。
-
-### Claim: 继承能建模但不能多态查询——查父类型不会自动返回派生类型的实例，经 MCP 查询也一样；层级多的本体要专门设计"按父类提问"的测试题
-- **ID**：fabric-iq-c03
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：ontology agent 文档 Current limitations："Polymorphic queries aren't supported. Querying a parent entity type doesn't automatically return instances of derived entity types. This limitation also applies through MCP."
-
-> 问"设备"不会自动带上"变压器"。理论上查父类可以把各子类的表 UNION 起来（OBDA 的做法），Fabric IQ 目前没有这么做。
-
-### Claim: 图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新
-- **ID**：fabric-iq-c04
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：Materialize an ontology graph 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-graph ："ontology defines meaning and graph executes relationships"，"Fabric doesn't materialize it without your input"；Limitations 列出 entity type key required、only delta tables from lakehouses or mirrored databases、semantic model 绑定不支持、无绑定与多底表不可投影；物化"several minutes to several hours"；agent "uses graph only when it materially improves answer quality and explainability"
-
-> 物化和数据库的物化视图是同一个思路：图结构起初像一个只有定义、没有数据的视图，物化之后 GQL 才有执行对象；要主键节点才有身份，要能从一张 delta 表读出来才谈得上搬，源数据变了图不会自己跟着变。适合依赖分析、多跳遍历、最短路径、供应链影响评估。另两个会影响 PoC 的已知问题：Fabric data agent 目前用不了绑定语义模型的本体；关系名重复会让自然语言查询出错（据文章，本次未逐条核对 troubleshooting 页）。这一条取代 [[enterprise-ontology]] 里 2026-08 写的"创建 Ontology 时 Graph 作为子项目自动生成"（旧版描述）。
-
-### Claim: 改本体先出提案再写入——默认 Plan 模式只发现、起草、校验、查询和预览，切到 Act 才写；补丁保留稳定 ID，命名版本可整体恢复，但不能单独撤销 agent 的某一步
-- **ID**：fabric-iq-c05
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：ontology agent 文档："Patches preserve stable identifiers (IDs), so downstream queries and integrations keep working"；"There's no per-operation undo… Restoring a version replaces the ontology definition rather than undoing an individual agent operation"
-
-> 从零建本体时 agent 浏览工作区、每张表抽样几行，起草实体、关系和绑定，跑结构和数据依据检查再给预览。发布后它可能提示"Test the ontology"，自己出一批代表性问题用查询回答——能当冒烟测试，但题目是模型出的、没有标准答案可比对，算不上覆盖测试。这是新版里做得最完整的一块，对应 [[enterprise-ontology]] "关系定义像代码一样评审、有版本"的要求。
-
-### Claim: Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住
-- **ID**：fabric-iq-c06
-- **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
-- **首次出现**：2026-12-03
-- **最近更新**：2026-12-06
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：产品与服务
-
-> 按 [[ontology-coverage-testing]] 的六项做法逐项对照：覆盖清单要自己做，尤其标出继承、语义模型绑定、多底表这些会掉队的元素；绑定覆盖检查（孤儿、基数）平台只校验定义和能否进图，其余全靠自己；按关系路径的测试题平台只有 agent 自出题自测；硬规则检查全部自己做（Activator 或数据管道）；生成的查询每次都展示，但能否导出统计文档没写；多跳两条路对照平台有物化图和 GQL，对照测试要自己做。以上功能目前都是 preview，旧版体验据文章 2027-01-31 退役（本次未找到原文出处）。
-
-### Claim: 新版本体的键只能是单值、一张表只能有一种绑定用途——`keyProperty` 只能写一个属性（规范写明 scalar and singular），复合身份要在上游生成稳定键；同一张表不能既是某个实体的 backing table、又是关系的 junction table，否则报 `BackingTableBoundMoreThanOnce`；要在关系上保留属性（如分摊金额），就把中间表做成实体，用两条有向关系连两端
-- **ID**：fabric-iq-c07
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：产品与服务（文章的 TMDL 示例未在 Fabric 工作区部署，按 Learn 的定义推导）
-- **复核**：2026-12-16 核对——依据：Ontology (new) item definition https://learn.microsoft.com/en-us/rest/api/fabric/articles/item-management/definitions/ontology-definition ：`keyProperty` "The single property that uniquely identifies an entity. Scalar and singular — a repeated keyProperty line or a comma-separated list is rejected"；`backingConfiguration.table` "The junction table must not also be an entity's backingTable — a table bound both ways is rejected with BackingTableBoundMoreThanOnce"；关系有 `relationship`（TOM 表关系）与 `table`（junction 表）两种互斥的实现方式
-
-> 文章示例：`allocation_key` 编码"付款 + 发票"，`order_line_key` 编码"订单 + 行号"，金额用整数分（80 元写成 `8000`）。对照 [[owl]]：那边复合身份用 `owl:hasKey` 声明、由推理机认同；对照 [[apache-ossie]]：`identify_by` 可以引用多条关系。图物化的限制（只接湖仓 / 镜像库 Delta 表，绑定 Power BI 语义模型或多 backing table 的实体和关系不能进图，刷新时重新载入）与上面"图执行是可选层"一条一致，文章再次确认。
-
-### Claim: 从语义模型一键生成本体的边界——表变实体类型、列变属性、已定义的关系变关系类型、DAX 度量变本体指标（公式仍由源模型维护）；生成后要手动复核实体键（尤其多键场景）、给关系类型绑定数据、重命名、整体复查，时序属性不自动建；"下单客户还是付款客户"这类角色歧义生成器不知道，要人确认；语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体
-- **ID**：fabric-iq-c08
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务（预览）
-- **复核**：2026-12-16 核对——依据：Generate an ontology (preview) from semantic models https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models ：生成 "Entity types … that match the tables"、"Properties"、"Relationship types … that follow relationships defined in the semantic model"、"Metrics on entity types based on DAX measures"；"After generating an ontology, complete these actions manually: … Review entity type keys and add any that are missing, especially for multi-key scenarios. Bind relationship types to data. Rename …"、"doesn't create properties for time series data automatically"；Semantic views (preview) 概览 https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview ："open YAML format based on Apache Ossie (incubating)"、"creates a read-only Direct Lake on OneLake semantic model for DAX execution"、"creating ontologies from the generated model aren't supported"
-
-> 这条补全了 [[enterprise-ontology]] "语义模型回答怎么算、本体回答是什么、Fabric IQ 从语义模型生成本体但不重新实现 DAX"一条的操作面：生成器能搬结构，搬不了身份与角色的判断。一个本体还能并入第二个语义模型，由 agent 归并重复实体、建跨模型关系。语义模型这一层见 [[semantic-layer]]，Ossie 版本碎片见 [[apache-ossie]]。
+- [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（0.8 · active）
+- [[enterprise-ontology-c02]] Fabric IQ 是微软首次正式采用"Ontology"（0.8 · active）
+- [[enterprise-ontology-c07]] Fabric IQ Graph 是真正的 LPG 图数据库引擎——Ontology 做语义路由层、Graph 做计算层（0.75 · active）
+- [[enterprise-ontology-c10]] Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端（0.5 · active）
+- [[enterprise-ontology-c14]] 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连（0.8 · active）
+- [[enterprise-ontology-c16]] 关系要分两层维护——定义层由领域专家像代码一样评审、版本化，变化慢；实例层大多自动产生，来源有四种：从结构化数据映射、从文档抽取、由规则推出、专家手工补（0.65 · active）
+- [[enterprise-ontology-c20]] 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标（0.75 · active）
+- [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（0.35 · active）
+- [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（0.7 · active）
+- [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（0.75 · active）
+- [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（0.7 · active）
+- [[owl-c08]] 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验（0.8 · active）
+- [[owl-c09]] OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）（0.8 · active）
+- [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（0.8 · active）
+- [[semantic-layer-c06]] OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

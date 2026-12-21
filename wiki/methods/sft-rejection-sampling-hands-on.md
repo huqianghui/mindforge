@@ -96,41 +96,11 @@ related_methods: []
 
 ## Claims
 
-### Claim: 留用样本数 80→86 是自举飞轮转动的直接实证
-- **ID**：sft-rejection-sampling-hands-on-c01
-- **来源**：[[Agent-Lightning系列06：SFT实战]]
-- **首次出现**：2026-06-26
-- **最近更新**：2026-11-07
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：实测经验
-- **复核**：2026-11-07 确认——依据：库内无矛盾：git log 与 grep 未发现来源文章 Agent-Lightning系列06 之后有修订该数字的实测；属作者一次实验的具体数字，保持原样
-
-> 同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。
-
-### Claim: train_loss 下降不能当「变强」的证据，只能确认没崩
-- **ID**：sft-rejection-sampling-hands-on-c02
-- **来源**：[[Agent-Lightning系列06：SFT实战]]
-- **首次出现**：2026-06-26
-- **最近更新**：2026-06-29
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 SFT（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> train_loss 0.0151→0.0069 只是「模型对自己筛出的正确轨迹拟合多好」——这些本就是它分布内能复现的东西，loss 低到接近过拟合是自然的。loss 低 ≠ 没见过的题答得更对。唯一真实能力指标是 holdout 上的 pass@1/pass@8。盯 loss 只为确认训练没崩（不 NaN、不剧震）。
-
-### Claim: 当前 demo 用阈值过滤 reward>0，不是固定切 50%
-- **ID**：sft-rejection-sampling-hands-on-c03
-- **来源**：[[Agent-Lightning系列06：SFT实战]]
-- **首次出现**：2026-06-26
-- **最近更新**：2026-06-29
-- **置信度**：0.8
-- **状态**：stale
-- **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：描述的是当时 demo 的实现细节，需对照 agent-lightning 当前源码核查，本轮未查
-
-> 实跑日志 `Keeping 80 with reward greater than 0.0` 推翻了读源码时「固定切 50%」的推断——当前版本已做阈值过滤，0 分样本不会被凑满比例带进训练集，系列05 担心的污染坑在 demo 里不存在。这是「边搭边写活文档」的价值：实跑直接纠正读码推断。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（0.85 · active）
+- [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（0.85 · active）
+- [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（0.8 · stale）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

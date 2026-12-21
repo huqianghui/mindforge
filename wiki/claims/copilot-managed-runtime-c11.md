@@ -1,0 +1,19 @@
+---
+title: "创作入口再多，产物都是同一种静态 SPA、跑在同一个宿主里——Copilot Studio 生成的应用和手写的 React 应用在能力和限制上没有本质差别；\"看起来像静态网站\"是因为托管的确实是静态资源，只是前面多了一层身份与治理壳"
+id: copilot-managed-runtime-c11
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 创作入口再多，产物都是同一种静态 SPA、跑在同一个宿主里——Copilot Studio 生成的应用和手写的 React 应用在能力和限制上没有本质差别；"看起来像静态网站"是因为托管的确实是静态资源，只是前面多了一层身份与治理壳
+- **ID**：copilot-managed-runtime-c11
+- **关于**：[[copilot-managed-runtime]]、[[copilot-studio]]
+- **来源**：[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]
+- **首次出现**：2026-10-26
+- **最近更新**：2026-11-24
+- **置信度**：0.75
+- **状态**：active
+- **证据类型**：实测经验
+
+> 运行中的应用拆成三块：作者的 TypeScript / JavaScript SPA（前提条件，不支持服务端渲染和任意后端）、平台提供的 SDK（暴露宿主 API，添加 Connector 时生成类型和服务代码）、平台负责的宿主（Entra 认证、加载应用、条件访问、DLP、分享限制）。入口按角色分：最终用户在 managedapps 门户打开有权限的应用，maker 在 Copilot Studio 用自然语言生成，业务用户在 Cowork 或 Code 对话里让 coding agent 生成，专业开发者用 CLI 加 SDK，管理员在 M365 管理中心看清单与健康。拆开一个已上线的分析看板：两层 iframe，内层是约 2 MB 的 ES module 加一个 CSS bundle，典型的 Vite 打包 React 应用，bundle 里能看到应用自选的图表与路由库；部分指标文本直接出现在 bundle 里，说明至少一部分数据是随发布携带的快照，只在重新部署后更新——要实时数据就走 Connector 并在页面上标明数据时间。同类看板完全能复现，难点不在托管，而在指标语义、数据准备和页面设计。另外，Preview 地址每次 build 更新、只给有仓库写权限的开发者看，Live 地址只在 deploy 时更新、是固定快照；分享分 play 与 edit 两级、互相独立。

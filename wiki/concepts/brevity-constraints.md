@@ -30,53 +30,12 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 
 ## Claims
 
-### Claim: 简洁约束可逆转大小模型的性能排序
-- **ID**：brevity-constraints-c01
-- **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
-- **首次出现**：2026-04-29
-- **最近更新**：2026-04-30
-- **置信度**：0.8
-- **状态**：stale
-- **证据类型**：实测经验
-- **复核**：2026-11-07 待定——依据：论文数字（40.2%/84.4%、t=7.80）本轮未在论文原文核对，仅 vault 内部来源
-
-> Control 条件下大模型准确率 40.2% vs 小模型 84.4%（落后 44.2pp）；Brief 条件下大模型 66.5% vs 小模型 81.3%（差距缩小至 14.8pp）；Direct 条件下大模型 74.5% vs 小模型 82.3%。统计显著性：paired t-test, t=7.80, p<0.0001（96 个问题）。
-
-### Claim: 简洁约束仅适用于 ~7.7% 的 inverse scaling 问题
-- **ID**：brevity-constraints-c02
-- **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
-- **首次出现**：2026-04-29
-- **最近更新**：2026-12-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实测经验
-- **复核**：2026-12-13 确认——依据：[Brevity Constraints Reverse Performance Hierarchies in Language Models（arXiv 2604.00025 全文）](https://arxiv.org/abs/2604.00025) §4.1：non-discriminative 27.1%（402/1,485）、normal scaling 48.1%（715/1,485）、inverse scaling 7.7%（115/1,485）；因果干预实验只在这 115 题上做，§5.3 建议“identify problem types prone to overthinking and apply brevity constraints selectively”；Direct 条件两类模型准确率都下降，作者据此认为“some reasoning is beneficial”
-
-> 论文将问题分为 non-discriminative（27.1%）、normal scaling（48.1%）、inverse scaling（7.7%），准确率提升仅在 inverse scaling 问题上显著。对需要深度推理的任务，简洁约束可能严重损害性能。
-
-### Claim: 简洁约束与 Reasoning Model 范式存在根本矛盾
-- **ID**：brevity-constraints-c03
-- **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
-- **首次出现**：2026-04-29
-- **最近更新**：2026-04-30
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过 brevity、Caveman、reasoning 相关页：wiki/concepts/brevity-constraints.md）；属范式层面判断
-
-> 简洁约束有效场景：解空间小、答案直接可达，失败模式是"想太多"（overthinking）。长推理有效场景：解空间大、需多步搜索，失败模式是"想太少"。两种范式互斥——Caveman vs CoT/DeepSeek-R1/o1。
-
-### Claim: RADAR（IRT-based Router）为 Problem-Aware Routing 提供可落地方案
-- **ID**：brevity-constraints-c04
-- **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-11-07
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：RADAR: Reasoning-Ability and Difficulty-Aware Routing 论文 Published as a conference paper at ICLR 2026，使用 IRT 估计查询难度与模型配置能力；路由延迟约 6.89ms：https://people.umass.edu/~andrewlan/papers/26iclr-radar.pdf 与 https://arxiv.org/html/2509.25426v1（Poster 形式未核对）
-
-> ICLR 2026 Poster。借鉴心理测量学 Item Response Theory（IRT），给查询打"难度分"、给模型打"能力分"，实现查询级路由。难度高→大模型+深度推理，难度低→小模型+简洁快速。但距离工程落地仍有距离。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[brevity-constraints-c01]] 简洁约束可逆转大小模型的性能排序（0.8 · stale）
+- [[brevity-constraints-c02]] 简洁约束仅适用于 ~7.7% 的 inverse scaling 问题（0.8 · active）
+- [[brevity-constraints-c03]] 简洁约束与 Reasoning Model 范式存在根本矛盾（0.8 · active）
+- [[brevity-constraints-c04]] RADAR（IRT-based Router）为 Problem-Aware Routing 提供可落地方案（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -98,29 +98,10 @@ OntologyBench 造金标准的过程本身就是这套做法的一次完整演示
 
 ## Claims
 
-### Claim: 金标准本身可以用"LLM 起草 + 高风险项人审 + 可执行核验"三步造出来——人只审 2,105 / 12,902 条，其中 34.3% 被修改或驳回；最初草稿与最终金标准的客观分已是 0.998，但人审改掉的恰恰是单位、哨兵值、基数、粒度这类高风险错误
-- **ID**：llm-ontology-construction-c01
-- **来源**：[[2026-12-14-LLM能把本体建到哪一步]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-15
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实验论文
-- **复核**：2026-12-14 核对——依据：arXiv 2612.10226v1 §3.4 与表 3：Claude Code（Claude Opus 5.5）起草，12,464 条（96.6%）置信度 ≥ 0.8；人审全部低置信项、380 条 AI 推断连接、183 条只有自然语言的规则与复现不了的题；22,368 项可执行检查全部通过、修掉 51 个结构缺陷；审核中发现 258 道被审题目里 124 道源参考答案有误
-
-> 三条裁决规则：基数严格按表粒度之间的实际关系记；没有正面证据的货币、单位、代码断言删掉或标为推测；只因算术上对得上而推断的无键连接一律驳回。作者也检查了金标准源自 Claude 草稿是否偏向 Claude 系模型，结论是排名反映真实差异。
-
-### Claim: 本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）
-- **ID**：llm-ontology-construction-c02
-- **来源**：[[2026-12-14-LLM能把本体建到哪一步]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-15
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：实验论文 + 官方文档
-- **复核**：2026-12-14 核对——依据：arXiv 2612.10226v1 §4.2（沙箱隔离、去掉标注元数据防泄题、按源基准官方指标评分）；github.com/NVIDIA/auto-ontology README："The Auto in the name covers the first draft. Expert edits and certification remain essential"、"Judge an ontology by the lift it gives agent answers over the same agent without it"
-
-> 七步做法是笔记作者综合两篇论文与相关基准给出的，尚无自己的实践记录；阈值（连接精确率 0.8、客观分 0.5）来自 OntologyBench 的强求解 Agent，换场景要重新测。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[llm-ontology-construction-c01]] 金标准本身可以用"LLM 起草 + 高风险项人审 + 可执行核验"三步造出来——人只审 2,105 / 12,902 条，其中 34.3% 被修改或驳回；最初草稿与最终金标准的客观分已是 0.998，但人审改掉的恰恰是单位、哨兵值、基数、粒度这类高风险错误（0.8 · active）
+- [[llm-ontology-construction-c02]] 本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

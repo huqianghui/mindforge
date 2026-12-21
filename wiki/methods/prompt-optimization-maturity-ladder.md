@@ -84,66 +84,18 @@ related_methods:
 
 ## Claims
 
-### Claim: 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"
-- **ID**：prompt-optimization-maturity-ladder-c01
-- **来源**：[[Prompt优化成熟度阶梯]]
-- **首次出现**：2026-07-30
-- **最近更新**：2026-08-04
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 APO/SkillOpt/成熟度（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[prompt-optimization-maturity-ladder-c01]] 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"（0.75 · active）
+- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（0.75 · active）
+- [[prompt-optimization-maturity-ladder-c03]] 迁移两前提——可量化 reward + 数据过阈值（<10 留 L1 / 30-50 可试 / 100+ 稳定）（0.75 · active）
+- [[prompt-optimization-maturity-ladder-c04]] prompt-optimizer 是 L1 典型实现——meta-prompt 模板驱动单次改写，模板分语言不分模型（0.75 · active）
+- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
 
-> L0 无评估（人改人看）、L1 主观评估（LLM 按 rubric 打分，人看结果决定是否迭代——人闭合回路）、L2 客观评估（数据集 reward，算法自动"评分→筛选→再生成"——算法闭合回路）。L1 的评估是拿几条试跑样本得到"定性方向信号"，不是统计上可靠的度量：噪声大（同 prompt 多次评分摆动）、有系统性偏见（judge 偏爱更长更结构化的输出）、覆盖不了输入分布。"人闭合 vs 算法闭合"是 L1/L2 的本质分界。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒
-- **ID**：prompt-optimization-maturity-ladder-c02
-- **来源**：[[Prompt优化成熟度阶梯]]
-- **首次出现**：2026-07-30
-- **最近更新**：2026-08-04
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 APO/SkillOpt/成熟度（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> L1（prompt-optimizer 类）解决"没数据时把 prompt 写规范"，L2（APO/SkillOpt/DSPy）解决"有指标后持续压榨"。L1 人工迭代中的每个 bad case（输入 + 期望输出/失败原因）随手记下来就是未来评估集的种子——到需要 L2 时才从零造数据，成本高得多。
-
-### Claim: 迁移两前提——可量化 reward + 数据过阈值（<10 留 L1 / 30-50 可试 / 100+ 稳定）
-- **ID**：prompt-optimization-maturity-ladder-c03
-- **来源**：[[Prompt优化成熟度阶梯]]
-- **首次出现**：2026-07-30
-- **最近更新**：2026-08-04
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 APO/SkillOpt/成熟度（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 前提一：任务有可量化成功标准（精确匹配、通过率、结构化字段命中、LLM-judge 加多数投票等）；前提二：数据量——< 10 条留在 L1（自动优化会过拟合）；30~50 条可开始尝试但必须降噪（多次采样取均值、train/val 分开）；100+ 条进入稳定区间。**降噪优先于扩量**：50 条 × 3 次采样取均值往往比 150 条 × 1 次更能稳定优化方向——评估噪声是 L2 摆动的第一大不稳定源，对 APO 和后续 RL 都成立。
-
-### Claim: prompt-optimizer 是 L1 典型实现——meta-prompt 模板驱动单次改写，模板分语言不分模型
-- **ID**：prompt-optimization-maturity-ladder-c04
-- **来源**：[[Prompt优化成熟度阶梯]]
-- **首次出现**：2026-07-30
-- **最近更新**：2026-11-07
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 修订——依据：依据：GitHub linshenkx/prompt-optimizer README 与 Releases https://github.com/linshenkx/prompt-optimizer https://github.com/linshenkx/prompt-optimizer/releases
-
-> **现行结论（2026-11-07 修订）**：L1 定位成立。但它已不止“单次改写”：现在支持测试、评估、收藏版本历史、图像模板、高级模板（消息数组）和 Prompt Garden 来源；“内置模板只分语言不分模型”本轮未能从 README 核实。
->
-> 以下为原记录：
-> 工作流是"原始 prompt + 优化模板（meta-prompt）→ 优化器 LLM → 改写后 prompt"的一次指令化改写。优化模板不是被优化对象，而是指挥优化器如何改写的指令（如 `general-optimize` 约 70 行结构化改写指令，按 Role/Profile/Skills/Rules/Workflows 骨架重组）。内置模板只分语言（zh/en）不分模型——Claude 偏好 XML tags、GPT/Gemini 各有官方风格，这类差异未覆盖，是它相对粗糙的一点。区分 system prompt（长期资产、影响所有请求、需部署控制权）与 user prompt（一次性）两个优化入口。
-
-### Claim: 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知
-- **ID**：prompt-optimization-maturity-ladder-c05
-- **来源**：[[FinOps系列02：数据飞轮与RSI]]
-- **首次出现**：2026-09-26
-- **最近更新**：2026-09-28
-- **置信度**：0.65
-- **状态**：active
-
-> FinOps 系列 02 把三层嵌套循环（经济飞轮 / 工程数据飞轮 / RSI）的中圈定义为"使用洞见 → 评估 → 优化 → 部署"，优化手段沿本阶梯 prompt 改写 → APO → SFT → RL 升级（[[data-flywheel]]）。评估信号的成熟度对应 reward 来源：L1 阶段 LLM-judge 主观分是 RLHF 式信号、人闭合回路；到 L2 才有机会接 RLVR 式客观 reward、算法闭合回路；内圈 RSI 在 replay 中比较策略几乎只能建立在 RLVR 式信号上（主观分离线不可重得）。飞轮路线在右栏任务上的四步（人当验证器积累带标签样本 → 客观 reward 可用成功率上升 → 越过迁栏阈值 → 人力转向下一批）中，L1 阶段的 bad case 正是 L2 评估集的种子——与本页 30~50 条起步 / 100+ 条稳定的迁移阈值一致。开放问题：从 L2 到 RSI 是否有类似阈值还是取决于 replay 的 coverage。FLAN lesson 的提醒：L2 产出的 prompt 配方 / skill 文本 / 微调数据在模型换代后可能归零，评估集与验收标准最抗归零应优先投资。
+- [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.75 · active）
+- [[prompt-optimization-tool-selection-c04]] 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

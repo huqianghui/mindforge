@@ -1,0 +1,19 @@
+---
+title: "检索质量的上限取决于让不让模型自己决定\"搜什么、读哪里、什么时候够\"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练"
+id: rag-architecture-comparison-c05
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 检索质量的上限取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练
+- **ID**：rag-architecture-comparison-c05
+- **关于**：[[rag-architecture-comparison]]、[[agentic-rag]]
+- **来源**：[[2026-05-28-AgenticRAG]]
+- **首次出现**：2026-05-28
+- **最近更新**：2026-11-16
+- **置信度**：0.65
+- **状态**：active
+- **证据类型**：理论（长效）
+
+> 传统 RAG 是固定 pipeline：检索一次再生成。AgenticRAG 把检索做成 agent loop：Search 广度召回（每次至多 10 条候选、默认 5 路子查询并行），Find 在指定文档内定位片段，Open 从行号起读整段原文，Summarize 在上下文接近上限时压缩并保留引用 ID。BRIGHT 数据集上 Claude Sonnet 4.5 从单次检索 8.41% R@1 提到 49.6%（Oracle 上限 94%），推理时集成、不需训练。与 Azure AI Search Agentic Retrieval 的分工对应：搜索引擎只负责召回，"读不读、读哪段、要不要再搜"交给模型。论文精读，数字为论文报告值。

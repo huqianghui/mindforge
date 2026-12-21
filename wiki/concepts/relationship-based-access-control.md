@@ -32,65 +32,19 @@ related:
 
 ## Claims
 
-### Claim: 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"
-- **ID**：relationship-based-access-control-c01
-- **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]
-- **首次出现**：2026-11-11
-- **最近更新**：2026-11-29
-- **置信度**：0.85
-- **状态**：active
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（0.85 · active）
+- [[relationship-based-access-control-c02]] 和 RBAC、策略引擎的分工——RBAC 管集群 API，策略引擎擅长条件组合，关系型擅长归属、共享与多方关系，并原生支持反查（0.75 · active）
+- [[relationship-based-access-control-c03]] 默认强一致，打开查询缓存就变成最终一致——撤销后最长一个 TTL 内仍放行；授权路径上不开，或查询带 HIGHER_CONSISTENCY（0.85 · active）
+- [[relationship-based-access-control-c04]] 条件把过期时间、模型白名单写进批准里——但缺条件参数时返回错误而不是 false，调用方必须把错误当拒绝（0.8 · active）
+- [[relationship-based-access-control-c05]] 授权模型不可变、按 ID 引用——升级顺序必须是先写新模型、读方切新 ID、再写新形状的元组；重复写元组会报错（0.8 · active）
+- [[relationship-based-access-control-c06]] 关系判断本身不是瓶颈——Check 亚毫秒到毫秒级，整次授权的大头在把请求翻译成关系问题的身份核实（0.75 · active）
 
-> 模型：`resource_action` 上定义 requested: [app]、granted: [app]、published: [app:*]、perform: requested and granted and published。对象是"资源 UID + 确切动作"，动作是不透明字符串（git.read 不蕴含 git.write，无通配动作）。本机实测：只有申请 false、申请 + 批准 false、三条都在 true；另一应用只有批准无申请 false。主体和对象用 UID 不用名字——删了重建同名对象，旧元组还在会悄悄继承授权。对象 ID 不能含 `#`（它是"对象#关系"分隔符），否则 400。操作顺序：先批准再申请，否则新会话整体建不了（第 04 篇实测）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 和 RBAC、策略引擎的分工——RBAC 管集群 API，策略引擎擅长条件组合，关系型擅长归属、共享与多方关系，并原生支持反查
-- **ID**：relationship-based-access-control-c02
-- **来源**：[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]、[[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]]
-- **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
-- **置信度**：0.75
-- **状态**：active
-
-> RBAC：主体绑定角色、角色对资源有动词，数据在 Role / RoleBinding。可以把外部资源定义成 CRD、让网关调 SubjectAccessReview 把 RBAC 当粗粒度策略库，但主体只能是 ServiceAccount（区分会话就得每会话一个）、表达不了三方交集与审批、没有条件。策略引擎（OPA）：规则对输入和外部数据求值，三份数据都要推送，反查"这个应用能做哪些动作"要自己实现。关系型：ListObjects / ListUsers 直接给出"应用 A 能做的动作""谁能对 R 做 git.read"，用于控制台展示与权限盘点（通配主体 app:* 不会被 ListUsers 列出）。
-
-### Claim: 默认强一致，打开查询缓存就变成最终一致——撤销后最长一个 TTL 内仍放行；授权路径上不开，或查询带 HIGHER_CONSISTENCY
-- **ID**：relationship-based-access-control-c03
-- **来源**：[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]
-- **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
-- **置信度**：0.85
-- **状态**：active
-
-> OpenFGA 本机实测：默认配置删掉批准元组，下一次 Check 即 false（0.9 毫秒）；开启 check-query-cache（TTL 10 秒）后，撤销后前 10.2 秒仍返回 true；查询带 HIGHER_CONSISTENCY 立即 false。由此第 04 篇"撤销约 1.2 秒生效"的时间花在关系存储之外（控制器与决策点感知变化、网关下一次请求）。对 agent，撤销常发生在"发现它在做不该做的事"时，缓存那几秒正是最不该放行的时间；参考实现未开缓存。
-
-### Claim: 条件把过期时间、模型白名单写进批准里——但缺条件参数时返回错误而不是 false，调用方必须把错误当拒绝
-- **ID**：relationship-based-access-control-c04
-- **来源**：[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]
-- **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
-- **置信度**：0.8
-- **状态**：active
-
-> 元组带 CEL 条件：not_expired（current_time < expires_at，过期时间写在元组里、当前时间由 Check 传入）实测 11:00 true、13:00 false、不传参数 400；model_allowed（model in allowed_models）实测列表内 true、列表外 false——对应"按请求体模型名授权"，资源 owner 批准时就能定，不改网关配置。上下文元组可把实时状态（如 provider 是否就绪）随 Check 传入而不落库，代价是反查与变更记录都看不到，只适合每次请求能现场确定的事实。
-
-### Claim: 授权模型不可变、按 ID 引用——升级顺序必须是先写新模型、读方切新 ID、再写新形状的元组；重复写元组会报错
-- **ID**：relationship-based-access-control-c05
-- **来源**：[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]
-- **首次出现**：2026-11-15
-- **最近更新**：2026-11-15
-- **置信度**：0.8
-- **状态**：active
-
-> 实测：用旧模型 ID 查普通关系照常 true；查带条件的元组 false（旧模型不认识该条件，元组不算数）；用旧 ID 写带条件元组 400。顺序反过来，旧读方会把新元组当不存在，表现为"批准了却不生效"。同一元组写第二次 400（cannot write a tuple which already exists），控制器重启后重新投影要带 on_duplicate: ignore 或先读后写。
-
-### Claim: 关系判断本身不是瓶颈——Check 亚毫秒到毫秒级，整次授权的大头在把请求翻译成关系问题的身份核实
-- **ID**：relationship-based-access-control-c06
-- **来源**：[[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
-- **首次出现**：2026-11-15
-- **最近更新**：2026-11-29
-- **置信度**：0.75
-- **状态**：active
-
-> 本机顺序调用：内存存储 Check p50 0.38 毫秒、p99 0.76；SQLite（单连接、WAL）p50 0.81、p99 1.16；ListObjects 与 Check 同量级。集群里 OpenFGA 一步约 2.5 毫秒（多出网络与服务认证），整次授权 p50 约 105 毫秒、其中约 62 毫秒是回查 Pod、ServiceAccount、会话与运行时状态。参考实现部署为单副本 + SQLite、OIDC 认证只放行控制器与授权决策方两个身份；挂掉则所有出站请求被拒，上生产要换 PostgreSQL / MySQL 并多副本（服务本身无状态）。
+- [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
+- [[agent-sandbox-c14]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

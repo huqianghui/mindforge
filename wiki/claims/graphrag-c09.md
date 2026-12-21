@@ -1,0 +1,19 @@
+---
+title: "问题分三类，只有两类需要图——全局型（整体在讲什么、反复出现的模式，对应 Global）、关联型（某个实体和哪些有关，对应 Local / DRIFT）；精确事实型交给向量 RAG、Agentic RAG 或 PIKE-RAG"
+id: graphrag-c09
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 问题分三类，只有两类需要图——全局型（整体在讲什么、反复出现的模式，对应 Global）、关联型（某个实体和哪些有关，对应 Local / DRIFT）；精确事实型交给向量 RAG、Agentic RAG 或 PIKE-RAG
+- **ID**：graphrag-c09
+- **关于**：[[graphrag]]、[[agentic-rag]]、[[pike-rag]]
+- **来源**：[[RAG系列03：GraphRAG的适用边界]]
+- **首次出现**：2026-12-08
+- **最近更新**：2026-12-09
+- **置信度**：0.65
+- **状态**：active
+- **证据类型**：理论
+
+> 全局型就是 GraphRAG 论文说的 query-focused summarization：答案要先读完全部资料再归纳，是结构问题不是精度问题。多数企业知识库的问题日志里精确事实型占大头，全局型是少数，但往往是管理层最想问的。先看自己日志里三类各占多少，决定值不值得建图。

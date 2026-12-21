@@ -83,44 +83,16 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 
 ## Claims
 
-### Claim: OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责
-- **ID**：orchestrator-pattern-multi-agent-c01
-- **来源**：[[Hermes-Agent与OpenClaw对比]]
-- **首次出现**：2026-05-07
-- **最近更新**：2026-05-07
-- **置信度**：0.8
-- **状态**：stale
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：官方 sub-agent 与 nesting 文档只描述 agent 侧编排，没有直接论述 Gateway 是否参与编排，本轮查不到能下结论的原文
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（0.8 · stale）
+- [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（0.8 · active）
+- [[orchestrator-pattern-multi-agent-c03]] sessions_spawn 是非阻塞调用，立即返回 accepted 状态（0.9 · active）
 
-> Gateway 是纯通讯层（消息路由 + 心跳 + WebSocket），不做任何任务分解或调度决策。编排逻辑由用户指定的 Orchestrator Agent（一个普通 Node）通过 sessions_spawn 工具实现。来源：OpenClaw 官方 Sub-agents 文档 + Meta Intelligence 技术分析。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）
-- **ID**：orchestrator-pattern-multi-agent-c02
-- **来源**：[[Hermes-Agent与OpenClaw对比]]
-- **首次出现**：2026-05-07
-- **最近更新**：2026-11-07
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 修订——依据：依据：OpenClaw 官方文档 Nested sub-agents https://docs.openclaw.ai/tools/subagents/nesting （extract 原文）：默认深度边界为 5，depth 1 起默认即 orchestrator，maxSpawnDepth 可配置，每个会话 maxChildrenPerAgent 默认 5
-
-> **现行结论（2026-11-07 修订）**：“最深 5 层”与当前默认边界一致；但“推荐 2 层”只对应最初 changelog 里的 maxSpawnDepth: 2 示例，现行文档没有这条推荐。
->
-> 以下为原记录：
-> maxSpawnDepth 范围 1-5，默认 1（不允许嵌套）。设为 2 时 Orchestrator 获得 sessions_spawn 权限可 spawn worker。Depth 2 的 leaf worker 无 session 工具，不能再 spawn。每 session 最多 5 个活跃子 Agent（maxChildrenPerAgent），全局并发上限默认 8。来源：OpenClaw 官方文档 docs.openclaw.ai/tools/subagents。
-
-### Claim: sessions_spawn 是非阻塞调用，立即返回 accepted 状态
-- **ID**：orchestrator-pattern-multi-agent-c03
-- **来源**：[[Hermes-Agent与OpenClaw对比]]
-- **首次出现**：2026-05-07
-- **最近更新**：2026-11-07
-- **置信度**：0.9
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：依据：OpenClaw 官方 Sub-agents 文档 https://docs.openclaw.ai/tools/subagents 说明 sub-agent 是后台运行并向请求方 announce 结果；参数教程 https://www.stanza.dev/courses/openclaw-automation/sub-agents/openclaw-automation-sessions-spawn 说明立即返回（第三方，仅作线索；accepted 字面值未核）
-
-> `sessions_spawn` 始终非阻塞，返回 `{ status: "accepted", runId, childSessionKey }`。Orchestrator 通过 sessions_list 监控和 sessions_result 收集结果。这种设计使编排者可以发出多个并行 spawn 而不必等待。
+- [[openclaw-agent-gateway-c04]] OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排（0.8 · active）
+- [[openclaw-agent-gateway-c05]] 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

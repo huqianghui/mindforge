@@ -80,29 +80,10 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 
 ## Claims
 
-### Claim: 五层 Pipeline 是思维模式的转换
-- **ID**：ai-native-five-layer-pipeline-c01
-- **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 五层 Pipeline（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> Figma 回答"长什么样"（视觉层），Brainstorm 回答"做什么为什么做"（需求层），Spec-Delta 回答"这次改什么"（变更层）。
-
-### Claim: 每阶段输出的 context 类型完全不同
-- **ID**：ai-native-five-layer-pipeline-c02
-- **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 五层 Pipeline（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> Design AI → Spec AI → Coding AI → Testing AI → Review AI，每个阶段产出的信息类型（视觉/需求/变更/测试/审查）各不相同。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[ai-native-five-layer-pipeline-c01]] 五层 Pipeline 是思维模式的转换（0.8 · active）
+- [[ai-native-five-layer-pipeline-c02]] 每阶段输出的 context 类型完全不同（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

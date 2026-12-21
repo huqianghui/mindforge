@@ -3,6 +3,9 @@
 import re, json, os, sys
 from pathlib import Path
 from collections import defaultdict
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims as _claimstore  # noqa: E402
+CLAIM_TEXT = _claimstore.claims_text_by_page()
 
 ROOT = Path(sys.argv[1])
 W = ROOT / "wiki"
@@ -14,7 +17,7 @@ for d, kind in KINDS.items():
     for p in sorted((W / d).glob("*.md")):
         if p.name.startswith("_"):
             continue
-        pages[p.stem] = {"kind": kind, "text": p.read_text(encoding="utf-8"), "path": p}
+        pages[p.stem] = {"kind": kind, "text": p.read_text(encoding="utf-8") + CLAIM_TEXT.get(p.stem, ""), "path": p}
 
 # 全库 md 文件名（不读 personal-journal 内容，只用文件名判断 wikilink 是否存在也不需要它）
 names = set()

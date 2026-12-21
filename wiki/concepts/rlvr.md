@@ -34,49 +34,21 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 
 ## Claims
 
-### Claim: RLVR 的前提是"解题难、判题易"的不对称——reward 来自程序化验证器，不需要 learned reward model；覆盖面因此等于"写得出验证器的任务"
-- **ID**：rlvr-c01
-- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]、[[FinOps系列02：数据飞轮与RSI]]、[[Agent-Lightning系列07：强化学习与VERL入门]]、[[TypeSafe-Jev：可校准的决策原语]]
-- **首次出现**：2026-09-26
-- **最近更新**：2026-12-18
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[rlvr-c01]] RLVR 的前提是"解题难、判题易"的不对称——reward 来自程序化验证器，不需要 learned reward model；覆盖面因此等于"写得出验证器的任务"（0.8 · active）
+- [[rlvr-c02]] 验证器的边界就是能力的边界——CG 建模、PCB、编程、机器人对训练者是同一件事：各有确定、可量化、能自动跑的验证环境；验证器量化不了的，模型就不在那上面变强（0.5 · active）
+- [[rlvr-c03]] 目标本身就能当监督信号——CodingDINO 不需要标准答案代码，reward 只看执行是否成功与渲染是否像目标；硬规则是失败一律 0 分（0.8 · active）
+- [[rlvr-c04]] 仿真器就是验证器、工作流就是训练任务——OpenAI 把流体、结构、机器人的仿真优化做成训练任务，未见任务上内部模型给更多推理时间后 0.26→0.52，Astra 停在 0.21~0.25（0.6 · active）
 
-> 编程、数学、渲染比对、物理仿真都有自动、便宜、准确的判题器，RL 就能把推理时靠多次采样才找到的好答案在训练时找到并写进权重（与 [[rejection-sampling-finetuning]] 的 pass@k→pass@1 是同一数据哲学，区别只在更新机制）。FinOps 02 把同一条线放到业务上：报税有 accept/reject、数据录入能对源单据，这些"too bad to be useful"栏的任务反而 reward 最充足；"客服回复是否得体"没有验证器，只能退回 [[llm-as-a-judge]]，即 RLHF 的推理时版本。工程上的两个限制（覆盖面、真实信号延迟且稀疏需要近端代理）见 [[process-reward-model]]。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 验证器的边界就是能力的边界——CG 建模、PCB、编程、机器人对训练者是同一件事：各有确定、可量化、能自动跑的验证环境；验证器量化不了的，模型就不在那上面变强
-- **ID**：rlvr-c02
-- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
-- **首次出现**：2026-12-16
-- **最近更新**：2026-12-18
-- **置信度**：0.5
-- **状态**：active
-- **证据类型**：理论
-
-> 6.3 Astra 进步最明显的四个领域在行业上互不相干，共同点是验证环境：CG 有"渲染结果对参考图"的视觉特征差距，编程有测试，PCB 有设计规则检查，机器人有仿真。由此推出 CG 上"给参考图能精确复刻、从零设计质感一般"——有参考图才有奖励，"设计得好"没有量化定义，模型学到的是"像"不是"好"。这一条是对后训练路线的解释性判断：四领域的划分与"复刻强、从零弱"的观察来自解读视频与作者自己的使用，OpenAI 未公布 6.3 的后训练细节；版本号从 6.2 到 6.3 而非 GPT-7 也只是旁证。
-
-### Claim: 目标本身就能当监督信号——CodingDINO 不需要标准答案代码，reward 只看执行是否成功与渲染是否像目标；硬规则是失败一律 0 分
-- **ID**：rlvr-c03
-- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
-- **首次出现**：2026-12-16
-- **最近更新**：2026-12-18
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实验论文
-
-> 2026-12-18 打开论文 HTML 版核对（[arXiv 2611.40817 v2](https://arxiv.org/html/2611.40817v2) §7.3 与训练设置）：对每对目标图与渲染图，冻结的 DINOv2-L 与 DINOv3-L/16 编码整帧，取最后一层 CLS token 的余弦相似度；Three.js 与 Blender 另用 Depth Anything V2 Small 估相对深度，归一化后比一致性；GRPO 对每个目标比较 8 条 rollout，执行失败的 episode 以 0 分进入组内比较。基座 Qwen3.8-27B，先用 DeepSeek-V4.1-Flash 生成并验证过的轨迹做 SFT，再做多轮 agentic RL。这是 RLVR 在感知型任务上的一个完整公开样本：验证器是"执行器 + 冻结的视觉编码器"，不是规则或单测。
-
-### Claim: 仿真器就是验证器、工作流就是训练任务——OpenAI 把流体、结构、机器人的仿真优化做成训练任务，未见任务上内部模型给更多推理时间后 0.26→0.52，Astra 停在 0.21~0.25
-- **ID**：rlvr-c04
-- **来源**：[[GPT-6.3-Astra升级背后的后训练逻辑]]
-- **首次出现**：2026-12-16
-- **最近更新**：2026-12-18
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：产品与服务
-
-> 2026-12-18 打开 OpenAI 博客 [How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra) 全文核对：未见任务包括整车降阻、承受多种载荷的自行车车架、能操作物体的机械手，产出用仿真工具按功能目标打分，数字与文章一致。限定条件要一起记：是未发布的内部模型、厂商自报、仿真打分而非实物；它说明的是方向（仿真优化工作流可以直接当 RLVR 环境），不是可复现的基准结果。同一篇博客也给出了反面：用代理模型（surrogate）加速评估后，agent 可能找到钻代理误差而非真正改善气动的设计——验证器的偏差会被优化放大，见 [[reward-design-three-inputs]]。
+- [[process-reward-model-c03]] RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏（0.65 · active）
+- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
+- [[reinforcement-learning-c04]] LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替（0.85 · active）
+- [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（0.8 · active）
+- [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（0.75 · active）
+- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

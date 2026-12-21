@@ -1,0 +1,18 @@
+---
+title: "三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代"
+id: data-flywheel-c02
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代
+- **ID**：data-flywheel-c02
+- **关于**：[[data-flywheel]]、[[recursive-self-improvement]]
+- **来源**：[[FinOps系列02：数据飞轮与RSI]]
+- **首次出现**：2026-09-25
+- **最近更新**：2026-09-28
+- **置信度**：0.65
+- **状态**：active
+
+> 外圈（OpenAI 口径）决定预算从哪来往哪投；中圈以 GitHub Copilot / Copilot Studio / AI Foundry usage insights 为遥测入口，经评估（判成功算成本）进优化（prompt 改写 → APO → SFT → RL，对应成熟度阶梯 L0→L2，每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"），部署回生产——Azure 博客所谓 continuous optimization 即这一圈的平台化；内圈是中圈的自动化版本，Dream-RSI 三阶段直接映射（探索产生历史 → 历史变 replay simulator 离线回放 → dreaming 选更好的探索策略），比中圈快两个数量级因为省掉人的响应时间与真实 rollout。供给关系：外圈给中圈预算方向，中圈给内圈评估集与 reward 定义，内圈给中圈成功率提升证据，中圈给外圈"哪些工作已值得开展"的答案。（作者综合框架，单系列，置信度中等）

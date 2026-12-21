@@ -1,0 +1,18 @@
+---
+title: "自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补"
+id: world-model-c07
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补
+- **ID**：world-model-c07
+- **关于**：[[world-model]]、[[embodied-ai]]
+- **来源**：[[落地实践系列02：自动驾驶与世界模型]]
+- **首次出现**：2026-09-20
+- **最近更新**：2026-09-25
+- **置信度**：0.65
+- **状态**：active
+
+> 五代演进轴：Driving Model → Driving World Model → Physical World Model → WM+Policy+RL → General Physical Intelligence。L2 量产数据学的是 human driving distribution 而非"我该怎么开"，两分布不同——这是飞轮的裂缝，必须插入 WM+Simulation+RL 环节再由 L4 运营数据回流。驾驶数据的独特价值是天然自带 action（observation→action→consequence 三元组齐全，是训练 action-conditioned world model 的理想形态；对照 VITRA 需伪标注 action），但统计规律不等于因果理解——planning 级世界模型必须能做反事实推演。"懂世界"要拆三层：视觉语义/物理规律可迁移，action→consequence 绑定 embodiment——Cosmos 把适配层产品化为 pretrain→post-train 两段式。

@@ -65,29 +65,13 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 
 ## Claims
 
-### Claim: 规范驱动与方法论框架互补不可互替
-- **ID**：spec-driven-vs-methodology-framework-c01
-- **来源**：[[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[spec-driven-vs-methodology-framework-c01]] 规范驱动与方法论框架互补不可互替（0.8 · active）
+- [[spec-driven-vs-methodology-framework-c02]] GSD/SpecKit/OpenSpec 只能三选一（0.7 · stale）
+<!-- CLAIMS:END -->
 
-> 规范驱动（GSD/SpecKit/OpenSpec）解决"做什么"，方法论（Superpowers）解决"怎么做"。
+## 冲突与演进
 
-### Claim: GSD/SpecKit/OpenSpec 只能三选一
-- **ID**：spec-driven-vs-methodology-framework-c02
-- **来源**：[[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：stale
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 待定——依据：本轮仍无官方表述：GSD 已迁 [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core)（topics 含 spec-driven-development，与 SpecKit / OpenSpec 同类重叠成立）；"一个规划工具 + Superpowers"的组合说法只见于第三方（spec-coding.dev、specroot.io、bswen，后者注明 Superpowers 与 OpenSpec 合用"not officially documented"），不能单独支撑结论。连续两轮待定
-
-> 三者功能高度重叠（都管"做什么"），Superpowers 管"怎么做"几乎必选搭配。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 1、待定 1
 - 2026-12-06：/loop-revalidate（Loop⑥）——待定 1（"只能三选一"仍无官方表述，组合用法只见第三方；连续两轮待定，建议用户裁决）
 

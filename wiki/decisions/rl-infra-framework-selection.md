@@ -75,54 +75,17 @@ related_methods: []
 
 ## Claims
 
-### Claim: 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施
-- **ID**：rl-infra-framework-selection-c01
-- **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
-- **首次出现**：2026-06-29
-- **最近更新**：2026-06-29
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 VERL/TRL（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（0.85 · active）
+- [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.8 · active）
+- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
+<!-- CLAIMS:END -->
 
-> TRL（算法工具，HuggingFace Trainer，for-loop + optimizer + loss，rollout 内嵌训练循环、无调度层）→ OpenRLHF（工程化训练框架，actor/critic 弱编排 + DeepSpeed，rollout 半独立）→ VERL（分布式基础设施，HybridFlow 中央 Driver + 并行 Worker，rollout 完全解耦、Ray 集群调度）。三者站在「算法 → 工程化 → 基础设施」谱系的不同位置，并非功能替代。选型按规模：PoC/单轮 → TRL；中等规模/已有 DeepSpeed → OpenRLHF；Agent RL/大模型/数十卡以上 → VERL。
+## 冲突与演进
 
-### Claim: Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好
-- **ID**：rl-infra-framework-selection-c02
-- **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
-- **首次出现**：2026-06-29
-- **最近更新**：2026-12-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-13 确认——依据：[microsoft/agent-lightning README（v1.0.4，2026-12-09）](https://github.com/microsoft/agent-lightning)：“Trainer: Runs `verl` and vLLM”，安装步骤 `scripts/setup_verl.sh 0.8.0`，rollout 由独立的 Rollout Controller 在本地或 Kubernetes Job 里跑；main 上算法目录只剩 `agentlightning/verl/`，APO 已移除——VERL 锁定在 v1.0 更强。“rollout 占 80~90% 时间”为原文归纳，本轮未找到官方数字
-
-> Agent RL 的四个特征（多轮、有状态、异步、依赖外部环境）把瓶颈从算法迁到基础设施：rollout 是最重环节（占 80~90% 时间），若像 TRL 嵌在训练循环里则训练/rollout GPU 互相空转、无法 scale。必须 training-rollout 解耦（VERL 的 Server mode：rollout 独立成 worker、vLLM serving、异步批处理）。agent-lightning 对 VERL 是架构锁定——不是「兼容 VERL」而是「建立在 VERL 类架构假设之上」，隐式依赖 trajectory RL + async rollout + 分布式 rollout worker + 自定义 reward pipeline 四项能力。替换 VERL 等于替换一个分布式系统，替代成本远高于使用成本。
-
-### Claim: VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性
-- **ID**：rl-infra-framework-selection-c03
-- **来源**：[[Slime与VERL架构对比]]
-- **首次出现**：2026-06-29
-- **最近更新**：2026-11-07
-- **置信度**：0.85
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：依据：THUDM/slime README——“focuses deeply on the Megatron + SGLang path… By choosing one rollout backend”，印证“SGLang 唯一后端、Megatron 训练后端”两项前置条件 https://github.com/THUDM/slime
-
-> Slime 非 drop-in replacement，迁移前需核对三项前置条件：能否接受 SGLang 唯一推理 backend、能否接受 Megatron 训练后端（从 FSDP 迁需改模型结构）、能否改造 rollout pipeline 与数据接口。三个判断信号：① 规模与 MoE——上 MoE/100B+/RL scaling 几乎一定向 Megatron 演进，此时 Slime 强绑定反成优势；70B 以下 FSDP 够用则 VERL 更省事。② 瓶颈定位——rollout 吞吐瓶颈在 VERL 内即可解（Ray/vLLM/async）或考虑 Slime 的 SGLang 强吞吐；training 能力瓶颈（大模型放不下）才考虑 Megatron。③ 架构同构性——agent-lightning 的数据流飞轮与 Slime「数据流包数据流」比 VERL「数据流包调度系统」更顺，但这是加分项而非决定项，规模与瓶颈不对齐时同构性收益不足以抵消迁移成本。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 1、待定 1、确认 1
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（VERL 架构锁定，agent-lightning v1.0.4 README）
-
-### Claim: agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施
-- **ID**：rl-infra-framework-selection-c04
-- **来源**：[[2026-11-01-周日]]、[[2026-11-16-周一]]
-- **首次出现**：2026-11-01
-- **最近更新**：2026-11-21
-- **置信度**：0.3
-- **状态**：active
-- **证据类型**：产品与服务
-
-> 背景是客户侧 APO 摆动大，担心换成 RL 摆动更大。两框架底层都跑 VERL，区别在上面那层：agent-lightning 是 method-agnostic 桥接层，不改算法，稳定性要自己调参，好处是 APO→SFT→RL 阶梯能复用现有 agent 和 reward 资产；rllm 内置 Agentica 的实战配方 GRPO+（去掉 KL 和 entropy loss、clip-high、leave-one-out advantage、迭代拉长上下文，DeepScaleR / DeepCoder 上验证过）。所以"rllm 是否更稳"要比的是配方，配方原则上可以手工搬回 VERL 配置复用。两者共同的前提是先把 reward / eval 做稳（扩大评估集、同 prompt 多次采样取均值）：APO 摆动的主因是评估噪声，同一个 reward 进 RL 后噪声仍是第一大不稳定源。尚未实跑对照，计划在 calc_x 上用同一 reward 比两框架的收敛曲线后回填。
 
 ## 关联概念
 

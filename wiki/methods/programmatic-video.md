@@ -102,65 +102,18 @@ related_methods: []
 
 ## Claims
 
-### Claim: Remotion 与 HyperFrames 的差异在编写方式、动画库接入与嵌入播放器，不在渲染原理——前者让开发者写帧号，后者让 adapter 收编常规写法
-- **ID**：programmatic-video-c01
-- **来源**：[[Remotion系列01：Agent-Skills与帧号驱动渲染]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.75
-- **状态**：active
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[programmatic-video-c01]] Remotion 与 HyperFrames 的差异在编写方式、动画库接入与嵌入播放器，不在渲染原理——前者让开发者写帧号，后者让 adapter 收编常规写法（0.75 · active）
+- [[programmatic-video-c02]] "交互式视频"要先拆成参数化与实时交互两类——视频文件本身不能响应输入，实时交互本质是"以视频形态呈现的网页"，靠嵌入式播放器实现（0.75 · active）
+- [[programmatic-video-c03]] PPT 是在时间轴上配置动画，程序化视频是用代码定义画面随帧号变化的规律——由此得到数据驱动、参数化复用、AI 可生成、可版本管理四项优势（0.7 · active）
+- [[programmatic-video-c04]] 渲染要分三个维度看——图形技术、渲染位置、输出方式；WebGL/WebGPU 不等于客户端渲染，在浏览器界面里点渲染也不等于客户端渲染（0.8 · active）
+- [[programmatic-video-c05]] 写动画前先判断变化来自物体运动、相机运动还是场景切换——空间关系错了，动画再流畅也破坏叙事（0.6 · active）
+- [[programmatic-video-c06]] Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License（0.8 · active）
 
-> 两者产物都是视频文件，渲染都是无头浏览器逐帧截图 + FFmpeg（Remotion 用无头 Chromium，HyperFrames 用基于 Puppeteer 的可 seek 页面捕获引擎），分布式渲染各有 Lambda 方案。Remotion 是"视频是帧号的函数"的 React 组件，自带帧号动画 API；HyperFrames 的 composition 是带数据属性的 HTML 文件，无需构建即可在浏览器预览，不规定动画写法。两套 skills 都遵循 Agent Skills 开放标准，可同时安装给 Claude Code、Codex、Cursor 等 agent。证据：两者官方文档与仓库说明（2026-10-13），未做同任务对照实测。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: "交互式视频"要先拆成参数化与实时交互两类——视频文件本身不能响应输入，实时交互本质是"以视频形态呈现的网页"，靠嵌入式播放器实现
-- **ID**：programmatic-video-c02
-- **来源**：[[Remotion系列01：Agent-Skills与帧号驱动渲染]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.75
-- **状态**：active
-
-> 参数化视频：用户先提交输入，系统据此生成定制视频，视频不可交互（Remotion `inputProps` + 服务端批量渲染，HyperFrames 数据驱动生成 HTML，能力相当）。实时交互：画面随操作即时变化，必须在浏览器实时运行。播放器对比——Remotion Player 是 React 组件，composition 直接渲染在宿主页面，`inputProps` 实时传入有文档保障；HyperFrames Player 是 Web Component，composition 在 Shadow DOM 内的沙箱 iframe 中运行，宿主不限框架，有 `play/pause/seek`、区间播放与 `disable-click-to-play`，但传入用户输入的 `setRuntimeData()` 文档只列名称、无参数与示例，跨域只能用播放器 API。结论：由宿主控制播放两者都行（HyperFrames 更轻）；用户输入实时改画面 Remotion 更确定；交互状态都无法直接导出，需记录为参数再做一次参数化渲染。
-
-### Claim: PPT 是在时间轴上配置动画，程序化视频是用代码定义画面随帧号变化的规律——由此得到数据驱动、参数化复用、AI 可生成、可版本管理四项优势
-- **ID**：programmatic-video-c03
-- **来源**：[[Remotion系列02：快速上手]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.7
-- **状态**：active
-
-> 概念可直接映射：飞入/浮入 → `translateX/Y`，放大 → `scale`，淡入 → `opacity`，持续/开始时间 → 帧区间（`durationInFrames`、`from`），平滑开始结束 → `Easing`，弹跳 → `spring()`，动画顺序 → `<Sequence>`，幻灯片切换 → `<TransitionSeries>`。区别在本质：100 根柱子的图表一个循环即可依次错开入场；同一模板换文案数据配色批量产出；动画就是代码，agent 可直接生成、修改、复查；工程进 Git 改动可追溯可评审。易混点：CSS `transition` 按真实时间过渡不应使用，场景转场由 `@remotion/transitions` 实现。
-
-### Claim: 渲染要分三个维度看——图形技术、渲染位置、输出方式；WebGL/WebGPU 不等于客户端渲染，在浏览器界面里点渲染也不等于客户端渲染
-- **ID**：programmatic-video-c04
-- **来源**：[[Remotion系列02：快速上手]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.8
-- **状态**：active
-
-> 图形技术回答"画面怎么画"（DOM/CSS、SVG、Canvas 2D、WebGL、WebGPU）；渲染位置回答"在哪里算出每一帧"（用户浏览器 vs 本机/服务器/云函数）；输出方式回答"如何编码"（Studio、CLI、Node API、Lambda）。服务端渲染时 Chromium 同样能用 WebGL 绘制，只是硬件加速取决于运行环境。服务端用 FFmpeg 编码、功能完整；客户端用 WebCodecs、无需服务器但仅支持部分 HTML 元素。系列03 实证：在内置浏览器的 Studio 里点 **Render on the server**，实际渲染位置是本机 Node.js + 无头 Chromium，属于服务端路径——不能因为"在浏览器里点击"就称为客户端渲染。普通文字、图片、图表、转场用 React + CSS 即可，只有 3D 场景或大规模粒子才值得引入 WebGL/WebGPU。
-
-### Claim: 写动画前先判断变化来自物体运动、相机运动还是场景切换——空间关系错了，动画再流畅也破坏叙事
-- **ID**：programmatic-video-c05
-- **来源**：[[Remotion系列03：从洛杉矶飞到上海]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.6
-- **状态**：active
-
-> 地图旅行案例最初让地图淡出、再让独立的东方明珠模型逐段"长出来"，看起来有动画却破坏了地理叙事——塔本来就一直在那里。最终把模型固定在地图坐标上，把"物体入场"改成"镜头靠近"：模型尺寸不随帧号变化，每帧只更新地图相机，塔自然从远处的小物体变成可辨认的建筑。同理，主片没有用 `<Sequence>` 换场，而是在同一地图场景里移动相机保持空间连续——五层功能不是每层都要用满，按叙事需要取舍。单案例经验，置信度按单次实操计。
-
-### Claim: Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License
-- **ID**：programmatic-video-c06
-- **来源**：[[Remotion系列02：快速上手]]
-- **首次出现**：2026-10-13
-- **最近更新**：2026-10-13
-- **置信度**：0.8
-- **状态**：active
-
-> Company License 分按席位计费的 Remotion for Creators（本地编码与 prompt 制作视频）与按渲染次数计费的 Remotion for Automators（视频编辑器、prompt-to-video 等自动化产品），另有 Enterprise License；HyperFrames 为 Apache 2.0。选型时授权是硬约束而非偏好项。价格与条款以官方授权页为准。
+- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

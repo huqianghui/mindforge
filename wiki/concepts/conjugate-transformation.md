@@ -31,41 +31,16 @@ related:
 
 ## Claims
 
-### Claim: Agent 失败的首要原因是表示错误而非推理错误
-- **ID**：conjugate-transformation-c01
-- **来源**：[[控制论与科学方法论]]
-- **首次出现**：2026-04-17
-- **最近更新**：2026-04-17
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[conjugate-transformation-c01]] Agent 失败的首要原因是表示错误而非推理错误（0.8 · active）
+- [[conjugate-transformation-c02]] 四种常见变换类型对应不同任务需求（0.8 · active）
+- [[conjugate-transformation-c03]] 共轭变换是正交设计维度而非单一层级（0.8 · active）
 
-> 如果 Agent 很"聪明"但做不对事，90% 是共轭变换设计错了。方法论原则：先设计 L（共轭变换），再写 prompt。"不要问用什么 prompt，要问世界是怎么被编码的。"
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 四种常见变换类型对应不同任务需求
-- **ID**：conjugate-transformation-c02
-- **来源**：[[控制论与科学方法论]]
-- **首次出现**：2026-04-17
-- **最近更新**：2026-04-17
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> text（推理与规划）、JSON（工具调用）、embedding（语义搜索）、AST（代码操作）——选错变换类型会导致关键信息丢失。
-
-### Claim: 共轭变换是正交设计维度而非单一层级
-- **ID**：conjugate-transformation-c03
-- **来源**：[[控制论与科学方法论]]
-- **首次出现**：2026-04-17
-- **最近更新**：2026-04-17
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> 共轭变换不只存在于 L3 Skills，而是 L2 任务分解、L3 能力抽象、L4 工具调用中都有体现——它是每个模块都需要考虑的设计维度。
+- [[cybernetics-agent-design-c02]] 共轭变换是 Agent 失败的首要原因——表示错误 > 推理错误（0.8 · active）
+- [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

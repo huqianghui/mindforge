@@ -31,53 +31,17 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 
 ## Claims
 
-### Claim: Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens
-- **ID**：caveman-token-compression-c01
-- **来源**：[[Caveman深度解析]]
-- **首次出现**：2026-04-28
-- **最近更新**：2026-11-07
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：官方仓库自述 cuts 65% of tokens；Output 压缩，另有 /caveman-compress 压缩 CLAUDE.md 等记忆文件：https://github.com/juliusbrussee/caveman ；第三方分析指出整体会话实际仅省约 4-15%（https://aifordevelopers.substack.com/p/the-complete-guide-to-caveman）与原文'独立测试仅 13-21%'同向
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[caveman-token-compression-c01]] Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens（0.7 · active）
+- [[caveman-token-compression-c02]] Caveman 六档压缩级别覆盖从温和到极致的场景（0.8 · active）
+- [[caveman-token-compression-c03]] Auto-Clarity 安全阀在高风险场景自动恢复详细输出（0.8 · active）
+- [[caveman-token-compression-c04]] Caveman 通过三重防线解决长对话中的风格回退问题（0.7 · stale）
 
-> Caveman 通过 SessionStart Hook 将风格约束规则注入系统提示，LLM 在同一次推理中直接生成简洁回复。官方基准：Explain React re-render bug 1180→159 tokens（-87%），Fix auth middleware 704→121（-83%），平均 1214→294 tokens（-65%）。但独立测试（Kuba Guzik）在已有简洁指令的基线下，实际节省仅 13%--21%。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: Caveman 六档压缩级别覆盖从温和到极致的场景
-- **ID**：caveman-token-compression-c02
-- **来源**：[[Caveman深度解析]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-11-07
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：Caveman lite/full/ultra 加 wenyan 三档，用 /caveman lite|full|ultra 切换：https://app.thetestingacademy.com/masterclass/caveman 与官方仓库 https://github.com/juliusbrussee/caveman
-
-> Lite（删填充词保冠词）/ Full（删冠词、片段句、短同义词）/ Ultra（极致缩写、箭头因果）/ Wenyan-Lite / Wenyan-Full / Wenyan-Ultra。文言文模式利用古文高信息密度进一步压缩。
-
-### Claim: Auto-Clarity 安全阀在高风险场景自动恢复详细输出
-- **ID**：caveman-token-compression-c03
-- **来源**：[[Caveman深度解析]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-12-06
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-12-06 确认——依据：官方 [caveman/skills/caveman/SKILL.md](https://github.com/JuliusBrussee/caveman/blob/main/skills/caveman/SKILL.md)「Plain prose, then resume」列出安全警告、不可逆操作（先用完整句确认）、碎片会打乱的步骤顺序、用户困惑或重复提问等七种情形，仍是规则文本由模型自行判断、无确定性触发器；[README](https://github.com/JuliusBrussee/caveman) "Knows when to stop" 同口径
-
-> 安全警告、不可逆操作确认、多步骤序列、用户疑惑时自动退出简化模式。但退出判断仍依赖 LLM 自身，不存在确定性触发器。
-
-### Claim: Caveman 通过三重防线解决长对话中的风格回退问题
-- **ID**：caveman-token-compression-c04
-- **来源**：[[Caveman深度解析]]
-- **首次出现**：2026-04-30
-- **最近更新**：2026-04-30
-- **置信度**：0.7
-- **状态**：stale
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：本轮未取到 Caveman hook/状态文件实现的官方源码说明（仅知有 SessionStart 插件自启）
-
-> 第一层：规则文本持续性声明（"ACTIVE EVERY RESPONSE"）；第二层：UserPrompt Hook 每轮输出 per-turn reinforcement；第三层：.caveman-active 状态文件跨轮次通信。
+- [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（0.7 · active）
+- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.4 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

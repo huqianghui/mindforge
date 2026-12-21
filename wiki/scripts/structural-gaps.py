@@ -20,6 +20,10 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims as _claimstore  # noqa: E402
+CLAIM_TEXT = _claimstore.claims_text_by_page()
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLE_DIRS = ["Notes", "Azure", "paper", "book", "product"]
@@ -60,7 +64,7 @@ def load_wiki():
         for p in (ROOT / d).glob("*.md"):
             if p.name.startswith("_"):
                 continue
-            text = p.read_text(encoding="utf-8")
+            text = p.read_text(encoding="utf-8") + CLAIM_TEXT.get(p.stem, "")
             fm = frontmatter(text)
             title = re.search(r'(?m)^title:\s*"?(.*?)"?\s*$', fm)
             names = {p.stem, title.group(1) if title else ""} | set(yaml_list(fm, "aliases"))

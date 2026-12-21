@@ -1,0 +1,23 @@
+---
+title: "语音输入产品经历三代范式演进——从准确转录到智能听写"
+id: speech-technology-stack-c07
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 语音输入产品经历三代范式演进——从准确转录到智能听写
+- **ID**：speech-technology-stack-c07
+- **关于**：[[speech-technology-stack]]、[[intelligent-dictation]]
+- **来源**：[[Typeless深度解析]]
+- **首次出现**：2026-05-20
+- **最近更新**：2026-11-07
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-11-07 修订——依据：依据：同 15，第三方基准 https://superwhisper.com/benchmarks/wispr-flow-raw ；三代范式为框架判断
+
+> **现行结论（2026-11-07 修订）**：同 15，去掉 WER 7.6% 单一数字，三代范式保留
+>
+> 以下为原记录：
+> 第一代 Accurate Transcription（Azure Speech、Google STT——WER 优化）→ 第二代 Smart Transcription（Whisper、AssemblyAI——更好的标点/段落/多语言）→ 第三代 Intelligent Dictation（Typeless、Wispr Flow——LLM 后处理、语义重组、场景适配）。底层 ASR 已"够用"（Whisper WER 7.6%），产品差异化在 L2-L6 上层。

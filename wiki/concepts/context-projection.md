@@ -28,41 +28,15 @@ related:
 
 ## Claims
 
-### Claim: Context 不等于 State——这是所有 Context 爆炸的根因
-- **ID**：context-projection-c01
-- **来源**：[[Vibe-Coding系列05：大项目落地困局]]
-- **首次出现**：2026-03-22
-- **最近更新**：2026-04-17
-- **置信度**：0.9
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.9 · active）
+- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.8 · active）
+- [[context-projection-c03]] 文档式加载 vs 能力式加载是范式分界线（0.8 · active）
 
-> 所有 GSD / Superpowers / OpenSpec 系统都有一个隐含错误假设：context = state。正确做法：state → 外部存储（结构化），context → 按需投影（projection）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: Selection Layer 是当前 Harness 工具生态的最大瓶颈
-- **ID**：context-projection-c02
-- **来源**：[[Vibe-Coding系列05：大项目落地困局]]
-- **首次出现**：2026-03-22
-- **最近更新**：2026-04-17
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> State Layer 有成熟方案（数据库、文件系统），Execution Layer 有 LLM。但 Selection Layer（query → select → project → execute）目前没有通用工具——这是 Skill Runtime 需要解决的核心问题。
-
-### Claim: 文档式加载 vs 能力式加载是范式分界线
-- **ID**：context-projection-c03
-- **来源**：[[Vibe-Coding系列05：大项目落地困局]]
-- **首次出现**：2026-03-22
-- **最近更新**：2026-04-17
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> GSD 是文档式加载（document-centric）：plan 越多 → prompt 越大。Skill Runtime 是能力式加载（capability-centric）：按任务需求投影必要上下文。后者是 context 管理的正确方向。
+- [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

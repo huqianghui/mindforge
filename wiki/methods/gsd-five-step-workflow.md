@@ -80,29 +80,10 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 ## Claims
 
-### Claim: 三层定位——GSD/Superpowers/gstack
-- **ID**：gsd-five-step-workflow-c01
-- **来源**：[[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-11-07
-- **置信度**：0.9
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：依据：Medium 对 Superpowers、GSD、gstack 的对比（第三方线索）https://medium.com/@tentenco/superpowers-gsd-and-gstack-what-each-claude-code-framework-actually-constrains-12a1560960ad ；官方仓库 https://github.com/gsd-build/get-shit-done 仍活跃（64.4k stars），GSD 定位为解决 context rot，与原文一致
-
-> GSD 管"做对的事情"，Superpowers 管"做事情的方法对"，gstack 管"做完能交付"。
-
-### Claim: 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义
-- **ID**：gsd-five-step-workflow-c02
-- **来源**：[[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：stale
-- **证据类型**：实测经验
-- **复核**：2026-12-13 待定——依据：库内较新的 [[Vibe-Coding系列14：Harness框架的Skill化收敛]] 讲触发路径时，把确定性入口归于 slash command（“命令即路由，不靠模型猜”），自然语言触发靠 agent 的 `description` 自动匹配，没有直接验证“CLAUDE.md 路由表消除 skill 匹配歧义”；仍无独立实测。连续两轮待定，建议裁决
-
-> Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（0.9 · active）
+- [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（0.7 · stale）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

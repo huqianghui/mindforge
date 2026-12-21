@@ -28,71 +28,21 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 ## Claims
 
-### Claim: Azure 企业级 LLM Wiki 的一种候选架构：AI Search 为主 + CosmosDB Gremlin 补图
-- **ID**：llm-wiki-c01
-- **来源**：[[2026-04-12-周日]]
-- **首次出现**：2026-04-12
-- **最近更新**：2026-11-07
-- **置信度**：0.4
-- **状态**：active
-- **证据类型**：理论
-- **复核**：2026-11-07 降级——依据：vault 内更新的决策页 wiki/decisions/wiki-over-rag-for-personal-knowledge.md（2026-04-23）写明：原计划合并为 AI Search + CosmosDB Gremlin 方案，实际使用后发现两者是不同范式；wiki/concepts/rag-architecture-comparison.md 仍保留该方案作企业级参考
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[llm-wiki-c01]] Azure 企业级 LLM Wiki 的一种候选架构：AI Search 为主 + CosmosDB Gremlin 补图（0.4 · active）
+- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（0.45 · active）
+- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（0.6 · active）
+- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.7 · active）
+- [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（0.7 · active）
 
-> **现行结论（2026-11-07 降级）**：改为'仅作为企业级的一种候选架构，个人场景已被决策页否定'
->
-> 以下为原记录：
-> AI Search 承担文档/向量存储 + 混合检索（BM25 + Vector）+ 语义重排的搜索主体角色；CosmosDB Gremlin API 专注于 Entity + Relationship 的存储与多跳遍历——对应 Obsidian 的 Graph View / Backlinks / `[[wikilinks]]`。CosmosDB 不做文档/向量主存储。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: OmniRAG 路由根据查询类型自动选择最优检索路径
-- **ID**：llm-wiki-c02
-- **来源**：[[2026-04-12-周日]]
-- **首次出现**：2026-04-12
-- **最近更新**：2026-11-07
-- **置信度**：0.45
-- **状态**：active
-- **证据类型**：理论
-- **复核**：2026-11-07 降级——依据：同上：wiki/decisions/wiki-over-rag-for-personal-knowledge.md 第 93 行说明合并方案已不采用；OmniRAG 路由仅是 RAG 内部概念
-
-> **现行结论（2026-11-07 降级）**：限定为'RAG 侧的混合检索路由思路'，不再与 LLM Wiki 绑定
->
-> 以下为原记录：
-> 语义/关键词查询走 AI Search（主路径），关系/遍历查询走 CosmosDB Gremlin（补充路径），复合查询先 Gremlin 图遍历缩小范围再 AI Search 精排。比单一 Vector RAG 能回答更广泛的问题。
-
-### Claim: LLM Wiki 的知识复利效应优于传统 RAG
-- **ID**：llm-wiki-c03
-- **来源**：[[2026-04-12-周日]]、[[2026-04-13-周一]]
-- **首次出现**：2026-04-12
-- **最近更新**：2026-04-15
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验
-
-> 传统 RAG 的 chunk 质量依赖分块策略，每次查询从原始文档重新检索碎片。LLM Wiki 的文章由 LLM 编译保证质量（已综合、交叉引用），好的回答可写回 wiki 形成自增长循环——Karpathy 所说的 "the wiki compounds over time"。
-
-### Claim: 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页
-- **ID**：llm-wiki-c04
-- **来源**：[[2026-04-13-周一]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-11-07
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：实测经验
-- **复核**：2026-11-07 确认——依据：库内无矛盾（wiki/concepts/personal-knowledge-compiler.md 与 PKC 系列同向）；流程描述为作者自身实践，仍与当前 inbox/loop 流程兼容
-
-> 已完成文章 → 从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践。核心理念：Vault 是 Source of Truth，OMC 是编排调度层（维护者），不是记忆本身。知识以 Concept + Claims 形式结构化。
-
-### Claim: LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"
-- **ID**：llm-wiki-c05
-- **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过 'RAG = search'：wiki/concepts/llm-wiki.md、wiki/decisions/wiki-over-rag-for-personal-knowledge.md）
-
-> Karpathy 的 LLM Wiki 模型将 LLM 视为知识维护者（像 Wikipedia 编辑）而非问答者。
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
+- [[personal-knowledge-compiler-workflow-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.4 · active）
+- [[wiki-over-rag-for-personal-knowledge-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
+- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -67,7 +67,7 @@ stale → conflicting（/revalidate 发现部分被反驳）
 conflicting → active（人工裁决后）
 ```
 
-**Claim ID**：每条 Claim 标题下第一行是 `- **ID**：<页面名>-cNN`（如 `graphrag-c01`），全库唯一、不复用；分配后永不修改，论断改写、挪页面、退役都保留原 ID；退役改状态不删除。新 Claim 不手写 ID，由 `python3 wiki/scripts/claim-ids.py assign` 分配，`claim-ids.py` 不带参数即校验（缺 ID、重复、格式、HEAD 里有而工作区消失的 ID）。
+**Claim 存储**（2026-12-21 起）：每条 Claim 一个文件 `wiki/claims/<ID>.md`（模板 [[_template_claim]]）。ID 为 `<最初所属页面>-cNN`，全库唯一、不复用、分配后永不修改，退役改状态不删除。「关于」列出它所关于的概念 / 方法 / 决策页（第一个是主页面），所以一条 Claim 可以同时关于多个页面；Claim 之间有四种关系——支持、反驳、限定、取代（只在源 Claim 一侧声明）。概念 / 方法 / 决策页的 `## Claims` 小节是 `wiki/scripts/claims.py index` 生成的索引，勿手改。`claims.py` 不带参数即校验（缺 ID、文件名与 ID 不符、「关于」或关系指向不存在的目标、取代对象未退役、索引过期、HEAD 里有而工作区消失的 ID），`assign` 给新 Claim 分配 ID。
 
 **置信度（Confidence）**：`0.0`（纯猜测）~ `1.0`（充分验证），由证据数量和一致性决定。
 

@@ -66,41 +66,11 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 
 ## Claims
 
-### Claim: 项目复杂度应按 Context 信息量而非代码行数定级
-- **ID**：gsd-project-scale-selection-c01
-- **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。
-
-### Claim: L1 项目不存在 Context Rot，GSD 是纯开销
-- **ID**：gsd-project-scale-selection-c02
-- **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 单文件/脚本级项目应跳过 GSD 直接执行。
-
-### Claim: L2 项目是 GSD 的"甜蜜点"
-- **ID**：gsd-project-scale-selection-c03
-- **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 项目足够复杂需要结构化，但又没复杂到触发 Context 上限。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[gsd-project-scale-selection-c01]] 项目复杂度应按 Context 信息量而非代码行数定级（0.7 · active）
+- [[gsd-project-scale-selection-c02]] L1 项目不存在 Context Rot，GSD 是纯开销（0.7 · active）
+- [[gsd-project-scale-selection-c03]] L2 项目是 GSD 的"甜蜜点"（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

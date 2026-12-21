@@ -28,53 +28,17 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 
 ## Claims
 
-### Claim: ArchUnit 不是测试框架，而是借用 JUnit 运行环境的静态分析规则引擎
-- **ID**：architecture-testing-c01
-- **来源**：[[Vibe-Coding系列11：架构测试全景]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-04-23
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 ArchUnit（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[architecture-testing-c01]] ArchUnit 不是测试框架，而是借用 JUnit 运行环境的静态分析规则引擎（0.8 · active）
+- [[architecture-testing-c02]] Vibe Coding 时代架构腐蚀加速，架构约束从可选变为刚需（0.7 · active）
+- [[architecture-testing-c03]] 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review（0.7 · active）
+- [[architecture-testing-c04]] Baseline MCP Server 是专为 Vibe Coding 时代设计的架构门禁（0.6 · active）
 
-> ArchUnit 读取编译后的 bytecode，构建依赖图，应用规则，返回违规结果。JUnit 只是它的"运行壳"——伪装成测试是为了零成本接入现有 CI 体系。其本质更接近 ESLint 之于 JavaScript。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: Vibe Coding 时代架构腐蚀加速，架构约束从可选变为刚需
-- **ID**：architecture-testing-c02
-- **来源**：[[Vibe-Coding系列11：架构测试全景]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-04-23
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 ArchUnit（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 传统开发中架构腐蚀是缓慢过程，但 Coding Agent 每次生成几百行代码时，架构违规速度成倍增长。ArchUnit 类工具是 Harness Engineering 质量门禁中不可或缺的一环。
-
-### Claim: 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review
-- **ID**：architecture-testing-c03
-- **来源**：[[Vibe-Coding系列11：架构测试全景]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-04-23
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 ArchUnit（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> ArchUnit 只覆盖 Layer 2（分层约束）。完整体系：Layer 1 代码格式与 Lint → Layer 2 架构约束执行 → Layer 3 模块化与复用分析 → Layer 4 AI 辅助 Review。在 Vibe Coding 时代，Layer 4 和 Baseline MCP Server 正在成为最有价值的新增层。
-
-### Claim: Baseline MCP Server 是专为 Vibe Coding 时代设计的架构门禁
-- **ID**：architecture-testing-c04
-- **来源**：[[Vibe-Coding系列11：架构测试全景]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-11-07
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：依据：GitHub stewartjarod/baseline README——Rust 单二进制，baseline mcp 以 stdio 运行 MCP server 并暴露工具 https://github.com/stewartjarod/baseline
-
-> Baseline 能作为 MCP Server 运行，让 Coding Agent（Cursor、Claude Code 等）在生成代码时直接查询架构规则，实现"生成时即遵守"。
+- [[harness-five-dimension-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具（0.8 · active）
+- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -75,41 +75,15 @@ related:
 
 ## Claims
 
-### Claim: 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数
-- **ID**：throughput-latency-operating-point-c01
-- **来源**：[[OpenAI-Jalapeño推理芯片解读]]
-- **首次出现**：2026-08-26
-- **最近更新**：2026-09-04
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 matched TBT（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
+- [[throughput-latency-operating-point-c02]] 内核级读数 ≠ 端到端读数；"相对自己"的提升 ≠ 可横比的优势——第 2 次实践把方法从硬件对比扩展到架构降本归因（0.8 · active）
+- [[throughput-latency-operating-point-c03]] 度量口径即立场——per-kW vs per-chip、峰时 vs 谷时，读任何厂商数字前先确认分母（0.75 · active）
 
-> 峰值 mixed TPS/kW（1.5~1.9×）=极限产能；最低 TBT（2.7~4.1×）=单用户最快解码；matched TBT 下的吞吐（53~104×）=把对手最快单用户速度设为共同约束后比较仍能承载的并发量。餐厅类比：104× 不是"上菜快 104 倍"而是"相同上菜速度下能服务的顾客数差 104 倍"。详版 Claim 归口 [[ai-inference-asic]] 与 [[hybrid-inference-framework-selection]]（08-30 注入）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 内核级读数 ≠ 端到端读数；"相对自己"的提升 ≠ 可横比的优势——第 2 次实践把方法从硬件对比扩展到架构降本归因
-- **ID**：throughput-latency-operating-point-c02
-- **来源**：[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
-- **首次出现**：2026-08-31
-- **最近更新**：2026-09-04
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 matched TBT（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 六层降本解剖通篇是读数法的第二场景实践：QSA"Prefill 7.6×"是注意力内核级而非 API 端到端；GLM"3 倍端到端"是相对相同硬件初始基线的自我提升；"训练 1/9 FLOPs"是激活 1/3 × token 1/3 的乘积读法；峰谷分时计费（DeepSeek 峰谷 2× 价差）把"何时测"也变成口径变量。方法的适用面由此从"芯片 benchmark"扩展到"架构优化的降价归因"——两个场景共享同一套动作：定位工作点 → 还原口径 → 区分层级 → 换算自身负载。
-
-### Claim: 度量口径即立场——per-kW vs per-chip、峰时 vs 谷时，读任何厂商数字前先确认分母
-- **ID**：throughput-latency-operating-point-c03
-- **来源**：[[OpenAI-Jalapeño推理芯片解读]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
-- **首次出现**：2026-08-26
-- **最近更新**：2026-09-04
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 matched TBT（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> OpenAI 主张 per-kW（电力是数据中心第一约束——合理叙事，但 700W vs 1400W 的功耗口径贡献了一半账面优势）；DeepSeek 用峰谷分时把"什么时段"变成价格分母。口径选择既是工程叙事也是营销框架，两次实践中口径还原都改变了直接读数的结论方向。
+- [[ai-inference-asic-c02]] benchmark 工作点读数法——1.9× 与 104× 不矛盾，它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

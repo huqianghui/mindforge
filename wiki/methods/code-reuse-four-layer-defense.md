@@ -71,29 +71,10 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 
 ## Claims
 
-### Claim: 四层防线是代码复用的真正解法
-- **ID**：code-reuse-four-layer-defense-c01
-- **来源**：[[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 代码复用（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 不让 agent 自己学会复用，而是用架构约束让它不得不复用。四层：CLAUDE.md 架构约束（最关键）> FEATURE.md 依赖边界 > Superpowers 流程嵌入复用检查 > Plugin 协作。
-
-### Claim: 现有框架均未直接解决代码复用
-- **ID**：code-reuse-four-layer-defense-c02
-- **来源**：[[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 代码复用（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> Superpowers、gstack、Compound Engineering 没有一个直接解决代码复用——CE 是知识复用不是代码复用。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（0.8 · active）
+- [[code-reuse-four-layer-defense-c02]] 现有框架均未直接解决代码复用（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

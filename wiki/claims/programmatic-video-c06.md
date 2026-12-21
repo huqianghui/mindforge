@@ -1,0 +1,18 @@
+---
+title: "Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License"
+id: programmatic-video-c06
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License
+- **ID**：programmatic-video-c06
+- **关于**：[[programmatic-video]]
+- **来源**：[[Remotion系列02：快速上手]]
+- **首次出现**：2026-10-13
+- **最近更新**：2026-10-13
+- **置信度**：0.8
+- **状态**：active
+
+> Company License 分按席位计费的 Remotion for Creators（本地编码与 prompt 制作视频）与按渲染次数计费的 Remotion for Automators（视频编辑器、prompt-to-video 等自动化产品），另有 Enterprise License；HyperFrames 为 Apache 2.0。选型时授权是硬约束而非偏好项。价格与条款以官方授权页为准。

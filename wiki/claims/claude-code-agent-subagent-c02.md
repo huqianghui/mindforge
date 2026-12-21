@@ -1,0 +1,23 @@
+---
+title: "Subagent Context 与主 session 完全隔离"
+id: claude-code-agent-subagent-c02
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: Subagent Context 与主 session 完全隔离
+- **ID**：claude-code-agent-subagent-c02
+- **关于**：[[claude-code-agent-subagent]]
+- **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
+- **首次出现**：2026-04-13
+- **最近更新**：2026-11-07
+- **置信度**：0.8
+- **状态**：active
+- **证据类型**：产品与服务
+- **复核**：2026-11-07 修订——依据：Claude Code 官方文档 Create custom subagents https://code.claude.com/docs/en/sub-agents；Claude Code 官方文档 Agent teams https://code.claude.com/docs/en/agent-teams
+
+> **现行结论（2026-11-07 修订）**：核心成立（独立 context、只返回摘要）。补充：官方现在区分 fork，fork 继承父对话而非空白启动；另外被命名的 subagent 之间可互发消息。正文加「fork 例外」
+>
+> 以下为原记录：
+> 仅传递 prompt 参数，无对话历史、无主 session 上下文，返回时中间过程全部丢弃仅返回摘要。

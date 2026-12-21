@@ -28,41 +28,11 @@ Ephemeral Environment（临时环境）是一种按需创建、用完销毁的�
 
 ## Claims
 
-### Claim: 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment
-- **ID**：ephemeral-environment-c01
-- **来源**：[[Vibe-Coding系列12：测试环境即代码]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-04-23
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 ephemeral environment/Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> docker-compose 是"你维护一个环境"，Testcontainers 是"测试自己创建环境"，Ephemeral Environment 是"每个 PR 拥有自己的世界"。三者不是替代关系，而是不同粒度的环境隔离。
-
-### Claim: Signadot MCP Server 允许 AI Agent 自动创建沙箱环境
-- **ID**：ephemeral-environment-c02
-- **来源**：[[Vibe-Coding系列12：测试环境即代码]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-11-07
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 确认——依据：依据：Signadot 官方文档概览 https://www.signadot.com/docs/overview ；官网 https://www.signadot.com ——MCP server 随 CLI 发布，agent 可创建沙箱环境、跑测试并读取结果
-
-> Signadot 的 MCP Server 允许 AI Coding Agent（Claude Code、Cursor 等）在生成代码后自动创建沙箱环境进行验证，支持 50+ 并发 Agent。这是"AI Agent 自主测试"的前沿方向。
-
-### Claim: 测试环境即代码（Test Environment as Code）有五个核心原则
-- **ID**：ephemeral-environment-c03
-- **来源**：[[Vibe-Coding系列12：测试环境即代码]]
-- **首次出现**：2026-04-23
-- **最近更新**：2026-04-23
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：grep 过 ephemeral environment/Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章
-
-> 五原则：版本控制（环境定义与应用代码在同一 Git 仓库）、幂等创建（运行两次产生相同环境）、参数化（变量/overlay 适配不同上下文）、自动生命周期（PR 创建 → 创建环境，PR 合并 → 销毁环境）、密钥管理（永远不硬编码 secret）。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（0.7 · active）
+- [[ephemeral-environment-c02]] Signadot MCP Server 允许 AI Agent 自动创建沙箱环境（0.6 · active）
+- [[ephemeral-environment-c03]] 测试环境即代码（Test Environment as Code）有五个核心原则（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

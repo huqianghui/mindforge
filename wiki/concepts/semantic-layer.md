@@ -33,73 +33,29 @@ related:
 
 ## Claims
 
-### Claim: 语义模型先要说清"数的是什么"——同一个问题按行数、按订单数答案不同；`COUNT(*) FILTER` 数的是符合条件的行，只有一行一单时才能直接读成订单数，按订单号去重的 `COUNT(DISTINCT)` 才是订单数
-- **ID**：semantic-layer-c01
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实测经验（作者在 SQLite 上实算）+ 理论
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[semantic-layer-c01]] 语义模型先要说清"数的是什么"——同一个问题按行数、按订单数答案不同；`COUNT(*) FILTER` 数的是符合条件的行，只有一行一单时才能直接读成订单数，按订单号去重的 `COUNT(DISTINCT)` 才是订单数（0.8 · active）
+- [[semantic-layer-c02]] 粒度错了金额也会错——这就是扇出（fan-out）：下单金额在订单粒度求和是 ¥170，把订单、明细、支付三张表直接连起来再 `SUM(orders.booked_amount)`，A123 的 2 条明细与 2 笔支付组合成 4 行，结果变成 ¥530（0.8 · active）
+- [[semantic-layer-c03]] 语义模型要说清五件事——数据从哪来、一行代表什么、字段怎么暴露、表怎么连、度量怎么算；团队的主要问题是"所有报表用同一个指标口径"时，先把聚合粒度和统一视图或语义模型做好，本体帮不上这个忙；一张带说明的视图也能答好这一层的问题（0.7 · active）
+- [[semantic-layer-c04]] "语义模型 / 语义层"的所指在微软语境内外不同——微软语境指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，底层是 Analysis Services 表格模型，计算用 DAX）；离开微软语境是更宽的指标层（dbt Semantic Layer / MetricFlow、Cube、Malloy、LookML）；Apache Ossie 核心规范把它写成 `datasets` / `relationships` / `fields` / `metrics` 四块（0.75 · active）
+- [[semantic-layer-c05]] 语义模型这一层的版图分三列——开放标准是 Ossie 核心规范（含查询语义草案）；开源实现有 dbt MetricFlow（Apache-2.0）、Cube Core、Malloy；Fabric 上是 Power BI 语义模型（DAX）与语义视图（预览）——语义视图的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体（0.75 · active）
+- [[semantic-layer-c06]] OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样（0.7 · active）
 
-> 例子：订单 A123 有两笔成功扣款（P10 ¥80、P11 ¥40），B456 只有一次失败的尝试。"按下单日统计至少有一笔成功扣款的订单数"，12 月 1 日的答案是 1——把订单和支付连起来、按成功状态过滤得到 2 行，对订单号去重之后才是 1。部分扣款也满足条件，所以指标名用 `orders_with_captured_payment` 比"已付款订单"更准确。Ossie 首页示例指标 `paid_orders` 写的是 `COUNT(*) FILTER (WHERE source.paid)`，数的是行。文章示例写成 `COUNT(DISTINCT orders.order_id) FILTER (WHERE payments.status = 'CAPTURED')`。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 粒度错了金额也会错——这就是扇出（fan-out）：下单金额在订单粒度求和是 ¥170，把订单、明细、支付三张表直接连起来再 `SUM(orders.booked_amount)`，A123 的 2 条明细与 2 笔支付组合成 4 行，结果变成 ¥530
-- **ID**：semantic-layer-c02
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：实测经验（作者在 SQLite 上实算）
-
-> A123 下单金额 ¥120、B456 ¥50，订单粒度合计 ¥170。直连后 A123 那一行被复制成 2 × 2 = 4 行，120 × 4 + 50 = 530。语义模型里写明每张表的粒度（`One row per order`）、主键和关系基数（`payments → orders` 是 `ManyToOne`），度量在正确的粒度上定义，就是为了挡住这类错误。与 agentgateway 一篇里网关"扇出"（一个请求分发到多个后端）是两个不同含义。
-
-### Claim: 语义模型要说清五件事——数据从哪来、一行代表什么、字段怎么暴露、表怎么连、度量怎么算；团队的主要问题是"所有报表用同一个指标口径"时，先把聚合粒度和统一视图或语义模型做好，本体帮不上这个忙；一张带说明的视图也能答好这一层的问题
-- **ID**：semantic-layer-c03
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（作者判断，附实例）
-
-> Ossie 语义模型文档对应这五件事：`datasets` 的 `source` 与 `description`（从哪来、一行代表什么）、`fields` 的 `expression`（字段怎么暴露，真实源列 `order_no` 暴露成 `order_id`）、`relationships` 的两端列与 `cardinality`（表怎么连）、`metrics` 的 `expression`（度量怎么算）。普通视图定义查询，物化视图保存结果，说明文字写清口径——这一问不需要本体。对单表、单报表引入一个只有 `Order` 和日期的本体，收益通常有限；多个来源、同一实体多种标识、角色歧义、多个应用和 Agent 复用同一套定义，本体和映射才开始有价值（四层何时需要哪层见 [[enterprise-ontology]]）。
-
-### Claim: "语义模型 / 语义层"的所指在微软语境内外不同——微软语境指 Power BI / Fabric 的一类项目（2023 年 11 月前叫数据集，底层是 Analysis Services 表格模型，计算用 DAX）；离开微软语境是更宽的指标层（dbt Semantic Layer / MetricFlow、Cube、Malloy、LookML）；Apache Ossie 核心规范把它写成 `datasets` / `relationships` / `fields` / `metrics` 四块
-- **ID**：semantic-layer-c04
-- **来源**：[[Ontology系列02：本体能翻译成多少SQL]]、[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-05
-- **最近更新**：2026-12-16
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：产品与服务 + 开放规范
-- **复核**：2026-12-16 核对——依据：Apache Ossie 核心规范 0.3.0.dev0 https://github.com/apache/ossie/blob/main/core-spec/spec.md 顶层对象为 `datasets`、`relationships`、`metrics`（字段在 dataset 下），0.1.1 版本说明列"Core semantic model structure / datasets, relationships, fields, and metrics / Multi-dialect metric expressions"
-
-> 度量值是查询时按筛选条件现算的统计口径（华东区上月故障率），不是某个实体自己的属性（额定功率）；它不只给 Power BI 报表用，Excel、XMLA 工具、Fabric notebook、data agent 与本体都能读。语义模型与本体的分工（"怎么算" vs "是什么"、Fabric IQ 从语义模型生成本体但不重新实现 DAX）记在 [[enterprise-ontology]]。Ossie 的来历与版本见 [[apache-ossie]]。
-
-### Claim: 语义模型这一层的版图分三列——开放标准是 Ossie 核心规范（含查询语义草案）；开源实现有 dbt MetricFlow（Apache-2.0）、Cube Core、Malloy；Fabric 上是 Power BI 语义模型（DAX）与语义视图（预览）——语义视图的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体
-- **ID**：semantic-layer-c05
-- **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-15
-- **最近更新**：2026-12-16
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：产品与服务（预览功能，时效性强）
-- **复核**：2026-12-16 核对——依据：Semantic views (preview) 概览 https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview ："It uses an open YAML format based on Apache Ossie (incubating). Fabric supports selected constructs"；"publishing a view creates a read-only Direct Lake on OneLake semantic model for DAX execution"；限制一节 "XMLA endpoint access and creating ontologies from the generated model aren't supported"；YAML 参考 https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-yaml-reference 示例声明 `version: 0.2.0.dev0`，并写明 "supported constructs, file composition, and expression requirements differ from the Apache Ossie core specification"
-
-> 语义视图只在 lakehouse 里建，定义文件存 OneLake，视图的 YAML 是事实来源、生成的模型只读。它说明微软在语义模型这一层接的是 Ossie，但接的是旧草案的子集——Ossie 规范已写明没有 0.2.0 正式版、声明 `0.2.0.dev0` 的文档都要改成 `0.3.0.dev0`，版本碎片见 [[apache-ossie]]。本体一侧的 Fabric IQ 怎么从 Power BI 语义模型生成本体见 [[fabric-iq]]。
-
-### Claim: OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样
-- **ID**：semantic-layer-c06
-- **来源**：[[2026-12-14-LLM能把本体建到哪一步]]、[[Ontology系列04：语义模型、本体、映射和图]]
-- **首次出现**：2026-12-14
-- **最近更新**：2026-12-16
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：实验论文（定义与结果）+ 判断（切法对照）
-
-> OntologyBench 的 S 层把原始数据湖需要的解析规则、非等值连接、编码含义、条件映射放在 Ossie 的 `custom_extensions` 下（该论文引用的是 `0.2.0.dev0` 草案）；"自建本体无显著收益且会负迁移、核验本体人人受益"的结论见 [[ontology-learning]]。Fabric IQ 概览说三个能力层"通过两个核心 item 交付"：本体（预览）和语义模型——OneLake 是数据底座，Power BI 语义模型承载分析和度量，本体提供实体、属性、关系、规则和源绑定。读到"三层"时先问是哪一家的切法。
+- [[a2a-protocol-c01]] A2A 补的是语义层，协议层与治理层复用微服务——它是互操作层而非新基础设施（0.75 · active）
+- [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（0.8 · active）
+- [[apache-ossie-c02]] 三份文档各管一层，映射也要分两层——语义模型的 `source` / `expression` 已经在做"物理列 → 分析字段"，映射文档做的是下一步"分析模型里的记录或字段 → 本体里的对象、身份和角色"（`concept_mappings` / `object_mappings` / `link_mappings`）；几个来源各有内部键时还需要一个对照或实体解析步骤（0.75 · active）
+- [[apache-ossie-c05]] 转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向且往返保留 ID、SQL 和原生元数据；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）、没有 `rdfs:domain` 的属性也会被丢；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数（0.75 · active）
+- [[enterprise-ontology-c04]] Palantir Ontology 是操作语义层而非数据库（0.8 · active）
+- [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（0.7 · active）
+- [[enterprise-ontology-c15]] 本体和第三范式的差别在"意思写在哪里"——本体在意思上更严（类有定义和层级，关系有名字、定义、方向和约束），真正松开的是和物理存储的绑定；本体是一层按业务含义组织、与存储解耦、映射回底层数据、让下游共用一套理解的语义层（0.7 · active）
+- [[enterprise-ontology-c20]] 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标（0.75 · active）
+- [[enterprise-ontology-c25]] OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是"关系"与"连接"，定义放在哪和谁来执行也是两件事（0.75 · active）
+- [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（0.7 · active）
+- [[enterprise-ontology-c27]] 映射是本体和数据之间独立的一层，而且要分两步——语义模型的 `source` / `expression` 做"物理列 → 分析字段"，映射才做"分析模型里的记录或字段 → 本体里的对象、身份和角色"；开放标准是 R2RML / RML（Ossie 另有映射文档），开源实现如 Ontop 把 SPARQL 改写成 SQL、RMLMapper，Fabric IQ 里对应数据绑定（backing table、列映射、junction table）；几个来源各有内部键时还要一步对照或实体解析（0.7 · active）
+- [[fabric-iq-c08]] 从语义模型一键生成本体的边界——表变实体类型、列变属性、已定义的关系变关系类型、DAX 度量变本体指标（公式仍由源模型维护）；生成后要手动复核实体键（尤其多键场景）、给关系类型绑定数据、重命名、整体复查，时序属性不自动建；"下单客户还是付款客户"这类角色歧义生成器不知道，要人确认；语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体（0.8 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

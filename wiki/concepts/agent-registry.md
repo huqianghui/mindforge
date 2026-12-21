@@ -29,35 +29,15 @@ related:
 
 ## Claims
 
-### Claim: agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署
-- **ID**：agent-registry-c01
-- **来源**：[[agentregistry的定位与部署实践]]
-- **首次出现**：2026-11-25
-- **最近更新**：2026-11-29
-- **置信度**：0.7
-- **状态**：active
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[agent-registry-c01]] agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署（0.7 · active）
+- [[agent-registry-c02]] 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面（0.7 · active）
+- [[agent-registry-c03]] 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock（0.6 · active）
 
-> 六类：MCP server、agent、skill、prompt、plugin、model。部署路径不对称：v0.4.0 里只有本地运行时会自动配置 agentgateway 路由，Kubernetes 运行时只生成 kagent 资源，网关路由要自己写。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面
-- **ID**：agent-registry-c02
-- **来源**：[[agentregistry的定位与部署实践]]
-- **首次出现**：2026-11-25
-- **最近更新**：2026-11-29
-- **置信度**：0.7
-- **状态**：active
-
-> 因此它在 AKS 上的定位是网关后面的内部目录，对外的访问控制交给 agentgateway，与 [[ai-gateway]] 里"注册中心不在数据路径"的判断一致。
-
-### Claim: 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock
-- **ID**：agent-registry-c03
-- **来源**：[[agentregistry的定位与部署实践]]
-- **首次出现**：2026-11-25
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
-
-> 这是 v0.4.0 时的实测状态，kagent 1.x 的 CRD 与之不兼容；属于会随版本变化的事实，复核时以新版本为准。
+- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

@@ -40,123 +40,91 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 ## Claims
 
-### Claim: OpenForge 给出 harness 的正式学术定义——orchestration scaffold，Agent = Model + Harness + Environment 三元结构
-- **ID**：agent-harness-c01
-- **来源**：[[Foundry-Toolbox与Skills解析]]
-- **首次出现**：2026-07-30
-- **最近更新**：2026-09-12
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-29 确认——依据：[OpenForge RL（arXiv 2607.21557）HTML 全文](https://arxiv.org/html/2607.21557) 引言原文"inference harnesses: orchestration scaffolds such as Claude Code, Codex, and OpenClaw that manage multi-turn interaction, tool use, and context"，全文以"any harness in any environment"把 harness 与 environment 作为两条独立轴（三元结构为本条对其框架的归纳，非论文逐字定义）；[OpenAI Shell 工具文档](https://developers.openai.com/api/docs/guides/tools-shell)"Hosted containers don't have outbound network access by default"——container_auto 例证仍成立
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[agent-harness-c01]] OpenForge 给出 harness 的正式学术定义——orchestration scaffold，Agent = Model + Harness + Environment 三元结构（0.8 · active）
+- [[agent-harness-c02]] Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"（0.75 · active）
+- [[agent-harness-c03]] Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层（0.75 · active）
+- [[agent-harness-c04]] Harness 不单列一层——Framework 是材料、Harness 是成品，Runtime 把它当作可替换的进程托管（0.75 · active）
+- [[agent-harness-c05]] harness 按"归谁、能不能改"分三类，选 framework 还是直接选 harness 看任务形态——harness SDK 把能干活的 agent 放进应用，framework 让你用 agent 搭出应用（0.7 · active）
+- [[agent-harness-c06]] Copilot Studio 把 harness 与 runtime 打包出售——选 harness 即选 runtime，依赖管理被扩展点取代（0.8 · active）
+- [[agent-harness-c07]] 编排接入别家 agent 的镜像两式——dsh "loop 内挂 sub-agent" vs OpenHands "loop 外包住执行体"（0.7 · stale）
+- [[agent-harness-c08]] harness 的职责边界——单轨执行器不含搜索编排：并行候选、分支比较、预算分配在 harness 之外（0.6 · active）
+- [[agent-harness-c09]] Claude Code 的设计潜台词是"强模型、弱规则"——loop 不做决策、Memory / Rules / Skills 都只是递到模型面前的建议，hooks 是唯一绕过模型的确定性控制点，permission 留给高风险动作的人工确认（0.75 · active）
+- [[agent-harness-c10]] 经 ACP 接入宿主的外部 Agent 带着自己的模型、工具、权限和账号进来——宿主提供上下文、对话界面和改动审查，但管不住 Agent 自己的审批设置：本身不做工具确认的 Agent，宿主怎么设都直接执行（0.75 · active）
 
-> OpenForge 论文（arXiv:2607.21557）把 harness 正式定义为 orchestration scaffold——组织 prompt、管理工具调用、维护交互状态的编排脚手架，并把 Agent 拆成 Model + Harness + Environment 三元：Model 决策、Harness 编排、Environment 提供可执行世界（文件系统、shell、网络）。相比"模型之外的一切"（LangChain）与"信息管道代码"（Meta-Harness），三元结构额外切出 Environment 一层——同一 harness 挂不同 environment（有网/断网容器、真实/沙箱文件系统）行为语义不同，这层区分在托管平台选型时是实打实的约束（如 Responses API shell tool 的 `container_auto` 默认断网）。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"
-- **ID**：agent-harness-c02
-- **来源**：[[2026-08-10-周一]]
-- **首次出现**：2026-08-10
-- **最近更新**：2026-08-10
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> Agent framework（LangGraph/CrewAI/AutoGen）提供 loop 原语、状态管理、工具注册等零件，但行为语义的关键决策（system prompt、终止条件、context 压缩）留给开发者——你用 framework 的产出物才是 harness；Claude Code / GitHub Copilot 是决策已做完的**成品 harness**。判别测试：**开箱能否直接完成任务**——Claude Code 装上就能改代码（harness），LangGraph 装上什么都不发生（framework）。三层链条：Framework —(你开发)→ Harness —(部署于)→ Runtime。中间形态是"harness 提取物"：Claude Agent SDK / OpenAI Agents SDK 是把成品 harness 的 loop/compaction/permission 抽成库，framework 形态但内含近完整 harness。两词来自不同部落：harness 流行于 coding agent/评测圈（价值主张"帮模型接触世界"），framework 流行于应用开发圈（价值主张"帮开发者抽象模型"）——方向相反，"Agent = Model, Not Framework" 正是对重 framework 封装路线的立场表态。OpenForge 三元结构里没有 framework 的位置，因为运行期它已消融在 harness 里。
-
-### Claim: Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层
-- **ID**：agent-harness-c03
-- **来源**：[[2026-08-10-周一]]
-- **首次出现**：2026-08-10
-- **最近更新**：2026-08-10
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳
-
-> Agentic harness 是包在模型外、决定 Agent"怎么思考和行动"的软件层（loop、system prompt、工具调度、context 管理、permission），优化目标是任务成功率与级联失败率，词源来自 test harness；Agent Runtime 是承载 Agent 进程运行的基础设施层（沙箱生命周期、session 持久化、扩缩容、身份如 Entra Agent ID、多租户隔离），优化目标是 SLA/安全边界/成本，词源来自 language runtime。两个边界测试：① **换模型测试**——换模型需重调的属于 harness，完全不动的属于 runtime；② **谁在焦虑测试**——为"提前收工/上下文爆"焦虑的是 harness 工程师，为"生产安全/崩溃恢复/凭证下发"焦虑的是 runtime 工程师。runtime 不在 Prompt < Context < Harness 同心圆内，而是承载整组同心圆的正交层。补充公式：智能来自 model，可靠性来自 harness，**可运维性来自 runtime**。两者在 agent loop 处有真实重叠：托管 runtime（Foundry Agent Service 等）自带默认 loop，等于把最薄一层 harness 也托管了。
-
-### Claim: Harness 不单列一层——Framework 是材料、Harness 是成品，Runtime 把它当作可替换的进程托管
-- **ID**：agent-harness-c04
-- **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[Agent基础设施系列04：Framework层与三层串联]]
-- **首次出现**：2026-11-02
-- **最近更新**：2026-11-04
-- **置信度**：0.75
-- **状态**：active
-
-> 用 LangGraph 写完 loop、规划、工具调用、审批就得到一个 harness；Claude Code、Codex 是别人搭好的 harness。最好的佐证来自 Runtime 一侧：kagent 的 Agent 资源有 Harness 字段，可选自带 Go / Python ADK、Claude Code、Codex 或自定义镜像；Agent Substrate 声明"适配任何 framework 或 harness"。Harness Engineering 是贯穿 Framework 与 Runtime 的工程方法，不是一个部署层次。与 [[harness-engineering]] 已有的"framework 是 dev-time 工具包、harness 是 run-time 实体""Harness 面向 model、Runtime 面向 infra"两条 Claim 一致，这里补的是 Runtime 视角的证据。
-
-### Claim: harness 按"归谁、能不能改"分三类，选 framework 还是直接选 harness 看任务形态——harness SDK 把能干活的 agent 放进应用，framework 让你用 agent 搭出应用
-- **ID**：agent-harness-c05
-- **来源**：[[Agent基础设施系列04：Framework层与三层串联]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]
-- **首次出现**：2026-11-02
-- **最近更新**：2026-11-04
-- **置信度**：0.7
-- **状态**：active
-
-> 三类：代码框架自己搭（MAF / LangGraph / ADK / OpenAI Agents SDK / Dapr Agents，产物是镜像、质量归你）；现成 harness 拿来即用（Claude Code / Codex / GitHub Copilot / OpenHands / Goose 等，本身执行 shell 与代码，适合整个放进沙箱）；平台托管 harness 不能改（Foundry Prompt Agent、Copilot Studio 大部分 harness；Foundry Prompt Agent 现可在默认 harness 与 Microsoft Copilot harness 之间选，但两者都由平台托管）。直接选 harness 适合开放式多步工作、单 agent 能独立做完、团队无力调 loop 与上下文；用 framework 适合流程要确定可审计、多 agent 有明确交接与 human-in-the-loop、对延迟与单次成本敏感、要标准化端点便于迁移 runtime。最实用的是组合：framework 搭外层确定性流程，需要"自己想办法干完"的一步交给 harness。harness 的三种用法：交互式、嵌入应用（Copilot SDK 经 JSON-RPC 驱动 CLI server 模式、Claude Agent SDK）、整个当沙箱里的工作负载（kagent AgentHarness、Substrate actor）。经验：模型已定先看第一方 harness；要多模型、开源、可改转向 OpenCode / OpenHands，接受能力损耗。微软把 Copilot harness 做成跨产品复用的底座（进入 Foundry），是"harness 产品化"的实例。
-
-### Claim: Copilot Studio 把 harness 与 runtime 打包出售——选 harness 即选 runtime，依赖管理被扩展点取代
-- **ID**：agent-harness-c06
-- **来源**：[[2026-08-10-周一]]
-- **首次出现**：2026-08-10
-- **最近更新**：2026-11-07
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 修订——依据：Microsoft Learn Harnesses in Copilot Studio https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview ；GA 公告 https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context
-
-> **现行结论（2026-11-24 修订）**：官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，经典编排与生成式编排已归入 standard；概览页另一处写作 GitHub Copilot harness，官方口径尚未统一（依据 [Harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)）。下面原记录里的三 harness 名单（Copilot Chat / Standard / GitHub Copilot）已过时，"Copilot Chat harness 对应无代码执行"等细节应对照最新文档
->
-> 2026-11-07 的修订说明：三 harness 名单仍属实（Copilot Chat / Standard / GitHub Copilot，后者 2026-08-03 GA），但官方文档现称"四种 harness"（另有 Customer Conversation harness）；正文应补第四种
->
-> 以下为原记录：
-> 微软官方文档（Choose a harness）直接定义 "The harness **is a runtime**"——Copilot Studio 作为全托管 SaaS 把两层打包：创建 agent 时选定 harness 即确定 runtime，无第二决策点，且**创建后不可跨 harness 迁移**。三 harness（GA 名单，2026-08-03）对应的 runtime 实体：Copilot Chat harness=M365 Copilot Chat 同款运行时（无代码执行）；Standard harness=经典 topic/flow 引擎（无代码执行）；GitHub Copilot harness=GitHub Copilot SDK/CLI 运行时（与 Copilot coding agent、Cowork 同源），跑在 Copilot Studio 治理的 secure sandbox，内置 planning/shell/文件操作/URL 抓取/MCP，原生创建编辑 Office/PDF 文件，Copilot Credits 按 usage 计费（含 runtime 用量）。关键推论：托管 runtime 下**你不装依赖**——扩展能力的方式不是 pip/npm 而是 harness 扩展点（MCP、connector、skill）。对照证据：同一 GitHub Copilot 引擎在 GitHub Actions 形态（coding agent）反而允许 `copilot-setup-steps.yml` 自定义环境——同一 harness 挂不同 runtime，环境控制权完全不同，是 OpenForge 三元结构中 Environment 层的活例子。确认托管 sandbox 细节（OS/预装解释器/出站网络）最快路径是建测试 agent 让它自述环境（实测探针），文档往往滞后。
-
-### Claim: 编排接入别家 agent 的镜像两式——dsh "loop 内挂 sub-agent" vs OpenHands "loop 外包住执行体"
-- **ID**：agent-harness-c07
-- **来源**：[[Agent-Harness五平台对比]]
-- **首次出现**：2026-08-31
-- **最近更新**：2026-09-04
-- **置信度**：0.7
-- **状态**：stale
-- **证据类型**：产品与服务
-- **复核**：2026-11-07 待定——依据：dsh 与 OpenHands ACP 能力为产品细节，本轮未查
-
-> 把别家 harness 纳入自己编排的两条对称路线：**dsh 在 loop 内挂**——sub-agent seam 有五个 provider（in-process spawn、fork、ACP、Codex、Claude Code），把整个外部 harness 挂为 sub-agent 是配置项而非改代码，dsh 的定位因此更像"编排层/胶水"而非直接竞品；**OpenHands 在 loop 外包**——经 ACP 把 Claude Code/Codex/Gemini CLI 接为后端 agent，用自己的编排、持久化、自动化外壳包住别家 harness（订阅额度 session 启动时注入，云端跑完为止）。选平台的核心判据由此明确：不是功能清单，而是"你要对 harness 拥有多大控制权、控制发生在哪一层"——loop 内（能力件级）还是 loop 外（架构层级）。
-
-### Claim: harness 的职责边界——单轨执行器不含搜索编排：并行候选、分支比较、预算分配在 harness 之外
-- **ID**：agent-harness-c08
-- **来源**：[[2026-09-22-Dream-RSI]]
-- **首次出现**：2026-09-22
-- **最近更新**：2026-09-25
-- **置信度**：0.6
-- **状态**：active
-
-> Claude Code/OpenCode 这代 harness 提供 loop、session、context 压缩、记忆、权限、沙箱——是**单轨执行器**；探索决策（试哪个方案、开几个分支、给每支多少预算）隐式混在 LLM 的逐步决定里，plan mode 是权限门不是搜索。Dream-RSI 把探索编排做成 harness 之外的显式一层（可编程 exploration policy）——"控制权在哪一层"判据的新数据点：搜索/编排是尚未被现有 harness 吸收的职责，当前只能靠外层脚本（fan-out + pick-the-winner）承担。（论文初读，置信度留低）
-
-### Claim: Claude Code 的设计潜台词是"强模型、弱规则"——loop 不做决策、Memory / Rules / Skills 都只是递到模型面前的建议，hooks 是唯一绕过模型的确定性控制点，permission 留给高风险动作的人工确认
-- **ID**：agent-harness-c09
-- **来源**：[[Claude-Code系列01：核心概念与设计哲学]]、[[Claude-Code系列05：六层记忆体系]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-11-16
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：理论（长效）
-
-> Claude Code 刻意选"弱结构 + 强模型"：规则和结构只是提示增强而不是强制约束。后果逐项看——Memory 不是数据库、Rules 是模型决定是否采纳的"弱条件触发"、Skills 的触发时机由模型判断、loop 本身不判断该不该调工具或是否完成；只有 hooks 由代码直接执行，是整个系统里唯一能强制的机制；permission 是"模型做决策、高风险由人批"的平衡点。追求"强结构 + 可控行为"的用户会和这个选择持续冲突，很多"像 bug"的行为（规则没被遵守、skill 没触发）都出在这里。对 harness 设计的含义：要确定性的地方用代码（hook、外部门禁），不要指望在提示层写更多规则。Memory 的 framing 证据见 [[claude-code-memory-system]]。
-
-### Claim: 经 ACP 接入宿主的外部 Agent 带着自己的模型、工具、权限和账号进来——宿主提供上下文、对话界面和改动审查，但管不住 Agent 自己的审批设置：本身不做工具确认的 Agent，宿主怎么设都直接执行
-- **ID**：agent-harness-c10
-- **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
-- **首次出现**：2026-12-11
-- **最近更新**：2026-12-13
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：实测经验
-- **复核**：2026-12-13 核对一致——依据：Huabu 手册 External Agents（"An agent harness is the environment that runs your agent and provides its model access, tools, and permissions … Huabu supplies the Space context, conversation interface, and change review"；自动识别十种 ACP Agent，含 GitHub Copilot、Claude Agent、Gemini、Codex；"Claude and Codex require their ACP adapters, not only the native CLI"；"An agent with no confirmation of its own runs its tools without asking either way"）https://microsoft.github.io/Huabu/docs/ai/external-agents ；其余为作者 2026-12-11 本机实测
-
-> 实测：Copilot CLI 在 Huabu 默认的 Manual 权限下每次调用都要人批准，一次搭画布批了 18 次；Codex 经 `@agentclientprotocol/codex-acp` 接入后，读的是本机同一个 Codex 目录——同一账号、配置、全局规则和 Skill，配置里的"不审批、完全访问"照样继承，全程没弹批准，Huabu 的 Manual 权限对它不起作用。所以要把它的工作目录指向重要仓库，先给这个 Profile 单独收紧权限。会话写进了 Codex 同一个会话库，但桌面端 Recents 不显示（会话发起方字段不同），没法跨端接着聊；文件层是通的。这是"把别家 harness 纳入自己编排"的又一形态：宿主只包一层界面，harness 的边界原样带进来。
+- [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（0.8 · active）
+- [[agent-framework-c04]] 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness（0.65 · active）
+- [[agent-infra-three-layers-c02]] 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管（0.7 · active）
+- [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（0.7 · active）
+- [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（0.6 · active）
+- [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（0.6 · active）
+- [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.75 · active）
+- [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（0.75 · active）
+- [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（0.7 · active）
+- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（0.75 · active）
+- [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.75 · active）
+- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（0.6 · active）
+- [[agent-zero-c03]] Agent Zero 的核心问题是 Harness 太弱——自由 ≠ 稳定（0.8 · active）
+- [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
+- [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.85 · active）
+- [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（0.85 · active）
+- [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（0.5 · active）
+- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.8 · active）
+- [[copilot-studio-c06]] 浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制（0.8 · active）
+- [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）（0.8 · active）
+- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（0.7 · active）
+- [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）（0.8 · active）
+- [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（0.65 · active）
+- [[cybernetics-agent-design-c08]] Cybernetics 与 Kubernetes 同出"舵手"，Harness 出自"马具"——前者讲调节一个可观测的系统，后者讲利用一股不完全可控的力量；所以 harness 是柔性控制，要多层防线叠加（0.7 · active）
+- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（0.7 · active）
+- [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.8 · active）
+- [[foundry-agent-service-c03]] 2026 年 Foundry 的路线是"先把运行时做完、编排下沉到代码、再开放托管 harness"——Copilot harness 进入 Foundry 后多了"Microsoft 跑 loop、你只声明"的第三种做法（0.7 · active）
+- [[foundry-agent-service-c05]] Foundry 的 skill 是文本而不是可执行代码，能不能用 skill、怎么装进上下文取决于 harness 归谁——换上 Copilot harness 的 Prompt Agent 才能直接挂 skill（0.7 · active）
+- [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（0.75 · active）
+- [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（0.85 · active）
+- [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（0.75 · active）
+- [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.65 · active）
+- [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（0.7 · active）
+- [[github-copilot-c03]] 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品（0.7 · active）
+- [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（0.85 · active）
+- [[harness-engineering-c02]] 三家公司独立演化出同一套 Harness 设计范式（0.85 · active）
+- [[harness-engineering-c04]] 级联失败是 Harness Engineering 出现的核心驱动力（0.85 · active）
+- [[harness-engineering-c05]] OpenAI 的 Harness Engineering 五大支柱（0.8 · active）
+- [[harness-engineering-c06]] Agent 的智能来自 model，可靠性来自 harness（0.85 · active）
+- [[harness-engineering-c08]] Meta-Harness 论文给出了更精确的 Harness 定义——聚焦信息管道（0.8 · active）
+- [[harness-engineering-c09]] Harness 优化可被自动化为搜索问题（0.8 · active）
+- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.85 · active）
+- [[harness-engineering-c12]] 多模型 harness 必须自建三层评测体系——离线 benchmark → PR 门禁 → 生产 A/B（0.9 · active）
+- [[harness-engineering-c14]] InkOS 在 AI 小说创作领域独立发现了 Harness Engineering 的核心范式——跨领域验证（0.8 · active）
+- [[harness-engineering-c15]] AI Agent 创作存在三种范式——纯多 Agent / Agent+微调 / Harness 驱动（0.7 · active）
+- [[harness-engineering-c17]] 选 harness 就是选行为语义——Copilot Studio 三 harness 并存；扩展机制"离模型越近越可移植"（0.75 · active）
+- [[harness-engineering-c18]] 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端（0.9 · active）
+- [[harness-engineering-c19]] Agentic Engineering 是学科，Harness Engineering 是其中"怎么控制 agent"的技术方法；harness 不是 agent、prompt 或 workflow，而是持续回答五个问题的系统（0.65 · active）
+- [[harness-portability-spectrum-c02]] skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证（0.9 · active）
+- [[harness-portability-spectrum-c06]] harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime（0.7 · active）
+- [[harness-portability-spectrum-c08]] harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机（0.8 · active）
+- [[loop-engineering-c04]] Loop Engineering 横切了 Harness 的边界——一半是旧（内循环），一半是新（外循环）（0.8 · active）
+- [[meta-harness-c01]] Meta-Harness 给出了比业界主流更精确的 Harness 定义（0.8 · active）
+- [[meta-harness-c02]] 实际存在两层 Harness——Platform Harness 和 User Harness（0.8 · active）
+- [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（0.8 · active）
+- [[meta-harness-c05]] Meta-Harness 落地存在三种路径（0.8 · active）
+- [[meta-harness-c06]] 全量评测体制溶解"哪些改动敏感"的判断题——门禁从守护 harness 变为驱动 harness（0.8 · active）
+- [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（0.7 · active）
+- [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（0.7 · active）
+- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.75 · active）
+- [[model-harness-codesign-c01]] Agent = Model + Harness——模型是引擎，harness 是整辆车（0.9 · active）
+- [[model-harness-codesign-c02]] 多模型适配成本是 per-model prompt × tool × 会话管理的笛卡尔积——"The harness is the product"（0.9 · active）
+- [[model-harness-codesign-c04]] ChatGPT Work 发布印证第一方 harness 泛化路线——Codex 从开发者工具变成通用工作 harness（0.85 · active）
+- [[model-harness-codesign-c11]] Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层（0.8 · active）
+- [[model-harness-codesign-c13]] 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截（0.7 · active）
+- [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.4 · active）
+- [[online-learning-c01]] 在线学习是双回路混合系统，不能归为 Harness（0.85 · active）
+- [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（0.9 · active）
+- [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（0.85 · active）
+- [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（0.75 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

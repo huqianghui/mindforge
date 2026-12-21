@@ -82,35 +82,15 @@ related_methods: []
 
 ## Claims
 
-### Claim: agent 住进沙箱后，同一个修 bug 任务端到端约 35 秒，本地 agent 驱动沙箱要 2~4 分钟——差距主要来自每一步的 aca 往返，不是模型
-- **ID**：agent-in-sandbox-remote-control-c01
-- **来源**：[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]、[[Agent基础设施系列12：本地coding-agent调用ACA沙箱]]
-- **首次出现**：2026-11-27
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[agent-in-sandbox-remote-control-c01]] agent 住进沙箱后，同一个修 bug 任务端到端约 35 秒，本地 agent 驱动沙箱要 2~4 分钟——差距主要来自每一步的 aca 往返，不是模型（0.6 · active）
+- [[agent-in-sandbox-remote-control-c02]] 两种遥控器的凭据位置不同——脚本模式可以做到沙箱里只有假 token；Agents window 模式下沙箱磁盘上存着隧道登录的 GitHub token（0.6 · active）
+- [[agent-in-sandbox-remote-control-c03]] 交互模式下沙箱不能挂起——要关自动挂起，长期按运行状态计费；脚本模式用完即挂起（0.6 · active）
 
-> up 4.2 秒、push 2.8 秒、run 17.2 秒（4 轮、0.026 美元）、pull 4.2 秒、down 6.5 秒；本地 Copilot CLI 131 秒、Claude Code 229 秒（模型调用只占 51 秒）、VS Code Copilot 4 分 35 秒（含 15 次审批）。四次模型不完全一样，只能看量级。
+**也关于本页的 Claim**（主页面在别处）
 
-### Claim: 两种遥控器的凭据位置不同——脚本模式可以做到沙箱里只有假 token；Agents window 模式下沙箱磁盘上存着隧道登录的 GitHub token
-- **ID**：agent-in-sandbox-remote-control-c02
-- **来源**：[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]、[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
-- **首次出现**：2026-11-28
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
-
-> 交互模式下 `copilot-runtime` 进程环境里没有 token 类变量，客户端日志里有一次针对 GitHub API 的认证记录；模型调用的授权具体怎么传进沙箱没有核实到底。能确定的只是 `~/.vscode-cli/` 下存着 token，沙箱里的代码有可能读到。
-
-### Claim: 交互模式下沙箱不能挂起——要关自动挂起，长期按运行状态计费；脚本模式用完即挂起
-- **ID**：agent-in-sandbox-remote-control-c03
-- **来源**：[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]、[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]
-- **首次出现**：2026-11-28
-- **最近更新**：2026-11-29
-- **置信度**：0.6
-- **状态**：active
-
-> 隧道是出站连接，连着用时沙箱也可能被判空闲挂起，所以要 `--auto-suspend disable`；一台沙箱一个常驻 agent host，大批量并发任务不划算。
+- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（0.7 · active）
+<!-- CLAIMS:END -->
 
 ## 实践记录
 

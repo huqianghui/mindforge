@@ -14,6 +14,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import claims as claimstore  # noqa: E402
+
 # --- Constants ---
 
 WIKI_ROOT = Path(__file__).resolve().parent.parent
@@ -187,12 +190,53 @@ def extract_frontmatter_relations(fm: dict) -> list[str]:
     return targets
 
 
+def claim_record(c: dict) -> dict:
+    """Claim 文件 → 图谱里的 claim 字典（字段与旧版逐页解析保持一致，另加 about / relations）。"""
+    src = claimstore.RE_WIKILINK.findall(c["fields"].get("来源", ""))
+    def date(field):
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", c["fields"].get(field, ""))
+        return m.group(1) if m else ""
+    return {
+        "id": c["id"],
+        "statement": c["statement"],
+        "about": c["about"],
+        "source": src[0].strip() if src else "",
+        "first_seen": date("首次出现"),
+        "last_updated": date("最近更新"),
+        "confidence": claimstore.confidence_value(c),
+        "status": claimstore.status_value(c) or "active",
+        "evidence": c["evidence"],
+        "evidence_type": c["fields"].get("证据类型", ""),
+        "review": c["fields"].get("复核", ""),
+        "relations": [
+            {"type": claimstore.RELATION_TYPES[r["type"]], "label": r["type"],
+             "target": r["target"], "description": r["description"]}
+            for r in c["relations"]
+        ],
+    }
+
+
+CLAIMS_BY_PAGE: dict[str, list[dict]] = {}
+RELATED_CLAIMS: dict[str, list[str]] = {}
+
+
+def load_claim_index() -> list[dict]:
+    recs = [claim_record(c) for c in claimstore.load_claims()]
+    for r in recs:
+        for k, slug in enumerate(r["about"]):
+            if k == 0:
+                CLAIMS_BY_PAGE.setdefault(slug, []).append(r)
+            else:
+                RELATED_CLAIMS.setdefault(slug, []).append(r["id"])
+    return recs
+
+
 def parse_page(filepath: Path, page_type: str) -> dict:
     content = filepath.read_text(encoding="utf-8")
     fm = parse_frontmatter(content)
     page_id = filepath.stem
 
-    claims = extract_claims(content)
+    claims = CLAIMS_BY_PAGE.get(page_id, [])
     confidences = [c["confidence"] for c in claims if c["confidence"] > 0]
 
     node = {
@@ -207,6 +251,7 @@ def parse_page(filepath: Path, page_type: str) -> dict:
         "claims_count": len(claims),
         "avg_confidence": round(sum(confidences) / len(confidences), 2) if confidences else 0.0,
         "claims": claims,
+        "related_claims": RELATED_CLAIMS.get(page_id, []),
     }
 
     # Extract relations from body
@@ -344,6 +389,12 @@ def update_readme_stats(nodes: list[dict], stats: dict) -> None:
 def main():
     all_nodes = []
     all_links = []
+    claim_recs = load_claim_index()
+    claim_links = [
+        {"source": r["id"], "target": rel["target"], "relation_type": rel["type"],
+         "label": rel["label"], "description": rel["description"]}
+        for r in claim_recs for rel in r["relations"]
+    ]
 
     # Parse pages
     for dirpath, page_type in [
@@ -402,10 +453,13 @@ def main():
             "links": len(valid_links),
             "orphan_links_removed": orphan_links,
             "claims": sum(n["claims_count"] for n in all_nodes),
+            "claims_multi_about": sum(1 for r in claim_recs if len(r["about"]) > 1),
+            "claim_links": len(claim_links),
             "categories": len(categories),
         },
         "nodes": all_nodes,
         "links": valid_links,
+        "claim_links": claim_links,
         "categories": categories,
     }
 

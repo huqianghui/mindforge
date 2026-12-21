@@ -25,65 +25,13 @@ AutoResearch（Karpathy 提出）不是"AI 做研究"，而是在受控搜索空
 
 ## Claims
 
-### Claim: AutoResearch 是受控搜索空间中的自动化爬坡
-- **ID**：autoresearch-c01
-- **来源**：[[AutoResearch概念澄清]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> 不是"AI 做研究"，而是自动化 hill-climbing，更接近 AutoML 和进化搜索。
-
-### Claim: Ralph Loop 与 AutoResearch 的核心区别是选择机制
-- **ID**：autoresearch-c02
-- **来源**：[[AutoResearch概念澄清]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.8
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> Ralph Loop 只有 done/not-done（fixed-point iteration），AutoResearch 有 score comparison + history of best + rollback（evolutionary search）。
-
-### Claim: AutoResearch vs AutoML 的区别在搜索空间动态性
-- **ID**：autoresearch-c03
-- **来源**：[[AutoResearch概念澄清]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> AutoML 搜索静态人定义参数空间，AutoResearch 允许 agent 通过修改训练代码创建全新搜索维度。
-
-### Claim: 五约束设计模式是最可复用的模式
-- **ID**：autoresearch-c04
-- **来源**：[[AutoResearch概念澄清]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.7
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> 单一可变面、固定评估、强制预算、diff 迭代、自动回滚——满足全部五条即可在任意领域进行安全的 autonomous agent 实验。
-
-### Claim: AutoResearch 结构映射到 Agent Runtime
-- **ID**：autoresearch-c05
-- **来源**：[[AutoResearch概念澄清]]
-- **首次出现**：2026-04-13
-- **最近更新**：2026-04-13
-- **置信度**：0.6
-- **状态**：active
-- **证据类型**：理论（长效）
-- **复核**：2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）
-
-> program.md = Skill, train.py = Tool/MCP, prepare.py = Harness, metric = Eval/Feedback, git = Memory, loop = Agent Runtime Loop。
+<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
+- [[autoresearch-c01]] AutoResearch 是受控搜索空间中的自动化爬坡（0.8 · active）
+- [[autoresearch-c02]] Ralph Loop 与 AutoResearch 的核心区别是选择机制（0.8 · active）
+- [[autoresearch-c03]] AutoResearch vs AutoML 的区别在搜索空间动态性（0.7 · active）
+- [[autoresearch-c04]] 五约束设计模式是最可复用的模式（0.7 · active）
+- [[autoresearch-c05]] AutoResearch 结构映射到 Agent Runtime（0.6 · active）
+<!-- CLAIMS:END -->
 
 ## 冲突与演进
 

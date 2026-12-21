@@ -1,0 +1,18 @@
+---
+title: "知识库 agent 要关掉 Allow ungrounded 与 Web Search，并把拒答句写进 Fallback topic——检索为空时不走生成，指令里的拒答句不会出现"
+id: copilot-studio-c08
+tags:
+  - wiki
+  - claim
+---
+
+### Claim: 知识库 agent 要关掉 Allow ungrounded 与 Web Search，并把拒答句写进 Fallback topic——检索为空时不走生成，指令里的拒答句不会出现
+- **ID**：copilot-studio-c08
+- **关于**：[[copilot-studio]]
+- **来源**：[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
+- **首次出现**：2026-10-29
+- **最近更新**：2026-10-29
+- **置信度**：0.7
+- **状态**：active
+
+> Standard harness 两条路：检索命中 → 生成式回答（指令在这里生效，`[n]` + "来源"段落）；检索为空 → 直接进 Fallback topic，用户看到默认的 "I'm sorry, I'm not sure how to help with that…"（连续 3 次还转"人工"），制作者在测试面板另见 "No information was found that could help answer this."。改法是 Fallback 只留一个 SendActivity 回固定句。默认值不可信：门户里 Web 开关新建显示 Off，另一环境新建的 agent 实测 `webBrowsing` 与 `useModelKnowledge` 都是 true，建完要到 Dataverse 核对。仍开着的问题：目录类问题只检索到目录片段（某系列 18 篇列出 6 篇）；中文问题偶尔用英文答；回答里曾混入 `cite…turn…search…` 内部标记（指令加一句后消失）。单 agent 实测。
