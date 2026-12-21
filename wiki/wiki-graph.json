@@ -7,7 +7,7 @@
     "claims": 1361,
     "claims_multi_about": 353,
     "claim_links": 37,
-    "links_with_evidence": 273,
+    "links_with_evidence": 274,
     "categories": 16
   },
   "nodes": [
@@ -28208,6 +28208,11 @@
               "source": "data-flywheel",
               "relation_type": "uses",
               "target": "prompt-optimization-maturity-ladder"
+            },
+            {
+              "source": "rlvr",
+              "relation_type": "constrains",
+              "target": "prompt-optimization-maturity-ladder"
             }
           ],
           "relations": []
@@ -36047,7 +36052,10 @@
       "source": "rlvr",
       "target": "prompt-optimization-maturity-ladder",
       "relation_type": "constrains",
-      "description": "有没有可验证的奖励，决定提示词优化能不能从 L1（LLM 评委主观分）升到 L2（客观分、算法闭合回路）"
+      "description": "有没有可验证的奖励，决定提示词优化能不能从 L1（LLM 评委主观分）升到 L2（客观分、算法闭合回路）",
+      "evidence": [
+        "prompt-optimization-maturity-ladder-c05"
+      ]
     },
     {
       "source": "rtk-token-compression",
