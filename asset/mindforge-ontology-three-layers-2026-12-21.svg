@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b2a28"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8578"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c4453a"/>
+    </marker>
+  </defs>
+  <style>
+    .t{fill:#2b2a28}
+    .m{fill:#6b665c}
+    .cls{fill:#ffffff;stroke:#3d5a80;stroke-width:2}
+    .prop{fill:#ffffff;stroke:#a0702a;stroke-width:2}
+    .inst{fill:#ffffff;stroke:#4a7c59;stroke-width:2}
+    .miss{fill:#fff5f3;stroke:#c4453a;stroke-width:2;stroke-dasharray:7 5}
+    .type{stroke:#8a8578;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+    .rel{stroke:#2b2a28;stroke-width:2;fill:none}
+    .card{fill:#ffffff;stroke:#d8d0bd;stroke-width:1.5}
+  </style>
+
+  <rect width="1400" height="860" fill="#fbf8f1"/>
+  <text x="40" y="48" font-size="24" font-weight="700" class="t">RDF 的三层：每一层都是上一层的实例</text>
+  <text x="40" y="76" font-size="15" class="m">虚线箭头都是 rdf:type（"是……的实例"）；右侧是每一层在 Mindforge 里落在哪里</text>
+
+  <!-- bands -->
+  <rect x="40" y="100" width="860" height="160" rx="10" fill="#efe9da"/>
+  <rect x="40" y="276" width="860" height="250" rx="10" fill="#e8eee4"/>
+  <rect x="40" y="542" width="860" height="290" rx="10" fill="#e5ebf1"/>
+  <text x="60" y="128" font-size="17" font-weight="700" class="t">元层</text>
+  <text x="60" y="150" font-size="13" class="m">W3C 定义</text>
+  <text x="60" y="304" font-size="17" font-weight="700" class="t">本体层 TBox</text>
+  <text x="60" y="326" font-size="13" class="m">我定义的类和属性</text>
+  <text x="60" y="570" font-size="17" font-weight="700" class="t">数据层 ABox</text>
+  <text x="60" y="592" font-size="13" class="m">具体的页面、关联、Claim</text>
+
+  <!-- meta layer -->
+  <rect x="250" y="170" width="190" height="56" rx="8" class="cls"/>
+  <text x="345" y="205" font-size="17" text-anchor="middle" class="t" font-family="Menlo, monospace">rdfs:Class</text>
+  <rect x="600" y="170" width="190" height="56" rx="28" class="prop"/>
+  <text x="695" y="205" font-size="17" text-anchor="middle" class="t" font-family="Menlo, monospace">rdf:Property</text>
+
+  <!-- TBox classes -->
+  <rect x="80" y="350" width="150" height="50" rx="8" class="cls"/>
+  <text x="155" y="374" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:Concept</text>
+  <text x="155" y="392" font-size="13" text-anchor="middle" class="m">概念</text>
+  <rect x="245" y="350" width="150" height="50" rx="8" class="cls"/>
+  <text x="320" y="374" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:Method</text>
+  <text x="320" y="392" font-size="13" text-anchor="middle" class="m">方法</text>
+  <rect x="410" y="350" width="150" height="50" rx="8" class="cls"/>
+  <text x="485" y="374" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:Decision</text>
+  <text x="485" y="392" font-size="13" text-anchor="middle" class="m">决策</text>
+  <rect x="575" y="350" width="150" height="50" rx="8" class="cls"/>
+  <text x="650" y="374" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:Claim</text>
+  <text x="650" y="392" font-size="13" text-anchor="middle" class="m">论断</text>
+
+  <!-- TBox properties -->
+  <rect x="190" y="448" width="210" height="50" rx="25" class="prop"/>
+  <text x="295" y="472" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:partOf …</text>
+  <text x="295" y="490" font-size="13" text-anchor="middle" class="m">九种关系类型</text>
+  <rect x="415" y="448" width="155" height="50" rx="25" class="prop"/>
+  <text x="492" y="472" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:about</text>
+  <text x="492" y="490" font-size="13" text-anchor="middle" class="m">Claim 指向概念</text>
+  <rect x="585" y="448" width="205" height="50" rx="25" class="prop"/>
+  <text x="687" y="472" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">mf:confidence …</text>
+  <text x="687" y="490" font-size="13" text-anchor="middle" class="m">置信度、来源、状态</text>
+
+  <!-- type arrows TBox -> meta -->
+  <path d="M155,350 C155,290 300,260 330,228" class="type" marker-end="url(#arrT)"/>
+  <path d="M320,350 L338,228" class="type" marker-end="url(#arrT)"/>
+  <path d="M485,350 L360,228" class="type" marker-end="url(#arrT)"/>
+  <path d="M650,350 C640,290 420,250 385,228" class="type" marker-end="url(#arrT)"/>
+  <path d="M765,448 L765,230" class="type" marker-end="url(#arrT)"/>
+  <text x="778" y="330" font-size="13" class="m">属性都是</text>
+  <text x="778" y="348" font-size="13" class="m">rdf:Property</text>
+  <text x="778" y="366" font-size="13" class="m">的实例</text>
+
+  <!-- ABox -->
+  <rect x="90" y="640" width="200" height="56" rx="8" class="inst"/>
+  <text x="190" y="665" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">wiki:graphrag</text>
+  <text x="190" y="685" font-size="13" text-anchor="middle" class="m">一个概念页</text>
+  <rect x="420" y="640" width="340" height="56" rx="8" class="inst"/>
+  <text x="590" y="665" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">wiki:rag-architecture-comparison</text>
+  <text x="590" y="685" font-size="13" text-anchor="middle" class="m">另一个概念页</text>
+  <path d="M290,668 L418,668" class="rel" marker-end="url(#arr)"/>
+  <text x="354" y="658" font-size="14" text-anchor="middle" class="t" font-family="Menlo, monospace">partOf</text>
+
+  <rect x="90" y="740" width="270" height="78" rx="8" class="inst" style="stroke:#c4453a"/>
+  <text x="225" y="764" font-size="15" text-anchor="middle" class="t" font-family="Menlo, monospace">wiki:graphrag-c01</text>
+  <text x="225" y="784" font-size="13" text-anchor="middle" class="m" font-family="Menlo, monospace">a mf:Claim</text>
+  <text x="225" y="805" font-size="13" text-anchor="middle" fill="#c4453a">一条 Claim，ID 分配后不再改</text>
+  <path d="M190,740 L190,698" class="rel" marker-end="url(#arr)"/>
+  <text x="200" y="725" font-size="14" class="t" font-family="Menlo, monospace">about</text>
+
+  <!-- type arrows ABox -> TBox -->
+  <path d="M120,640 L120,402" class="type" marker-end="url(#arrT)"/>
+  <path d="M470,640 L470,615 L175,615 L175,404" class="type" marker-end="url(#arrT)"/>
+  <text x="62" y="625" font-size="13" class="m">rdf:type</text>
+  <text x="300" y="607" font-size="13" class="m">rdf:type</text>
+
+  <!-- right column -->
+  <text x="930" y="128" font-size="17" font-weight="700" class="t">在 Mindforge 里落在哪</text>
+
+  <rect x="930" y="150" width="430" height="110" rx="10" class="card"/>
+  <text x="950" y="182" font-size="15" font-weight="700" class="t">W3C 规范，直接引用</text>
+  <text x="950" y="208" font-size="13" class="m">RDF 1.1 Concepts：rdf:type、rdf:Property</text>
+  <text x="950" y="230" font-size="13" class="m">RDF Schema 1.1：rdfs:Class、domain、range、</text>
+  <text x="950" y="249" font-size="13" class="m">label、comment、subClassOf</text>
+
+  <rect x="930" y="290" width="430" height="236" rx="10" class="card"/>
+  <text x="950" y="322" font-size="15" font-weight="700" class="t">_relations.md 和三个页面模板</text>
+  <text x="950" y="350" font-size="13" class="m">· 三类页面 → 三个 rdfs:Class</text>
+  <text x="950" y="374" font-size="13" class="m">· 九种关系 → 九个 rdf:Property</text>
+  <text x="950" y="398" font-size="13" class="m">· "典型方向" → domain / range（只是约定）</text>
+  <text x="950" y="422" font-size="13" class="m">· 中文名、含义 → rdfs:label、rdfs:comment</text>
+  <text x="950" y="446" font-size="13" class="m">· Claim 的字段格式写在模板里，</text>
+  <text x="950" y="468" font-size="13" class="m">  还没有写成一个正式的类</text>
+  <text x="950" y="502" font-size="13" fill="#3d5a80">→ 写成 Turtle 就是一份 RDFS 本体文件</text>
+
+  <rect x="930" y="556" width="430" height="276" rx="10" class="card"/>
+  <text x="950" y="588" font-size="15" font-weight="700" class="t">实例靠三种方式区分类型</text>
+  <text x="950" y="620" font-size="14" font-weight="700" fill="#4a7c59">页面：靠目录</text>
+  <text x="950" y="642" font-size="13" class="m">concepts / methods / decisions，位置即类型，</text>
+  <text x="950" y="662" font-size="13" class="m">文件名就是 IRI 的末段</text>
+  <text x="950" y="694" font-size="14" font-weight="700" fill="#4a7c59">关联：靠所在页面和行格式</text>
+  <text x="950" y="716" font-size="13" class="m">所在页是主语，反引号里是谓语，</text>
+  <text x="950" y="736" font-size="13" class="m">方括号里是宾语</text>
+  <text x="950" y="768" font-size="14" font-weight="700" fill="#c4453a">Claim：靠 ### Claim 小节 + ID 行</text>
+  <text x="950" y="790" font-size="13" fill="#c4453a">属于哪个概念靠写在哪页；原来没有身份，</text>
+  <text x="950" y="810" font-size="13" fill="#c4453a">现在标题下第一行是稳定 ID</text>
+</svg>

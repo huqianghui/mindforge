@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#78350f"/>
+    </marker>
+  </defs>
+  <style>
+    .t{fill:#292524}
+    .m{fill:#57534e}
+    .h{font-size:19px;font-weight:700;fill:#292524}
+    .n{font-size:40px;font-weight:800;fill:#ffffff;opacity:.9}
+    .b{font-size:14px;fill:#292524}
+    .k{font-size:14px;font-weight:700;fill:#78350f}
+    .q{font-size:15px;fill:#292524}
+    .qk{font-size:15px;font-weight:700;fill:#78350f}
+  </style>
+
+  <rect width="1400" height="800" fill="#fffdf8"/>
+  <text x="60" y="52" font-size="24" font-weight="700" class="t">企业知识的四级台阶</text>
+  <text x="60" y="82" font-size="15" class="m">每往上一级，结构更严、投入更大；下面三个问题的答案越靠右，越需要往上走</text>
+
+  <!-- step 1 -->
+  <rect x="60" y="470" width="300" height="190" rx="6" fill="#fef3c7"/>
+  <text x="80" y="512" class="n" style="fill:#d6b25e">1</text>
+  <text x="118" y="506" class="h">文档加检索</text>
+  <text x="80" y="540" class="k">加了什么</text>
+  <text x="80" y="562" class="b">全文检索、向量检索</text>
+  <text x="80" y="592" class="k">现状</text>
+  <text x="80" y="614" class="b">能搜到，但不知道哪句话可信；</text>
+  <text x="80" y="636" class="b">大多数企业在这一级</text>
+
+  <!-- step 2 -->
+  <rect x="380" y="380" width="300" height="280" rx="6" fill="#fde68a"/>
+  <text x="400" y="422" class="n" style="fill:#c99a2e">2</text>
+  <text x="438" y="416" class="h">轻量结构加 Claim</text>
+  <text x="400" y="450" class="k">加了什么</text>
+  <text x="400" y="472" class="b">页面分类型、关系有类型；</text>
+  <text x="400" y="494" class="b">每条论断带证据、置信度、</text>
+  <text x="400" y="516" class="b">生命周期和稳定 ID</text>
+  <text x="400" y="546" class="k">适合</text>
+  <text x="400" y="568" class="b">方案经验、最佳实践、</text>
+  <text x="400" y="590" class="b">技术判断这类知识型内容</text>
+  <!-- flag -->
+  <path d="M560,380 L560,316" stroke="#292524" stroke-width="2"/>
+  <path d="M560,316 L624,316 L612,332 L624,348 L560,348 z" fill="#292524"/>
+  <text x="490" y="306" font-size="14" font-weight="700" class="t">Mindforge 现在在这里</text>
+
+  <!-- step 3 -->
+  <rect x="700" y="290" width="300" height="370" rx="6" fill="#fbbf24"/>
+  <text x="720" y="332" class="n" style="fill:#b7791f">3</text>
+  <text x="758" y="326" class="h">约束与归属</text>
+  <text x="720" y="360" class="k">加了什么</text>
+  <text x="720" y="382" class="b">关系两端有规定、层级不成环、</text>
+  <text x="720" y="404" class="b">同义词合并成一个术语、</text>
+  <text x="720" y="426" class="b">每个口径有负责人</text>
+  <text x="720" y="456" class="k">怎么执行</text>
+  <text x="720" y="478" class="b">机器校验报违规，</text>
+  <text x="720" y="500" class="b">冲突交负责人裁决</text>
+  <text x="720" y="530" class="k">什么时候需要</text>
+  <text x="720" y="552" class="b">只要是多人共同写，</text>
+  <text x="720" y="574" class="b">就要走到这一级</text>
+
+  <!-- step 4 -->
+  <rect x="1020" y="200" width="320" height="460" rx="6" fill="#f59e0b"/>
+  <text x="1040" y="242" class="n" style="fill:#a16207">4</text>
+  <text x="1078" y="236" class="h">绑定数据与动作</text>
+  <text x="1040" y="270" class="k">加了什么</text>
+  <text x="1040" y="292" class="b">本体里的对象映射到真实的表</text>
+  <text x="1040" y="314" class="b">和系统，Agent 按本体去查、</text>
+  <text x="1040" y="336" class="b">去做动作</text>
+  <text x="1040" y="366" class="k">对应的产品能力</text>
+  <text x="1040" y="388" class="b">Fabric IQ 的映射层、</text>
+  <text x="1040" y="410" class="b">Palantir 的 Action Types</text>
+  <text x="1040" y="440" class="k">什么时候需要</text>
+  <text x="1040" y="462" class="b">数字员工替人办事，</text>
+  <text x="1040" y="484" class="b">一个动作错了就是事故</text>
+
+  <!-- ground -->
+  <line x1="40" y1="660" x2="1360" y2="660" stroke="#a8a29e" stroke-width="2"/>
+
+  <!-- three questions -->
+  <text x="60" y="702" class="qk">谁来写</text>
+  <text x="160" y="702" class="q">一个人</text>
+  <line x1="230" y1="697" x2="1200" y2="697" stroke="#78350f" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1216" y="702" class="q">很多人</text>
+
+  <text x="60" y="734" class="qk">谁来用</text>
+  <text x="160" y="734" class="q">人读</text>
+  <line x1="230" y1="729" x2="1200" y2="729" stroke="#78350f" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1216" y="734" class="q">Agent 执行</text>
+
+  <text x="60" y="766" class="qk">错了代价</text>
+  <text x="160" y="766" class="q">还能改</text>
+  <line x1="230" y1="761" x2="1200" y2="761" stroke="#78350f" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1216" y="766" class="q">出事故</text>
+</svg>
