@@ -52,6 +52,11 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 - [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.8 · active）
 - [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
 - [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-lightning]] `uses` 本页：[[agent-lightning-c06]]、[[agent-lightning-c09]]、[[verl-c03]]
+- [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

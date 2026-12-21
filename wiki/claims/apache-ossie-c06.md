@@ -9,6 +9,7 @@ tags:
 ### Claim: 与 OWL 互转保住的是信息、不是推理——FOAF 导入示例把 `owl:Person` 写成 `EntityType`，用 IRI 连回来源，把 `owl:equivalentClass` 的原文存进 `annotations`（支持注释的 PR 于 2026-11-19 合入）；等价类推理要由能解释这条公理的工具来做，Ossie 文档本身不执行
 - **ID**：apache-ossie-c06
 - **关于**：[[apache-ossie]]、[[owl]]
+- **关于关系**：[[apache-ossie]] `contrasts` [[owl]]；[[owl]] `contrasts` [[apache-ossie]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16

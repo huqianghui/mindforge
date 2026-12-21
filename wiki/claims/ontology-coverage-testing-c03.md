@@ -9,6 +9,7 @@ tags:
 ### Claim: 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补
 - **ID**：ontology-coverage-testing-c03
 - **关于**：[[ontology-coverage-testing]]、[[fabric-iq]]
+- **关于关系**：[[ontology-coverage-testing]] `contrasts` [[fabric-iq]]；[[fabric-iq]] `contrasts` [[ontology-coverage-testing]]
 - **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06

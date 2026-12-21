@@ -37,6 +37,12 @@ related:
 
 - [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（0.7 · active）
 - [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[clock-driven-rendering]] `contrasts` 本页：[[clock-driven-rendering-c04]]
+- 本页 `contrasts` [[clock-driven-rendering]]：[[clock-driven-rendering-c04]]
+- 本页 `extends` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -50,6 +50,13 @@ related:
 - [[video-production-route-selection-c04]] 混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型（0.6 · active）
 - [[world-model-c12]] 视频的三种生产方式对应世界模型的三条表示路线——Remotion 把世界写在代码里（方程路线，常常连方程都省掉）、Blender 放在真实存在的 3D 场景里（显式 3D 路线）、视频模型放在权重里（像素路线）；三条路线正在靠拢（0.6 · active）
 - [[world-model-c13]] 文生、图生视频模型没有动作输入，只能回答"接下来大概会是什么样"，回答不了"如果我这么做世界会怎样"——按三要素标准是像素路线里的生成器，还不是世界模型；Genie 3 接收操作、实时生成下一秒画面，才跨进了世界模型（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[world-model]]：[[world-model-c12]]、[[world-model-c13]]
+- 本页 `part-of` [[video-model-test-plan]]：[[video-model-test-plan-c01]]
+- [[video-model-test-plan]] `part-of` 本页：[[video-model-test-plan-c01]]
+- [[video-production-route-selection]] `uses` 本页：[[video-production-route-selection-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

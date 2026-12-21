@@ -9,6 +9,7 @@ tags:
 ### Claim: Fabric IQ 与 Foundry IQ 互补
 - **ID**：rag-architecture-comparison-c02
 - **关于**：[[rag-architecture-comparison]]、[[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `part-of` [[rag-architecture-comparison]]
 - **来源**：[[qmd与Foundry-IQ的RAG能力对比]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

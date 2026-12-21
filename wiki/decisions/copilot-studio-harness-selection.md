@@ -83,6 +83,11 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 - [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（0.7 · active）
 - [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）（0.8 · active）
 - [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-harness]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]
+- 本页 `uses` [[agent-harness]]：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

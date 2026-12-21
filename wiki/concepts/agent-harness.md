@@ -124,6 +124,26 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（0.9 · active）
 - [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（0.85 · active）
 - [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-framework]] `produces` 本页：[[agent-framework-c04]]、[[agent-harness-c02]]
+- 本页 `constrains` [[agent-sandbox]]：[[agent-sandbox-c09]]
+- 本页 `contrasts` [[agent-framework]]：[[agent-harness-c02]]
+- 本页 `contrasts` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c02]]
+- 本页 `contrasts` [[agent-runtime]]：[[agent-harness-c03]]
+- 本页 `extends` [[harness-portability-spectrum]]：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
+- 本页 `extends` [[meta-harness]]：[[meta-harness-c01]]、[[meta-harness-c04]]
+- 本页 `uses` [[agent-session-control-plane]]：[[agent-session-control-plane-c03]]
+- 本页 `uses` [[copilot-studio-harness-selection]]：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]
+- [[agent-infra-three-layers]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
+- [[agent-runtime]] `contrasts` 本页：[[agent-harness-c03]]
+- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]
+- [[copilot-studio]] `uses` 本页：[[agent-harness-c06]]
+- [[copilot-studio-harness-selection]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]
+- [[harness-portability-spectrum]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
+- [[model-context-protocol]] `uses` 本页：[[model-context-protocol-c03]]
+- [[model-harness-codesign]] `extends` 本页：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

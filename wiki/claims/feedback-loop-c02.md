@@ -9,6 +9,7 @@ tags:
 ### Claim: Meta-Harness 的四步闭环是自动化 Harness 优化的核心
 - **ID**：feedback-loop-c02
 - **关于**：[[feedback-loop]]、[[agent-harness]]、[[meta-harness]]
+- **关于关系**：[[meta-harness]] `implements` [[feedback-loop]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-12-13

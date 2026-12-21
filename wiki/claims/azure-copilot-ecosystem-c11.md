@@ -9,6 +9,7 @@ tags:
 ### Claim: 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队
 - **ID**：azure-copilot-ecosystem-c11
 - **关于**：[[azure-copilot-ecosystem]]、[[github-copilot]]、[[copilot-studio]]、[[foundry-agent-service]]
+- **关于关系**：[[github-copilot]] `part-of` [[azure-copilot-ecosystem]]；[[copilot-studio]] `part-of` [[azure-copilot-ecosystem]]；[[foundry-agent-service]] `part-of` [[azure-copilot-ecosystem]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]、[[Copilot-Studio系列03：四种Harness对比与选型]]
 - **首次出现**：2026-11-07
 - **最近更新**：2026-11-07

@@ -9,6 +9,7 @@ tags:
 ### Claim: 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升
 - **ID**：rag-staged-rollout-c01
 - **关于**：[[rag-staged-rollout]]、[[graphrag]]
+- **关于关系**：[[graphrag]] `part-of` [[rag-staged-rollout]]
 - **来源**：[[RAG系列01：基础RAG的三个前提]]、[[RAG系列03：GraphRAG的适用边界]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

@@ -40,6 +40,12 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 - [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（0.8 · active）
 - [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（0.8 · active）
 - [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[claude-code-agent-subagent]] `uses` 本页：[[claude-code-agent-subagent-c04]]
+- [[computer-use]] `extends` 本页：[[computer-use-c03]]
+- [[react-paradigm]] `implements` 本页：[[react-paradigm-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -35,6 +35,11 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 - [[hermes-agent-c03]] Hermes 支持手动触发 Skill 生成（skill_manage 工具 + CLI + 对话指令）（0.9 · active）
 - [[hermes-agent-c04]] Hermes 的 Skill Validation（自动化质量检查）尚未完善（Issue #416）（0.7 · stale）
 - [[hermes-agent-c05]] Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比（0.8 · stale）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[openclaw-agent-gateway]]：[[hermes-agent-c05]]
+- [[openclaw-agent-gateway]] `contrasts` 本页：[[hermes-agent-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

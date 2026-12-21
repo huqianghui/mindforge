@@ -59,6 +59,16 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[owl-c09]] OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）（0.8 · active）
 - [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（0.8 · active）
 - [[semantic-layer-c06]] OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[ontology-coverage-testing]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
+- 本页 `contrasts` [[semantic-layer]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
+- 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
+- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c02]]
+- 本页 `uses` [[apache-ossie]]：[[fabric-iq-c07]]
+- [[ontology-coverage-testing]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
+- [[semantic-layer]] `contrasts` 本页：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

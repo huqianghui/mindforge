@@ -9,6 +9,7 @@ tags:
 ### Claim: Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比
 - **ID**：hermes-agent-c05
 - **关于**：[[hermes-agent]]、[[openclaw-agent-gateway]]
+- **关于关系**：[[hermes-agent]] `contrasts` [[openclaw-agent-gateway]]；[[openclaw-agent-gateway]] `contrasts` [[hermes-agent]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07

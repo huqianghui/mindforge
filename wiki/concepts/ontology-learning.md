@@ -51,6 +51,10 @@ related:
 - [[enterprise-ontology-c25]] OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是"关系"与"连接"，定义放在哪和谁来执行也是两件事（0.75 · active）
 - [[llm-ontology-construction-c02]] 本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）（0.7 · active）
 - [[semantic-layer-c06]] OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[og-rag]]：[[ontology-learning-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

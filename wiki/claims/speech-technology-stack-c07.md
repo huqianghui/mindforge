@@ -9,6 +9,7 @@ tags:
 ### Claim: 语音输入产品经历三代范式演进——从准确转录到智能听写
 - **ID**：speech-technology-stack-c07
 - **关于**：[[speech-technology-stack]]、[[intelligent-dictation]]
+- **关于关系**：[[speech-technology-stack]] `produces` [[intelligent-dictation]]
 - **来源**：[[Typeless深度解析]]
 - **首次出现**：2026-05-20
 - **最近更新**：2026-11-07

@@ -63,6 +63,15 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - [[codex-desktop-architecture-c03]] gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐（0.85 · active）
 - [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.4 · active）
 - [[turn-taking-c09]] 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[codex-desktop-architecture]] `uses` 本页：[[codex-desktop-architecture-c03]]
+- 本页 `contrasts` [[vision-language-action-model]]：[[computer-use-c25]]
+- 本页 `extends` [[agent-loop-architecture]]：[[computer-use-c03]]
+- 本页 `grounds` [[model-harness-codesign]]：[[model-harness-codesign-c15]]
+- [[turn-taking]] `contrasts` 本页：[[turn-taking-c09]]
+- [[vision-language-action-model]] `contrasts` 本页：[[computer-use-c25]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

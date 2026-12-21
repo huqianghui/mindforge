@@ -9,6 +9,7 @@ tags:
 ### Claim: 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级
 - **ID**：graph-engineering-c02
 - **关于**：[[graph-engineering]]、[[agent-framework]]
+- **关于关系**：[[graph-engineering]] `contrasts` [[agent-framework]]；[[agent-framework]] `contrasts` [[graph-engineering]]
 - **来源**：[[Graph-Engineering的三重含义]]
 - **首次出现**：2026-08-07
 - **最近更新**：2026-08-16

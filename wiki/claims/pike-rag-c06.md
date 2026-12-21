@@ -9,6 +9,7 @@ tags:
 ### Claim: PIKE-RAG 越偏精确检索优势越大、越偏开放生成差距越小——中文 LawBench 法条背诵 GPT-4 判准确率 GraphRAG Local 16.6 对 PIKE 90.1，法律咨询 58.8 对 61.7
 - **ID**：pike-rag-c06
 - **关于**：[[pike-rag]]、[[graphrag]]
+- **关于关系**：[[pike-rag]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[pike-rag]]
 - **来源**：[[RAG系列04：PIKE-RAG把专业知识写进知识库]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

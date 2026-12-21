@@ -9,6 +9,7 @@ tags:
 ### Claim: provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单"选中即回退"的根因
 - **ID**：codex-desktop-architecture-c04
 - **关于**：[[codex-desktop-architecture]]、[[model-routing]]
+- **关于关系**：[[codex-desktop-architecture]] `uses` [[model-routing]]
 - **来源**：[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

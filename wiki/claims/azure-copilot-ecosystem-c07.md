@@ -9,6 +9,7 @@ tags:
 ### Claim: AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持
 - **ID**：azure-copilot-ecosystem-c07
 - **关于**：[[azure-copilot-ecosystem]]、[[ag-ui-protocol]]
+- **关于关系**：[[ag-ui-protocol]] `part-of` [[azure-copilot-ecosystem]]
 - **来源**：[[AG-UI协议解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07

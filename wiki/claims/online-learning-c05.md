@@ -9,6 +9,7 @@ tags:
 ### Claim: 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生
 - **ID**：online-learning-c05
 - **关于**：[[online-learning]]、[[reinforcement-learning]]
+- **关于关系**：[[online-learning]] `contrasts` [[reinforcement-learning]]；[[reinforcement-learning]] `contrasts` [[online-learning]]
 - **来源**：[[2026-07-06-CL-RL全景与JitRL]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-07-07

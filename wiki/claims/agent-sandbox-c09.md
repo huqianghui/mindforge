@@ -9,6 +9,7 @@ tags:
 ### Claim: 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"
 - **ID**：agent-sandbox-c09
 - **关于**：[[agent-sandbox]]、[[agent-harness]]、[[kata-containers]]
+- **关于关系**：[[agent-harness]] `constrains` [[agent-sandbox]]
 - **来源**：[[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]]、[[AKS-Agent-Runtime系列01：Sandbox之外的三个平面]]
 - **首次出现**：2026-11-09
 - **最近更新**：2026-11-16

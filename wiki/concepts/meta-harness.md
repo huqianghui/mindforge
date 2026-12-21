@@ -47,6 +47,12 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.8 · active）
 - [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.65 · active）
 - [[harness-engineering-c08]] Meta-Harness 论文给出了更精确的 Harness 定义——聚焦信息管道（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-harness]] `extends` 本页：[[meta-harness-c01]]、[[meta-harness-c04]]
+- 本页 `implements` [[feedback-loop]]：[[feedback-loop-c02]]
+- 本页 `implements` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: Context Engineering 是"操作系统"，MCP 是"USB-C 接口"
 - **ID**：context-engineering-c04
 - **关于**：[[context-engineering]]、[[model-context-protocol]]
+- **关于关系**：[[context-engineering]] `uses` [[model-context-protocol]]；[[model-context-protocol]] `contrasts` [[context-engineering]]
 - **来源**：[[04-A-Comparative-Framework]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

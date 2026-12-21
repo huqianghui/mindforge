@@ -48,6 +48,11 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 - [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（0.8 · active）
 - [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（0.75 · active）
 - [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[reinforcement-learning]]：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
+- 本页 `uses` [[process-reward-model]]：[[process-reward-model-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

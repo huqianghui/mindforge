@@ -35,6 +35,11 @@ Environment-agnostic 指训练/优化框架把"任务环境"完全隔离到单�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[method-agnostic-c06]] environment-agnostic 是 method-agnostic 的环境侧孪生（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[method-agnostic]]：[[method-agnostic-c06]]
+- [[method-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

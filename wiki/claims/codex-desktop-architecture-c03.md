@@ -9,6 +9,7 @@ tags:
 ### Claim: gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐
 - **ID**：codex-desktop-architecture-c03
 - **关于**：[[codex-desktop-architecture]]、[[computer-use]]
+- **关于关系**：[[codex-desktop-architecture]] `uses` [[computer-use]]
 - **来源**：[[Codex-Desktop系列04：Computer-Use藏身之处]]、[[Codex-Desktop系列06：ModelInfo字段手册]]
 - **首次出现**：2026-09-06
 - **最近更新**：2026-11-29

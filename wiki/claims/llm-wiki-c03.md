@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM Wiki 的知识复利效应优于传统 RAG
 - **ID**：llm-wiki-c03
 - **关于**：[[llm-wiki]]、[[rag-architecture-comparison]]
+- **关于关系**：[[llm-wiki]] `contrasts` [[rag-architecture-comparison]]；[[rag-architecture-comparison]] `contrasts` [[llm-wiki]]
 - **来源**：[[2026-04-12-周日]]、[[2026-04-13-周一]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-04-15

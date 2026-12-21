@@ -46,6 +46,10 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 
 - [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.6 · active）
 - [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[computer-use]]：[[turn-taking-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

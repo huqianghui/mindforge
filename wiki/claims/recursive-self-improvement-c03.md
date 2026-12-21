@@ -9,6 +9,7 @@ tags:
 ### Claim: APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查
 - **ID**：recursive-self-improvement-c03
 - **关于**：[[recursive-self-improvement]]、[[automatic-prompt-optimization]]、[[skillopt]]
+- **关于关系**：[[recursive-self-improvement]] `uses` [[automatic-prompt-optimization]]；[[recursive-self-improvement]] `uses` [[skillopt]]
 - **来源**：[[RSI系列00：递归自我改进总览]]
 - **首次出现**：2026-10-21
 - **最近更新**：2026-10-24

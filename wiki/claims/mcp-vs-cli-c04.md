@@ -9,6 +9,7 @@ tags:
 ### Claim: MCP 与 CLI 应共存互补
 - **ID**：mcp-vs-cli-c04
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
+- **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]；[[model-context-protocol]] `extends` [[mcp-vs-cli]]
 - **来源**：[[MCP-vs-CLI：重新审视MCP]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

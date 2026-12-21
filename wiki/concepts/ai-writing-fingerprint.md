@@ -36,6 +36,11 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[generation-evaluation-separation-c03]] 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c03]]
+- [[generation-evaluation-separation]] `uses` 本页：[[generation-evaluation-separation-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

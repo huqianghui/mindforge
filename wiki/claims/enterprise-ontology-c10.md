@@ -9,6 +9,7 @@ tags:
 ### Claim: Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端
 - **ID**：enterprise-ontology-c10
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]
 - **来源**：[[Palantir-Ontology的工程实践]]
 - **首次出现**：2026-03-18
 - **最近更新**：2026-11-24

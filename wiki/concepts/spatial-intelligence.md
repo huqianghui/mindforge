@@ -36,6 +36,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[embodied-ai-c02]] 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[world-model]]：[[spatial-intelligence-c01]]
+- 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c02]]
+- [[world-model]] `uses` 本页：[[spatial-intelligence-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

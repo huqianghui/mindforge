@@ -38,6 +38,12 @@ related:
 - [[compute-locus-spectrum-c07]] 3D 内容生产为光谱补"离线生产端"实例——神经 3D 生成可端侧实时 vs Agent+Blender 云端高延迟；可参数化编辑的工程资产仍归传统工具路线（0.65 · active）
 - [[compute-locus-spectrum-c08]] 云端渲染推流层的弱网判据是每帧 RTP 包数而非像素或码率——像素→比特→包数三步换算都不是线性的（8 倍像素→2.4 倍码率→5 包 vs 1~2 包/帧），多包帧在 RTT > 抖动缓冲时必死；照片数字人码率只低约 2.4 倍而非一个数量级，真正差异是可解码性（0.85 · active）
 - [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[clock-driven-rendering]] `extends` 本页：[[compute-locus-spectrum-c09]]
+- [[frame-driven-rendering]] `extends` 本页：[[compute-locus-spectrum-c09]]
+- [[programmatic-video]] `uses` 本页：[[compute-locus-spectrum-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

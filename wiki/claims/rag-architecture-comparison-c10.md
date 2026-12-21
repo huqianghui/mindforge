@@ -9,6 +9,7 @@ tags:
 ### Claim: 基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）
 - **ID**：rag-architecture-comparison-c10
 - **关于**：[[rag-architecture-comparison]]、[[graphrag]]
+- **关于关系**：[[graphrag]] `part-of` [[rag-architecture-comparison]]
 - **来源**：[[RAG系列01：基础RAG的三个前提]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

@@ -45,6 +45,13 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 
 - [[reward-design-three-inputs-c05]] Judge Reliability 偏差清单是 σ_noise 的具体来源——降噪决策从经验对症升级为按病灶选药（0.7 · active）
 - [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[end-of-turn-detection]] `contrasts` 本页：[[llm-as-a-judge-c06]]
+- 本页 `contrasts` [[end-of-turn-detection]]：[[llm-as-a-judge-c06]]
+- 本页 `grounds` [[reward-design-three-inputs]]：[[llm-as-a-judge-c04]]、[[reward-design-three-inputs-c05]]
+- [[rubric]] `constrains` 本页：[[rubric-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -47,6 +47,13 @@ related:
 - [[confidence-calibration-c05]] 验证 → 校准 → 后训练顺序不能反；bad-case 挖掘而非全量塞数据；企业自己的"决策 + 结果"标签可构造比前沿共识更好的 RLCD 信号（0.65 · active）
 - [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
 - [[recursive-self-improvement-c08]] RSI = Recursive Self-Improvement（用改进后的能力再改进自己），不是 recurrent 也不指"递归超级智能"；它是数据飞轮去掉人之后的样子，进内圈的判据是"写得出验证器"（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[recursive-self-improvement]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
+- 本页 `extends` [[bitter-lesson]]：[[data-flywheel-c05]]
+- 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c05]]
+- [[recursive-self-improvement]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

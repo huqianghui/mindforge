@@ -9,6 +9,7 @@ tags:
 ### Claim: Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者
 - **ID**：claude-code-agent-subagent-c04
 - **关于**：[[claude-code-agent-subagent]]、[[agent-loop-architecture]]
+- **关于关系**：[[claude-code-agent-subagent]] `uses` [[agent-loop-architecture]]
 - **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-07

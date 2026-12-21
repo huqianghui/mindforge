@@ -9,6 +9,7 @@ tags:
 ### Claim: 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知
 - **ID**：prompt-optimization-maturity-ladder-c05
 - **关于**：[[prompt-optimization-maturity-ladder]]、[[data-flywheel]]、[[recursive-self-improvement]]、[[rlvr]]
+- **关于关系**：[[data-flywheel]] `uses` [[prompt-optimization-maturity-ladder]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

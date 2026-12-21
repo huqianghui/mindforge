@@ -9,6 +9,7 @@ tags:
 ### Claim: Speech Out 层核心是 G2P 转换与发音控制体系
 - **ID**：speech-technology-stack-c04
 - **关于**：[[speech-technology-stack]]、[[grapheme-to-phoneme]]
+- **关于关系**：[[grapheme-to-phoneme]] `part-of` [[speech-technology-stack]]
 - **来源**：[[Speech-Out深入：从G2P到SSML]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30

@@ -42,6 +42,12 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 - [[hermes-agent-c05]] Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比（0.8 · stale）
 - [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（0.8 · stale）
 - [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[hermes-agent]] `contrasts` 本页：[[hermes-agent-c05]]
+- 本页 `contrasts` [[hermes-agent]]：[[hermes-agent-c05]]
+- [[orchestrator-pattern-multi-agent]] `implements` 本页：[[openclaw-agent-gateway-c04]]、[[orchestrator-pattern-multi-agent-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

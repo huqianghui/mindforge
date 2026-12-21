@@ -9,6 +9,7 @@ tags:
 ### Claim: 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列
 - **ID**：copilot-studio-harness-selection-c04
 - **关于**：[[copilot-studio-harness-selection]]、[[agent-harness]]
+- **关于关系**：[[copilot-studio-harness-selection]] `uses` [[agent-harness]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

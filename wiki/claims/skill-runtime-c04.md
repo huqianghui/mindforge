@@ -9,6 +9,7 @@ tags:
 ### Claim: SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化
 - **ID**：skill-runtime-c04
 - **关于**：[[skill-runtime]]、[[context-projection]]、[[model-context-protocol]]
+- **关于关系**：[[skill-runtime]] `implements` [[context-projection]]
 - **来源**：[[Foundry-Toolbox与Skills解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07

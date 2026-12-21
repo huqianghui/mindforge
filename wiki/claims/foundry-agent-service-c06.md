@@ -9,6 +9,7 @@ tags:
 ### Claim: Hosted Agents 已包了自建 agent runtime 里最费劲的几块——每会话 VM 沙箱、空闲释放与带状态恢复、会话与对话分开、部署即建 agent identity、按用户隔离会话
 - **ID**：foundry-agent-service-c06
 - **关于**：[[foundry-agent-service]]、[[agent-runtime]]
+- **关于关系**：[[foundry-agent-service]] `implements` [[agent-runtime]]
 - **来源**：[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-29

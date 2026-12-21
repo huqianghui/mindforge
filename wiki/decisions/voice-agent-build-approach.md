@@ -90,6 +90,11 @@ related_methods:
 - [[voice-agent-build-approach-c04]] 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS（0.7 · active）
 - [[voice-agent-build-approach-c05]] Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验（0.7 · active）
 - [[voice-agent-build-approach-c06]] Hosted Agent 做语音有明确上限——帧 1 MB、单连接约 30 分钟、沙箱 2 vCPU / 4 GiB，要按重连协议设计（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[copilot-studio]] `contrasts` 本页：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
+- 本页 `contrasts` [[copilot-studio]]：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
 <!-- CLAIMS:END -->
 
 ## 关联概念

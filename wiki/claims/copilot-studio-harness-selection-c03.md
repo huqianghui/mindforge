@@ -9,6 +9,7 @@ tags:
 ### Claim: "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）
 - **ID**：copilot-studio-harness-selection-c03
 - **关于**：[[copilot-studio-harness-selection]]、[[agent-harness]]
+- **关于关系**：[[copilot-studio-harness-selection]] `uses` [[agent-harness]]；[[agent-harness]] `uses` [[copilot-studio-harness-selection]]
 - **来源**：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]、[[Copilot-Studio系列07：如何确认是Agent在回答]]、[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]
 - **首次出现**：2026-10-28
 - **最近更新**：2026-10-29

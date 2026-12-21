@@ -9,6 +9,7 @@ tags:
 ### Claim: ChatGPT Work 发布印证第一方 harness 泛化路线——Codex 从开发者工具变成通用工作 harness
 - **ID**：model-harness-codesign-c04
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]
 - **来源**：[[2026-07-10-周五]]
 - **首次出现**：2026-07-10
 - **最近更新**：2026-11-24

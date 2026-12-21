@@ -9,6 +9,7 @@ tags:
 ### Claim: Fabric IQ Graph 是真正的 LPG 图数据库引擎——Ontology 做语义路由层、Graph 做计算层
 - **ID**：enterprise-ontology-c07
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]
 - **来源**：[[Microsoft-Fabric-IQ与本体论]]
 - **首次出现**：2026-07-24
 - **最近更新**：2026-12-06

@@ -9,6 +9,7 @@ tags:
 ### Claim: agent-lightning 对 VERL 是架构锁定，而非简单依赖
 - **ID**：verl-c03
 - **关于**：[[verl]]、[[agent-lightning]]
+- **关于关系**：[[agent-lightning]] `uses` [[verl]]
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07

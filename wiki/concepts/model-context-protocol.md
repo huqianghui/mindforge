@@ -69,6 +69,22 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.8 · active）
 - [[notion-as-ai-layer-c03]] Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口（0.5 · active）
 - [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c11]]
+- [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]
+- [[context-engineering]] `uses` 本页：[[context-engineering-c04]]
+- [[mcp-vs-cli]] `extends` 本页：[[mcp-vs-cli-c04]]
+- 本页 `constrains` [[agent-runtime]]：[[model-context-protocol-c03]]
+- 本页 `contrasts` [[context-engineering]]：[[context-engineering-c04]]、[[model-context-protocol-c02]]
+- 本页 `extends` [[mcp-vs-cli]]：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
+- 本页 `extends` [[model-harness-codesign]]：[[model-harness-codesign-c05]]
+- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
+- 本页 `uses` [[agent-harness]]：[[model-context-protocol-c03]]
+- 本页 `uses` [[agent-session-control-plane]]：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
+- 本页 `uses` [[ai-gateway]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

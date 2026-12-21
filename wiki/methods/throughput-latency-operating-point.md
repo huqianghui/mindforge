@@ -83,6 +83,10 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[ai-inference-asic-c02]] benchmark 工作点读数法——1.9× 与 104× 不矛盾，它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[ai-inference-asic]]：[[ai-inference-asic-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

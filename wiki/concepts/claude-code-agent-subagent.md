@@ -35,6 +35,10 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 - [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（0.8 · active）
 - [[claude-code-agent-subagent-c05]] Claude Code 形成三层 Agent 架构——Subagent / Runtime Task / Teammate（0.8 · active）
 - [[claude-code-agent-subagent-c06]] Subagent 是对上下文膨胀的架构级回答——与其让一个上下文不断变大再压缩，不如把子任务放进独立上下文，只带回摘要；摘要也是有损的，要完整结果就让它写文件（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[agent-loop-architecture]]：[[claude-code-agent-subagent-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

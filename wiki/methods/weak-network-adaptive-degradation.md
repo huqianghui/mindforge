@@ -114,6 +114,10 @@ related_methods:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `addresses` [[voice-live-agent]]：[[voice-live-agent-c20]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

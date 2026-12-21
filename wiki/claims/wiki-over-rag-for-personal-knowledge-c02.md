@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM Wiki 模型——LLM 是维护者不是问答者
 - **ID**：wiki-over-rag-for-personal-knowledge-c02
 - **关于**：[[wiki-over-rag-for-personal-knowledge]]、[[llm-wiki]]
+- **关于关系**：[[wiki-over-rag-for-personal-knowledge]] `grounds` [[llm-wiki]]
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

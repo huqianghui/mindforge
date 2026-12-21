@@ -9,6 +9,7 @@ tags:
 ### Claim: 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零
 - **ID**：data-flywheel-c05
 - **关于**：[[data-flywheel]]、[[bitter-lesson]]
+- **关于关系**：[[data-flywheel]] `extends` [[bitter-lesson]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

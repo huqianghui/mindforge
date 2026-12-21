@@ -9,6 +9,7 @@ tags:
 ### Claim: Runtime 内部有四个子层——隔离原语、沙箱编排、持久执行、调度与生命周期，各自不互相替代
 - **ID**：agent-runtime-c01
 - **关于**：[[agent-runtime]]、[[durable-execution]]
+- **关于关系**：[[agent-runtime]] `part-of` [[durable-execution]]；[[durable-execution]] `part-of` [[agent-runtime]]
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

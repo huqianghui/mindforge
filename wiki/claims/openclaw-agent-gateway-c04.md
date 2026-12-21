@@ -9,6 +9,7 @@ tags:
 ### Claim: OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排
 - **ID**：openclaw-agent-gateway-c04
 - **关于**：[[openclaw-agent-gateway]]、[[orchestrator-pattern-multi-agent]]
+- **关于关系**：[[orchestrator-pattern-multi-agent]] `implements` [[openclaw-agent-gateway]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

@@ -9,6 +9,7 @@ tags:
 ### Claim: 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由
 - **ID**：rag-architecture-comparison-c12
 - **关于**：[[rag-architecture-comparison]]、[[agentic-rag]]、[[graphrag]]、[[pike-rag]]
+- **关于关系**：[[agentic-rag]] `part-of` [[rag-architecture-comparison]]；[[graphrag]] `part-of` [[rag-architecture-comparison]]；[[pike-rag]] `part-of` [[rag-architecture-comparison]]
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-15

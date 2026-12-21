@@ -9,6 +9,7 @@ tags:
 ### Claim: coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱
 - **ID**：agent-sandbox-c24
 - **关于**：[[agent-sandbox]]、[[harness-terminal-sandbox]]
+- **关于关系**：[[agent-sandbox]] `contrasts` [[harness-terminal-sandbox]]；[[harness-terminal-sandbox]] `contrasts` [[agent-sandbox]]
 - **来源**：[[Agent基础设施系列15：几种沙箱的区分]]、[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
 - **首次出现**：2026-11-28
 - **最近更新**：2026-11-29

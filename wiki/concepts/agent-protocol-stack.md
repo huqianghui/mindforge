@@ -38,6 +38,18 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（0.75 · active）
 - [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（0.7 · active）
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[a2a-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[a2ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[ag-ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- 本页 `constrains` [[relationship-based-access-control]]：[[agent-protocol-stack-c03]]
+- 本页 `part-of` [[a2a-protocol]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[a2ui-protocol]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[ag-ui-protocol]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[model-context-protocol]]：[[agent-protocol-stack-c01]]
+- [[model-context-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

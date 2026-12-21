@@ -9,6 +9,7 @@ tags:
 ### Claim: WebRTC 与 WebSocket 建连成本的差异本质是"对等"与"客户端-服务器"——WebRTC 在拓扑已退化为客户端-服务器时仍付 ICE 固定开销；TURN over TCP/443 是协议能力但 Azure 默认不下发 TCP 候选，"防火墙严格限 UDP → 只用 WebSocket"的选型条件获实测续证
 - **ID**：realtime-protocol-selection-c09
 - **关于**：[[realtime-protocol-selection]]、[[ice-nat-traversal]]
+- **关于关系**：[[ice-nat-traversal]] `grounds` [[realtime-protocol-selection]]
 - **来源**：[[Voice-Live系列10：ICE、STUN与TURN]]、[[Voice-Live系列12：数字人弱网表现]]
 - **首次出现**：2026-09-30
 - **最近更新**：2026-10-02

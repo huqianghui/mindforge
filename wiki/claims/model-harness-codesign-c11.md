@@ -9,6 +9,7 @@ tags:
 ### Claim: Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层
 - **ID**：model-harness-codesign-c11
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]
 - **来源**：[[Codex-Desktop系列05：模型条目里的Harness]]、[[Codex-Desktop系列06：ModelInfo字段手册]]
 - **首次出现**：2026-09-05
 - **最近更新**：2026-11-29

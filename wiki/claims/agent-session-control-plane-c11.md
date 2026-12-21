@@ -9,6 +9,7 @@ tags:
 ### Claim: 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A
 - **ID**：agent-session-control-plane-c11
 - **关于**：[[agent-session-control-plane]]、[[ai-gateway]]、[[a2a-protocol]]、[[agent-harness]]、[[model-context-protocol]]
+- **关于关系**：[[agent-session-control-plane]] `uses` [[model-context-protocol]]；[[model-context-protocol]] `uses` [[agent-session-control-plane]]
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-15

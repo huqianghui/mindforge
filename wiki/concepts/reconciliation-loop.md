@@ -46,6 +46,10 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[feedback-loop-c04]] 云资源治理域实例——事件路径负责"及时"、定时扫描负责"全"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[feedback-loop]]：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

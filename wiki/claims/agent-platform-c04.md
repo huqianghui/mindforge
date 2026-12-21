@@ -9,6 +9,7 @@ tags:
 ### Claim: 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本
 - **ID**：agent-platform-c04
 - **关于**：[[agent-platform]]、[[a2a-protocol]]
+- **关于关系**：[[agent-platform]] `uses` [[a2a-protocol]]；[[a2a-protocol]] `uses` [[agent-platform]]
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-16

@@ -43,6 +43,17 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（0.75 · active）
 - [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（0.7 · active）
 - [[azure-copilot-ecosystem-c07]] AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[a2a-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
+- [[a2ui-protocol]] `contrasts` 本页：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
+- 本页 `contrasts` [[a2a-protocol]]：[[ag-ui-protocol-c01]]
+- 本页 `contrasts` [[a2ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
+- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c07]]
+- [[agent-framework]] `uses` 本页：[[agent-framework-c06]]
+- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

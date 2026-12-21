@@ -9,6 +9,7 @@ tags:
 ### Claim: Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure
 - **ID**：four-layer-test-environment-strategy-c01
 - **关于**：[[four-layer-test-environment-strategy]]、[[testcontainers]]
+- **关于关系**：[[four-layer-test-environment-strategy]] `uses` [[testcontainers]]
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23

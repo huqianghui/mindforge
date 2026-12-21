@@ -9,6 +9,7 @@ tags:
 ### Claim: FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理
 - **ID**：reward-design-three-inputs-c07
 - **关于**：[[reward-design-three-inputs]]、[[cost-per-task]]、[[process-reward-model]]、[[rlvr]]
+- **关于关系**：[[cost-per-task]] `uses` [[reward-design-three-inputs]]
 - **来源**：[[FinOps系列01：从token价格到任务花费]]、[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

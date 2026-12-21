@@ -45,6 +45,11 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 - [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.6 · active）
 - [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.8 · active）
 - [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[end-of-turn-detection]] `extends` 本页：[[end-of-turn-detection-c02]]
+- 本页 `produces` [[end-of-turn-detection]]：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

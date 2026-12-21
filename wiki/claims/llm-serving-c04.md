@@ -9,6 +9,7 @@ tags:
 ### Claim: 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本
 - **ID**：llm-serving-c04
 - **关于**：[[llm-serving]]、[[hybrid-inference-framework-selection]]、[[cost-per-task]]
+- **关于关系**：[[llm-serving]] `part-of` [[hybrid-inference-framework-selection]]；[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]；[[llm-serving]] `grounds` [[cost-per-task]]；[[cost-per-task]] `uses` [[llm-serving]]
 - **来源**：[[SGLang与vLLM的基因之争]]、[[线性注意力时代的推理架构之三：vLLM与SGLang]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16

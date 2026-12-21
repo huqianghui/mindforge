@@ -9,6 +9,7 @@ tags:
 ### Claim: 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"
 - **ID**：voice-live-agent-c20
 - **关于**：[[voice-live-agent]]、[[weak-network-adaptive-degradation]]
+- **关于关系**：[[weak-network-adaptive-degradation]] `addresses` [[voice-live-agent]]
 - **来源**：[[Voice-Live系列12：数字人弱网表现]]、[[Voice-Live系列02：解耦Agent-Service后的架构演进]]
 - **首次出现**：2026-09-30
 - **最近更新**：2026-10-04

@@ -9,6 +9,7 @@ tags:
 ### Claim: 普通 agent 式多跳方法（Self-Ask、IRCoT、Iter-RetGen）的分解器不知道库里有什么，子问题常常落空；MuSiQue 上几种方法准确率在 49~56 之间，彼此接近
 - **ID**：agentic-rag-c03
 - **关于**：[[agentic-rag]]、[[pike-rag]]
+- **关于关系**：[[pike-rag]] `extends` [[agentic-rag]]
 - **来源**：[[RAG系列04：PIKE-RAG把专业知识写进知识库]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

@@ -9,6 +9,7 @@ tags:
 ### Claim: SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例
 - **ID**：generation-evaluation-separation-c04
 - **关于**：[[generation-evaluation-separation]]、[[spec-driven-development]]
+- **关于关系**：[[spec-driven-development]] `implements` [[generation-evaluation-separation]]
 - **来源**：[[Spec-Kit系列00：SDD、TDD与V-Model融合]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-07-21

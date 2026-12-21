@@ -9,6 +9,7 @@ tags:
 ### Claim: harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机
 - **ID**：harness-portability-spectrum-c08
 - **关于**：[[harness-portability-spectrum]]、[[agent-harness]]
+- **关于关系**：[[harness-portability-spectrum]] `extends` [[agent-harness]]；[[agent-harness]] `extends` [[harness-portability-spectrum]]
 - **来源**：[[AKS-Agent-Runtime系列08：模型接入层]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-14

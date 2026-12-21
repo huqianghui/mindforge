@@ -9,6 +9,7 @@ tags:
 ### Claim: 选生产方式先看画面主体——线条、文字、数据、地图用 Remotion；结构、机械、多机位用 3D；真人、表情、自然、氛围用视频模型，并且还要在自己的素材上验长相
 - **ID**：video-production-route-selection-c01
 - **关于**：[[video-production-route-selection]]、[[video-generation-model]]
+- **关于关系**：[[video-production-route-selection]] `uses` [[video-generation-model]]
 - **来源**：[[世界模型系列06：视频的三种生产方式]]
 - **首次出现**：2026-11-29
 - **最近更新**：2026-12-02

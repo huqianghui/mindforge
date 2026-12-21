@@ -9,6 +9,7 @@ tags:
 ### Claim: 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权
 - **ID**：agent-sandbox-c05
 - **关于**：[[agent-sandbox]]、[[credential-out-of-sandbox]]
+- **关于关系**：[[credential-out-of-sandbox]] `part-of` [[agent-sandbox]]
 - **来源**：[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-29

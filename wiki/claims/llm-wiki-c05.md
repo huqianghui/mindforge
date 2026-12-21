@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"
 - **ID**：llm-wiki-c05
 - **关于**：[[llm-wiki]]、[[rag-architecture-comparison]]
+- **关于关系**：[[llm-wiki]] `contrasts` [[rag-architecture-comparison]]；[[rag-architecture-comparison]] `contrasts` [[llm-wiki]]
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

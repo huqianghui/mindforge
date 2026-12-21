@@ -9,6 +9,7 @@ tags:
 ### Claim: 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A
 - **ID**：ag-ui-protocol-c05
 - **关于**：[[ag-ui-protocol]]、[[a2a-protocol]]、[[a2ui-protocol]]
+- **关于关系**：[[ag-ui-protocol]] `contrasts` [[a2ui-protocol]]；[[a2ui-protocol]] `contrasts` [[ag-ui-protocol]]
 - **来源**：[[A2UI协议解析]]、[[企业级A2A方案：从微服务治理到Agent互操作层]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24

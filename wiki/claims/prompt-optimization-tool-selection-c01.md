@@ -9,6 +9,7 @@ tags:
 ### Claim: 纯 prompt 调优首选 DSPy，不推荐 agent-lightning
 - **ID**：prompt-optimization-tool-selection-c01
 - **关于**：[[prompt-optimization-tool-selection]]、[[agent-lightning]]
+- **关于关系**：[[prompt-optimization-tool-selection]] `constrains` [[agent-lightning]]
 - **来源**：[[Prompt优化工具选型]]
 - **首次出现**：2026-06-24
 - **最近更新**：2026-06-24

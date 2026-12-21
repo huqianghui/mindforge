@@ -43,6 +43,11 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.4 · active）
+
+**说明本页关联的 Claim**
+
+- [[caveman-token-compression]] `contrasts` 本页：[[rtk-token-compression-c04]]
+- 本页 `contrasts` [[caveman-token-compression]]：[[rtk-token-compression-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

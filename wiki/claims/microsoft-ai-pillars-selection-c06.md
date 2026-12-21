@@ -9,6 +9,7 @@ tags:
 ### Claim: GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么
 - **ID**：microsoft-ai-pillars-selection-c06
 - **关于**：[[microsoft-ai-pillars-selection]]、[[github-copilot]]
+- **关于关系**：[[microsoft-ai-pillars-selection]] `uses` [[github-copilot]]
 - **来源**：[[github-copilot]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-08

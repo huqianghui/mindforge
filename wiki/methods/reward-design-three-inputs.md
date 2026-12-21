@@ -95,6 +95,11 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 **也关于本页的 Claim**（主页面在别处）
 
 - [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[cost-per-task]] `uses` 本页：[[reward-design-three-inputs-c07]]
+- [[llm-as-a-judge]] `grounds` 本页：[[llm-as-a-judge-c04]]、[[reward-design-three-inputs-c05]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

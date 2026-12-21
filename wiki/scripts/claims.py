@@ -14,6 +14,7 @@
     ### Claim: 论断原文
     - **ID**：graphrag-c02
     - **关于**：[[graphrag]]、[[enterprise-ontology]]
+    - **关于关系**：[[graphrag]] `contrasts` [[enterprise-ontology]]
     - **来源**：[[...]]
     - **首次出现**：YYYY-MM-DD
     - **最近更新**：YYYY-MM-DD
@@ -26,6 +27,7 @@
 规则：
 - ID = 文件名 = `<最初所属页面>-c<两位以上数字>`；分配后永不修改，不复用；退役改状态，不删文件。
 - 「关于」列出这条 Claim 所关于的概念 / 方法 / 决策页，至少一个；第一个是主页面（统计、图谱里归它）。
+- 「关于关系」：Claim 在说明某条页面之间的关联（边）时，写明是哪条边；边必须已在 source 页的关联里声明，两端都要在「关于」里。
 - Claim 之间的关系只在源 Claim 一侧声明，四种：支持、反驳、限定、取代（A 取代 B ⇒ B 应为 outdated）。
 - 概念 / 方法 / 决策页里的 `## Claims` 小节是由本脚本生成的索引，勿手改。
 
@@ -55,6 +57,8 @@ RE_HEADING = re.compile(r"^### Claim[:：]\s*(.*)$")
 RE_FIELD = re.compile(r"^- \*\*(.+?)\*\*：\s*(.*)$")
 RE_WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 RE_ID_FORMAT = re.compile(r"^([a-z0-9][a-z0-9-]*)-c(\d{2,})$")
+RE_EDGE_ITEM = re.compile(r"\[\[([^\]|#]+)\]\]\s*`([a-z-]+)`\s*\[\[([^\]|#]+)\]\]")
+RE_PAGE_EDGE = re.compile(r"^- \[\[([^\]|#]+)[^\]]*\]\] — `([a-z-]+)`")
 RE_REL_VALUE = re.compile(r"^\[\[([^\]|#]+)\]\]\s*(?:—\s*(.*))?$")
 
 INDEX_START = "<!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->"
@@ -68,6 +72,21 @@ def page_files() -> dict[str, Path]:
     for d in PAGE_DIRS:
         for f in sorted((WIKI / d).glob("*.md")):
             out[f.stem] = f
+    return out
+
+
+def page_edges() -> set[tuple[str, str, str]]:
+    """页面「关联概念 / 关联方法」里声明的类型化边 (source, type, target)。"""
+    out = set()
+    for slug, p in page_files().items():
+        sec = None
+        for line in p.read_text(encoding="utf-8").split("\n"):
+            if line.startswith("## "):
+                sec = line[3:].strip()
+            elif sec in ("关联概念", "关联方法"):
+                m = RE_PAGE_EDGE.match(line)
+                if m:
+                    out.add((slug, m.group(2), m.group(1).strip()))
     return out
 
 
@@ -92,6 +111,7 @@ def parse_claim_text(text: str, path: Path | None = None) -> dict:
         "field_order": [],
         "about": [],
         "relations": [],       # [{type, target, description}]
+        "about_edges": [],     # [(source, type, target)]
         "evidence": "",
         "raw": text,
         "id_line": None,
@@ -121,6 +141,9 @@ def parse_claim_text(text: str, path: Path | None = None) -> dict:
                 c["id_line"] = i
             if key == "关于":
                 c["about"] = [t.strip() for t in RE_WIKILINK.findall(val)]
+            if key == "关于关系":
+                c["about_edges"] = [(a.strip(), t, b.strip()) for a, t, b in RE_EDGE_ITEM.findall(val)]
+                c["about_edges_raw"] = val
             c["fields"].setdefault(key, val)
             c["field_order"].append(key)
             continue
@@ -187,6 +210,11 @@ def build_index(claims: list[dict]) -> dict[str, list[str]]:
             (by_page if k == 0 else also)[slug].append(c)
     pages = page_files()
     out: dict[str, list[str]] = {}
+    edge_claims: dict[str, dict] = defaultdict(lambda: defaultdict(list))
+    for c in claims:
+        for e in c.get("about_edges", []):
+            edge_claims[e[0]][e].append(c["id"])
+            edge_claims[e[2]][e].append(c["id"])
 
     def key(c):
         m = RE_ID_FORMAT.match(c["id"])
@@ -208,6 +236,12 @@ def build_index(claims: list[dict]) -> dict[str, list[str]]:
         if other:
             block += ["", "**也关于本页的 Claim**（主页面在别处）", ""]
             block += [line(c) for c in other]
+        edges = edge_claims.get(slug, {})
+        if edges:
+            block += ["", "**说明本页关联的 Claim**", ""]
+            for (src, typ, tgt), ids in sorted(edges.items()):
+                arrow = f"本页 `{typ}` [[{tgt}]]" if src == slug else f"[[{src}]] `{typ}` 本页"
+                block.append(f"- {arrow}：" + "、".join(f"[[{i}]]" for i in sorted(ids)))
         block.append(INDEX_END)
         out[slug] = block
     return out
@@ -306,6 +340,7 @@ def check() -> int:
     by_id = {c["id"]: c for c in claims if c["id"]}
     errors: list[str] = []
     warns: list[str] = []
+    edges = page_edges()
     for c in claims:
         name = c["file"].name
         if c["heading_line"] is None:
@@ -328,6 +363,13 @@ def check() -> int:
                 errors.append(f"{name}：「关于」指向不存在的页面 [[{slug}]]")
         if len(set(c["about"])) != len(c["about"]):
             errors.append(f"{name}：「关于」里有重复页面")
+        if "关于关系" in c["fields"] and not c["about_edges"]:
+            errors.append(f"{name}：「关于关系」格式不对（应为 [[A]] `类型` [[B]]，多条用；分隔）")
+        for e in c["about_edges"]:
+            if e not in edges:
+                errors.append(f"{name}：「关于关系」指向不存在的边 {e[0]} `{e[1]}` {e[2]}（边要在 source 页的关联里声明）")
+            if e[0] not in c["about"] or e[2] not in c["about"]:
+                errors.append(f"{name}：「关于关系」的两端 {e[0]}、{e[2]} 必须都在「关于」里")
         for field in ("来源", "首次出现", "最近更新", "置信度", "状态"):
             if field not in c["fields"]:
                 errors.append(f"{name}：缺字段「{field}」")
@@ -360,7 +402,8 @@ def check() -> int:
                      + "、".join(removed[:20]) + ("……" if len(removed) > 20 else ""))
     rel_n = sum(len(c["relations"]) for c in claims)
     multi = sum(1 for c in claims if len(c["about"]) > 1)
-    print(f"Claim 共 {len(claims)} 条；关于多个页面的 {multi} 条；Claim 之间的关系 {rel_n} 条")
+    on_edge = sum(1 for c in claims if c["about_edges"])
+    print(f"Claim 共 {len(claims)} 条；关于多个页面的 {multi} 条；说明某条关联的 {on_edge} 条；Claim 之间的关系 {rel_n} 条")
     for w in warns:
         print(f"警告：{w}")
     if errors:

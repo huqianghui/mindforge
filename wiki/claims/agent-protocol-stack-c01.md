@@ -9,6 +9,7 @@ tags:
 ### Claim: 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具
 - **ID**：agent-protocol-stack-c01
 - **关于**：[[agent-protocol-stack]]、[[a2a-protocol]]、[[a2ui-protocol]]、[[ag-ui-protocol]]、[[model-context-protocol]]
+- **关于关系**：[[agent-protocol-stack]] `part-of` [[a2a-protocol]]；[[a2a-protocol]] `part-of` [[agent-protocol-stack]]；[[agent-protocol-stack]] `part-of` [[a2ui-protocol]]；[[a2ui-protocol]] `part-of` [[agent-protocol-stack]]；[[agent-protocol-stack]] `part-of` [[ag-ui-protocol]]；[[ag-ui-protocol]] `part-of` [[agent-protocol-stack]]；[[agent-protocol-stack]] `part-of` [[model-context-protocol]]；[[model-context-protocol]] `part-of` [[agent-protocol-stack]]
 - **来源**：[[AG-UI协议解析]]、[[A2UI协议解析]]、[[企业级A2A方案：从微服务治理到Agent互操作层]]、[[03-Model-Context-Protocol]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16

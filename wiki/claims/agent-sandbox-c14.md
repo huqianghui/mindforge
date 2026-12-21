@@ -9,6 +9,7 @@ tags:
 ### Claim: 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请
 - **ID**：agent-sandbox-c14
 - **关于**：[[agent-sandbox]]、[[relationship-based-access-control]]
+- **关于关系**：[[agent-sandbox]] `constrains` [[relationship-based-access-control]]；[[relationship-based-access-control]] `constrains` [[agent-sandbox]]
 - **来源**：[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]、[[AKS-Agent-Runtime系列01：Sandbox之外的三个平面]]
 - **首次出现**：2026-11-09
 - **最近更新**：2026-11-29

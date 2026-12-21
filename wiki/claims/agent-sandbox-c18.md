@@ -9,6 +9,7 @@ tags:
 ### Claim: actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元
 - **ID**：agent-sandbox-c18
 - **关于**：[[agent-sandbox]]、[[actor-snapshot-scheduling]]
+- **关于关系**：[[actor-snapshot-scheduling]] `part-of` [[agent-sandbox]]
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-29

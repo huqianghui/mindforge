@@ -72,6 +72,10 @@ related_methods:
 - [[video-production-route-selection-c02]] 写实人物在 3D 里的瓶颈是资产不是像素——底模里没有的结构，提高分辨率也生成不出来（0.6 · active）
 - [[video-production-route-selection-c03]] 三条路线的工程差别——改一处的方式、出片成本与时延、能留下什么、主要的坑各不相同（0.7 · active）
 - [[video-production-route-selection-c04]] 混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[video-generation-model]]：[[video-production-route-selection-c01]]
 <!-- CLAIMS:END -->
 
 ## 关联概念

@@ -38,6 +38,10 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 **也关于本页的 Claim**（主页面在别处）
 
 - [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.9 · active）
+
+**说明本页关联的 Claim**
+
+- [[context-projection]] `addresses` 本页：[[context-projection-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

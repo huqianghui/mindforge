@@ -34,6 +34,11 @@ related:
 - [[communication-c03]] 一句话里常混着三层——事实（别人可以核实）、评判（藏在形容词和定性里）、对方在意的（面子、位置、被怎样看待，不在字面上）；对方回击的往往是评判，两个人交换的都是评判，却都觉得自己在说事实（0.6 · active）
 - [[communication-c04]] 迂回是手段不是目的——真诚不用改，要改的是想到答案就直接说出口；先想清楚这句话要达到什么再选怎么说，选出来的常常还是直说，只是不带评判（0.6 · active）
 - [[communication-c05]] 对方问的是字面那一句，要的往往是另一件事——先回答他最想知道的，再排其余问题的先后（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[presentation-preparation]]：[[communication-c02]]
+- [[presentation-preparation]] `part-of` 本页：[[communication-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

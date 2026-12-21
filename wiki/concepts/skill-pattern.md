@@ -56,6 +56,11 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 - [[hermes-agent-c03]] Hermes 支持手动触发 Skill 生成（skill_manage 工具 + CLI + 对话指令）（0.9 · active）
 - [[hermes-agent-c04]] Hermes 的 Skill Validation（自动化质量检查）尚未完善（Issue #416）（0.7 · stale）
 - [[presentation-preparation-c02]] 这套准备流程适合做成"先提问、确认再往下"的分阶段 skill，放在 PPT 生成之前（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[presentation-preparation]] `implements` 本页：[[presentation-preparation-c02]]
+- 本页 `implements` [[presentation-preparation]]：[[presentation-preparation-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -96,6 +96,13 @@ related_methods: []
 **也关于本页的 Claim**（主页面在别处）
 
 - [[communication-c02]] 表达的准备顺序是先想清楚再动手——先回答目的、受众和要点，再选结构，最后才是页面或文字；交给 AI 生成时，这一步也不能省（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[communication]] `part-of` 本页：[[communication-c02]]
+- 本页 `implements` [[skill-pattern]]：[[presentation-preparation-c02]]
+- 本页 `part-of` [[communication]]：[[communication-c02]]
+- [[skill-pattern]] `implements` 本页：[[presentation-preparation-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

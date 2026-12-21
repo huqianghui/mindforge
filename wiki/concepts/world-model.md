@@ -51,6 +51,16 @@ related:
 - [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.65 · active）
 - [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（0.7 · active）
 - [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[diffusion-model]] `grounds` 本页：[[diffusion-model-c04]]
+- [[reinforcement-learning]] `contrasts` 本页：[[reinforcement-learning-c10]]
+- [[spatial-intelligence]] `grounds` 本页：[[spatial-intelligence-c01]]
+- [[video-generation-model]] `contrasts` 本页：[[world-model-c12]]、[[world-model-c13]]
+- 本页 `contrasts` [[reinforcement-learning]]：[[reinforcement-learning-c10]]
+- 本页 `part-of` [[embodied-ai]]：[[world-model-c07]]
+- 本页 `uses` [[spatial-intelligence]]：[[spatial-intelligence-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

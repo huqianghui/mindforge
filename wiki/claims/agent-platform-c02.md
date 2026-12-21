@@ -9,6 +9,7 @@ tags:
 ### Claim: 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写
 - **ID**：agent-platform-c02
 - **关于**：[[agent-platform]]、[[ai-gateway]]、[[agent-runtime]]
+- **关于关系**：[[ai-gateway]] `part-of` [[agent-platform]]
 - **来源**：[[AKS-Agent-Runtime系列00：导读]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29

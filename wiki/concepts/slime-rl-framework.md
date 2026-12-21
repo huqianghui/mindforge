@@ -41,6 +41,12 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 
 - [[agent-lightning-c10]] 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近（0.75 · active）
 - [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-lightning]] `contrasts` 本页：[[agent-lightning-c10]]
+- [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c03]]
+- 本页 `contrasts` [[agent-lightning]]：[[agent-lightning-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

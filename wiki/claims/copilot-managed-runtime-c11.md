@@ -9,6 +9,7 @@ tags:
 ### Claim: 创作入口再多，产物都是同一种静态 SPA、跑在同一个宿主里——Copilot Studio 生成的应用和手写的 React 应用在能力和限制上没有本质差别；"看起来像静态网站"是因为托管的确实是静态资源，只是前面多了一层身份与治理壳
 - **ID**：copilot-managed-runtime-c11
 - **关于**：[[copilot-managed-runtime]]、[[copilot-studio]]
+- **关于关系**：[[copilot-studio]] `uses` [[copilot-managed-runtime]]
 - **来源**：[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-11-24

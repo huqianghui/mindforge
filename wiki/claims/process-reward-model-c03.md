@@ -9,6 +9,7 @@ tags:
 ### Claim: RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏
 - **ID**：process-reward-model-c03
 - **关于**：[[process-reward-model]]、[[rlvr]]
+- **关于关系**：[[rlvr]] `uses` [[process-reward-model]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

@@ -9,6 +9,7 @@ tags:
 ### Claim: 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS
 - **ID**：voice-agent-build-approach-c04
 - **关于**：[[voice-agent-build-approach]]、[[copilot-studio]]
+- **关于关系**：[[voice-agent-build-approach]] `contrasts` [[copilot-studio]]；[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08

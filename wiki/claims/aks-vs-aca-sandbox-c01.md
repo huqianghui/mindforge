@@ -9,6 +9,7 @@ tags:
 ### Claim: ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产
 - **ID**：aks-vs-aca-sandbox-c01
 - **关于**：[[aks-vs-aca-sandbox]]、[[agent-sandbox]]
+- **关于关系**：[[aks-vs-aca-sandbox]] `part-of` [[agent-sandbox]]；[[agent-sandbox]] `part-of` [[aks-vs-aca-sandbox]]
 - **来源**：[[Agent基础设施系列11：AKS与ACA的沙箱选型]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29

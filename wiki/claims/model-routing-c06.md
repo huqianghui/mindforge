@@ -9,6 +9,7 @@ tags:
 ### Claim: 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一
 - **ID**：model-routing-c06
 - **关于**：[[model-routing]]、[[system-one-model]]
+- **关于关系**：[[model-routing]] `uses` [[system-one-model]]
 - **来源**：[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

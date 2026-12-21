@@ -9,6 +9,7 @@ tags:
 ### Claim: 三级优化阶梯 APO → SFT → RL，SFT 是微调权重最便宜稳的入口
 - **ID**：agent-lightning-c05
 - **关于**：[[agent-lightning]]、[[automatic-prompt-optimization]]
+- **关于关系**：[[automatic-prompt-optimization]] `part-of` [[agent-lightning]]
 - **来源**：[[Agent-Lightning系列02：框架全景]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-06-29

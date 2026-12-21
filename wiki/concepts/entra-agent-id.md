@@ -52,6 +52,10 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 **也关于本页的 Claim**（主页面在别处）
 
 - [[workload-identity-c02]] SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[workload-identity]] `contrasts` 本页：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

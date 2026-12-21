@@ -9,6 +9,7 @@ tags:
 ### Claim: agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读
 - **ID**：entra-agent-id-c08
 - **关于**：[[entra-agent-id]]、[[workload-identity]]
+- **关于关系**：[[workload-identity]] `contrasts` [[entra-agent-id]]
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

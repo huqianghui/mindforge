@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替
 - **ID**：reinforcement-learning-c04
 - **关于**：[[reinforcement-learning]]、[[rlvr]]
+- **关于关系**：[[rlvr]] `part-of` [[reinforcement-learning]]
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-06-29

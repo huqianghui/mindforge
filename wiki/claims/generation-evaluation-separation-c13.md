@@ -9,6 +9,7 @@ tags:
 ### Claim: FinOps 域实例：ROI 站在接收方算——"成功"由接收方判定不由生成方；评估门控独立于优化目标是内圈 RSI 的刹车；决策层可用不生成文本的模型来做
 - **ID**：generation-evaluation-separation-c13
 - **关于**：[[generation-evaluation-separation]]、[[cost-per-task]]、[[recursive-self-improvement]]
+- **关于关系**：[[generation-evaluation-separation]] `grounds` [[cost-per-task]]；[[cost-per-task]] `extends` [[generation-evaluation-separation]]；[[recursive-self-improvement]] `constrains` [[generation-evaluation-separation]]
 - **来源**：[[FinOps系列01：从token价格到任务花费]]、[[FinOps系列02：数据飞轮与RSI]]、[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

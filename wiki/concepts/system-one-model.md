@@ -48,6 +48,11 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 - [[cost-per-task-c06]] 实践对照——Jev 判断层压低的是第一项与时间，成功率与错误成本那一项要靠验收器、置信度门控与人工确认守住（0.7 · active）
 - [[decision-policy-executor-split-c04]] 路由粒度是任务不是 input——升降级不对称，Jev 回答的是"当前情况是否值得打破绑定"而非"这条消息属哪一档"（0.75 · active）
 - [[model-routing-c06]] 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[model-routing]] `uses` 本页：[[model-routing-c06]]
+- 本页 `uses` [[confidence-calibration]]：[[confidence-calibration-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线
 - **ID**：apache-ossie-c01
 - **关于**：[[apache-ossie]]、[[owl]]、[[fabric-iq]]、[[semantic-layer]]
+- **关于关系**：[[apache-ossie]] `contrasts` [[owl]]；[[owl]] `contrasts` [[apache-ossie]]；[[apache-ossie]] `implements` [[semantic-layer]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16

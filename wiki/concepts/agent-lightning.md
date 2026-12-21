@@ -53,6 +53,15 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.8 · stale）
 - [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
 - [[verl-c03]] agent-lightning 对 VERL 是架构锁定，而非简单依赖（0.9 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[slime-rl-framework]]：[[agent-lightning-c10]]
+- 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]、[[verl-c03]]
+- [[automatic-prompt-optimization]] `part-of` 本页：[[agent-lightning-c05]]、[[agent-lightning-c06]]
+- [[prompt-optimization-tool-selection]] `constrains` 本页：[[prompt-optimization-tool-selection-c01]]
+- [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c04]]
+- [[slime-rl-framework]] `contrasts` 本页：[[agent-lightning-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

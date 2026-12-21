@@ -9,6 +9,7 @@ tags:
 ### Claim: Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝
 - **ID**：ai-gateway-c12
 - **关于**：[[ai-gateway]]、[[workload-identity]]
+- **关于关系**：[[ai-gateway]] `uses` [[workload-identity]]
 - **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]
 - **首次出现**：2026-11-26
 - **最近更新**：2026-11-29

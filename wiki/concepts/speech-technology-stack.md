@@ -41,6 +41,11 @@ related:
 - [[speech-technology-stack-c11]] 采样率与编解码按方向分——上行为机器听（识别器原生 16 kHz，8 kHz 以内信息足够），下行为人听（TTS 24 kHz 保 8~12 kHz 亮度）；Voice Live 输入默认 24 kHz 是协议继承，级联配置降 16 kHz 省三分之一上行且转写无差异；WS 上行只收 pcm16 / G.711 无 Opus，Opus 48 kHz 只是时钟标签（0.8 · active）
 - [[speech-technology-stack-c12]] Speech Out 层的"声"与 LLM 层的"字"是两套控制面——语速、表现力 / 情绪、发音走 `session.voice` 会话级参数而非逐句 SSML；旋钮不等于生效要靠回显断言；`voice.type` 与模型是硬约束，配错静默失败（0.8 · active）
 - [[speech-technology-stack-c13]] Opus 是编码格式而非 WebRTC 专属，"只有 WebRTC 能用 Opus"是 Voice Live WS 接口限制——WS 输入只收 pcm16 / G.711；只想省带宽可只在浏览器到后端一段用 Opus，想消除卡顿则必须换 WebRTC（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[grapheme-to-phoneme]] `part-of` 本页：[[speech-technology-stack-c04]]
+- 本页 `produces` [[intelligent-dictation]]：[[speech-technology-stack-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

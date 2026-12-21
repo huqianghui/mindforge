@@ -39,6 +39,11 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 - [[graph-engineering-c04]] 成本红线与失败模式的量化边界（归口详见 loop-engineering / wiki-over-rag 两页）（0.75 · active）
 - [[graph-engineering-c05]] "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层（0.7 · active）
 - [[graph-engineering-c06]] 外部文献共现只能产出"候选边"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是"值得看一眼"，不能当证据直接进图（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-framework]] `contrasts` 本页：[[graph-engineering-c02]]
+- 本页 `contrasts` [[agent-framework]]：[[graph-engineering-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

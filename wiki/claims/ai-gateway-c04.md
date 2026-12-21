@@ -9,6 +9,7 @@ tags:
 ### Claim: MCP 聚合有两面——多个 server 合成一个入口、按工具授权让 tools/list 只露出允许的；但任一目标起不来整个入口初始化失败
 - **ID**：ai-gateway-c04
 - **关于**：[[ai-gateway]]、[[model-context-protocol]]
+- **关于关系**：[[ai-gateway]] `uses` [[model-context-protocol]]；[[model-context-protocol]] `uses` [[ai-gateway]]
 - **来源**：[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-15

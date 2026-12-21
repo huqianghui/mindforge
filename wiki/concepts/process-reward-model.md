@@ -37,6 +37,10 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 **也关于本页的 Claim**（主页面在别处）
 
 - [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[rlvr]] `uses` 本页：[[process-reward-model-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -98,6 +98,11 @@ related_methods: []
 **也关于本页的 Claim**（主页面在别处）
 
 - [[negative-feedback-c06]] 个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[is-ought-problem]] `grounds` 本页：[[six-layer-thinking-loop-c05]]
+- 本页 `implements` [[negative-feedback]]：[[negative-feedback-c06]]、[[six-layer-thinking-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

@@ -9,6 +9,7 @@ tags:
 ### Claim: Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层
 - **ID**：agent-harness-c03
 - **关于**：[[agent-harness]]、[[agent-runtime]]
+- **关于关系**：[[agent-harness]] `contrasts` [[agent-runtime]]；[[agent-runtime]] `contrasts` [[agent-harness]]
 - **来源**：[[2026-08-10-周一]]
 - **首次出现**：2026-08-10
 - **最近更新**：2026-08-10

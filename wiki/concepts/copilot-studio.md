@@ -63,6 +63,19 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（0.7 · active）
 - [[voice-agent-build-approach-c04]] 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS（0.7 · active）
 - [[voice-agent-build-approach-c05]] Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-platform]] `implements` 本页：[[agent-platform-c01]]
+- 本页 `contrasts` [[foundry-agent-service]]：[[foundry-agent-service-c04]]
+- 本页 `contrasts` [[voice-agent-build-approach]]：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
+- 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
+- 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c10]]、[[azure-copilot-ecosystem-c11]]
+- 本页 `uses` [[agent-harness]]：[[agent-harness-c06]]
+- 本页 `uses` [[copilot-managed-runtime]]：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]
+- [[foundry-agent-service]] `contrasts` 本页：[[foundry-agent-service-c04]]
+- [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c02]]、[[microsoft-ai-pillars-selection-c04]]
+- [[voice-agent-build-approach]] `contrasts` 本页：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

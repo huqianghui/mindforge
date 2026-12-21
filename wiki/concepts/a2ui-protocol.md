@@ -42,6 +42,13 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 - [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（0.7 · active）
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（0.75 · active）
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[ag-ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
+- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
+- [[ag-ui-protocol]] `contrasts` 本页：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
+- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

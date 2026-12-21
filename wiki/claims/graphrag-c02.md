@@ -9,6 +9,7 @@ tags:
 ### Claim: 本体与 GraphRAG 的图是"有栏目没内容"与"有内容没栏目"——知识图谱领域本有类型层与事实层之分（TBox / ABox），GraphRAG 为省掉专家建模有意把 schema 做弱
 - **ID**：graphrag-c02
 - **关于**：[[graphrag]]、[[enterprise-ontology]]
+- **关于关系**：[[graphrag]] `contrasts` [[enterprise-ontology]]；[[enterprise-ontology]] `contrasts` [[graphrag]]
 - **来源**：[[GraphRAG系列01：GraphRAG的图和本体的图]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06

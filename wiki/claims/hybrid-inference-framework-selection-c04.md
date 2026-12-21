@@ -9,6 +9,7 @@ tags:
 ### Claim: 六层降本归因拆分——架构定长期价格下限、推理系统定可售吞吐、限时折扣定短期市场价；选型口径应升级为"每成功任务成本"
 - **ID**：hybrid-inference-framework-selection-c04
 - **关于**：[[hybrid-inference-framework-selection]]、[[cost-per-task]]
+- **关于关系**：[[cost-per-task]] `grounds` [[hybrid-inference-framework-selection]]
 - **来源**：[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
 - **首次出现**：2026-08-31
 - **最近更新**：2026-11-07

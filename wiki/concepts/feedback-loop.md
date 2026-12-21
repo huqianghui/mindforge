@@ -40,6 +40,12 @@ related:
 
 - [[negative-feedback-c06]] 个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点（0.5 · active）
 - [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[negative-feedback]]：[[feedback-loop-c04]]
+- [[meta-harness]] `implements` 本页：[[feedback-loop-c02]]
+- [[reconciliation-loop]] `part-of` 本页：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

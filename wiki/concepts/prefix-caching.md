@@ -50,6 +50,11 @@ related:
 
 - [[hybrid-linear-attention-architecture-c04]] Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug（0.85 · active）
 - [[model-routing-c07]] 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[hybrid-linear-attention-architecture]] `constrains` 本页：[[hybrid-linear-attention-architecture-c04]]
+- [[inference-routing]] `uses` 本页：[[prefix-caching-c13]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

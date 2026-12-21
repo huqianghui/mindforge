@@ -9,6 +9,7 @@ tags:
 ### Claim: PIKE-RAG 的核心不是实体关系图，而是多层异构图、用原子问题做索引和按知识拆解任务；问题按难度分 L1~L4，同一个问题属于哪一类会随知识库里有什么而变
 - **ID**：graphrag-c03
 - **关于**：[[graphrag]]、[[pike-rag]]
+- **关于关系**：[[graphrag]] `contrasts` [[pike-rag]]；[[pike-rag]] `contrasts` [[graphrag]]
 - **来源**：[[GraphRAG系列01：GraphRAG的图和本体的图]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06

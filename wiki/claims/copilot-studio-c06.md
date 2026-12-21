@@ -9,6 +9,7 @@ tags:
 ### Claim: 浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制
 - **ID**：copilot-studio-c06
 - **关于**：[[copilot-studio]]、[[agent-harness]]、[[copilot-managed-runtime]]
+- **关于关系**：[[copilot-studio]] `uses` [[copilot-managed-runtime]]
 - **来源**：[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Copilot-Studio系列06：Standard-Agent的配置与发布]]、[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]、[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-10-29

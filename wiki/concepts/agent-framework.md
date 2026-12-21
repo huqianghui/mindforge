@@ -53,6 +53,15 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - [[agent-harness-c02]] Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"（0.75 · active）
 - [[agent-paradigms-c03]] 所有 Agent 框架本质只做三件事（0.7 · active）
 - [[graph-engineering-c02]] 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级（0.8 · stale）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[graph-engineering]]：[[graph-engineering-c02]]
+- 本页 `part-of` [[agent-infra-three-layers]]：[[agent-framework-c06]]
+- 本页 `produces` [[agent-harness]]：[[agent-framework-c04]]、[[agent-harness-c02]]
+- 本页 `uses` [[ag-ui-protocol]]：[[agent-framework-c06]]
+- [[agent-harness]] `contrasts` 本页：[[agent-harness-c02]]
+- [[graph-engineering]] `contrasts` 本页：[[graph-engineering-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

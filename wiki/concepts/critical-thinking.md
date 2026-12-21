@@ -41,6 +41,10 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[human-ai-collaboration-c02]] 越信任 AI，投入的批判性思考越少；对自己越有把握，批判性思考越多——GenAI 把批判性思考的重心移到核对信息、整合回答和对任务负责上（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[human-ai-collaboration]] `uses` 本页：[[human-ai-collaboration-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

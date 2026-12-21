@@ -37,6 +37,11 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 - [[mcp-vs-cli-c06]] WebMCP 把工具集成的选型从 MCP/CLI 二元扩展为三层——自家页面场景的最优解（0.7 · active）
 - [[mcp-vs-cli-c07]] MCP 的非典型用法——同一产品内部 CLI↔native helper 的解耦协议（0.8 · active）
 - [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `extends` [[model-context-protocol]]：[[mcp-vs-cli-c04]]
+- [[model-context-protocol]] `extends` 本页：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

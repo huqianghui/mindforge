@@ -9,6 +9,7 @@ tags:
 ### Claim: VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性
 - **ID**：rl-infra-framework-selection-c03
 - **关于**：[[rl-infra-framework-selection]]、[[slime-rl-framework]]、[[verl]]
+- **关于关系**：[[rl-infra-framework-selection]] `produces` [[slime-rl-framework]]
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07

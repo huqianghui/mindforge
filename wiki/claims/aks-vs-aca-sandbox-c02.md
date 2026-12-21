@@ -9,6 +9,7 @@ tags:
 ### Claim: Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作
 - **ID**：aks-vs-aca-sandbox-c02
 - **关于**：[[aks-vs-aca-sandbox]]、[[kata-containers]]
+- **关于关系**：[[aks-vs-aca-sandbox]] `uses` [[kata-containers]]
 - **来源**：[[Agent基础设施系列11：AKS与ACA的沙箱选型]]、[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29

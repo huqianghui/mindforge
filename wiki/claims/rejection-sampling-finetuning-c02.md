@@ -9,6 +9,7 @@ tags:
 ### Claim: "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费
 - **ID**：rejection-sampling-finetuning-c02
 - **关于**：[[rejection-sampling-finetuning]]、[[automatic-prompt-optimization]]
+- **关于关系**：[[rejection-sampling-finetuning]] `contrasts` [[automatic-prompt-optimization]]；[[automatic-prompt-optimization]] `contrasts` [[rejection-sampling-finetuning]]
 - **来源**：[[Agent-Lightning系列05：SFT路线剖析]]
 - **首次出现**：2026-06-26
 - **最近更新**：2026-07-06

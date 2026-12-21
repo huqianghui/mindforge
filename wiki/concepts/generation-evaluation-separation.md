@@ -49,6 +49,16 @@ related:
 - [[generation-evaluation-separation-c15]] 测量工具的可观测性纪律（弱网域续证）——六轮里五轮无效全在测试工具而非被测逻辑；转向点是让工具报告它测到了什么而不只是通过或失败；限速范围要与生产拓扑一致；实测锚点与推导区间分开标；"有没有声音"用瞬时量不用累积计数器（0.85 · active）
 - [[generation-evaluation-separation-c16]] agent 路由域实例——"调用成功、格式正确、参数回显"都不能证明某个 agent 接手了；要用只有它才会产生的指纹、问裸问题、设两组对照，且测试题要先确认不在被测方的资料里（0.8 · active）
 - [[generation-evaluation-separation-c17]] 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[ai-writing-fingerprint]] `uses` 本页：[[generation-evaluation-separation-c03]]
+- [[cost-per-task]] `extends` 本页：[[generation-evaluation-separation-c13]]
+- 本页 `grounds` [[cost-per-task]]：[[generation-evaluation-separation-c13]]
+- 本页 `uses` [[ai-writing-fingerprint]]：[[generation-evaluation-separation-c03]]
+- [[meta-harness]] `implements` 本页：[[generation-evaluation-separation-c02]]
+- [[recursive-self-improvement]] `constrains` 本页：[[generation-evaluation-separation-c13]]
+- [[spec-driven-development]] `implements` 本页：[[generation-evaluation-separation-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

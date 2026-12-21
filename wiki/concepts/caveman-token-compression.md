@@ -41,6 +41,11 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 
 - [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（0.7 · active）
 - [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.4 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[rtk-token-compression]]：[[rtk-token-compression-c04]]
+- [[rtk-token-compression]] `contrasts` 本页：[[rtk-token-compression-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集
 - **ID**：harness-engineering-c01
 - **关于**：[[harness-engineering]]、[[agent-harness]]、[[context-engineering]]
+- **关于关系**：[[context-engineering]] `part-of` [[harness-engineering]]
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06

@@ -55,6 +55,14 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 **也关于本页的 Claim**（主页面在别处）
 
 - [[online-learning-c05]] 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- [[online-learning]] `contrasts` 本页：[[online-learning-c05]]、[[reinforcement-learning-c08]]
+- 本页 `contrasts` [[online-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
+- 本页 `contrasts` [[world-model]]：[[reinforcement-learning-c10]]
+- [[rlvr]] `part-of` 本页：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
+- [[world-model]] `contrasts` 本页：[[reinforcement-learning-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

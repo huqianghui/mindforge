@@ -67,6 +67,10 @@ related_methods:
 - [[wiki-over-rag-for-personal-knowledge-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
 - [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.7 · active）
 - [[wiki-over-rag-for-personal-knowledge-c04]] 独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图（0.8 · stale）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[llm-wiki]]：[[wiki-over-rag-for-personal-knowledge-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: ReAct 是 Agent Loop 的最小完备形式
 - **ID**：react-paradigm-c02
 - **关于**：[[react-paradigm]]、[[agent-loop-architecture]]
+- **关于关系**：[[react-paradigm]] `implements` [[agent-loop-architecture]]
 - **来源**：[[Agent范式与人类问题处理模式]]
 - **首次出现**：2026-03-25
 - **最近更新**：2026-04-17

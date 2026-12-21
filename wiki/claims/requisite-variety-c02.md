@@ -9,6 +9,7 @@ tags:
 ### Claim: 定律决定 FDE 的存在条件——内部 Regulator 有 variety 天花板，外部调节器天然更丰富
 - **ID**：requisite-variety-c02
 - **关于**：[[requisite-variety]]、[[forward-deployed-engineer]]
+- **关于关系**：[[requisite-variety]] `grounds` [[forward-deployed-engineer]]
 - **来源**：[[FDE职业进化论]]
 - **首次出现**：2026-05-30
 - **最近更新**：2026-08-04

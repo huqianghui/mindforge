@@ -9,6 +9,7 @@ tags:
 ### Claim: Scaling Laws 是 Bitter Lesson 的定量化证明
 - **ID**：scaling-laws-c01
 - **关于**：[[scaling-laws]]、[[bitter-lesson]]
+- **关于关系**：[[scaling-laws]] `implements` [[bitter-lesson]]
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-03-21
 - **最近更新**：2026-07-06

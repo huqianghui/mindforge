@@ -9,6 +9,7 @@ tags:
 ### Claim: Copilot Studio 把 harness 与 runtime 打包出售——选 harness 即选 runtime，依赖管理被扩展点取代
 - **ID**：agent-harness-c06
 - **关于**：[[agent-harness]]、[[copilot-studio]]
+- **关于关系**：[[copilot-studio]] `uses` [[agent-harness]]
 - **来源**：[[2026-08-10-周一]]
 - **首次出现**：2026-08-10
 - **最近更新**：2026-11-07

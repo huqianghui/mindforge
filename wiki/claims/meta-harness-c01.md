@@ -9,6 +9,7 @@ tags:
 ### Claim: Meta-Harness 给出了比业界主流更精确的 Harness 定义
 - **ID**：meta-harness-c01
 - **关于**：[[meta-harness]]、[[agent-harness]]
+- **关于关系**：[[agent-harness]] `extends` [[meta-harness]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16

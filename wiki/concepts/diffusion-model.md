@@ -33,6 +33,10 @@ related:
 - [[diffusion-model-c02]] 扩散与 flow matching 是同一框架的两种参数化——谱系 DDPM → score-based SDE → flow matching，直线路径换来步数优势与确定性复现（0.7 · active）
 - [[diffusion-model-c03]] flow matching 已成具身域跨线路共同底座；Cosmos 双轨是"表示连续还是离散决定生成机制"的受控对照（0.7 · active）
 - [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[world-model]]：[[diffusion-model-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

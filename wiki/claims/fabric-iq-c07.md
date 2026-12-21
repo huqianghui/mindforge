@@ -9,6 +9,7 @@ tags:
 ### Claim: 新版本体的键只能是单值、一张表只能有一种绑定用途——`keyProperty` 只能写一个属性（规范写明 scalar and singular），复合身份要在上游生成稳定键；同一张表不能既是某个实体的 backing table、又是关系的 junction table，否则报 `BackingTableBoundMoreThanOnce`；要在关系上保留属性（如分摊金额），就把中间表做成实体，用两条有向关系连两端
 - **ID**：fabric-iq-c07
 - **关于**：[[fabric-iq]]、[[owl]]、[[apache-ossie]]
+- **关于关系**：[[fabric-iq]] `uses` [[apache-ossie]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16

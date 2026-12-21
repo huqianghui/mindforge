@@ -9,6 +9,7 @@ tags:
 ### Claim: 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点
 - **ID**：credential-out-of-sandbox-c08
 - **关于**：[[credential-out-of-sandbox]]、[[aca-sandboxes]]
+- **关于关系**：[[aca-sandboxes]] `implements` [[credential-out-of-sandbox]]
 - **来源**：[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]、[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29

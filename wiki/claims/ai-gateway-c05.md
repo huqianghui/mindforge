@@ -9,6 +9,7 @@ tags:
 ### Claim: A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结
 - **ID**：ai-gateway-c05
 - **关于**：[[ai-gateway]]、[[a2a-protocol]]
+- **关于关系**：[[ai-gateway]] `uses` [[a2a-protocol]]
 - **来源**：[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-15

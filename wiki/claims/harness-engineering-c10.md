@@ -9,6 +9,7 @@ tags:
 ### Claim: 控制论是 Harness Engineering 的理论根基——三层控制模型
 - **ID**：harness-engineering-c10
 - **关于**：[[harness-engineering]]、[[agent-harness]]、[[cybernetics-agent-design]]
+- **关于关系**：[[cybernetics-agent-design]] `grounds` [[harness-engineering]]
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-07-06

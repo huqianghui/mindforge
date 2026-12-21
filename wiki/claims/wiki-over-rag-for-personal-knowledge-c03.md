@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并
 - **ID**：wiki-over-rag-for-personal-knowledge-c03
 - **关于**：[[wiki-over-rag-for-personal-knowledge]]、[[llm-wiki]]
+- **关于关系**：[[wiki-over-rag-for-personal-knowledge]] `grounds` [[llm-wiki]]
 - **来源**：[[2026-04-23-周四]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23

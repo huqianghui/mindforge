@@ -9,6 +9,7 @@ tags:
 ### Claim: Fabric IQ 是微软首次正式采用"Ontology"
 - **ID**：enterprise-ontology-c02
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]
 - **来源**：[[Microsoft-Fabric-IQ与本体论]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

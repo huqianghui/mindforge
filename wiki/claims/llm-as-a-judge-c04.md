@@ -9,6 +9,7 @@ tags:
 ### Claim: Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"
 - **ID**：llm-as-a-judge-c04
 - **关于**：[[llm-as-a-judge]]、[[reward-design-three-inputs]]
+- **关于关系**：[[llm-as-a-judge]] `grounds` [[reward-design-three-inputs]]
 - **来源**：[[Evaluator概念全景]]
 - **首次出现**：2026-08-03
 - **最近更新**：2026-08-03

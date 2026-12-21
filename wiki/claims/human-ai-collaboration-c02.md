@@ -9,6 +9,7 @@ tags:
 ### Claim: 越信任 AI，投入的批判性思考越少；对自己越有把握，批判性思考越多——GenAI 把批判性思考的重心移到核对信息、整合回答和对任务负责上
 - **ID**：human-ai-collaboration-c02
 - **关于**：[[human-ai-collaboration]]、[[critical-thinking]]
+- **关于关系**：[[human-ai-collaboration]] `uses` [[critical-thinking]]
 - **来源**：[[与AI相处之道三：AI时代的健脑房]]
 - **首次出现**：2026-12-11
 - **最近更新**：2026-12-13

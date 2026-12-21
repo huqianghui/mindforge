@@ -55,6 +55,14 @@ related:
 - [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（0.7 · active）
 - [[enterprise-ontology-c27]] 映射是本体和数据之间独立的一层，而且要分两步——语义模型的 `source` / `expression` 做"物理列 → 分析字段"，映射才做"分析模型里的记录或字段 → 本体里的对象、身份和角色"；开放标准是 R2RML / RML（Ossie 另有映射文档），开源实现如 Ontop 把 SPARQL 改写成 SQL、RMLMapper，Fabric IQ 里对应数据绑定（backing table、列映射、junction table）；几个来源各有内部键时还要一步对照或实体解析（0.7 · active）
 - [[fabric-iq-c08]] 从语义模型一键生成本体的边界——表变实体类型、列变属性、已定义的关系变关系类型、DAX 度量变本体指标（公式仍由源模型维护）；生成后要手动复核实体键（尤其多键场景）、给关系类型绑定数据、重命名、整体复查，时序属性不自动建；"下单客户还是付款客户"这类角色歧义生成器不知道，要人确认；语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[apache-ossie]] `implements` 本页：[[apache-ossie-c01]]、[[semantic-layer-c05]]
+- [[enterprise-ontology]] `part-of` 本页：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
+- [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c08]]、[[semantic-layer-c06]]
+- 本页 `contrasts` [[fabric-iq]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
+- 本页 `part-of` [[enterprise-ontology]]：[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

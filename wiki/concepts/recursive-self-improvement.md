@@ -54,6 +54,14 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（0.6 · active）
 - [[skillopt-c08]] SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay（0.6 · active）
 - [[skillopt-c09]] best_skill.md 是 RSI"积累能力本身"这类资产的具体形态；bad-case 挖掘循环同构于 Jev 企业侧校准回流——优化对象从 skill 文本换成决策模型 + confidence + workflow 策略（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[data-flywheel]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
+- 本页 `constrains` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c13]]
+- 本页 `contrasts` [[data-flywheel]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
+- 本页 `uses` [[automatic-prompt-optimization]]：[[recursive-self-improvement-c03]]
+- 本页 `uses` [[skillopt]]：[[recursive-self-improvement-c03]]、[[skillopt-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

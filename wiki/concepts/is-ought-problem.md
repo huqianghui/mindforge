@@ -44,6 +44,10 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[six-layer-thinking-loop-c05]] 实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个"谁"，L3 把"所以应该"写成三句话，写出中间那条原则（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[six-layer-thinking-loop]]：[[six-layer-thinking-loop-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

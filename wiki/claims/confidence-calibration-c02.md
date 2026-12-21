@@ -9,6 +9,7 @@ tags:
 ### Claim: RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差
 - **ID**：confidence-calibration-c02
 - **关于**：[[confidence-calibration]]、[[system-one-model]]
+- **关于关系**：[[system-one-model]] `uses` [[confidence-calibration]]
 - **来源**：[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

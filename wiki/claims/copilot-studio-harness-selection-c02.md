@@ -9,6 +9,7 @@ tags:
 ### Claim: 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦
 - **ID**：copilot-studio-harness-selection-c02
 - **关于**：[[copilot-studio-harness-selection]]、[[agent-harness]]
+- **关于关系**：[[copilot-studio-harness-selection]] `uses` [[agent-harness]]；[[agent-harness]] `uses` [[copilot-studio-harness-selection]]
 - **来源**：[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Copilot-Studio系列04：Agent、Workflow与App的协作]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-10-29

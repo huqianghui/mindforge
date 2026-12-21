@@ -9,6 +9,7 @@ tags:
 ### Claim: APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件
 - **ID**：automatic-prompt-optimization-c06
 - **关于**：[[automatic-prompt-optimization]]、[[skillopt]]
+- **关于关系**：[[automatic-prompt-optimization]] `contrasts` [[skillopt]]；[[skillopt]] `contrasts` [[automatic-prompt-optimization]]
 - **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-07-15

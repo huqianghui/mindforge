@@ -37,6 +37,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[frame-driven-rendering]]：[[clock-driven-rendering-c04]]
+- 本页 `extends` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
+- [[frame-driven-rendering]] `contrasts` 本页：[[clock-driven-rendering-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

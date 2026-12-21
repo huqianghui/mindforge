@@ -34,6 +34,10 @@ Skill Runtime 是解决 Context 爆炸问题的范式方案：从 document-centr
 - [[skill-runtime-c05]] Agent Skills 规范只定义包格式不定义执行环境——scripts 层是 skill 可移植性的隐藏断层（0.9 · active）
 - [[skill-runtime-c06]] 托管 runtime 下 skill 脚本的四条实操策略——最小公分母、降级路径、重依赖走 MCP、探针实测（0.75 · active）
 - [[skill-runtime-c07]] 纯 skill 意味着约束力从 L1 降到 L2/L3——硬门禁场景仍需 hook 兜底（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[context-projection]]：[[skill-runtime-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

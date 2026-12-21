@@ -53,6 +53,16 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 - [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（0.6 · active）
 - [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[agentic-rag]] `part-of` 本页：[[rag-architecture-comparison-c12]]
+- [[fabric-iq]] `part-of` 本页：[[rag-architecture-comparison-c02]]
+- [[graphrag]] `part-of` 本页：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
+- [[llm-wiki]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
+- [[og-rag]] `part-of` 本页：[[rag-architecture-comparison-c13]]
+- [[pike-rag]] `part-of` 本页：[[rag-architecture-comparison-c12]]
+- 本页 `contrasts` [[llm-wiki]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

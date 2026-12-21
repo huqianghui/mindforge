@@ -9,6 +9,7 @@ tags:
 ### Claim: 谁来长期维护就选谁的平台——业务团队维护选 Copilot Studio，平台团队维护选 Foundry
 - **ID**：microsoft-ai-pillars-selection-c02
 - **关于**：[[microsoft-ai-pillars-selection]]、[[copilot-studio]]
+- **关于关系**：[[microsoft-ai-pillars-selection]] `uses` [[copilot-studio]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08

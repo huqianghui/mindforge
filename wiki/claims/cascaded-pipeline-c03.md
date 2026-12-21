@@ -9,6 +9,7 @@ tags:
 ### Claim: 级联失败是 Harness Engineering 出现的核心驱动力
 - **ID**：cascaded-pipeline-c03
 - **关于**：[[cascaded-pipeline]]、[[agent-harness]]、[[harness-engineering]]
+- **关于关系**：[[cascaded-pipeline]] `grounds` [[harness-engineering]]
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-02
 - **最近更新**：2026-04-17

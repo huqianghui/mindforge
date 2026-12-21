@@ -9,6 +9,7 @@ tags:
 ### Claim: 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同
 - **ID**：method-agnostic-c04
 - **关于**：[[method-agnostic]]、[[automatic-prompt-optimization]]
+- **关于关系**：[[automatic-prompt-optimization]] `part-of` [[method-agnostic]]
 - **来源**：[[automatic-prompt-optimization]]、[[rejection-sampling-finetuning]]
 - **首次出现**：2026-06
 - **最近更新**：2026-07-02

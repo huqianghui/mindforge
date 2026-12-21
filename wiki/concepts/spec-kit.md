@@ -29,6 +29,10 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 - [[spec-kit-c03]] Constitution 是 Workflow 层项目记忆，与 System Prompt 层是层级错配关系（0.8 · active）
 - [[spec-kit-c04]] Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session（0.7 · stale）
 - [[spec-kit-c05]] Scope 粒度——一个 User Value 一个 Spec，Task 约等于可独立提 PR 单元（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[spec-driven-development]]：[[spec-kit-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

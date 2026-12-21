@@ -43,6 +43,11 @@ related:
 
 - [[feedback-loop-c04]] 云资源治理域实例——事件路径负责"及时"、定时扫描负责"全"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人（0.75 · active）
 - [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[feedback-loop]] `uses` 本页：[[feedback-loop-c04]]
+- [[six-layer-thinking-loop]] `implements` 本页：[[negative-feedback-c06]]、[[six-layer-thinking-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -49,6 +49,14 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 - [[agent-sandbox-c20]] 池化沙箱不套用服务端的隔离运行时配置——Pool 模板漏写 runtimeClassName 就静默跑成 runc，且宽松 toleration 会让它混跑在 Kata 节点上（0.85 · active）
 - [[agent-sandbox-c22]] 暂停语义两种——agent-sandbox 的 Suspended 只留 PVC、OpenSandbox 的快照保留整个 rootfs；预热池补货与暂停恢复抢同一份 Kata 容量（0.8 · active）
 - [[aks-vs-aca-sandbox-c02]] Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[aca-sandboxes]] `contrasts` 本页：[[kata-containers-c05]]
+- [[agent-sandbox]] `part-of` 本页：[[agent-sandbox-c01]]
+- [[aks-vs-aca-sandbox]] `uses` 本页：[[aks-vs-aca-sandbox-c02]]
+- 本页 `contrasts` [[aca-sandboxes]]：[[kata-containers-c05]]
+- 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

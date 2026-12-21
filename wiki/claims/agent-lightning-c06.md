@@ -9,6 +9,7 @@ tags:
 ### Claim: 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点
 - **ID**：agent-lightning-c06
 - **关于**：[[agent-lightning]]、[[automatic-prompt-optimization]]、[[verl]]
+- **关于关系**：[[automatic-prompt-optimization]] `part-of` [[agent-lightning]]；[[agent-lightning]] `uses` [[verl]]
 - **来源**：[[Agent-Lightning系列02：框架全景]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-11-07

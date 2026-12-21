@@ -9,6 +9,7 @@ tags:
 ### Claim: 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管
 - **ID**：agent-infra-three-layers-c02
 - **关于**：[[agent-infra-three-layers]]、[[agent-harness]]
+- **关于关系**：[[agent-infra-three-layers]] `contrasts` [[agent-harness]]；[[agent-harness]] `contrasts` [[agent-infra-three-layers]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

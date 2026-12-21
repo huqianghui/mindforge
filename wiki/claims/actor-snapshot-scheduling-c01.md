@@ -9,6 +9,7 @@ tags:
 ### Claim: actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数
 - **ID**：actor-snapshot-scheduling-c01
 - **关于**：[[actor-snapshot-scheduling]]、[[agent-sandbox]]
+- **关于关系**：[[actor-snapshot-scheduling]] `part-of` [[agent-sandbox]]
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-29

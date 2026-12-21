@@ -9,6 +9,7 @@ tags:
 ### Claim: judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官
 - **ID**：llm-as-a-judge-c06
 - **关于**：[[llm-as-a-judge]]、[[end-of-turn-detection]]
+- **关于关系**：[[llm-as-a-judge]] `contrasts` [[end-of-turn-detection]]；[[end-of-turn-detection]] `contrasts` [[llm-as-a-judge]]
 - **来源**：[[Voice-Live系列08：应答门控]]、[[世界模型系列05：像素路线与Cosmos]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25

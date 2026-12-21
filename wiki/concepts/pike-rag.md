@@ -53,6 +53,17 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 - [[og-rag-c07]] OG-RAG、GraphRAG、PIKE-RAG 都出自微软，但来自不同团队，不是一条演进线——GraphRAG（微软研究院，2024-04）先打底，OG-RAG（微软研究院西雅图，2024-12）与 PIKE-RAG（微软亚洲研究院，2025-01）都拿 GraphRAG 做基线，彼此没有引用、代码也不互相依赖，是对 GraphRAG 专业领域短板的两种独立回应：一个让人用本体定结构，一个让 LLM 从语料里归纳结构（0.8 · active）
 - [[rag-architecture-comparison-c12]] 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由（0.6 · active）
 - [[rag-architecture-comparison-c13]] OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[enterprise-ontology]] `contrasts` 本页：[[enterprise-ontology-c23]]
+- [[graphrag]] `contrasts` 本页：[[graphrag-c03]]、[[pike-rag-c06]]
+- [[og-rag]] `contrasts` 本页：[[og-rag-c07]]
+- 本页 `contrasts` [[enterprise-ontology]]：[[enterprise-ontology-c23]]
+- 本页 `contrasts` [[graphrag]]：[[graphrag-c03]]、[[pike-rag-c06]]
+- 本页 `contrasts` [[og-rag]]：[[og-rag-c07]]
+- 本页 `extends` [[agentic-rag]]：[[agentic-rag-c03]]
+- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

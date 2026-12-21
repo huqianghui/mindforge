@@ -63,6 +63,18 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.9 · active）
 - [[skillopt-c06]] APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式（0.85 · active）
 - [[skillopt-c07]] 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[rejection-sampling-finetuning]]：[[rejection-sampling-finetuning-c02]]
+- 本页 `contrasts` [[skillopt]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
+- 本页 `part-of` [[agent-lightning]]：[[agent-lightning-c05]]、[[agent-lightning-c06]]
+- 本页 `part-of` [[method-agnostic]]：[[method-agnostic-c04]]
+- [[prompt-optimization-maturity-ladder]] `uses` 本页：[[automatic-prompt-optimization-c08]]
+- [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c03]]
+- [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]
+- [[rejection-sampling-finetuning]] `contrasts` 本页：[[rejection-sampling-finetuning-c02]]
+- [[skillopt]] `contrasts` 本页：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

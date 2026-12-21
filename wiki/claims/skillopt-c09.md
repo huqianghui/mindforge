@@ -9,6 +9,7 @@ tags:
 ### Claim: best_skill.md 是 RSI"积累能力本身"这类资产的具体形态；bad-case 挖掘循环同构于 Jev 企业侧校准回流——优化对象从 skill 文本换成决策模型 + confidence + workflow 策略
 - **ID**：skillopt-c09
 - **关于**：[[skillopt]]、[[recursive-self-improvement]]
+- **关于关系**：[[recursive-self-improvement]] `uses` [[skillopt]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]、[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

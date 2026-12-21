@@ -9,6 +9,7 @@ tags:
 ### Claim: RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化
 - **ID**：rtk-token-compression-c04
 - **关于**：[[rtk-token-compression]]、[[caveman-token-compression]]
+- **关于关系**：[[rtk-token-compression]] `contrasts` [[caveman-token-compression]]；[[caveman-token-compression]] `contrasts` [[rtk-token-compression]]
 - **来源**：[[Caveman与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07

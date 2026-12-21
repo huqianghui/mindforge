@@ -9,6 +9,7 @@ tags:
 ### Claim: 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment
 - **ID**：ephemeral-environment-c01
 - **关于**：[[ephemeral-environment]]、[[testcontainers]]
+- **关于关系**：[[ephemeral-environment]] `contrasts` [[testcontainers]]；[[testcontainers]] `contrasts` [[ephemeral-environment]]
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23

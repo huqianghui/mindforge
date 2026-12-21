@@ -90,6 +90,11 @@ related_methods: []
 - [[video-model-test-plan-c04]] 台词转写逐词命中，不等于画面里的人在说——对白要分开记"说没说对、嘴看不看得见、看得见时对不对得上、声音与环境配不配"，被遮住的那段只能记为不可判断（0.6 · active）
 - [[video-model-test-plan-c05]] 先遮后露的镜头，先查首帧有没有提前把答案露出来——共用一张已露出湖面的开场时，改尾帧和改文字都救不回"越过瀑布才看见"（0.6 · active）
 - [[video-model-test-plan-c06]] 测踩点要带随机基线，并把"单个动作贴拍"和"整段贴拍"分开——主拍半秒一个时，正负两帧的窗口约占六分之一拍，动作和音乐无关也有约三分之一的机会碰上（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[video-generation-model]] `part-of` 本页：[[video-model-test-plan-c01]]
+- 本页 `part-of` [[video-generation-model]]：[[video-model-test-plan-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

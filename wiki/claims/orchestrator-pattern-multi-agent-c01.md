@@ -9,6 +9,7 @@ tags:
 ### Claim: OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责
 - **ID**：orchestrator-pattern-multi-agent-c01
 - **关于**：[[orchestrator-pattern-multi-agent]]、[[openclaw-agent-gateway]]
+- **关于关系**：[[orchestrator-pattern-multi-agent]] `implements` [[openclaw-agent-gateway]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07

@@ -40,6 +40,10 @@ related:
 
 - [[cybernetics-agent-design-c02]] 共轭变换是 Agent 失败的首要原因——表示错误 > 推理错误（0.8 · active）
 - [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[cybernetics-agent-design]]：[[cybernetics-agent-design-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

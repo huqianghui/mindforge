@@ -9,6 +9,7 @@ tags:
 ### Claim: Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器
 - **ID**：rubric-c03
 - **关于**：[[rubric]]、[[llm-as-a-judge]]
+- **关于关系**：[[rubric]] `constrains` [[llm-as-a-judge]]
 - **来源**：[[Evaluator概念全景]]
 - **首次出现**：2026-08-03
 - **最近更新**：2026-08-03

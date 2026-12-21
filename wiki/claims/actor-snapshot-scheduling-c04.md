@@ -9,6 +9,7 @@ tags:
 ### Claim: 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住
 - **ID**：actor-snapshot-scheduling-c04
 - **关于**：[[actor-snapshot-scheduling]]、[[credential-out-of-sandbox]]
+- **关于关系**：[[actor-snapshot-scheduling]] `constrains` [[credential-out-of-sandbox]]
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]
 - **首次出现**：2026-11-12
 - **最近更新**：2026-11-29

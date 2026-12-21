@@ -9,6 +9,7 @@ tags:
 ### Claim: OG-RAG、GraphRAG、PIKE-RAG 都出自微软，但来自不同团队，不是一条演进线——GraphRAG（微软研究院，2024-04）先打底，OG-RAG（微软研究院西雅图，2024-12）与 PIKE-RAG（微软亚洲研究院，2025-01）都拿 GraphRAG 做基线，彼此没有引用、代码也不互相依赖，是对 GraphRAG 专业领域短板的两种独立回应：一个让人用本体定结构，一个让 LLM 从语料里归纳结构
 - **ID**：og-rag-c07
 - **关于**：[[og-rag]]、[[graphrag]]、[[pike-rag]]
+- **关于关系**：[[og-rag]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[og-rag]]；[[og-rag]] `contrasts` [[pike-rag]]；[[pike-rag]] `contrasts` [[og-rag]]
 - **来源**：[[2026-12-14-OG-RAG]]、[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-15

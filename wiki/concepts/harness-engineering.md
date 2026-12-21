@@ -61,6 +61,12 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[cascaded-pipeline]] `grounds` 本页：[[cascaded-pipeline-c03]]
+- [[context-engineering]] `part-of` 本页：[[harness-engineering-c01]]
+- [[cybernetics-agent-design]] `grounds` 本页：[[harness-engineering-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -40,6 +40,11 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[oa-rag-c02]] 架构是三段 Agent 加一个本体服务——先不查、自己想一遍；ReAct 循环每步写一条 DESCRIBE / ASK / SELECT（每题最多 10 次）；最后丢掉报错和空结果、用证据摘要作答并列出引用与依据强度。服务做四件事：推论预先物化、概念卡片、名称对齐、查不到时的兜底检索（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[oa-rag]] `uses` 本页：[[oa-rag-c02]]
+- 本页 `implements` [[agent-loop-architecture]]：[[react-paradigm-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

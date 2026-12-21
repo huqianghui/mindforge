@@ -56,6 +56,13 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 - [[hybrid-inference-framework-selection-c01]] 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档（0.8 · active）
 - [[hybrid-inference-framework-selection-c02]] SGLang 领先是设计基因（prefix-centric）而非团队速度（0.75 · active）
 - [[hybrid-inference-framework-selection-c05]] GLM-5.3-Flash 基于 SGLang 的专用引擎 + EPD 分离架构——"SGLang 基因领先"获生产级强续证（0.9 · active）
+
+**说明本页关联的 Claim**
+
+- [[cost-per-task]] `uses` 本页：[[llm-serving-c04]]
+- [[hybrid-inference-framework-selection]] `part-of` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
+- 本页 `grounds` [[cost-per-task]]：[[llm-serving-c04]]
+- 本页 `part-of` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

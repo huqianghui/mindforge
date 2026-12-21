@@ -9,6 +9,7 @@ tags:
 ### Claim: 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代
 - **ID**：data-flywheel-c02
 - **关于**：[[data-flywheel]]、[[recursive-self-improvement]]
+- **关于关系**：[[data-flywheel]] `contrasts` [[recursive-self-improvement]]；[[recursive-self-improvement]] `contrasts` [[data-flywheel]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-25
 - **最近更新**：2026-09-28

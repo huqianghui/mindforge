@@ -40,6 +40,11 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[world-model-c07]] 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[spatial-intelligence]] `part-of` 本页：[[embodied-ai-c02]]
+- [[world-model]] `part-of` 本页：[[world-model-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

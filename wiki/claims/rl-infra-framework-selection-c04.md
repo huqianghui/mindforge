@@ -9,6 +9,7 @@ tags:
 ### Claim: agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施
 - **ID**：rl-infra-framework-selection-c04
 - **关于**：[[rl-infra-framework-selection]]、[[agent-lightning]]、[[verl]]
+- **关于关系**：[[rl-infra-framework-selection]] `produces` [[agent-lightning]]
 - **来源**：[[2026-11-01-周日]]、[[2026-11-16-周一]]
 - **首次出现**：2026-11-01
 - **最近更新**：2026-11-21

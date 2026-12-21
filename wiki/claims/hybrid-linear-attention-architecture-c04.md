@@ -9,6 +9,7 @@ tags:
 ### Claim: Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug
 - **ID**：hybrid-linear-attention-architecture-c04
 - **关于**：[[hybrid-linear-attention-architecture]]、[[prefix-caching]]
+- **关于关系**：[[hybrid-linear-attention-architecture]] `constrains` [[prefix-caching]]
 - **来源**：[[线性注意力时代的推理架构之一：Hybrid架构]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-11-07

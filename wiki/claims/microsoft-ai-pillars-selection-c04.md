@@ -9,6 +9,7 @@ tags:
 ### Claim: 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted
 - **ID**：microsoft-ai-pillars-selection-c04
 - **关于**：[[microsoft-ai-pillars-selection]]、[[agent-harness]]、[[copilot-studio]]
+- **关于关系**：[[microsoft-ai-pillars-selection]] `uses` [[copilot-studio]]
 - **来源**：[[foundry-agent-type-selection]]、[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-11-08
 - **最近更新**：2026-11-08

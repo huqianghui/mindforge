@@ -9,6 +9,7 @@ tags:
 ### Claim: 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构
 - **ID**：turn-taking-c09
 - **关于**：[[turn-taking]]、[[computer-use]]
+- **关于关系**：[[turn-taking]] `contrasts` [[computer-use]]
 - **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18

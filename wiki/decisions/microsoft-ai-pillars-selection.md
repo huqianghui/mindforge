@@ -84,6 +84,11 @@ related_methods: []
 - [[microsoft-ai-pillars-selection-c05]] 最常见的是三种组合——员工 + 客户双侧、重活下沉到 Foundry、同一个 agent 两个入口（0.65 · active）
 - [[microsoft-ai-pillars-selection-c06]] GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么（0.7 · active）
 - [[microsoft-ai-pillars-selection-c07]] 和客户第一次沟通先问三个问题——用户从哪里进来、谁来建和维护、已经有哪些许可和底座（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[copilot-studio]]：[[microsoft-ai-pillars-selection-c02]]、[[microsoft-ai-pillars-selection-c04]]
+- 本页 `uses` [[github-copilot]]：[[microsoft-ai-pillars-selection-c06]]
 <!-- CLAIMS:END -->
 
 ## 关联概念

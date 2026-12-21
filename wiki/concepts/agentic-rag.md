@@ -41,6 +41,13 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 - [[rag-architecture-comparison-c05]] 检索质量的上限取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练（0.65 · active）
 - [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（0.55 · active）
 - [[rag-architecture-comparison-c12]] 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[graphrag]]：[[graphrag-c09]]
+- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
+- [[graphrag]] `contrasts` 本页：[[graphrag-c09]]
+- [[pike-rag]] `extends` 本页：[[agentic-rag-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

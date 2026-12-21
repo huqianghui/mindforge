@@ -9,6 +9,7 @@ tags:
 ### Claim: LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记
 - **ID**：ai-gateway-c09
 - **关于**：[[ai-gateway]]、[[a2a-protocol]]
+- **关于关系**：[[ai-gateway]] `uses` [[a2a-protocol]]
 - **来源**：[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]
 - **首次出现**：2026-11-17
 - **最近更新**：2026-11-29

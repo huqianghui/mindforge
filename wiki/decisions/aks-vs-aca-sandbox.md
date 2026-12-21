@@ -69,6 +69,12 @@ related_methods:
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（0.6 · active）
 - [[aks-vs-aca-sandbox-c02]] Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
+- 本页 `part-of` [[agent-sandbox]]：[[aks-vs-aca-sandbox-c01]]
+- 本页 `uses` [[kata-containers]]：[[aks-vs-aca-sandbox-c02]]
 <!-- CLAIMS:END -->
 
 ## 关联概念

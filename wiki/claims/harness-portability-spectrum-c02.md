@@ -9,6 +9,7 @@ tags:
 ### Claim: skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证
 - **ID**：harness-portability-spectrum-c02
 - **关于**：[[harness-portability-spectrum]]、[[agent-harness]]、[[skill-pattern]]
+- **关于关系**：[[harness-portability-spectrum]] `extends` [[agent-harness]]；[[agent-harness]] `extends` [[harness-portability-spectrum]]
 - **来源**：[[Vibe-Coding系列14：Harness框架的Skill化收敛]]
 - **首次出现**：2026-08-20
 - **最近更新**：2026-11-07

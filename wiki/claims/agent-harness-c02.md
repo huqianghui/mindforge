@@ -9,6 +9,7 @@ tags:
 ### Claim: Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"
 - **ID**：agent-harness-c02
 - **关于**：[[agent-harness]]、[[agent-framework]]
+- **关于关系**：[[agent-harness]] `contrasts` [[agent-framework]]；[[agent-framework]] `produces` [[agent-harness]]
 - **来源**：[[2026-08-10-周一]]
 - **首次出现**：2026-08-10
 - **最近更新**：2026-08-10

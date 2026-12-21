@@ -9,6 +9,7 @@ tags:
 ### Claim: 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"
 - **ID**：enterprise-ontology-c23
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]、[[pike-rag]]
+- **关于关系**：[[enterprise-ontology]] `contrasts` [[pike-rag]]；[[pike-rag]] `contrasts` [[enterprise-ontology]]
 - **来源**：[[RAG系列05：LLM抽取的知识怎么保证正确]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

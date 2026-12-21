@@ -9,6 +9,7 @@ tags:
 ### Claim: 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断
 - **ID**：compute-locus-spectrum-c09
 - **关于**：[[compute-locus-spectrum]]、[[frame-driven-rendering]]、[[clock-driven-rendering]]、[[programmatic-video]]
+- **关于关系**：[[frame-driven-rendering]] `extends` [[compute-locus-spectrum]]；[[clock-driven-rendering]] `extends` [[compute-locus-spectrum]]；[[programmatic-video]] `uses` [[compute-locus-spectrum]]
 - **来源**：[[Remotion系列02：快速上手]]、[[Remotion系列03：从洛杉矶飞到上海]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-14

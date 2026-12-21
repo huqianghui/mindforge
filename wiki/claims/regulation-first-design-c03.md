@@ -9,6 +9,7 @@ tags:
 ### Claim: Agent 在某方面反复出错时，先问 harness 里有没有一个调节器专门对付这类扰动——没有就加一个，有但不够就增加它的多样性
 - **ID**：regulation-first-design-c03
 - **关于**：[[regulation-first-design]]、[[requisite-variety]]
+- **关于关系**：[[regulation-first-design]] `uses` [[requisite-variety]]
 - **来源**：[[Vibe-Coding系列13：控制论指导Harness-Engineering]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-24

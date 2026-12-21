@@ -9,6 +9,7 @@ tags:
 ### Claim: A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然
 - **ID**：a2ui-protocol-c05
 - **关于**：[[a2ui-protocol]]、[[ag-ui-protocol]]
+- **关于关系**：[[a2ui-protocol]] `contrasts` [[ag-ui-protocol]]；[[ag-ui-protocol]] `contrasts` [[a2ui-protocol]]
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24

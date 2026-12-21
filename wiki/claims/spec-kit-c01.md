@@ -9,6 +9,7 @@ tags:
 ### Claim: 十命令四阶段——SDD 方法论被编译成命令序列
 - **ID**：spec-kit-c01
 - **关于**：[[spec-kit]]、[[spec-driven-development]]
+- **关于关系**：[[spec-kit]] `implements` [[spec-driven-development]]
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-11-07

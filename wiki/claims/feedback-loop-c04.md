@@ -9,6 +9,7 @@ tags:
 ### Claim: 云资源治理域实例——事件路径负责"及时"、定时扫描负责"全"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人
 - **ID**：feedback-loop-c04
 - **关于**：[[feedback-loop]]、[[negative-feedback]]、[[reconciliation-loop]]
+- **关于关系**：[[feedback-loop]] `uses` [[negative-feedback]]
 - **来源**：[[Azure资源标签守护：事件订阅与定时扫描的自动修复]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-10-29

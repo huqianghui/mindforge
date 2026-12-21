@@ -9,6 +9,7 @@ tags:
 ### Claim: action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器
 - **ID**：computer-use-c03
 - **关于**：[[computer-use]]、[[agent-loop-architecture]]
+- **关于关系**：[[computer-use]] `extends` [[agent-loop-architecture]]
 - **来源**：[[Computer-Use与Browser-Use系列三：自己实现]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07

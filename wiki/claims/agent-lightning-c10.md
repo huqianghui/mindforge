@@ -9,6 +9,7 @@ tags:
 ### Claim: 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近
 - **ID**：agent-lightning-c10
 - **关于**：[[agent-lightning]]、[[slime-rl-framework]]、[[verl]]
+- **关于关系**：[[agent-lightning]] `contrasts` [[slime-rl-framework]]；[[slime-rl-framework]] `contrasts` [[agent-lightning]]
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-06-29

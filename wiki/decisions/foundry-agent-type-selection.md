@@ -84,6 +84,11 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - [[foundry-agent-type-selection-c10]] Hosted Agent 已经是"framework 自选、runtime 托管"——客户说"不想只有 Hosted Agent"，本质是想把 runtime 这一半也换成自己的（0.7 · active）
 - [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（0.75 · active）
 - [[foundry-agent-type-selection-c12]] 在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-runtime]] `grounds` 本页：[[foundry-agent-type-selection-c01]]
+- 本页 `grounds` [[agent-runtime]]：[[foundry-agent-type-selection-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

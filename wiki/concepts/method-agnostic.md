@@ -36,6 +36,12 @@ related:
 - [[method-agnostic-c04]] 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同（0.85 · active）
 - [[method-agnostic-c05]] 「让算法替换成为配置问题」是同一原则在 infra 层的表达（0.8 · active）
 - [[method-agnostic-c06]] environment-agnostic 是 method-agnostic 的环境侧孪生（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[automatic-prompt-optimization]] `part-of` 本页：[[method-agnostic-c04]]
+- [[environment-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
+- 本页 `contrasts` [[environment-agnostic]]：[[method-agnostic-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -208,6 +208,7 @@ def claim_record(c: dict) -> dict:
         "evidence": c["evidence"],
         "evidence_type": c["fields"].get("证据类型", ""),
         "review": c["fields"].get("复核", ""),
+        "about_relations": [{"source": a, "relation_type": t, "target": b} for a, t, b in c.get("about_edges", [])],
         "relations": [
             {"type": claimstore.RELATION_TYPES[r["type"]], "label": r["type"],
              "target": r["target"], "description": r["description"]}
@@ -440,6 +441,16 @@ def main():
     for node in all_nodes:
         node["category"] = cat_lookup.get(node["id"], "")
 
+    # Attach evidence: claims that declare 「关于关系」 for this edge
+    edge_ev: dict = {}
+    for r in claim_recs:
+        for e in r["about_relations"]:
+            edge_ev.setdefault((e["source"], e["relation_type"], e["target"]), []).append(r["id"])
+    for l in all_links:
+        ev = edge_ev.get((l["source"], l["relation_type"], l["target"]))
+        if ev:
+            l["evidence"] = sorted(ev)
+
     # Validate links: only keep links whose target exists as a node
     node_ids = {n["id"] for n in all_nodes}
     valid_links = [l for l in all_links if l["target"] in node_ids]
@@ -455,6 +466,7 @@ def main():
             "claims": sum(n["claims_count"] for n in all_nodes),
             "claims_multi_about": sum(1 for r in claim_recs if len(r["about"]) > 1),
             "claim_links": len(claim_links),
+            "links_with_evidence": sum(1 for l in all_links if l.get("evidence")),
             "categories": len(categories),
         },
         "nodes": all_nodes,

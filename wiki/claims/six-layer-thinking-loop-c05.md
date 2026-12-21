@@ -9,6 +9,7 @@ tags:
 ### Claim: 实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个"谁"，L3 把"所以应该"写成三句话，写出中间那条原则
 - **ID**：six-layer-thinking-loop-c05
 - **关于**：[[six-layer-thinking-loop]]、[[is-ought-problem]]
+- **关于关系**：[[is-ought-problem]] `grounds` [[six-layer-thinking-loop]]
 - **来源**：[[实然与应然：中间那条原则]]
 - **首次出现**：2026-11-30
 - **最近更新**：2026-12-02

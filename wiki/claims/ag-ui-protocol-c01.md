@@ -9,6 +9,7 @@ tags:
 ### Claim: 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI
 - **ID**：ag-ui-protocol-c01
 - **关于**：[[ag-ui-protocol]]、[[a2a-protocol]]、[[model-context-protocol]]
+- **关于关系**：[[ag-ui-protocol]] `contrasts` [[a2a-protocol]]；[[a2a-protocol]] `contrasts` [[ag-ui-protocol]]
 - **来源**：[[AG-UI协议解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-22

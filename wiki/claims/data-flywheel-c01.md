@@ -9,6 +9,7 @@ tags:
 ### Claim: 数据飞轮与 RSI 不是并列概念而是同一循环的两个视角，用三个维度拉开——人在不在环里、积累的是什么、时间常数
 - **ID**：data-flywheel-c01
 - **关于**：[[data-flywheel]]、[[recursive-self-improvement]]
+- **关于关系**：[[data-flywheel]] `contrasts` [[recursive-self-improvement]]；[[recursive-self-improvement]] `contrasts` [[data-flywheel]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-25
 - **最近更新**：2026-09-28

@@ -9,6 +9,7 @@ tags:
 ### Claim: environment-agnostic 是 method-agnostic 的环境侧孪生
 - **ID**：method-agnostic-c06
 - **关于**：[[method-agnostic]]、[[environment-agnostic]]
+- **关于关系**：[[method-agnostic]] `contrasts` [[environment-agnostic]]；[[environment-agnostic]] `contrasts` [[method-agnostic]]
 - **来源**：[[skillopt]]
 - **首次出现**：2026-07
 - **最近更新**：2026-07-02

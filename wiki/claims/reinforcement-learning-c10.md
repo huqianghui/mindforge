@@ -9,6 +9,7 @@ tags:
 ### Claim: 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝
 - **ID**：reinforcement-learning-c10
 - **关于**：[[reinforcement-learning]]、[[world-model]]
+- **关于关系**：[[reinforcement-learning]] `contrasts` [[world-model]]；[[world-model]] `contrasts` [[reinforcement-learning]]
 - **来源**：[[世界模型系列01：世界模型不是一种架构]]、[[世界模型系列03：世界模型与强化学习的边界]]、[[落地实践系列02：自动驾驶与世界模型]]、[[VLA系列05：π0.5与实时分块]]
 - **首次出现**：2026-09-17
 - **最近更新**：2026-09-25

@@ -9,6 +9,7 @@ tags:
 ### Claim: Harness 优化本质上是一个搜索问题
 - **ID**：meta-harness-c04
 - **关于**：[[meta-harness]]、[[agent-harness]]
+- **关于关系**：[[agent-harness]] `extends` [[meta-harness]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16

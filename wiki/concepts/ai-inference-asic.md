@@ -36,6 +36,10 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 - [[ai-inference-asic-c04]] "begin deploying" ≠ 大规模量产——芯片交付十阶段的位置判断（0.75 · active）
 - [[ai-inference-asic-c05]] co-design 逻辑下沉到硬件层——模型+推理软件栈+芯片同司联合优化，且 AI 开始加速芯片设计本身（0.8 · stale）
 - [[ai-inference-asic-c06]] 国产芯片侧的 co-design 实证——架构×硬件联合设计把国产加速器拉近 NVIDIA 水平；"3 倍端到端"与"训练 1/9"都要先还原口径（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[throughput-latency-operating-point]] `grounds` 本页：[[ai-inference-asic-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

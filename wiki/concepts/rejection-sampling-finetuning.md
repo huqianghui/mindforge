@@ -57,6 +57,13 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- [[automatic-prompt-optimization]] `contrasts` 本页：[[rejection-sampling-finetuning-c02]]
+- 本页 `contrasts` [[automatic-prompt-optimization]]：[[rejection-sampling-finetuning-c02]]
+- 本页 `contrasts` [[skillopt]]：[[skillopt-c03]]
+- [[skillopt]] `contrasts` 本页：[[skillopt-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本
 - **ID**：harness-quality-gate-c04
 - **关于**：[[harness-quality-gate]]、[[confidence-calibration]]、[[cost-per-task]]
+- **关于关系**：[[confidence-calibration]] `grounds` [[harness-quality-gate]]
 - **来源**：[[TypeSafe-Jev：可校准的决策原语]]、[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

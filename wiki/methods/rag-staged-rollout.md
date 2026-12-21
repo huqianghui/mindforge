@@ -94,6 +94,10 @@ related_methods:
 - [[rag-staged-rollout-c01]] 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升（0.6 · active）
 - [[rag-staged-rollout-c02]] 每加一个部件就在同一份黄金集上做一次 A/B，只看对应的那类问题——加 Hybrid 看字面精确项的召回，加重排看 Top-5 命中，加路由、图或知识侧加工只看路由过去的那类问题（0.6 · active）
 - [[rag-staged-rollout-c03]] 每一步都事先写明停下的条件，产出（问题分级、黄金集、索引字段）留给下一步——停在任何一步都不浪费，知识侧字段写进现有索引，不绑定某个方案的运行时（0.55 · active）
+
+**说明本页关联的 Claim**
+
+- [[graphrag]] `part-of` 本页：[[rag-staged-rollout-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

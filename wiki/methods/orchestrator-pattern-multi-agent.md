@@ -92,6 +92,10 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 
 - [[openclaw-agent-gateway-c04]] OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排（0.8 · active）
 - [[openclaw-agent-gateway-c05]] 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[openclaw-agent-gateway]]：[[openclaw-agent-gateway-c04]]、[[orchestrator-pattern-multi-agent-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

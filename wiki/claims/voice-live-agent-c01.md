@@ -9,6 +9,7 @@ tags:
 ### Claim: 两种主流架构——级联管线与端到端
 - **ID**：voice-live-agent-c01
 - **关于**：[[voice-live-agent]]、[[cascaded-pipeline]]
+- **关于关系**：[[cascaded-pipeline]] `implements` [[voice-live-agent]]
 - **来源**：[[Voice-Live系列01：Agent实现架构]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

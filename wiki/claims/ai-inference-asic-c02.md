@@ -9,6 +9,7 @@ tags:
 ### Claim: benchmark 工作点读数法——1.9× 与 104× 不矛盾，它们是吞吐—延迟曲线上不同工作点的读数
 - **ID**：ai-inference-asic-c02
 - **关于**：[[ai-inference-asic]]、[[throughput-latency-operating-point]]
+- **关于关系**：[[throughput-latency-operating-point]] `grounds` [[ai-inference-asic]]
 - **来源**：[[OpenAI-Jalapeño推理芯片解读]]
 - **首次出现**：2026-08-26
 - **最近更新**：2026-08-30

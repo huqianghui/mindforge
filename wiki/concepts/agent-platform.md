@@ -59,6 +59,20 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-infra-three-layers-c01]] Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[a2a-protocol]] `uses` 本页：[[agent-platform-c04]]
+- [[agent-infra-three-layers]] `part-of` 本页：[[agent-infra-three-layers-c01]]
+- 本页 `implements` [[copilot-managed-runtime]]：[[agent-platform-c01]]
+- 本页 `implements` [[copilot-studio]]：[[agent-platform-c01]]
+- 本页 `implements` [[foundry-agent-service]]：[[agent-platform-c01]]
+- 本页 `part-of` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c01]]
+- 本页 `uses` [[a2a-protocol]]：[[agent-platform-c04]]
+- [[ai-gateway]] `part-of` 本页：[[agent-platform-c02]]
+- [[copilot-managed-runtime]] `implements` 本页：[[agent-platform-c01]]
+- [[copilot-studio]] `implements` 本页：[[agent-platform-c01]]
+- [[foundry-agent-service]] `implements` 本页：[[agent-platform-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

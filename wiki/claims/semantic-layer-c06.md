@@ -9,6 +9,7 @@ tags:
 ### Claim: OntologyBench 把语义层算进企业本体的三层之一（S 层：文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值），下游实验显示 S、M 层准确比 O 层丰富更重要；但"三层"的切法各家不同——Ontology 04 的 S 层不含文件解析与整形，Fabric IQ 概览的"三个能力层"是产品架构，名字相同、切法不完全一样
 - **ID**：semantic-layer-c06
 - **关于**：[[semantic-layer]]、[[ontology-learning]]、[[fabric-iq]]
+- **关于关系**：[[semantic-layer]] `contrasts` [[fabric-iq]]；[[fabric-iq]] `contrasts` [[semantic-layer]]
 - **来源**：[[2026-12-14-LLM能把本体建到哪一步]]、[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-16

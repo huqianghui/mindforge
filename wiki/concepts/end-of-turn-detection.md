@@ -42,6 +42,13 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 - [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.75 · active）
 - [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（0.8 · active）
 - [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[llm-as-a-judge]]：[[llm-as-a-judge-c06]]
+- 本页 `extends` [[voice-activity-detection]]：[[end-of-turn-detection-c02]]
+- [[llm-as-a-judge]] `contrasts` 本页：[[llm-as-a-judge-c06]]
+- [[voice-activity-detection]] `produces` 本页：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: 多模型适配成本是 per-model prompt × tool × 会话管理的笛卡尔积——"The harness is the product"
 - **ID**：model-harness-codesign-c02
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-08
 - **最近更新**：2026-11-07

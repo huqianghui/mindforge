@@ -80,6 +80,12 @@ related_methods: []
 - [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.8 · active）
 - [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
 - [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `produces` [[agent-lightning]]：[[rl-infra-framework-selection-c04]]
+- 本页 `produces` [[slime-rl-framework]]：[[rl-infra-framework-selection-c03]]
+- 本页 `produces` [[verl]]：[[rl-infra-framework-selection-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

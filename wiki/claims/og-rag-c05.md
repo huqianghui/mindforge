@@ -9,6 +9,7 @@ tags:
 ### Claim: 实验里上下文召回明显高于 RAG、RAPTOR、GraphRAG，但题目、标准答案和评分都由 LLM 生成，农业数据是专有的，GraphRAG 用默认抽取提示词，而且没有消融——测到的是"本体指导抽取 + 超边检索"整条管线的效果，超边本身贡献多少不知道
 - **ID**：og-rag-c05
 - **关于**：[[og-rag]]、[[graphrag]]
+- **关于关系**：[[og-rag]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[og-rag]]
 - **来源**：[[2026-12-14-OG-RAG]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-15

@@ -9,6 +9,7 @@ tags:
 ### Claim: 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零
 - **ID**：personal-knowledge-compiler-c07
 - **关于**：[[personal-knowledge-compiler]]、[[graphrag]]
+- **关于关系**：[[personal-knowledge-compiler]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[personal-knowledge-compiler]]
 - **来源**：[[Graph-Engineering的三重含义]]
 - **首次出现**：2026-08-07
 - **最近更新**：2026-08-16

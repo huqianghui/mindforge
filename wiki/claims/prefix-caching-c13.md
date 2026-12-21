@@ -9,6 +9,7 @@ tags:
 ### Claim: agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示
 - **ID**：prefix-caching-c13
 - **关于**：[[prefix-caching]]、[[inference-routing]]
+- **关于关系**：[[inference-routing]] `uses` [[prefix-caching]]
 - **来源**：[[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]]
 - **首次出现**：2026-05-13
 - **最近更新**：2026-12-13

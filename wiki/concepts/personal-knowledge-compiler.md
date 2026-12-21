@@ -46,6 +46,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[context-engineering-c07]] 把上下文当一条供应链来看——取料、加工、库存、即时检索、最后装配五段，任何一段出问题都会传到输出，最后一段的提示模板补不了前面的过期数据或错误检索（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[graphrag]] `contrasts` 本页：[[personal-knowledge-compiler-c07]]
+- 本页 `contrasts` [[graphrag]]：[[personal-knowledge-compiler-c07]]
+- 本页 `implements` [[llm-wiki]]：[[personal-knowledge-compiler-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

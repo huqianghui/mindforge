@@ -43,6 +43,11 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 - [[computer-use-c25]] "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的（0.4 · active）
 - [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.65 · active）
 - [[prefix-caching-c11]] 推理基建判据跨域成立——VLA 的 prefill/decode 类比与视频 token 自回归的 KV cache 继承（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[computer-use]] `contrasts` 本页：[[computer-use-c25]]
+- 本页 `contrasts` [[computer-use]]：[[computer-use-c25]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

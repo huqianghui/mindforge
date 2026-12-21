@@ -9,6 +9,7 @@ tags:
 ### Claim: 共轭变换是 Agent 失败的首要原因——表示错误 > 推理错误
 - **ID**：cybernetics-agent-design-c02
 - **关于**：[[cybernetics-agent-design]]、[[conjugate-transformation]]
+- **关于关系**：[[conjugate-transformation]] `part-of` [[cybernetics-agent-design]]
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-04-17

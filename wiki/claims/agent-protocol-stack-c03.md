@@ -9,6 +9,7 @@ tags:
 ### Claim: 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"
 - **ID**：agent-protocol-stack-c03
 - **关于**：[[agent-protocol-stack]]、[[relationship-based-access-control]]、[[a2a-protocol]]、[[a2ui-protocol]]、[[model-context-protocol]]
+- **关于关系**：[[agent-protocol-stack]] `constrains` [[relationship-based-access-control]]
 - **来源**：[[a2a-protocol]]、[[a2ui-protocol]]、[[ai-gateway]]、[[relationship-based-access-control]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16

@@ -9,6 +9,7 @@ tags:
 ### Claim: Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好
 - **ID**：rl-infra-framework-selection-c02
 - **关于**：[[rl-infra-framework-selection]]、[[verl]]
+- **关于关系**：[[rl-infra-framework-selection]] `produces` [[verl]]
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-12-13

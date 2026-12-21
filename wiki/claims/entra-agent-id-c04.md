@@ -9,6 +9,7 @@ tags:
 ### Claim: 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App
 - **ID**：entra-agent-id-c04
 - **关于**：[[entra-agent-id]]、[[workload-identity]]
+- **关于关系**：[[workload-identity]] `contrasts` [[entra-agent-id]]
 - **来源**：[[Entra-Agent-ID的双层身份模型]]
 - **首次出现**：2026-08-03
 - **最近更新**：2026-11-07

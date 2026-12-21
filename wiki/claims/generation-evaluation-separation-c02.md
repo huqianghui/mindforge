@@ -9,6 +9,7 @@ tags:
 ### Claim: Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离
 - **ID**：generation-evaluation-separation-c02
 - **关于**：[[generation-evaluation-separation]]、[[agent-harness]]、[[meta-harness]]
+- **关于关系**：[[meta-harness]] `implements` [[generation-evaluation-separation]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-24

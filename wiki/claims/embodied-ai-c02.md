@@ -9,6 +9,7 @@ tags:
 ### Claim: 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体
 - **ID**：embodied-ai-c02
 - **关于**：[[embodied-ai]]、[[spatial-intelligence]]
+- **关于关系**：[[spatial-intelligence]] `part-of` [[embodied-ai]]
 - **来源**：[[具身智能全景]]
 - **首次出现**：2026-09-17
 - **最近更新**：2026-09-25

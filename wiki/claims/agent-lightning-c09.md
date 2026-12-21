@@ -9,6 +9,7 @@ tags:
 ### Claim: 对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题
 - **ID**：agent-lightning-c09
 - **关于**：[[agent-lightning]]、[[verl]]
+- **关于关系**：[[agent-lightning]] `uses` [[verl]]
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]、[[Agent-Lightning系列08：RL实战]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07

@@ -9,6 +9,7 @@ tags:
 ### Claim: 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野
 - **ID**：skillopt-c03
 - **关于**：[[skillopt]]、[[rejection-sampling-finetuning]]
+- **关于关系**：[[skillopt]] `contrasts` [[rejection-sampling-finetuning]]；[[rejection-sampling-finetuning]] `contrasts` [[skillopt]]
 - **来源**：[[2026-07-01-SkillOpt]]
 - **首次出现**：2026-07-01
 - **最近更新**：2026-07-01

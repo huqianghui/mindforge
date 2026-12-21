@@ -68,6 +68,21 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - [[rag-architecture-comparison-c12]] 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由（0.6 · active）
 - [[rag-architecture-comparison-c13]] OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应（0.75 · active）
 - [[rag-staged-rollout-c01]] 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[agentic-rag]] `contrasts` 本页：[[graphrag-c09]]
+- [[enterprise-ontology]] `contrasts` 本页：[[graphrag-c02]]
+- 本页 `contrasts` [[agentic-rag]]：[[graphrag-c09]]
+- 本页 `contrasts` [[enterprise-ontology]]：[[graphrag-c02]]
+- 本页 `contrasts` [[og-rag]]：[[og-rag-c05]]、[[og-rag-c07]]
+- 本页 `contrasts` [[personal-knowledge-compiler]]：[[personal-knowledge-compiler-c07]]
+- 本页 `contrasts` [[pike-rag]]：[[graphrag-c03]]、[[pike-rag-c06]]
+- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
+- 本页 `part-of` [[rag-staged-rollout]]：[[rag-staged-rollout-c01]]
+- [[og-rag]] `contrasts` 本页：[[og-rag-c05]]、[[og-rag-c07]]
+- [[personal-knowledge-compiler]] `contrasts` 本页：[[personal-knowledge-compiler-c07]]
+- [[pike-rag]] `contrasts` 本页：[[graphrag-c03]]、[[pike-rag-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

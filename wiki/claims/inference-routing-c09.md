@@ -9,6 +9,7 @@ tags:
 ### Claim: 推理路由只管 Kubernetes 上自托管的多副本模型——路由到 Azure OpenAI、Foundry 这类托管端点不在范围内，归 AI Gateway / APIM；只有一两个副本或模型全在云上，用不上 EPP
 - **ID**：inference-routing-c09
 - **关于**：[[inference-routing]]、[[ai-gateway]]
+- **关于关系**：[[inference-routing]] `contrasts` [[ai-gateway]]；[[ai-gateway]] `contrasts` [[inference-routing]]
 - **来源**：[[AGC推理网关：托管边界与实测]]
 - **首次出现**：2026-12-10
 - **最近更新**：2026-12-13

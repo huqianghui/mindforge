@@ -55,6 +55,15 @@ related:
 - [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（0.7 · active）
 - [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（0.75 · active）
 - [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `extends` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c13]]
+- 本页 `grounds` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c04]]
+- 本页 `uses` [[llm-serving]]：[[llm-serving-c04]]
+- 本页 `uses` [[reward-design-three-inputs]]：[[reward-design-three-inputs-c07]]
+- [[generation-evaluation-separation]] `grounds` 本页：[[generation-evaluation-separation-c13]]
+- [[llm-serving]] `grounds` 本页：[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

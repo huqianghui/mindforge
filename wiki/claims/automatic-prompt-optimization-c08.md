@@ -9,6 +9,7 @@ tags:
 ### Claim: APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步
 - **ID**：automatic-prompt-optimization-c08
 - **关于**：[[automatic-prompt-optimization]]、[[prompt-optimization-maturity-ladder]]
+- **关于关系**：[[prompt-optimization-maturity-ladder]] `uses` [[automatic-prompt-optimization]]
 - **来源**：[[Prompt优化成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04

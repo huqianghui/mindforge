@@ -44,6 +44,11 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[harness-quality-gate]]：[[harness-quality-gate-c04]]
+- [[system-one-model]] `uses` 本页：[[confidence-calibration-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

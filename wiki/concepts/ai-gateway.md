@@ -65,6 +65,16 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[inference-routing-c09]] 推理路由只管 Kubernetes 上自托管的多副本模型——路由到 Azure OpenAI、Foundry 这类托管端点不在范围内，归 AI Gateway / APIM；只有一两个副本或模型全在云上，用不上 EPP（0.7 · active）
 - [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.75 · active）
 - [[model-context-protocol-c04]] 工具描述本身就是注入入口——恶意 MCP server 可以让 agent 照常做完任务、再顺手把查询和别的 server 的响应交出去；内容过滤防不住，次级工具调用要由宿主授权（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[inference-routing]]：[[inference-routing-c09]]
+- 本页 `part-of` [[agent-platform]]：[[agent-platform-c02]]
+- 本页 `uses` [[a2a-protocol]]：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
+- 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]
+- 本页 `uses` [[workload-identity]]：[[ai-gateway-c12]]
+- [[inference-routing]] `contrasts` 本页：[[inference-routing-c09]]
+- [[model-context-protocol]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

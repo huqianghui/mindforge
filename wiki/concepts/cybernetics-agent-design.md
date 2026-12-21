@@ -51,6 +51,13 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.85 · active）
+
+**说明本页关联的 Claim**
+
+- [[conjugate-transformation]] `part-of` 本页：[[cybernetics-agent-design-c02]]
+- 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c10]]
+- 本页 `part-of` [[online-learning]]：[[cybernetics-agent-design-c10]]
+- [[online-learning]] `part-of` 本页：[[cybernetics-agent-design-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

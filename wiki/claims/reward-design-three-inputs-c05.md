@@ -9,6 +9,7 @@ tags:
 ### Claim: Judge Reliability 偏差清单是 σ_noise 的具体来源——降噪决策从经验对症升级为按病灶选药
 - **ID**：reward-design-three-inputs-c05
 - **关于**：[[reward-design-three-inputs]]、[[llm-as-a-judge]]
+- **关于关系**：[[llm-as-a-judge]] `grounds` [[reward-design-three-inputs]]
 - **来源**：[[从Evaluator到Reward-Function]]
 - **首次出现**：2026-08-03
 - **最近更新**：2026-08-03

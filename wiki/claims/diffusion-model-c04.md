@@ -9,6 +9,7 @@ tags:
 ### Claim: 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清
 - **ID**：diffusion-model-c04
 - **关于**：[[diffusion-model]]、[[world-model]]
+- **关于关系**：[[diffusion-model]] `grounds` [[world-model]]
 - **来源**：[[VLA系列03：扩散模型基础]]
 - **首次出现**：2026-09-18
 - **最近更新**：2026-09-25

@@ -32,6 +32,11 @@ Ephemeral Environment（临时环境）是一种按需创建、用完销毁的�
 - [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（0.7 · active）
 - [[ephemeral-environment-c02]] Signadot MCP Server 允许 AI Agent 自动创建沙箱环境（0.6 · active）
 - [[ephemeral-environment-c03]] 测试环境即代码（Test Environment as Code）有五个核心原则（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[testcontainers]]：[[ephemeral-environment-c01]]
+- [[testcontainers]] `contrasts` 本页：[[ephemeral-environment-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

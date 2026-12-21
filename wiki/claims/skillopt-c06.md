@@ -9,6 +9,7 @@ tags:
 ### Claim: APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式
 - **ID**：skillopt-c06
 - **关于**：[[skillopt]]、[[automatic-prompt-optimization]]
+- **关于关系**：[[skillopt]] `contrasts` [[automatic-prompt-optimization]]；[[automatic-prompt-optimization]] `contrasts` [[skillopt]]
 - **来源**：[[SkillOpt系列03：提示词调优实战]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-11-07

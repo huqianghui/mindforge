@@ -9,6 +9,7 @@ tags:
 ### Claim: Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验
 - **ID**：voice-agent-build-approach-c05
 - **关于**：[[voice-agent-build-approach]]、[[copilot-studio]]
+- **关于关系**：[[voice-agent-build-approach]] `contrasts` [[copilot-studio]]；[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Voice-Live系列05：两类数字人头像]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08

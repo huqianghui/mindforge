@@ -9,6 +9,7 @@ tags:
 ### Claim: 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接
 - **ID**：agent-sandbox-c01
 - **关于**：[[agent-sandbox]]、[[kata-containers]]
+- **关于关系**：[[agent-sandbox]] `part-of` [[kata-containers]]；[[kata-containers]] `part-of` [[agent-sandbox]]
 - **来源**：[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列01：三层划分与自建路线]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

@@ -37,6 +37,11 @@ Spec-Driven Development（规格驱动开发）是 AI 时代的开发方法论�
 
 - [[generation-evaluation-separation-c04]] SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例（0.7 · active）
 - [[spec-kit-c01]] 十命令四阶段——SDD 方法论被编译成命令序列（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c04]]
+- [[spec-kit]] `implements` 本页：[[spec-kit-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

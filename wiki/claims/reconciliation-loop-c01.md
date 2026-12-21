@@ -9,6 +9,7 @@ tags:
 ### Claim: 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人
 - **ID**：reconciliation-loop-c01
 - **关于**：[[reconciliation-loop]]、[[feedback-loop]]
+- **关于关系**：[[reconciliation-loop]] `part-of` [[feedback-loop]]
 - **来源**：[[Azure资源标签守护：事件订阅与定时扫描的自动修复]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-11-14

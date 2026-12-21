@@ -44,6 +44,12 @@ related:
 
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
 - [[agent-sandbox-c14]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-protocol-stack]] `constrains` 本页：[[agent-protocol-stack-c03]]
+- [[agent-sandbox]] `constrains` 本页：[[agent-sandbox-c14]]
+- 本页 `constrains` [[agent-sandbox]]：[[agent-sandbox-c14]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程
 - **ID**：model-context-protocol-c02
 - **关于**：[[model-context-protocol]]、[[agent-harness]]、[[context-engineering]]
+- **关于关系**：[[model-context-protocol]] `contrasts` [[context-engineering]]
 - **来源**：[[03-Model-Context-Protocol]]、[[98-Conclusion]]
 - **首次出现**：2025-08-17
 - **最近更新**：2026-11-16

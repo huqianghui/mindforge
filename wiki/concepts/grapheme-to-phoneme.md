@@ -40,6 +40,10 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 **也关于本页的 Claim**（主页面在别处）
 
 - [[speech-technology-stack-c04]] Speech Out 层核心是 G2P 转换与发音控制体系（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[speech-technology-stack]]：[[speech-technology-stack-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

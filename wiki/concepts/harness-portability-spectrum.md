@@ -38,6 +38,11 @@ related:
 - [[harness-portability-spectrum-c06]] harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime（0.7 · active）
 - [[harness-portability-spectrum-c07]] 一个控制面托管多种编码 CLI 时，模型协议差异可以压到网关一层——Claude Code 的 Messages 经网关转成 Responses 调 GPT 模型实测可用，同一修 bug 任务与原生 Codex 看不出差别（0.8 · active）
 - [[harness-portability-spectrum-c08]] harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-harness]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
+- 本页 `extends` [[agent-harness]]：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,6 +9,7 @@ tags:
 ### Claim: 视频的三种生产方式对应世界模型的三条表示路线——Remotion 把世界写在代码里（方程路线，常常连方程都省掉）、Blender 放在真实存在的 3D 场景里（显式 3D 路线）、视频模型放在权重里（像素路线）；三条路线正在靠拢
 - **ID**：world-model-c12
 - **关于**：[[world-model]]、[[video-generation-model]]
+- **关于关系**：[[video-generation-model]] `contrasts` [[world-model]]
 - **来源**：[[世界模型系列06：视频的三种生产方式]]
 - **首次出现**：2026-11-29
 - **最近更新**：2026-12-02

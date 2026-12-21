@@ -48,6 +48,12 @@ related:
 - [[model-harness-codesign-c13]] 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截（0.7 · active）
 - [[model-harness-codesign-c14]] 会被后训练吃掉的推理端循环，是验证器便宜、公开、厂商也拿得到的那部分（编译、单测、渲染比对、物理仿真）；留下来的是验证器在自己手里的部分——业务口径、客户数据、专家判断、私有评估集（0.5 · active）
 - [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.4 · active）
+
+**说明本页关联的 Claim**
+
+- [[computer-use]] `grounds` 本页：[[model-harness-codesign-c15]]
+- [[model-context-protocol]] `extends` 本页：[[model-harness-codesign-c05]]
+- 本页 `extends` [[agent-harness]]：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

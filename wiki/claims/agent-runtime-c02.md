@@ -9,6 +9,7 @@ tags:
 ### Claim: Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上
 - **ID**：agent-runtime-c02
 - **关于**：[[agent-runtime]]、[[agent-session-control-plane]]
+- **关于关系**：[[agent-runtime]] `part-of` [[agent-session-control-plane]]；[[agent-session-control-plane]] `part-of` [[agent-runtime]]
 - **来源**：[[AKS-Agent-Runtime系列01：Sandbox之外的三个平面]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-09
 - **最近更新**：2026-11-29

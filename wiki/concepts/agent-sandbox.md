@@ -70,6 +70,22 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（0.7 · active）
 - [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（0.6 · active）
+
+**说明本页关联的 Claim**
+
+- [[actor-snapshot-scheduling]] `part-of` 本页：[[actor-snapshot-scheduling-c01]]、[[agent-sandbox-c18]]
+- [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
+- [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]
+- 本页 `constrains` [[relationship-based-access-control]]：[[agent-sandbox-c14]]
+- 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
+- 本页 `part-of` [[agent-in-sandbox-remote-control]]：[[agent-sandbox-c25]]
+- 本页 `part-of` [[aks-vs-aca-sandbox]]：[[aks-vs-aca-sandbox-c01]]
+- 本页 `part-of` [[kata-containers]]：[[agent-sandbox-c01]]
+- [[aks-vs-aca-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
+- [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
+- [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
+- [[kata-containers]] `part-of` 本页：[[agent-sandbox-c01]]
+- [[relationship-based-access-control]] `constrains` 本页：[[agent-sandbox-c14]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

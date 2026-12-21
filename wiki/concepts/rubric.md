@@ -34,6 +34,10 @@ Rubric（评分细则）是评估体系中"评什么、怎么给分"的结构化
 - [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.7 · active）
 - [[rubric-c04]] Rubric as Reward 呈三阶段趋势线——从评估报表到进入训练循环再到 rubric 本身被优化（0.7 · active）
 - [[rubric-c05]] Rubric 进训练循环带来 reward hacking 新形态——四类防御只提高 hack 难度，不消除（Goodhart）（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `constrains` [[llm-as-a-judge]]：[[rubric-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

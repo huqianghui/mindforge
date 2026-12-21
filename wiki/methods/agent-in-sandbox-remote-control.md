@@ -90,6 +90,11 @@ related_methods: []
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[agent-sandbox]]：[[agent-sandbox-c25]]
+- [[agent-sandbox]] `part-of` 本页：[[agent-sandbox-c25]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

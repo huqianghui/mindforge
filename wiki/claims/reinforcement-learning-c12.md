@@ -9,6 +9,7 @@ tags:
 ### Claim: RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标
 - **ID**：reinforcement-learning-c12
 - **关于**：[[reinforcement-learning]]、[[cost-per-task]]、[[rlvr]]
+- **关于关系**：[[rlvr]] `part-of` [[reinforcement-learning]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]、[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

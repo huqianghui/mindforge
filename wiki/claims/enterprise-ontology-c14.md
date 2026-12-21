@@ -9,6 +9,7 @@ tags:
 ### Claim: 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连
 - **ID**：enterprise-ontology-c14
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]
 - **来源**：[[Ontology系列01：本体不只是外键]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06

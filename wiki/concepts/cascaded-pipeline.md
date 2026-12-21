@@ -40,6 +40,11 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.8 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[harness-engineering]]：[[cascaded-pipeline-c03]]
+- 本页 `implements` [[voice-live-agent]]：[[voice-live-agent-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

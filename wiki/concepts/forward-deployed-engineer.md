@@ -38,6 +38,10 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 
 - [[enterprise-ontology-c13]] 本体不是买来就能用的产品，而是要深度实施的方案——派驻前线部署工程师手工梳理每个对象类型和关系，AI 能辅助但业务理解靠人；全组织共享后还要解决变更冲突、版本发布与权限隔离（0.6 · active）
 - [[requisite-variety-c02]] 定律决定 FDE 的存在条件——内部 Regulator 有 variety 天花板，外部调节器天然更丰富（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[requisite-variety]] `grounds` 本页：[[requisite-variety-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

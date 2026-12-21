@@ -9,6 +9,7 @@ tags:
 ### Claim: Context 不等于 State——这是所有 Context 爆炸的根因
 - **ID**：context-projection-c01
 - **关于**：[[context-projection]]、[[context-explosion]]
+- **关于关系**：[[context-projection]] `addresses` [[context-explosion]]
 - **来源**：[[Vibe-Coding系列05：大项目落地困局]]
 - **首次出现**：2026-03-22
 - **最近更新**：2026-04-17

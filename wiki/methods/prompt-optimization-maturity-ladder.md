@@ -95,6 +95,11 @@ related_methods:
 
 - [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.75 · active）
 - [[prompt-optimization-tool-selection-c04]] 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[data-flywheel]] `uses` 本页：[[prompt-optimization-maturity-ladder-c05]]
+- 本页 `uses` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c08]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

@@ -47,6 +47,12 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 
 - [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（0.85 · active）
 - [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[harness-engineering]]：[[harness-engineering-c01]]
+- 本页 `uses` [[model-context-protocol]]：[[context-engineering-c04]]
+- [[model-context-protocol]] `contrasts` 本页：[[context-engineering-c04]]、[[model-context-protocol-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

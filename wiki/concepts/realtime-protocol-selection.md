@@ -39,6 +39,10 @@ related:
 - [[realtime-protocol-selection-c10]] RTP / RTCP 与 UDP 的分工及弱网失效链——UDP 决定包怎么送到，RTP 决定包里是什么、何时播、丢了怎么知道；"丢了就丢了"是抖动缓冲 + FEC + 按需 NACK 而非放任；抖动缓冲 < RTT 时 NACK 迟到→GOP 报废，码率自适应调带宽不调包数；音视频同车则胖视频饿死音频；WebSocket 传 PCM 无 RTP 头，抖动直接变延迟累积（0.85 · active）
 - [[realtime-protocol-selection-c11]] WebRTC 与 WebSocket 的差别远不止 UDP 换 TCP——丢包、编码、抖动缓冲、拥塞控制、发送节奏、媒体经不经过后端全都不同；最大的取舍是媒体直连后后端只剩签发 token 与信令，可观测性也随之不对称（0.75 · active）
 - [[realtime-protocol-selection-c12]] 数字人也可以只走 WebSocket——avatar `output_protocol: websocket` 把音视频合成一路分片 MP4 经 `response.video.delta` 下发、整条链路无 ICE；"UDP 不可用 → 只用 WS"从"放弃数字人"变为"数字人改 WS 下发"，代价是 TCP 队头阻塞、约多 30% 流量、前端改 MSE（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[ice-nat-traversal]] `grounds` 本页：[[realtime-protocol-selection-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

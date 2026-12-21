@@ -9,6 +9,7 @@ tags:
 ### Claim: 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝
 - **ID**：clock-driven-rendering-c04
 - **关于**：[[clock-driven-rendering]]、[[frame-driven-rendering]]
+- **关于关系**：[[clock-driven-rendering]] `contrasts` [[frame-driven-rendering]]；[[frame-driven-rendering]] `contrasts` [[clock-driven-rendering]]
 - **来源**：[[SVG实践：我和AI之间的视觉语言]]
 - **首次出现**：2026-11-01
 - **最近更新**：2026-11-04

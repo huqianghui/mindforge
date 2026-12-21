@@ -9,6 +9,7 @@ tags:
 ### Claim: 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断
 - **ID**：six-layer-thinking-loop-c01
 - **关于**：[[six-layer-thinking-loop]]、[[negative-feedback]]
+- **关于关系**：[[six-layer-thinking-loop]] `implements` [[negative-feedback]]
 - **来源**：[[如何训练自己的思考]]
 - **首次出现**：2026-11-29
 - **最近更新**：2026-12-02

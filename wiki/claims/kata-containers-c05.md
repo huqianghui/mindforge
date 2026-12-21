@@ -9,6 +9,7 @@ tags:
 ### Claim: AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级
 - **ID**：kata-containers-c05
 - **关于**：[[kata-containers]]、[[aca-sandboxes]]
+- **关于关系**：[[kata-containers]] `contrasts` [[aca-sandboxes]]；[[aca-sandboxes]] `contrasts` [[kata-containers]]
 - **来源**：[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]、[[Agent基础设施系列11：AKS与ACA的沙箱选型]]、[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29

@@ -74,6 +74,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[cost-per-task]] `grounds` 本页：[[hybrid-inference-framework-selection-c04]]
+- 本页 `part-of` [[llm-serving]]：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
+- [[llm-serving]] `part-of` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

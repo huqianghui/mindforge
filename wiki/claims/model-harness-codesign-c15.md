@@ -9,6 +9,7 @@ tags:
 ### Claim: 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上
 - **ID**：model-harness-codesign-c15
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]、[[computer-use]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]；[[computer-use]] `grounds` [[model-harness-codesign]]
 - **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18

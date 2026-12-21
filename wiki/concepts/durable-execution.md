@@ -39,6 +39,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-runtime-c01]] Runtime 内部有四个子层——隔离原语、沙箱编排、持久执行、调度与生命周期，各自不互相替代（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- [[agent-runtime]] `part-of` 本页：[[agent-runtime-c01]]
+- 本页 `part-of` [[agent-infra-three-layers]]：[[durable-execution-c01]]
+- 本页 `part-of` [[agent-runtime]]：[[agent-runtime-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

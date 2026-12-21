@@ -99,6 +99,11 @@ related_methods:
 - [[enterprise-ontology-c19]] 本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型（0.7 · active）
 - [[enterprise-ontology-c21]] LLM 抽取的知识"对不对"可拆成五层——有据、忠实、合规、完整、真实；开放抽取天然能做到有据、可抽样测忠实，合规与完整没有本体就无从判断，真实只有数据和业务的负责人能回答——本体先要做的是让"错"有定义（0.5 · active）
 - [[fabric-iq-c06]] Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住（0.7 · active）
+
+**说明本页关联的 Claim**
+
+- [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
+- 本页 `contrasts` [[fabric-iq]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

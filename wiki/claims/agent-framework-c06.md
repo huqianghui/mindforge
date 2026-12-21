@@ -9,6 +9,7 @@ tags:
 ### Claim: framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写
 - **ID**：agent-framework-c06
 - **关于**：[[agent-framework]]、[[agent-infra-three-layers]]、[[a2a-protocol]]、[[ag-ui-protocol]]
+- **关于关系**：[[agent-framework]] `part-of` [[agent-infra-three-layers]]；[[agent-framework]] `uses` [[ag-ui-protocol]]
 - **来源**：[[AG-UI协议解析]]、[[Foundry-Agent三种形态对比与选型]]、[[Agent-Lightning系列08：RL实战]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16

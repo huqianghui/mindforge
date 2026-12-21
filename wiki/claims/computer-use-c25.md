@@ -9,6 +9,7 @@ tags:
 ### Claim: "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的
 - **ID**：computer-use-c25
 - **关于**：[[computer-use]]、[[vision-language-action-model]]
+- **关于关系**：[[computer-use]] `contrasts` [[vision-language-action-model]]；[[vision-language-action-model]] `contrasts` [[computer-use]]
 - **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18

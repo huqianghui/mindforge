@@ -9,6 +9,7 @@ tags:
 ### Claim: 这套准备流程适合做成"先提问、确认再往下"的分阶段 skill，放在 PPT 生成之前
 - **ID**：presentation-preparation-c02
 - **关于**：[[presentation-preparation]]、[[skill-pattern]]
+- **关于关系**：[[presentation-preparation]] `implements` [[skill-pattern]]；[[skill-pattern]] `implements` [[presentation-preparation]]
 - **来源**：[presentation-prep skill 仓库](https://github.com/huqianghui/presentation-prep-skill)
 - **首次出现**：2026-11-22
 - **最近更新**：2026-11-24

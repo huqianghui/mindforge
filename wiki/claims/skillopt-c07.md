@@ -9,6 +9,7 @@ tags:
 ### Claim: 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02
 - **ID**：skillopt-c07
 - **关于**：[[skillopt]]、[[automatic-prompt-optimization]]
+- **关于关系**：[[skillopt]] `contrasts` [[automatic-prompt-optimization]]；[[automatic-prompt-optimization]] `contrasts` [[skillopt]]
 - **来源**：[[SkillOpt系列03：提示词调优实战]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-11-07

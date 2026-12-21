@@ -66,6 +66,11 @@ related_methods: []
 - [[prompt-optimization-tool-selection-c02]] 先解决 reward + 噪声 + 数据量，框架只是引擎不是方向盘（0.85 · active）
 - [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.8 · active）
 - [[prompt-optimization-tool-selection-c04]] 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `constrains` [[agent-lightning]]：[[prompt-optimization-tool-selection-c01]]
+- 本页 `uses` [[automatic-prompt-optimization]]：[[prompt-optimization-tool-selection-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

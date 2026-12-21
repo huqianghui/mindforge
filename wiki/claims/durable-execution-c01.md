@@ -9,6 +9,7 @@ tags:
 ### Claim: 持久执行是 Runtime 的独立一维——每步状态写外部存储、崩溃后断点重放；framework checkpoint 只解决能存能读，故障检测、自动重放、多副本调度要 runtime 提供
 - **ID**：durable-execution-c01
 - **关于**：[[durable-execution]]、[[agent-infra-three-layers]]
+- **关于关系**：[[durable-execution]] `part-of` [[agent-infra-three-layers]]
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-16

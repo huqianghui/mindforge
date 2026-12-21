@@ -9,6 +9,7 @@ tags:
 ### Claim: 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开
 - **ID**：reinforcement-learning-c08
 - **关于**：[[reinforcement-learning]]、[[online-learning]]
+- **关于关系**：[[reinforcement-learning]] `contrasts` [[online-learning]]；[[online-learning]] `contrasts` [[reinforcement-learning]]
 - **来源**：[[2026-07-06-CL-RL全景与JitRL]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-07-07
