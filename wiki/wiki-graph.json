@@ -2,12 +2,12 @@
   "generated_at": "2026-12-21",
   "stats": {
     "nodes": 209,
-    "links": 1009,
+    "links": 1026,
     "orphan_links_removed": 0,
     "claims": 1361,
     "claims_multi_about": 353,
     "claim_links": 37,
-    "links_with_evidence": 256,
+    "links_with_evidence": 273,
     "categories": 16
   },
   "nodes": [
@@ -825,6 +825,11 @@
               "source": "a2a-protocol",
               "relation_type": "contrasts",
               "target": "ag-ui-protocol"
+            },
+            {
+              "source": "ag-ui-protocol",
+              "relation_type": "contrasts",
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -4527,7 +4532,13 @@
           "evidence": "Figma 用 plugin 式 AI 集成（人类设计、AI 辅助），Pencil 暴露设计画布给 Claude Code via native MCP，实现\"AI designs on canvas, human fine-tunes\"。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 确认——依据：Pencil 是 MCP 驱动的设计画布，Claude Code 通过 MCP 读写 .pen：paralect pen.dev 页 https://www.paralect.com/stack/pen-dev ；daily.dev Pencil 01 https://daily.dev/posts/pencil-01-vibe-design-with-pencil-and-claude-code-znlvofrea（均为第三方，官方文档站未取到，置信度不宜上调）",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "ai-native-design-tools",
+              "relation_type": "uses",
+              "target": "model-context-protocol"
+            }
+          ],
           "relations": []
         },
         {
@@ -4579,7 +4590,13 @@
           "evidence": "Figma 是人主导设计、AI 辅助（插件加 Figma MCP），文件在云端；Pencil 是 AI 生成设计、人微调，文件是本地加密的 `.pen`，只能经 MCP 读写，内置设计到 React 的链路。配合方式：Figma 做品牌视觉、复杂交互和团队评审；从 Figma 取关键组件的设计上下文，在 Pencil 里重建，再用 AI 批量生成页面变体；Claude Code 作为桥同时连接两个 MCP。一个副作用是 `.pen` 是加密格式，普通文本工具打不开，版本管理和审阅只能经过 Pencil 本身。",
           "evidence_type": "实测经验",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "ai-native-design-tools",
+              "relation_type": "uses",
+              "target": "model-context-protocol"
+            }
+          ],
           "relations": []
         }
       ],
@@ -6502,7 +6519,13 @@
           "evidence": "**现行结论（2026-11-07 修订）**：官方文档：自定义 commands 已合并进 skills，`.claude/commands/x.md` 与 `skills/x/SKILL.md` 都创建 /x。正文改为「Command 并入 Skill，两层加 Agent」，三层说法降为两层加独立角色 以下为原记录： Command 是 prompt 模板（快捷入口，共享主 session context），Skill 是知识注入（被动触发，AI 自动判断加载），Agent 是独立角色（独立 context window，可限制工具和模型）。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 修订——依据：Claude Code 官方文档 Skills https://code.claude.com/docs/en/skills",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "skill-pattern",
+              "relation_type": "part-of",
+              "target": "claude-code-extension-system"
+            }
+          ],
           "relations": []
         },
         {
@@ -6571,7 +6594,13 @@
           "evidence": "以 /obsidian 为例：入口只把参数拼进一段 prompt 交给主会话，主会话再调用 obsidian-agent；agent 在全新上下文里启动，body 作为系统提示、参数作为首条用户消息，重新加载 CLAUDE.md，跑完只返回摘要。完全可以把 agent 的全部内容写进入口直接执行，但有四个代价：大量格式规范占据主会话上下文；主会话会被其他对话干扰，agent 只看到 vault 相关信息；入口只在本项目用，agent 可以被任何会话或入口调用；入口无法限制工具权限，agent 可以精确声明可用工具。三者最核心的架构差别就在上下文与权限隔离：入口和 skill 都共享主会话的上下文与全部工具，skill 只是把知识注入进来；agent 是完全隔离的。",
           "evidence_type": "实测经验",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "skill-pattern",
+              "relation_type": "part-of",
+              "target": "claude-code-extension-system"
+            }
+          ],
           "relations": []
         },
         {
@@ -9350,7 +9379,13 @@
           "evidence": "系列八受控对照：只换判断模型，每次任务费用（公开价估算）减少 90~96%、耗时减少 58~66%，成功率两组均 4/4——但结论写成\"条件默认\"而非\"优先选择\"，因为只在低错误成本任务上验证了第一项；有 stakes 的动作（付款/删除/不可撤销提交）任一执行器都走人工确认，\"错误成本主导，与判断模型无关\"。Codex 系列07 的路由链把任务完成花费拆到正确粒度：绑定按任务不按调用、切换算总账不比单价（缓存账算例：B 单价便宜五倍，历史 10 万 token 读取仍贵一倍）、缓存以 usage 为证不以配置推断；Azure 实际费率为空时**禁止纯成本降档、不报告节省金额**——这是\"缺失字段不补 0\"纪律（见 [[generation-evaluation-separation]]）在 FinOps 上的体现。两篇是本页公式的首批工程实践。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "system-one-model",
+              "relation_type": "addresses",
+              "target": "cost-per-task"
+            }
+          ],
           "relations": []
         },
         {
@@ -9893,7 +9928,13 @@
           "evidence": "Cybernetics 和 Kubernetes 共享古希腊词根 κυβερνήτης（舵手），核心隐喻是\"在复杂环境中保持航向\"，不是控制世界。Kubernetes 可以看作控制论在软件工程里的实现形态：controller 是\"观察当前状态 → 对比目标状态 → 调整\"的反馈闭环，声明式 API（如 `replicas: 3`）是\"设定约束 + 反馈调节\"而不是直接操作，自愈是稳态维持（homeostasis）。Harness 的本义是给马套上装备拉车，引申为把已有的力量利用起来，前提是系统可以不理解但要能用。两者在 agent 工程里的差别：经典控制面对确定性系统、控制回路可靠、精确纠偏；harness 面对概率性的模型、反馈不稳定，只能\"限制 + 引导 + 利用\"。因为每一层（prompt、tool、eval、retry、memory、guardrails）都不是 100% 可靠，才需要多层叠加达到工程可用的稳定性。Kubernetes 一侧的具体机制见 [[reconciliation-loop]]。",
           "evidence_type": "理论",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "cybernetics-agent-design",
+              "relation_type": "grounds",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -9939,6 +9980,11 @@
               "source": "online-learning",
               "relation_type": "part-of",
               "target": "cybernetics-agent-design"
+            },
+            {
+              "source": "cybernetics-agent-design",
+              "relation_type": "grounds",
+              "target": "agent-harness"
             }
           ],
           "relations": []
@@ -11565,7 +11611,13 @@
           "evidence": "所以\"Agent ID\"在三个产品里对应的对象粒度不一样，比较或审计时要先看是哪个 blueprint、几个实例。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "copilot-studio",
+              "relation_type": "uses",
+              "target": "entra-agent-id"
+            }
+          ],
           "relations": []
         },
         {
@@ -11949,6 +12001,11 @@
               "source": "fabric-iq",
               "relation_type": "uses",
               "target": "apache-ossie"
+            },
+            {
+              "source": "fabric-iq",
+              "relation_type": "contrasts",
+              "target": "owl"
             }
           ],
           "relations": []
@@ -12342,7 +12399,13 @@
           "evidence": "时间线：2026-03 Agent Service GA（带私网、Voice Live 与评测）；6 月 Toolboxes、Memory 进 Preview，发布到 Teams / M365 Copilot；7–8 月 Hosted Agent、Voice Live 集成、Toolboxes GA；Workflows 定于 2026-12-01 退役，托管的可视化编排这条路 Foundry 不走了。10 月底 Microsoft Copilot harness in Foundry 公开预览：agent 定义里 `harness.type` 设为 `microsoft_copilot_preview`，Microsoft 运行 agent loop 和沙箱，开发者声明式提供 skills、工具和指令，可用 azd 部署、定义与代码同进版本库——介于 Prompt Agent（全托管、黑盒 planner）和 Hosted Agent（自带框架）之间，用的是 GitHub Copilot / Copilot Studio 同一套 harness。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "foundry-agent-service",
+              "relation_type": "uses",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -12390,7 +12453,13 @@
           "evidence": "skill 存在项目级目录里、有不可变版本，挂到 toolbox 后以 MCP Resources 暴露，agent 按 advertise（名称与描述进 system prompt）→ load（需要时取全文）→ read resources 三步按需加载，任何支持 MCP Resources 的客户端都能用。直接集成只支持用 Microsoft Copilot harness 的 Prompt Agent；Hosted Agent 自带 harness，经 Toolbox MCP endpoint 取用，加载方式自己决定。Toolbox 发布是不可变版本 + 显式 publish。成本上两类调用侧计费相同，Hosted 的 container compute 买的是\"改 harness 的权力\"。（2026-11-07 复核：原写\"Prompt Agent 侧 skill 支持在文档层面有矛盾\"已过时，见 [[foundry-agent-type-selection]] 对应 Claim 的修订。）",
           "evidence_type": "",
           "review": "2026-11-07 修订——依据：[Use skills with Microsoft Foundry agents (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills)、[What is Toolbox in Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview)",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "foundry-agent-service",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": [
             {
               "type": "supersedes",
@@ -13026,7 +13095,13 @@
           "evidence": "五个入口（Copilot app、CLI、IDE、github.com / Mobile、Slack / Teams）共享同一份 session 列表；VS Code、CLI、app 统一到同一个 Copilot harness；工具在本地沙箱、远程 Agent Host、GitHub 云沙箱（默认，托管隔离 micro-VM，关闭存快照）或 Actions 里执行；产出回到 PR，被 GHE 策略、模型策略 API、MDM 与 usage metrics 管住。二次开发三层：定制（skills / custom agents / MCP / plugin）→ 用 SDK 嵌进自己的程序（服务器到服务器认证让后台服务可用）→ 用托管 harness 做业务 agent（GitHub Copilot SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry）。竞争：Codex 与 Claude Code 是模型厂商自做 harness、共调出行业参照；Copilot 的 agent 本来就在 PR 里，身份、设备、审计不用另起；Cursor 强在编辑器体验。选型先问代码托管在哪、身份与设备管理用什么——是 GitHub + Entra / Intune 则 Copilot 基本是默认。短板：变化太快、执行位置多致排查多一层、预览功能多（产品 GA 不等于功能 GA）、GHES 不可用。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "github-copilot",
+              "relation_type": "uses",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -13061,7 +13136,13 @@
           "evidence": "① 定制：skills、custom agents、MCP server / Connectors、plugin 进企业白名单市场，不写宿主程序。② 嵌入：Copilot SDK 在自己的应用里调同一个 harness；服务器到服务器认证（GitHub App 授只读 Copilot Requests 组织权限，installation token 交给 SDK）让后台服务不依赖登录用户调用，用量记组织名下、组织模型策略同样生效；VS Code 开放 Agent Host Protocol，自写客户端可共享同一实时 session。③ 托管：SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry Agent Service（公开预览），Microsoft 跑 agent loop 和沙箱，开发者声明式提供 skills、工具和指令。对\"选 framework 还是选 harness\"，微软的答案是把 harness 做成产品——与 Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）是同一套。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "github-copilot",
+              "relation_type": "uses",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -14730,7 +14811,13 @@
           "evidence": "**现行结论（2026-11-07 修订）**：skill 由 skill_manage 在完成 5+ 工具调用的复杂任务、错误恢复、用户纠正后触发创建，属事件/启发式驱动而非 cron；\"每 15 次\"降为第三方说法 以下为原记录： 每 15 次工具调用（tool calls），Agent 暂停执行流回顾本次会话中成功的工具链模式，异步 fork 辅助 AIAgent 实例生成 Skill 文件到 `~/.hermes/skills/`。这是启发式机制而非固定定时任务。来源：Hermes Agent Guide for PMs + 官方文档。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 修订——依据：Hermes 官方 skills 文档（经 https://ssojet.com/blog/hermes-agent-self-evolving-skills 转述）：创建触发为完成 5+ 次工具调用的复杂任务、错误恢复后或用户纠正后；\"每 15 次\"仅见于第三方 https://www.news.aakashg.com/p/hermes-agent-guide",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "hermes-agent",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": []
         },
         {
@@ -14748,7 +14835,13 @@
           "evidence": "Curator 跟踪每个 Skill 的查看次数、使用次数、修补次数。触发条件：距上次运行 7+ 天 且 Agent 空闲 2+ 小时。会 fork 辅助 LLM 实例进行审查，提出合并建议或修补 drift。永不自动删除，最坏是归档（可恢复）。仅审查 Agent 自动创建的 Skill，不动 bundled 和 hub-installed 的。来源：Hermes 官方 Curator 文档。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 确认——依据：Hermes 官方 Curator 文档 https://hermes-agent.nousresearch.com/docs/user-guide/features/curator：interval 168h(7天)、min_idle 2h、只管 agent-created skill、永不自动删除只归档",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "hermes-agent",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": []
         },
         {
@@ -14766,7 +14859,13 @@
           "evidence": "除自动学习循环外，Skill 生成可通过多种方式手动触发：直接在 `~/.hermes/skills/` 下手写 SKILL.md、对话中告诉 Agent \"save this as a skill\"（调用 skill_manage 工具）、从 agentskills.io 安装（hermes skills install）、或在 config.yaml 中调整学习循环参数。来源：Hermes Creating Skills 官方文档。",
           "evidence_type": "产品与服务",
           "review": "2026-11-07 确认——依据：Hermes skill_manage 含 create/patch/edit/delete/write_file/remove_file 六个动作，Curator 文档 https://hermes-agent.nousresearch.com/docs/user-guide/features/curator ；https://blog.dailydoseofds.com/p/hermes-agent-masterclass；hub skill 来自 agentskills.io",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "hermes-agent",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": []
         },
         {
@@ -16342,7 +16441,13 @@
           "evidence": "Loop Engineering 不是 Harness 的同义词，也不是干净的子集或超集，而是从\"反馈\"视角横切了 Harness 的内部与上层：内循环 ⊂ Harness（六层架构的 L6 Eval 反馈层就是内循环实现，这部分是 Harness 的复述）；外循环 ⊃ Harness（把\"多个单 Agent + 各自的 Harness\"编排成自治系统，这一层在传统 Harness 叙事里缺位——Harness 默认有人在轮次之间盯着，外循环把这个人也抽掉了）。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "loop-engineering",
+              "relation_type": "extends",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -17634,7 +17739,13 @@
           "evidence": "同一模型换 effort 不丢前缀缓存，是比换模型更便宜的调节手段，所以 effort 应进入路由决策；但先选模型、再选档位是两个互不知情的问题，可能拼出模型不支持的档位。做法是把候选做成\"模型|effort\"的合法交集（启用模型的 efforts 与自动档位求交，七个模型 × 四档共 28 个组合，另留一个\"不确定\"），让判断模型比较完整组合；任务类别、风险、能力缺口仍单独问，再由确定性规则组合：置信达标且满足约束就接受，不确定但明确简单低风险回退到小模型 low，一般任务回退中档，复杂高风险强制大模型 high。请求里的 `reasoning.effort: low` 没有来源标记，分不清是用户手选还是客户端默认，所以意图用显式头（auto / fixed）按请求传递、出站前剥离，不带头就按网关默认的 fixed；`max` / `ultra` 不进自动池，手动指定仍透传。价格字段默认为空：合同费率推不出来，按错误价格做\"更便宜\"的切换等于把不确定的账当事实，所以价格或用量预测缺失时直接拒绝纯成本降档；缓存读取以上游 usage 为准，缺失记缺失而不记 0。状态：源码实现、离线验证，未在共享服务启用。",
           "evidence_type": "实测经验",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "prefix-caching",
+              "relation_type": "constrains",
+              "target": "model-routing"
+            }
+          ],
           "relations": []
         },
         {
@@ -18527,7 +18638,13 @@
           "evidence": "在线学习同时做两件事：①修改当前行为（控制论层，快回路，不改参数，即时纠偏）②修改模型本身（学习层，慢回路，改参数，延迟生效）。这不能简单归为 harness——harness 的定义是「外部控制器，不改模型参数」，而在线学习把控制器写进了模型内部。它在控制论中的精确对应概念是**自适应控制（Adaptive Control）**：系统可以在运行中调整自身参数。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "online-learning",
+              "relation_type": "contrasts",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -18545,7 +18662,13 @@
           "evidence": "区分一个操作属于 harness 还是 learning 用一条非常硬的标准：**改没改模型参数**？prompt 改写、tool retry、memory/RAG、scratchpad/context injection、self-reflection 全是「❌不改参数 → harness（控制）」；LoRA 动态更新、online policy gradient、weight editing 才是「✅改参数 → learning」。由此推出 LLM Agent 里的「伪在线学习」：Memory+RAG / Scratchpad / Self-reflection 都只改输入上下文不改权重，本质是高级 harness 而非真学习。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "online-learning",
+              "relation_type": "contrasts",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -18563,7 +18686,13 @@
           "evidence": "在线学习的理想是「边用边学、持续进化」，但有三个致命问题：①**不稳定**（在线更新易发散，尤其 noisy reward 下）②**不可控**（reward/loss 噪声直接传导到参数更新）③**灾难性遗忘**（新数据覆盖旧能力）。所以行业现实路线是 `Harness-First > Offline Training > Online Learning > RL`——Layer 1 控制层可控、可解释、立刻见效。当前 LLM Agent 绝大多数只工作在 Layer 1（harness），偶尔触及 Layer 3（离线训练），极少涉及 Layer 2（在线学习）。这不是技术落后而是工程务实。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "online-learning",
+              "relation_type": "contrasts",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -18581,7 +18710,13 @@
           "evidence": "比「在线学习是不是 harness」更有价值的问题是：**能不能用 harness 模拟 learning**？memory+retrieval ≈ 参数更新（把经验存外部而非权重）；self-reflection ≈ policy improvement（不改权重只改决策流程）；Meta-Harness ≈ automated harness optimization（用搜索替代梯度下降）。这些方向比直接做 RL 更现实，也更符合当前 LLM Agent 的工程约束。一个更狠的推论：RL 很可能只是「自动化 harness 的一种极端形式」。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "online-learning",
+              "relation_type": "contrasts",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -20157,7 +20292,13 @@
           "evidence": "Codex 系列07 路由网关的缓存账：切换后新模型冷启动，历史上下文全按普通价重读。算例——留在 A：10 万 token 历史按缓存价（普通价 10%）等价 1 万；切到 B：无缓存，普通价为 A 的 20%，等价 2 万——B 单价便宜五倍这一次读取仍贵一倍，后续用量大或输出便宜时账才可能反过来。工程后果：以 thread 为绑定范围，最小保持 300 秒、冷却 120 秒、切换要过成本门槛；网关不总结或重写执行模型的输入、工具定义与 prompt_cache_key，保持同模型前缀可复用。实测：同回合第二次请求读取 15,995 与约 17,400 个缓存 token。纪律沿用 Prompt Cache 系列：缓存以 usage 为证不以配置推断，缺失字段不等于 miss 也不等于 hit；流式转发需 SSE 观察器读 usage。",
           "evidence_type": "",
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "prefix-caching",
+              "relation_type": "constrains",
+              "target": "model-routing"
+            }
+          ],
           "relations": []
         },
         {
@@ -26857,7 +26998,13 @@
           "evidence": "\"不要问用什么 prompt，要问世界是怎么被编码的。\" Prompt 是共轭变换的产物，不是设计的起点。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 控制论（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "conjugate-transformation",
+              "relation_type": "grounds",
+              "target": "cybernetics-harness-design-sheet"
+            }
+          ],
           "relations": []
         }
       ],
@@ -30160,6 +30307,11 @@
               "source": "prompt-optimization-tool-selection",
               "relation_type": "uses",
               "target": "automatic-prompt-optimization"
+            },
+            {
+              "source": "prompt-optimization-tool-selection",
+              "relation_type": "uses",
+              "target": "skillopt"
             }
           ],
           "relations": []
@@ -30179,7 +30331,13 @@
           "evidence": "本决策的所有选项（DSPy/TextGrad/AdalFlow/agent-lightning）都是 L2 数据闭环层工具，隐含前提是已具备可量化 reward + 足量评估数据。成熟度阶梯（见 [[prompt-optimization-maturity-ladder]]）指出更早的分叉：L1 的 prompt-optimizer 类工具（模板改写 + LLM-judge，人闭合回路）与 L2 工具不是竞品而是上下游——L1 阶段人工迭代攒下的 bad case 正是 L2 评估集的种子。数据 < 10 条或任务纯品味类 → 停在 L1，选型问题根本不成立；30~50 条可试 L2（必须降噪）。这给本决策补了一道前置门：先判层级，再谈框架。",
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 APO/SkillOpt/成熟度（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "prompt-optimization-tool-selection",
+              "relation_type": "uses",
+              "target": "prompt-optimization-maturity-ladder"
+            }
+          ],
           "relations": []
         }
       ],
@@ -31080,6 +31238,15 @@
       "target": "a2a-protocol",
       "relation_type": "contrasts",
       "description": "AG-UI 向上连前端，A2A 横向连其他 Agent",
+      "evidence": [
+        "ag-ui-protocol-c01"
+      ]
+    },
+    {
+      "source": "ag-ui-protocol",
+      "target": "model-context-protocol",
+      "relation_type": "contrasts",
+      "description": "AG-UI 向上连 UI，MCP 向下连工具与数据",
       "evidence": [
         "ag-ui-protocol-c01"
       ]
@@ -32149,6 +32316,16 @@
       "description": "设计工具是 AI-Native Pipeline 的第一层"
     },
     {
+      "source": "ai-native-design-tools",
+      "target": "model-context-protocol",
+      "relation_type": "uses",
+      "description": "设计工具经 MCP 让 AI 读写画布、主导设计",
+      "evidence": [
+        "ai-native-design-tools-c01",
+        "ai-native-design-tools-c04"
+      ]
+    },
+    {
       "source": "ai-native-pipeline",
       "target": "framework-selection",
       "relation_type": "uses",
@@ -32791,6 +32968,15 @@
       "description": "共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为\"换基读表示\"思路"
     },
     {
+      "source": "conjugate-transformation",
+      "target": "cybernetics-harness-design-sheet",
+      "relation_type": "grounds",
+      "description": "设计表先设计 L（共轭变换）再写 prompt",
+      "evidence": [
+        "cybernetics-harness-design-sheet-c02"
+      ]
+    },
+    {
       "source": "context-engineering",
       "target": "model-context-protocol",
       "relation_type": "uses",
@@ -33061,6 +33247,15 @@
       ]
     },
     {
+      "source": "copilot-studio",
+      "target": "entra-agent-id",
+      "relation_type": "uses",
+      "description": "用一个微软发布的全局 blueprint 派生所有 agent 身份",
+      "evidence": [
+        "entra-agent-id-c14"
+      ]
+    },
+    {
       "source": "cost-per-task",
       "target": "llm-serving",
       "relation_type": "uses",
@@ -33236,6 +33431,16 @@
       "target": "regulation-first-design",
       "relation_type": "part-of",
       "description": "按调节回路顺序组织项目 harness 的操作方法"
+    },
+    {
+      "source": "cybernetics-agent-design",
+      "target": "agent-harness",
+      "relation_type": "grounds",
+      "description": "调节可观测的系统与驾驭不完全可控的力量之分：harness 是柔性控制，要多层防线叠加",
+      "evidence": [
+        "cybernetics-agent-design-c08",
+        "cybernetics-agent-design-c10"
+      ]
     },
     {
       "source": "data-flywheel",
@@ -33597,6 +33802,15 @@
       ]
     },
     {
+      "source": "fabric-iq",
+      "target": "owl",
+      "relation_type": "contrasts",
+      "description": "Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份",
+      "evidence": [
+        "fabric-iq-c07"
+      ]
+    },
+    {
       "source": "feedback-loop",
       "target": "harness-engineering",
       "relation_type": "grounds",
@@ -33714,6 +33928,24 @@
       "description": "建 agent 前先在 Prompt / Hosted 之间做运行时归属的选型"
     },
     {
+      "source": "foundry-agent-service",
+      "target": "agent-harness",
+      "relation_type": "uses",
+      "description": "托管 harness 进入 Foundry：Microsoft 跑 loop、开发者只声明",
+      "evidence": [
+        "foundry-agent-service-c03"
+      ]
+    },
+    {
+      "source": "foundry-agent-service",
+      "target": "skill-pattern",
+      "relation_type": "uses",
+      "description": "skill 是文本，能不能挂、怎么进上下文取决于 harness 归谁",
+      "evidence": [
+        "foundry-agent-service-c05"
+      ]
+    },
+    {
       "source": "frame-driven-rendering",
       "target": "clock-driven-rendering",
       "relation_type": "contrasts",
@@ -33811,6 +34043,16 @@
       "target": "agent-sandbox",
       "relation_type": "uses",
       "description": "云沙箱（托管隔离 micro-VM、关闭存快照）是 session 的默认执行环境"
+    },
+    {
+      "source": "github-copilot",
+      "target": "agent-harness",
+      "relation_type": "uses",
+      "description": "入口、harness、执行位置、治理四层里的一层",
+      "evidence": [
+        "github-copilot-c01",
+        "github-copilot-c03"
+      ]
     },
     {
       "source": "global-secure-access",
@@ -34181,6 +34423,17 @@
       "description": "Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern"
     },
     {
+      "source": "hermes-agent",
+      "target": "skill-pattern",
+      "relation_type": "uses",
+      "description": "复杂任务、错误恢复、用户纠正等事件触发自动生成 skill",
+      "evidence": [
+        "hermes-agent-c01",
+        "hermes-agent-c02",
+        "hermes-agent-c03"
+      ]
+    },
+    {
       "source": "human-ai-collaboration",
       "target": "ai-skill-formation",
       "relation_type": "part-of",
@@ -34515,6 +34768,15 @@
       "target": "cybernetics-agent-design",
       "relation_type": "implements",
       "description": "\"模型是无状态控制器、外循环补其身体\"是控制论的直接应用"
+    },
+    {
+      "source": "loop-engineering",
+      "target": "agent-harness",
+      "relation_type": "extends",
+      "description": "横切 harness 的边界：内循环是旧的，外循环是新的",
+      "evidence": [
+        "loop-engineering-c04"
+      ]
     },
     {
       "source": "mcp-vs-cli",
@@ -35028,6 +35290,18 @@
       "description": "storage-locus（学到的知识存哪）与 compute-locus（画面在哪算）是\"位面判据\"家族在不同域的应用：一个问持久化位置、一个问计算位置"
     },
     {
+      "source": "online-learning",
+      "target": "agent-harness",
+      "relation_type": "contrasts",
+      "description": "学习改模型参数、harness 不改；分界看学到的结果存在哪里",
+      "evidence": [
+        "online-learning-c01",
+        "online-learning-c02",
+        "online-learning-c03",
+        "online-learning-c04"
+      ]
+    },
+    {
       "source": "ontology-learning",
       "target": "enterprise-ontology",
       "relation_type": "part-of",
@@ -35227,6 +35501,16 @@
       "target": "distributed-training-parallelism",
       "relation_type": "contrasts",
       "description": "推理并行（vLLM/SGLang TP/PP，无 backward）与训练并行的本质区别"
+    },
+    {
+      "source": "prefix-caching",
+      "target": "model-routing",
+      "relation_type": "constrains",
+      "description": "缓存不跨模型共享，切换模型要算历史读取的总账",
+      "evidence": [
+        "model-routing-c07",
+        "prefix-caching-c12"
+      ]
     },
     {
       "source": "presentation",
@@ -35919,6 +36203,16 @@
       ]
     },
     {
+      "source": "skill-pattern",
+      "target": "claude-code-extension-system",
+      "relation_type": "part-of",
+      "description": "Command 已并入 Skill，扩展体系是 Skill 加 Agent、Plugin 负责打包分发",
+      "evidence": [
+        "claude-code-extension-system-c01",
+        "claude-code-extension-system-c05"
+      ]
+    },
+    {
       "source": "skill-runtime",
       "target": "agent-runtime",
       "relation_type": "contrasts",
@@ -36159,6 +36453,15 @@
       "target": "harness-quality-gate",
       "relation_type": "grounds",
       "description": "为门控提供可读的不确定性信号（confidence + 候选概率），使\"该不该执行\"从布尔开关变成带阈值的策略"
+    },
+    {
+      "source": "system-one-model",
+      "target": "cost-per-task",
+      "relation_type": "addresses",
+      "description": "判断层压低成本里的第一项和时间；成功率与错误成本仍靠验收器、门控与人工确认",
+      "evidence": [
+        "cost-per-task-c06"
+      ]
     },
     {
       "source": "system-one-model",
@@ -37485,6 +37788,24 @@
       "target": "rejection-sampling-finetuning",
       "relation_type": "contrasts",
       "description": "\"是否走向权重微调（SFT/RL）\"是本决策的关键前提——若会，则 agent-lightning 的 method-agnostic 价值才兑现"
+    },
+    {
+      "source": "prompt-optimization-tool-selection",
+      "target": "skillopt",
+      "relation_type": "uses",
+      "description": "APO 与 SkillOpt 的场景选型决策表",
+      "evidence": [
+        "prompt-optimization-tool-selection-c03"
+      ]
+    },
+    {
+      "source": "prompt-optimization-tool-selection",
+      "target": "prompt-optimization-maturity-ladder",
+      "relation_type": "uses",
+      "description": "选型前先判成熟度层级，L1 手动工具与 L2 数据闭环工具是上下游",
+      "evidence": [
+        "prompt-optimization-tool-selection-c04"
+      ]
     },
     {
       "source": "resident-vs-session-agent-runtime",

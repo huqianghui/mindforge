@@ -9,6 +9,7 @@ tags:
 ### Claim: Loop Engineering 横切了 Harness 的边界——一半是旧（内循环），一半是新（外循环）
 - **ID**：loop-engineering-c04
 - **关于**：[[loop-engineering]]、[[agent-harness]]
+- **关于关系**：[[loop-engineering]] `extends` [[agent-harness]]
 - **来源**：[[Loop-Engineering概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15

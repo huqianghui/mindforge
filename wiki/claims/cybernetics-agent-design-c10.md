@@ -9,7 +9,7 @@ tags:
 ### Claim: 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后
 - **ID**：cybernetics-agent-design-c10
 - **关于**：[[cybernetics-agent-design]]、[[agent-harness]]、[[online-learning]]
-- **关于关系**：[[cybernetics-agent-design]] `part-of` [[online-learning]]；[[online-learning]] `part-of` [[cybernetics-agent-design]]
+- **关于关系**：[[cybernetics-agent-design]] `part-of` [[online-learning]]；[[online-learning]] `part-of` [[cybernetics-agent-design]]；[[cybernetics-agent-design]] `grounds` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-11-24

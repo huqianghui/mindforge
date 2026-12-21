@@ -9,6 +9,7 @@ tags:
 ### Claim: 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品
 - **ID**：github-copilot-c03
 - **关于**：[[github-copilot]]、[[agent-harness]]
+- **关于关系**：[[github-copilot]] `uses` [[agent-harness]]
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07

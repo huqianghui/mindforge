@@ -19,6 +19,7 @@ related:
   - "[[openclaw-agent-gateway]]"
   - "[[orchestrator-pattern-multi-agent]]"
   - "[[skill-hub-ecosystem]]"
+  - "[[skill-pattern]]"
 ---
 
 # Hermes Agent
@@ -39,6 +40,7 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[openclaw-agent-gateway]]：[[hermes-agent-c05]]
+- 本页 `uses` [[skill-pattern]]：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]
 - [[openclaw-agent-gateway]] `contrasts` 本页：[[hermes-agent-c05]]
 <!-- CLAIMS:END -->
 
@@ -55,6 +57,7 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 - [[ai-skill-formation]] — `extends` Skill 自动生成是 AI Skill Formation 的工程化落地
 - [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
 - [[orchestrator-pattern-multi-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern
+- [[skill-pattern]] — `uses` 复杂任务、错误恢复、用户纠正等事件触发自动生成 skill
 
 ## 来源日记
 

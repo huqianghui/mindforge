@@ -9,6 +9,7 @@ tags:
 ### Claim: 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品
 - **ID**：prompt-optimization-tool-selection-c04
 - **关于**：[[prompt-optimization-tool-selection]]、[[prompt-optimization-maturity-ladder]]
+- **关于关系**：[[prompt-optimization-tool-selection]] `uses` [[prompt-optimization-maturity-ladder]]
 - **来源**：[[Prompt优化成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04

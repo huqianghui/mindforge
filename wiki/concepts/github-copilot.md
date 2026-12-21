@@ -20,6 +20,7 @@ related:
   - "[[harness-engineering]]"
   - "[[model-routing]]"
   - "[[agent-sandbox]]"
+  - "[[agent-harness]]"
 ---
 
 # GitHub Copilot（GitHub 的 coding agent 平台）
@@ -48,6 +49,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 **说明本页关联的 Claim**
 
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
+- 本页 `uses` [[agent-harness]]：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c06]]
 <!-- CLAIMS:END -->
 
@@ -64,6 +66,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 - [[harness-engineering]] — `implements` VS Code、CLI、app 统一到同一个 harness，harness 决定 agent 表现
 - [[model-routing]] — `implements` Fusion 按 effort 档在多模型间路由（Single / Cascade / Critique）
 - [[agent-sandbox]] — `uses` 云沙箱（托管隔离 micro-VM、关闭存快照）是 session 的默认执行环境
+- [[agent-harness]] — `uses` 入口、harness、执行位置、治理四层里的一层
 
 ## 来源日记
 

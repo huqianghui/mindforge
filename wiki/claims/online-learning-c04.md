@@ -9,6 +9,7 @@ tags:
 ### Claim: 真正前沿的问题是用 Harness 模拟 learning
 - **ID**：online-learning-c04
 - **关于**：[[online-learning]]、[[agent-harness]]
+- **关于关系**：[[online-learning]] `contrasts` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-06-29

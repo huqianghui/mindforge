@@ -22,6 +22,8 @@ related:
   - "[[github-copilot]]"
   - "[[entra-agent-id]]"
   - "[[agent-sandbox]]"
+  - "[[agent-harness]]"
+  - "[[skill-pattern]]"
 ---
 
 # Foundry Agent Service（Azure 上的 agent 运行时）
@@ -56,6 +58,8 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 - 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
 - 本页 `implements` [[agent-runtime]]：[[foundry-agent-service-c06]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
+- 本页 `uses` [[agent-harness]]：[[foundry-agent-service-c03]]
+- 本页 `uses` [[skill-pattern]]：[[foundry-agent-service-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -73,6 +77,8 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 - [[entra-agent-id]] — `uses` 每个 agent 签发 Entra agent identity，Prompt 与 Hosted 身份层同源
 - [[agent-sandbox]] — `uses` Hosted Agent 每 session 一个 VM 级隔离沙箱，scale-to-zero + 有状态恢复
 - [[foundry-agent-type-selection]] — `constrains` 建 agent 前先在 Prompt / Hosted 之间做运行时归属的选型
+- [[agent-harness]] — `uses` 托管 harness 进入 Foundry：Microsoft 跑 loop、开发者只声明
+- [[skill-pattern]] — `uses` skill 是文本，能不能挂、怎么进上下文取决于 harness 归谁
 
 ## 来源日记
 

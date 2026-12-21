@@ -19,6 +19,7 @@ related:
   - "[[voice-live-agent]]"
   - "[[a2a-protocol]]"
   - "[[a2ui-protocol]]"
+  - "[[model-context-protocol]]"
 ---
 
 # AG-UI 协议：Agent 三大协议的最后一环
@@ -50,6 +51,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - [[a2ui-protocol]] `contrasts` 本页：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
 - 本页 `contrasts` [[a2a-protocol]]：[[ag-ui-protocol-c01]]
 - 本页 `contrasts` [[a2ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
+- 本页 `contrasts` [[model-context-protocol]]：[[ag-ui-protocol-c01]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c07]]
 - [[agent-framework]] `uses` 本页：[[agent-framework-c06]]
@@ -75,6 +77,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - [[voice-live-agent]] — `extends` Voice UI 的事件需求（barge-in、partial transcript）可纳入 AG-UI 事件流，为语音层提供协议化出口
 - [[a2ui-protocol]] — `contrasts` AG-UI 管 Agent 与前端的事件交互，A2UI 管界面的声明式描述；AG-UI 是 A2UI 最常见的承载通道
 - [[a2a-protocol]] — `contrasts` AG-UI 向上连前端，A2A 横向连其他 Agent
+- [[model-context-protocol]] — `contrasts` AG-UI 向上连 UI，MCP 向下连工具与数据
 
 ## 来源日记
 

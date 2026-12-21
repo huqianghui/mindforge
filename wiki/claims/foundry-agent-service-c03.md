@@ -9,6 +9,7 @@ tags:
 ### Claim: 2026 年 Foundry 的路线是"先把运行时做完、编排下沉到代码、再开放托管 harness"——Copilot harness 进入 Foundry 后多了"Microsoft 跑 loop、你只声明"的第三种做法
 - **ID**：foundry-agent-service-c03
 - **关于**：[[foundry-agent-service]]、[[agent-harness]]
+- **关于关系**：[[foundry-agent-service]] `uses` [[agent-harness]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-07

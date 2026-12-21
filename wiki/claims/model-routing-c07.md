@@ -9,6 +9,7 @@ tags:
 ### Claim: 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档
 - **ID**：model-routing-c07
 - **关于**：[[model-routing]]、[[prefix-caching]]
+- **关于关系**：[[prefix-caching]] `constrains` [[model-routing]]
 - **来源**：[[effort-design]]、[[Notes/tool/codex/jev-router/README|jev-router README]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-11-16

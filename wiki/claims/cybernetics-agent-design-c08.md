@@ -9,6 +9,7 @@ tags:
 ### Claim: Cybernetics 与 Kubernetes 同出"舵手"，Harness 出自"马具"——前者讲调节一个可观测的系统，后者讲利用一股不完全可控的力量；所以 harness 是柔性控制，要多层防线叠加
 - **ID**：cybernetics-agent-design-c08
 - **关于**：[[cybernetics-agent-design]]、[[agent-harness]]
+- **关于关系**：[[cybernetics-agent-design]] `grounds` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-11-24

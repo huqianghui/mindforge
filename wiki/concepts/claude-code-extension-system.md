@@ -31,6 +31,10 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 - [[claude-code-extension-system-c04]] 扩展机制经历三次演进（0.7 · active）
 - [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.7 · active）
 - [[claude-code-extension-system-c06]] 不是每个角色都需要独立的 agent 定义——prompt 每次动态生成的角色用通用 agent 加模板，prompt 固定的角色才写成专用 agent 文件（0.65 · active）
+
+**说明本页关联的 Claim**
+
+- [[skill-pattern]] `part-of` 本页：[[claude-code-extension-system-c01]]、[[claude-code-extension-system-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

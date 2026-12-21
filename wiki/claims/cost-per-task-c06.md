@@ -9,6 +9,7 @@ tags:
 ### Claim: 实践对照——Jev 判断层压低的是第一项与时间，成功率与错误成本那一项要靠验收器、置信度门控与人工确认守住
 - **ID**：cost-per-task-c06
 - **关于**：[[cost-per-task]]、[[system-one-model]]
+- **关于关系**：[[system-one-model]] `addresses` [[cost-per-task]]
 - **来源**：[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]、[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

@@ -9,6 +9,7 @@ tags:
 ### Claim: 区分 Harness 与学习的硬标准——有没有改模型参数
 - **ID**：online-learning-c02
 - **关于**：[[online-learning]]、[[agent-harness]]
+- **关于关系**：[[online-learning]] `contrasts` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-06-29

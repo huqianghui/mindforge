@@ -9,6 +9,7 @@ tags:
 ### Claim: Hermes 支持手动触发 Skill 生成（skill_manage 工具 + CLI + 对话指令）
 - **ID**：hermes-agent-c03
 - **关于**：[[hermes-agent]]、[[skill-pattern]]
+- **关于关系**：[[hermes-agent]] `uses` [[skill-pattern]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

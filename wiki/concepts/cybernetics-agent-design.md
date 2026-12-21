@@ -24,6 +24,7 @@ related:
   - "[[online-learning]]"
   - "[[requisite-variety]]"
   - "[[regulation-first-design]]"
+  - "[[agent-harness]]"
 ---
 
 # 控制论 Agent 设计（Cybernetics-Agent Design）
@@ -55,6 +56,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[conjugate-transformation]] `part-of` 本页：[[cybernetics-agent-design-c02]]
+- 本页 `grounds` [[agent-harness]]：[[cybernetics-agent-design-c08]]、[[cybernetics-agent-design-c10]]
 - 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c10]]
 - 本页 `part-of` [[online-learning]]：[[cybernetics-agent-design-c10]]
 - [[online-learning]] `part-of` 本页：[[cybernetics-agent-design-c10]]
@@ -76,6 +78,7 @@ related:
 - [[online-learning]] — `part-of` 四概念辨析里的一档：控制层不改参数，在线学习把控制器写进模型内部（自适应控制）
 - [[requisite-variety]] — `grounds` Regulation 立场与约束维度匹配不确定性的定律依据
 - [[regulation-first-design]] — `part-of` 按调节回路顺序组织项目 harness 的操作方法
+- [[agent-harness]] — `grounds` 调节可观测的系统与驾驭不完全可控的力量之分：harness 是柔性控制，要多层防线叠加
 
 ## 来源日记
 

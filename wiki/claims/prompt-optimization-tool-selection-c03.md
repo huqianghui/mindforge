@@ -9,7 +9,7 @@ tags:
 ### Claim: APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min
 - **ID**：prompt-optimization-tool-selection-c03
 - **关于**：[[prompt-optimization-tool-selection]]、[[automatic-prompt-optimization]]、[[skillopt]]
-- **关于关系**：[[prompt-optimization-tool-selection]] `uses` [[automatic-prompt-optimization]]
+- **关于关系**：[[prompt-optimization-tool-selection]] `uses` [[automatic-prompt-optimization]]；[[prompt-optimization-tool-selection]] `uses` [[skillopt]]
 - **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-07-15

@@ -9,6 +9,7 @@ tags:
 ### Claim: 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来
 - **ID**：prefix-caching-c12
 - **关于**：[[prefix-caching]]、[[model-routing]]
+- **关于关系**：[[prefix-caching]] `constrains` [[model-routing]]
 - **来源**：[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28

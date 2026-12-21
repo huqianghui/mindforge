@@ -9,6 +9,7 @@ tags:
 ### Claim: 行业选择 Harness-First，因为在线学习有三个致命问题
 - **ID**：online-learning-c03
 - **关于**：[[online-learning]]、[[agent-harness]]
+- **关于关系**：[[online-learning]] `contrasts` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-06-29

@@ -64,6 +64,7 @@ related:
 - 本页 `uses` [[reward-design-three-inputs]]：[[reward-design-three-inputs-c07]]
 - [[generation-evaluation-separation]] `grounds` 本页：[[generation-evaluation-separation-c13]]
 - [[llm-serving]] `grounds` 本页：[[llm-serving-c04]]
+- [[system-one-model]] `addresses` 本页：[[cost-per-task-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

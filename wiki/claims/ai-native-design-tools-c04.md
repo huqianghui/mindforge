@@ -9,6 +9,7 @@ tags:
 ### Claim: Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转
 - **ID**：ai-native-design-tools-c04
 - **关于**：[[ai-native-design-tools]]、[[model-context-protocol]]
+- **关于关系**：[[ai-native-design-tools]] `uses` [[model-context-protocol]]
 - **来源**：[[Pencil设计工具上手指南]]
 - **首次出现**：2026-03-17
 - **最近更新**：2026-11-24

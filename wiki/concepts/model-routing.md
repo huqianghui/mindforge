@@ -53,6 +53,7 @@ related:
 
 - [[codex-desktop-architecture]] `uses` 本页：[[codex-desktop-architecture-c04]]
 - 本页 `uses` [[system-one-model]]：[[model-routing-c06]]
+- [[prefix-caching]] `constrains` 本页：[[model-routing-c07]]、[[prefix-caching-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

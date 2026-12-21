@@ -9,6 +9,7 @@ tags:
 ### Claim: 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用
 - **ID**：claude-code-extension-system-c05
 - **关于**：[[claude-code-extension-system]]、[[skill-pattern]]
+- **关于关系**：[[skill-pattern]] `part-of` [[claude-code-extension-system]]
 - **来源**：[[Claude-Code系列04：Command、Skill与Agent]]
 - **首次出现**：2026-03-16
 - **最近更新**：2026-11-24

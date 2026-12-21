@@ -20,6 +20,7 @@ related:
   - "[[rag-architecture-comparison]]"
   - "[[apache-ossie]]"
   - "[[semantic-layer]]"
+  - "[[owl]]"
 ---
 
 # Fabric IQ（Fabric IQ 本体）
@@ -63,6 +64,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[ontology-coverage-testing]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
+- 本页 `contrasts` [[owl]]：[[fabric-iq-c07]]
 - 本页 `contrasts` [[semantic-layer]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 - 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
 - 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c02]]
@@ -85,6 +87,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[rag-architecture-comparison]] — `part-of` "Fabric IQ 定义含义、Foundry IQ 检索合成"的企业 RAG 架构里定义含义的那一半
 - [[apache-ossie]] — `uses` 语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集；Microsoft 转换器把 Power BI 语义模型与 Ossie 0.3.0.dev0 双向互转
 - [[semantic-layer]] — `contrasts` Power BI 语义模型管口径（DAX 度量），本体管实体与关系；从语义模型生成本体时度量变指标、公式仍归源模型
+- [[owl]] — `contrasts` Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份
 
 ## 来源日记
 

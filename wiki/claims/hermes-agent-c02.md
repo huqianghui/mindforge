@@ -9,6 +9,7 @@ tags:
 ### Claim: Curator 系统管理 Agent 自动创建的 Skill 生命周期（active → stale → archived）
 - **ID**：hermes-agent-c02
 - **关于**：[[hermes-agent]]、[[skill-pattern]]
+- **关于关系**：[[hermes-agent]] `uses` [[skill-pattern]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

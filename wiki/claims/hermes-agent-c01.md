@@ -9,6 +9,7 @@ tags:
 ### Claim: Hermes Skill 自动生成由复杂任务、错误恢复、用户纠正等事件触发，非 cron 定时
 - **ID**：hermes-agent-c01
 - **关于**：[[hermes-agent]]、[[skill-pattern]]
+- **关于关系**：[[hermes-agent]] `uses` [[skill-pattern]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

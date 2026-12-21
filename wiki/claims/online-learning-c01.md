@@ -9,6 +9,7 @@ tags:
 ### Claim: 在线学习是双回路混合系统，不能归为 Harness
 - **ID**：online-learning-c01
 - **关于**：[[online-learning]]、[[agent-harness]]
+- **关于关系**：[[online-learning]] `contrasts` [[agent-harness]]
 - **来源**：[[控制论相关概念澄清]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-06-29

@@ -19,6 +19,7 @@ aliases:
 related:
   - "[[llm-serving]]"
   - "[[distributed-training-parallelism]]"
+  - "[[model-routing]]"
 ---
 
 # 前缀缓存（Prefix Caching）
@@ -55,6 +56,7 @@ related:
 
 - [[hybrid-linear-attention-architecture]] `constrains` 本页：[[hybrid-linear-attention-architecture-c04]]
 - [[inference-routing]] `uses` 本页：[[prefix-caching-c13]]
+- 本页 `constrains` [[model-routing]]：[[model-routing-c07]]、[[prefix-caching-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -72,6 +74,7 @@ related:
 
 - [[llm-serving]] — `part-of` 贯穿推理服务各层的缓存主线
 - [[distributed-training-parallelism]] — `contrasts` 推理并行（vLLM/SGLang TP/PP，无 backward）与训练并行的本质区别
+- [[model-routing]] — `constrains` 缓存不跨模型共享，切换模型要算历史读取的总账
 
 ## 来源日记
 

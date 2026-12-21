@@ -9,6 +9,7 @@ tags:
 ### Claim: Pencil 通过 MCP 实现 AI 主导设计
 - **ID**：ai-native-design-tools-c01
 - **关于**：[[ai-native-design-tools]]、[[model-context-protocol]]
+- **关于关系**：[[ai-native-design-tools]] `uses` [[model-context-protocol]]
 - **来源**：[[Pencil设计工具上手指南]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

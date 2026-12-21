@@ -20,6 +20,7 @@ related:
   - "[[generation-evaluation-separation]]"
   - "[[harness-engineering]]"
   - "[[personal-knowledge-compiler]]"
+  - "[[agent-harness]]"
 ---
 
 # Loop Engineering
@@ -46,6 +47,10 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 - [[loop-engineering-c13]] 拓扑买来复杂度但买不来与现实的接触——循环之图必须有图外的锚点，持久的轴是 ungrounded vs grounded（0.8 · active）
 - [[loop-engineering-c14]] 图不总是更省——单轮通过率低于约 50% 时并行图比顺序循环更贵，该盯的指标是 cost per successful completion（0.75 · active）
 - [[loop-engineering-c15]] 适合做成外循环的工作流有三个特征（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `extends` [[agent-harness]]：[[loop-engineering-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -64,6 +69,7 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 - [[personal-knowledge-compiler]] — `produces` 把 PKC 改造成外循环系统是 Loop Engineering 的一次落地实践
 - [[feedback-loop]] — `implements` Loop Engineering 的内循环本质就是经典反馈闭环落在 Coding Agent 语境里
 - [[cybernetics-agent-design]] — `implements` "模型是无状态控制器、外循环补其身体"是控制论的直接应用
+- [[agent-harness]] — `extends` 横切 harness 的边界：内循环是旧的，外循环是新的
 
 ## 来源日记
 

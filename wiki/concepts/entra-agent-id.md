@@ -55,6 +55,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 **说明本页关联的 Claim**
 
+- [[copilot-studio]] `uses` 本页：[[entra-agent-id-c14]]
 - [[workload-identity]] `contrasts` 本页：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]
 <!-- CLAIMS:END -->
 

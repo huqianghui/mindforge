@@ -100,6 +100,7 @@ related_methods:
 
 - [[data-flywheel]] `uses` 本页：[[prompt-optimization-maturity-ladder-c05]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c08]]
+- [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c04]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

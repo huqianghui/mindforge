@@ -19,6 +19,7 @@ related:
   - "[[harness-engineering]]"
   - "[[presentation-preparation]]"
   - "[[presentation]]"
+  - "[[claude-code-extension-system]]"
 ---
 
 # Skill Pattern
@@ -59,8 +60,11 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 
 **说明本页关联的 Claim**
 
+- [[foundry-agent-service]] `uses` 本页：[[foundry-agent-service-c05]]
+- [[hermes-agent]] `uses` 本页：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]
 - [[presentation-preparation]] `implements` 本页：[[presentation-preparation-c02]]
 - 本页 `implements` [[presentation-preparation]]：[[presentation-preparation-c02]]
+- 本页 `part-of` [[claude-code-extension-system]]：[[claude-code-extension-system-c01]]、[[claude-code-extension-system-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -74,6 +78,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 - [[agent-paradigms]] — `contrasts` Agent Pattern 与 Skill Pattern 正交互补
 - [[harness-engineering]] — `grounds` Skill Pattern 是 Harness 设计的认知层
 - [[presentation-preparation]] — `implements` 演讲准备 skill 是 Inversion 模式的实例：先提问、确认再往下
+- [[claude-code-extension-system]] — `part-of` Command 已并入 Skill，扩展体系是 Skill 加 Agent、Plugin 负责打包分发
 
 ## 来源日记
 

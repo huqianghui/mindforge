@@ -141,9 +141,14 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]
 - [[copilot-studio]] `uses` 本页：[[agent-harness-c06]]
 - [[copilot-studio-harness-selection]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]
+- [[cybernetics-agent-design]] `grounds` 本页：[[cybernetics-agent-design-c08]]、[[cybernetics-agent-design-c10]]
+- [[foundry-agent-service]] `uses` 本页：[[foundry-agent-service-c03]]
+- [[github-copilot]] `uses` 本页：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[harness-portability-spectrum]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
+- [[loop-engineering]] `extends` 本页：[[loop-engineering-c04]]
 - [[model-context-protocol]] `uses` 本页：[[model-context-protocol-c03]]
 - [[model-harness-codesign]] `extends` 本页：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
+- [[online-learning]] `contrasts` 本页：[[online-learning-c01]]、[[online-learning-c02]]、[[online-learning-c03]]、[[online-learning-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -21,6 +21,7 @@ related:
   - "[[negative-feedback]]"
   - "[[reinforcement-learning]]"
   - "[[compute-locus-spectrum]]"
+  - "[[agent-harness]]"
 ---
 
 # 在线学习（Online Learning）
@@ -49,6 +50,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[cybernetics-agent-design]] `part-of` 本页：[[cybernetics-agent-design-c10]]
+- 本页 `contrasts` [[agent-harness]]：[[online-learning-c01]]、[[online-learning-c02]]、[[online-learning-c03]]、[[online-learning-c04]]
 - 本页 `contrasts` [[reinforcement-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `part-of` [[cybernetics-agent-design]]：[[cybernetics-agent-design-c10]]
 - [[reinforcement-learning]] `contrasts` 本页：[[online-learning-c05]]、[[reinforcement-learning-c08]]
@@ -68,6 +70,7 @@ related:
 - [[negative-feedback]] — `uses` 在线学习的快回路就是负反馈控制（error → correction，不改参数）
 - [[harness-engineering]] — `contrasts` Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness
 - [[compute-locus-spectrum]] — `contrasts` storage-locus（学到的知识存哪）与 compute-locus（画面在哪算）是"位面判据"家族在不同域的应用：一个问持久化位置、一个问计算位置
+- [[agent-harness]] — `contrasts` 学习改模型参数、harness 不改；分界看学到的结果存在哪里
 
 ## 来源日记
 

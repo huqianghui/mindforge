@@ -23,6 +23,7 @@ related:
   - "[[computer-use]]"
   - "[[harness-quality-gate]]"
   - "[[decision-policy-executor-split]]"
+  - "[[cost-per-task]]"
 ---
 
 # System One 模型（Typed Decision 决策原语）
@@ -52,6 +53,7 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 **说明本页关联的 Claim**
 
 - [[model-routing]] `uses` 本页：[[model-routing-c06]]
+- 本页 `addresses` [[cost-per-task]]：[[cost-per-task-c06]]
 - 本页 `uses` [[confidence-calibration]]：[[confidence-calibration-c02]]
 <!-- CLAIMS:END -->
 
@@ -66,6 +68,7 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 - [[generation-evaluation-separation]] — `extends` "生成归 LLM、判断该不该执行归专门决策层"是分离原则从流程/角色层下沉到模型层：判断用不生成文本的模型来做
 - [[llm-as-a-judge]] — `contrasts` 两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）
 - [[harness-quality-gate]] — `grounds` 为门控提供可读的不确定性信号（confidence + 候选概率），使"该不该执行"从布尔开关变成带阈值的策略
+- [[cost-per-task]] — `addresses` 判断层压低成本里的第一项和时间；成功率与错误成本仍靠验收器、门控与人工确认
 
 ## 关联方法
 

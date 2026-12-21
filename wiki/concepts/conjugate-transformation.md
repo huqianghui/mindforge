@@ -19,6 +19,7 @@ related:
   - "[[harness-engineering]]"
   - "[[negative-feedback]]"
   - "[[global-workspace-llm]]"
+  - "[[cybernetics-harness-design-sheet]]"
 ---
 
 # 共轭变换（Conjugate Transformation）
@@ -43,6 +44,7 @@ related:
 
 **说明本页关联的 Claim**
 
+- 本页 `grounds` [[cybernetics-harness-design-sheet]]：[[cybernetics-harness-design-sheet-c02]]
 - 本页 `part-of` [[cybernetics-agent-design]]：[[cybernetics-agent-design-c02]]
 <!-- CLAIMS:END -->
 
@@ -58,6 +60,10 @@ related:
 - [[harness-engineering]] — `grounds` 表示层设计是 Harness 工程的关键环节
 - [[negative-feedback]] — `uses` 负反馈的 error 计算依赖正确的表示（共轭变换）
 - [[global-workspace-llm]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路
+
+## 关联方法
+
+- [[cybernetics-harness-design-sheet]] — `grounds` 设计表先设计 L（共轭变换）再写 prompt
 
 ## 来源日记
 

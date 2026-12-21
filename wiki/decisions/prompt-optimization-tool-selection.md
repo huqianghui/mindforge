@@ -71,6 +71,8 @@ related_methods: []
 
 - 本页 `constrains` [[agent-lightning]]：[[prompt-optimization-tool-selection-c01]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[prompt-optimization-tool-selection-c03]]
+- 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-tool-selection-c04]]
+- 本页 `uses` [[skillopt]]：[[prompt-optimization-tool-selection-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -82,6 +84,11 @@ related_methods: []
 - [[agent-lightning]] — `constrains` 本决策的核心被评估对象——其差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
 - [[automatic-prompt-optimization]] — `uses` agent-lightning 的 APO 是本决策评估的候选算法之一，但 APO 内置不构成选 agent-lightning 的理由
 - [[rejection-sampling-finetuning]] — `contrasts` "是否走向权重微调（SFT/RL）"是本决策的关键前提——若会，则 agent-lightning 的 method-agnostic 价值才兑现
+- [[skillopt]] — `uses` APO 与 SkillOpt 的场景选型决策表
+
+## 关联方法
+
+- [[prompt-optimization-maturity-ladder]] — `uses` 选型前先判成熟度层级，L1 手动工具与 L2 数据闭环工具是上下游
 
 ## 来源
 

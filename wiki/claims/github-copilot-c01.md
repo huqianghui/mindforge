@@ -9,6 +9,7 @@ tags:
 ### Claim: GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台
 - **ID**：github-copilot-c01
 - **关于**：[[github-copilot]]、[[agent-harness]]
+- **关于关系**：[[github-copilot]] `uses` [[agent-harness]]
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07

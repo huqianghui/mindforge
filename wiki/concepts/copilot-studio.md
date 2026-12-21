@@ -25,6 +25,7 @@ related:
   - "[[github-copilot]]"
   - "[[foundry-agent-service]]"
   - "[[voice-agent-build-approach]]"
+  - "[[entra-agent-id]]"
 ---
 
 # Copilot Studio（微软低代码 agent 构建产品）
@@ -73,6 +74,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c10]]、[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[agent-harness]]：[[agent-harness-c06]]
 - 本页 `uses` [[copilot-managed-runtime]]：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]
+- 本页 `uses` [[entra-agent-id]]：[[entra-agent-id-c14]]
 - [[foundry-agent-service]] `contrasts` 本页：[[foundry-agent-service-c04]]
 - [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c02]]、[[microsoft-ai-pillars-selection-c04]]
 - [[voice-agent-build-approach]] `contrasts` 本页：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
@@ -96,6 +98,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - [[github-copilot]] — `contrasts` 同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent
 - [[foundry-agent-service]] — `contrasts` Copilot Studio 是 SaaS 构建产品，Foundry 是 PaaS 运行时，不在同一层，常分层组合
 - [[voice-agent-build-approach]] — `contrasts` 电话与数字人入口下 Copilot Studio 的能力边界
+- [[entra-agent-id]] — `uses` 用一个微软发布的全局 blueprint 派生所有 agent 身份
 
 ## 来源日记
 

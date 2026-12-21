@@ -9,6 +9,7 @@ tags:
 ### Claim: 先设计 L（共轭变换），再写 prompt
 - **ID**：cybernetics-harness-design-sheet-c02
 - **关于**：[[cybernetics-harness-design-sheet]]、[[conjugate-transformation]]
+- **关于关系**：[[conjugate-transformation]] `grounds` [[cybernetics-harness-design-sheet]]
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-04-17

@@ -9,6 +9,7 @@ tags:
 ### Claim: Foundry 的 skill 是文本而不是可执行代码，能不能用 skill、怎么装进上下文取决于 harness 归谁——换上 Copilot harness 的 Prompt Agent 才能直接挂 skill
 - **ID**：foundry-agent-service-c05
 - **关于**：[[foundry-agent-service]]、[[agent-harness]]、[[skill-pattern]]
+- **关于关系**：[[foundry-agent-service]] `uses` [[skill-pattern]]
 - **来源**：[[Foundry-Toolbox与Skills解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07
