@@ -22,6 +22,7 @@ related:
   - "[[generation-evaluation-separation]]"
   - "[[model-harness-codesign]]"
   - "[[llm-as-a-judge]]"
+  - "[[prompt-optimization-maturity-ladder]]"
 ---
 
 # RLVR（可验证奖励强化学习）
@@ -67,6 +68,10 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 - [[generation-evaluation-separation]] — `implements` 生成由策略做、判定交给独立验证器，是分离原则在训练循环里的落点
 - [[model-harness-codesign]] — `grounds` 厂商拿得到验证器的推理端循环会被后训练内化，harness 的价值往评估侧移
 - [[llm-as-a-judge]] — `contrasts` 写不出验证器的任务退回 judge 打分，即 RLHF 的推理时版本
+
+## 关联方法
+
+- [[prompt-optimization-maturity-ladder]] — `constrains` 有没有可验证的奖励，决定提示词优化能不能从 L1（LLM 评委主观分）升到 L2（客观分、算法闭合回路）
 
 ## 来源日记
 

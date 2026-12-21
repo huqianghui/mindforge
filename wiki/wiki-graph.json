@@ -2,7 +2,7 @@
   "generated_at": "2026-12-21",
   "stats": {
     "nodes": 209,
-    "links": 1026,
+    "links": 1027,
     "orphan_links_removed": 0,
     "claims": 1361,
     "claims_multi_about": 353,
@@ -36042,6 +36042,12 @@
       "target": "llm-as-a-judge",
       "relation_type": "contrasts",
       "description": "写不出验证器的任务退回 judge 打分，即 RLHF 的推理时版本"
+    },
+    {
+      "source": "rlvr",
+      "target": "prompt-optimization-maturity-ladder",
+      "relation_type": "constrains",
+      "description": "有没有可验证的奖励，决定提示词优化能不能从 L1（LLM 评委主观分）升到 L2（客观分、算法闭合回路）"
     },
     {
       "source": "rtk-token-compression",
