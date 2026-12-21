@@ -29,7 +29,7 @@ related:
 ## Claims
 
 ### Claim: Context 不等于 State——这是所有 Context 爆炸的根因
-
+- **ID**：context-projection-c01
 - **来源**：[[Vibe-Coding系列05：大项目落地困局]]
 - **首次出现**：2026-03-22
 - **最近更新**：2026-04-17
@@ -41,7 +41,7 @@ related:
 > 所有 GSD / Superpowers / OpenSpec 系统都有一个隐含错误假设：context = state。正确做法：state → 外部存储（结构化），context → 按需投影（projection）。
 
 ### Claim: Selection Layer 是当前 Harness 工具生态的最大瓶颈
-
+- **ID**：context-projection-c02
 - **来源**：[[Vibe-Coding系列05：大项目落地困局]]
 - **首次出现**：2026-03-22
 - **最近更新**：2026-04-17
@@ -53,7 +53,7 @@ related:
 > State Layer 有成熟方案（数据库、文件系统），Execution Layer 有 LLM。但 Selection Layer（query → select → project → execute）目前没有通用工具——这是 Skill Runtime 需要解决的核心问题。
 
 ### Claim: 文档式加载 vs 能力式加载是范式分界线
-
+- **ID**：context-projection-c03
 - **来源**：[[Vibe-Coding系列05：大项目落地困局]]
 - **首次出现**：2026-03-22
 - **最近更新**：2026-04-17

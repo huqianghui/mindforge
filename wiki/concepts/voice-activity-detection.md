@@ -28,7 +28,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 ## Claims
 
 ### Claim: OpenAI 提供两种 VAD 模式——Server VAD（静音检测）和 Semantic VAD（语义分类器）
-
+- **ID**：voice-activity-detection-c01
 - **来源**：[[2026-04-11-周六]]、[[2026-04-12-周日]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-11-07
@@ -40,7 +40,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > OpenAI Realtime API 提供两种 VAD 模式：Server VAD 基于静音检测，可调参数包括 threshold、prefix_padding、silence_duration；Semantic VAD 使用语义分类器，通过 eagerness 参数控制打断灵敏度。参考：OpenAI Realtime VAD Guide。Azure 也有对应的 Semantic VAD vs Basic Server VAD。
 
 ### Claim: 基础能量 VAD 无法区分思考停顿和说完了
-
+- **ID**：voice-activity-detection-c02
 - **来源**：[[Speech技术全景]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -52,7 +52,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > 500ms 静音触发 false end-of-turn，但用户可能只是在思考。Semantic VAD 通过语义分类器解决此问题。
 
 ### Claim: Silero VAD 实现轻量级高效 VAD
-
+- **ID**：voice-activity-detection-c03
 - **来源**：[[Voice-Live系列01：Agent实现架构]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-22
@@ -64,7 +64,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > 2MB 模型，< 1ms per 32ms audio chunk，实现 IDLE-LISTENING-PROCESSING-SPEAKING 状态机，支持 barge-in。
 
 ### Claim: 深度学习 VAD 分化为三条路径——Personal VAD / CNN+Attention / NAS-VAD
-
+- **ID**：voice-activity-detection-c04
 - **来源**：[[2026-04-27-噪声环境下的VAD与语义端点检测|VAD 技术全景——从噪声环境论文到工业级语义端点检测]]
 - **首次出现**：2026-04-27
 - **最近更新**：2026-04-30
@@ -76,7 +76,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > Personal VAD（说话人条件化，约 13 万参数，三分类：非语音/目标/非目标）；CNN+Attention VAD（时频双重注意力，约 15 万参数即超越更大 CNN）；NAS-VAD（神经架构搜索，151K 参数，AUC 0.982，跨数据集泛化性强）。三者与云端 Semantic VAD 不是竞争关系而是互补的不同层次——声学 VAD 捕获语音帧，语义 VAD 调优切分时机。
 
 ### Claim: OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）
-
+- **ID**：voice-activity-detection-c05
 - **来源**：[[2026-04-27-噪声环境下的VAD与语义端点检测|VAD 技术全景——从噪声环境论文到工业级语义端点检测]]
 - **首次出现**：2026-04-27
 - **最近更新**：2026-09-25
@@ -88,7 +88,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > 2026-09-25 范围限定（Voice Live 系列08）：本条对象是 **OpenAI `semantic_vad`**（模型内置、仅 gpt-realtime），成立；Azure `azure_semantic_vad` 是另一回事——官方定义为"噪音下更稳健的起止检测"，完整性判断（EOU）是另配的 `end_of_utterance_detection` 子对象，见对照 Claim 与 [[end-of-turn-detection]]。
 
 ### Claim: 完整 Voice Agent 打断需要 6 个必要组件协同
-
+- **ID**：voice-activity-detection-c06
 - **来源**：[[2026-04-27-噪声环境下的VAD与语义端点检测|VAD 技术全景——从噪声环境论文到工业级语义端点检测]]
 - **首次出现**：2026-04-27
 - **最近更新**：2026-04-30
@@ -100,7 +100,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > 6 个组件：Interrupt Controller（判断是否应打断）、Streaming ASR（实时转写区分意图）、Backchannel Filter（过滤"嗯/ok"等非打断信号）、可中断 TTS 流（mid-stream 停止）、Turn State Machine（IDLE→LISTENING→THINKING→SPEAKING→INTERRUPTED）、Latency 控制（ASR+网络+TTS 缓冲综合管理）。仅靠 Realtime API + Semantic VAD 不足以实现自然对话打断。
 
 ### Claim: VAD 与关键词唤醒（KWS）是互补不可替代的两种技术
-
+- **ID**：voice-activity-detection-c07
 - **来源**：[[2026-04-27-噪声环境下的VAD与语义端点检测|VAD 技术全景——从噪声环境论文到工业级语义端点检测]]
 - **首次出现**：2026-04-27
 - **最近更新**：2026-04-30
@@ -112,7 +112,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 > VAD 检测"有无人声"（逐帧二值），KWS 检测"是否说了特定词"（事件触发）。VAD 无法替代 KWS——只用 VAD 会导致任何环境对话触发系统，功耗爆炸和隐私泄露。典型语音助手流水线：KWS（超低功耗 DSP 持续监听）→ VAD + ASR（主 CPU 激活后）→ Semantic VAD（云端判断说完没）。
 
 ### Claim: 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交
-
+- **ID**：voice-activity-detection-c08
 - **来源**：[[Voice-Live系列06：轮次控制的五道关卡]]、[[Voice-Live系列07：重复致谢排查]]、[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-23
 - **最近更新**：2026-09-25

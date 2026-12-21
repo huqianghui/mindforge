@@ -25,7 +25,7 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 ## Claims
 
 ### Claim: OpenCLI 是 CLI 的 OpenAPI
-
+- **ID**：opencli-c01
 - **来源**：[[OpenCLI：万物皆可CLI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-06
@@ -37,7 +37,7 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 > 接口描述层，不是框架不是 agent，让机器通过结构化 JSON/YAML schema 理解如何调用任何 CLI 工具。
 
 ### Claim: OpenCLI 解决 Agent 调用 CLI 的标准化缺失
-
+- **ID**：opencli-c02
 - **来源**：[[OpenCLI：万物皆可CLI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-06
@@ -49,7 +49,7 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 > LLM Agent 成为 CLI 调用者后，缺乏标准化参数 schema、能力发现和类型安全使稳定工具调用不可能。
 
 ### Claim: OpenCLI 分离描述与执行
-
+- **ID**：opencli-c03
 - **来源**：[[OpenCLI：万物皆可CLI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-06
@@ -61,7 +61,7 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 > spec 层描述 commands/arguments/types，不处理实际工具编排 pipeline。
 
 ### Claim: Agent-Reach 与 OpenCLI 在不同层面解决问题
-
+- **ID**：opencli-c04
 - **来源**：[[Agent-Reach与OpenCLI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-06

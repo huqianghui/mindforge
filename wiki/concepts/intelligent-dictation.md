@@ -24,7 +24,7 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 ## Claims
 
 ### Claim: 语音输入存在六层价值模型（L1-L6）
-
+- **ID**：intelligent-dictation-c01
 - **来源**：[[Typeless深度解析]]
 - **首次出现**：2026-05-20
 - **最近更新**：2026-05-24
@@ -36,7 +36,7 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 > L1 语音识别（WER 优化）→ L2 文本清洗（去除 um/uh/重复）→ L3 语义重组（理解意图重组语序）→ L4 格式化（自动识别列表/步骤/要点）→ L5 场景适配（根据 App 切换语气）→ L6 个性化（学习用户表达风格）。传统 STT 只覆盖 L1，Typeless 等产品专攻 L2-L6。
 
 ### Claim: 语音输入经历三代范式演进
-
+- **ID**：intelligent-dictation-c02
 - **来源**：[[Typeless深度解析]]
 - **首次出现**：2026-05-20
 - **最近更新**：2026-05-24
@@ -48,7 +48,7 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 > 第一代 Accurate Transcription（Azure Speech、Google STT）→ 第二代 Smart Transcription（Whisper、AssemblyAI）→ 第三代 Intelligent Dictation（Typeless、Wispr Flow）。本质变化：从"忠实记录"到"写出想表达什么"，加入 LLM 后处理层理解语义意图后重新组织输出。
 
 ### Claim: 底层 ASR 已"够用"，差异化在 L2-L6 上层
-
+- **ID**：intelligent-dictation-c03
 - **来源**：[[Typeless深度解析]]
 - **首次出现**：2026-05-20
 - **最近更新**：2026-11-07
@@ -63,7 +63,7 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 > Whisper 的 WER 已达 7.6%，差异化不在底层引擎而在上层产品能力。Typeless 不跟 Azure/Google 竞争 L1，而是站在 L1 之上专攻"最后一公里"。产品洞察：用户要的不是"准确的转录"，而是"不用打字就能产出好文本"。
 
 ### Claim: App-aware tone switching 是智能听写的关键创新
-
+- **ID**：intelligent-dictation-c04
 - **来源**：[[Typeless深度解析]]
 - **首次出现**：2026-05-20
 - **最近更新**：2026-11-07

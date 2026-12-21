@@ -31,7 +31,7 @@ related:
 ## Claims
 
 ### Claim: 同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联
-
+- **ID**：workload-identity-c01
 - **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]
 - **首次出现**：2026-11-26
 - **最近更新**：2026-11-29
@@ -41,7 +41,7 @@ related:
 > Agent Grid 签发的是它自己信任域下的 SPIFFE 身份。两套身份不关联，意味着网络层的放行与资源层的授权要分别配置和审计，上线前要先想清楚两者怎么对应。
 
 ### Claim: SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent
-
+- **ID**：workload-identity-c02
 - **来源**：[[Agent基础设施系列08：Agent-Grid的网络层管控]]、[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]、[[Agent基础设施系列05：完整Agent方案的三条路线]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29

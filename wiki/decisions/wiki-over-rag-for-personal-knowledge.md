@@ -63,7 +63,7 @@ related_methods:
 ## Claims
 
 ### Claim: 日记存在写入与消费的结构错配
-
+- **ID**：wiki-over-rag-for-personal-knowledge-c01
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -75,7 +75,7 @@ related_methods:
 > 日记按时间线写但按主题消费，线性增长没有网络效应。
 
 ### Claim: LLM Wiki 模型——LLM 是维护者不是问答者
-
+- **ID**：wiki-over-rag-for-personal-knowledge-c02
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -87,7 +87,7 @@ related_methods:
 > "RAG = search, LLM Wiki = writing a book"。
 
 ### Claim: LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并
-
+- **ID**：wiki-over-rag-for-personal-knowledge-c03
 - **来源**：[[2026-04-23-周四]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23
@@ -99,7 +99,7 @@ related_methods:
 > 原计划将 LLM Wiki 与 RAG 合并为 Azure 企业级方案（Azure AI Search + CosmosDB Gremlin + OmniRAG 路由），实际使用 LLM Wiki 后发现两者本质不同：Wiki 是"编译一次持续维护"（writing a book），RAG 是"每次查询重新检索"（search）。强行合并增加复杂度但未增加核心价值。该方案已取消。
 
 ### Claim: 独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图
-
+- **ID**：wiki-over-rag-for-personal-knowledge-c04
 - **来源**：[[Graph-Engineering的三重含义]]
 - **首次出现**：2026-08-07
 - **最近更新**：2026-08-16

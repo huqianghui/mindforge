@@ -82,7 +82,7 @@ related_methods:
 ## Claims
 
 ### Claim: 不建模可能性空间，不要写 Agent
-
+- **ID**：cybernetics-harness-design-sheet-c01
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-04-17
@@ -94,7 +94,7 @@ related_methods:
 > 控制论第一步不是行动而是定义可能性空间。99% 的人忽略了这一步，直接写 prompt。
 
 ### Claim: 先设计 L（共轭变换），再写 prompt
-
+- **ID**：cybernetics-harness-design-sheet-c02
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-04-17

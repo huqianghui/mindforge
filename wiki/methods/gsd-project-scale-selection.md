@@ -67,7 +67,7 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 ## Claims
 
 ### Claim: 项目复杂度应按 Context 信息量而非代码行数定级
-
+- **ID**：gsd-project-scale-selection-c01
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -79,7 +79,7 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 > 50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。
 
 ### Claim: L1 项目不存在 Context Rot，GSD 是纯开销
-
+- **ID**：gsd-project-scale-selection-c02
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -91,7 +91,7 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 > 单文件/脚本级项目应跳过 GSD 直接执行。
 
 ### Claim: L2 项目是 GSD 的"甜蜜点"
-
+- **ID**：gsd-project-scale-selection-c03
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

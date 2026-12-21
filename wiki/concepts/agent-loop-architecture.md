@@ -25,7 +25,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 ## Claims
 
 ### Claim: Agent Loop 核心只需 30 行 Python
-
+- **ID**：agent-loop-architecture-c01
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -37,7 +37,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > while 循环 + model 调用 + 工具执行 + 结果回灌，"One loop & Bash is all you need"。
 
 ### Claim: Tool Dispatch 模式——添加新工具只需往 dispatch map 加一行
-
+- **ID**：agent-loop-architecture-c02
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -49,7 +49,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > agent loop 本身一字不改，这是 Tool Dispatch 模式的核心优势。
 
 ### Claim: TodoWrite 是 harness "行为纠偏"能力的首次展现
-
+- **ID**：agent-loop-architecture-c03
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -64,7 +64,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > 引入任务追踪后，model 被强制同一时间只有一个 in_progress 任务；连续 3 轮不调用 todo 工具时系统自动注入提醒。
 
 ### Claim: learn-claude-code 的 12 session 分三梯队
-
+- **ID**：agent-loop-architecture-c04
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -79,7 +79,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > 基础层（Agent 能做什么）、隔离层（怎么管理注意力）、协作层（多 Agent 怎么协同），对应 Claude Code 从 Agent Loop 到 Teams/Worktree 的完整机制。
 
 ### Claim: action loop 是 agent loop 在 GUI 操作域的实例化——观察对象换成屏幕状态、动作换成 UI 事件
-
+- **ID**：agent-loop-architecture-c05
 - **来源**：[[Computer-Use与Browser-Use系列三：自己实现]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
@@ -91,7 +91,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > Computer Use 的 action loop（截图 → 模型返回 action JSON → handler 执行 → 截取新状态回传）与 agent loop 的 while 循环同构：都是"模型判断 + 执行 + 结果回灌"。区别仅在实例化域——观察从工具返回值变成截图/DOM/Accessibility Tree，动作从 API 调用变成 click/type/scroll。关键分层认知：模型返回的 action 只是协议（不会自己执行），**action handler 是使用者要写的翻译层**，Playwright/xdotool 只是 handler 背后的执行环境。"One loop & Bash is all you need" 在 GUI 域的对应物是 "One loop & screenshot+click is all you need"——loop 骨架不变，工具面变了。
 
 ### Claim: agent loop 的物理域实例化——分层多频率控制回路：三档频率来自时间尺度分离，五个本质分野
-
+- **ID**：agent-loop-architecture-c06
 - **来源**：[[机器人系统系列02：Agent循环的物理形态]]、[[落地实践系列03：分层选型决策]]、[[VLA系列04：π0、FAST与Hi-Robot]]、[[VLA系列05：π0.5与实时分块]]
 - **首次出现**：2026-09-18
 - **最近更新**：2026-09-25
@@ -102,7 +102,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 
 
 ### Claim: agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里
-
+- **ID**：agent-loop-architecture-c07
 - **来源**：[[2026-09-22-Dream-RSI]]
 - **首次出现**：2026-09-22
 - **最近更新**：2026-09-25
@@ -112,7 +112,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 > 给"agent loop 是什么"补边界：Claude Code/OpenCode 的 harness 是**单轨执行器**——提供 loop、session、context 压缩、记忆、权限、沙箱，不含并行候选、分支比较、预算分配；探索决策隐式混在 LLM 的"下一步做什么"里；plan mode 是权限门不是搜索。Dream-RSI 的 exploration policy 是在 coding agent 之外新加的编排层（两层结构：Policy Developer Agent 改 Discovery Agent 的"指挥方式"），使探索 explicit and programmable；日常对应物是 fan-out + pick-the-winner 的分发脚本。（论文初读，置信度留低）
 
 ### Claim: 一个请求不是一次模型调用而是一段多轮运行——继续的原因有三种：要调工具、输出被截断要恢复、上下文超限要压缩；工具层分路由表和控制面两层
-
+- **ID**：agent-loop-architecture-c08
 - **来源**：[[Claude-Code系列01：核心概念与设计哲学]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-24

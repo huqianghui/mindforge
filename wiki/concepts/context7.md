@@ -24,7 +24,7 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 ## Claims
 
 ### Claim: Context7 解决 LLM 使用过时 API 的问题
-
+- **ID**：context7-c01
 - **来源**：[[Context7：实时获取最新文档的MCP-Server]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -36,7 +36,7 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 > LLM 对快速演化 SDK（Azure CLI、Terraform、Bicep）生成的代码经常使用已弃用参数或过时 API 模式。Context7 在推理时注入最新官方文档。
 
 ### Claim: 架构极简——仅 2 个工具
-
+- **ID**：context7-c02
 - **来源**：[[Context7：实时获取最新文档的MCP-Server]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -51,7 +51,7 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 > resolve-library-id 和 query-docs，检索排序在服务端完成，不消耗 LLM 推理 tokens。
 
 ### Claim: 支持版本特定查询和数千库文档
-
+- **ID**：context7-c03
 - **来源**：[[Context7：实时获取最新文档的MCP-Server]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

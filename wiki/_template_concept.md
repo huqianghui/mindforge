@@ -30,7 +30,7 @@ related:
 
 > {{supporting evidence, quote, or reasoning}}
 
-<!-- 重复上述 Claim 块添加更多论断 -->
+<!-- 重复上述 Claim 块添加更多论断；不手写 ID 行，写完运行 python3 wiki/scripts/claim-ids.py assign 自动插入 -->
 
 ## 冲突与演进
 

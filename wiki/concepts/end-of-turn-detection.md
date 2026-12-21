@@ -30,7 +30,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 ## Claims
 
 ### Claim: 文本语义 EOU 有天花板但没有退役——音频原生是新增不是替换
-
+- **ID**：end-of-turn-detection-c01
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -40,7 +40,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 > 文本天花板三条（LiveKit 弃用自家文本模型的理由）：模型只能好到转写的程度、转写本身加延迟、转成文字丢掉时序和声学信号——"pizza." 和 "pizza, and…" 在停顿那一刻转写完全相同。但 GA 版 API 2026-04-10 三种 VAD 类型都保留 `end_of_utterance_detection` 字段，preview 是在旁边新增音频模型选项；Azure 与 LiveKit 的演进路线一致：先文本后音频，两代并存。外部谱系数据点：LiveKit Turn Detector v1.0 在 eot-bench 300ms 预算下误截断率 9.9%。
 
 ### Claim: azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项
-
+- **ID**：end-of-turn-detection-c02
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -50,7 +50,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 > Azure `azure_semantic_vad` 的官方定义是"用语义语音模型判断用户开始与停止说话，在噪音环境下更稳健"——解决的是**起止检测的噪音鲁棒性**；"这句话完整了没"是另配的子对象 `end_of_utterance_detection`。只开 `azure_semantic_vad` 不配 EOU 块，停顿仍按 `silence_duration_ms` 一刀切。对照 OpenAI `semantic_vad`（模型内置、仅 gpt-realtime、`eagerness` 参数）——名似层异。另：API 默认不开 EOU 而官方 Agent quickstart 开着（`azure_semantic_vad` + `semantic_detection_v1_multilingual`）——"推荐配置≠默认值"；默认不开的三条推断理由（与 Realtime API 默认一致/语言覆盖有限/短指令场景 timeout 不利）系文章自标推断（置信度 0.6）。
 
 ### Claim: EOU 只决定"何时触发判停"，不决定"是否放行开轮"——挡得住句中想词，挡不住完整句后想下一要点，也挡不住客户端补发
-
+- **ID**：end-of-turn-detection-c03
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -60,7 +60,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 > `speech_stopped` 一旦发出，`create_response=true` 就照常开轮。句子完整了，EOU 不知道这道题有几个要点——那是 LLM judge 的事（知道任务、几百 ms~1s、不该放在 Speech 层实时路径上；正确叠法：EOU 洗干净 `speech_stopped` 触发，judge 决定接下来干什么）。空转写（噪音、回声）没有完整性可判，多半等到 `timeout_ms` 后照发。输出应当是概率而非布尔值，阈值由应用定——这是两段式提交（T1 试探/T2 确认）的前提。
 
 ### Claim: 配置与验证细节——嵌在 turn_detection 内、字段名随版本变过、生效核验看 session.updated 回显与误判完成率
-
+- **ID**：end-of-turn-detection-c04
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -70,7 +70,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 > EOU 不是独立 session 字段，三种 VAD 类型都能挂。`threshold_level`：low/medium/high/default（default=medium；官方原话 "With a lower setting the probability the sentence is complete will be higher"——low 手快、high 保守）；`model` 二选一：`semantic_detection_v1` 仅英语、multilingual 十种语言，其他语言被忽略等于没配。字段名坑：早期 preview（2025-05-01）写 `threshold: 0.01`/`timeout: 2`（浮点/秒），GA 2026-04-10 是 `threshold_level`/`timeout_ms`——配错服务端可能静默忽略，按 api-version 对照 API Reference。Agent 模式可预置于 metadata `microsoft.voice-live.configuration`。生效核验：`session.updated` 回显 EOU 子对象 + `speech_stopped`→下一次 `speech_started` <3s 比例（误判完成率）下降。（官方 API Reference 原文核对）
 
 ### Claim: Azure EoU 有两种实现、可达性不同——文本型（`semantic_detection_v1_multilingual`）工作在识别文本上、需要 Voice Live 自己的识别器、只在级联可用；音频型（`smart_end_of_turn_detection`）工作在输入音频流上、所有管线可用，是严格超集；分段行为实测等价，`timeout_ms` 调到 1000 判定延迟即持平
-
+- **ID**：end-of-turn-detection-c05
 - **来源**：[[Voice-Live系列15：realtime模型与数字人]]（第三节）
 - **首次出现**：2026-10-05
 - **最近更新**：2026-10-08

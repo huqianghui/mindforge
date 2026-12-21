@@ -85,6 +85,7 @@ def extract_claims(content: str) -> list[dict]:
         m = RE_CLAIM_HEADING.match(lines[i])
         if m:
             claim = {
+                "id": "",
                 "statement": m.group(1).strip(),
                 "source": "",
                 "first_seen": "",
@@ -99,7 +100,9 @@ def extract_claims(content: str) -> list[dict]:
             # Parse metadata lines
             while i < len(lines):
                 line = lines[i]
-                if (sm := RE_CLAIM_SOURCE.match(line)):
+                if line.startswith("- **ID**："):
+                    claim["id"] = line.split("：", 1)[1].strip()
+                elif (sm := RE_CLAIM_SOURCE.match(line)):
                     claim["source"] = sm.group(1)
                 elif (sm := RE_CLAIM_FIRST_SEEN.match(line)):
                     claim["first_seen"] = sm.group(1)

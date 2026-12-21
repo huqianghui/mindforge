@@ -28,7 +28,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 ## Claims
 
 ### Claim: Agent Zero 代表 Agent 设计哲学中的"极端自主"端
-
+- **ID**：agent-zero-c01
 - **来源**：[[2026-05-07-周四]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-12-06
@@ -40,7 +40,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 > Agent Zero 本质是 prompt-defined autonomous computer operator，设计目标是最大化 agent 自由度。属于 "AI OS / autonomous runtime" 一派，与 Devin、Manus、Open Interpreter 同类。来源：与 ChatGPT 讨论后的归纳。
 
 ### Claim: 三种 Agent 设计哲学形成光谱——自主性 vs 确定性 vs 自我改进
-
+- **ID**：agent-zero-c02
 - **来源**：[[2026-05-07-周四]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07
@@ -57,7 +57,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 > 这不是执行范式（ReAct/Plan-and-Solve）之分，而是系统设计哲学之分。
 
 ### Claim: Agent Zero 的核心问题是 Harness 太弱——自由 ≠ 稳定
-
+- **ID**：agent-zero-c03
 - **来源**：[[2026-05-07-周四]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07
@@ -69,7 +69,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 > Production agent 最怕四种失败模式：context drift（上下文漂移）、endless loops（死循环）、token explosion（token 爆炸）、memory corruption（记忆损坏）。Agent Zero 的自由度设计使其难以防范这些问题。从反面论证了：harness 必须存在、feedback 必须结构化、memory 必须被 regulation。
 
 ### Claim: Agent Zero 的真正学习价值是"暴露问题"而非"提供方案"
-
+- **ID**：agent-zero-c04
 - **来源**：[[2026-05-07-周四]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07
@@ -81,7 +81,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 > 不是学它怎么做 agent，而是学它暴露了什么问题。结论：暂不深入，作为研究型参考样本。优先级归类为第二层（研究 agent autonomy），第一层必须深挖的是 Claude Code / OpenClaw / Hermes / MCP / A2A / LangGraph。
 
 ### Claim: SKILL.md 已成跨平台开放标准，正在催生 agent-native package ecosystem
-
+- **ID**：agent-zero-c05
 - **来源**：[[2026-05-07-周四]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

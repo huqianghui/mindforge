@@ -26,7 +26,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 ## Claims
 
 ### Claim: Azure Copilot Agents 的对话交互只在 Portal，通用调用 API/SDK 未见文档——Observability Agent 可经 ARM / Bicep 部署是例外
-
+- **ID**：azure-copilot-ecosystem-c01
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-11-07
@@ -39,7 +39,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > **2026-11-07 修订**：Azure Copilot 的 agent 已不全是 preview——Troubleshooting、Observability 已 GA，Deployment、Optimization、Resiliency、Migration 仍在推进；对话交互仍在 Portal 的 Azure Copilot 里。Observability Agent 的后台自主运维可经 Azure Portal 或 ARM / Bicep 创建 `Microsoft.Monitor/observabilityAgents` 资源（Azure CLI 与 Terraform 暂不支持），这是第一个有资源化 / API 入口的 Azure Copilot agent；通用的 agent 调用 API / SDK 仍未见文档。
 
 ### Claim: Azure 编程化 Agentic 路径 = Azure Skills + Azure MCP Server + CLI
-
+- **ID**：azure-copilot-ecosystem-c02
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-11-07
@@ -52,7 +52,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > **2026-11-07 修订**：Azure Skills Plugin 现在打包 26+ 个可复用 skill（azure-prepare、azure-validate、azure-deploy、azure-diagnostics、azure-cost 等），配合 Azure MCP Server 与 Foundry MCP Server 使用；路径本身不变。
 
 ### Claim: Azure MCP Server 覆盖 40+ 服务、59 个工具（按服务命名空间合并）
-
+- **ID**：azure-copilot-ecosystem-c03
 - **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -65,7 +65,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > **2026-11-07 修订**：官方博客的当前数字是 40+ 个 Azure 服务、59 个工具（工具按服务命名空间合并，单个工具下含多个操作），并已包含 Microsoft Foundry（模型目录、部署、agent 管理）；接入方式除 IDE 外还有 GitHub Copilot CLI、SDK、cloud agent 与 Docker。原文“200+ 工具”是合并前的口径。
 
 ### Claim: AI Shell (aish) 已归档，az copilot 命令不存在
-
+- **ID**：azure-copilot-ecosystem-c04
 - **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -78,7 +78,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > **2026-11-07 修订**：仓库于 2026-01-30 归档、只读，Learn 文档同样注明 2026-01 起不再维护。终端里用 AI 操作 Azure 的替代路径是 GitHub Copilot CLI + Azure Skills 插件（经 Azure MCP Server）；Azure Copilot 本身仍没有 CLI 入口。
 
 ### Claim: Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）
-
+- **ID**：azure-copilot-ecosystem-c05
 - **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
 - **首次出现**：2026-05-14
 - **最近更新**：2026-11-07
@@ -89,7 +89,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > Azure Skills = 经验丰富的架构师（知道做什么、什么顺序、遇到问题怎么处理）。Azure MCP Server = 监控仪表盘（看到实时状态）。CLI = 操作台按钮（执行变更）。Skills 通过 plugin.json 将三层能力打包：注入 SKILL.md 剧本 + 启动 Azure MCP Server + 启动 Context7 MCP。
 
 ### Claim: Azure Skills 预编排工具路由而非让 Agent 自行选择
-
+- **ID**：azure-copilot-ecosystem-c06
 - **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
 - **首次出现**：2026-05-14
 - **最近更新**：2026-11-07
@@ -100,7 +100,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > SKILL.md 本质是预编排的决策树——每一步该用哪个工具已在剧本中明确规定。AKS 故障排查有显式优先级链（MCP → CLI 回退），azure-kusto 定义了四个精确回退触发条件（超时/不可用/认证失败/空结果），azure-quotas 明确声明 CLI 是唯一可靠方法。选择标准不是"读用 MCP、写用 CLI"，而是"关键专有 API 走 MCP，常见成熟命令走 CLI"。
 
 ### Claim: AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持
-
+- **ID**：azure-copilot-ecosystem-c07
 - **来源**：[[AG-UI协议解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07
@@ -111,7 +111,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > Foundry 文档把 AG-UI 与 voice、webhook 并列为 "custom protocols"——它们都是 Agent 对外交互方式而非内部推理机制。Microsoft Agent Framework 已宣布支持 AG-UI：Hosted Agent 输出 AG-UI Event 后，React/Blazor/移动端/Voice UI 可复用同一条事件流。这把微软 Agent 生态的协议面从"向下"（MCP 连工具）补齐到"向上"（AG-UI 连 UI），见 [[ag-ui-protocol]]。
 
 ### Claim: Foundry Agents 侧 Skill 加载三路径均未文档化打通——toolbox 不可变版本 + 显式 publish 是治理特征
-
+- **ID**：azure-copilot-ecosystem-c08
 - **来源**：[[Foundry-Toolbox与Skills解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07
@@ -124,7 +124,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > **2026-11-07 退役**：已被文档化的路径取代——skill 存在项目级目录、有不可变版本，挂到 toolbox 后以 MCP Resources 暴露，agent 按 advertise → load → read resources 三步按需加载；Toolbox 支持矩阵里 skill 的直接集成标注为“用 Microsoft Copilot harness 的 Prompt Agent 支持”。“由 harness 实现权决定”的根因判断仍成立，现行结论见 [[foundry-agent-service]] 的 skill Claim。
 
 ### Claim: Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是"借 C 端 agent 形态提升企业渗透"
-
+- **ID**：azure-copilot-ecosystem-c09
 - **来源**：[[FinOps系列01：从token价格到任务花费]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28
@@ -134,7 +134,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > 2026-06-16 Copilot Cowork GA 转按量：M365 Copilot 席位 $30/用户/月不变覆盖 Chat 与应用内辅助；Cowork 任务执行在席位之上按 Copilot Credit 计量，每任务 credit 由模型使用/上下文检索/工具调用/运行时长四项决定，轻中重三档参考区间，管理员可设支出策略；GitHub Copilot 同年按量（理由：有用户一周跑几百个任务，固定席位价无法承受 agent 反复调用）；第三档 Autopilot 报道称与 Code 一同按量，待核实。两层意义：供给方定价确认了阶段分界（人是否逐条在环）；Credits 计量的是任务消耗的算力，失败与重试同样计费——客户从 Cowork 起为"尝试"付钱而非为"完成"付钱，成功任务数要使用方自己补，使用方 FinOps 由此从可选变必需（[[cost-per-task]]）。分发策略：新版 Copilot 应用把 Chat/Cowork/Search/Library/Agents 收进一个入口，形态上是消费级 agent 产品（聊天起手、单一入口、习惯养成），用 Office 企业用户基础先在 Copilot 层建习惯再向 Autopilot 延伸——C 端天然落左栏（RLHF 舒适区），B 端价值在右栏，所以这条策略解决采用不解决价值证明，ROI 责任推到 Cowork/Autopilot 档。三类使用洞见（GitHub Copilot / Copilot Studio / AI Foundry）都只给公式第一项，Cowork Credits 是唯一原生 task 粒度数据源。背景数字"Office 商业账户 4.5 亿 / Copilot 付费渗透 <7%"为二手数据未核实。（Computerworld 报道核订）
 
 ### Claim: 生态里补上了"低代码构建"与"应用托管"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或"人直接用 agent"衔接
-
+- **ID**：azure-copilot-ecosystem-c10
 - **来源**：[[Copilot-Studio系列01：产品全景与环境]]、[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]、[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]、[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-10-29
@@ -144,7 +144,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 > 两层的细节分别归口 [[copilot-studio]] 与 [[copilot-managed-runtime]]，harness 选型归口 [[copilot-studio-harness-selection]]。与本页既有的 Azure Copilot Agents / Skills / MCP 不同，这两层的地基是 Power Platform（环境、Dataverse、Connector、DLP），治理横跨 M365 与 Power Platform 两个 admin center；与 Foundry Agent Service 不在同一层（SaaS 构建产品 vs Azure agent 运行时）。
 
 ### Claim: 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队
-
+- **ID**：azure-copilot-ecosystem-c11
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]、[[Copilot-Studio系列03：四种Harness对比与选型]]
 - **首次出现**：2026-11-07
 - **最近更新**：2026-11-07

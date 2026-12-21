@@ -29,7 +29,7 @@ Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——�
 ## Claims
 
 ### Claim: "不存事实只存论断"是知识系统的设计哲学
-
+- **ID**：claim-based-schema-c01
 - **来源**：[[PKC系列02：个人知识编译器进化]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-17
@@ -41,7 +41,7 @@ Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——�
 > 传统知识库存储"X 是 Y"（事实），Claim-Based Schema 存储"根据来源 A，X 可能是 Y（置信度 0.8）"（论断）。这承认了知识的不确定性——同一个问题可以有多个置信度不同的论断共存。
 
 ### Claim: Claim 生命周期驱动知识自动演进
-
+- **ID**：claim-based-schema-c02
 - **来源**：[[PKC系列02：个人知识编译器进化]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-17
@@ -53,7 +53,7 @@ Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——�
 > active → conflicting（发现矛盾证据）→ outdated（被新证据取代）→ stale（60+ 天未更新）。生命周期状态使知识库能自动标记需要关注的论断，而非被动等待人工检查。
 
 ### Claim: 置信度由证据数量和一致性决定
-
+- **ID**：claim-based-schema-c03
 - **来源**：[[PKC系列02：个人知识编译器进化]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-17

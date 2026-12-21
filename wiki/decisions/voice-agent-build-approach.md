@@ -84,7 +84,7 @@ related_methods:
 ## Claims
 
 ### Claim: 语音 agent 的构建方式按"每一轮由谁控制"排成梯度——Foundry 语音 agent、Hosted + Voice Live、直接调 Voice Live API，控制力递增、托管程度递减
-
+- **ID**：voice-agent-build-approach-c01
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Voice-Live系列14：模型接入的三条路径]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -95,7 +95,7 @@ related_methods:
 > Foundry 语音 agent：Prompt Agent 打开 Voice mode，配置存在 agent metadata 里，几乎零代码，但大脑在 agent 侧、会话 `instructions` 不可用、架构是级联。Hosted + Voice Live：自己的代码在容器里调 Voice Live、暴露 `invocations_ws`，planner 与模型自控，但重连与续传要自己做。直接调 Voice Live API：自己的后端建会话，每一轮都能介入，代价是轮次控制成了一门工程。Voice Live 本身被官方画成 "Voice Live API / Agent Platform"，所有路线都能把推理和工具委派给 Foundry agent 或自带后端。
 
 ### Claim: 真实客户项目大多落在直接调 Voice Live API——"要不要逐轮控制"是最容易被低估的选型问题
-
+- **ID**：voice-agent-build-approach-c02
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Voice-Live系列14：模型接入的三条路径]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -106,7 +106,7 @@ related_methods:
 > 托管的语音 agent 适合"一个能对话的 agent 加上声音"；一旦业务要求控制每一轮——什么时候开口、说哪句原文、何时打断、网络差时怎么降级——就需要会话在自己手里。客户在 POC 阶段通常觉得托管够用，进入真实业务才发现要控制每一轮；答案是"可能需要"时，前期就按直接调 API 设计会话层，比后期迁出便宜得多。一个数字人面试案例：会话全部走 model 模式，Voice Live 只当"一张嘴"，追问由会话外的 judge 决定。
 
 ### Claim: 一个产品里多种构建方式并存是常态——自由对话的会话挂 agent，脚本化、强控制的会话只挂模型
-
+- **ID**：voice-agent-build-approach-c03
 - **来源**：[[Voice-Live系列14：模型接入的三条路径]]
 - **首次出现**：2026-10-05
 - **最近更新**：2026-11-08
@@ -117,7 +117,7 @@ related_methods:
 > 直接调 Voice Live API 时，原生 `model=`、BYOM、agent 绑定按会话选，不是全产品统一一种。agent 的价值等于交给它的内容决定权：应用开轮 + 现成文本逐字读的会话里，挂 agent 反而丢 per-turn instructions、多一圈 runtime，应走 model 模式；需要追问、内容无法预写、多 persona 共享同一大脑的会话，才挂 agent。
 
 ### Claim: 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS
-
+- **ID**：voice-agent-build-approach-c04
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -128,7 +128,7 @@ related_methods:
 > Copilot Studio 一侧：DTMF、转人工、答录机检测、上下文交给坐席现成，但只在 Standard harness 上、与 D365 绑得紧、可调的轮次参数少，gpt-realtime 在 Global Standard 下的处理地域要先过合规。Voice Live 一侧：semantic VAD、降噪与回声消除、自定义音色、模型三档或 BYOM，有 Call Center Voice Agent Accelerator 模板起步，但 IVR 菜单、转人工、录音要基于 ACS Call Automation 自己写。Hosted Agent 现在也有官方的 Telephony integration 文档，可作为第三条路评估。
 
 ### Claim: Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验
-
+- **ID**：voice-agent-build-approach-c05
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Voice-Live系列05：两类数字人头像]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -139,7 +139,7 @@ related_methods:
 > 数字人（照片级 avatar 的实时视频加口型）是 Azure Speech 的能力，入口是 Voice Live 会话里的 avatar 或 Speech SDK 的实时 avatar API。给 Copilot Studio agent 做数字人：前端用 Speech SDK 转写，文本经 Direct Line（Standard）或 M365 Agents SDK 发给 agent，回复交给实时 avatar 合成。代价：三段各一跳、延迟最高；没有 Voice Live 内置的轮次能力；回复整段返回；接不进 Voice Live 的 agent 绑定；匿名访客只能走 Direct Line 且只适用 Standard。数字人本身就是产品时，走 Voice Live + Foundry Prompt Agent。
 
 ### Claim: Hosted Agent 做语音有明确上限——帧 1 MB、单连接约 30 分钟、沙箱 2 vCPU / 4 GiB，要按重连协议设计
-
+- **ID**：voice-agent-build-approach-c06
 - **来源**：[[foundry-agent-type-selection]]
 - **首次出现**：2026-11-07
 - **最近更新**：2026-11-08

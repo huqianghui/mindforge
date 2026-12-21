@@ -81,7 +81,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 ## Claims
 
 ### Claim: 三层定位——GSD/Superpowers/gstack
-
+- **ID**：gsd-five-step-workflow-c01
 - **来源**：[[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -93,7 +93,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 > GSD 管"做对的事情"，Superpowers 管"做事情的方法对"，gstack 管"做完能交付"。
 
 ### Claim: 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义
-
+- **ID**：gsd-five-step-workflow-c02
 - **来源**：[[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

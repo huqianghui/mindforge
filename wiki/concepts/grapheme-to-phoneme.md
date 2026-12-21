@@ -32,7 +32,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 ## Claims
 
 ### Claim: G2P 有三种实现方式，工程最常用 Hybrid 方案
-
+- **ID**：grapheme-to-phoneme-c01
 - **来源**：[[Speech-Out深入：从G2P到SSML]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30
@@ -44,7 +44,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 > 显式 G2P（独立模块输出 phoneme，可控性强但增加延迟）、隐式 G2P（End-to-End TTS 内部完成，如 VITS/Tacotron，简单但发音不可控）、Hybrid（规则+字典+fallback G2P，最常见的工程选择）。
 
 ### Claim: Lexicon 是 G2P 的 Override 层而非普通词典
-
+- **ID**：grapheme-to-phoneme-c02
 - **来源**：[[Speech-Out深入：从G2P到SSML]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30
@@ -56,7 +56,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 > Custom Lexicon 在 G2P 之前介入，对命中词直接返回预定义 phoneme，跳过 G2P 推断。本质是"接管 G2P 对特定词汇的决策权"。SSML `<phoneme>` 标签是局部 override，Lexicon 是全局规则，G2P 是兜底推断——三者构成层级化发音控制体系。
 
 ### Claim: Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML
-
+- **ID**：grapheme-to-phoneme-c03
 - **来源**：[[Speech-Out深入：从G2P到SSML]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30
@@ -68,7 +68,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 > SSML + Streaming 天然冲突（XML 要完整结构，streaming 是 token 流）；LLM 不会稳定生成 SSML。正确方案：LLM 和 TTS 之间构建 Pronunciation Control Layer（Text Normalization → Lexicon Match → Phoneme Override → Fallback），80% 发音问题来自 20% 的词。
 
 ### Claim: G2P 控制能力决定 Voice Agent "做大之后会不会崩"
-
+- **ID**：grapheme-to-phoneme-c04
 - **来源**：[[Speech-Out深入：从G2P到SSML]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07

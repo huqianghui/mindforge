@@ -26,7 +26,7 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 ## Claims
 
 ### Claim: 契约测试与集成测试互补——前者验证接口一致性，后者验证真实协作
-
+- **ID**：contract-testing-c01
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23
@@ -38,7 +38,7 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 > 测试金字塔从下到上：Unit（pytest/JUnit）→ Contract（Pact）→ Integration（Testcontainers）→ E2E（Playwright）。契约测试在不启动真实依赖的情况下验证服务间 API 接口，速度快、隔离好。
 
 ### Claim: PactFlow AI 能从 OpenAPI spec 自动生成契约测试
-
+- **ID**：contract-testing-c02
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-11-07

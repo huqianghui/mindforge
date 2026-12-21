@@ -79,7 +79,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 ## Claims
 
 ### Claim: harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）
-
+- **ID**：copilot-studio-harness-selection-c01
 - **来源**：[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-24
@@ -92,7 +92,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 > 原记录：New agent 下拉菜单四个入口正好对应四种 harness：Agent（GitHub Copilot，按钮默认动作）、Customer Assist Agent（Customer Conversation）、Microsoft Copilot agent（Copilot Chat，新标签页打开）、Agent（Standard，"Other ways to build" 最后一项）；菜单上的小硬币图标即按 Credits 计费。已有 agent 看 Agents 列表的 Powered by 列。名字（如 "Voice Assistant"）不代表 harness。
 
 ### Claim: 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦
-
+- **ID**：copilot-studio-harness-selection-c02
 - **来源**：[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Copilot-Studio系列04：Agent、Workflow与App的协作]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-10-29
@@ -102,7 +102,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 > 官方判断原则是一条从轻到重的光谱：任务长度、执行路径能否提前写清、上下文有界还是大文件大数据、对可预测性的要求、延迟与费用承受度。迁移 = 重新架构（先定义任务、边界、评估标准，再把 topics / flows / 变量映射到 instructions、skills、tools、workflows、memory）。判断示例：企业内部"基于知识库文章带引用回答"→ Standard。
 
 ### Claim: "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）
-
+- **ID**：copilot-studio-harness-selection-c03
 - **来源**：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]、[[Copilot-Studio系列07：如何确认是Agent在回答]]、[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]
 - **首次出现**：2026-10-28
 - **最近更新**：2026-10-29
@@ -112,7 +112,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 > 最初 CS03 判为"要被应用程序化调用只能选 Standard"，10-28 复测推翻：Standard 的 Connector 动作要求回调地址、草稿 agent 被 CORS 拦下；Standard 与 Copilot Chat 发布后经 Work IQ 传 `agentId` 都被忽略；GitHub Copilot harness 三层堵死；Customer Conversation 渠道被 CSP 挡住（推断）。所以选型维度稳定为"任务重量 / 计费 / 运行时"三项，调用入口降为集成约束。
 
 ### Claim: 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列
-
+- **ID**：copilot-studio-harness-selection-c04
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

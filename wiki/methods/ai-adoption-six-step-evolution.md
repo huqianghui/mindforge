@@ -86,7 +86,7 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 ## Claims
 
 ### Claim: AI 工具采纳是渐进认知迭代，非一步到位
-
+- **ID**：ai-adoption-six-step-evolution-c01
 - **来源**：[[2026-04-15-周三]]
 - **首次出现**：2026-04-15
 - **最近更新**：2026-04-15
@@ -98,7 +98,7 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 > Mitchell Hashimoto 从怀疑到重度使用经历了 6 个阶段。核心不是工具本身的能力变化，而是使用者对边界认知的深化。每一步都需要实际投入时间去"发现边界"。
 
 ### Claim: Step 4（稳赢任务外包）不一定适合所有人
-
+- **ID**：ai-adoption-six-step-evolution-c02
 - **来源**：[[2026-04-15-周三]]
 - **首次出现**：2026-04-15
 - **最近更新**：2026-04-15

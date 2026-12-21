@@ -28,7 +28,7 @@ related:
 ## Claims
 
 ### Claim: 实时渲染与离线渲染对"正确"的定义不同，决定了各自的时间源——实时要时长正确用时钟，离线要每帧正确用帧号
-
+- **ID**：frame-driven-rendering-c01
 - **来源**：[[Remotion系列01：Agent-Skills与帧号驱动渲染]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-13
@@ -38,7 +38,7 @@ related:
 > 视频播放始终以帧和 fps 为单位，分歧只在**生成**阶段每一帧依据什么时间来计算。实时渲染（网页、App、游戏）要求动画在真实时间中的时长正确，适用系统时钟；离线渲染（电影特效、Blender、视频导出）要求每一帧画面正确、计算耗时不限，适用帧号。帧号驱动的公式是：进度 =（帧号 ÷ fps）÷ 动画时长。Remotion 中组件通过 `useCurrentFrame()` 取帧号，再用 `interpolate()`（数值映射）或 `spring()`（按帧号算出的弹簧物理，可超调）计算这一帧的属性值，因此"视频 = 帧号 → 画面的函数"。
 
 ### Claim: 任意帧可独立计算推出两项工程性质——帧段并行渲染与确定性输出
-
+- **ID**：frame-driven-rendering-c02
 - **来源**：[[Remotion系列01：Agent-Skills与帧号驱动渲染]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-13
@@ -48,7 +48,7 @@ related:
 > 每一帧只依赖帧号（和输入参数），不依赖前一帧何时生成，所以可以把不同帧段分配给多台机器并行渲染——Remotion Lambda 与 `@hyperframes/aws-lambda` 都基于这一性质；时钟驱动的动画必须从头顺序播放，无法拆分。同一性质也给出确定性（HyperFrames 文档："same input, same frames, same output"），使渲染结果可以进入 CI 与回归测试。
 
 ### Claim: 时钟驱动的库可以被收编为帧号驱动——前提是库内部本就是"给定时间点算画面"，两条收编范式是原生帧号 API 与暂停时钟后按帧 seek
-
+- **ID**：frame-driven-rendering-c03
 - **来源**：[[Remotion系列01：Agent-Skills与帧号驱动渲染]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-13
@@ -58,7 +58,7 @@ related:
 > GSAP、Lottie、Three.js 内部都是"根据给定时间点计算画面"，该时间点既可取自系统时钟，也可由外部指定，这是收编可行的原因。**Remotion 范式**：自有帧号 API + 主流库官方集成包——`@remotion/gsap` 内部创建暂停的时间轴按当前帧 seek，`@remotion/lottie` 按帧号控制，`@remotion/three` 基于 R3F 的 `<ThreeCanvas />` 让 `useCurrentFrame()` 在三维画布内可用（动画应以帧号计算而非写在 `useFrame()`）；其余库需自写"帧号 → seek"衔接。**HyperFrames 范式**：不规定动画写法，adapter 层统一接管各库时间轴——GSAP 时间轴以 `paused: true` 创建并注册到 `window.__timelines`，Lottie 实例注册到 `window.__hfLottie`，GPU adapter 监听 `hf-seek` 事件按 seek 时间重绘，自定义运行时实现 `FrameAdapter`（`getDurationFrames()` / `seekFrame()`）。后者与"面向 agent"的定位一致：LLM 本就熟悉 GSAP 与 CSS 常规写法，无需掌握帧号编程模型。证据边界：依据官方文档与运行时类型定义，adapter 对各库的支持完整度未实测。
 
 ### Claim: 帧号驱动的约束会外溢到交互、真实时间 API 与异步资源三处——交互状态不能直接导出，按真实时间播放的 API 要改成逐帧算状态，异步资源要显式阻塞导出截图
-
+- **ID**：frame-driven-rendering-c04
 - **来源**：[[Remotion系列03：从洛杉矶飞到上海]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-12-02

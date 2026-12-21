@@ -81,7 +81,7 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 ## Claims
 
 ### Claim: 五层 Pipeline 是思维模式的转换
-
+- **ID**：ai-native-five-layer-pipeline-c01
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -93,7 +93,7 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 > Figma 回答"长什么样"（视觉层），Brainstorm 回答"做什么为什么做"（需求层），Spec-Delta 回答"这次改什么"（变更层）。
 
 ### Claim: 每阶段输出的 context 类型完全不同
-
+- **ID**：ai-native-five-layer-pipeline-c02
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

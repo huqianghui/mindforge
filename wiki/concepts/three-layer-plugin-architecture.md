@@ -25,7 +25,7 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 ## Claims
 
 ### Claim: Superpowers 是 workflow-first，gstack 是 tool-first
-
+- **ID**：three-layer-plugin-architecture-c01
 - **来源**：[[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -37,7 +37,7 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 > "Superpowers 是方法论、gstack 是工具箱"是伪二分——两者都是 skill/tool 集合 + workflow 编排的混合体。
 
 ### Claim: 三层定位——GSD/Superpowers/gstack
-
+- **ID**：three-layer-plugin-architecture-c02
 - **来源**：[[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-20
@@ -49,7 +49,7 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 > GSD 管"做对的事情"，Superpowers 管"做事情的方法对"，gstack 管"做完能交付"。
 
 ### Claim: 没有一个框架能独立覆盖全链路
-
+- **ID**：three-layer-plugin-architecture-c03
 - **来源**：[[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -61,7 +61,7 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 > 框架融合不是"装更多插件"，而是设计清晰的职责边界和交接协议。
 
 ### Claim: 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义
-
+- **ID**：three-layer-plugin-architecture-c04
 - **来源**：[[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

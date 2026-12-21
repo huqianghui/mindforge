@@ -26,7 +26,7 @@ Fitness Functions（架构适应度函数）是 Neal Ford 等人在《Building E
 ## Claims
 
 ### Claim: 适应度函数是将架构关注点转化为可自动执行检查的思维方式
-
+- **ID**：fitness-functions-c01
 - **来源**：[[Vibe-Coding系列11：架构测试全景]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23
@@ -38,7 +38,7 @@ Fitness Functions（架构适应度函数）是 Neal Ford 等人在《Building E
 > 概念模型：架构关注点 → 适应度函数 → 工具。例：分层是否正确 → 依赖规则测试 → ArchUnit；模块是否松耦合 → 耦合度指标 < 阈值 → ArchUnitTS LCOM；有无重复代码 → 重复率 < 5% → jscpd。
 
 ### Claim: ArchUnitTS 明确定位为 TypeScript 适应度函数框架
-
+- **ID**：fitness-functions-c02
 - **来源**：[[Vibe-Coding系列11：架构测试全景]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-11-07

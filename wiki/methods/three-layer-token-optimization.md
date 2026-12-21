@@ -77,7 +77,7 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 ## Claims
 
 ### Claim: 三层优化覆盖 token 消耗全链路——官方宣称联合节省约 78%，独立实测显著更低
-
+- **ID**：three-layer-token-optimization-c01
 - **来源**：[[Caveman与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
@@ -92,7 +92,7 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 > 30 分钟会话估算：LLM 输出 12,000→4,200（Caveman -65%）、命令输出 118,000→23,900（RTK -80%）、记忆文件 900→486（compress -46%），总计 130,900→28,586（-78%）。RTK 绝对节省量最大（命令输出占总量 ~90%），Caveman 在纯对话场景不可替代。
 
 ### Claim: Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman
-
+- **ID**：three-layer-token-optimization-c02
 - **来源**：[[Caveman与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07

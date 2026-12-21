@@ -25,7 +25,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 ## Claims
 
 ### Claim: Testcontainers 用真实容器替代 mock 是集成测试的更好方案
-
+- **ID**：testcontainers-c01
 - **来源**：[[2026-04-11-周六]]、[[2026-04-12-周日]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-04-12
@@ -37,7 +37,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 > Testcontainers 按需启动 Docker 容器（数据库、消息队列、云服务模拟等），测试完自动销毁。常用模块：PostgreSQL、MySQL、Redis、Kafka、LocalStack（AWS 模拟）、MongoDB 等。相比传统 mock/嵌入式数据库方案，提供更接近生产环境的测试保真度。
 
 ### Claim: Java 版 Testcontainers 最成熟，JUnit 4/5 原生集成
-
+- **ID**：testcontainers-c02
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-11-07
@@ -49,7 +49,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 > 多语言支持中 Java 版（testcontainers-java）最成熟，提供 JUnit 4/5 原生集成。Python 版支持 pytest，JavaScript/TypeScript 版支持 Jest/Vitest。
 
 ### Claim: 在 Harness CI 中可通过 Docker-in-Docker 或 Testcontainers Cloud 运行
-
+- **ID**：testcontainers-c03
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-11-07
@@ -64,7 +64,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 > Testcontainers Cloud 提供云端运行容器的能力，无需本地 Docker Desktop。在 Harness CI 中通过 Docker-in-Docker 或 Service Dependency 模式运行 Testcontainers。
 
 ### Claim: docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同
-
+- **ID**：testcontainers-c04
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23
@@ -76,7 +76,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 > docker-compose = 静态环境（你维护一个环境），Testcontainers = 动态环境（测试自己创建环境）。关键差异：并发测试（TC 天然支持随机端口隔离）、数据污染（TC 每个 test 全新数据库）、CI 隔离（TC 自动创建/销毁）。docker-compose 适合小项目单 DB，Testcontainers 适合 CI 并发、微服务、flaky test 场景。
 
 ### Claim: Testcontainers 已被 Docker 收购（AtomicJar），支持约 10 种语言，成为容器化集成测试事实标准
-
+- **ID**：testcontainers-c05
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-11-07
@@ -91,7 +91,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 > 2023 年被 Docker 公司收购（AtomicJar）。Tier 1 语言支持：Java、Go、.NET、Node.js、Python。预置模块覆盖数据库（PostgreSQL/MySQL/MongoDB）、消息队列（Kafka/RabbitMQ）、缓存（Redis）、搜索/向量（Elasticsearch/Qdrant/Weaviate/Chroma）、云模拟（LocalStack/Azurite）。
 
 ### Claim: 推荐测试分层：Unit(mock) → Integration(Testcontainers) → E2E(Playwright+TC)
-
+- **ID**：testcontainers-c06
 - **来源**：[[Vibe-Coding系列12：测试环境即代码]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23

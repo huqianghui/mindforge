@@ -72,7 +72,7 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 ## Claims
 
 ### Claim: 四层防线是代码复用的真正解法
-
+- **ID**：code-reuse-four-layer-defense-c01
 - **来源**：[[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -84,7 +84,7 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 > 不让 agent 自己学会复用，而是用架构约束让它不得不复用。四层：CLAUDE.md 架构约束（最关键）> FEATURE.md 依赖边界 > Superpowers 流程嵌入复用检查 > Plugin 协作。
 
 ### Claim: 现有框架均未直接解决代码复用
-
+- **ID**：code-reuse-four-layer-defense-c02
 - **来源**：[[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

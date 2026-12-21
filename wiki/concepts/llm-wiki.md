@@ -29,7 +29,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 ## Claims
 
 ### Claim: Azure 企业级 LLM Wiki 的一种候选架构：AI Search 为主 + CosmosDB Gremlin 补图
-
+- **ID**：llm-wiki-c01
 - **来源**：[[2026-04-12-周日]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-11-07
@@ -44,7 +44,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 > AI Search 承担文档/向量存储 + 混合检索（BM25 + Vector）+ 语义重排的搜索主体角色；CosmosDB Gremlin API 专注于 Entity + Relationship 的存储与多跳遍历——对应 Obsidian 的 Graph View / Backlinks / `[[wikilinks]]`。CosmosDB 不做文档/向量主存储。
 
 ### Claim: OmniRAG 路由根据查询类型自动选择最优检索路径
-
+- **ID**：llm-wiki-c02
 - **来源**：[[2026-04-12-周日]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-11-07
@@ -59,7 +59,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 > 语义/关键词查询走 AI Search（主路径），关系/遍历查询走 CosmosDB Gremlin（补充路径），复合查询先 Gremlin 图遍历缩小范围再 AI Search 精排。比单一 Vector RAG 能回答更广泛的问题。
 
 ### Claim: LLM Wiki 的知识复利效应优于传统 RAG
-
+- **ID**：llm-wiki-c03
 - **来源**：[[2026-04-12-周日]]、[[2026-04-13-周一]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-04-15
@@ -71,7 +71,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 > 传统 RAG 的 chunk 质量依赖分块策略，每次查询从原始文档重新检索碎片。LLM Wiki 的文章由 LLM 编译保证质量（已综合、交叉引用），好的回答可写回 wiki 形成自增长循环——Karpathy 所说的 "the wiki compounds over time"。
 
 ### Claim: 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页
-
+- **ID**：llm-wiki-c04
 - **来源**：[[2026-04-13-周一]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -83,7 +83,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 > 已完成文章 → 从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践。核心理念：Vault 是 Source of Truth，OMC 是编排调度层（维护者），不是记忆本身。知识以 Concept + Claims 形式结构化。
 
 ### Claim: LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"
-
+- **ID**：llm-wiki-c05
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

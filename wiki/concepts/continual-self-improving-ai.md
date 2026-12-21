@@ -31,7 +31,7 @@ related:
 ## Claims
 
 ### Claim: LLM 面临三个根本限制
-
+- **ID**：continual-self-improving-ai-c01
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -43,7 +43,7 @@ related:
 > 静态权重（有限 context 记忆）、有限人类数据（power-law scaling 触顶）、人类设计的训练算法。
 
 ### Claim: EntiGraph 用极小源语料实现接近 RAG 的性能
-
+- **ID**：continual-self-improving-ai-c02
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-12-13
@@ -55,7 +55,7 @@ related:
 > 通过实体-关系合成语料 + 持续预训练，源语料可比传统 CPT 小约 10,000 倍。
 
 ### Claim: EntiGraph + RAG 优于纯 RAG
-
+- **ID**：continual-self-improving-ai-c03
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -67,7 +67,7 @@ related:
 > 知识内化与检索增强互补而非竞争。
 
 ### Claim: SBP 用高熵训练目标提升跨文档关系建模
-
+- **ID**：continual-self-improving-ai-c04
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -82,7 +82,7 @@ related:
 > 一个文档映射到多个相关文档，强制模型提炼共享抽象概念。
 
 ### Claim: CL-RL 四篇全景——一刀切在「改不改 base 参数」
-
+- **ID**：continual-self-improving-ai-c05
 - **来源**：[[2026-07-06-CL-RL全景与JitRL]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-11-07
@@ -94,7 +94,7 @@ related:
 > 「持续学习 × LLM Agent」的一批 arXiv 前沿论文共享一个动机：**离线训完的模型部署后不再进化，浪费了部署期海量真实交互的学习信号**。差别全在"怎么把信号用起来"，最锋利的一刀切在**改不改 base 模型参数**。四篇里只有 LifeSkill 真动权重：JitRL（2601.18510，外部 $(s,a,G)$ 经验库 → kNN advantage 重排 logits，不改参数）、XSkill（2603.12056，经验流+技能流双库，不改参数）、CURATOR（2606.25115，预算受限记忆治理+抗投毒，不改参数）都把学到的东西存外部持久记忆；LifeSkill（2606.04815，verifier 引导 + 在线内化，**refines the policy model's parameters**）内化回权重。摆到二维平面看：X 轴=改不改参数、Y 轴=何时适应，"部署后+改参数"这个历来空着的象限被 LifeSkill 独占，"部署后+不改参数"象限则由前三者证明远不止朴素 memory/RAG（还能做 RL-style 策略改进）。（详见 [[online-learning]] 的"存储位面"与"适应延迟"两条判据 Claim。）
 
 ### Claim: skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」
-
+- **ID**：continual-self-improving-ai-c06
 - **来源**：[[2026-07-07-LifeSkill]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-12-13
@@ -106,7 +106,7 @@ related:
 > LifeSkill 对 skill 生命周期的判断比它的算法更有启发：主流 skill-library/skill-injection 默认 skill 是持久外部资产（抽出→存库→检索注入 context，agent 一直依赖它）；LifeSkill 反过来主张 **skill 不该一直存在于 prompt 中，而应最终消失**。机制是 OSI（Online Skill Internalization）：用一条有效 skill 成功完成任务后，**把 skill 从输入里移除**，再用这条"已去掉提示"的成功轨迹训练 policy——skill 描述的本领被内化成模型自己的能力。类比人学开车：初学默念"离合、油门、看后视镜"（skill 在 prompt 里），熟练后消融进肌肉记忆（内化进权重）。这是它和整簇"不改参数"方法的分水岭：那三篇优化"如何更好地用外部拐杖"，LifeSkill 优化"如何把拐杖变成腿"。代价：不可移植、不可外科删除、有灾难性遗忘风险。
 
 ### Claim: 持续学习的最优架构很可能是 hybrid——短期 JitRL + 长期 LifeSkill
-
+- **ID**：continual-self-improving-ai-c07
 - **来源**：[[2026-07-07-LifeSkill]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-07-07

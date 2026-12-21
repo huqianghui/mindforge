@@ -84,7 +84,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 ## Claims
 
 ### Claim: OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责
-
+- **ID**：orchestrator-pattern-multi-agent-c01
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07
@@ -96,7 +96,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 > Gateway 是纯通讯层（消息路由 + 心跳 + WebSocket），不做任何任务分解或调度决策。编排逻辑由用户指定的 Orchestrator Agent（一个普通 Node）通过 sessions_spawn 工具实现。来源：OpenClaw 官方 Sub-agents 文档 + Meta Intelligence 技术分析。
 
 ### Claim: OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）
-
+- **ID**：orchestrator-pattern-multi-agent-c02
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07
@@ -111,7 +111,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 > maxSpawnDepth 范围 1-5，默认 1（不允许嵌套）。设为 2 时 Orchestrator 获得 sessions_spawn 权限可 spawn worker。Depth 2 的 leaf worker 无 session 工具，不能再 spawn。每 session 最多 5 个活跃子 Agent（maxChildrenPerAgent），全局并发上限默认 8。来源：OpenClaw 官方文档 docs.openclaw.ai/tools/subagents。
 
 ### Claim: sessions_spawn 是非阻塞调用，立即返回 accepted 状态
-
+- **ID**：orchestrator-pattern-multi-agent-c03
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

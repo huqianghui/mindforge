@@ -25,7 +25,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 ## Claims
 
 ### Claim: 规范驱动与方法论框架互补不可互替
-
+- **ID**：framework-selection-c01
 - **来源**：[[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -37,7 +37,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 > 规范驱动（GSD/SpecKit/OpenSpec）解决"做什么"，方法论（Superpowers）解决"怎么做"。
 
 ### Claim: GSD/SpecKit/OpenSpec 建议三选一——经验建议而非产品限制
-
+- **ID**：framework-selection-c02
 - **来源**：[[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -52,7 +52,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 > 三者功能高度重叠（都管"做什么"），Superpowers 管"怎么做"几乎必选搭配。
 
 ### Claim: 项目复杂度应按 Context 信息量而非代码行数定级
-
+- **ID**：framework-selection-c03
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -64,7 +64,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 > 50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。
 
 ### Claim: L1 项目不存在 Context Rot，GSD 是纯开销
-
+- **ID**：framework-selection-c04
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -76,7 +76,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 > 单文件/脚本级项目应跳过 GSD 直接执行。
 
 ### Claim: L2 项目是 GSD 的"甜蜜点"
-
+- **ID**：framework-selection-c05
 - **来源**：[[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

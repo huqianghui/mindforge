@@ -24,7 +24,7 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 ## Claims
 
 ### Claim: Pencil 通过 MCP 实现 AI 主导设计
-
+- **ID**：ai-native-design-tools-c01
 - **来源**：[[Pencil设计工具上手指南]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -36,7 +36,7 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 > Figma 用 plugin 式 AI 集成（人类设计、AI 辅助），Pencil 暴露设计画布给 Claude Code via native MCP，实现"AI designs on canvas, human fine-tunes"。
 
 ### Claim: Excalidraw 与 Draw.io 互补
-
+- **ID**：ai-native-design-tools-c02
 - **来源**：[[在Obsidian中绘制Azure架构图]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -50,7 +50,7 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 > 原记录：推荐工作流："sketch quickly with Excalidraw first, then produce formal architecture diagrams with Draw.io"。
 
 ### Claim: AI 在画布上设计要有"操作、截图、对照"的闭环——先读画布状态、设计指南和可用组件，再批量操作、截图验证、重复；生成代码时沿用项目已有的框架与样式方案，颜色走 CSS 变量，并用截图对照设计稿
-
+- **ID**：ai-native-design-tools-c03
 - **来源**：[[Pencil设计工具上手指南]]
 - **首次出现**：2026-03-17
 - **最近更新**：2026-11-24
@@ -61,7 +61,7 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 > 典型流程：读编辑器状态 → 取设计指南与风格标签 → 列出可复用组件 → 批量设计操作 → 对目标节点截图验证 → 重复后两步直到满意。设计稿能被 AI 稳定操作，靠的是结构化的设计系统：节点有类型和唯一 id，可复用组件用引用实例化并通过子节点覆盖改内容，slot 预留插入点，颜色、间距走设计变量（`$--primary` 一类）。从设计到代码五步：读出设计帧里的组件实例、取每个可复用组件的完整结构、逐个转成组件文件、截图对比设计稿与渲染结果、再组装成页面。原则：用项目已有的框架（React 就出 React）和样式方案（优先 Tailwind，不写内联样式），颜色用 `var(--primary)` 而不是写死色值，文本、图标、间距精确还原，SVG 要取完整路径几何。截图验证是这条链里的反馈环节，少了它 AI 只能凭结构描述猜效果。
 
 ### Claim: Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转
-
+- **ID**：ai-native-design-tools-c04
 - **来源**：[[Pencil设计工具上手指南]]
 - **首次出现**：2026-03-17
 - **最近更新**：2026-11-24

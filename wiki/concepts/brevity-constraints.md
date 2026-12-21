@@ -31,7 +31,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 ## Claims
 
 ### Claim: 简洁约束可逆转大小模型的性能排序
-
+- **ID**：brevity-constraints-c01
 - **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
 - **首次出现**：2026-04-29
 - **最近更新**：2026-04-30
@@ -43,7 +43,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 > Control 条件下大模型准确率 40.2% vs 小模型 84.4%（落后 44.2pp）；Brief 条件下大模型 66.5% vs 小模型 81.3%（差距缩小至 14.8pp）；Direct 条件下大模型 74.5% vs 小模型 82.3%。统计显著性：paired t-test, t=7.80, p<0.0001（96 个问题）。
 
 ### Claim: 简洁约束仅适用于 ~7.7% 的 inverse scaling 问题
-
+- **ID**：brevity-constraints-c02
 - **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
 - **首次出现**：2026-04-29
 - **最近更新**：2026-12-13
@@ -55,7 +55,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 > 论文将问题分为 non-discriminative（27.1%）、normal scaling（48.1%）、inverse scaling（7.7%），准确率提升仅在 inverse scaling 问题上显著。对需要深度推理的任务，简洁约束可能严重损害性能。
 
 ### Claim: 简洁约束与 Reasoning Model 范式存在根本矛盾
-
+- **ID**：brevity-constraints-c03
 - **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
 - **首次出现**：2026-04-29
 - **最近更新**：2026-04-30
@@ -67,7 +67,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 > 简洁约束有效场景：解空间小、答案直接可达，失败模式是"想太多"（overthinking）。长推理有效场景：解空间大、需多步搜索，失败模式是"想太少"。两种范式互斥——Caveman vs CoT/DeepSeek-R1/o1。
 
 ### Claim: RADAR（IRT-based Router）为 Problem-Aware Routing 提供可落地方案
-
+- **ID**：brevity-constraints-c04
 - **来源**：[[2026-04-29-简洁约束逆转模型性能层级]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07

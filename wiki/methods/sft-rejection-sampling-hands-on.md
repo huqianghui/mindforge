@@ -97,7 +97,7 @@ related_methods: []
 ## Claims
 
 ### Claim: 留用样本数 80→86 是自举飞轮转动的直接实证
-
+- **ID**：sft-rejection-sampling-hands-on-c01
 - **来源**：[[Agent-Lightning系列06：SFT实战]]
 - **首次出现**：2026-06-26
 - **最近更新**：2026-11-07
@@ -109,7 +109,7 @@ related_methods: []
 > 同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。
 
 ### Claim: train_loss 下降不能当「变强」的证据，只能确认没崩
-
+- **ID**：sft-rejection-sampling-hands-on-c02
 - **来源**：[[Agent-Lightning系列06：SFT实战]]
 - **首次出现**：2026-06-26
 - **最近更新**：2026-06-29
@@ -121,7 +121,7 @@ related_methods: []
 > train_loss 0.0151→0.0069 只是「模型对自己筛出的正确轨迹拟合多好」——这些本就是它分布内能复现的东西，loss 低到接近过拟合是自然的。loss 低 ≠ 没见过的题答得更对。唯一真实能力指标是 holdout 上的 pass@1/pass@8。盯 loss 只为确认训练没崩（不 NaN、不剧震）。
 
 ### Claim: 当前 demo 用阈值过滤 reward>0，不是固定切 50%
-
+- **ID**：sft-rejection-sampling-hands-on-c03
 - **来源**：[[Agent-Lightning系列06：SFT实战]]
 - **首次出现**：2026-06-26
 - **最近更新**：2026-06-29

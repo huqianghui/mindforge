@@ -67,6 +67,8 @@ stale → conflicting（/revalidate 发现部分被反驳）
 conflicting → active（人工裁决后）
 ```
 
+**Claim ID**：每条 Claim 标题下第一行是 `- **ID**：<页面名>-cNN`（如 `graphrag-c01`），全库唯一、不复用；分配后永不修改，论断改写、挪页面、退役都保留原 ID；退役改状态不删除。新 Claim 不手写 ID，由 `python3 wiki/scripts/claim-ids.py assign` 分配，`claim-ids.py` 不带参数即校验（缺 ID、重复、格式、HEAD 里有而工作区消失的 ID）。
+
 **置信度（Confidence）**：`0.0`（纯猜测）~ `1.0`（充分验证），由证据数量和一致性决定。
 
 **关联类型（Relation Types）**：

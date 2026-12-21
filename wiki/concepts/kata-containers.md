@@ -32,7 +32,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 ## Claims
 
 ### Claim: AKS Pod Sandboxing 是两层开关——节点池的 workload-runtime 只让节点具备能力，Pod 写了 runtimeClassName 才进 VM；漏写不报错，照样以 runc 跑起来
-
+- **ID**：kata-containers-c01
 - **来源**：[[Agent基础设施系列09：AKS-Pod-Sandboxing]]、[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29
@@ -42,7 +42,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 > 节点池要同时满足 Azure Linux、支持嵌套虚拟化的第二代 VM 规格，已有普通池不能"打开"，只能新加池；NAP（Karpenter）走 `AKSNodeClass` 的 `spec.workloadRuntime`，要求 Kubernetes 1.32 以上与 Azure Linux 3。同一个 Kata 节点上沙箱 Pod 与普通 Pod 可以混跑，模板里漏写一行 runtimeClassName，Pod 就是一个跑在沙箱节点上、没有任何 VM 隔离的普通 Pod。
 
 ### Claim: Pod VM 只提供计算隔离——控制面、存储与数据路径、cluster-admin 都在墙外；hostPath 会削弱隔离，特权 Pod 只拿到 guest root，Defender for Containers 不评估 Kata Pod
-
+- **ID**：kata-containers-c02
 - **来源**：[[Agent基础设施系列09：AKS-Pod-Sandboxing]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29
@@ -52,7 +52,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 > 官方文档以 Important 写明单靠 Pod Sandboxing 做不到 hard multitenancy。hostPath 把宿主文件系统直接暴露进容器（`/dev` 例外，挂的是 guest 的），建议用内置策略 "Kubernetes cluster pods should only use allowed volume types" 设 Deny 去掉 hostPath；也不支持 host network。网络、身份、治理要另配。
 
 ### Claim: v2 运行时（预览）把宿主开销从 600Mi 降到 32Mi、换 Rust 实现、可从暂停的模板 VM 克隆新沙箱；但模板模式下每台 VM 固定 2GiB、2 vCPU，不管 limit 写多少
-
+- **ID**：kata-containers-c03
 - **来源**：[[Agent基础设施系列09：AKS-Pod-Sandboxing]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29
@@ -62,7 +62,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 > 固定规格是因为调整 VM 大小需要内存热插拔，与模板用的写时复制快照恢复路径不兼容。几处坑：feature flag `KataVMIsolationV2Preview` 必须先于建池注册，事后 `az aks update` 或升级节点镜像都拿不到；模板初始化用 DaemonSet 以 root 在节点上跑 `kata-ctl factory init`；emptyDir 要显式写成内存盘；迁移就是重建 Pod；v2 不支持 NAP。
 
 ### Claim: Kata 的资源账按 VM 规格先占住——内存 limit 定死 VM 大小，小数 CPU 向上取整，不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限
-
+- **ID**：kata-containers-c04
 - **来源**：[[Agent基础设施系列09：AKS-Pod-Sandboxing]]、[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29
@@ -72,7 +72,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 > limit 写 2.5 核，VM 分到 3 个 vCPU、cgroup 仍按 2.5 限；节点预留 = RuntimeClass CPU overhead + requests.cpu。文档自身有一处不一致：RuntimeClass 表说 v1 是"600Mi 固定"，参考用量表里 overhead 却从 16Mi 涨到 1Gi；实测是 600Mi 固定，2Gi 的 Pod 在节点上扣 2648Mi，以 `kubectl get runtimeclass` 看到的为准。
 
 ### Claim: AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级
-
+- **ID**：kata-containers-c05
 - **来源**：[[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]]、[[Agent基础设施系列11：AKS与ACA的沙箱选型]]、[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]
 - **首次出现**：2026-11-27
 - **最近更新**：2026-11-29

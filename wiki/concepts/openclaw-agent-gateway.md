@@ -30,7 +30,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 ## Claims
 
 ### Claim: Agent 本质上是一个循环，不是单次推理
-
+- **ID**：openclaw-agent-gateway-c01
 - **来源**：[[OpenClaw架构解读]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -42,7 +42,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 > 模型通过 stop_reason 决定何时停止，工具调用是简单 dispatch table（name-to-function mapping）。这种简洁性常被框架抽象掩盖。
 
 ### Claim: 生产 Agent 网关需要五个递进阶段
-
+- **ID**：openclaw-agent-gateway-c02
 - **来源**：[[OpenClaw架构解读]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -54,7 +54,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 > 基础循环 + 工具 → 网络层 → 智能层（8 层 prompt 组装 + 混合记忆）→ 自主层 → 生产硬化。
 
 ### Claim: Channel、Peer、Session 是三个常混淆的不同概念
-
+- **ID**：openclaw-agent-gateway-c03
 - **来源**：[[OpenClaw架构解读]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -66,7 +66,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 > Channel = 平台（Telegram, Slack），Peer = 通信端点身份，Session = 会话状态容器。
 
 ### Claim: OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排
-
+- **ID**：openclaw-agent-gateway-c04
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07
@@ -78,7 +78,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 > Gateway 是纯通讯层（消息路由 + 心跳 + WebSocket API），不做任务编排。多 Agent 编排由用户指定的 Orchestrator Agent（一个普通 Node）通过 sessions_spawn 工具实现分层委托。来源：OpenClaw 官方 Sub-agents 文档。
 
 ### Claim: 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）
-
+- **ID**：openclaw-agent-gateway-c05
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07
@@ -93,7 +93,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 > Sub-Agent 是从 parent session 衍生的后台 worker，独立上下文和工具权限。maxSpawnDepth 默认 1（无嵌套），设为 2 即启用 Orchestrator Pattern。每 session 最多 5 个活跃子 Agent，全局并发上限 8。Sub-Agent 间逻辑隔离（独立 workspace、memory、skills、auth）。
 
 ### Claim: OpenClaw 支持 Persistent Agents 和 Sub-Agents 两种多 Agent 模式
-
+- **ID**：openclaw-agent-gateway-c06
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07

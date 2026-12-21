@@ -65,6 +65,8 @@ related_methods:
 
 > {{supporting evidence}}
 
+<!-- 重复上述 Claim 块添加更多论断；不手写 ID 行，写完运行 python3 wiki/scripts/claim-ids.py assign 自动插入 -->
+
 ## 关联概念
 
 - [[concept]] — `relation-type` {{关系描述}}

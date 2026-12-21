@@ -25,7 +25,7 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 ## Claims
 
 ### Claim: 三大搜索工具互补而非可替代
-
+- **ID**：agent-search-tools-c01
 - **来源**：[[Agent搜索三剑客：Exa、Tavily与Context7]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -39,7 +39,7 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 > 原记录：Exa 用于深度语义研究，Tavily 用于实时事实搜索，Context7 用于版本特定技术文档。
 
 ### Claim: Agent 需要结构化内容而非链接列表
-
+- **ID**：agent-search-tools-c02
 - **来源**：[[Agent搜索三剑客：Exa、Tavily与Context7]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -51,7 +51,7 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 > 传统搜索引擎返回的"link lists"不适合 Agent 消费。
 
 ### Claim: Exa MCP Server 只是协议适配器
-
+- **ID**：agent-search-tools-c03
 - **来源**：[[Agent搜索三剑客：Exa、Tavily与Context7]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -65,7 +65,7 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 > 原记录：真正的搜索能力是 Exa 专有的云端 crawler + index + embedding + ranking 系统。
 
 ### Claim: agent 的外部工具栈可以分四层——检索层找最相关的信息、访问层去具体平台拿原始数据、描述层让 agent 知道工具怎么用、执行层跑命令；按"要什么"选层，而不是在 MCP 与 CLI 之间二选一
-
+- **ID**：agent-search-tools-c04
 - **来源**：[[Agent-Reach与OpenCLI]]
 - **首次出现**：2026-03-24
 - **最近更新**：2026-11-24

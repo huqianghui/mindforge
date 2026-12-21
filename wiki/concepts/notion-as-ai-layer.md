@@ -23,7 +23,7 @@ Notion Agent 不是自主 agent 系统或多 agent 协作系统——它是"AI �
 ## Claims
 
 ### Claim: Notion Agent 是自动化执行器而非自主 agent
-
+- **ID**：notion-as-ai-layer-c01
 - **来源**：[[Notion学习笔记]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -35,7 +35,7 @@ Notion Agent 不是自主 agent 系统或多 agent 协作系统——它是"AI �
 > LLM + Notion API + Trigger，更像"AI as operator"而非"AI as thinker"。
 
 ### Claim: Notion 不会成为 Agent OS
-
+- **ID**：notion-as-ai-layer-c02
 - **来源**：[[Notion学习笔记]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -47,7 +47,7 @@ Notion Agent 不是自主 agent 系统或多 agent 协作系统——它是"AI �
 > 真正的 Agent 系统在外部（Claude Code, Codex, LangGraph），Notion 只是数据/UI 层。
 
 ### Claim: Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口
-
+- **ID**：notion-as-ai-layer-c03
 - **来源**：[[Notion学习笔记]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

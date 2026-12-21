@@ -138,7 +138,7 @@ related_methods: []
 ## Claims
 
 ### Claim: 两种形态的根本分歧是"状态跟着谁走"——常驻实例的状态就是一块 RWO HOME 盘，会话调度的状态是一串快照加状态库
-
+- **ID**：resident-vs-session-agent-runtime-c01
 - **来源**：[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29
@@ -149,7 +149,7 @@ related_methods: []
 > 常驻实例：StatefulSet 只允许 0 或 1 个副本，`volumeClaimTemplates` 一块 100Gi RWO 盘挂在 HOME，两条 `Retain`；Agent CRD 的 `suspended` 为 true 时缩到 0、去掉入口路由、PVC 保留，设回 false 后 Pod 重建挂回同一块盘，harness 从盘上读回会话。没有空闲自动暂停，只有显式暂停。会话调度：领预热 Pod 约 1.2 秒，一轮之后 checkpoint 31~41 秒，空闲到阈值再 commit 一次后删 Pod，回来时从镜像新建 Pod 9.5~11.2 秒、进程是新的。常驻省掉了快照与对账，代价是算力按人常驻、单副本只有健康源冷迁移、namespace 被删时 PVC 跟着删（"持久的 HOME 不是备份"）。装进 AKS 后核对：Kata 调度、资源请求、盘规格都与渲染结果一致。
 
 ### Claim: 出站的两种默认对应 agent 的两种用途——助手型公网默认放行加黑名单、风险在外传；执行者型默认拒绝加逐请求授权；要写企业资源就必须收进网关
-
+- **ID**：resident-vs-session-agent-runtime-c02
 - **来源**：[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]、[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29
@@ -160,7 +160,7 @@ related_methods: []
 > 常驻实现渲染出的 NetworkPolicy 放行集群 DNS、Istio 控制面、AI 网关 4000 端口、一个内部地址，以及 `0.0.0.0/0` 减去三个私网段和 IMDS；AgentPolicy 网络部分只有三个黑名单加一个内网白名单，按域名拉黑靠 SNI、不解密 HTTPS、对 ECH 不保证。令牌不在 Pod 里，直接出站拿到的只是公开内容，所以风险在被提示注入后把内部工具拿到的东西发到公网，黑名单只能挡已知目的地，靠审计加事后处置。会话调度侧默认拒绝、只剩出站网关，每个请求核对"申请 ∩ 批准 ∩ 发布"。只读工具走 Broker、其余直接出站的组合只适合以读为主的助手。
 
 ### Claim: 常驻实例的入口分三层且只对 owner 开放——Agent UI 对话、Terminal 直接操作环境、Desktop 看和接手浏览器；exec 被准入策略拒绝、Kata Pod 无法 port-forward，Terminal 是唯一正式 shell 入口
-
+- **ID**：resident-vs-session-agent-runtime-c03
 - **来源**：[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]、[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]
 - **首次出现**：2026-11-17
 - **最近更新**：2026-11-29
@@ -171,7 +171,7 @@ related_methods: []
 > 同一个 Pod 三个容器：harness 主容器、带浏览器的桌面边车、logger。ValidatingAdmissionPolicy 对实例 namespace 的 `pods/exec` 一律返回 false，集群里 `kubectl exec` 在准入阶段被拒；`port-forward` 连不上，因为 Kata Pod 的端口在虚拟机里、kubelet 在宿主侧找不到——平台管理员也没有别的路进这台机器。Terminal 是 ttyd 网页 shell，走独立入口路由，不经 exec；Desktop 是 noVNC 上的 Chrome，agent 经本机 CDP 操作，人可以替它过验证码或 MFA。三个入口都先过 Entra、再过 ingress 按路径的 owner 检查，管理员能看到所有 Agent 但进不去别人的工作区。两处代价：harness 界面密码就是实例的 API key（chart 和启动脚本都校验两者相同），拿到界面密码等于拿到 API 凭据；Desktop 的 Chrome 以 `--no-sandbox` 启动，隔离只靠 Kata 与 owner 检查。桌面和终端在 chart 里都能单独关掉。
 
 ### Claim: 两种形态会走到同一个样子——轻量常驻入口加会话执行池；中间要补的接口是执行池带发起人身份与记忆只读视图、任务结束只回写结论
-
+- **ID**：resident-vs-session-agent-runtime-c04
 - **来源**：[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29
@@ -182,7 +182,7 @@ related_methods: []
 > 常驻实现路线图上的两项——Run / Session 层（长任务检查点与恢复、权限随任务收放）和共享 agent 池（无界面、队列驱动、多副本可互换、HOME 随用随弃、一把网关 key 按任务归因、没有入站路由）——后者照字面就是会话执行池。会话调度这边缺的是按人归属的长期记忆和给人用的入口，常驻实例的盘上已经在做。判断依据是两条路线图的对照，混合形态尚未实现。
 
 ### Claim: 管理员也作为一个 agent 运行，但权限由平台在 agent 之外收窄——没有 exec 例外、不能读写 Secret、改不了自己的登录元数据，针对它的准入 webhook 都是 fail-closed
-
+- **ID**：resident-vs-session-agent-runtime-c05
 - **来源**：[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]
 - **首次出现**：2026-11-17
 - **最近更新**：2026-11-29

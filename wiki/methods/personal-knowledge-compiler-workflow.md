@@ -82,7 +82,7 @@ related_methods:
 ## Claims
 
 ### Claim: 日记存在写入与消费的结构错配
-
+- **ID**：personal-knowledge-compiler-workflow-c01
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -94,7 +94,7 @@ related_methods:
 > 日记按时间线写但按主题消费，线性增长没有网络效应，大多笔记"写后即沉"。
 
 ### Claim: LLM Wiki 模型——LLM 是维护者不是问答者
-
+- **ID**：personal-knowledge-compiler-workflow-c02
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -106,7 +106,7 @@ related_methods:
 > "RAG = search, LLM Wiki = writing a book"。Karpathy 模型。
 
 ### Claim: wiki 管住了"知道什么"，"正在查什么"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路
-
+- **ID**：personal-knowledge-compiler-workflow-c03
 - **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
 - **首次出现**：2026-12-11
 - **最近更新**：2026-12-13
@@ -117,7 +117,7 @@ related_methods:
 > 简单问题（一个事实、一份 README、一次核对）走"发现差距 → 更新 Claim"已经走通，如 12-07 差距报告指出 GraphRAG 仓库进入维护模式，12-09 对照 README 复核写进复核记录。证据分三种（文档写了什么、实验观察到什么、方案里能承诺什么）、要跨几天、会分出几个方向的问题，研究过程需要单独的地方：wiki 的图谱是全局的、位置不表达意思，研究画布围绕一个问题、位置有意思但没有置信度、用完就散，一个负责发现和沉淀，一个负责中间的研究。简报字段：差距主题和原 Claim、要回答的问题、证据（来源、版本或日期、支持 / 限制 / 反例）、候选结论、适用条件、仍待验证；预测与改判两栏单独存（[[judgment-ledger]]）。2026-12-11 试跑时，Codex 桌面端读 Huabu 的 Space 目录后按五项写出了研究简报（见实践记录）。
 
 ### Claim: 研究现场借三点——从差距切出一小块图开工（上下文边界清楚胜过多）、证据和结论并排并标出"支持 / 限制适用范围 / 仍待验证"、Agent 查到的东西回到对应位置而不是堆在对话末尾
-
+- **ID**：personal-knowledge-compiler-workflow-c04
 - **来源**：[[PKC系列03：Huabu与知识库的研究工作台]]
 - **首次出现**：2026-12-11
 - **最近更新**：2026-12-13

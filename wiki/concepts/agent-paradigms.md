@@ -27,7 +27,7 @@ AI Agent 的三种经典范式——ReAct（试错迭代）、Plan-and-Solve（�
 ## Claims
 
 ### Claim: 三种经典范式映射人类认知策略
-
+- **ID**：agent-paradigms-c01
 - **来源**：[[Agent范式与人类问题处理模式]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -39,7 +39,7 @@ AI Agent 的三种经典范式——ReAct（试错迭代）、Plan-and-Solve（�
 > ReAct = 试错迭代（"try and see"），Plan-and-Solve = 系统规划（"think before act"），Reflection = 自我批评（"review and improve"）。
 
 ### Claim: 成熟 Agent 系统总是混合使用多种范式
-
+- **ID**：agent-paradigms-c02
 - **来源**：[[Agent范式与人类问题处理模式]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -51,7 +51,7 @@ AI Agent 的三种经典范式——ReAct（试错迭代）、Plan-and-Solve（�
 > Claude Code 示例：ReAct 用于简单任务，Plan Mode 用于复杂任务，Reflection loop 用于测试失败时。选择不是非此即彼而是自适应切换。
 
 ### Claim: 所有 Agent 框架本质只做三件事
-
+- **ID**：agent-paradigms-c03
 - **来源**：[[Agent范式与人类问题处理模式]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13

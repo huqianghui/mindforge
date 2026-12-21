@@ -37,7 +37,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 ## Claims
 
 ### Claim: Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集
-
+- **ID**：harness-engineering-c01
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -49,7 +49,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 三者是同心圆包含关系：Prompt（单次措辞）< Context（上下文构建）< Harness（仓库级系统工程）。
 
 ### Claim: 三家公司独立演化出同一套 Harness 设计范式
-
+- **ID**：harness-engineering-c02
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -61,7 +61,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > OpenAI、Anthropic、Google DeepMind 在 2026 年初独立演化出同一套 Harness 设计范式，这不是巧合而是行业共识。
 
 ### Claim: Agent 的两种典型失败模式是系统设计问题而非模型能力问题
-
+- **ID**：harness-engineering-c03
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -73,7 +73,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 上下文耗尽（Context Exhaustion）和提前收工（Premature Completion）不是"让模型更努力"能解决的，而是系统设计问题。
 
 ### Claim: 级联失败是 Harness Engineering 出现的核心驱动力
-
+- **ID**：harness-engineering-c04
 - **来源**：[[Vibe-Coding系列01：Harness-Engineering的来龙去脉|Vibe Coding系列01]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -85,7 +85,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 单步 95% 成功率在 10 步串联后只剩 60%（0.95^10 ≈ 0.60），级联失败驱动了 Harness Engineering 的出现。
 
 ### Claim: OpenAI 的 Harness Engineering 五大支柱
-
+- **ID**：harness-engineering-c05
 - **来源**：[[Vibe-Coding系列02：架构师视角的Harness实践|Vibe Coding系列02]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-22
@@ -97,7 +97,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 仓库即系统记录、分层领域架构、Agent 可读性、黄金准则、垃圾回收。
 
 ### Claim: Agent 的智能来自 model，可靠性来自 harness
-
+- **ID**：harness-engineering-c06
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -109,7 +109,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 30 行代码能跑 demo，但从 30 行到生产中间是 12 层 harness 的距离。Harness = Tools + Knowledge + Observation + Action Interfaces + Permissions。
 
 ### Claim: "Agent = Model, Not Framework" 是一个工程立场
-
+- **ID**：harness-engineering-c07
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-15
@@ -121,7 +121,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > model 是做决策的主体，外部代码只是缰绳。
 
 ### Claim: Meta-Harness 论文给出了更精确的 Harness 定义——聚焦信息管道
-
+- **ID**：harness-engineering-c08
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16
@@ -133,7 +133,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 业界主流（LangChain）定义 Harness 为"模型之外的一切"，Meta-Harness 论文精确聚焦为"the code that determines what to store, retrieve, and show to the model"——控制模型输入输出信息流的那层代码。同时揭示实际存在两层 Harness：Platform Harness（平台内置）和 User Harness（用户定制），同一模型换 Harness 可使性能排名跳跃 28 位。
 
 ### Claim: Harness 优化可被自动化为搜索问题
-
+- **ID**：harness-engineering-c09
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16
@@ -145,7 +145,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > Meta-Harness 将手工 Harness 迭代自动化为 Propose → Evaluate → Log → Repeat 搜索循环。消融实验证明完整执行 trace 访问（50.0%）远优于仅分数（34.6%），原始 trace 是不可替代的诊断信号。
 
 ### Claim: 控制论是 Harness Engineering 的理论根基——三层控制模型
-
+- **ID**：harness-engineering-c10
 - **来源**：[[控制论与科学方法论]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-07-06
@@ -157,7 +157,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 所有 Harness 代码可归入三个控制系统：执行系统（L5 Runtime + L4 Execution，"怎么做出来"）、约束系统（L2 Planning + L1 Policy，"不能乱来"）、认知系统（L6 Eval，"从经验学到什么"）。收敛性 = 约束强度 × 反馈频率 / 执行自由度。
 
 ### Claim: Claude Code 的 98.4% 代码是运行基础设施，决策逻辑只占约 1.6%
-
+- **ID**：harness-engineering-c11
 - **来源**：[[Claude-Code系列07：Harness分层架构]]
 - **首次出现**：2026-04-17
 - **最近更新**：2026-11-24
@@ -169,7 +169,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 按社区对源码的估算，Claude Code 约 51.2 万行 TypeScript、1884 个文件，其中决策逻辑约占 1.6%，其余 98.4% 是运行基础设施（工具执行、权限、上下文管理、会话、UI 等）。原记录的"98.7%、直接调用模型的代码约 6400 行"已按这一估算更正。含义不变：agent 的可靠性主要来自 harness 而不是那一小段调用模型的代码；社区框架的价值不在重复执行能力，而在补足约束系统和认知系统的空白。
 
 ### Claim: 多模型 harness 必须自建三层评测体系——离线 benchmark → PR 门禁 → 生产 A/B
-
+- **ID**：harness-engineering-c12
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-14
 - **最近更新**：2026-11-07
@@ -181,7 +181,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > VS Code 为支撑 per-model 适配矩阵被迫建成三层评测体系：① **VSC-Bench**（离线，选候选）——容器化可复现 workspace 里真正启动 VS Code 实例跑完整 agent session，度量 resolution rate + agent effort + token 效率 + latency 四件套；数据集刻意私有（公开就重蹈 SWE-bench 污染覆辙，私有性正是质量信号的前提）；② **PR 评测门禁**（merge 时，防回归）；③ **生产 A/B**（在线，定胜负）——GPT-5.5 prompt 实验用"10 分钟存活率 / commit 存活率"这类只有真实用户行为能提供的指标，`PRPT_LRG` 以 p95 首次编辑延迟 -9.30%、工具调用 -8.54% 换质量微降 0.44%（p=0.0493），显式量化 trade-off 后拍板。附带发现：xhigh reasoning effort 比 high 更费 token 但解题率反而略低——存在"有效努力甜点"。
 
 ### Claim: Agent 行为回归是传统 CI 测不出的新回归类别——今天的门禁靠作者自我申报触发
-
+- **ID**：harness-engineering-c13
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-14
 - **最近更新**：2026-12-13
@@ -193,7 +193,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 模型没换、代码没 bug，但改一个工具 description、动一行 system prompt，agent 就可能整体变笨——单元测试全绿、产品体验回归。判断标准不是"改没改 prompt"而是"会不会改变 agent 感知到的世界"：microsoft/vscode#312854 只修终端 shell integration 挂起 bug（加 30 秒定时器）也要过评测门禁，因为终端是 `run_in_terminal` 的行为地基。实证（GitHub API 查证，截至 2026-07）：`~requires-eval-assessment` 标签的 9 个 PR 里 8 个由作者本人手打、仅 1 个由 bot 自动打——本质是**自我申报制**，依赖资深成员的直觉与团队文化。当改 harness 的主力变成 agent，约束需分层：L1 确定性路径规则（保召回）、L2 语义指令（AGENTS.md 自评）、L3 独立 reviewer agent（never self-approve）；成本不对称（漏报=回归上线，误报=多跑一轮评测）决定默认值应是"不确定时打标签"。
 
 ### Claim: InkOS 在 AI 小说创作领域独立发现了 Harness Engineering 的核心范式——跨领域验证
-
+- **ID**：harness-engineering-c14
 - **来源**：[[InkOS：AI小说创作中的Harness]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23
@@ -205,7 +205,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > InkOS 的 10 Agent 流水线 + 硬编码词表规则（L1 Hook）+ 7 真相文件（结构化状态持久化）+ 33 维审计检查清单（Evaluative Control）+ 审计-修订循环（反馈闭环）与 Harness Engineering 存在六个结构性同构映射。不同领域（小说 vs 编码），同一规律：AI 的可靠性不来自更强的模型，而来自更好的约束系统。
 
 ### Claim: AI Agent 创作存在三种范式——纯多 Agent / Agent+微调 / Harness 驱动
-
+- **ID**：harness-engineering-c15
 - **来源**：[[InkOS：AI小说创作中的Harness]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-11-24
@@ -217,7 +217,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 范式一（对话驱动）：Terminal Velocity，agent 通过对话协商，无显式规则，长篇一致性差。范式二（模型驱动）：GOAT Storytelling Agent 加微调模型，推理效率高但泛化受限。范式三（harness 驱动）：InkOS，最有前景的方向；它的形态已经变了——初版是 10 个 agent 加硬编码规则、真相文件、审计循环，2.0 收敛成单一的 pi-agent harness 加 19 个 skill，由宿主负责确认、状态、原子持久化与产物真相。这一演变正好印证同页"外层 harness 框架 skill 化收敛"那条。
 
 ### Claim: V-Model 双轨把"凡可确定性计算的绝不交给 LLM"应用到合规领域
-
+- **ID**：harness-engineering-c16
 - **来源**：[[Spec-Kit系列00：SDD、TDD与V-Model融合]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-07-21
@@ -229,7 +229,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > spec-kit-v-model 的 Traceability Matrix 验证由确定性脚本完成而非 LLM——规格覆盖率、层间追溯这类可确定性计算的检查一律走脚本，LLM 只负责起草。这与 Vibe Coding 系列13 的 Harness 原则同构：确定性外壳包住概率性内核。SDD 的模板门禁、phase gate、宪法条款检查也都是 L1/L2 层约束系统在开发方法论上的落地，证明 Harness 工程范式可延伸到合规级软件流程。
 
 ### Claim: 选 harness 就是选行为语义——Copilot Studio 三 harness 并存；扩展机制"离模型越近越可移植"
-
+- **ID**：harness-engineering-c17
 - **来源**：[[Foundry-Toolbox与Skills解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-24
@@ -241,7 +241,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > Copilot Studio 一个产品里并存多种 harness，官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，原来的经典编排与生成式编排都已归入 standard（概览页另一处写作 GitHub Copilot harness，官方口径尚未统一；原记录"经典低代码编排、生成式编排、Copilot 运行时"三分已过时）。同一 agent 配置换 harness 跑出不同行为——"选 harness 就是选行为语义"的直接产品证据。由此得出跨 harness 可移植性分层：**skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、plugin 可移植性低（深度绑定特定 harness 实现）**。规律一句话："离模型越近越可移植"——离模型近的资产只依赖模型能读文本，离模型远的资产依赖 harness 私有机制。资产投资应优先沉淀在可移植层。
 
 ### Claim: 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端
-
+- **ID**：harness-engineering-c18
 - **来源**：[[Vibe-Coding系列14：Harness框架的Skill化收敛]]
 - **首次出现**：2026-08-20
 - **最近更新**：2026-11-22
@@ -254,7 +254,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 
 ### Claim: Agentic Engineering 是学科，Harness Engineering 是其中"怎么控制 agent"的技术方法；harness 不是 agent、prompt 或 workflow，而是持续回答五个问题的系统
-
+- **ID**：harness-engineering-c19
 - **来源**：[[Agentic-Engineering：质量与成本一体化]]
 - **首次出现**：2026-05-31
 - **最近更新**：2026-11-24
@@ -265,7 +265,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 > 学科层面分三块：Harness Engineering 管 HOW（上下文管理、工具编排、评估循环、安全护栏），FinOps 管 WHO（可见性与归因、预算与策略、持续运营，见 [[cost-per-task]]），质量工程管 WHAT（任务成功率、级联失败防护、上下文腐化防治）。出发点是模型能力已经跨过门槛，挑战从"让模型更强"转向"让系统更稳"：单步 95% 准确、20 步级联只剩 36%，各家模型能力差距缩小后差异来自编排、记忆和工具使用。harness 要持续回答的五个问题：任务怎么定义（Spec、Plan），状态怎么保存（制品、文件），上下文怎么控制（增量、重置），谁来判断好坏（评估、评审 agent），跑偏后怎么修（反馈回写到 Spec 或规则）。
 
 ### Claim: 人和 agent 的分工按 Delegate → Review → Own 三档划——可行性分析、脚手架、测试、文档委派出去，架构对齐与安全合规人来审，优先级、新抽象和生产签核人来拥有；开发流程各阶段按这三档配模型和工具
-
+- **ID**：harness-engineering-c20
 - **来源**：[[Agentic-Engineering：质量与成本一体化]]
 - **首次出现**：2026-05-31
 - **最近更新**：2026-11-24

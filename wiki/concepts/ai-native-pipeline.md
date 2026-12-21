@@ -26,7 +26,7 @@ AI-Native 五层开发 Pipeline 不是工具的串联而是思维模式的转换
 ## Claims
 
 ### Claim: 从 Figma 直接让 AI 写代码效果差
-
+- **ID**：ai-native-pipeline-c01
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -38,7 +38,7 @@ AI-Native 五层开发 Pipeline 不是工具的串联而是思维模式的转换
 > 根因：AI 拿到的是"像素级信息"，缺的是"需求级信息"——设计稿本身不包含足够信息让 AI 写出好代码。
 
 ### Claim: 五层 Pipeline 是思维模式的转换
-
+- **ID**：ai-native-pipeline-c02
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -50,7 +50,7 @@ AI-Native 五层开发 Pipeline 不是工具的串联而是思维模式的转换
 > Figma 回答"长什么样"（视觉层），Brainstorm 回答"做什么为什么做"（需求层），Spec-Delta 回答"这次改什么"（变更层）。
 
 ### Claim: 每阶段输出的 context 类型完全不同
-
+- **ID**：ai-native-pipeline-c03
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

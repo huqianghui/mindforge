@@ -31,7 +31,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 ## Claims
 
 ### Claim: A2UI 传界面描述而非界面代码——UI 灵活性由 Catalog 决定，安全审查重点从生成代码转到组件白名单与操作授权
-
+- **ID**：a2ui-protocol-c01
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24
@@ -41,7 +41,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 > 三种做法对比：传统前端灵活性取决于预先实现的页面；LLM 生成 HTML/JS 灵活但往往需要执行任意代码、需额外沙箱；A2UI 协议禁止执行任意代码，同一份描述交给各端 Renderer。Action 是"声明一个操作名 + 上下文"，组件也只能调用客户端预注册的 `functionCall`，Agent 无法注入新脚本。价值在"换成按团队聚合""改成折线图"这类**动态组合 UI** 的场景；永远只有一个固定 Dashboard 的应用，直接写组件最简单。
 
 ### Claim: 结构与数据分离——组件扁平列表 + id 引用便于流式与局部更新，Data Model 改动只发数据不动结构
-
+- **ID**：a2ui-protocol-c02
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24
@@ -51,7 +51,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 > v0.9 消息：`createSurface`（强制 `catalogId`）、`updateComponents`、`updateDataModel`、`deleteSurface`，回传 `action`；v0.8 消息名完全不同（`beginRendering`、`surfaceUpdate`、`userAction`），不同版本示例不能混用。组件以邻接表形式下发，可逐个流式、局部更新而不必重发整棵树；用户输入只改本地 Data Model、不触发网络请求，直到 action 触发时 `context` 按 path 取值发回。Top 10 柱状图案例里"只看上海团队"只需再发 `updateDataModel`，图表就地刷新；排序切换这类纯展示交互留在前端，不必绕回 Agent。
 
 ### Claim: Renderer 是协议运行时而非组件库——有组件库 ≠ 有 A2UI Renderer，协议追求交互语义互操作而非像素一致
-
+- **ID**：a2ui-protocol-c03
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24
@@ -61,7 +61,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 > 三层逻辑划分：Protocol Runtime（解析、校验、Surface 生命周期、按序增量更新）、Component Adapter（协议组件映射到框架组件、数据绑定、操作转 action）、View Library（企业 Design System 真正绘制）。官方 Web 实现把前两层共性抽成 `@a2ui/web_core`，React / Angular / Lit 复用——协议逻辑共享、UI 适配分开，减少 Renderer 间行为差异。已有 React 组件库的企业：选定协议版本 → 挑适合动态组合的组件定义自有 Catalog → 基于 web_core 写适配 → 建测试。A2UI 不要求重做组件，要求一层能理解协议的 Renderer。
 
 ### Claim: 展示 ≠ 授权——UI 的 Data Model 不是业务数据的权威来源，客户端回传的数据不可信
-
+- **ID**：a2ui-protocol-c04
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24
@@ -71,7 +71,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 > 要分清三件事：Agent 能不能展示这个按钮、当前用户能不能看到它、当前用户能不能真正执行操作。点击按钮只证明用户触发了一个 UI 操作，"按钮不显示"也不能当授权机制；Data Model 里带回来的客户 ID 后端要重新校验。`sendDataModel` 开启后整个 Surface 数据模型随 action 发给 Agent 及中间编排层，不该让 Agent 看到的数据不要放进去。A2UI 限制了组件与交互能力，但不单独解决 Prompt Injection；Catalog 里若放了 `ExecuteCommand` 这类组件，协议也救不了。
 
 ### Claim: A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然
-
+- **ID**：a2ui-protocol-c05
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24

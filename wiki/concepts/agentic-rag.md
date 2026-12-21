@@ -31,7 +31,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 ## Claims
 
 ### Claim: Agentic RAG 有 Router 与 Multi-Agent 两种结构；Router 是让多种 RAG 共存最务实的方式，Multi-Agent 的代价是每问多次模型调用、延迟取最慢的一路，以及 Agent 以谁的身份访问业务系统、怎么观测
-
+- **ID**：agentic-rag-c01
 - **来源**：[[RAG系列01：基础RAG的三个前提]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09
@@ -42,7 +42,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 > Router：判断问题类型、改写查询、决定去哪个知识库，检索失败就换路再试。Multi-Agent：规划、执行、合成三类 Agent，Web 搜索、协作工具、业务系统都可以当检索源。结构划分可参考 Weaviate 的 What Is Agentic RAG。身份与观测是 Multi-Agent 必须先解决的问题，和 agent 身份、出站治理同一类（见 [[agent-platform]]）。
 
 ### Claim: Agentic RAG 查得更聪明，知识没变——它只改查询环，每条子查询仍在"固定切块 + 向量"的索引上检索，条款被切断、业务说法对不上术语、表格丢表头这些失败会照样发生
-
+- **ID**：agentic-rag-c02
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-15
@@ -54,7 +54,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 > Azure AI Search 的 agentic retrieval 拿到问题和对话历史后，由 LLM 规划几条子查询，并行跑混合检索和语义排序，再合并、去重、带引用返回，Router 与 Multi-Agent 里"查询规划、并行检索、结果合成"这一段都托管了。对多条件、彼此不依赖的问题（"同时满足 A 和 B 的产品"）已经够用。但"知识本身没进索引，查询侧改得再好也查不到"——要改的是第 ① 环，见 [[pike-rag]]。产品行为按 2026-12 文章描述，未逐项对照当前官方文档。
 
 ### Claim: 普通 agent 式多跳方法（Self-Ask、IRCoT、Iter-RetGen）的分解器不知道库里有什么，子问题常常落空；MuSiQue 上几种方法准确率在 49~56 之间，彼此接近
-
+- **ID**：agentic-rag-c03
 - **来源**：[[RAG系列04：PIKE-RAG把专业知识写进知识库]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09

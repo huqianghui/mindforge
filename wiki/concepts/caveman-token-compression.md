@@ -32,7 +32,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 ## Claims
 
 ### Claim: Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens
-
+- **ID**：caveman-token-compression-c01
 - **来源**：[[Caveman深度解析]]
 - **首次出现**：2026-04-28
 - **最近更新**：2026-11-07
@@ -44,7 +44,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 > Caveman 通过 SessionStart Hook 将风格约束规则注入系统提示，LLM 在同一次推理中直接生成简洁回复。官方基准：Explain React re-render bug 1180→159 tokens（-87%），Fix auth middleware 704→121（-83%），平均 1214→294 tokens（-65%）。但独立测试（Kuba Guzik）在已有简洁指令的基线下，实际节省仅 13%--21%。
 
 ### Claim: Caveman 六档压缩级别覆盖从温和到极致的场景
-
+- **ID**：caveman-token-compression-c02
 - **来源**：[[Caveman深度解析]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
@@ -56,7 +56,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 > Lite（删填充词保冠词）/ Full（删冠词、片段句、短同义词）/ Ultra（极致缩写、箭头因果）/ Wenyan-Lite / Wenyan-Full / Wenyan-Ultra。文言文模式利用古文高信息密度进一步压缩。
 
 ### Claim: Auto-Clarity 安全阀在高风险场景自动恢复详细输出
-
+- **ID**：caveman-token-compression-c03
 - **来源**：[[Caveman深度解析]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-12-06
@@ -68,7 +68,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 > 安全警告、不可逆操作确认、多步骤序列、用户疑惑时自动退出简化模式。但退出判断仍依赖 LLM 自身，不存在确定性触发器。
 
 ### Claim: Caveman 通过三重防线解决长对话中的风格回退问题
-
+- **ID**：caveman-token-compression-c04
 - **来源**：[[Caveman深度解析]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30

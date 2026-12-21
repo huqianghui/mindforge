@@ -30,7 +30,7 @@ Scaling Laws 与 Bitter Lesson 的关系：后者是定性方法论（"计算终
 ## Claims
 
 ### Claim: Scaling Laws 是 Bitter Lesson 的定量化证明
-
+- **ID**：scaling-laws-c01
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-03-21
 - **最近更新**：2026-07-06
@@ -42,7 +42,7 @@ Scaling Laws 与 Bitter Lesson 的关系：后者是定性方法论（"计算终
 > Bitter Lesson 是定性方法论（70 年历史归纳），Scaling Laws 是定量经验公式（性能 ∝ 计算^α 的幂律）。两者的区别：Bitter Lesson 只说"计算终将胜出"，Scaling Laws 具体量化"多少计算换多少性能"。
 
 ### Claim: 训练数据需求呈幂律增长
-
+- **ID**：scaling-laws-c02
 - **来源**：[[2026-03-22-Continually-Self-Improving-AI]]
 - **首次出现**：2026-03-22
 - **最近更新**：2026-07-06
@@ -54,7 +54,7 @@ Scaling Laws 与 Bitter Lesson 的关系：后者是定性方法论（"计算终
 > 模型能力提升所需的训练数据量呈幂律增长——这是 Scaling Laws 的实际约束，也是合成数据和自我改进方法出现的驱动力。
 
 ### Claim: 数据规模-多样性 scaling 在具身域三种数据形态上成立——人类视频预训练、跨平台机器人数据、天然带 action 的驾驶数据
-
+- **ID**：scaling-laws-c03
 - **来源**：[[落地实践系列01：数据飞轮与VITRA]]、[[VLA系列05：π0.5与实时分块]]、[[落地实践系列02：自动驾驶与世界模型]]
 - **首次出现**：2026-09-17
 - **最近更新**：2026-09-25

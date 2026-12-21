@@ -95,7 +95,7 @@ related_methods:
 ## Claims
 
 ### Claim: 质量门禁应覆盖 5 个递进维度
-
+- **ID**：harness-five-dimension-quality-gate-c01
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-04-12
@@ -107,7 +107,7 @@ related_methods:
 > 核心思路：通过 pre-commit hook + Harness CI pipeline，从 5 个维度构建质量门禁。每个维度对应一组多语言工具链。
 
 ### Claim: ArchUnit 是 Java 架构测试的标准工具
-
+- **ID**：harness-five-dimension-quality-gate-c02
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-04-11

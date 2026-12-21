@@ -32,7 +32,7 @@ related:
 ## Claims
 
 ### Claim: actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数
-
+- **ID**：actor-snapshot-scheduling-c01
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-29
@@ -44,7 +44,7 @@ related:
 > Agent Substrate 把 actor（多、大多挂起）与 worker（预启动的沙箱 pod，少）拆开：低频基础设施配置（WorkerPool）留在 Kubernetes，高频实例状态放自己的 PostgreSQL，挂起恢复不经 API server；一个 worker 一次仍只承载一个 actor。坑：挂起需上层显式调用；身份不能从环境变量读（golden snapshot 里冻结，所有 actor 读到同一值）；需 `wakeupProbe`。2026-11-05 发布 1.0、GKE 上 GA，但 GKE 文档列了三条限制：要 GKE Standard 1.37 以上的 x86 节点（不支持 Autopilot）、不支持 GPU / TPU 直通、挂起时不保留打开的网络连接（数据库会话、MCP 连接都要恢复后重连）；GitHub README 仍写 pre-1.0。OpenSandbox Durable 会话是第二个实现：会话 ID 稳定，空闲超阈值 commit 后删 Pod，来消息用快照镜像新建 Pod。整套收益建立在 agent 实际"忙"的时间占比上，动手前先从 trace 量这个数。原为 [[agent-sandbox]] 末条 Claim（0.55），第二个实现出现后升至 0.7。
 
 ### Claim: 快照范围决定恢复后剩什么——OpenSandbox 用 BatchSandbox 时 rootfs 快照保留整个容器文件系统（含 `/tmp` 与 harness 原生会话文件），不保留内存与进程；换成 agent-sandbox 作 workload provider，暂停只剩 PVC
-
+- **ID**：actor-snapshot-scheduling-c02
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]
 - **首次出现**：2026-11-10
 - **最近更新**：2026-11-29
@@ -56,7 +56,7 @@ related:
 > OpenSandbox 在沙箱所在节点起 commit Job，经 containerd 把容器 rootfs 提交成 OCI 镜像推 ACR，沙箱容器与出站边车各一份；暂停走同一机制。实测：第一轮在 `/root/work` 与 `/tmp` 各写文件、起 `sleep 3600` 后台进程、记暗号；暂停 5 分多钟后第二轮——两个文件都在、harness 答出暗号（原生会话文件在 rootfs 里随快照走）、后台进程没了但 PID 文件还在、`uptime` 是新 VM、主机名换了。对照 Agent Substrate 的两档：MEMORY（进程从冻结处继续）vs VOLUMES / ROOTFS（只存文件、进程冷启动）。编码 harness 每轮本来就是重新启动的进程，rootfs 档已足够续接上下文。**适用范围**：上述实测是 OpenSandbox 以 BatchSandbox 作 workload provider（参考实现的测试配置，快照目前只能从 BatchSandbox 生成）。生产配置让 OpenSandbox 直接建 agent-sandbox 的 Sandbox，暂停变成删 Pod 留 PVC，`/tmp` 与 rootfs 不再保存，要续接就得把原生会话文件和工作区放进 PVC（[[agent-sandbox]] 两种暂停语义一条）。
 
 ### Claim: 快照耗时决定空闲阈值的下限——每轮结束 checkpoint 与暂停各 commit 一次、各约 30~40 秒，恢复约 10 秒；阈值短于 checkpoint 时暂停只能排队
-
+- **ID**：actor-snapshot-scheduling-c03
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-12
 - **最近更新**：2026-11-29
@@ -68,7 +68,7 @@ related:
 > 控制面阶段记录：领预热沙箱 1.1 秒 + 初始化 0.1 秒；checkpoint 31~41 秒（4 次）；暂停 29~35 秒；恢复 9.5~11.2 秒（含重新下发出站白名单）。空闲阈值设为最小值 30 秒时，到点 checkpoint 还没做完，暂停排在它后面，一轮结束到 Pod 消失共 79 秒——两次 commit 内容几乎一样。阈值越短 Pod 释放越快、恢复越频繁。集群每天半夜自动停机重启后，暂停会话照常恢复。单环境实测。
 
 ### Claim: 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住
-
+- **ID**：actor-snapshot-scheduling-c04
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]、[[Agent基础设施系列03：kagent与Agent-Substrate]]
 - **首次出现**：2026-11-12
 - **最近更新**：2026-11-29

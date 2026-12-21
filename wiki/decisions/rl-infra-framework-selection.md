@@ -76,7 +76,7 @@ related_methods: []
 ## Claims
 
 ### Claim: 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施
-
+- **ID**：rl-infra-framework-selection-c01
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-06-29
@@ -88,7 +88,7 @@ related_methods: []
 > TRL（算法工具，HuggingFace Trainer，for-loop + optimizer + loss，rollout 内嵌训练循环、无调度层）→ OpenRLHF（工程化训练框架，actor/critic 弱编排 + DeepSpeed，rollout 半独立）→ VERL（分布式基础设施，HybridFlow 中央 Driver + 并行 Worker，rollout 完全解耦、Ray 集群调度）。三者站在「算法 → 工程化 → 基础设施」谱系的不同位置，并非功能替代。选型按规模：PoC/单轮 → TRL；中等规模/已有 DeepSpeed → OpenRLHF；Agent RL/大模型/数十卡以上 → VERL。
 
 ### Claim: Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好
-
+- **ID**：rl-infra-framework-selection-c02
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-12-13
@@ -100,7 +100,7 @@ related_methods: []
 > Agent RL 的四个特征（多轮、有状态、异步、依赖外部环境）把瓶颈从算法迁到基础设施：rollout 是最重环节（占 80~90% 时间），若像 TRL 嵌在训练循环里则训练/rollout GPU 互相空转、无法 scale。必须 training-rollout 解耦（VERL 的 Server mode：rollout 独立成 worker、vLLM serving、异步批处理）。agent-lightning 对 VERL 是架构锁定——不是「兼容 VERL」而是「建立在 VERL 类架构假设之上」，隐式依赖 trajectory RL + async rollout + 分布式 rollout worker + 自定义 reward pipeline 四项能力。替换 VERL 等于替换一个分布式系统，替代成本远高于使用成本。
 
 ### Claim: VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性
-
+- **ID**：rl-infra-framework-selection-c03
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -114,7 +114,7 @@ related_methods: []
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（VERL 架构锁定，agent-lightning v1.0.4 README）
 
 ### Claim: agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施
-
+- **ID**：rl-infra-framework-selection-c04
 - **来源**：[[2026-11-01-周日]]、[[2026-11-16-周一]]
 - **首次出现**：2026-11-01
 - **最近更新**：2026-11-21

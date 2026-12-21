@@ -67,7 +67,7 @@ related_methods: []
 ## Claims
 
 ### Claim: 低延迟关键在于组件重叠执行
-
+- **ID**：voice-cascaded-pipeline-c01
 - **来源**：[[Voice-Live系列01：Agent实现架构]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -79,7 +79,7 @@ related_methods: []
 > 不是让单个组件更快，而是 streaming + pipelining。sentence buffer 是 LLM token 输出到 TTS 句子输入的关键管线节点。
 
 ### Claim: 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优
-
+- **ID**：voice-cascaded-pipeline-c02
 - **来源**：[[2026-04-06-企业级实时语音Agent]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -94,7 +94,7 @@ related_methods: []
 > 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。
 
 ### Claim: Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机
-
+- **ID**：voice-cascaded-pipeline-c03
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25

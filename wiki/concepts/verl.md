@@ -34,7 +34,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 ## Claims
 
 ### Claim: VERL = Volcano Engine RL，ByteDance Seed Team 发起、HybridFlow 的开源实现
-
+- **ID**：verl-c01
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -49,7 +49,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > 命名拆解为 VE + RL：VE = Volcano Engine（字节跳动对外云服务品牌火山引擎），RL = Reinforcement Learning，把品牌名整体前置（同 AWS SageMaker / Azure ML 命名逻辑）故缩写为 VERL 而非 VRL。出身需区分研发团队与项目归属：最初由 ByteDance Seed Team 发起，后以 Volcano Engine 品牌开源、社区维护（官方 README："verl is a RL training library initiated by ByteDance Seed team and maintained by the verl community"）。技术血缘上 VERL 是论文 HybridFlow 的开源实现，其"单控制器 + 多控制器"混合编排正是该论文核心设计的落地。
 
 ### Claim: 三大核心特征——HybridFlow 控制器、training/rollout 解耦、Ray 集群调度
-
+- **ID**：verl-c02
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -61,7 +61,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > ① HybridFlow 控制器模型：中央 Driver 全流程调度 + 多个 Worker（actor / critic / rollout）并行执行，本质是"小型调度系统 + 一堆分布式 worker"；② training 与 rollout 解耦（核心竞争力）——Engine mode（默认，rollout 与 training 共存同集群、权重共享）与 Server mode（rollout 独立成服务、经 RPC 调用、训练推理彻底分离便于横向扩展）双模式；③ 基于 Ray 的集群级调度（FSDP/Megatron 训练 + vLLM 推理）。此外算法与执行引擎解耦——PPO/GRPO/RLHF/RLVR 皆为可插拔配置项，"让算法替换成为一个配置问题"，与 agent-lightning 上层的 method-agnostic 一脉相承。
 
 ### Claim: agent-lightning 对 VERL 是架构锁定，而非简单依赖
-
+- **ID**：verl-c03
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -73,7 +73,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > agent-lightning 不是"兼容 VERL"，而是"建立在 VERL 类架构的假设之上"，隐式依赖四项能力：多步 Agent→trajectory RL、工具调用→async rollout、高吞吐→分布式 rollout worker、RLVR/自动奖励→自定义 reward pipeline。这套"rollout abstraction + reward pipeline + actor/critic/rollout/reward worker 模型 + Ray runtime"正是 agent-lightning 的 Triplet 轨迹、reward span、store 控制平面在 RL 这一级能落地的前提。本质升维：在 Agent 时代强化学习不再是算法问题而是分布式系统问题，VERL 被选中是因为它解决"系统级 RL"的瓶颈。
 
 ### Claim: 最大瓶颈在 rollout 而非训练，理想态是 rollout/training overlap
-
+- **ID**：verl-c04
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-06-29
@@ -85,7 +85,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > 经验上 rollout 占 80~90% 时间，training 次要。优化重点是 rollout 是否异步、是否批处理、是否用 vLLM serving；理想状态是"生成第 n+1 批轨迹"与"训练第 n 批"并行（VERL 强项）。三个健康指标：GPU 利用率（rollout/training 是否互相空转）、rollout 吞吐（trajectory/sec）、reward 稳定性（variance 是否发散）。两个典型坑：工具延迟（需 caching/async/mock env）与 reward 设计（Agent 场景 reward 极难设计，重要性甚至高于算法本身）。
 
 ### Claim: SFT 与 RL 是两个独立入口，RL 冷启动靠配置 `model.path` 而非自动 SFT
-
+- **ID**：verl-c05
 - **来源**：[[Agent-Lightning系列07：强化学习与VERL入门]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -100,7 +100,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > VERL 的 SFT Trainer 与 RL Trainer 是平级、独立的入口（`verl.trainer.fsdp_sft_trainer` vs `verl.trainer.main_ppo`），共享下层 Model Engine（FSDP/Megatron/VeOmni）与 CheckpointEngine，但 RL 启动时**不会自动先做 SFT**。所谓"SFT 冷启动"不是开关而是配置：把 `actor_rollout_ref.model.path` 指向一个已 SFT/Instruct 的 checkpoint。该配置组把 actor/rollout/reference 打包共享同一 `model.path`，故 SFT 模型同时充当 actor 初始权重与 reference policy（KL 锚点）。两种来路：① 直接用现成 Instruct 模型（多数实践，如 Qwen2.5-Instruct）；② 先用 fsdp_sft_trainer 产出 checkpoint 再喂给 main_ppo（SFT→RL 两段式，checkpoint 格式天然衔接）。最佳实践：通用任务直接用 Instruct 模型冷启动；domain gap 大或复刻 R1 式推理才自做 SFT，甚至 SFT→RL→SFT→RL 多轮交替。这与 agent-lightning 跨框架解耦 SFT(unsloth)/RL(verl) 同构——VERL 内部本就把两步解耦。
 
 ### Claim: verl 0.8.0 删除 `verl.workers.fsdp_workers`，agentlightning 0.3.1 须锁 verl ≤0.7.0——`uv sync --frozen` 保证"按锁装"不保证"能跑通"
-
+- **ID**：verl-c06
 - **来源**：[[Agent-Lightning系列08：RL实战]]
 - **首次出现**：2026-07-03
 - **最近更新**：2026-11-07
@@ -112,7 +112,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > 实跑 calc_x 训练时 agentlightning 0.3.1 报 `ModuleNotFoundError: No module named 'verl.workers.fsdp_workers'`：verl 0.8.0 已把该文件删除/重构，而 agentlightning 0.3.1 仍按老路径 import。逐版核验——verl 0.5.0/0.6.0/0.7.0 都有此文件，0.8.0 起 404。修复是把 verl 钉到 0.7.0，同时保住稳定栈（torch 2.8.0 / vllm 0.11.0 / flash-attn 2.8.3.post1）。关键教训：`uv sync --frozen` 只保证"每个包按 lockfile 精确安装"，**不保证这套组合在运行时相互兼容**——CI 装得上（无 GPU、从不真正跑 VERL 训练循环）不等于训练能跑通，跨库 import 契约的破裂只有真实 GPU 跑一遍才暴露。这是"install 成功 ≠ runnable"在 RL infra 上的具体案例，也说明 agent-lightning 对 VERL 的架构锁定（见上文）是有版本窗口的紧耦合。
 
 ### Claim: 训练期有两条独立 LLM 通路——debug 走外部 `OPENAI_BASE_URL`、训练走 store 注入的内部 vLLM
-
+- **ID**：verl-c07
 - **来源**：[[Agent-Lightning系列08：RL实战]]
 - **首次出现**：2026-07-03
 - **最近更新**：2026-11-07
@@ -127,7 +127,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 > calc_x 跑通过程中"第 3 步（调外部 API）通、第 4 步（进训练）报 Cannot connect"的现象，根因是 agent-lightning + VERL 运行时存在两条物理隔离的 LLM 通路：① debug/开发态——Agent 直连外部 `OPENAI_BASE_URL`（如真实 OpenAI 或本地代理），验证 Agent 逻辑本身；② 训练态——rollout 用的是 VERL 内部拉起的 vLLM 实例，通过 store 的 `main_llm` resource 注入 Agent，Agent 此时应当读 store 提供的 endpoint 而非外部 API。两条通路的 base_url 来源不同，配置串了就表现为"逻辑跑得通但一进训练就连不上"。这印证了 [[method-agnostic]] 里 store 作为控制平面注入资源的物理基础——训练期的 LLM endpoint 不是 Agent 自己配的，是 store 下发的。
 
 ### Claim: verl 与 ms-swift/LLaMA-Factory 是"改权重"的两个量级——同名 GRPO 不同赛道，按训练规模选型
-
+- **ID**：verl-c08
 - **来源**：[[ms-swift全景|ms-swift全景：魔搭一站式微调推理框架的命令体系、数据格式与同类框架对比]]
 - **首次出现**：2026-07-14
 - **最近更新**：2026-07-14

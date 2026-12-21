@@ -77,7 +77,7 @@ related_methods:
 ## Claims
 
 ### Claim: ArchUnit 只覆盖 Layer 2 的一部分，完整架构质量需要四层协作
-
+- **ID**：four-layer-architecture-quality-gate-c01
 - **来源**：[[Vibe-Coding系列11：架构测试全景]]
 - **首次出现**：2026-04-23
 - **最近更新**：2026-04-23

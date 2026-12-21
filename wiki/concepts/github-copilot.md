@@ -33,7 +33,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 ## Claims
 
 ### Claim: GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台
-
+- **ID**：github-copilot-c01
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07
@@ -43,7 +43,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 > 五个入口（Copilot app、CLI、IDE、github.com / Mobile、Slack / Teams）共享同一份 session 列表；VS Code、CLI、app 统一到同一个 Copilot harness；工具在本地沙箱、远程 Agent Host、GitHub 云沙箱（默认，托管隔离 micro-VM，关闭存快照）或 Actions 里执行；产出回到 PR，被 GHE 策略、模型策略 API、MDM 与 usage metrics 管住。二次开发三层：定制（skills / custom agents / MCP / plugin）→ 用 SDK 嵌进自己的程序（服务器到服务器认证让后台服务可用）→ 用托管 harness 做业务 agent（GitHub Copilot SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry）。竞争：Codex 与 Claude Code 是模型厂商自做 harness、共调出行业参照；Copilot 的 agent 本来就在 PR 里，身份、设备、审计不用另起；Cursor 强在编辑器体验。选型先问代码托管在哪、身份与设备管理用什么——是 GitHub + Entra / Intune 则 Copilot 基本是默认。短板：变化太快、执行位置多致排查多一层、预览功能多（产品 GA 不等于功能 GA）、GHES 不可用。
 
 ### Claim: Fusion 让用户选 effort 而不是选模型——内部按任务走 Single / Cascade / Critique，代价是同一提示两次可能走不同的模型组合，调试变难
-
+- **ID**：github-copilot-c02
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07
@@ -53,7 +53,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 > effort 三档：Standard（日常编码，优先通用模型）、High（更难任务、更深推理）、Max（最高质量，优先最强模型）。三种工作方式：单模型直接做；便宜模型先出稿、质量检查不过再升级（Cascade）；一个模型出稿、另一个挑错、原模型修改（Critique）。管理员能看到 Fusion 从哪些模型里挑、可把某个模型单独排除出 Fusion 而不影响用户手选、可用 managed settings 设默认 effort。厂商自测 Fusion Max 在 Coding Agent Index 上距 Claude Code + Opus 5.5 Max 两分以内、token 约一半、耗时少约 40%，参考即可；"简单步骤用小模型、难点再升级"的方向本身没有争议。
 
 ### Claim: 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品
-
+- **ID**：github-copilot-c03
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07
@@ -63,7 +63,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 > ① 定制：skills、custom agents、MCP server / Connectors、plugin 进企业白名单市场，不写宿主程序。② 嵌入：Copilot SDK 在自己的应用里调同一个 harness；服务器到服务器认证（GitHub App 授只读 Copilot Requests 组织权限，installation token 交给 SDK）让后台服务不依赖登录用户调用，用量记组织名下、组织模型策略同样生效；VS Code 开放 Agent Host Protocol，自写客户端可共享同一实时 session。③ 托管：SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry Agent Service（公开预览），Microsoft 跑 agent loop 和沙箱，开发者声明式提供 skills、工具和指令。对"选 framework 还是选 harness"，微软的答案是把 harness 做成产品——与 Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）是同一套。
 
 ### Claim: 团队级自动化有两条路——Automations 是产品内配置的功能，Agentic Workflows 是进仓库、走 PR、编译成 Actions YAML 的代码
-
+- **ID**：github-copilot-c04
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07
@@ -73,7 +73,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 > Copilot Automations 把触发条件、提示词、模型、工具组合成重复执行的工作；共享 automation 读权限可见、写权限可编辑，用量归仓库所属组织，GitHub 上的动作署名为 Copilot。GitHub Agentic Workflows（开源）用自然语言 Markdown 描述推理型任务，编译成标准 Actions YAML，跑在现有 runner 组和策略下，可换别的 coding agent；默认只读、沙箱容器、Agent Workflow Firewall、safe outputs 校验、独立威胁检测 job。对执行环境有要求（自托管 runner、走评审）的团队选后者。Dreaming 的运行结果也在 Copilot app 的 Automations 里看。
 
 ### Claim: 企业推广先查治理默认值和度量盲区——未配置的 GA 功能默认继承开启；usage metrics 依赖客户端遥测，impact dashboard 的合并率差异只是相关性
-
+- **ID**：github-copilot-c05
 - **来源**：[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-07
@@ -83,7 +83,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 > 策略面：模型策略 REST API 可在企业、组织、团队、agent 应用各级读写；managed settings 在客户端启动时拉取最新策略、可要求最低客户端版本；本地沙箱策略经 Intune 等 MDM 下发、开发者无法削弱；尚未配置的 GA 功能默认继承"开启"，要提醒管理员改成默认关闭，否则新功能上线即对所有人可用；云端访问由"Copilot in the cloud"一条策略控制，session 默认只作用于一个组织。度量面：usage metrics API / NDJSON 导出提供企业到用户级明细，企业自建的 skills、custom agents、MCP server 现在按名字显示；但关遥测或代理拦截时少计，github.com 与 Mobile 上的 Chat 不计入；agentic 用户合并率更高是相关性，汇报要配开发者反馈和 PR 周期等证据。
 
 ### Claim: Copilot 功能开关是企业、组织、个人账号、个人仓库四层叠加的生效值——"Let organizations decide"只说明组织有选择权，排查要从个人页面的生效值往上反推
-
+- **ID**：github-copilot-c06
 - **来源**：[[GitHub-Copilot系列03：Memory与Dreaming的分层配置]]
 - **首次出现**：2026-11-06
 - **最近更新**：2026-11-07

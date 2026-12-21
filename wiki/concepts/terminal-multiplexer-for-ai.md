@@ -25,7 +25,7 @@ related: []
 ## Claims
 
 ### Claim: tmux 解耦终端会话与窗口
-
+- **ID**：terminal-multiplexer-for-ai-c01
 - **来源**：[[tmux与Claude远程交互实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-16
@@ -37,7 +37,7 @@ related: []
 > 实现从任何设备通过 SSH 访问持久 Claude Code 会话。
 
 ### Claim: Orca 遥控执行模型——手机是遥控器，执行永远在电脑
-
+- **ID**：terminal-multiplexer-for-ai-c02
 - **来源**：[[Orca使用笔记：多Agent编排与远程互动]]
 - **首次出现**：2026-07-25
 - **最近更新**：2026-11-07
@@ -49,7 +49,7 @@ related: []
 > Orca Mobile 是 read-mostly 遥控器：浏览会话、下指令、审阅 diff、批准提交，但 Agent 执行永远发生在 desktop/server 上——这是 tmux"会话与窗口解耦"范式的产品化延伸。跨网络不走云中继，靠 Tailscale 组一张私有网；Remote Orca Server 模式把运行时归属从"我的 Mac"翻转到"远端常驻服务器"，四种连接模式覆盖本机/局域网/Tailscale/远端服务器。每个任务独立 git worktree 隔离，支持 fan-out 并行跑多个 Agent 再 pick the winner——终端复用从"人访问会话"进化为"人调度 Agent 编队"。
 
 ### Claim: cmux 是 GUI 终端而非纯终端
-
+- **ID**：terminal-multiplexer-for-ai-c03
 - **来源**：[[cmux使用笔记]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -61,7 +61,7 @@ related: []
 > Ghostty（终端渲染）+ tmux 式会话管理 + AI Agent 集成层。
 
 ### Claim: cmux 的 CLI 与 Unix socket 同为可编程接口
-
+- **ID**：terminal-multiplexer-for-ai-c04
 - **来源**：[[cmux使用笔记]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

@@ -32,7 +32,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 ## Claims
 
 ### Claim: ICE / STUN / TURN 属于 WebRTC 而不属于数字人——纯语音 WS 四者全无，语音改走 WebRTC 则 ICE 必有、STUN / TURN 取决于服务端下发；不配 TURN 能通但无 relay 保底
-
+- **ID**：ice-nat-traversal-c01
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -44,7 +44,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > 四种组合：语音 · WebSocket（无 ICE / STUN / TURN，443 WSS 通即可）；语音 · WebRTC（OpenAI Realtime 官方示例 `new RTCPeerConnection()` 不配 iceServers——连公网媒体服务器往往能通，但出站 UDP 被封即建连失败，无保底）；数字人 · WebRTC（Voice Live 默认，`session.updated` 的 `session.avatar.ice_servers` 下发一台兼做 STUN 的 TURN）；数字人 · WebSocket（avatar `output_protocol: websocket`，整条链路又没有 ICE）。Voice Live 语音也能经 `rtc.call.sdp.create` 走 WebRTC，但今天与 avatar 互斥（side-band control 下不支持 avatar）。判别指纹：麦克风 `getUserMedia` 两种模式都有，`new RTCPeerConnection` 只在数字人路径出现——webrtc-internals 里"有 getUserMedia、PeerConnections 为空"即纯语音会话。
 
 ### Claim: ICE / STUN / TURN 速览——三类候选是三个视角的地址，一次性信令（Vanilla ICE）逼出门控，"够用集"捷径成立的前提是"两类候选同源"且 300 ms 收敛窗是规则一部分；TURN 不是联邦网络，自建只替换浏览器一侧、默认中继是默认答案
-
+- **ID**：ice-nat-traversal-c02
 - **来源**：[[Voice-Live系列10：ICE、STUN与TURN]]、[[Voice-Live系列11：自建TURN中继]]、[[Voice-Live系列12：数字人弱网表现]]
 - **首次出现**：2026-09-30
 - **最近更新**：2026-10-11
@@ -56,7 +56,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > 本条 2026-10-02 曾压缩收入 [[realtime-protocol-selection]]（用户当时裁决暂不建本页）；2026-10-11 用户读完系列16 后解除 HOLD，原样迁回本页。
 
 ### Claim: 候选是"接收地址"不是源地址；host 与 srflx 共用同一个本地 socket（base）；prflx 是对端从检测包学到的地址；STUN 与 TURN 候选同时收集——"直连优先、relay 保底"是选择顺序而非时间顺序
-
+- **ID**：ice-nat-traversal-c03
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -68,7 +68,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > 候选写在 SDP 里告诉对端"往这里发，我收得到"。srflx 只是 host 那个 socket 经 NAT 后在外面"看起来"的地址；relay 的 base 在 TURN 服务器上，数据先封装交给 TURN 代发。**prflx（peer reflexive）**：对称 NAT 下发往不同目的地址会分配不同外网端口，STUN 服务器看到的地址对对端没用；对端收到检测包后把实际看到的源地址记为新候选——这是"不配 STUN 服务器也能通"的原因之一。STUN 与 TURN 不是二选一：ICE 一开始同时收集各类候选、配对后并行检测，不是 STUN 失败才试 TURN；TURN 是 STUN 的扩展，Allocate 应答本身带公网映射，配 TURN 通常顺带拿到 srflx——这正是 Azure 只下发一台 TURN 的原因。离不开 TURN 的情形：两端都在对称 NAT 后、出站 UDP 被封（企业网 / 部分 VPN / 酒店，TURN 走 TCP 或 TLS 443）、只允许 HTTP 代理出网。连 Azure 这类公网媒体服务器时，真正离不开 TURN 的主要是"出站 UDP 被封"（推断）。STUN 与 TURN 的代价不对称：STUN 回答一个小请求后不参与，TURN 全程转发所有媒体、带宽成本高所以要凭据。
 
 ### Claim: ICE 两端对称——一条路径 = 我的候选 × 对端的候选，controlling 方 nominate；候选对优先级由 min(G, D) 主导，所以只要一端是 relay 整对就排后，但排序只决定"都通时选谁"，实测 UDP 通的网络上 relay 4 次胜出 3 次
-
+- **ID**：ice-nat-traversal-c04
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]、[[Voice-Live系列10：ICE、STUN与TURN]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -80,7 +80,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > 完整过程：两端各自收集候选 → 经信令交换（我的成为对端的 remote candidates，反之亦然）→ 两端都把 local × remote 两两配成 candidate pair → 两端都发 STUN 检测 → controlling 一方 nominate，之后走 DTLS-SRTP。controlling 通常是发 offer 的一方，Voice Live 数字人上即浏览器。组合语义：host↔host 同局域网或双方公网；srflx/prflx↔host 我在 NAT 后、对端公网；srflx↔srflx 双方 NAT 后打洞成功；relay↔任意 我这边走 TURN。Voice Live 数字人上浏览器 host 是局域网地址，**host 必输**。优先级公式 `pair priority = 2^32 × min(G, D) + 2 × max(G, D) + (G > D ? 1 : 0)`（G = controlling 方候选优先级）——"直连优先、relay 保底"的数学体现。但实测：系列10 三次中两次 relay/udp 胜出、系列16 webrtc-internals 截图再一次 relay(udp) 胜出（local `0x37e1fff` 远低于 remote `0x64ffffff`），而浏览器到 TURN 走的就是 UDP，UDP 并未被封。**"保底"是排序语义，不等于很少用到**；排序靠后照样胜出与公式不矛盾，原因待查（检测完成先后 / nomination 时机 / srflx 那一对实际不通），且须把对端的检测与 nomination 一起算进去。
 
 ### Claim: ICE 的五件事与 STUN / TURN 服务器无关——选路、连通性检测（学 prflx）、对端同意（consent freshness）、保活、换网（ICE restart）；STUN、TURN 服务器只用来多找候选，ICE 是验证并维持路径的机制
-
+- **ID**：ice-nat-traversal-c05
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -92,7 +92,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > "没有 STUN 服务器"不等于"没有 STUN 协议"。① **选路**：一台电脑有多个出口（Wi-Fi、有线、VPN、IPv4、IPv6），每个都是 host 候选，要逐一检测选最好的；② **连通性检测**：浏览器直接向对端候选发 STUN Binding Request（用 STUN 协议，不经 STUN 服务器），对端从包里学到映射地址（prflx）并回包；③ **对端同意（RFC 7675）**：浏览器绝不向没回应过 ICE 检测的地址发媒体，约每 5 秒复核一次——否则网页 JS 就能让浏览器向任意 IP 发 UDP 洪泛；ufrag / pwd 认证检测包，DTLS 握手与之绑定；④ **保活**：UDP 无连接，NAT 映射会过期；⑤ **换网**：Wi-Fi 切 4G 时 ICE restart 换路，不必重建会话。这回答了"一端明明是服务器、没有 STUN / TURN 服务器为什么还要 ICE"——安全（consent）与移动性（restart）这两件事 WebSocket 由 TCP 连接语义天然承担，UDP 上必须由 ICE 显式做。
 
 ### Claim: ICE-lite（只公布 host、只应答、固定 controlled、SDP 带 `a=ice-lite`）是给始终公网可达一端的精简实现；云上 1:1 NAT 的 full ICE 服务器会公布 srflx——Azure 数字人对端候选实测为 srflx 且主动发 12 次检测，基本排除 ICE-lite
-
+- **ID**：ice-nat-traversal-c06
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]、[[Voice-Live系列12：数字人弱网表现]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -104,7 +104,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > full ICE（浏览器）收集 host / srflx / relay、主动检测、与 lite 对接时一定 controlling；ICE-lite（媒体服务器）只列网卡上绑定的地址、不问 STUN 不申请 TURN、不主动发检测只回应。lite 够用的原因：客户端在 NAT 后无所谓，它主动发检测过来，服务器从包里看到真实源地址（prflx）照着回即可；前提是必须真的公网可达。lite 常加一条 `tcptype passive` 的 host 候选（ICE-TCP，RFC 6544）给 UDP 被封的客户端兜底。**云上特例**：网卡只有内网 IP、公网 IP 是平台 1:1 NAT 映射——lite 服务器配"对外宣告地址"把公网 IP 当 host 写（对端看到 `typ host`），full ICE 服务器经 STUN 或静态映射得公网 srflx（对端看到 `typ srflx`）。开源对照：mediasoup 只支持 lite（announced address）、Janus 两种都支持并有 1:1 NAT 配置、Jitsi Videobridge 用 full ICE。**Azure 判定**：系列12 探针测到 srflx ↔ srflx、系列16 截图对端 `srflx` 且"STUN requests received / responses sent = 12 / 12"——lite 一端不主动发起检测，两条证据合起来 Azure 更像云上 1:1 NAT 后的 full ICE。推论：若如此，"Azure 只应答、浏览器包办选路"不成立，relay 胜出问题必须按两端都在检测分析。
 
 ### Claim: 验证 ICE 实际走了哪条路只看 nominated 候选对两端的 candidateType——webrtc-internals / getStats 几分钟内可读；TURN 可达性用 `iceTransportPolicy: "relay"` 单独探测，不必开整场会话
-
+- **ID**：ice-nat-traversal-c07
 - **来源**：[[Voice-Live系列16：传输层概念对齐]]
 - **首次出现**：2026-10-08
 - **最近更新**：2026-11-16
@@ -116,7 +116,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 > 步骤：**先**开 `chrome://webrtc-internals` 并保持打开，同一窗口（非无痕）另开会话，等画面出现不关不刷新；Stats Tables 找 `nominated: true` 且 `state: succeeded` 的 `candidate-pair`，顺 `localCandidateId` / `remoteCandidateId` 看两端 `candidateType`——**只要一端是 relay，媒体就经过 TURN**，`relayProtocol` 说明到 TURN 走 udp / tcp / tls；Event log 的 `setRemoteDescription` 是 SDP answer，看 `a=ice-lite` 与对端候选类型。空 dump（`getUserMedia: []` 且 `PeerConnections: {}`）说明导出时无会话：已结束 / 刷新过 / 在别的 profile / 没开数字人 / 弱网降级或撞创建速率限制后 PeerConnection 已关。拿得到 `RTCPeerConnection` 实例时用 `getStats()` 打印选中对的两端类型与 `currentRoundTripTime`。**TURN 可达性探针**：用一次 `session.updated` 拿到的临时 `ice_servers` 建 `new RTCPeerConnection({ iceServers, iceTransportPolicy: "relay" })` + `createDataChannel` + `createOffer`，打出 relay 候选即中继可用，一条都没有即该网络数字人画面无保底；只测浏览器到 TURN 一段。一次截图读出的事实：Azure 只下发 `turn:relay.communication.microsoft.com:3478`、`bundlePolicy: max-bundle` 故只一对候选对；下行约 13 MB、上行十几 KB——**数字人这条 WebRTC 连接只承载下行，麦克风在 WebSocket 上**；经 TURN 的 RTT 0.262 s 与弱网实测约 300 ms 同量级。
 
 ### Claim: "relay 保底"有一个隐含前提——浏览器的同一个本地 UDP 端口能分别到达多个对端；SSE 客户端把端口钉死在首个对端时，直连与 relay 在同一个原因上一起断，应用侧（下发 IP、强制 relay）都绕不开
-
+- **ID**：ice-nat-traversal-c08
 - **来源**：[[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]]、[[Global-Secure-Access：微软SSE的设计与实时媒体问题]]
 - **首次出现**：2026-10-14
 - **最近更新**：2026-11-16

@@ -31,7 +31,7 @@ related:
 ## Claims
 
 ### Claim: 持久执行是 Runtime 的独立一维——每步状态写外部存储、崩溃后断点重放；framework checkpoint 只解决能存能读，故障检测、自动重放、多副本调度要 runtime 提供
-
+- **ID**：durable-execution-c01
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-16
@@ -43,7 +43,7 @@ related:
 > Dapr Workflow 每步写 state store、断点重放；它与隔离强度无关，是 [[agent-infra-three-layers]] Runtime 层四个子层之一。agent 会话控制面里的形态：每走一步先把"新状态 + 接下来要执行的副作用"（领沙箱、启动 harness、做快照）写进数据库，再由后台 runner 执行；runner 重启后先把上次没做完的副作用做完。按需叠加——只有长任务、跨审批流程才上持久执行，几秒结束的问答型 agent 用 framework checkpoint 足够。
 
 ### Claim: 结果不确定时按副作用分流——执行中被杀整轮重发（编码 harness 重跑即可能重复副作用），checkpoint 中被杀则等原快照完成、不重发
-
+- **ID**：durable-execution-c02
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-10
 - **最近更新**：2026-11-29
@@ -55,7 +55,7 @@ related:
 > 两次删控制面 Pod（单副本，约 5 秒恢复）的实测：① 一轮 `date; sleep 45; date` 执行 10 秒时删，执行结果记为"未确认"，重启后确认沙箱仍是原 Pod，把这一轮**整轮重发**，harness 从头再跑；文件里只有一行，说明第一次的进程随连接断开被杀、没有和第二次重叠。② commit Job 跑起来 8 秒时删，checkpoint 同样"未确认"，但重启后**不重新发起快照**，每约 11 秒核对进行中的那一份，完成后检查运行时、删旧 checkpoint、照常暂停——commit 本来就由 OpenSandbox 在集群里跑，控制面只需找回自己没确认的那一步。差别的道理：重发一轮可能产生副作用但不发就丢消息；重发快照没有副作用只是浪费时间，所以等原来那份。参考实现的策略是自定义命令类运行时结果不确定就不重放、编码 harness 沿用 harness 自己的重放行为；自写时更稳妥的默认是先不重放，宁可让用户重发一次。
 
 ### Claim: 高可用最后比的是故障时少重做，不只是接管快——编码 harness 一轮重做是让模型从头再来，checkpoint 勤一点重做范围就小
-
+- **ID**：durable-execution-c03
 - **来源**：[[AKS-Agent-Runtime系列06：会话管理与高可用]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-29
@@ -67,7 +67,7 @@ related:
 > 三副本实测中进程被杀约 15 秒接管、第一轮从头重做；验证模型里一轮只是"睡 20 秒"，真实编码 harness 一轮重做的代价是整轮模型调用与工具执行，远大于接管那几秒。所以两个杠杆比缩短 lease 更重要：terminationGracePeriod 按 harness 单轮时长设，让发版和缩容走优雅退出（0.1 秒交接、零重做）；checkpoint 频率决定真被杀时回退到哪。
 
 ### Claim: 启动时的"围栏"只在单主时安全——多副本下要改成按 lease 判断，只接管 lease 已过期的会话
-
+- **ID**：durable-execution-c04
 - **来源**：[[AKS-Agent-Runtime系列06：会话管理与高可用]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-14

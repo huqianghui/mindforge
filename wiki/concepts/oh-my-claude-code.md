@@ -26,7 +26,7 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 ## Claims
 
 ### Claim: OMC 的核心命题是多 Agent 真正并行协作
-
+- **ID**：oh-my-claude-code-c01
 - **来源**：[[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -38,7 +38,7 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 > 不是让一个 Claude 扮演不同角色，而是让多个 Agent（包括不同模型）真正并行协作。
 
 ### Claim: Domain 车道是 OMC 最独特的设计
-
+- **ID**：oh-my-claude-code-c02
 - **来源**：[[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -50,7 +50,7 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 > 解决"AI 缺的不是编码能力而是专业判断标准"的问题，其他框架都没有系统化的领域判断注入机制。
 
 ### Claim: OMC Autopilot 与 Superpowers 的核心体验差异
-
+- **ID**：oh-my-claude-code-c03
 - **来源**：[[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -65,7 +65,7 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 > Superpowers 要求人类在每个阶段参与，OMC 的 autopilot 可以一句话跑完全程（全自动连续执行）。
 
 ### Claim: Autopilot 运行时动态决策四大能力
-
+- **ID**：oh-my-claude-code-c04
 - **来源**：[[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07

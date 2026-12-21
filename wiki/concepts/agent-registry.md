@@ -30,7 +30,7 @@ related:
 ## Claims
 
 ### Claim: agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署
-
+- **ID**：agent-registry-c01
 - **来源**：[[agentregistry的定位与部署实践]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29
@@ -40,7 +40,7 @@ related:
 > 六类：MCP server、agent、skill、prompt、plugin、model。部署路径不对称：v0.4.0 里只有本地运行时会自动配置 agentgateway 路由，Kubernetes 运行时只生成 kagent 资源，网关路由要自己写。
 
 ### Claim: 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面
-
+- **ID**：agent-registry-c02
 - **来源**：[[agentregistry的定位与部署实践]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29
@@ -50,7 +50,7 @@ related:
 > 因此它在 AKS 上的定位是网关后面的内部目录，对外的访问控制交给 agentgateway，与 [[ai-gateway]] 里"注册中心不在数据路径"的判断一致。
 
 ### Claim: 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock
-
+- **ID**：agent-registry-c03
 - **来源**：[[agentregistry的定位与部署实践]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29

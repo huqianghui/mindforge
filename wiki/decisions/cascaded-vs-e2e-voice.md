@@ -62,7 +62,7 @@ related_methods:
 ## Claims
 
 ### Claim: 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优
-
+- **ID**：cascaded-vs-e2e-voice-c01
 - **来源**：[[2026-04-06-企业级实时语音Agent]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -77,7 +77,7 @@ related_methods:
 > 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。Level 1 Fully E2E（如 Moshi）有研究价值无工程价值。
 
 ### Claim: Voice Live 把级联与端到端统一在同一 API 后面，切换成本降到配置级
-
+- **ID**：cascaded-vs-e2e-voice-c02
 - **来源**：[[Voice-Live系列02：解耦Agent-Service后的架构演进]]
 - **首次出现**：2026-07-19
 - **最近更新**：2026-11-07
@@ -89,7 +89,7 @@ related_methods:
 > Voice Live API 同时支持原生 Realtime（端到端多模态）与级联（任意 LLM + Azure Speech STT/TTS）两条路线，且统一在同一 WebSocket 协议后——切换只是改 `model` 配置，不是重构架构。这弱化了本决策"选定一条架构路线"的前提：在 Voice Live 之上，级联 vs 端到端从一次性架构决策降级为可逐会话调整的配置项，"分层用模型"（简单问答用 Realtime、复杂推理走级联+Agent）成为新的可行解。
 
 ### Claim: 模型配置的真分水岭是 region 可用性而非模型类型——"两类都支持"获部署实测直接续证
-
+- **ID**：cascaded-vs-e2e-voice-c03
 - **来源**：[[Voice-Live系列03：数字人出场延迟优化]]
 - **首次出现**：2026-09-14
 - **最近更新**：2026-11-29
@@ -101,7 +101,7 @@ related_methods:
 > 生产对照测试发现并修复的配置坑直接续证上一条 Claim：Voice Live 对模型类型没有"只能语音专用模型"的限制——原生 Realtime 与级联（gpt-5.4-mini 这类文本模型 + Azure STT/TTS）**两类都支持**，级联 vs 端到端确实已降级为配置项。真正的部署分水岭是**同一模型在不同 region 对 Voice Live 的可用性**：配了当前 region 不可用的模型，症状是"永远停在 text、控制台报 Model X is not supported in this region"（本次即 gpt-5.4-mini 在该 region 不可用，换该 region 可用的 gpt-4o / gpt-4.1-mini 即恢复）。落地含义：部署检查清单要加一条硬检查项——`VOICE_LIVE_DEFAULT_MODEL`（bicep 参数）必须在部署 region 对 Voice Live 可用；"架构决策降级为配置项"的另一面是**配置项的坑也升级为架构级症状**（表现为整条语音链路不通，而非清晰的配置错误提示）。
 
 ### Claim: GPT-Live-1 触发前提重评估，方向是坐标系更换而非切换 E2E；"切换成本降到配置级"的副作用是控制面归属随之翻转
-
+- **ID**：cascaded-vs-e2e-voice-c04
 - **来源**：[[Voice-Live系列04：GPT-Live-1对数字人方案的影响]]、[[Voice-Live系列05：两类数字人头像]]、[[Voice-Live系列06：轮次控制的五道关卡]]
 - **首次出现**：2026-09-19
 - **最近更新**：2026-09-25
@@ -113,7 +113,7 @@ related_methods:
 > 2026-10-08 补充（Voice Live 系列14 第三、六节）：上一条「region 可用性才是真分水岭」获机制化解释与实测扣合——"not supported in this region" 只从**原生路径**抛出，原生清单是全局支持清单、开通按 region 且文档领先 rollout；同资源探测里原生被拒的三个模型恰是文档点名"支持但未预部署、请走 BYOM"的三个，同名走 BYOM 即通（BYOM 不查 region 清单）。所以"配了不可用模型"的出路不止换 region 可用模型，还可以走 BYOM；部署检查项应改为"对目标资源实测 ACCEPTED"而非查文档清单。三条路径细节见 [[voice-live-agent]]。
 
 ### Claim: "配置级切换"的另一面是宿主不可拆——Voice Live 会话必须配模型，模型是会话宿主（VAD / STT / TTS / avatar 都挂在模型会话上）；嘴型会话里它一句不生成只当宿主与保险丝；彻底不配模型要换成 Speech 服务的实时 TTS avatar 并自建 VAD / STT，即退回自建级联流水线
-
+- **ID**：cascaded-vs-e2e-voice-c05
 - **来源**：[[Voice-Live系列09：脚本朗读的机制化]]（第四节）
 - **首次出现**：2026-09-30
 - **最近更新**：2026-10-02
@@ -123,7 +123,7 @@ related_methods:
 > 本决策 07-21 Claim 说 Voice Live 把级联与端到端统一在同一 API 后、切换成本降到配置级；系列09 补上这枚硬币的另一面：**会话身份就是"一个模型 + 一组语音能力"**，建连 URL 必须带 `model=<区域原生模型>`（swedencentral 上如 gpt-5-mini / gpt-4o / gpt-4.1-mini，自己部署的 deployment 名不算——"region 可用性才是真分水岭"在模型字段上的另一面）或 `agent_name`，没有"纯 TTS 会话"这种类型。所以即使应用一次都不让模型"想"（读题全走 `pre_generated`），会话也要有个模型坐在那里——它是会话的**宿主**，不是应用在用的功能。在嘴型会话里它只剩三件事：当宿主（承载 VAD / STT / TTS / avatar）、当保险丝（reader prompt 作 system item 注入，万一哪条代码路径误发裸 `response.create` 也按"只读稿、不追问"行事）、真正用到它的只剩编辑器 Playground。对照系列06 控制权矩阵"应用开轮 + 应用给现成文本"这一行会话内模型价值为零的判断没变，变的是"零价值但拆不掉"的原因：不是"文本必须经它复述"，而是"会话必须有个宿主"。**想彻底不配模型，可以，但换产品**：Azure Speech 服务的实时 TTS avatar（Speech SDK avatar synthesis，WebRTC 出音视频）是纯 TTS 加数字人、不涉及任何 LLM，代价是听（STT + VAD）要自己另接 Speech 的识别服务、轮次管理自己写——这就回到了系列01 的级联流水线，dialog manager、句子缓冲、打断都要自己拼；一条连接变多条，延迟与状态同步自理；已踩平的 Voice Live 坑（首读被 avatar 握手切掉、cancel-then-speak、重连状态）要在新管线上重来一遍。对"题库驱动 + 需要听候选人 + 偶尔 judge 出声"的场景，留在 Voice Live、把模型当宿主更省：读题走 TTS、模型输入成本归零、架构不变；系列06 7.3"省掉模型这 0.6 s 不值这个改动"的账不用算了——推理开销已被 `pre_generated` 省掉且不用换产品。
 
 ### Claim: 本产品落在「混合式」而非「语音到语音」的真正原因是逐字念题必须走 Azure TTS——逐字念题不能押在模型的指令跟随上，靠 `pre_generated` 机制保证；realtime 宿主上文本驱动数字人已验证；此前"realtime 用不了"错在 EoU 实现而非路线本身
-
+- **ID**：cascaded-vs-e2e-voice-c06
 - **来源**：[[Voice-Live系列15：realtime模型与数字人]]、[[Voice-Live系列14：模型接入的三条路径]]（第六节）
 - **首次出现**：2026-10-05
 - **最近更新**：2026-10-08
@@ -133,7 +133,7 @@ related_methods:
 > 数字人是平台级输出，四条路线都能挂，但口型由谁驱动取决于"说"落在哪——只有 Azure TTS 产 viseme 时间轴。题库文本经 `pre_generated_assistant_message` 走 Azure TTS，在级联与 realtime 宿主上都逐字一致（realtime 宿主耗时 1.4 s 对级联 1.8 s，指示性）。让模型自己念则取决于指令跟随：assistant item 方式两个受测模型都 0/3（把题目当对话输入去回答）；`response.instructions` 要求逐字念，`gpt-realtime-2.1` 1/3、`gpt-5-mini` 3/3——这是两个具体模型各 3 次的指令跟随样本，**不推广为"realtime 类比 chat 类更易念错"**，换模型或版本结论可能变。决策含义与模型无关：逐字念题是硬需求，不能寄托在任何模型的指令跟随上，所以留在 `pre_generated`（零推理、3/3）；只要走 Azure TTS 数字人就顺带成立，因此 realtime 配 Azure 音色的混合式可行、纯语音到语音（声音归模型）不合适。此前判断 realtime 不可用，是生产会话用了只在级联可用的文本型 EoU，换音频型后 realtime 整列可达（见 [[end-of-turn-detection]]）。组合原则：speech in 由模型定、speech out 由 `voice` 的家族定、建会话那一刻定死。
 
 ### Claim: 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声
-
+- **ID**：cascaded-vs-e2e-voice-c07
 - **来源**：[Great Listeners, Poor Decision-Makers: Rethinking Agentic Audio AI](https://arxiv.org/abs/2611.23847)（立场文章，附自己的仿真与录音实验）；转引数字的原始出处是 τ-Voice（ICML 2026）
 - **首次出现**：2026-11-23
 - **最近更新**：2026-11-23

@@ -25,7 +25,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 ## Claims
 
 ### Claim: 通用计算方法最终胜过手工领域知识
-
+- **ID**：bitter-lesson-c01
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -37,7 +37,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 > search + learning 最终击败所有 hand-coded human domain knowledge，跨越所有 AI 领域。
 
 ### Claim: "苦涩"是心理层面的
-
+- **ID**：bitter-lesson-c02
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -49,7 +49,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 > 研究者精心打造的领域知识被简单暴力的"更多计算"碾压，70 年来反复发生。
 
 ### Claim: Sutton 不是在推广 RL
-
+- **ID**：bitter-lesson-c03
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -61,7 +61,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 > 是一个跨领域元原则："让计算（search + learning）替代人类知识"，不限于强化学习。
 
 ### Claim: 存在四阶段循环
-
+- **ID**：bitter-lesson-c04
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-07-06
@@ -73,7 +73,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 > (1) 编码人类知识 → (2) 短期有效 → (3) 长期停滞 → (4) 对立的计算扩展方法实现突破。
 
 ### Claim: 职业版 Bitter Lesson——操作性知识被模型能力吞噬，问题定义/约束设计/跨域迁移存活
-
+- **ID**：bitter-lesson-c05
 - **来源**：[[FDE职业进化论]]
 - **首次出现**：2026-05-30
 - **最近更新**：2026-08-04
@@ -85,7 +85,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 > Bitter Lesson 投射到个人职业层面：凡是"操作性知识"（怎么写某框架代码、某工具的使用步骤）都会被更强模型 + 更多算力吞噬——教 AI 做的每件事都在为自己的替代计时。存活的是三元能力：① **问题定义**——把客户模糊痛点翻译成可解问题（模型只能解已定义的问题）；② **约束设计**——为 AI 划定行为边界与验收标准（Harness 侧工作，见 [[forward-deployed-engineer]]）；③ **跨域迁移**——把 A 领域的解决模式搬到 B 领域（模式识别的输入来自跨现场经验，模型没有你的现场）。个人策略不是和算力赛跑，而是站到算力曲线的乘法位置上。
 
 ### Claim: 金字塔 algorithms < compute < data < doing the right task 把 Bitter Lesson 再推一层——连方法都不是关键，关键是选对要解的任务；FLAN lesson 与"Bitterest lesson"是两个例证
-
+- **ID**：bitter-lesson-c06
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28

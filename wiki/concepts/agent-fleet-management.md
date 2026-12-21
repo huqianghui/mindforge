@@ -30,7 +30,7 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 ## Claims
 
 ### Claim: Platform 管造和跑、治理止于自己托管的 agent；fleet management 管跨平台的运营——分界是能不能看到别家平台建的 agent、以及是否站在请求路径上
-
+- **ID**：agent-fleet-management-c01
 - **来源**：[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]
 - **首次出现**：2026-11-26
 - **最近更新**：2026-11-29
@@ -40,7 +40,7 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 > 区别不在管一个还是管全部，Agent Platform 也管它托管的成百上千个 agent。三朵云出发点不同：微软从身份和台账出发、出了 Azure 只能只读同步；AWS 从版本和灰度出发、整个 fleet 换模型要自己写脚本；Google 从网络数据面出发、跨云网关还没上线。跨云方案分 SaaS 套件、中立控制面、云厂商外延、开源自建四类。
 
 ### Claim: 选 fleet 方案时做一次"换模型演练"——业务 agent 的一次改全部只对经过网关的流量成立，自带登录的 coding agent 要靠统一启动入口注入指令
-
+- **ID**：agent-fleet-management-c02
 - **来源**：[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]
 - **首次出现**：2026-11-26
 - **最近更新**：2026-11-29
@@ -50,7 +50,7 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 > 演练按"找出受影响的 agent → 改配置 → 灰度 → 观测 → 全量"走一遍，用来对照各家：AWS 在版本与灰度两步最顺手，但只能回答 AgentCore 上的 agent，整个 fleet 换模型要自己写脚本。
 
 ### Claim: 自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界——选身份只信运行时自己的键、token broker 与不可信代码隔离、按 agent 授权由运行时做
-
+- **ID**：agent-fleet-management-c03
 - **来源**：[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
 - **首次出现**：2026-11-26
 - **最近更新**：2026-11-29

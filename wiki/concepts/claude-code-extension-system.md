@@ -25,7 +25,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 ## Claims
 
 ### Claim: 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发
-
+- **ID**：claude-code-extension-system-c01
 - **来源**：[[Claude-Code系列04：Command、Skill与Agent]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -40,7 +40,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 > Command 是 prompt 模板（快捷入口，共享主 session context），Skill 是知识注入（被动触发，AI 自动判断加载），Agent 是独立角色（独立 context window，可限制工具和模型）。
 
 ### Claim: Plugin 是 Coding Agent 从"工具"走向"平台"的关键拐点
-
+- **ID**：claude-code-extension-system-c02
 - **来源**：[[Claude-Code系列06：Plugin生态与开发]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -52,7 +52,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 > 将 Skill/Command/Subagent/Hook/MCP 统一封装为可安装、可版本化的模块，类似 VS Code Extension 生态能力。
 
 ### Claim: Plugin 是分发单元不是运行时单元
-
+- **ID**：claude-code-extension-system-c03
 - **来源**：[[Claude-Code系列06：Plugin生态与开发]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -64,7 +64,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 > 安装后被"拆包"，运行时 model 看到的是独立的 tool/skill/command，完全不感知"Plugin"概念。
 
 ### Claim: 扩展机制经历三次演进
-
+- **ID**：claude-code-extension-system-c04
 - **来源**：[[Claude-Code系列06：Plugin生态与开发]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -79,7 +79,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 > Command → Skill → Plugin。Anthropic 明确表示未来 Plugin 将成为标准扩展方式。
 
 ### Claim: 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用
-
+- **ID**：claude-code-extension-system-c05
 - **来源**：[[Claude-Code系列04：Command、Skill与Agent]]
 - **首次出现**：2026-03-16
 - **最近更新**：2026-11-24
@@ -90,7 +90,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 > 以 /obsidian 为例：入口只把参数拼进一段 prompt 交给主会话，主会话再调用 obsidian-agent；agent 在全新上下文里启动，body 作为系统提示、参数作为首条用户消息，重新加载 CLAUDE.md，跑完只返回摘要。完全可以把 agent 的全部内容写进入口直接执行，但有四个代价：大量格式规范占据主会话上下文；主会话会被其他对话干扰，agent 只看到 vault 相关信息；入口只在本项目用，agent 可以被任何会话或入口调用；入口无法限制工具权限，agent 可以精确声明可用工具。三者最核心的架构差别就在上下文与权限隔离：入口和 skill 都共享主会话的上下文与全部工具，skill 只是把知识注入进来；agent 是完全隔离的。
 
 ### Claim: 不是每个角色都需要独立的 agent 定义——prompt 每次动态生成的角色用通用 agent 加模板，prompt 固定的角色才写成专用 agent 文件
-
+- **ID**：claude-code-extension-system-c06
 - **来源**：[[Claude-Code系列04：Command、Skill与Agent]]
 - **首次出现**：2026-03-16
 - **最近更新**：2026-11-24

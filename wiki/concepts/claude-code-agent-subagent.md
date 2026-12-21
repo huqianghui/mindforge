@@ -29,7 +29,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 ## Claims
 
 ### Claim: Agent 和 Subagent 是同一个东西的两面
-
+- **ID**：claude-code-agent-subagent-c01
 - **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -41,7 +41,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 > 在 .claude/agents/ 定义时叫 agent，被 Agent 工具调用运行时叫 subagent，没有两个独立概念。
 
 ### Claim: Subagent Context 与主 session 完全隔离
-
+- **ID**：claude-code-agent-subagent-c02
 - **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -56,7 +56,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 > 仅传递 prompt 参数，无对话历史、无主 session 上下文，返回时中间过程全部丢弃仅返回摘要。
 
 ### Claim: "Process isolation gives context isolation for free"
-
+- **ID**：claude-code-agent-subagent-c03
 - **来源**：[[Claude-Code系列02：learn-claude-code|learn-claude-code]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -68,7 +68,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 > Parent 维持持久 messages，Child 从空 messages 开始，交互极其克制。这是最关键的架构洞察。
 
 ### Claim: Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者
-
+- **ID**：claude-code-agent-subagent-c04
 - **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-07
@@ -83,7 +83,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 > Teammate 与 Subagent 的本质区别：Subagent 是一次性委派（fire-and-forget），执行完即销毁；Teammate 有持久身份（name）、独立收件箱（JSONL inbox）和长期运行的 Agent Loop，通过 TeamConfig（`.team/config.json`）注册，通过 MessageEnvelope（type/from/content/timestamp）通信。
 
 ### Claim: Claude Code 形成三层 Agent 架构——Subagent / Runtime Task / Teammate
-
+- **ID**：claude-code-agent-subagent-c05
 - **来源**：[[Claude-Code系列03：Agent、Subagent与Teammate]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-07
@@ -98,7 +98,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 > 三层对比：① Subagent——一次性助手，空白 context 启动，仅返回摘要；② Runtime Task——后台槽位，异步执行长时间任务（npm install/pytest），完成后通知；③ Teammate——长期协作者，有名字和收件箱，可被 SendMessage 唤醒，支持 Shutdown/Plan Approval 等 FSM 协议。三者分别对应 learn-claude-code 的 S04、S08、S09-S12。
 
 ### Claim: Subagent 是对上下文膨胀的架构级回答——与其让一个上下文不断变大再压缩，不如把子任务放进独立上下文，只带回摘要；摘要也是有损的，要完整结果就让它写文件
-
+- **ID**：claude-code-agent-subagent-c06
 - **来源**：[[Claude-Code系列01：核心概念与设计哲学]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-11-24

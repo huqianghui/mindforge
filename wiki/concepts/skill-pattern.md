@@ -30,7 +30,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 ## Claims
 
 ### Claim: Skill 与 Tool 本质不同
-
+- **ID**：skill-pattern-c01
 - **来源**：[[从Skill-Pattern到Agent-Runtime]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -42,7 +42,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 > Tool 是确定性函数，Skill 是可复用的认知模式（"thinking + execution structure"）。
 
 ### Claim: 五种 Skill Patterns 构成分层控制模型
-
+- **ID**：skill-pattern-c02
 - **来源**：[[从Skill-Pattern到Agent-Runtime]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -54,7 +54,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 > Level 0 = Tool Wrapper（知识获取）、Level 1 = Generator + Reviewer（输出控制）、Level 2 = Inversion（输入控制）、Level 3 = Pipeline（流程控制）。
 
 ### Claim: Skill Pattern 和 Agent Pattern 是两个正交系统
-
+- **ID**：skill-pattern-c03
 - **来源**：[[从Skill-Pattern到Agent-Runtime]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -66,7 +66,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 > Skill Patterns 定义认知能力，Agent Patterns 定义运行时行为。类比：厨师技能（刀工、火候）vs 烹饪流程（备料、翻炒、摆盘）。
 
 ### Claim: Inversion 模式是需求分析和架构设计阶段的关键模式
-
+- **ID**：skill-pattern-c04
 - **来源**：[[从Skill-Pattern到Agent-Runtime]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -78,7 +78,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 > 强制 Agent 先提问再行动，解决最常见的失败模式："wild assumption + direct generation"。
 
 ### Claim: Skill 的核心价值是让模型"看到正确信息"
-
+- **ID**：skill-pattern-c05
 - **来源**：[[从Skill-Pattern到Agent-Runtime]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -90,7 +90,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 > 不是让模型更聪明，而是作为动态 context loader 定位在 context window 尾部（attention 优势位置）。
 
 ### Claim: SKILL.md 是被 agent 当指令读的文本，恶意指令可以藏在里面；只靠规则扫描或只靠 LLM 判断都会大量误报，要加上执行期的行为证据
-
+- **ID**：skill-pattern-c06
 - **来源**：[The Devil Wears Markdown: Detecting Malicious Intent Hidden in AI Agent Skill Instructions through Hybrid Static, Dynamic, and Agentic Analysis](https://arxiv.org/abs/2611.10830)
 - **首次出现**：2026-11-23
 - **最近更新**：2026-11-23

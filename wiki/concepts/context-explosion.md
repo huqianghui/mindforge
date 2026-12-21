@@ -28,7 +28,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 ## Claims
 
 ### Claim: GSD 采用全量上下文拼接模式
-
+- **ID**：context-explosion-c01
 - **来源**：[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -42,7 +42,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 > 原记录：document-centric 不是 bug 而是设计，但导致 context 随 plan 数线性增长、无选择加载、模型被迫同时做业务推理和文档解析。
 
 ### Claim: 2026-04 版 GSD 在 L3+ 项目中面临 context 爆炸、更像 checklist pipeline 而非 skill system；迁到 GSD Core 后这条只剩主协调会话的上下文增长
-
+- **ID**：context-explosion-c02
 - **来源**：[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -56,7 +56,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 > 原记录：优化的是可理解性和可审查性，牺牲的是 token efficiency 和 scalable context。L2 项目是 GSD 的"甜蜜点"（见 [[framework-selection]]），L3+ 项目需要补充 Skill Runtime。
 
 ### Claim: Superpowers 的核心错位是"用文本分解解决计算分解问题"——大功能里不只 subagent，主协调会话的上下文也会爆
-
+- **ID**：context-explosion-c03
 - **来源**：[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -70,7 +70,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 > 原记录：subagent 的 context 在单个大功能时也会爆炸。
 
 ### Claim: OpenSpec Delta 模式只是改变了爆炸时间分布
-
+- **ID**：context-explosion-c04
 - **来源**：[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -84,7 +84,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 > 原记录：LLM 并不会真的"只看 delta"，delta 仍需还原语义上下文，从"一次性爆 context"变成"多次局部爆 context"。
 
 ### Claim: 所有框架共享错误假设 context = state
-
+- **ID**：context-explosion-c05
 - **来源**：[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -96,7 +96,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 > 正确做法应是 state 外部存储 + context 按需投影（projection）。
 
 ### Claim: CoT 软回溯是推理模型烧 token 与"陷在错误框架出不来"的机制根源
-
+- **ID**：context-explosion-c06
 - **来源**：[[2026-09-22-Dream-RSI]]
 - **首次出现**：2026-09-22
 - **最近更新**：2026-09-25

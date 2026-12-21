@@ -24,7 +24,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 ## Claims
 
 ### Claim: 十命令四阶段——SDD 方法论被编译成命令序列
-
+- **ID**：spec-kit-c01
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-11-07
@@ -39,7 +39,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 > 十命令分四阶段：Governance（constitution）、Design（specify/clarify/plan）、Verification（analyze/checklist）、Execution（tasks/implement/converge/taskstoissues）。每个命令是一个带模板约束的 prompt，SDD 方法论以命令序列形式固化，用户无需记住方法论本身。
 
 ### Claim: checklist 是"Unit tests for English"
-
+- **ID**：spec-kit-c02
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-11-29
@@ -51,7 +51,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 > checklist 命令为规格文本生成检查清单——官方定位是"给英文写单元测试"：规格是用自然语言写的程序，checklist 验证其完整性/一致性/无歧义。analyze 验证文档间一致性，converge 验证代码与文档收敛，三者构成文本层的测试金字塔。
 
 ### Claim: Constitution 是 Workflow 层项目记忆，与 System Prompt 层是层级错配关系
-
+- **ID**：spec-kit-c03
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-11-07
@@ -63,7 +63,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 > Constitution 存放在项目仓库、由命令流程在关键节点显式引用检查，属 Workflow 层约束；这与把原则塞进 System Prompt（每次加载但无强制检查点）形成对比——与 PKC memory-promotion 的层级模型同构：需要的约束力决定存放层级，行为规则放弱提示层是层级错配。
 
 ### Claim: Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session
-
+- **ID**：spec-kit-c04
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-07-21
@@ -75,7 +75,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 > spec-kit 用 `.specify/feature.json` 记录当前 active feature，所有命令隐式作用于它——单 Agent 单 Feature 假设。并行开发的官方姿势是一个 Feature 对应一个 Branch + Worktree + Agent Session，taskstoissues 把 tasks 转成 GitHub Issues 形成多 Agent Work Queue。
 
 ### Claim: Scope 粒度——一个 User Value 一个 Spec，Task 约等于可独立提 PR 单元
-
+- **ID**：spec-kit-c05
 - **来源**：[[Spec-Kit系列01：整体认识]]
 - **首次出现**：2026-07-20
 - **最近更新**：2026-11-07

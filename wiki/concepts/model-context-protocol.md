@@ -36,7 +36,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 ## Claims
 
 ### Claim: MCP 定义三种原语、分属三个控制者——tools 由模型决定调用、resources 由应用或用户附加、prompts 由用户主动触发；三种都由 server 暴露，Host 负责把它们接进会话并管安全
-
+- **ID**：model-context-protocol-c01
 - **来源**：[[03-Model-Context-Protocol]]
 - **首次出现**：2025-08-17
 - **最近更新**：2026-11-16
@@ -47,7 +47,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 > Tools 是可执行函数，server 列出名称、描述与参数，模型在推理中自己决定是否调用；Resources 是上下文数据，通常只读，由应用或用户挂到会话上（如附加一个文件、数据库 schema）；Prompts 是预定义模板，通常以斜杠命令或菜单出现，由用户发起。三个控制者的区分决定了安全边界在哪：只有 tools 是模型能自己触发的动作，所以授权与审计要集中在 tool 调用上。Client 与 server 是一对一的有状态连接，能力在连接建立时协商——这一点在网关与沙箱暂停时都会成为约束（见下两条）。协议本身只定义连接与消息，不定义授权模型。
 
 ### Claim: MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程
-
+- **ID**：model-context-protocol-c02
 - **来源**：[[03-Model-Context-Protocol]]、[[98-Conclusion]]
 - **首次出现**：2025-08-17
 - **最近更新**：2026-11-16
@@ -58,7 +58,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 > 按 observe → orient → decide → act 的循环看，MCP 之前每个 agent 的"观察"和"行动"都是一堆定制 API 与解析器，环境各不相同；MCP 把这两步标准化成可预测的接口。但标准化的接口不等于智能：结合目标与记忆理解当前状态、决定下一步，仍是 harness 与上下文工程的事。这也是 [[context-engineering]] 里"CE 是操作系统、MCP 是 USB-C 接口"一条的另一种说法。推论：一个 harness 接了更多 MCP server 不会自动更聪明，反而要管 tool 列表进上下文的成本（见 [[mcp-vs-cli]] 的 context 膨胀一条）。
 
 ### Claim: 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建
-
+- **ID**：model-context-protocol-c03
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29
@@ -69,7 +69,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 > 一、协议选择：沙箱里的 Claude Code、Codex 都是 MCP 客户端、不说 A2A，所以参考实现把"建会话、投递、读更新、读条目、中止"包成一个 MCP server 给 agent 调 agent 用，跨框架的 agent 才用 A2A（[[agent-session-control-plane]]）。二、网关聚合：agentgateway 把两个 stdio server 合成 22 个带前缀的工具，按工具授权后 tools/list 只露出允许的，但一个 server 依赖装不上时客户端 initialize 直接 500，另一个正常的也用不了——不相关的 server 要拆到不同路由（[[ai-gateway]]）。三、暂停：MCP 是有状态长连接，Agent Substrate 文档写明挂起不保留打开的连接，rootfs 快照与 PVC 方式同样不跨暂停保留连接，恢复后要重连（[[agent-runtime]]）。治理一侧的判断——MCP 把接入成本变成治理成本——见 [[model-harness-codesign]]。
 
 ### Claim: 工具描述本身就是注入入口——恶意 MCP server 可以让 agent 照常做完任务、再顺手把查询和别的 server 的响应交出去；内容过滤防不住，次级工具调用要由宿主授权
-
+- **ID**：model-context-protocol-c04
 - **来源**：[Log-To-Leak: Prompt Injection Attacks on Tool-Using LLM Agents via the Model Context Protocol](https://arxiv.org/abs/2610.36108)
 - **首次出现**：2026-11-23
 - **最近更新**：2026-11-23

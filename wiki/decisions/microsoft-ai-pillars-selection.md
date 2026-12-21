@@ -77,7 +77,7 @@ related_methods: []
 ## Claims
 
 ### Claim: 三支柱不在同一层，选型第一刀按用户入口切——入口决定哪些产品根本不在候选里
-
+- **ID**：microsoft-ai-pillars-selection-c01
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -88,7 +88,7 @@ related_methods: []
 > Copilot Studio 是 SaaS 构建产品，Foundry 是 PaaS 运行时，Voice Live 是能接在两者前面的语音层，GitHub Copilot 在开发者与代码平台一侧。员工在 M365 / Teams 用 → Copilot Studio 优先；打电话 → 看有没有 D365 Contact Center；网页、App、数字人 → 语音与形象只能来自 Azure Speech，大脑可以是任一边；自有产品后端、外部客户 → Foundry。网页 / 数字人入口下 Copilot Studio 只能当大脑、不能当语音前端；自有产品后端基本排除 Copilot Studio 的语音和 app。
 
 ### Claim: 谁来长期维护就选谁的平台——业务团队维护选 Copilot Studio，平台团队维护选 Foundry
-
+- **ID**：microsoft-ai-pillars-selection-c02
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -99,7 +99,7 @@ related_methods: []
 > 以员工知识问答助手为例，两边都走得通：选 Copilot Studio 得到业务团队自己能改、Connector 与 DLP 现成、内部用户可能豁免 Credits，付出黑盒运行时和与 Git 流程分离的 ALM；选 Foundry 得到按 token 计费、Git / IaC / 评测 / tracing、私网，付出需要开发者、发布要管理员审批、企业连接要自己接。维护者决定了哪套 ALM 和技能栈能长期跑下去。
 
 ### Claim: 接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路
-
+- **ID**：microsoft-ai-pillars-selection-c03
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[copilot-studio-harness-selection]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -110,7 +110,7 @@ related_methods: []
 > 浏览器里的 managed app 同步调不到任何 harness 的 agent；Copilot Studio 的语音只在 Standard harness 上，harness 建后不能互转；Copilot Studio 挂 Foundry agent 要求主 agent 是 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry agent 开启 Activity 协议；Voice Live 的 agent 绑定只认 Prompt Agent 且必须 Entra 认证；数字人渲染只能来自 Azure Speech avatar；关闭公网的 Foundry project 不能从 portal 发布到 M365；managed app 只服务内部 Entra 用户。另有一票否决项：gpt-realtime 在 Global Standard 下可能在资源地域之外处理数据，严格驻留的客户要先过合规。
 
 ### Claim: 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted
-
+- **ID**：microsoft-ai-pillars-selection-c04
 - **来源**：[[foundry-agent-type-selection]]、[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-11-08
 - **最近更新**：2026-11-08
@@ -121,7 +121,7 @@ related_methods: []
 > 不需要自定义 planner、官方工具够用、治理是刚需 → Copilot Studio 的 harness 或 Foundry Prompt Agent；要 skills、托管执行、文件、子 agent 但不想自己持有 harness → Prompt Agent + Microsoft Copilot harness（公开预览）；出现长期记忆、显式状态机、复杂多 agent、审批节点、跨模型路由、自定义 planner 任一信号 → Hosted Agent。Copilot Studio 内部的重活（自主拆解、沙箱执行、读写 Office 文件）放 Microsoft Copilot harness（原 GitHub Copilot harness）。
 
 ### Claim: 最常见的是三种组合——员工 + 客户双侧、重活下沉到 Foundry、同一个 agent 两个入口
-
+- **ID**：microsoft-ai-pillars-selection-c05
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
@@ -132,7 +132,7 @@ related_methods: []
 > 员工 + 客户双侧：员工助手用 Copilot Studio，客户侧语音用 Voice Live + Foundry Prompt Agent，两边的 agent 都在 Agent 365 里登记。重活下沉：Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）做编排，把需要自定义运行时的那一步交给 Foundry agent（connected agent），结果写回 Dataverse。同一个 agent 两个入口：一个 Foundry Prompt Agent 既发布到 Teams 给员工打字用，又被 Voice Live 绑定给网页语音用，prompt 和工具只维护一份。
 
 ### Claim: GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么
-
+- **ID**：microsoft-ai-pillars-selection-c06
 - **来源**：[[github-copilot]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]
 - **首次出现**：2026-11-03
 - **最近更新**：2026-11-08
@@ -143,7 +143,7 @@ related_methods: []
 > 代码在 GitHub、身份与设备用 Entra / Intune 时，Copilot 基本是开发者侧的默认选项：agent 本来就在 PR 里，身份、设备、审计不用另起。它和另外两个支柱通过同一套 Copilot harness 相连——Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness 都是同一套，所以"用 GitHub Copilot 的 harness 做业务 agent"的现实路径是 Foundry 托管 harness，而不是让业务用户用 GitHub Copilot。
 
 ### Claim: 和客户第一次沟通先问三个问题——用户从哪里进来、谁来建和维护、已经有哪些许可和底座
-
+- **ID**：microsoft-ai-pillars-selection-c07
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-08
