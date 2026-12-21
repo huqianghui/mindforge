@@ -35,7 +35,7 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 - [[llm-as-a-judge-c01]] Evaluator 有三个正交维度——Judge（谁评）× Strategy（怎么评）× Criteria（评什么），不应压成一棵树（0.7 · active）
 - [[llm-as-a-judge-c02]] Judge 四种实现各有定位——Human 是校准锚点、Rule/Metric 零噪声优先、Reward Model 与 LLM Judge 边界正在收敛（0.7 · active）
 - [[llm-as-a-judge-c03]] 产品层与研究层是两套话语——Rubric Evaluator = LLM Judge + Rubric + Prompt Template + Scoring Logic（0.8 · active）
-- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"（0.7 · active）
+- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"，降噪可以按病灶选药（0.7 · active）
 - [[llm-as-a-judge-c05]] 评估策略与下游 Optimizer 有天然配对——选评估策略时就已经在选优化路线（0.7 · active）
 - [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.75 · active）
 - [[llm-as-a-judge-c07]] 左栏开放式生成没有 ground truth 只能靠 LLM judge——它是 RLHF 的推理时版本；右栏任务优先接程序化验证器，judge 退为兜底；typed 决策模型是同一判断层的另一种实现（0.7 · active）
@@ -43,14 +43,13 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[reward-design-three-inputs-c05]] Judge Reliability 偏差清单是 σ_noise 的具体来源——降噪决策从经验对症升级为按病灶选药（0.7 · active）
 - [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.7 · active）
 
 **说明本页关联的 Claim**
 
 - [[end-of-turn-detection]] `contrasts` 本页：[[llm-as-a-judge-c06]]
 - 本页 `contrasts` [[end-of-turn-detection]]：[[llm-as-a-judge-c06]]
-- 本页 `grounds` [[reward-design-three-inputs]]：[[llm-as-a-judge-c04]]、[[reward-design-three-inputs-c05]]
+- 本页 `grounds` [[reward-design-three-inputs]]：[[llm-as-a-judge-c04]]
 - [[rubric]] `constrains` 本页：[[rubric-c03]]
 <!-- CLAIMS:END -->
 
@@ -60,6 +59,7 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 - 2026-09-28：注入 FinOps 系列 02 + Jev 文 Claim——judge 在两变量坐标里的定位（左栏唯一评估手段、右栏兜底）与 typed 决策模型的对照；Reliability 议题新增"自报置信度无训练目标约束"一条具体来源。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 5
 - 2026-12-18：注入视频复测域实证一条（Media Generation 系列 05、06：机器偏好 ≠ 可用）。
+- 2026-12-21：重复 Claim reward-design-three-inputs-c05 并入 [[llm-as-a-judge-c04]] 后删除
 
 ## 关联概念
 

@@ -95,14 +95,10 @@ related_methods: []
 - [[six-layer-thinking-loop-c04]] L3 的专项练习是"对方认可的反方"（ideological Turing test）——写三条隐含假设，用对方口吻第一人称写五到八句最有力的说法，按 1~5 分自评，5 分是对方读了会说"这就是我想说的"（0.6 · active）
 - [[six-layer-thinking-loop-c05]] 实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个"谁"，L3 把"所以应该"写成三句话，写出中间那条原则（0.6 · active）
 
-**也关于本页的 Claim**（主页面在别处）
-
-- [[negative-feedback-c06]] 个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点（0.5 · active）
-
 **说明本页关联的 Claim**
 
 - [[is-ought-problem]] `grounds` 本页：[[six-layer-thinking-loop-c05]]
-- 本页 `implements` [[negative-feedback]]：[[negative-feedback-c06]]、[[six-layer-thinking-loop-c01]]
+- 本页 `implements` [[negative-feedback]]：[[six-layer-thinking-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录
@@ -122,6 +118,10 @@ related_methods: []
 - **偏差与调整**：上一次实践最弱的 L3 这次补上了——自己写出了反方和置信度；结论从"办法是答案"降为"办法有用但只占一份功劳"
 - **经验教训**：对自己的成功经验同样要走 L3，否则会把一次巧合当成方法；L6 落成下一次的具体动作（先想应然有几种可能、对方潜台词，再按对方一贯习惯放低标准）
 - **置信度影响**：不调整——L3"写出反方、给出置信度"再次有效，但这次列的是对自己结论的其他解释，不是"对方认可的反方"那套练法本身，不据此抬 L3 专项那条 Claim
+
+## 冲突与演进
+
+- 2026-12-21：重复 Claim negative-feedback-c06 并入 [[six-layer-thinking-loop-c01]] 后删除
 
 ## 关联概念
 

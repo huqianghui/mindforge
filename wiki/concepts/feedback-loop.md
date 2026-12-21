@@ -34,16 +34,15 @@ related:
 - [[feedback-loop-c01]] 反馈闭环是区分线性工具链和控制系统的关键（0.9 · active）
 - [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.8 · active）
 - [[feedback-loop-c03]] 知识管理也需要反馈闭环——日记到 wiki 的循环（0.8 · active）
-- [[feedback-loop-c04]] 云资源治理域实例——事件路径负责"及时"、定时扫描负责"全"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[negative-feedback-c06]] 个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点（0.5 · active）
 - [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（0.75 · active）
+- [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（0.5 · active）
 
 **说明本页关联的 Claim**
 
-- 本页 `uses` [[negative-feedback]]：[[feedback-loop-c04]]
+- 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 - [[meta-harness]] `implements` 本页：[[feedback-loop-c02]]
 - [[reconciliation-loop]] `part-of` 本页：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
@@ -54,6 +53,7 @@ related:
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2、待定 1
 - 2026-11-14：运维域调和实例升格为 [[reconciliation-loop]] 独立页，本页保留原 Claim 并指向。
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（Meta-Harness 四步闭环与 50.0 / 34.6，arXiv 2603.28052 Table 3）
+- 2026-12-21：重复 Claim feedback-loop-c04 并入 [[reconciliation-loop-c01]] 后删除
 
 ## 关联概念
 

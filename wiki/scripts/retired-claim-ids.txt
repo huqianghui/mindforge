@@ -1,0 +1,7 @@
+# 合并去重时删除的 Claim ID：永不复用。格式：ID<TAB>并入的 Claim<TAB>日期
+agent-sandbox-c14	relationship-based-access-control-c01	2026-12-21
+agent-sandbox-c03	kata-containers-c04	2026-12-21
+aks-vs-aca-sandbox-c02	agent-sandbox-c02	2026-12-21
+feedback-loop-c04	reconciliation-loop-c01	2026-12-21
+reward-design-three-inputs-c05	llm-as-a-judge-c04	2026-12-21
+negative-feedback-c06	six-layer-thinking-loop-c01	2026-12-21

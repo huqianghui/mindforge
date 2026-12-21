@@ -4,9 +4,9 @@
     "nodes": 209,
     "links": 934,
     "orphan_links_removed": 0,
-    "claims": 1361,
-    "claims_multi_about": 353,
-    "claim_links": 36,
+    "claims": 1355,
+    "claims_multi_about": 349,
+    "claim_links": 30,
     "links_with_evidence": 245,
     "categories": 16
   },
@@ -2858,8 +2858,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 25,
-      "avg_confidence": 0.76,
+      "claims_count": 23,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "id": "agent-sandbox-c01",
@@ -2890,35 +2890,24 @@
           "statement": "Kata 是\"容器的接口、VM 的边界\"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管",
           "about": [
             "agent-sandbox",
-            "kata-containers"
+            "kata-containers",
+            "aks-vs-aca-sandbox"
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
+          "last_updated": "2026-12-21",
           "confidence": 0.8,
           "status": "active",
-          "evidence": "对 Kubernetes 来说 Kata 实现与 runc 相同的 OCI / CRI 接口，镜像与 kubectl 用法不变；物理上每个 pod 是一个带 guest kernel 的轻量 VM，pod 内多个容器只有容器级隔离——所以 agent 可信、生成代码不可信时，执行器要放进单独的沙箱 pod。Kata 底下可接 QEMU / Cloud Hypervisor / Firecracker，与 Firecracker 不是并列技术。经 Kata 由 Kubernetes 管：一 pod 一 VM，生命周期跟 pod 走；沙箱系统直接管 VMM（OpenSandbox Firecracker 运行时、Agent Substrate microVM worker、E2B）：能做毫秒级快照恢复、整 VM 内存连文件系统快照后跨机恢复，代价是多一套 VM 管理组件、依赖嵌套虚拟化。gVisor 用户态内核拦截系统调用，隔离强度介于容器与 VM 之间。VM 只挡内核逃逸，挡不住 agent 拿合法 token 做不该做的操作。",
+          "evidence": "对 Kubernetes 来说 Kata 实现与 runc 相同的 OCI / CRI 接口，镜像与 kubectl 用法不变；物理上每个 pod 是一个带 guest kernel 的轻量 VM，pod 内多个容器只有容器级隔离——所以 agent 可信、生成代码不可信时，执行器要放进单独的沙箱 pod。Kata 底下可接 QEMU / Cloud Hypervisor / Firecracker，与 Firecracker 不是并列技术。经 Kata 由 Kubernetes 管：一 pod 一 VM，生命周期跟 pod 走；沙箱系统直接管 VMM（OpenSandbox Firecracker 运行时、Agent Substrate microVM worker、E2B）：能做毫秒级快照恢复、整 VM 内存连文件系统快照后跨机恢复，代价是多一套 VM 管理组件、依赖嵌套虚拟化。gVisor 用户态内核拦截系统调用，隔离强度介于容器与 VM 之间。VM 只挡内核逃逸，挡不住 agent 拿合法 token 做不该做的操作。 合并自 aks-vs-aca-sandbox-c02（2026-12-21）：放到 Azure 选型上，Kata 交给 Kubernetes、生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作。agent 会话长、大部分时间在等，需要的正是挂起恢复与克隆；AKS 要做到同样的事，要么等 Kata v2 快照恢复成熟，要么换 OpenSandbox 的 Firecracker 运行时这类自己管 VMM 的方案。",
           "evidence_type": "",
-          "review": "",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "agent-sandbox-c03",
-          "statement": "Kata 改变了容量与调试的算法——内存按 limit 固定（默认 512Mi）、CPU 向上取整、port-forward 不通",
-          "about": [
-            "agent-sandbox",
-            "kata-containers"
+          "review": "2026-12-21 合并——并入重复 Claim aks-vs-aca-sandbox-c02（已删除），保留本条",
+          "about_relations": [
+            {
+              "source": "aks-vs-aca-sandbox",
+              "relation_type": "uses",
+              "target": "kata-containers"
+            }
           ],
-          "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
-          "first_seen": "2026-11-02",
-          "last_updated": "2026-11-29",
-          "confidence": 0.8,
-          "status": "active",
-          "evidence": "VM 内存取自 pod 的 memory limit，不设就是 512Mi，跑 Chromium / pandas 易 OOM；写大了就一直被 VM 占着，不像 runc 按实际用量挤占。CPU limit 决定 vCPU 数，`500m` 实际占 1 个 vCPU，估节点能放多少沙箱要按 VM 粒度算。kubelet 的 port-forward 进宿主网络命名空间拨 127.0.0.1，服务在 guest VM 里，连接被拒——调试改 `kubectl exec`，正式访问走 router 或 Service。另：不支持 host network，Defender for Containers 不评估 Kata pod。验证隔离生效：沙箱里 `uname -r` 与节点 kernelVersion 不同。官方文档支撑。AKS 上逐层对账（01 补充实测）：调度扣的是 limit + RuntimeClass overhead——2Gi limit 的 Pod 在节点上记 2648Mi（2048 + 600），不写 resources 的 Pod 只记 600Mi 却照样起一台 512Mi 的 VM；宿主 cgroup `memory.max` 正好是 limit + overhead，`cpu.max` 仍按 500m 限半核，所以 VM 里 1 个 vCPU 只能用一半；**不写 resources 时宿主 cgroup 没有上限**，VMM 与 virtiofsd 的宿主侧开销不受约束。文档写的约 88Mi 宿主开销与实测 RuntimeClass 的 600Mi overhead 对不上，估容量以 `kubectl get runtimeclass` 为准：一台 D8s_v5（32 GiB）按每沙箱 2Gi 约放十个。小镜像已缓存时 Kata 与 runc 从创建到 Ready 都在 2~4 秒，冷启动差距来自大镜像与 harness 启动。",
-          "evidence_type": "实测经验",
-          "review": "",
-          "about_relations": [],
           "relations": []
         },
         {
@@ -3107,30 +3096,6 @@
           "evidence_type": "",
           "review": "",
           "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "agent-sandbox-c14",
-          "statement": "有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请",
-          "about": [
-            "agent-sandbox",
-            "relationship-based-access-control"
-          ],
-          "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
-          "first_seen": "2026-11-09",
-          "last_updated": "2026-11-29",
-          "confidence": 0.75,
-          "status": "active",
-          "evidence": "三份声明由不同的人写，各自投影成 OpenFGA 里一条关系，没有人直接写\"有权限\"。资源动作对象是\"资源 UID + 确切动作\"，动作是不透明字符串（`git.read` 不蕴含 `git.write`、无通配符）；主体与对象用 Kubernetes UID 而非名字，删了重建同名对象不继承授权。意外结果：应用申请了一个未批准的动作时，运行中的会话照常、只拒那一个动作，但**新会话整个建不了**，接口只返回笼统 503，要看应用状态才知道缺批准（\"整份申请一起算\"是从现象推断）；owner 补批准后运行中会话 5 秒内可用。所以加新权限先让 owner 批准，再在应用里加申请。`permission-intersection` 暂不单独建页（HOLD）。 已归口 [[relationship-based-access-control]]，模型、缓存与撤销、条件、版本的实测见该页。",
-          "evidence_type": "",
-          "review": "",
-          "about_relations": [
-            {
-              "source": "relationship-based-access-control",
-              "relation_type": "constrains",
-              "target": "agent-sandbox"
-            }
-          ],
           "relations": []
         },
         {
@@ -3363,7 +3328,9 @@
       ],
       "related_claims": [
         "actor-snapshot-scheduling-c01",
-        "aks-vs-aca-sandbox-c01"
+        "aks-vs-aca-sandbox-c01",
+        "kata-containers-c04",
+        "relationship-based-access-control-c01"
       ]
     },
     {
@@ -11953,8 +11920,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 4,
-      "avg_confidence": 0.81,
+      "claims_count": 3,
+      "avg_confidence": 0.83,
       "claims": [
         {
           "id": "feedback-loop-c01",
@@ -12014,36 +11981,11 @@
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
-        },
-        {
-          "id": "feedback-loop-c04",
-          "statement": "云资源治理域实例——事件路径负责\"及时\"、定时扫描负责\"全\"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人",
-          "about": [
-            "feedback-loop",
-            "negative-feedback",
-            "reconciliation-loop"
-          ],
-          "source": "Azure资源标签守护：事件订阅与定时扫描的自动修复",
-          "first_seen": "2026-10-26",
-          "last_updated": "2026-10-29",
-          "confidence": 0.75,
-          "status": "active",
-          "evidence": "Event Grid 事件让检查在资源变更后及时发生，定时扫描看到某一时刻的全量当前状态；两路都\"读真实状态 → 比对规则 → 修偏差\"，是 [[negative-feedback]] 在运维域的形态（期望状态调和）。修复要幂等：Merge 只提交需修正的键、已合规直接返回、写后再读、资源已删就结束不重建。执行边界：被策略禁用的 Key 认证只检测并交接、不自动改回；告警只把自动化解决不了的问题交给人——一次 6 秒超时 9 秒后自愈仍发了 Sev1 Fired + Resolved 两封邮件，改为状态型告警、持续未恢复才通知、恢复不发信。未知资源类型先报错而非静默跳过。2026-11-14 `reconciliation-loop` 出现第二、第三个独立实现（沙箱 / 快照对账器、Agent CRD controller）后升格建页，细节归口 [[reconciliation-loop]]。",
-          "evidence_type": "",
-          "review": "",
-          "about_relations": [
-            {
-              "source": "feedback-loop",
-              "relation_type": "uses",
-              "target": "negative-feedback"
-            }
-          ],
-          "relations": []
         }
       ],
       "related_claims": [
-        "negative-feedback-c06",
-        "reconciliation-loop-c01"
+        "reconciliation-loop-c01",
+        "six-layer-thinking-loop-c01"
       ]
     },
     {
@@ -15717,27 +15659,21 @@
         },
         {
           "id": "kata-containers-c04",
-          "statement": "Kata 的资源账按 VM 规格先占住——内存 limit 定死 VM 大小，小数 CPU 向上取整，不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限",
+          "statement": "Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通",
           "about": [
-            "kata-containers"
+            "kata-containers",
+            "agent-sandbox"
           ],
           "source": "Agent基础设施系列09：AKS-Pod-Sandboxing",
           "first_seen": "2026-11-27",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-21",
           "confidence": 0.8,
           "status": "active",
-          "evidence": "limit 写 2.5 核，VM 分到 3 个 vCPU、cgroup 仍按 2.5 限；节点预留 = RuntimeClass CPU overhead + requests.cpu。文档自身有一处不一致：RuntimeClass 表说 v1 是\"600Mi 固定\"，参考用量表里 overhead 却从 16Mi 涨到 1Gi；实测是 600Mi 固定，2Gi 的 Pod 在节点上扣 2648Mi，以 `kubectl get runtimeclass` 看到的为准。",
+          "evidence": "limit 写 2.5 核，VM 分到 3 个 vCPU、cgroup 仍按 2.5 限；节点预留 = RuntimeClass CPU overhead + requests.cpu。文档自身有一处不一致：RuntimeClass 表说 v1 是\"600Mi 固定\"，参考用量表里 overhead 却从 16Mi 涨到 1Gi；实测是 600Mi 固定，2Gi 的 Pod 在节点上扣 2648Mi，以 `kubectl get runtimeclass` 看到的为准。 合并自 agent-sandbox-c03（2026-12-21）：VM 内存取自 pod 的 memory limit，跑 Chromium / pandas 易 OOM；写大了就一直被 VM 占着，不像 runc 按实际用量挤占；估节点能放多少沙箱要按 VM 粒度算。kubelet 的 port-forward 进宿主网络命名空间拨 127.0.0.1，服务在 guest VM 里，连接被拒——调试改 `kubectl exec`，正式访问走 router 或 Service。另：不支持 host network，Defender for Containers 不评估 Kata pod。验证隔离生效：沙箱里 `uname -r` 与节点 kernelVersion 不同。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 合并——并入重复 Claim agent-sandbox-c03（已删除），保留本条",
           "about_relations": [],
-          "relations": [
-            {
-              "type": "supports",
-              "label": "支持",
-              "target": "agent-sandbox-c03",
-              "description": "近重复：Kata 资源账按 VM 规格先占住，本条更新更全（含 v1/v2 区分）"
-            }
-          ]
+          "relations": []
         },
         {
           "id": "kata-containers-c05",
@@ -15772,13 +15708,11 @@
       "related_claims": [
         "agent-sandbox-c01",
         "agent-sandbox-c02",
-        "agent-sandbox-c03",
         "agent-sandbox-c09",
         "agent-sandbox-c12",
         "agent-sandbox-c13",
         "agent-sandbox-c20",
-        "agent-sandbox-c22",
-        "aks-vs-aca-sandbox-c02"
+        "agent-sandbox-c22"
       ]
     },
     {
@@ -15852,19 +15786,19 @@
         },
         {
           "id": "llm-as-a-judge-c04",
-          "statement": "Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从\"怎么打分\"转向\"分能不能信\"",
+          "statement": "Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从\"怎么打分\"转向\"分能不能信\"，降噪可以按病灶选药",
           "about": [
             "llm-as-a-judge",
             "reward-design-three-inputs"
           ],
           "source": "Evaluator概念全景",
           "first_seen": "2026-08-03",
-          "last_updated": "2026-08-03",
+          "last_updated": "2026-12-21",
           "confidence": 0.7,
           "status": "active",
-          "evidence": "Consistency（同答案打十次漂移）、Position Bias、Verbosity Bias、Self-Preference（GPT 偏爱 GPT）、Style Bias、Prompt Sensitivity、Calibration 错位、Agreement with Humans——这张清单把 [[reward-design-three-inputs]] 里抽象的\"judge 噪声 σ_noise\"拆成可对症的病灶。评估噪声顺训练管道放大：APO 摆动第一大原因是评估噪声而非算法（见 [[automatic-prompt-optimization]]），\"把 judge 做稳\"（多次采样取均值、拆分维度、rubric 锚点）是评估和优化共同的地基。",
+          "evidence": "Consistency（同答案打十次漂移）、Position Bias、Verbosity Bias、Self-Preference（GPT 偏爱 GPT）、Style Bias、Prompt Sensitivity、Calibration 错位、Agreement with Humans——这张清单把 [[reward-design-three-inputs]] 里抽象的\"judge 噪声 σ_noise\"拆成可对症的病灶。评估噪声顺训练管道放大：APO 摆动第一大原因是评估噪声而非算法（见 [[automatic-prompt-optimization]]），\"把 judge 做稳\"（多次采样取均值、拆分维度、rubric 锚点）是评估和优化共同的地基。 合并自 reward-design-three-inputs-c05（2026-12-21）：降噪杠杆与病灶对应——多次采样取中位数治 Consistency；拆分字段 + rubric 锚点治 Prompt Sensitivity 与 Calibration；盲选 ≥85% 一致率直接测 Agreement。校准跑测 σ_noise 时可按此清单分项归因，而不是只拿到一个总量。",
           "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Judge reliability 偏差",
+          "review": "2026-12-21 合并——并入重复 Claim reward-design-three-inputs-c05（已删除），保留本条",
           "about_relations": [
             {
               "source": "llm-as-a-judge",
@@ -15956,7 +15890,6 @@
         }
       ],
       "related_claims": [
-        "reward-design-three-inputs-c05",
         "rubric-c03"
       ]
     },
@@ -17635,8 +17568,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 6,
-      "avg_confidence": 0.72,
+      "claims_count": 5,
+      "avg_confidence": 0.76,
       "claims": [
         {
           "id": "negative-feedback-c01",
@@ -17722,42 +17655,10 @@
           "review": "",
           "about_relations": [],
           "relations": []
-        },
-        {
-          "id": "negative-feedback-c06",
-          "statement": "个人思考也可以搭成负反馈闭环——六层循环的 L6 回到 L1，判断和现实之间的偏差拿回来修正下一轮判断；实践是下一轮觉察的起点，不是思考的终点",
-          "about": [
-            "negative-feedback",
-            "six-layer-thinking-loop",
-            "feedback-loop"
-          ],
-          "source": "如何训练自己的思考",
-          "first_seen": "2026-11-29",
-          "last_updated": "2026-12-02",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "文章把科学方法是闭环的论述（[[控制论与科学方法论]]）用到个人判断上：L6 复盘时区分判断错、执行错还是运气，再带着更新过的认知重新观察。只分析、只阅读而不行动，就没有现实反馈，思考成了无限循环——相当于没有误差信号的开环。见 [[six-layer-thinking-loop]]、[[critical-thinking]]。",
-          "evidence_type": "理论",
-          "review": "",
-          "about_relations": [
-            {
-              "source": "six-layer-thinking-loop",
-              "relation_type": "implements",
-              "target": "negative-feedback"
-            }
-          ],
-          "relations": [
-            {
-              "type": "supports",
-              "label": "支持",
-              "target": "six-layer-thinking-loop-c01",
-              "description": "同一判断两页各记：L6 回到 L1 就是负反馈闭环"
-            }
-          ]
         }
       ],
       "related_claims": [
-        "feedback-loop-c04",
+        "reconciliation-loop-c01",
         "six-layer-thinking-loop-c01"
       ]
     },
@@ -21010,31 +20911,30 @@
           "statement": "事件路径负责\"及时\"、定时扫描负责\"全\"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人",
           "about": [
             "reconciliation-loop",
-            "feedback-loop"
+            "feedback-loop",
+            "negative-feedback"
           ],
           "source": "Azure资源标签守护：事件订阅与定时扫描的自动修复",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-11-14",
+          "last_updated": "2026-12-21",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "Event Grid 事件让检查在资源变更后及时发生，定时扫描看到某一时刻的全量状态；两路都\"读真实状态 → 比对规则 → 修偏差\"。修复幂等：只提交需修正的键、已合规直接返回、写后再读、资源已删就结束不重建。被策略禁用的 Key 认证只检测并交接、不自动改回；告警改为状态型、持续未恢复才通知、恢复不发信。未知资源类型先报错而非静默跳过。原为 [[feedback-loop]] 的运维域实例 Claim，建页后归口本页。",
+          "evidence": "Event Grid 事件让检查在资源变更后及时发生，定时扫描看到某一时刻的全量状态；两路都\"读真实状态 → 比对规则 → 修偏差\"。修复幂等：只提交需修正的键、已合规直接返回、写后再读、资源已删就结束不重建。被策略禁用的 Key 认证只检测并交接、不自动改回；告警改为状态型、持续未恢复才通知、恢复不发信。未知资源类型先报错而非静默跳过。原为 [[feedback-loop]] 的运维域实例 Claim，建页后归口本页。 合并自 feedback-loop-c04（2026-12-21）：这是负反馈在运维域的形态（期望状态调和）。告警只把自动化解决不了的问题交给人——一次 6 秒超时、9 秒后自愈，仍发了 Sev1 Fired + Resolved 两封邮件，所以改为状态型告警、持续未恢复才通知、恢复不发信。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 合并——并入重复 Claim feedback-loop-c04（已删除），保留本条",
           "about_relations": [
             {
               "source": "reconciliation-loop",
               "relation_type": "part-of",
               "target": "feedback-loop"
+            },
+            {
+              "source": "feedback-loop",
+              "relation_type": "uses",
+              "target": "negative-feedback"
             }
           ],
-          "relations": [
-            {
-              "type": "supports",
-              "label": "支持",
-              "target": "feedback-loop-c04",
-              "description": "同一运维域实例，建页后归口 reconciliation-loop"
-            }
-          ]
+          "relations": []
         },
         {
           "id": "reconciliation-loop-c02",
@@ -21139,9 +21039,7 @@
           "relations": []
         }
       ],
-      "related_claims": [
-        "feedback-loop-c04"
-      ]
+      "related_claims": []
     },
     {
       "id": "recursive-self-improvement",
@@ -21890,25 +21788,25 @@
           "id": "relationship-based-access-control-c01",
           "statement": "有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写\"有权限\"",
           "about": [
-            "relationship-based-access-control"
+            "relationship-based-access-control",
+            "agent-sandbox"
           ],
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-21",
           "confidence": 0.85,
           "status": "active",
-          "evidence": "模型：`resource_action` 上定义 requested: [app]、granted: [app]、published: [app:*]、perform: requested and granted and published。对象是\"资源 UID + 确切动作\"，动作是不透明字符串（git.read 不蕴含 git.write，无通配动作）。本机实测：只有申请 false、申请 + 批准 false、三条都在 true；另一应用只有批准无申请 false。主体和对象用 UID 不用名字——删了重建同名对象，旧元组还在会悄悄继承授权。对象 ID 不能含 `#`（它是\"对象#关系\"分隔符），否则 400。操作顺序：先批准再申请，否则新会话整体建不了（第 04 篇实测）。",
+          "evidence": "模型：`resource_action` 上定义 requested: [app]、granted: [app]、published: [app:*]、perform: requested and granted and published。对象是\"资源 UID + 确切动作\"，动作是不透明字符串（git.read 不蕴含 git.write，无通配动作）。本机实测：只有申请 false、申请 + 批准 false、三条都在 true；另一应用只有批准无申请 false。主体和对象用 UID 不用名字——删了重建同名对象，旧元组还在会悄悄继承授权。对象 ID 不能含 `#`（它是\"对象#关系\"分隔符），否则 400。操作顺序：先批准再申请，否则新会话整体建不了（第 04 篇实测）。 合并自 agent-sandbox-c14（2026-12-21）：应用申请了一个未批准的动作时，运行中的会话照常、只拒那一个动作，但新会话整个建不了，接口只返回笼统 503，要看应用状态才知道缺批准（\"整份申请一起算\"是从现象推断）；owner 补批准后运行中会话 5 秒内可用。所以加新权限先让 owner 批准，再在应用里加申请。",
           "evidence_type": "",
-          "review": "",
-          "about_relations": [],
-          "relations": [
+          "review": "2026-12-21 合并——并入重复 Claim agent-sandbox-c14（已删除），保留本条",
+          "about_relations": [
             {
-              "type": "supports",
-              "label": "支持",
-              "target": "agent-sandbox-c14",
-              "description": "近重复：同一结论\"有效权限是三份声明的交集\"，RBAC 页为归口"
+              "source": "relationship-based-access-control",
+              "relation_type": "constrains",
+              "target": "agent-sandbox"
             }
-          ]
+          ],
+          "relations": []
         },
         {
           "id": "relationship-based-access-control-c02",
@@ -21997,8 +21895,7 @@
         }
       ],
       "related_claims": [
-        "agent-protocol-stack-c03",
-        "agent-sandbox-c14"
+        "agent-protocol-stack-c03"
       ]
     },
     {
@@ -28255,7 +28152,7 @@
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
-      "claims_count": 8,
+      "claims_count": 7,
       "avg_confidence": 0.76,
       "claims": [
         {
@@ -28325,37 +28222,6 @@
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 reward/judge（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
           "relations": []
-        },
-        {
-          "id": "reward-design-three-inputs-c05",
-          "statement": "Judge Reliability 偏差清单是 σ_noise 的具体来源——降噪决策从经验对症升级为按病灶选药",
-          "about": [
-            "reward-design-three-inputs",
-            "llm-as-a-judge"
-          ],
-          "source": "从Evaluator到Reward-Function",
-          "first_seen": "2026-08-03",
-          "last_updated": "2026-08-03",
-          "confidence": 0.7,
-          "status": "active",
-          "evidence": "本方法中抽象的\"judge 噪声 σ_noise\"可拆成八类可测偏差（Consistency 漂移、Position、Verbosity、Self-Preference、Style、Prompt Sensitivity、Calibration 错位、Agreement with Humans，见 [[llm-as-a-judge]]）。降噪杠杆与病灶对应：多次采样取中位数治 Consistency；拆分字段 + rubric 锚点治 Prompt Sensitivity 与 Calibration；盲选 ≥85% 一致率直接测 Agreement。Step 1 校准跑测 σ_noise 时可按此清单分项归因，而非只拿到一个总量。",
-          "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 reward/judge（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [
-            {
-              "source": "llm-as-a-judge",
-              "relation_type": "grounds",
-              "target": "reward-design-three-inputs"
-            }
-          ],
-          "relations": [
-            {
-              "type": "supports",
-              "label": "支持",
-              "target": "llm-as-a-judge-c04",
-              "description": "同一判断两页各记：Judge Reliability 偏差清单是 σ_noise 的具体来源"
-            }
-          ]
         },
         {
           "id": "reward-design-three-inputs-c06",
@@ -28524,16 +28390,17 @@
           "statement": "六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断",
           "about": [
             "six-layer-thinking-loop",
-            "negative-feedback"
+            "negative-feedback",
+            "feedback-loop"
           ],
           "source": "如何训练自己的思考",
           "first_seen": "2026-11-29",
-          "last_updated": "2026-12-02",
+          "last_updated": "2026-12-21",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "文章原话：\"这六层是为了练习方便整合出来的，不是心理学里公认的量表。\"闭环的说法与作者在《控制论与科学方法论》里的论述一致——科学方法本身就是这样一个闭环（见 [[negative-feedback]]）。引用本方法时应保留这一限定，不要把六层说成某个理论的标准分层。",
+          "evidence": "文章原话：\"这六层是为了练习方便整合出来的，不是心理学里公认的量表。\"闭环的说法与作者在《控制论与科学方法论》里的论述一致——科学方法本身就是这样一个闭环（见 [[negative-feedback]]）。引用本方法时应保留这一限定，不要把六层说成某个理论的标准分层。 合并自 negative-feedback-c06（2026-12-21）：L6 复盘时区分判断错、执行错还是运气，再带着更新过的认知重新观察；实践是下一轮觉察的起点，不是思考的终点。只分析、只阅读而不行动，就没有现实反馈，思考成了无限循环——相当于没有误差信号的开环。",
           "evidence_type": "理论",
-          "review": "",
+          "review": "2026-12-21 合并——并入重复 Claim negative-feedback-c06（已删除），保留本条",
           "about_relations": [
             {
               "source": "six-layer-thinking-loop",
@@ -28619,9 +28486,7 @@
           "relations": []
         }
       ],
-      "related_claims": [
-        "negative-feedback-c06"
-      ]
+      "related_claims": []
     },
     {
       "id": "three-layer-token-optimization",
@@ -29100,8 +28965,8 @@
       "category": "",
       "method_type": null,
       "decision_status": "active",
-      "claims_count": 2,
-      "avg_confidence": 0.65,
+      "claims_count": 1,
+      "avg_confidence": 0.6,
       "claims": [
         {
           "id": "aks-vs-aca-sandbox-c01",
@@ -29126,40 +28991,11 @@
             }
           ],
           "relations": []
-        },
-        {
-          "id": "aks-vs-aca-sandbox-c02",
-          "statement": "Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作",
-          "about": [
-            "aks-vs-aca-sandbox",
-            "kata-containers"
-          ],
-          "source": "Agent基础设施系列11：AKS与ACA的沙箱选型",
-          "first_seen": "2026-11-27",
-          "last_updated": "2026-11-29",
-          "confidence": 0.7,
-          "status": "active",
-          "evidence": "agent 会话长、大部分时间在等，需要的正是挂起恢复与克隆；AKS 要做到同样的事，要么等 Kata v2 快照恢复成熟，要么换 OpenSandbox 的 Firecracker 运行时这类自己管 VMM 的方案。",
-          "evidence_type": "",
-          "review": "",
-          "about_relations": [
-            {
-              "source": "aks-vs-aca-sandbox",
-              "relation_type": "uses",
-              "target": "kata-containers"
-            }
-          ],
-          "relations": [
-            {
-              "type": "supports",
-              "label": "支持",
-              "target": "agent-sandbox-c02",
-              "description": "近重复：Kata 与 microVM 的差别在谁来管 VM，而不是隔离技术不同"
-            }
-          ]
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "agent-sandbox-c02"
+      ]
     },
     {
       "id": "architecture-constraint-over-agent-learning",
@@ -33229,7 +33065,7 @@
       "relation_type": "uses",
       "description": "标签守护的两路调和都以\"读当前状态 → 比对 → 修偏差\"的负反馈为单元",
       "evidence": [
-        "feedback-loop-c04"
+        "reconciliation-loop-c01"
       ]
     },
     {
@@ -33969,8 +33805,7 @@
       "relation_type": "grounds",
       "description": "Reliability 偏差清单为该方法的 σ_noise 测量与降噪决策（拆分 judge、多次取中位数、≥85% 盲选一致率）提供依据",
       "evidence": [
-        "llm-as-a-judge-c04",
-        "reward-design-three-inputs-c05"
+        "llm-as-a-judge-c04"
       ]
     },
     {
@@ -35168,7 +35003,7 @@
       "relation_type": "constrains",
       "description": "沙箱能对外做什么，以三方交集为准",
       "evidence": [
-        "agent-sandbox-c14"
+        "relationship-based-access-control-c01"
       ]
     },
     {
@@ -36616,7 +36451,6 @@
       "relation_type": "implements",
       "description": "L6 回到 L1，是负反馈闭环在个人判断上的实例",
       "evidence": [
-        "negative-feedback-c06",
         "six-layer-thinking-loop-c01"
       ]
     },
@@ -36764,7 +36598,7 @@
       "relation_type": "uses",
       "description": "选项 A 的隔离原语",
       "evidence": [
-        "aks-vs-aca-sandbox-c02"
+        "agent-sandbox-c02"
       ]
     },
     {
@@ -37243,13 +37077,6 @@
       "description": "三种 agent 式多跳方法在 MuSiQue 上分数接近，增量来自知识侧而不是更会分解（对方已据此收窄，原为冲突 #11）"
     },
     {
-      "source": "aks-vs-aca-sandbox-c02",
-      "target": "agent-sandbox-c02",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "近重复：Kata 与 microVM 的差别在谁来管 VM，而不是隔离技术不同"
-    },
-    {
       "source": "cascaded-vs-e2e-voice-c03",
       "target": "cascaded-vs-e2e-voice-c02",
       "relation_type": "supports",
@@ -37348,20 +37175,6 @@
       "description": "有底子的人才会去核对 AI，解释组合增益为何取决于人自己的底子"
     },
     {
-      "source": "kata-containers-c04",
-      "target": "agent-sandbox-c03",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "近重复：Kata 资源账按 VM 规格先占住，本条更新更全（含 v1/v2 区分）"
-    },
-    {
-      "source": "negative-feedback-c06",
-      "target": "six-layer-thinking-loop-c01",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "同一判断两页各记：L6 回到 L1 就是负反馈闭环"
-    },
-    {
       "source": "og-rag-c08",
       "target": "enterprise-ontology-c21",
       "relation_type": "supports",
@@ -37397,13 +37210,6 @@
       "description": "数字人可经 WebSocket 下发，对方第 ⑦ 条已据此补上这条路，不再把重建不带 avatar 的会话当唯一兜底（原为冲突 #1）"
     },
     {
-      "source": "reconciliation-loop-c01",
-      "target": "feedback-loop-c04",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "同一运维域实例，建页后归口 reconciliation-loop"
-    },
-    {
       "source": "recursive-self-improvement-c08",
       "target": "data-flywheel-c01",
       "relation_type": "supports",
@@ -37425,25 +37231,11 @@
       "description": "实跑日志显示按 reward > 0 阈值过滤，\"零阈值切比例、0 分样本进训练集\"的子结论不成立"
     },
     {
-      "source": "relationship-based-access-control-c01",
-      "target": "agent-sandbox-c14",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "近重复：同一结论\"有效权限是三份声明的交集\"，RBAC 页为归口"
-    },
-    {
       "source": "resident-vs-session-agent-runtime-c02",
       "target": "agent-runtime-c08",
       "relation_type": "qualifies",
       "label": "限定",
       "description": "执行者型会话默认拒绝加逐请求授权，\"都没有\"不适用于会话调度形态（对方已据此改主语，原为冲突 #9）"
-    },
-    {
-      "source": "reward-design-three-inputs-c05",
-      "target": "llm-as-a-judge-c04",
-      "relation_type": "supports",
-      "label": "支持",
-      "description": "同一判断两页各记：Judge Reliability 偏差清单是 σ_noise 的具体来源"
     },
     {
       "source": "sft-rejection-sampling-hands-on-c03",

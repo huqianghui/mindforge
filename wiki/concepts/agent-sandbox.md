@@ -42,7 +42,6 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[agent-sandbox-c01]] 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接（0.8 · active）
 - [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.8 · active）
-- [[agent-sandbox-c03]] Kata 改变了容量与调试的算法——内存按 limit 固定（默认 512Mi）、CPU 向上取整、port-forward 不通（0.8 · active）
 - [[agent-sandbox-c04]] 出站控制有两处静默失效——CNI 不支持时 NetworkPolicy 被忽略不报错；NetworkPolicy 只认 IP 与端口，放行 443 等于放行任意 HTTPS（0.75 · active）
 - [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（0.85 · active）
 - [[agent-sandbox-c06]] 池化环境的归还策略决定会不会串号——多租户只能 Delete；池化 pod 不能按请求定制（0.7 · active）
@@ -53,7 +52,6 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[agent-sandbox-c11]] 出站只有一条路时，配置错误的结果是"卡住"而不是"泄露"——代价是排查不直观；先在沙箱里 curl 网关，超时是路径问题，401 / 403 是授权问题（0.8 · active）
 - [[agent-sandbox-c12]] Kata 换的只是 containerd 下面的 shim，但 AKS 的 Kata 节点池是另一种节点镜像——不能在普通池上开启；RuntimeClass 名与 handler 名不同；混跑只能单向（0.8 · active）
 - [[agent-sandbox-c13]] 沙箱底线要逐条验证并配对照组——不加出站策略的 Pod 能从 IMDS 取到节点 kubelet 身份的 Azure token；AKS 不会自动给 Kata 池打污点（0.8 · active）
-- [[agent-sandbox-c14]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请（0.75 · active）
 - [[agent-sandbox-c15]] 撤销分两层生效、只挡之后的请求——授权层约 1.2 秒开始 403，网络层在 provider 下已无任何批准动作时约 3 秒移出白名单；放行中的请求不打断，做过的事撤不回（0.75 · active）
 - [[agent-sandbox-c16]] 网关路由层的静态 provider 只能做只读——写操作和 Git smart-HTTP 要由懂协议的 provider 服务当执行点，再调同一个授权决策点（0.75 · active）
 - [[agent-sandbox-c17]] 模型请求的授权看请求体里的 model——必须是批准清单里的部署名，别名、已部署未批准的部署、未知模型名一律 403；两种协议共用一份清单（0.75 · active）
@@ -70,6 +68,8 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（0.7 · active）
 - [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（0.6 · active）
+- [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（0.8 · active）
+- [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（0.85 · active）
 
 **说明本页关联的 Claim**
 
@@ -82,7 +82,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
 - [[kata-containers]] `part-of` 本页：[[agent-sandbox-c01]]
-- [[relationship-based-access-control]] `constrains` 本页：[[agent-sandbox-c14]]
+- [[relationship-based-access-control]] `constrains` 本页：[[relationship-based-access-control-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -96,6 +96,9 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - `actor-snapshot-scheduling` 单一项目来源，作为本页最后一条 Claim 收入（HOLD），等第二个实现出现再评估。
 - 2026-11-14：AKS Agent Runtime 系列 01~09 注入。① `credential-out-of-sandbox` 与 `actor-snapshot-scheduling` 阈值满足、用户裁决升格独立页，本页两条 Claim 精简为指向；② 原「受信的 agent loop 走轻粒度」（0.65）与"多租户平台上 harness 也不可信"存在范围张力——前者默认 loop 受信，后者针对多租户编码 harness。不改写原条结论，给原条加适用范围，并另立一条（0.75，一个参考实现实测）；③ 新增沙箱与出站治理六条（卡住而非泄露、底线验证、权限交集、撤销两层、静态路由只读、模型按部署名授权）。
 - 2026-11-15：本轮 /extract-knowledge 收入 AKS Agent Runtime 系列补充篇与 03 / 05 / 07 / 10 / 11 的改动：新增执行平面三层与三种用法、池化不套隔离配置、agent-sandbox 默认值与领取代价、两种暂停语义四条 Claim；三方交集归口新建的 [[relationship-based-access-control]]。
+- 2026-12-21：重复 Claim agent-sandbox-c14 并入 [[relationship-based-access-control-c01]] 后删除
+- 2026-12-21：重复 Claim agent-sandbox-c03 并入 [[kata-containers-c04]] 后删除
+- 2026-12-21：重复 Claim aks-vs-aca-sandbox-c02 并入 [[agent-sandbox-c02]] 后删除
 
 ## 关联概念
 

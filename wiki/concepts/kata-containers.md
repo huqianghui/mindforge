@@ -35,25 +35,23 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 - [[kata-containers-c01]] AKS Pod Sandboxing 是两层开关——节点池的 workload-runtime 只让节点具备能力，Pod 写了 runtimeClassName 才进 VM；漏写不报错，照样以 runc 跑起来（0.8 · active）
 - [[kata-containers-c02]] Pod VM 只提供计算隔离——控制面、存储与数据路径、cluster-admin 都在墙外；hostPath 会削弱隔离，特权 Pod 只拿到 guest root，Defender for Containers 不评估 Kata Pod（0.8 · active）
 - [[kata-containers-c03]] v2 运行时（预览）把宿主开销从 600Mi 降到 32Mi、换 Rust 实现、可从暂停的模板 VM 克隆新沙箱；但模板模式下每台 VM 固定 2GiB、2 vCPU，不管 limit 写多少（0.8 · active）
-- [[kata-containers-c04]] Kata 的资源账按 VM 规格先占住——内存 limit 定死 VM 大小，小数 CPU 向上取整，不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限（0.8 · active）
+- [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（0.8 · active）
 - [[kata-containers-c05]] AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级（0.7 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-sandbox-c01]] 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接（0.8 · active）
 - [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.8 · active）
-- [[agent-sandbox-c03]] Kata 改变了容量与调试的算法——内存按 limit 固定（默认 512Mi）、CPU 向上取整、port-forward 不通（0.8 · active）
 - [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.75 · active）
 - [[agent-sandbox-c12]] Kata 换的只是 containerd 下面的 shim，但 AKS 的 Kata 节点池是另一种节点镜像——不能在普通池上开启；RuntimeClass 名与 handler 名不同；混跑只能单向（0.8 · active）
 - [[agent-sandbox-c13]] 沙箱底线要逐条验证并配对照组——不加出站策略的 Pod 能从 IMDS 取到节点 kubelet 身份的 Azure token；AKS 不会自动给 Kata 池打污点（0.8 · active）
 - [[agent-sandbox-c20]] 池化沙箱不套用服务端的隔离运行时配置——Pool 模板漏写 runtimeClassName 就静默跑成 runc，且宽松 toleration 会让它混跑在 Kata 节点上（0.85 · active）
 - [[agent-sandbox-c22]] 暂停语义两种——agent-sandbox 的 Suspended 只留 PVC、OpenSandbox 的快照保留整个 rootfs；预热池补货与暂停恢复抢同一份 Kata 容量（0.8 · active）
-- [[aks-vs-aca-sandbox-c02]] Kata 和 microVM 不是两种隔离技术，差别在谁管这台 VM——Kata 交给 Kubernetes，生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作（0.7 · active）
 
 **说明本页关联的 Claim**
 
 - [[aca-sandboxes]] `contrasts` 本页：[[kata-containers-c05]]
-- [[aks-vs-aca-sandbox]] `uses` 本页：[[aks-vs-aca-sandbox-c02]]
+- [[aks-vs-aca-sandbox]] `uses` 本页：[[agent-sandbox-c02]]
 - 本页 `contrasts` [[aca-sandboxes]]：[[kata-containers-c05]]
 - 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c01]]
 <!-- CLAIMS:END -->
@@ -61,6 +59,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 ## 冲突与演进
 
 - 2026-11-29：v1 的 RuntimeClass overhead，官方文档 9 月版写"约 88Mi、cgroup 上限 600Mi"，11 月版改成"600Mi 固定"，参考用量表又是随 VM 大小增长的值；实测与 11 月版一致。
+- 2026-12-21：重复 Claim agent-sandbox-c03 并入 [[kata-containers-c04]] 后删除
 
 ## 关联概念
 

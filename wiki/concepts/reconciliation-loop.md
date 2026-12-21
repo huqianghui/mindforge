@@ -43,10 +43,6 @@ related:
 - [[reconciliation-loop-c06]] 完整部署是一次调和——期望状态是 chart 里的版本号，手工换上去的镜像和规则只活到下一次完整部署（0.75 · active）
 - [[reconciliation-loop-c07]] 不是所有输入都在调和范围里——operator 只在启动时读的配置，改了也不会生效，要靠重启触发重新生成（0.7 · active）
 
-**也关于本页的 Claim**（主页面在别处）
-
-- [[feedback-loop-c04]] 云资源治理域实例——事件路径负责"及时"、定时扫描负责"全"，可靠性来自两路都读当前状态再比对修正，而非任一路单独保证；调节器只自动修它能安全修的，其余交给人（0.75 · active）
-
 **说明本页关联的 Claim**
 
 - 本页 `part-of` [[feedback-loop]]：[[reconciliation-loop-c01]]
@@ -59,6 +55,7 @@ related:
 - 2026-10-26 / 10-29：标签守护一文单篇单实现，`reconciliation-loop` HOLD，作 [[feedback-loop]] Claim 收入。复核阈值：第二个独立的调和实现。
 - 2026-11-14：AKS Agent Runtime 系列 05 的沙箱 / 快照对账器（另一领域、另一实现）命中阈值，系列 07 的 controller 复查是第三处。用户裁决建页，[[feedback-loop]] 原 Claim 迁入本页首条，该页保留指向。
 - `alert-escalation-tiering`（告警分层）随原 HOLD 一起，仍收在首条 Claim 里，不单独建页。
+- 2026-12-21：重复 Claim feedback-loop-c04 并入 [[reconciliation-loop-c01]] 后删除
 
 ## 关联概念
 

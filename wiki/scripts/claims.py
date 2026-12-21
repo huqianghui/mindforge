@@ -49,6 +49,7 @@ from pathlib import Path
 WIKI = Path(__file__).resolve().parent.parent
 ROOT = WIKI.parent
 CLAIM_DIR = WIKI / "claims"
+RETIRED_FILE = WIKI / "scripts" / "retired-claim-ids.txt"
 PAGE_DIRS = ["concepts", "methods", "decisions"]
 
 RELATION_TYPES = {"支持": "supports", "反驳": "contradicts", "限定": "qualifies", "取代": "supersedes"}
@@ -280,6 +281,14 @@ def write_index(claims: list[dict] | None = None) -> int:
 
 # ---------------------------------------------------------------- ids
 
+def retired_ids() -> set[str]:
+    """合并去重时删除的 Claim ID：永不复用，也不再报"HEAD 里有、现在没有"的警告。"""
+    if not RETIRED_FILE.exists():
+        return set()
+    return {l.split("\t")[0].strip() for l in RETIRED_FILE.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.startswith("#")}
+
+
 def ids_in_head() -> set[str]:
     found: set[str] = set()
     try:
@@ -306,7 +315,7 @@ def next_id(prefix: str, used: set[str]) -> str:
 
 def assign() -> int:
     claims = load_claims()
-    used = {c["id"] for c in claims if c["id"]} | ids_in_head()
+    used = {c["id"] for c in claims if c["id"]} | ids_in_head() | retired_ids()
     n = 0
     for c in claims:
         if c["id"]:
@@ -400,7 +409,14 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
-    removed = sorted(ids_in_head() - set(by_id))
+    retired = retired_ids()
+    for rid in sorted(retired & set(by_id)):
+        errors.append(f"{rid}：已列入 retired-claim-ids.txt，却仍有文件")
+    for c in claims:
+        for r in c["relations"]:
+            if r["target"] in retired:
+                errors.append(f"{c['file'].name}：关系指向已删除的 Claim {r['target']}（改指它并入的那条）")
+    removed = sorted(ids_in_head() - set(by_id) - retired)
     if removed:
         warns.append(f"{len(removed)} 个 ID 在 HEAD 中存在、现在找不到了（Claim 退役应改状态为 outdated，不删除）："
                      + "、".join(removed[:20]) + ("……" if len(removed) > 20 else ""))
@@ -431,7 +447,7 @@ if __name__ == "__main__":
         print(f"更新了 {write_index()} 个页面的 Claims 索引")
         sys.exit(check())
     if cmd == "next" and len(sys.argv) > 2:
-        used = {c["id"] for c in load_claims() if c["id"]} | ids_in_head()
+        used = {c["id"] for c in load_claims() if c["id"]} | ids_in_head() | retired_ids()
         print(next_id(sys.argv[2], used))
         sys.exit(0)
     print(__doc__)

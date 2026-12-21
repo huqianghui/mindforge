@@ -43,12 +43,11 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
-- [[agent-sandbox-c14]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器投影成关系后算出；操作顺序必须先批准再申请（0.75 · active）
 
 **说明本页关联的 Claim**
 
 - [[agent-protocol-stack]] `constrains` 本页：[[agent-protocol-stack-c03]]
-- 本页 `constrains` [[agent-sandbox]]：[[agent-sandbox-c14]]
+- 本页 `constrains` [[agent-sandbox]]：[[relationship-based-access-control-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -56,6 +55,7 @@ related:
 - 2026-11-14：`permission-intersection` 以 HOLD 形式作 [[agent-sandbox]] Claim 收入（0.75），复核阈值为"另一篇文章讲 ReBAC / 多方批准的授权模型"。
 - 2026-11-15：《系列 04 补充：OpenFGA 与关系型授权》专文讲 ReBAC 并本机实测，阈值命中，建为原子概念页；三方交集作本页首条 Claim（0.75 → 0.85），[[agent-sandbox]] 原 Claim 保留并指向本页。
 - 产品名（OpenFGA、SpiceDB、OPA、Zanzibar）不建页，只作 Claim 证据。
+- 2026-12-21：重复 Claim agent-sandbox-c14 并入 [[relationship-based-access-control-c01]] 后删除
 
 ## 关联概念
 
