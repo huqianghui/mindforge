@@ -55,7 +55,6 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c07]]
 - [[agent-framework]] `uses` 本页：[[agent-framework-c06]]
-- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -71,7 +70,6 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 ## 关联概念
 
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
-- [[agent-framework]] — `uses` 前端经 AG-UI 对接任意 framework backend
 - [[azure-copilot-ecosystem]] — `part-of` AG-UI 是 Foundry "custom protocols" 之一，Microsoft Agent Framework 已支持
 - [[mcp-vs-cli]] — `contrasts` MCP 解决 Agent 向下的工具集成，AG-UI 解决向上的 UI 集成——同为协议路线但方向相反
 - [[voice-live-agent]] — `extends` Voice UI 的事件需求（barge-in、partial transcript）可纳入 AG-UI 事件流，为语音层提供协议化出口

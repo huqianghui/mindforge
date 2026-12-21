@@ -74,7 +74,6 @@ related:
 - [[reinforcement-learning]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
 - [[vision-language-action-model]] — `contrasts` 信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果
 - [[spatial-intelligence]] — `uses` 空间智能分层栈的重建层为世界模型提供状态 s_t，世界模型层管状态转移
-- [[video-production-route-selection]] — `extends` 视频生产三条路线是本页"表示放在哪"取舍在内容生产里的延伸
 
 ## 来源日记
 

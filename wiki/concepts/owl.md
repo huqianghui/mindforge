@@ -55,9 +55,9 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 **说明本页关联的 Claim**
 
 - [[apache-ossie]] `contrasts` 本页：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
-- [[enterprise-ontology]] `part-of` 本页：[[enterprise-ontology-c26]]
 - [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c07]]
 - 本页 `contrasts` [[apache-ossie]]：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
+- 本页 `part-of` [[enterprise-ontology]]：[[enterprise-ontology-c26]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -9,7 +9,7 @@ tags:
 ### Claim: 视频模型的成本要按抽卡率折算成"每条可用视频的成本"再比，时间只用端到端——单价与推理时间都会误导选型
 - **ID**：video-model-test-plan-c01
 - **关于**：[[video-model-test-plan]]、[[video-generation-model]]
-- **关于关系**：[[video-model-test-plan]] `part-of` [[video-generation-model]]；[[video-generation-model]] `part-of` [[video-model-test-plan]]
+- **关于关系**：[[video-model-test-plan]] `part-of` [[video-generation-model]]
 - **来源**：[[Media-Generation系列03：视频模型的测试方案]]、[[Media-Generation系列02：五个视频模型对比]]
 - **首次出现**：2026-11-24
 - **最近更新**：2026-11-29

@@ -55,7 +55,6 @@ related:
 - [[ai-writing-fingerprint]] `uses` 本页：[[generation-evaluation-separation-c03]]
 - [[cost-per-task]] `extends` 本页：[[generation-evaluation-separation-c13]]
 - 本页 `grounds` [[cost-per-task]]：[[generation-evaluation-separation-c13]]
-- 本页 `uses` [[ai-writing-fingerprint]]：[[generation-evaluation-separation-c03]]
 - [[meta-harness]] `implements` 本页：[[generation-evaluation-separation-c02]]
 - [[recursive-self-improvement]] `constrains` 本页：[[generation-evaluation-separation-c13]]
 - [[spec-driven-development]] `implements` 本页：[[generation-evaluation-separation-c04]]
@@ -85,7 +84,6 @@ related:
 - [[harness-engineering]] — `grounds` 生成-评估分离是 Harness 设计的核心架构原则
 - [[negative-feedback]] — `uses` 评估结果作为负反馈驱动生成修正
 - [[cost-per-task]] — `grounds` success 字段由接收方判定、验收口径与优化口径分开，是分离原则给 FinOps 度量设计的直接约束
-- [[ai-writing-fingerprint]] — `uses` Writer → Humanizer → Reviewer 是去 AI 味的 agent 层做法
 
 ## 来源日记
 

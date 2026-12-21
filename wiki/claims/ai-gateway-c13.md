@@ -9,7 +9,7 @@ tags:
 ### Claim: agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份
 - **ID**：ai-gateway-c13
 - **关于**：[[ai-gateway]]、[[a2a-protocol]]、[[agent-runtime]]、[[model-context-protocol]]
-- **关于关系**：[[ai-gateway]] `uses` [[a2a-protocol]]；[[ai-gateway]] `uses` [[model-context-protocol]]；[[model-context-protocol]] `uses` [[ai-gateway]]
+- **关于关系**：[[ai-gateway]] `uses` [[a2a-protocol]]；[[ai-gateway]] `uses` [[model-context-protocol]]
 - **来源**：[[agentgateway的定位与扩展机制]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29

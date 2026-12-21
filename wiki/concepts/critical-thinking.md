@@ -54,8 +54,6 @@ related:
 
 ## 关联概念
 
-- [[six-layer-thinking-loop]] — `part-of` 怎么想：一条可以反复走的六层循环
-- [[is-ought-problem]] — `part-of` 从"事情是这样"走到"所以应该这样"时要补出的那条原则
 - [[communication]] — `contrasts` 同属"把判断用出来"：本页管想清楚，沟通管说清楚；"用在人身上"一块两边相接
 - [[negative-feedback]] — `uses` 觉察—推理—拓展—校验、L6 回到 L1，都是判断与现实偏差拿回来修正下一轮的闭环
 

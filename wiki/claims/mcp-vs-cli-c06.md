@@ -9,7 +9,7 @@ tags:
 ### Claim: WebMCP 把工具集成的选型从 MCP/CLI 二元扩展为三层——自家页面场景的最优解
 - **ID**：mcp-vs-cli-c06
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
-- **关于关系**：[[model-context-protocol]] `extends` [[mcp-vs-cli]]
+- **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]
 - **来源**：[[Computer-Use与Browser-Use系列四：产品化]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-22

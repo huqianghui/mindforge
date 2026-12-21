@@ -80,13 +80,11 @@ related:
 - [[apache-ossie]] `part-of` 本页：[[apache-ossie-c02]]
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c02]]
 - 本页 `contrasts` [[pike-rag]]：[[enterprise-ontology-c23]]
-- 本页 `part-of` [[apache-ossie]]：[[apache-ossie-c02]]
-- 本页 `part-of` [[owl]]：[[enterprise-ontology-c26]]
-- 本页 `part-of` [[semantic-layer]]：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
 - [[fabric-iq]] `implements` 本页：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
 - [[graphrag]] `contrasts` 本页：[[graphrag-c02]]
+- [[owl]] `part-of` 本页：[[enterprise-ontology-c26]]
 - [[pike-rag]] `contrasts` 本页：[[enterprise-ontology-c23]]
-- [[semantic-layer]] `part-of` 本页：[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
+- [[semantic-layer]] `part-of` 本页：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -105,13 +103,8 @@ related:
 - [[ontology-philosophy]] — `implements` 本体论在企业数据语义层的落地
 - [[rag-architecture-comparison]] — `grounds` Ontology 是企业级 RAG 的语义基础层
 - [[fabric-iq]] — `part-of` 实例：Fabric 上数据不动的虚拟语义层（新版边界见该页）
-- [[ontology-coverage-testing]] — `part-of` 落地验证：按执行方式逐元素标注、绑定检查、按关系路径出题
 - [[graphrag]] — `contrasts` 有栏目没内容 vs 有内容没栏目；关系实例的"从文档抽取"一类
 - [[pike-rag]] — `contrasts` 本体给实体节点、类型化的边和实体消解，PIKE 给往栏目里填的内容——"本体做骨架、PIKE 供血"
-- [[owl]] — `part-of` 子项：写本体的标准语言（开放世界语义、OWL 2 QL / EL 子集、推论物化）
-- [[ontology-learning]] — `part-of` 子项：本体从哪来、LLM 能建到哪一步
-- [[semantic-layer]] — `part-of` 子项（按 OntologyBench 的广义切法是 S 层）：语义模型管"怎么算"，与本体管"是什么"并列、不能互相替代
-- [[apache-ossie]] — `part-of` 子项：跨工具交换语义模型、本体与映射三份文档的开放格式
 
 ## 来源日记
 

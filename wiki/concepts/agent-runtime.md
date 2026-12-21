@@ -89,12 +89,9 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[agent-harness]] `contrasts` 本页：[[agent-harness-c03]]
 - 本页 `contrasts` [[agent-harness]]：[[agent-harness-c03]]
 - 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c01]]
-- 本页 `part-of` [[agent-session-control-plane]]：[[agent-runtime-c02]]
-- 本页 `part-of` [[durable-execution]]：[[agent-runtime-c01]]
 - [[agent-session-control-plane]] `part-of` 本页：[[agent-runtime-c02]]
 - [[durable-execution]] `part-of` 本页：[[agent-runtime-c01]]
 - [[foundry-agent-service]] `implements` 本页：[[foundry-agent-service-c06]]
-- [[foundry-agent-type-selection]] `grounds` 本页：[[foundry-agent-type-selection-c01]]
 - [[model-context-protocol]] `constrains` 本页：[[model-context-protocol-c03]]
 <!-- CLAIMS:END -->
 
@@ -111,26 +108,14 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 ## 关联概念
 
-- [[agent-protocol-stack]] — `part-of` runtime 对外、对下的协议面
-- [[agent-sandbox]] — `part-of` 执行平面：隔离原语与沙箱编排
-- [[actor-snapshot-scheduling]] — `part-of` 调度与生命周期子层
-- [[agent-session-control-plane]] — `part-of` 会话平面，AKS 上最重的自研
-- [[durable-execution]] — `part-of` 持久执行子层
-- [[reconciliation-loop]] — `part-of` 回收与对账
-- [[ai-gateway]] — `part-of` 模型网关与出站网关
-- [[credential-out-of-sandbox]] — `part-of` 治理平面的凭据注入
-- [[relationship-based-access-control]] — `part-of` 治理平面的逐请求授权
-- [[workload-identity]] — `part-of` 治理平面里认工作负载的那一层
-- [[a2a-protocol]] — `uses` agent 调 agent 的协议面
-- [[entra-agent-id]] — `uses` agent 身份
+- [[a2a-protocol]] — `uses` agent 调 agent 的协议面，在 runtime 里落成子会话
+- [[entra-agent-id]] — `uses` agent 身份：runtime 里 agent 以谁的身份行事
 - [[agent-harness]] — `contrasts` harness 面向模型、runtime 面向基础设施
 - [[agent-framework]] — `contrasts` 逻辑 vs 设施
 - [[agent-platform]] — `contrasts` runtime 在数据路径上执行，platform 管台账与合规
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Runtime 层
-- [[foundry-agent-service]] — `implements` Hosted Agent 是托管的 runtime
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 runtime 归属
 - [[copilot-managed-runtime]] — `contrasts` 同名不同物
-- [[resident-vs-session-agent-runtime]] — `part-of` 自建 runtime 的两种形态（会话调度、常驻实例）与混合形态的选择
 - [[agent-memory-lifecycle]] — `uses` 常驻形态多出的长期记忆层
 - [[llm-serving]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
 - [[skill-runtime]] — `contrasts` 同名不同物：skill 脚本的执行环境

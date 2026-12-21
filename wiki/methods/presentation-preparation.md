@@ -99,10 +99,8 @@ related_methods: []
 
 **说明本页关联的 Claim**
 
-- [[communication]] `part-of` 本页：[[communication-c02]]
 - 本页 `implements` [[skill-pattern]]：[[presentation-preparation-c02]]
 - 本页 `part-of` [[communication]]：[[communication-c02]]
-- [[skill-pattern]] `implements` 本页：[[presentation-preparation-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

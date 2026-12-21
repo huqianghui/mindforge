@@ -18,7 +18,7 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 | 日记 | 215 |
 | Wiki 页面 | 164 concepts + 31 methods + 14 decisions |
 | Claims（带证据的论断） | 1361 |
-| 知识图谱 | 209 节点 / 1027 关系 / 9 种关系类型 |
+| 知识图谱 | 209 节点 / 934 关系 / 9 种关系类型 |
 
 > 统计由 `wiki/scripts/export-graph.py` 自动生成，更新于 2026-12-21。
 <!-- STATS:END -->

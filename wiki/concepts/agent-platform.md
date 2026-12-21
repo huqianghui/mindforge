@@ -62,11 +62,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 **说明本页关联的 Claim**
 
-- [[a2a-protocol]] `uses` 本页：[[agent-platform-c04]]
-- [[agent-infra-three-layers]] `part-of` 本页：[[agent-infra-three-layers-c01]]
-- 本页 `implements` [[copilot-managed-runtime]]：[[agent-platform-c01]]
-- 本页 `implements` [[copilot-studio]]：[[agent-platform-c01]]
-- 本页 `implements` [[foundry-agent-service]]：[[agent-platform-c01]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c01]]
 - 本页 `uses` [[a2a-protocol]]：[[agent-platform-c04]]
 - [[ai-gateway]] `part-of` 本页：[[agent-platform-c02]]
@@ -83,18 +78,12 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 ## 关联概念
 
-- [[agent-registry]] — `part-of` 注册与发现这一层
 - [[agent-fleet-management]] — `contrasts` platform 管造和跑、治理止于自家托管；fleet 管跨平台运营
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
-- [[foundry-agent-type-selection]] — `part-of` Foundry 上 Prompt / Hosted 的选型
 - [[agent-runtime]] — `part-of` 广义 platform 的核心；与狭义 platform 相比，runtime 在数据路径上逐请求执行，platform 管台账与合规
-- [[copilot-studio]] — `implements` 三层全包的托管 agent platform
-- [[foundry-agent-service]] — `implements` Prompt Agent 全包、Hosted Agent 托管 runtime
-- [[copilot-managed-runtime]] — `implements` M365 侧托管应用的平台，替你承担身份、分享与治理
-- [[entra-agent-id]] — `part-of` platform 的身份一环
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card；能被发现不等于能被调用
 - [[ai-gateway]] — `contrasts` 注册中心解决"找得到"，agent 网关解决"调得通、管得住"
-- [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest
+- [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
 - [[agent-framework]] — `contrasts` framework 不管注册与治理
 - [[agent-harness]] — `contrasts` 调用方不应关心 agent 背后是哪个 harness
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Platform 层

@@ -76,11 +76,8 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[actor-snapshot-scheduling]] `part-of` 本页：[[actor-snapshot-scheduling-c01]]、[[agent-sandbox-c18]]
 - [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
 - [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]
-- 本页 `constrains` [[relationship-based-access-control]]：[[agent-sandbox-c14]]
 - 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
 - 本页 `part-of` [[agent-in-sandbox-remote-control]]：[[agent-sandbox-c25]]
-- 本页 `part-of` [[aks-vs-aca-sandbox]]：[[aks-vs-aca-sandbox-c01]]
-- 本页 `part-of` [[kata-containers]]：[[agent-sandbox-c01]]
 - [[aks-vs-aca-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
@@ -105,14 +102,11 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[agent-runtime]] — `part-of` 执行平面：本页是 agent runtime 的隔离原语与沙箱编排两个子层
 - [[agent-infra-three-layers]] — `part-of` Runtime 层的隔离原语与沙箱编排子层
 - [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
-- [[relationship-based-access-control]] — `constrains` 沙箱能对外做什么以三方交集为准
 - [[ai-gateway]] — `uses` 出站只剩一条路，路上的判断在网关
-- [[reconciliation-loop]] — `uses` agent 网络策略由 operator 按平台登记调和生成
-- [[kata-containers]] — `part-of` 隔离原语：AKS Pod Sandboxing 的 Kata VM
+- [[reconciliation-loop]] — `uses` agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读
 - [[aca-sandboxes]] — `part-of` 自己掌控的云上沙箱：ACA 的 microVM 与 sandbox group
 - [[harness-terminal-sandbox]] — `contrasts` 本机上的策略级终端沙箱，不是 VM
 - [[agent-in-sandbox-remote-control]] — `part-of` agent 整个住进沙箱的用法
-- [[aks-vs-aca-sandbox]] — `part-of` 隔离层在 Azure 上的选型
 
 ## 来源日记
 

@@ -49,7 +49,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- [[cybernetics-agent-design]] `part-of` 本页：[[cybernetics-agent-design-c10]]
 - 本页 `contrasts` [[agent-harness]]：[[online-learning-c01]]、[[online-learning-c02]]、[[online-learning-c03]]、[[online-learning-c04]]
 - 本页 `contrasts` [[reinforcement-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `part-of` [[cybernetics-agent-design]]：[[cybernetics-agent-design-c10]]

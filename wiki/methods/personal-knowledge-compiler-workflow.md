@@ -114,7 +114,6 @@ related_methods:
 
 ## 关联方法
 
-- [[judgment-ledger]] — `part-of` 子项：研究阶段单独保存的预测与改判记录
 
 ## 来源
 

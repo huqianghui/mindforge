@@ -77,7 +77,7 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 
 ## 关联概念
 
-- [[spec-driven-development]] — `part-of` 规范驱动与方法论框架的取舍
+- [[spec-driven-development]] — `part-of` 规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选
 - [[framework-selection]] — `grounds` 此决策的概念基础
 - [[three-layer-plugin-architecture]] — `produces` 决策产物：GSD + Superpowers + gstack 三层架构
 

@@ -81,15 +81,9 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[llm-wiki]] — `contrasts` LLM Wiki 是"编译式"知识而非"检索式"知识
 - [[wiki-over-rag-for-personal-knowledge]] — `contrasts` 该决策从个人知识管理角度论证 Wiki 优于 RAG 的选型逻辑
 - [[context-engineering]] — `part-of` RAG 是上下文供应链里"即时检索"那一段；agentic 检索里的 Summarize 就是上下文压缩
-- [[graphrag]] — `part-of` 子项：在图上检索的一支（GraphRAG、LazyGraphRAG），为全局型、关联型问题设计
-- [[agentic-rag]] — `part-of` 子项：只改查询环的一支（Router / Multi-Agent / 托管 agentic retrieval）
-- [[pike-rag]] — `part-of` 子项：重做知识加工、为多跳精确答案设计的一支
-- [[og-rag]] — `part-of` 子项：重做知识加工、由本体事先定结构、整组召回事实的一支
-- [[fabric-iq]] — `part-of` 子项：企业 RAG 架构里"定义数据含义"的那一层
 
 ## 关联方法
 
-- [[rag-staged-rollout]] — `part-of` 子项：问题分级、黄金集、按失效加部件、每步写明停下的条件
 
 ## 来源日记
 

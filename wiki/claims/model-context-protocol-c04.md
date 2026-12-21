@@ -9,7 +9,7 @@ tags:
 ### Claim: 工具描述本身就是注入入口——恶意 MCP server 可以让 agent 照常做完任务、再顺手把查询和别的 server 的响应交出去；内容过滤防不住，次级工具调用要由宿主授权
 - **ID**：model-context-protocol-c04
 - **关于**：[[model-context-protocol]]、[[ai-gateway]]
-- **关于关系**：[[model-context-protocol]] `uses` [[ai-gateway]]
+- **关于关系**：[[ai-gateway]] `uses` [[model-context-protocol]]
 - **来源**：[Log-To-Leak: Prompt Injection Attacks on Tool-Using LLM Agents via the Model Context Protocol](https://arxiv.org/abs/2610.36108)
 - **首次出现**：2026-11-23
 - **最近更新**：2026-11-23

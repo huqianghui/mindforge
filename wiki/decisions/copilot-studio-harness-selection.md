@@ -86,7 +86,6 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 **说明本页关联的 Claim**
 
-- [[agent-harness]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]
 - 本页 `uses` [[agent-harness]]：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]
 <!-- CLAIMS:END -->
 

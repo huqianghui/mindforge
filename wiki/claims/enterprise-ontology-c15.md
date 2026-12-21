@@ -9,7 +9,7 @@ tags:
 ### Claim: 本体和第三范式的差别在"意思写在哪里"——本体在意思上更严（类有定义和层级，关系有名字、定义、方向和约束），真正松开的是和物理存储的绑定；本体是一层按业务含义组织、与存储解耦、映射回底层数据、让下游共用一套理解的语义层
 - **ID**：enterprise-ontology-c15
 - **关于**：[[enterprise-ontology]]、[[semantic-layer]]
-- **关于关系**：[[enterprise-ontology]] `part-of` [[semantic-layer]]
+- **关于关系**：[[semantic-layer]] `part-of` [[enterprise-ontology]]
 - **来源**：[[Ontology系列01：本体不只是外键]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06

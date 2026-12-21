@@ -9,7 +9,7 @@ tags:
 ### Claim: 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败
 - **ID**：agent-session-control-plane-c03
 - **关于**：[[agent-session-control-plane]]、[[agent-harness]]
-- **关于关系**：[[agent-session-control-plane]] `uses` [[agent-harness]]；[[agent-harness]] `uses` [[agent-session-control-plane]]
+- **关于关系**：[[agent-session-control-plane]] `uses` [[agent-harness]]
 - **来源**：[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]、[[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]]
 - **首次出现**：2026-11-10
 - **最近更新**：2026-11-16

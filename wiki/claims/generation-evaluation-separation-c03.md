@@ -9,7 +9,7 @@ tags:
 ### Claim: 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例
 - **ID**：generation-evaluation-separation-c03
 - **关于**：[[generation-evaluation-separation]]、[[ai-writing-fingerprint]]
-- **关于关系**：[[generation-evaluation-separation]] `uses` [[ai-writing-fingerprint]]；[[ai-writing-fingerprint]] `uses` [[generation-evaluation-separation]]
+- **关于关系**：[[ai-writing-fingerprint]] `uses` [[generation-evaluation-separation]]
 - **来源**：[[去除AI味]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-07-18

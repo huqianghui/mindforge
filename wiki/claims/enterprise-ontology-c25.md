@@ -9,7 +9,7 @@ tags:
 ### Claim: OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是"关系"与"连接"，定义放在哪和谁来执行也是两件事
 - **ID**：enterprise-ontology-c25
 - **关于**：[[enterprise-ontology]]、[[ontology-learning]]、[[apache-ossie]]、[[semantic-layer]]
-- **关于关系**：[[enterprise-ontology]] `part-of` [[semantic-layer]]；[[semantic-layer]] `part-of` [[enterprise-ontology]]
+- **关于关系**：[[semantic-layer]] `part-of` [[enterprise-ontology]]
 - **来源**：[[2026-12-14-LLM能把本体建到哪一步]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-15

@@ -57,7 +57,6 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 
 **说明本页关联的 Claim**
 
-- [[agent-platform]] `implements` 本页：[[agent-platform-c01]]
 - 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c10]]
 - [[copilot-studio]] `uses` 本页：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]

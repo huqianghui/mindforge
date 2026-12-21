@@ -40,8 +40,7 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 
 **说明本页关联的 Claim**
 
-- 本页 `extends` [[model-context-protocol]]：[[mcp-vs-cli-c04]]
-- [[model-context-protocol]] `extends` 本页：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
+- 本页 `extends` [[model-context-protocol]]：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

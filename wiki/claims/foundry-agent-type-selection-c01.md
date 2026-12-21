@@ -9,7 +9,7 @@ tags:
 ### Claim: 选型主线唯一——是否需要自己控制 Agent Runtime
 - **ID**：foundry-agent-type-selection-c01
 - **关于**：[[foundry-agent-type-selection]]、[[agent-runtime]]
-- **关于关系**：[[foundry-agent-type-selection]] `grounds` [[agent-runtime]]；[[agent-runtime]] `grounds` [[foundry-agent-type-selection]]
+- **关于关系**：[[agent-runtime]] `grounds` [[foundry-agent-type-selection]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]
 - **首次出现**：2026-07-19
 - **最近更新**：2026-11-07

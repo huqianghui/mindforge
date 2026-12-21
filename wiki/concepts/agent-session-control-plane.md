@@ -66,12 +66,9 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 
 **说明本页关联的 Claim**
 
-- [[agent-harness]] `uses` 本页：[[agent-session-control-plane-c03]]
-- [[agent-runtime]] `part-of` 本页：[[agent-runtime-c02]]
 - 本页 `part-of` [[agent-runtime]]：[[agent-runtime-c02]]
 - 本页 `uses` [[agent-harness]]：[[agent-session-control-plane-c03]]
-- 本页 `uses` [[model-context-protocol]]：[[agent-session-control-plane-c11]]
-- [[model-context-protocol]] `uses` 本页：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
+- 本页 `uses` [[model-context-protocol]]：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -86,9 +83,9 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 
 ## 关联概念
 
-- [[model-context-protocol]] — `uses` MCP 本身的定义与 runtime 落点
+- [[model-context-protocol]] — `uses` 会话 API 包成 MCP 工具
 - [[agent-runtime]] — `part-of` 会话平面：agent runtime 里最重的自研部分
-- [[agent-harness]] — `uses` "harness 的 harness"：控制面经适配器驱动编码 harness
+- [[agent-harness]] — `uses` "harness 的 harness"：控制面经适配器驱动多种编码 CLI
 - [[agent-infra-three-layers]] — `part-of` Runtime 层持久执行与调度生命周期两个子层的具体形态（会话平面）
 - [[agent-sandbox]] — `uses` 执行平面由沙箱提供，控制面是唯一持有其生命周期 API 身份的调用方
 - [[durable-execution]] — `uses` "先写意图再执行、结果不确定不重放"是控制面的贯穿规矩
@@ -97,7 +94,7 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[credential-out-of-sandbox]] — `uses` 治理平面的出站网关是 fencing token 唯一能统一校验的位置
 - [[harness-portability-spectrum]] — `uses` 一个控制面经适配器托管多种 harness，正是 harness 与 runtime 不绑死的实例
 - [[meta-harness]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层
-- [[ai-gateway]] — `uses` 会话身份在网关一跳被回查；参考实现没有独立的 agent 网关
+- [[ai-gateway]] — `uses` 会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查
 
 ## 来源日记
 

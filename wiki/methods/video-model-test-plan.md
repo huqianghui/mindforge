@@ -93,7 +93,6 @@ related_methods: []
 
 **说明本页关联的 Claim**
 
-- [[video-generation-model]] `part-of` 本页：[[video-model-test-plan-c01]]
 - 本页 `part-of` [[video-generation-model]]：[[video-model-test-plan-c01]]
 <!-- CLAIMS:END -->
 
@@ -125,7 +124,7 @@ related_methods: []
 
 ## 关联概念
 
-- [[video-generation-model]] — `part-of` 视频模型选型与评估的做法
+- [[video-generation-model]] — `part-of` 视频模型的选型与评估做法
 - [[cost-per-task]] — `uses` 按可用产出折算成本
 - [[llm-as-a-judge]] — `uses` 纠错复测用评审模型做诊断、静帧核验与换序盲评；它的偏好要和人工可用性分开记
 

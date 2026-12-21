@@ -64,7 +64,6 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 
 ## 关联概念
 
-- [[end-of-turn-detection]] — `part-of` 轮次协调的判停环节：EOU 洗干净判停信号，开轮/生成是另外两个独立决策点
 
 - [[voice-live-agent]] — `uses` Voice Agent 的对话自然度依赖 Turn-Taking 质量
 - [[speech-technology-stack]] — `part-of` Turn-Taking 是 Core Processing 层的关键组件

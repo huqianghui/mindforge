@@ -72,7 +72,6 @@ related:
 - [[mcp-vs-cli]] — `uses` CodexSaver 以 MCP Server 形态实现路由，因此平台无关，是 MCP 集成路线的典型应用
 - [[claude-code-agent-subagent]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制
 - [[system-one-model]] — `uses` 路由的判断层可以交给不生成文本的 typed 决策模型：封闭候选 + confidence 阈值 + 分层兜底
-- [[cost-per-task]] — `constrains` 路由只优化任务完成花费的第一项（模型调用），对右栏任务几乎无效；切换要算缓存总账而非比单价
 
 ## 来源日记
 

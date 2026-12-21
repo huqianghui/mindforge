@@ -37,7 +37,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- 本页 `part-of` [[presentation-preparation]]：[[communication-c02]]
 - [[presentation-preparation]] `part-of` 本页：[[communication-c02]]
 <!-- CLAIMS:END -->
 
@@ -48,9 +47,6 @@ related:
 
 ## 关联概念
 
-- [[presentation]] — `part-of` 说：演讲的结构、开场与串联
-- [[ai-writing-fingerprint]] — `part-of` 写：书面表达里的 AI 味与去除方法
-- [[presentation-preparation]] — `part-of` 说之前的准备流程
 
 ## 来源日记
 

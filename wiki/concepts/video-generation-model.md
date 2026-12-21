@@ -54,7 +54,6 @@ related:
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[world-model]]：[[world-model-c12]]、[[world-model-c13]]
-- 本页 `part-of` [[video-model-test-plan]]：[[video-model-test-plan-c01]]
 - [[video-model-test-plan]] `part-of` 本页：[[video-model-test-plan-c01]]
 - [[video-production-route-selection]] `uses` 本页：[[video-production-route-selection-c01]]
 <!-- CLAIMS:END -->
@@ -69,7 +68,6 @@ related:
 - [[diffusion-model]] — `extends` 主流视频模型是扩散模型在时间维上的延伸
 - [[programmatic-video]] — `contrasts` 用代码与时间线确定性合成 vs 模型概率生成
 - [[world-model]] — `contrasts` 生成像素的视频模型不等于对世界状态建模
-- [[video-model-test-plan]] — `part-of` 视频模型的选型与评估做法
 - [[llm-as-a-judge]] — `uses` 两轮复测用 Astra 做诊断与换序盲评；机器偏好与人能不能用要分开记
 
 ## 来源日记

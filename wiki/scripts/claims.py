@@ -396,6 +396,10 @@ def check() -> int:
             errors.append(f"{p.relative_to(ROOT)}：页面里还有 Claim 正文，应移到 wiki/claims/")
         if apply_index(p, expected[slug]) != text:
             errors.append(f"{p.relative_to(ROOT)}：Claims 索引不是最新，运行 claims.py index")
+    # 镜像边：除 contrasts 外，同类型关系只在 source 侧声明一次（wiki/_relations.md 方向约定）
+    for (src, typ, tgt) in sorted(edges):
+        if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
+            errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
     removed = sorted(ids_in_head() - set(by_id))
     if removed:
         warns.append(f"{len(removed)} 个 ID 在 HEAD 中存在、现在找不到了（Claim 退役应改状态为 outdated，不删除）："

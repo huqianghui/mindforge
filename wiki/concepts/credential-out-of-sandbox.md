@@ -74,7 +74,6 @@ related:
 - [[agent-sandbox]] — `part-of` 沙箱三件事中"门怎么管"一件的核心做法
 - [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
 - [[entra-agent-id]] — `uses` 下游身份是平台、用户还是 agent 自己，由令牌服务按会话换取
-- [[ai-gateway]] — `part-of` 出站网关是 AI 网关三种角色之一
 - [[relationship-based-access-control]] — `uses` "授权通过"由关系判断给出
 
 ## 来源日记

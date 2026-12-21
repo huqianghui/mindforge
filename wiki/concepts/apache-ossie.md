@@ -55,7 +55,6 @@ Apache Ossie（孵化中）是在 BI、AI 工具之间交换**语义模型、本
 - 本页 `contrasts` [[owl]]：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
 - 本页 `implements` [[semantic-layer]]：[[apache-ossie-c01]]、[[semantic-layer-c05]]
 - 本页 `part-of` [[enterprise-ontology]]：[[apache-ossie-c02]]
-- [[enterprise-ontology]] `part-of` 本页：[[apache-ossie-c02]]
 - [[fabric-iq]] `uses` 本页：[[fabric-iq-c07]]
 - [[owl]] `contrasts` 本页：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
 <!-- CLAIMS:END -->

@@ -9,7 +9,7 @@ tags:
 ### Claim: MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面
 - **ID**：mcp-vs-cli-c08
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
-- **关于关系**：[[model-context-protocol]] `extends` [[mcp-vs-cli]]
+- **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]
 - **来源**：[[Blender系列02：操作入口与官方MCP安装]]
 - **首次出现**：2026-09-07
 - **最近更新**：2026-11-29

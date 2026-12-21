@@ -52,11 +52,10 @@ related:
 
 ## 关联概念
 
-- [[cybernetics-agent-design]] — `grounds` 为控制论 Agent 设计的"约束维度必须匹配任务不确定性"提供定律依据
+- [[cybernetics-agent-design]] — `grounds` 定律依据：约束维度必须匹配任务不确定性（Regulation 立场）
 - [[forward-deployed-engineer]] — `grounds` FDE 的存在条件（跨客户 variety 优势）与持续调节商业模式的理论地基
 - [[negative-feedback]] — `part-of` 同属 Ashby 控制论体系：负反馈是调节的机制，必要多样性是调节的容量条件
 - [[harness-engineering]] — `constrains` Harness 的约束丰富度下限由任务扰动多样性决定
-- [[regulation-first-design]] — `uses` 定律落到"每类扰动配一个专门调节器"的设计步骤
 
 ## 来源日记
 

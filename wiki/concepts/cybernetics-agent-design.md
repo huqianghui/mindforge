@@ -58,7 +58,6 @@ related:
 - [[conjugate-transformation]] `part-of` 本页：[[cybernetics-agent-design-c02]]
 - 本页 `grounds` [[agent-harness]]：[[cybernetics-agent-design-c08]]、[[cybernetics-agent-design-c10]]
 - 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c10]]
-- 本页 `part-of` [[online-learning]]：[[cybernetics-agent-design-c10]]
 - [[online-learning]] `part-of` 本页：[[cybernetics-agent-design-c10]]
 <!-- CLAIMS:END -->
 
@@ -73,11 +72,6 @@ related:
 
 - [[harness-engineering]] — `grounds` 控制论是 Harness Engineering 的理论根基
 - [[skill-runtime]] — `contrasts` Skill Runtime 对应控制论中缺位的 L5 状态观测层
-- [[negative-feedback]] — `part-of` 负反馈是控制论的核心机制之一
-- [[reconciliation-loop]] — `implements` Kubernetes controller 的调和循环是控制论反馈闭环的工程形态
-- [[online-learning]] — `part-of` 四概念辨析里的一档：控制层不改参数，在线学习把控制器写进模型内部（自适应控制）
-- [[requisite-variety]] — `grounds` Regulation 立场与约束维度匹配不确定性的定律依据
-- [[regulation-first-design]] — `part-of` 按调节回路顺序组织项目 harness 的操作方法
 - [[agent-harness]] — `grounds` 调节可观测的系统与驾驭不完全可控的力量之分：harness 是柔性控制，要多层防线叠加
 
 ## 来源日记

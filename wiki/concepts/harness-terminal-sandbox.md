@@ -55,7 +55,7 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 ## 关联概念
 
-- [[agent-harness]] — `part-of` harness 自带的执行约束
+- [[agent-harness]] — `part-of` harness 自带的终端沙箱：本机上的策略级执行约束
 - [[agent-sandbox]] — `contrasts` 本机上的策略级限制 vs VM 级边界
 - [[kata-containers]] — `contrasts` 不是虚拟机
 - [[aca-sandboxes]] — `contrasts` 在 microVM 里套一层会起不来

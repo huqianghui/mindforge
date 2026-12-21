@@ -40,7 +40,6 @@ related:
 **说明本页关联的 Claim**
 
 - 本页 `uses` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c03]]
-- [[generation-evaluation-separation]] `uses` 本页：[[generation-evaluation-separation-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

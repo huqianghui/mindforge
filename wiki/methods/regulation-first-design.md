@@ -103,7 +103,7 @@ related_methods:
 
 - [[cybernetics-agent-design]] — `part-of` 控制论 agent 设计在项目层面的操作方法
 - [[requisite-variety]] — `uses` 第 4 步"每类扰动都有专门调节器"的定律依据
-- [[harness-engineering]] — `implements` 用调节回路的顺序搭 harness
+- [[harness-engineering]] — `implements` 用调节回路的顺序搭 harness：先定被调节量，再按回路搭
 
 ## 关联方法
 

@@ -36,7 +36,6 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 
 ## 关联概念
 
-- [[model-context-protocol]] — `implements` MCP 本身的定义与 runtime 落点
 - [[agent-search-tools]] — `part-of` Context7 是 Agent 搜索三剑客之一
 
 ## 来源日记

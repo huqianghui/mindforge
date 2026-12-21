@@ -73,20 +73,16 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 **说明本页关联的 Claim**
 
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
-- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
-- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c11]]
-- [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]
+- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
+- [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - [[ai-native-design-tools]] `uses` 本页：[[ai-native-design-tools-c01]]、[[ai-native-design-tools-c04]]
 - [[context-engineering]] `uses` 本页：[[context-engineering-c04]]
-- [[mcp-vs-cli]] `extends` 本页：[[mcp-vs-cli-c04]]
+- [[mcp-vs-cli]] `extends` 本页：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 - 本页 `constrains` [[agent-runtime]]：[[model-context-protocol-c03]]
 - 本页 `contrasts` [[context-engineering]]：[[context-engineering-c04]]、[[model-context-protocol-c02]]
-- 本页 `extends` [[mcp-vs-cli]]：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 - 本页 `extends` [[model-harness-codesign]]：[[model-harness-codesign-c05]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
 - 本页 `uses` [[agent-harness]]：[[model-context-protocol-c03]]
-- 本页 `uses` [[agent-session-control-plane]]：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
-- 本页 `uses` [[ai-gateway]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -98,10 +94,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 ## 关联概念
 
 - [[agent-protocol-stack]] — `part-of` 协议栈里向下连工具与数据的那一层
-- [[mcp-vs-cli]] — `extends` MCP 与 CLI 的取舍、context 膨胀与 tool search
 - [[context-engineering]] — `contrasts` 学科与协议：CE 决定放什么进上下文，MCP 规定怎么接进来
-- [[ai-gateway]] — `uses` 网关上的 MCP 聚合与按工具授权
-- [[agent-session-control-plane]] — `uses` 会话 API 包成 MCP 工具
 - [[agent-runtime]] — `constrains` 暂停后 MCP 连接要重建
 - [[agent-harness]] — `uses` harness 是 MCP 客户端
 - [[model-harness-codesign]] — `extends` MCP 把接入成本转成治理成本

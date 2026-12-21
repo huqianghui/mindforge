@@ -9,7 +9,7 @@ tags:
 ### Claim: 三份文档各管一层，映射也要分两层——语义模型的 `source` / `expression` 已经在做"物理列 → 分析字段"，映射文档做的是下一步"分析模型里的记录或字段 → 本体里的对象、身份和角色"（`concept_mappings` / `object_mappings` / `link_mappings`）；几个来源各有内部键时还需要一个对照或实体解析步骤
 - **ID**：apache-ossie-c02
 - **关于**：[[apache-ossie]]、[[enterprise-ontology]]、[[semantic-layer]]
-- **关于关系**：[[apache-ossie]] `part-of` [[enterprise-ontology]]；[[enterprise-ontology]] `part-of` [[apache-ossie]]
+- **关于关系**：[[apache-ossie]] `part-of` [[enterprise-ontology]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16

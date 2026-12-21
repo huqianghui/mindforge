@@ -66,10 +66,8 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 
 - 本页 `contrasts` [[ag-ui-protocol]]：[[ag-ui-protocol-c01]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
-- 本页 `uses` [[agent-platform]]：[[agent-platform-c04]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
 - [[agent-platform]] `uses` 本页：[[agent-platform-c04]]
-- [[agent-protocol-stack]] `part-of` 本页：[[agent-protocol-stack-c01]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
 <!-- CLAIMS:END -->
 
@@ -81,8 +79,6 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 ## 关联概念
 
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
-- [[agent-platform]] — `uses` 跨框架发现靠 Agent Card
-- [[agent-runtime]] — `uses` agent 调 agent 在 runtime 里落成子会话
 - [[ag-ui-protocol]] — `contrasts` 同属 Agent 协议栈，A2A 横向连 Agent，AG-UI 向上连前端
 - [[mcp-vs-cli]] — `contrasts` MCP 管 Agent↔工具，A2A 管 Agent↔Agent；两者可嵌套（被委派的 Agent 内部用 MCP 调工具）
 - [[entra-agent-id]] — `uses` 跨 Agent 调用的工作负载身份与委派链需要独立的 Agent 身份体系承载

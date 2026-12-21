@@ -9,7 +9,7 @@ tags:
 ### Claim: Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突
 - **ID**：agent-infra-three-layers-c01
 - **关于**：[[agent-infra-three-layers]]、[[agent-platform]]
-- **关于关系**：[[agent-infra-three-layers]] `part-of` [[agent-platform]]；[[agent-platform]] `part-of` [[agent-infra-three-layers]]
+- **关于关系**：[[agent-platform]] `part-of` [[agent-infra-three-layers]]
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

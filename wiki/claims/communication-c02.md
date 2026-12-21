@@ -9,7 +9,7 @@ tags:
 ### Claim: 表达的准备顺序是先想清楚再动手——先回答目的、受众和要点，再选结构，最后才是页面或文字；交给 AI 生成时，这一步也不能省
 - **ID**：communication-c02
 - **关于**：[[communication]]、[[presentation-preparation]]
-- **关于关系**：[[communication]] `part-of` [[presentation-preparation]]；[[presentation-preparation]] `part-of` [[communication]]
+- **关于关系**：[[presentation-preparation]] `part-of` [[communication]]
 - **来源**：[[魏斯曼演讲大师课读书笔记：结构、开场与串联]]、[presentation-prep skill 仓库](https://github.com/huqianghui/presentation-prep-skill)
 - **首次出现**：2026-11-24
 - **最近更新**：2026-11-24

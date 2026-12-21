@@ -9,7 +9,7 @@ tags:
 ### Claim: 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建
 - **ID**：model-context-protocol-c03
 - **关于**：[[model-context-protocol]]、[[agent-session-control-plane]]、[[ai-gateway]]、[[agent-runtime]]、[[agent-harness]]
-- **关于关系**：[[model-context-protocol]] `uses` [[agent-session-control-plane]]；[[model-context-protocol]] `uses` [[ai-gateway]]；[[model-context-protocol]] `constrains` [[agent-runtime]]；[[model-context-protocol]] `uses` [[agent-harness]]
+- **关于关系**：[[agent-session-control-plane]] `uses` [[model-context-protocol]]；[[ai-gateway]] `uses` [[model-context-protocol]]；[[model-context-protocol]] `constrains` [[agent-runtime]]；[[model-context-protocol]] `uses` [[agent-harness]]
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29

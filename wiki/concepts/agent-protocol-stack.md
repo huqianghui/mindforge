@@ -45,10 +45,6 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 - [[a2ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
 - [[ag-ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
 - 本页 `constrains` [[relationship-based-access-control]]：[[agent-protocol-stack-c03]]
-- 本页 `part-of` [[a2a-protocol]]：[[agent-protocol-stack-c01]]
-- 本页 `part-of` [[a2ui-protocol]]：[[agent-protocol-stack-c01]]
-- 本页 `part-of` [[ag-ui-protocol]]：[[agent-protocol-stack-c01]]
-- 本页 `part-of` [[model-context-protocol]]：[[agent-protocol-stack-c01]]
 - [[model-context-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
 <!-- CLAIMS:END -->
 
@@ -58,12 +54,7 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 
 ## 关联概念
 
-- [[model-context-protocol]] — `part-of` 向下连工具与数据
-- [[a2a-protocol]] — `part-of` 横向连其他 agent
-- [[ag-ui-protocol]] — `part-of` 向上传事件流
-- [[a2ui-protocol]] — `part-of` agent 描述界面
 - [[agent-runtime]] — `part-of` runtime 对外、对下的协议面
-- [[agent-platform]] — `uses` 发现与注册依赖 A2A 卡片
 - [[agent-framework]] — `contrasts` 协议之后 framework 可互换
 - [[relationship-based-access-control]] — `constrains` 授权在协议之外
 

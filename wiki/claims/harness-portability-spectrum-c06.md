@@ -9,7 +9,7 @@ tags:
 ### Claim: harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime
 - **ID**：harness-portability-spectrum-c06
 - **关于**：[[harness-portability-spectrum]]、[[agent-harness]]
-- **关于关系**：[[harness-portability-spectrum]] `extends` [[agent-harness]]；[[agent-harness]] `extends` [[harness-portability-spectrum]]
+- **关于关系**：[[harness-portability-spectrum]] `extends` [[agent-harness]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04

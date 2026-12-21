@@ -71,10 +71,9 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - 本页 `contrasts` [[inference-routing]]：[[inference-routing-c09]]
 - 本页 `part-of` [[agent-platform]]：[[agent-platform-c02]]
 - 本页 `uses` [[a2a-protocol]]：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
-- 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]
+- 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - 本页 `uses` [[workload-identity]]：[[ai-gateway-c12]]
 - [[inference-routing]] `contrasts` 本页：[[inference-routing-c09]]
-- [[model-context-protocol]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -88,11 +87,10 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 ## 关联概念
 
 - [[workload-identity]] — `uses` Agent Grid 按 SPIFFE ID 选中成员执行策略
-- [[model-context-protocol]] — `uses` MCP 本身的定义与 runtime 落点
+- [[model-context-protocol]] — `uses` 网关上的 MCP 聚合与按工具授权
 - [[agent-runtime]] — `part-of` 模型网关与出站网关在 runtime 的数据路径上
 - [[agent-platform]] — `part-of` agent 网关是自建 agent platform 的统一入口
-- [[credential-out-of-sandbox]] — `part-of` 出站网关是"凭据由出口处可信中介注入"的那个出口
-- [[agent-session-control-plane]] — `uses` 会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查
+- [[credential-out-of-sandbox]] — `part-of` 出站网关是"凭据由出口处可信中介注入"的出口，也是 AI 网关三种角色之一
 - [[relationship-based-access-control]] — `uses` 网关的授权回调交给关系型授权决策点
 - [[a2a-protocol]] — `uses` agent 网关代理 A2A 调用、改写 Agent Card
 - [[agent-sandbox]] — `constrains` 沙箱网络策略只放行到网关，网关才是"出站唯一一条路"上的判断点

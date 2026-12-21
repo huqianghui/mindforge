@@ -9,7 +9,7 @@ tags:
 ### Claim: 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档
 - **ID**：hybrid-inference-framework-selection-c01
 - **关于**：[[hybrid-inference-framework-selection]]、[[llm-serving]]
-- **关于关系**：[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]；[[llm-serving]] `part-of` [[hybrid-inference-framework-selection]]
+- **关于关系**：[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]
 - **来源**：[[2026-06-22-周一]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-11-07

@@ -93,8 +93,6 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 ## 关联概念
 
-- [[agent-harness]] — `grounds` 本页讲怎么把 harness 做好；harness 是什么、归谁、与 framework / runtime 的边界见 agent-harness
-- [[ai-skill-formation]] — `constrains` 护栏可以分层工程化，但新人、新领域、安全关键场景下人这一层不能变薄
 - [[bitter-lesson]] — `contrasts` Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战
 - [[one-person-team]] — `produces` Harness Engineering 是实现一人团队的技术基础
 - [[rtk-token-compression]] — `uses` Token 压缩是 Harness 工程的一个环节
@@ -103,7 +101,6 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - [[online-learning]] — `contrasts` Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness
 - [[reinforcement-learning]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[skill-runtime]] — `constrains` harness + runtime 共同决定 skill 声明的依赖是否被满足，scripts 层可移植性受 runtime 约束
-- [[regulation-first-design]] — `implements` 先定被调节量、再按回路搭 harness
 - [[agent-infra-three-layers]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次
 
 ## 来源日记

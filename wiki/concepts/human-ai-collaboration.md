@@ -49,7 +49,6 @@ related:
 
 ## 关联概念
 
-- [[ai-skill-formation]] — `part-of` 子项：人这一侧的能力会不会在协作中流失、怎么练
 - [[critical-thinking]] — `uses` 人的判断底子：组合加分还是减分取决于它
 - [[skillopt]] — `uses` AI 这一侧把纠错变成能验证的技能改动
 - [[claude-code-memory-system]] — `uses` 偏好与规则放在哪一层、强制力多大

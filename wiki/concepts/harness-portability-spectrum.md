@@ -41,7 +41,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- [[agent-harness]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
 - 本页 `extends` [[agent-harness]]：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
 <!-- CLAIMS:END -->
 
@@ -55,7 +54,7 @@ related:
 
 ## 关联概念
 
-- [[agent-harness]] — `extends` harness 资产换宿主能否存活
+- [[agent-harness]] — `extends` harness 资产换宿主能否存活；harness 与 runtime 是否绑死看是不是平台自己的代码
 - [[harness-engineering]] — `part-of` 可移植性分层是 harness 资产投资决策的一个判据维度，原始 Claim 归口该页
 - [[skill-runtime]] — `uses` scripts 断层与 runtime 依赖问题界定了 skill 可移植性的下界
 - [[model-harness-codesign]] — `constrains` 第一方绑定路线的服务端工具全家桶（runtime 私有接口）天然压低跨 harness 可移植性

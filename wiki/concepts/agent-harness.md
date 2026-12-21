@@ -132,10 +132,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - 本页 `contrasts` [[agent-framework]]：[[agent-harness-c02]]
 - 本页 `contrasts` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c02]]
 - 本页 `contrasts` [[agent-runtime]]：[[agent-harness-c03]]
-- 本页 `extends` [[harness-portability-spectrum]]：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
 - 本页 `extends` [[meta-harness]]：[[meta-harness-c01]]、[[meta-harness-c04]]
-- 本页 `uses` [[agent-session-control-plane]]：[[agent-session-control-plane-c03]]
-- 本页 `uses` [[copilot-studio-harness-selection]]：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]
 - [[agent-infra-three-layers]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
 - [[agent-runtime]] `contrasts` 本页：[[agent-harness-c03]]
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]
@@ -162,19 +159,14 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 ## 关联概念
 
 - [[codex-desktop-architecture]] — `part-of` 具体实现：Codex Desktop 的架构拆解
-- [[harness-engineering]] — `grounds` 把 harness 做好的工程方法
+- [[harness-engineering]] — `grounds` harness 的概念基础；怎么把它做好见 harness-engineering
 - [[claude-code-memory-system]] — `part-of` 一个具体 harness 的记忆与指令加载机制
 - [[agent-framework]] — `contrasts` framework 是开发期材料，harness 是运行期成品
 - [[agent-runtime]] — `contrasts` harness 面向模型，runtime 面向基础设施；runtime 把 harness 当可替换进程托管
-- [[agent-session-control-plane]] — `uses` "harness 的 harness"：控制面经适配器驱动多种编码 CLI
 - [[agent-sandbox]] — `constrains` 多租户平台上 harness 自身也当不可信，整个放进沙箱免确认运行
-- [[harness-portability-spectrum]] — `extends` 资产换 harness 能否存活；harness 与 runtime 是否绑死看"是不是平台自己的代码"
-- [[model-harness-codesign]] — `extends` 第一方绑定 vs 多模型适配
-- [[copilot-studio-harness-selection]] — `uses` Copilot Studio 三种 harness 的选型
 - [[meta-harness]] — `extends` harness 优化被自动化为搜索问题
 - [[agent-infra-three-layers]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
 - [[agent-platform]] — `contrasts` 调用方不应关心 agent 背后是哪个 harness
-- [[harness-terminal-sandbox]] — `part-of` harness 自带的终端沙箱：本机上的策略级执行约束
 
 ## 来源日记
 

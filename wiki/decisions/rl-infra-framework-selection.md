@@ -100,7 +100,6 @@ related_methods: []
 - [[reinforcement-learning]] — `grounds` Agent RL=系统问题而非算法问题，是本选型逻辑的理论根基
 - [[agent-lightning]] — `produces` agent-lightning 架构锁定 VERL，约束了上层可选的 RL 后端
 - [[distributed-training-parallelism]] — `constrains` 训练后端 FSDP/Megatron 的适用规模直接决定 VERL/Slime 的取舍边界
-- [[automatic-prompt-optimization]] — `constrains` APO 的摆动主要来自评估噪声，同一个 reward 进 RL 后仍是第一大不稳定源，选框架前先把 reward / eval 做稳
 
 ## 来源
 

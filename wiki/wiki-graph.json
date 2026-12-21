@@ -2,12 +2,12 @@
   "generated_at": "2026-12-21",
   "stats": {
     "nodes": 209,
-    "links": 1027,
+    "links": 934,
     "orphan_links_removed": 0,
     "claims": 1361,
     "claims_multi_about": 353,
     "claim_links": 37,
-    "links_with_evidence": 274,
+    "links_with_evidence": 245,
     "categories": 16
   },
   "nodes": [
@@ -1474,11 +1474,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-infra-three-layers",
-              "relation_type": "part-of",
-              "target": "agent-platform"
-            },
-            {
               "source": "agent-platform",
               "relation_type": "part-of",
               "target": "agent-infra-three-layers"
@@ -2274,29 +2269,14 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-platform",
-              "relation_type": "implements",
-              "target": "copilot-studio"
-            },
-            {
               "source": "copilot-studio",
               "relation_type": "implements",
               "target": "agent-platform"
             },
             {
-              "source": "agent-platform",
-              "relation_type": "implements",
-              "target": "foundry-agent-service"
-            },
-            {
               "source": "foundry-agent-service",
               "relation_type": "implements",
               "target": "agent-platform"
-            },
-            {
-              "source": "agent-platform",
-              "relation_type": "implements",
-              "target": "copilot-managed-runtime"
             },
             {
               "source": "copilot-managed-runtime",
@@ -2368,11 +2348,6 @@
               "source": "agent-platform",
               "relation_type": "uses",
               "target": "a2a-protocol"
-            },
-            {
-              "source": "a2a-protocol",
-              "relation_type": "uses",
-              "target": "agent-platform"
             }
           ],
           "relations": []
@@ -2508,19 +2483,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-protocol-stack",
-              "relation_type": "part-of",
-              "target": "a2a-protocol"
-            },
-            {
               "source": "a2a-protocol",
               "relation_type": "part-of",
               "target": "agent-protocol-stack"
-            },
-            {
-              "source": "agent-protocol-stack",
-              "relation_type": "part-of",
-              "target": "a2ui-protocol"
             },
             {
               "source": "a2ui-protocol",
@@ -2528,19 +2493,9 @@
               "target": "agent-protocol-stack"
             },
             {
-              "source": "agent-protocol-stack",
-              "relation_type": "part-of",
-              "target": "ag-ui-protocol"
-            },
-            {
               "source": "ag-ui-protocol",
               "relation_type": "part-of",
               "target": "agent-protocol-stack"
-            },
-            {
-              "source": "agent-protocol-stack",
-              "relation_type": "part-of",
-              "target": "model-context-protocol"
             },
             {
               "source": "model-context-protocol",
@@ -2712,11 +2667,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-runtime",
-              "relation_type": "part-of",
-              "target": "durable-execution"
-            },
-            {
               "source": "durable-execution",
               "relation_type": "part-of",
               "target": "agent-runtime"
@@ -2740,11 +2690,6 @@
           "evidence_type": "实测经验",
           "review": "2026-11-16 确认——依据：来源 [[AKS-Agent-Runtime系列10：为什么在AKS上自建]]（2026-11-15 修订），修订后原文仍含本条的数字与结论",
           "about_relations": [
-            {
-              "source": "agent-runtime",
-              "relation_type": "part-of",
-              "target": "agent-session-control-plane"
-            },
             {
               "source": "agent-session-control-plane",
               "relation_type": "part-of",
@@ -2939,11 +2884,6 @@
           "evidence_type": "",
           "review": "",
           "about_relations": [
-            {
-              "source": "agent-sandbox",
-              "relation_type": "part-of",
-              "target": "kata-containers"
-            },
             {
               "source": "kata-containers",
               "relation_type": "part-of",
@@ -3192,11 +3132,6 @@
           "evidence_type": "",
           "review": "",
           "about_relations": [
-            {
-              "source": "agent-sandbox",
-              "relation_type": "constrains",
-              "target": "relationship-based-access-control"
-            },
             {
               "source": "relationship-based-access-control",
               "relation_type": "constrains",
@@ -3604,11 +3539,6 @@
               "source": "agent-session-control-plane",
               "relation_type": "uses",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "uses",
-              "target": "agent-session-control-plane"
             }
           ],
           "relations": []
@@ -3757,11 +3687,6 @@
               "source": "agent-session-control-plane",
               "relation_type": "uses",
               "target": "model-context-protocol"
-            },
-            {
-              "source": "model-context-protocol",
-              "relation_type": "uses",
-              "target": "agent-session-control-plane"
             }
           ],
           "relations": []
@@ -4138,11 +4063,6 @@
               "source": "ai-gateway",
               "relation_type": "uses",
               "target": "model-context-protocol"
-            },
-            {
-              "source": "model-context-protocol",
-              "relation_type": "uses",
-              "target": "ai-gateway"
             }
           ],
           "relations": []
@@ -4331,11 +4251,6 @@
               "source": "ai-gateway",
               "relation_type": "uses",
               "target": "model-context-protocol"
-            },
-            {
-              "source": "model-context-protocol",
-              "relation_type": "uses",
-              "target": "ai-gateway"
             }
           ],
           "relations": []
@@ -5070,11 +4985,6 @@
               "source": "apache-ossie",
               "relation_type": "part-of",
               "target": "enterprise-ontology"
-            },
-            {
-              "source": "enterprise-ontology",
-              "relation_type": "part-of",
-              "target": "apache-ossie"
             }
           ],
           "relations": []
@@ -7116,11 +7026,6 @@
           "evidence_type": "实测经验",
           "review": "",
           "about_relations": [
-            {
-              "source": "communication",
-              "relation_type": "part-of",
-              "target": "presentation-preparation"
-            },
             {
               "source": "presentation-preparation",
               "relation_type": "part-of",
@@ -9972,11 +9877,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "cybernetics-agent-design",
-              "relation_type": "part-of",
-              "target": "online-learning"
-            },
-            {
               "source": "online-learning",
               "relation_type": "part-of",
               "target": "cybernetics-agent-design"
@@ -11033,9 +10933,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "enterprise-ontology",
+              "source": "semantic-layer",
               "relation_type": "part-of",
-              "target": "semantic-layer"
+              "target": "enterprise-ontology"
             }
           ],
           "relations": []
@@ -11132,11 +11032,6 @@
               "source": "fabric-iq",
               "relation_type": "implements",
               "target": "enterprise-ontology"
-            },
-            {
-              "source": "enterprise-ontology",
-              "relation_type": "part-of",
-              "target": "semantic-layer"
             },
             {
               "source": "semantic-layer",
@@ -11248,11 +11143,6 @@
           "review": "2026-12-14 核对——依据：arXiv 2612.10226v1 §3.1 与 §3.3：三层存成三个互相引用的 YAML（Ossie 的 semantic_model、mapping、ontology），原始数据湖需要的解析规则、非等值连接、编码含义、条件映射放在 Ossie 官方 custom_extensions 下；O 层写的 SQL 约束由 DuckDB 执行",
           "about_relations": [
             {
-              "source": "enterprise-ontology",
-              "relation_type": "part-of",
-              "target": "semantic-layer"
-            },
-            {
               "source": "semantic-layer",
               "relation_type": "part-of",
               "target": "enterprise-ontology"
@@ -11279,19 +11169,14 @@
           "review": "",
           "about_relations": [
             {
-              "source": "enterprise-ontology",
-              "relation_type": "part-of",
-              "target": "semantic-layer"
-            },
-            {
               "source": "semantic-layer",
               "relation_type": "part-of",
               "target": "enterprise-ontology"
             },
             {
-              "source": "enterprise-ontology",
+              "source": "owl",
               "relation_type": "part-of",
-              "target": "owl"
+              "target": "enterprise-ontology"
             }
           ],
           "relations": []
@@ -12776,11 +12661,6 @@
           "evidence_type": "理论（长效）",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [
-            {
-              "source": "generation-evaluation-separation",
-              "relation_type": "uses",
-              "target": "ai-writing-fingerprint"
-            },
             {
               "source": "ai-writing-fingerprint",
               "relation_type": "uses",
@@ -14464,11 +14344,6 @@
               "source": "harness-portability-spectrum",
               "relation_type": "extends",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "extends",
-              "target": "harness-portability-spectrum"
             }
           ],
           "relations": []
@@ -14545,11 +14420,6 @@
               "source": "harness-portability-spectrum",
               "relation_type": "extends",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "extends",
-              "target": "harness-portability-spectrum"
             }
           ],
           "relations": []
@@ -14591,11 +14461,6 @@
               "source": "harness-portability-spectrum",
               "relation_type": "extends",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "extends",
-              "target": "harness-portability-spectrum"
             }
           ],
           "relations": []
@@ -16190,11 +16055,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "llm-serving",
-              "relation_type": "part-of",
-              "target": "hybrid-inference-framework-selection"
-            },
-            {
               "source": "hybrid-inference-framework-selection",
               "relation_type": "part-of",
               "target": "llm-serving"
@@ -16730,11 +16590,6 @@
               "source": "mcp-vs-cli",
               "relation_type": "extends",
               "target": "model-context-protocol"
-            },
-            {
-              "source": "model-context-protocol",
-              "relation_type": "extends",
-              "target": "mcp-vs-cli"
             }
           ],
           "relations": []
@@ -16756,9 +16611,9 @@
           "review": "2026-11-22 确认——依据：[microsoft/azure-skills](https://github.com/microsoft/azure-skills)：官方插件把 skills（何时用哪条 Azure 工作流）与 Azure MCP（操作在线资源）打包，部署依赖 az / azd CLI",
           "about_relations": [
             {
-              "source": "model-context-protocol",
+              "source": "mcp-vs-cli",
               "relation_type": "extends",
-              "target": "mcp-vs-cli"
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -16780,9 +16635,9 @@
           "review": "2026-11-22 确认——依据：[WebMCP 规范草案](https://webmachinelearning.github.io/webmcp) 与 [Chrome Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api)：`document.modelContext.registerTool` 注册页面工具；Chrome 侧仍标实验特性，置信度不升",
           "about_relations": [
             {
-              "source": "model-context-protocol",
+              "source": "mcp-vs-cli",
               "relation_type": "extends",
-              "target": "mcp-vs-cli"
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -16822,9 +16677,9 @@
           "review": "2026-11-29 确认——依据：Blender 官方仓库 [lab/blender_mcp](https://projects.blender.org/lab/blender_mcp) README：\"MCP Client ⇐ MCP/stdio ⇒ blender-mcp ⇐ TCP socket ⇒ Blender Add-on\"，MCP Server 是 `mcp/blmcp/` 下的 Python 包、入口 `blender-mcp`，add-on 偏好面板配置 host / port——\"MCP 只是连接、两段不同通信、运行方式与分发方式分开\"均成立",
           "about_relations": [
             {
-              "source": "model-context-protocol",
+              "source": "mcp-vs-cli",
               "relation_type": "extends",
-              "target": "mcp-vs-cli"
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -17198,14 +17053,14 @@
           "review": "",
           "about_relations": [
             {
-              "source": "model-context-protocol",
+              "source": "agent-session-control-plane",
               "relation_type": "uses",
-              "target": "agent-session-control-plane"
+              "target": "model-context-protocol"
             },
             {
-              "source": "model-context-protocol",
+              "source": "ai-gateway",
               "relation_type": "uses",
-              "target": "ai-gateway"
+              "target": "model-context-protocol"
             },
             {
               "source": "model-context-protocol",
@@ -17237,9 +17092,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "model-context-protocol",
+              "source": "ai-gateway",
               "relation_type": "uses",
-              "target": "ai-gateway"
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -27960,11 +27815,6 @@
               "source": "presentation-preparation",
               "relation_type": "implements",
               "target": "skill-pattern"
-            },
-            {
-              "source": "skill-pattern",
-              "relation_type": "implements",
-              "target": "presentation-preparation"
             }
           ],
           "relations": []
@@ -28950,11 +28800,6 @@
               "source": "video-model-test-plan",
               "relation_type": "part-of",
               "target": "video-generation-model"
-            },
-            {
-              "source": "video-generation-model",
-              "relation_type": "part-of",
-              "target": "video-model-test-plan"
             }
           ],
           "relations": []
@@ -29285,11 +29130,6 @@
               "source": "aks-vs-aca-sandbox",
               "relation_type": "part-of",
               "target": "agent-sandbox"
-            },
-            {
-              "source": "agent-sandbox",
-              "relation_type": "part-of",
-              "target": "aks-vs-aca-sandbox"
             }
           ],
           "relations": []
@@ -29591,11 +29431,6 @@
               "source": "copilot-studio-harness-selection",
               "relation_type": "uses",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "uses",
-              "target": "copilot-studio-harness-selection"
             }
           ],
           "relations": [
@@ -29633,11 +29468,6 @@
               "source": "copilot-studio-harness-selection",
               "relation_type": "uses",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "uses",
-              "target": "copilot-studio-harness-selection"
             }
           ],
           "relations": []
@@ -29662,11 +29492,6 @@
               "source": "copilot-studio-harness-selection",
               "relation_type": "uses",
               "target": "agent-harness"
-            },
-            {
-              "source": "agent-harness",
-              "relation_type": "uses",
-              "target": "copilot-studio-harness-selection"
             }
           ],
           "relations": []
@@ -29731,11 +29556,6 @@
           "evidence_type": "",
           "review": "2026-11-07 修订——依据：[Introducing the Microsoft Copilot harness in Foundry Agent Service](https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry)",
           "about_relations": [
-            {
-              "source": "foundry-agent-type-selection",
-              "relation_type": "grounds",
-              "target": "agent-runtime"
-            },
             {
               "source": "agent-runtime",
               "relation_type": "grounds",
@@ -29979,11 +29799,6 @@
               "source": "hybrid-inference-framework-selection",
               "relation_type": "part-of",
               "target": "llm-serving"
-            },
-            {
-              "source": "llm-serving",
-              "relation_type": "part-of",
-              "target": "hybrid-inference-framework-selection"
             }
           ],
           "relations": []
@@ -30991,21 +30806,6 @@
     },
     {
       "source": "a2a-protocol",
-      "target": "agent-platform",
-      "relation_type": "uses",
-      "description": "跨框架发现靠 Agent Card",
-      "evidence": [
-        "agent-platform-c04"
-      ]
-    },
-    {
-      "source": "a2a-protocol",
-      "target": "agent-runtime",
-      "relation_type": "uses",
-      "description": "agent 调 agent 在 runtime 里落成子会话"
-    },
-    {
-      "source": "a2a-protocol",
       "target": "ag-ui-protocol",
       "relation_type": "contrasts",
       "description": "同属 Agent 协议栈，A2A 横向连 Agent，AG-UI 向上连前端",
@@ -31203,12 +31003,6 @@
     },
     {
       "source": "ag-ui-protocol",
-      "target": "agent-framework",
-      "relation_type": "uses",
-      "description": "前端经 AG-UI 对接任意 framework backend"
-    },
-    {
-      "source": "ag-ui-protocol",
       "target": "azure-copilot-ecosystem",
       "relation_type": "part-of",
       "description": "AG-UI 是 Foundry \"custom protocols\" 之一，Microsoft Agent Framework 已支持",
@@ -31363,7 +31157,7 @@
       "source": "agent-harness",
       "target": "harness-engineering",
       "relation_type": "grounds",
-      "description": "把 harness 做好的工程方法"
+      "description": "harness 的概念基础；怎么把它做好见 harness-engineering"
     },
     {
       "source": "agent-harness",
@@ -31391,48 +31185,11 @@
     },
     {
       "source": "agent-harness",
-      "target": "agent-session-control-plane",
-      "relation_type": "uses",
-      "description": "\"harness 的 harness\"：控制面经适配器驱动多种编码 CLI",
-      "evidence": [
-        "agent-session-control-plane-c03"
-      ]
-    },
-    {
-      "source": "agent-harness",
       "target": "agent-sandbox",
       "relation_type": "constrains",
       "description": "多租户平台上 harness 自身也当不可信，整个放进沙箱免确认运行",
       "evidence": [
         "agent-sandbox-c09"
-      ]
-    },
-    {
-      "source": "agent-harness",
-      "target": "harness-portability-spectrum",
-      "relation_type": "extends",
-      "description": "资产换 harness 能否存活；harness 与 runtime 是否绑死看\"是不是平台自己的代码\"",
-      "evidence": [
-        "harness-portability-spectrum-c02",
-        "harness-portability-spectrum-c06",
-        "harness-portability-spectrum-c08"
-      ]
-    },
-    {
-      "source": "agent-harness",
-      "target": "model-harness-codesign",
-      "relation_type": "extends",
-      "description": "第一方绑定 vs 多模型适配"
-    },
-    {
-      "source": "agent-harness",
-      "target": "copilot-studio-harness-selection",
-      "relation_type": "uses",
-      "description": "Copilot Studio 三种 harness 的选型",
-      "evidence": [
-        "copilot-studio-harness-selection-c01",
-        "copilot-studio-harness-selection-c02",
-        "copilot-studio-harness-selection-c03"
       ]
     },
     {
@@ -31461,18 +31218,6 @@
       "description": "调用方不应关心 agent 背后是哪个 harness"
     },
     {
-      "source": "agent-harness",
-      "target": "harness-terminal-sandbox",
-      "relation_type": "part-of",
-      "description": "harness 自带的终端沙箱：本机上的策略级执行约束"
-    },
-    {
-      "source": "agent-infra-three-layers",
-      "target": "agent-framework",
-      "relation_type": "part-of",
-      "description": "Framework 层"
-    },
-    {
       "source": "agent-infra-three-layers",
       "target": "agent-harness",
       "relation_type": "contrasts",
@@ -31480,27 +31225,6 @@
       "evidence": [
         "agent-infra-three-layers-c02"
       ]
-    },
-    {
-      "source": "agent-infra-three-layers",
-      "target": "agent-runtime",
-      "relation_type": "part-of",
-      "description": "Runtime 层"
-    },
-    {
-      "source": "agent-infra-three-layers",
-      "target": "agent-platform",
-      "relation_type": "part-of",
-      "description": "Platform 层（狭义）",
-      "evidence": [
-        "agent-infra-three-layers-c01"
-      ]
-    },
-    {
-      "source": "agent-infra-three-layers",
-      "target": "agent-sandbox",
-      "relation_type": "part-of",
-      "description": "Runtime 层的隔离原语与沙箱编排两个子层"
     },
     {
       "source": "agent-infra-three-layers",
@@ -31638,12 +31362,6 @@
     },
     {
       "source": "agent-platform",
-      "target": "agent-registry",
-      "relation_type": "part-of",
-      "description": "注册与发现这一层"
-    },
-    {
-      "source": "agent-platform",
       "target": "agent-fleet-management",
       "relation_type": "contrasts",
       "description": "platform 管造和跑、治理止于自家托管；fleet 管跨平台运营"
@@ -31656,48 +31374,9 @@
     },
     {
       "source": "agent-platform",
-      "target": "foundry-agent-type-selection",
-      "relation_type": "part-of",
-      "description": "Foundry 上 Prompt / Hosted 的选型"
-    },
-    {
-      "source": "agent-platform",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "广义 platform 的核心；与狭义 platform 相比，runtime 在数据路径上逐请求执行，platform 管台账与合规"
-    },
-    {
-      "source": "agent-platform",
-      "target": "copilot-studio",
-      "relation_type": "implements",
-      "description": "三层全包的托管 agent platform",
-      "evidence": [
-        "agent-platform-c01"
-      ]
-    },
-    {
-      "source": "agent-platform",
-      "target": "foundry-agent-service",
-      "relation_type": "implements",
-      "description": "Prompt Agent 全包、Hosted Agent 托管 runtime",
-      "evidence": [
-        "agent-platform-c01"
-      ]
-    },
-    {
-      "source": "agent-platform",
-      "target": "copilot-managed-runtime",
-      "relation_type": "implements",
-      "description": "M365 侧托管应用的平台，替你承担身份、分享与治理",
-      "evidence": [
-        "agent-platform-c01"
-      ]
-    },
-    {
-      "source": "agent-platform",
-      "target": "entra-agent-id",
-      "relation_type": "part-of",
-      "description": "platform 的身份一环"
     },
     {
       "source": "agent-platform",
@@ -31718,7 +31397,7 @@
       "source": "agent-platform",
       "target": "reconciliation-loop",
       "relation_type": "uses",
-      "description": "controller 周期复查 skills 包 digest"
+      "description": "controller 周期复查 skills 包 digest（agent 定义的调和）"
     },
     {
       "source": "agent-platform",
@@ -31743,51 +31422,9 @@
     },
     {
       "source": "agent-protocol-stack",
-      "target": "model-context-protocol",
-      "relation_type": "part-of",
-      "description": "向下连工具与数据",
-      "evidence": [
-        "agent-protocol-stack-c01"
-      ]
-    },
-    {
-      "source": "agent-protocol-stack",
-      "target": "a2a-protocol",
-      "relation_type": "part-of",
-      "description": "横向连其他 agent",
-      "evidence": [
-        "agent-protocol-stack-c01"
-      ]
-    },
-    {
-      "source": "agent-protocol-stack",
-      "target": "ag-ui-protocol",
-      "relation_type": "part-of",
-      "description": "向上传事件流",
-      "evidence": [
-        "agent-protocol-stack-c01"
-      ]
-    },
-    {
-      "source": "agent-protocol-stack",
-      "target": "a2ui-protocol",
-      "relation_type": "part-of",
-      "description": "agent 描述界面",
-      "evidence": [
-        "agent-protocol-stack-c01"
-      ]
-    },
-    {
-      "source": "agent-protocol-stack",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "runtime 对外、对下的协议面"
-    },
-    {
-      "source": "agent-protocol-stack",
-      "target": "agent-platform",
-      "relation_type": "uses",
-      "description": "发现与注册依赖 A2A 卡片"
     },
     {
       "source": "agent-protocol-stack",
@@ -31824,81 +31461,15 @@
     },
     {
       "source": "agent-runtime",
-      "target": "agent-protocol-stack",
-      "relation_type": "part-of",
-      "description": "runtime 对外、对下的协议面"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "agent-sandbox",
-      "relation_type": "part-of",
-      "description": "执行平面：隔离原语与沙箱编排"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "actor-snapshot-scheduling",
-      "relation_type": "part-of",
-      "description": "调度与生命周期子层"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "agent-session-control-plane",
-      "relation_type": "part-of",
-      "description": "会话平面，AKS 上最重的自研",
-      "evidence": [
-        "agent-runtime-c02"
-      ]
-    },
-    {
-      "source": "agent-runtime",
-      "target": "durable-execution",
-      "relation_type": "part-of",
-      "description": "持久执行子层",
-      "evidence": [
-        "agent-runtime-c01"
-      ]
-    },
-    {
-      "source": "agent-runtime",
-      "target": "reconciliation-loop",
-      "relation_type": "part-of",
-      "description": "回收与对账"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "ai-gateway",
-      "relation_type": "part-of",
-      "description": "模型网关与出站网关"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "credential-out-of-sandbox",
-      "relation_type": "part-of",
-      "description": "治理平面的凭据注入"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "relationship-based-access-control",
-      "relation_type": "part-of",
-      "description": "治理平面的逐请求授权"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "workload-identity",
-      "relation_type": "part-of",
-      "description": "治理平面里认工作负载的那一层"
-    },
-    {
-      "source": "agent-runtime",
       "target": "a2a-protocol",
       "relation_type": "uses",
-      "description": "agent 调 agent 的协议面"
+      "description": "agent 调 agent 的协议面，在 runtime 里落成子会话"
     },
     {
       "source": "agent-runtime",
       "target": "entra-agent-id",
       "relation_type": "uses",
-      "description": "agent 身份"
+      "description": "agent 身份：runtime 里 agent 以谁的身份行事"
     },
     {
       "source": "agent-runtime",
@@ -31929,12 +31500,6 @@
     },
     {
       "source": "agent-runtime",
-      "target": "foundry-agent-service",
-      "relation_type": "implements",
-      "description": "Hosted Agent 是托管的 runtime"
-    },
-    {
-      "source": "agent-runtime",
       "target": "foundry-agent-type-selection",
       "relation_type": "grounds",
       "description": "Prompt / Hosted 的分水岭正是 runtime 归属",
@@ -31947,12 +31512,6 @@
       "target": "copilot-managed-runtime",
       "relation_type": "contrasts",
       "description": "同名不同物"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "resident-vs-session-agent-runtime",
-      "relation_type": "part-of",
-      "description": "自建 runtime 的两种形态（会话调度、常驻实例）与混合形态的选择"
     },
     {
       "source": "agent-runtime",
@@ -31992,15 +31551,6 @@
     },
     {
       "source": "agent-sandbox",
-      "target": "relationship-based-access-control",
-      "relation_type": "constrains",
-      "description": "沙箱能对外做什么以三方交集为准",
-      "evidence": [
-        "agent-sandbox-c14"
-      ]
-    },
-    {
-      "source": "agent-sandbox",
       "target": "ai-gateway",
       "relation_type": "uses",
       "description": "出站只剩一条路，路上的判断在网关"
@@ -32009,16 +31559,7 @@
       "source": "agent-sandbox",
       "target": "reconciliation-loop",
       "relation_type": "uses",
-      "description": "agent 网络策略由 operator 按平台登记调和生成"
-    },
-    {
-      "source": "agent-sandbox",
-      "target": "kata-containers",
-      "relation_type": "part-of",
-      "description": "隔离原语：AKS Pod Sandboxing 的 Kata VM",
-      "evidence": [
-        "agent-sandbox-c01"
-      ]
+      "description": "agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读"
     },
     {
       "source": "agent-sandbox",
@@ -32045,15 +31586,6 @@
       ]
     },
     {
-      "source": "agent-sandbox",
-      "target": "aks-vs-aca-sandbox",
-      "relation_type": "part-of",
-      "description": "隔离层在 Azure 上的选型",
-      "evidence": [
-        "aks-vs-aca-sandbox-c01"
-      ]
-    },
-    {
       "source": "agent-search-tools",
       "target": "context-engineering",
       "relation_type": "part-of",
@@ -32063,9 +31595,10 @@
       "source": "agent-session-control-plane",
       "target": "model-context-protocol",
       "relation_type": "uses",
-      "description": "MCP 本身的定义与 runtime 落点",
+      "description": "会话 API 包成 MCP 工具",
       "evidence": [
-        "agent-session-control-plane-c11"
+        "agent-session-control-plane-c11",
+        "model-context-protocol-c03"
       ]
     },
     {
@@ -32081,7 +31614,7 @@
       "source": "agent-session-control-plane",
       "target": "agent-harness",
       "relation_type": "uses",
-      "description": "\"harness 的 harness\"：控制面经适配器驱动编码 harness",
+      "description": "\"harness 的 harness\"：控制面经适配器驱动多种编码 CLI",
       "evidence": [
         "agent-session-control-plane-c03"
       ]
@@ -32138,7 +31671,7 @@
       "source": "agent-session-control-plane",
       "target": "ai-gateway",
       "relation_type": "uses",
-      "description": "会话身份在网关一跳被回查；参考实现没有独立的 agent 网关"
+      "description": "会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查"
     },
     {
       "source": "agent-zero",
@@ -32213,10 +31746,12 @@
       "source": "ai-gateway",
       "target": "model-context-protocol",
       "relation_type": "uses",
-      "description": "MCP 本身的定义与 runtime 落点",
+      "description": "网关上的 MCP 聚合与按工具授权",
       "evidence": [
         "ai-gateway-c04",
-        "ai-gateway-c13"
+        "ai-gateway-c13",
+        "model-context-protocol-c03",
+        "model-context-protocol-c04"
       ]
     },
     {
@@ -32238,13 +31773,7 @@
       "source": "ai-gateway",
       "target": "credential-out-of-sandbox",
       "relation_type": "part-of",
-      "description": "出站网关是\"凭据由出口处可信中介注入\"的那个出口"
-    },
-    {
-      "source": "ai-gateway",
-      "target": "agent-session-control-plane",
-      "relation_type": "uses",
-      "description": "会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查"
+      "description": "出站网关是\"凭据由出口处可信中介注入\"的出口，也是 AI 网关三种角色之一"
     },
     {
       "source": "ai-gateway",
@@ -32829,27 +32358,6 @@
       ]
     },
     {
-      "source": "communication",
-      "target": "presentation",
-      "relation_type": "part-of",
-      "description": "说：演讲的结构、开场与串联"
-    },
-    {
-      "source": "communication",
-      "target": "ai-writing-fingerprint",
-      "relation_type": "part-of",
-      "description": "写：书面表达里的 AI 味与去除方法"
-    },
-    {
-      "source": "communication",
-      "target": "presentation-preparation",
-      "relation_type": "part-of",
-      "description": "说之前的准备流程",
-      "evidence": [
-        "communication-c02"
-      ]
-    },
-    {
       "source": "compute-locus-spectrum",
       "target": "voice-live-agent",
       "relation_type": "grounds",
@@ -33018,12 +32526,6 @@
       "description": "压缩后从磁盘重新注入指令，与\"压缩 + 完整日志按需取回\"同一思路"
     },
     {
-      "source": "context-engineering",
-      "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
-      "description": "供应链里\"即时检索\"那一段的架构选择，含 agentic 检索"
-    },
-    {
       "source": "context-explosion",
       "target": "context-engineering",
       "relation_type": "constrains",
@@ -33073,12 +32575,6 @@
       "target": "conjugate-transformation",
       "relation_type": "uses",
       "description": "投影过程本质上是一种共轭变换（选择性编码）"
-    },
-    {
-      "source": "context7",
-      "target": "model-context-protocol",
-      "relation_type": "implements",
-      "description": "MCP 本身的定义与 runtime 落点"
     },
     {
       "source": "context7",
@@ -33355,27 +32851,9 @@
     },
     {
       "source": "credential-out-of-sandbox",
-      "target": "ai-gateway",
-      "relation_type": "part-of",
-      "description": "出站网关是 AI 网关三种角色之一"
-    },
-    {
-      "source": "credential-out-of-sandbox",
       "target": "relationship-based-access-control",
       "relation_type": "uses",
       "description": "\"授权通过\"由关系判断给出"
-    },
-    {
-      "source": "critical-thinking",
-      "target": "six-layer-thinking-loop",
-      "relation_type": "part-of",
-      "description": "怎么想：一条可以反复走的六层循环"
-    },
-    {
-      "source": "critical-thinking",
-      "target": "is-ought-problem",
-      "relation_type": "part-of",
-      "description": "从\"事情是这样\"走到\"所以应该这样\"时要补出的那条原则"
     },
     {
       "source": "critical-thinking",
@@ -33403,39 +32881,6 @@
       "target": "skill-runtime",
       "relation_type": "contrasts",
       "description": "Skill Runtime 对应控制论中缺位的 L5 状态观测层"
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "negative-feedback",
-      "relation_type": "part-of",
-      "description": "负反馈是控制论的核心机制之一"
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "reconciliation-loop",
-      "relation_type": "implements",
-      "description": "Kubernetes controller 的调和循环是控制论反馈闭环的工程形态"
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "online-learning",
-      "relation_type": "part-of",
-      "description": "四概念辨析里的一档：控制层不改参数，在线学习把控制器写进模型内部（自适应控制）",
-      "evidence": [
-        "cybernetics-agent-design-c10"
-      ]
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "requisite-variety",
-      "relation_type": "grounds",
-      "description": "Regulation 立场与约束维度匹配不确定性的定律依据"
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "regulation-first-design",
-      "relation_type": "part-of",
-      "description": "按调节回路顺序组织项目 harness 的操作方法"
     },
     {
       "source": "cybernetics-agent-design",
@@ -33637,12 +33082,6 @@
     },
     {
       "source": "enterprise-ontology",
-      "target": "ontology-coverage-testing",
-      "relation_type": "part-of",
-      "description": "落地验证：按执行方式逐元素标注、绑定检查、按关系路径出题"
-    },
-    {
-      "source": "enterprise-ontology",
       "target": "graphrag",
       "relation_type": "contrasts",
       "description": "有栏目没内容 vs 有内容没栏目；关系实例的\"从文档抽取\"一类",
@@ -33660,52 +33099,10 @@
       ]
     },
     {
-      "source": "enterprise-ontology",
-      "target": "owl",
-      "relation_type": "part-of",
-      "description": "子项：写本体的标准语言（开放世界语义、OWL 2 QL / EL 子集、推论物化）",
-      "evidence": [
-        "enterprise-ontology-c26"
-      ]
-    },
-    {
-      "source": "enterprise-ontology",
-      "target": "ontology-learning",
-      "relation_type": "part-of",
-      "description": "子项：本体从哪来、LLM 能建到哪一步"
-    },
-    {
-      "source": "enterprise-ontology",
-      "target": "semantic-layer",
-      "relation_type": "part-of",
-      "description": "子项（按 OntologyBench 的广义切法是 S 层）：语义模型管\"怎么算\"，与本体管\"是什么\"并列、不能互相替代",
-      "evidence": [
-        "enterprise-ontology-c15",
-        "enterprise-ontology-c20",
-        "enterprise-ontology-c25",
-        "enterprise-ontology-c26"
-      ]
-    },
-    {
-      "source": "enterprise-ontology",
-      "target": "apache-ossie",
-      "relation_type": "part-of",
-      "description": "子项：跨工具交换语义模型、本体与映射三份文档的开放格式",
-      "evidence": [
-        "apache-ossie-c02"
-      ]
-    },
-    {
       "source": "entra-agent-id",
       "target": "agent-platform",
       "relation_type": "part-of",
       "description": "agent platform 的身份一环"
-    },
-    {
-      "source": "entra-agent-id",
-      "target": "agent-runtime",
-      "relation_type": "uses",
-      "description": "runtime 里 agent 以谁的身份行事"
     },
     {
       "source": "entra-agent-id",
@@ -34002,15 +33399,6 @@
       ]
     },
     {
-      "source": "generation-evaluation-separation",
-      "target": "ai-writing-fingerprint",
-      "relation_type": "uses",
-      "description": "Writer → Humanizer → Reviewer 是去 AI 味的 agent 层做法",
-      "evidence": [
-        "generation-evaluation-separation-c03"
-      ]
-    },
-    {
       "source": "github-copilot",
       "target": "azure-copilot-ecosystem",
       "relation_type": "part-of",
@@ -34241,18 +33629,6 @@
     },
     {
       "source": "harness-engineering",
-      "target": "agent-harness",
-      "relation_type": "grounds",
-      "description": "本页讲怎么把 harness 做好；harness 是什么、归谁、与 framework / runtime 的边界见 agent-harness"
-    },
-    {
-      "source": "harness-engineering",
-      "target": "ai-skill-formation",
-      "relation_type": "constrains",
-      "description": "护栏可以分层工程化，但新人、新领域、安全关键场景下人这一层不能变薄"
-    },
-    {
-      "source": "harness-engineering",
       "target": "bitter-lesson",
       "relation_type": "contrasts",
       "description": "Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战"
@@ -34301,12 +33677,6 @@
     },
     {
       "source": "harness-engineering",
-      "target": "regulation-first-design",
-      "relation_type": "implements",
-      "description": "先定被调节量、再按回路搭 harness"
-    },
-    {
-      "source": "harness-engineering",
       "target": "agent-infra-three-layers",
       "relation_type": "contrasts",
       "description": "harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次"
@@ -34315,7 +33685,7 @@
       "source": "harness-portability-spectrum",
       "target": "agent-harness",
       "relation_type": "extends",
-      "description": "harness 资产换宿主能否存活",
+      "description": "harness 资产换宿主能否存活；harness 与 runtime 是否绑死看是不是平台自己的代码",
       "evidence": [
         "harness-portability-spectrum-c02",
         "harness-portability-spectrum-c06",
@@ -34362,7 +33732,7 @@
       "source": "harness-terminal-sandbox",
       "target": "agent-harness",
       "relation_type": "part-of",
-      "description": "harness 自带的执行约束"
+      "description": "harness 自带的终端沙箱：本机上的策略级执行约束"
     },
     {
       "source": "harness-terminal-sandbox",
@@ -34437,12 +33807,6 @@
         "hermes-agent-c02",
         "hermes-agent-c03"
       ]
-    },
-    {
-      "source": "human-ai-collaboration",
-      "target": "ai-skill-formation",
-      "relation_type": "part-of",
-      "description": "子项：人这一侧的能力会不会在协作中流失、怎么练"
     },
     {
       "source": "human-ai-collaboration",
@@ -34645,37 +34009,9 @@
     },
     {
       "source": "llm-serving",
-      "target": "hybrid-linear-attention-architecture",
-      "relation_type": "part-of",
-      "description": "模型架构层：注意力怎么存记忆"
-    },
-    {
-      "source": "llm-serving",
-      "target": "prefix-caching",
-      "relation_type": "part-of",
-      "description": "贯穿引擎、编排、API 三层的缓存机制"
-    },
-    {
-      "source": "llm-serving",
-      "target": "hybrid-inference-framework-selection",
-      "relation_type": "part-of",
-      "description": "单机推理引擎的选型",
-      "evidence": [
-        "hybrid-inference-framework-selection-c01",
-        "llm-serving-c04"
-      ]
-    },
-    {
-      "source": "llm-serving",
       "target": "throughput-latency-operating-point",
       "relation_type": "uses",
       "description": "读各层性能数字的方法"
-    },
-    {
-      "source": "llm-serving",
-      "target": "ai-inference-asic",
-      "relation_type": "part-of",
-      "description": "硬件层"
     },
     {
       "source": "llm-serving",
@@ -34703,12 +34039,6 @@
       "target": "ai-gateway",
       "relation_type": "contrasts",
       "description": "网关认会话与限流，推理服务负责生成"
-    },
-    {
-      "source": "llm-serving",
-      "target": "inference-routing",
-      "relation_type": "part-of",
-      "description": "子项：多副本之间按负载与缓存选落点的入口一层（InferencePool + EPP）"
     },
     {
       "source": "llm-wiki",
@@ -34789,7 +34119,10 @@
       "relation_type": "extends",
       "description": "MCP 本身的定义与 runtime 落点",
       "evidence": [
-        "mcp-vs-cli-c04"
+        "mcp-vs-cli-c04",
+        "mcp-vs-cli-c05",
+        "mcp-vs-cli-c06",
+        "mcp-vs-cli-c08"
       ]
     },
     {
@@ -34944,46 +34277,12 @@
     },
     {
       "source": "model-context-protocol",
-      "target": "mcp-vs-cli",
-      "relation_type": "extends",
-      "description": "MCP 与 CLI 的取舍、context 膨胀与 tool search",
-      "evidence": [
-        "mcp-vs-cli-c04",
-        "mcp-vs-cli-c05",
-        "mcp-vs-cli-c06",
-        "mcp-vs-cli-c08"
-      ]
-    },
-    {
-      "source": "model-context-protocol",
       "target": "context-engineering",
       "relation_type": "contrasts",
       "description": "学科与协议：CE 决定放什么进上下文，MCP 规定怎么接进来",
       "evidence": [
         "context-engineering-c04",
         "model-context-protocol-c02"
-      ]
-    },
-    {
-      "source": "model-context-protocol",
-      "target": "ai-gateway",
-      "relation_type": "uses",
-      "description": "网关上的 MCP 聚合与按工具授权",
-      "evidence": [
-        "ai-gateway-c04",
-        "ai-gateway-c13",
-        "model-context-protocol-c03",
-        "model-context-protocol-c04"
-      ]
-    },
-    {
-      "source": "model-context-protocol",
-      "target": "agent-session-control-plane",
-      "relation_type": "uses",
-      "description": "会话 API 包成 MCP 工具",
-      "evidence": [
-        "agent-session-control-plane-c11",
-        "model-context-protocol-c03"
       ]
     },
     {
@@ -35105,12 +34404,6 @@
       "evidence": [
         "model-routing-c06"
       ]
-    },
-    {
-      "source": "model-routing",
-      "target": "cost-per-task",
-      "relation_type": "constrains",
-      "description": "路由只优化任务完成花费的第一项（模型调用），对右栏任务几乎无效；切换要算缓存总账而非比单价"
     },
     {
       "source": "negative-feedback",
@@ -35400,7 +34693,10 @@
       "source": "owl",
       "target": "enterprise-ontology",
       "relation_type": "part-of",
-      "description": "计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页"
+      "description": "计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页",
+      "evidence": [
+        "enterprise-ontology-c26"
+      ]
     },
     {
       "source": "owl",
@@ -35594,42 +34890,6 @@
       "description": "RAG 是上下文供应链里\"即时检索\"那一段；agentic 检索里的 Summarize 就是上下文压缩"
     },
     {
-      "source": "rag-architecture-comparison",
-      "target": "graphrag",
-      "relation_type": "part-of",
-      "description": "子项：在图上检索的一支（GraphRAG、LazyGraphRAG），为全局型、关联型问题设计"
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "agentic-rag",
-      "relation_type": "part-of",
-      "description": "子项：只改查询环的一支（Router / Multi-Agent / 托管 agentic retrieval）"
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "pike-rag",
-      "relation_type": "part-of",
-      "description": "子项：重做知识加工、为多跳精确答案设计的一支"
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "og-rag",
-      "relation_type": "part-of",
-      "description": "子项：重做知识加工、由本体事先定结构、整组召回事实的一支"
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "fabric-iq",
-      "relation_type": "part-of",
-      "description": "子项：企业 RAG 架构里\"定义数据含义\"的那一层"
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "rag-staged-rollout",
-      "relation_type": "part-of",
-      "description": "子项：问题分级、黄金集、按失效加部件、每步写明停下的条件"
-    },
-    {
       "source": "react-paradigm",
       "target": "agent-paradigms",
       "relation_type": "part-of",
@@ -35676,12 +34936,6 @@
     },
     {
       "source": "reconciliation-loop",
-      "target": "agent-platform",
-      "relation_type": "uses",
-      "description": "agent 定义 controller 周期复查 skills 包"
-    },
-    {
-      "source": "reconciliation-loop",
       "target": "negative-feedback",
       "relation_type": "uses",
       "description": "每一路都以\"读当前状态 → 比对 → 修偏差\"的负反馈为单元"
@@ -35694,12 +34948,6 @@
       "evidence": [
         "reconciliation-loop-c01"
       ]
-    },
-    {
-      "source": "reconciliation-loop",
-      "target": "agent-sandbox",
-      "relation_type": "uses",
-      "description": "agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读"
     },
     {
       "source": "reconciliation-loop",
@@ -35832,12 +35080,6 @@
       ]
     },
     {
-      "source": "reinforcement-learning",
-      "target": "rlvr",
-      "relation_type": "part-of",
-      "description": "子项：reward 来自程序化验证器的一支，与 RLHF、RLCD 按 reward 来源并列"
-    },
-    {
       "source": "rejection-sampling-finetuning",
       "target": "agent-lightning",
       "relation_type": "part-of",
@@ -35929,18 +35171,6 @@
     },
     {
       "source": "relationship-based-access-control",
-      "target": "credential-out-of-sandbox",
-      "relation_type": "uses",
-      "description": "出站网关授权通过后才取凭据，\"通过\"由本页的关系判断给出"
-    },
-    {
-      "source": "relationship-based-access-control",
-      "target": "ai-gateway",
-      "relation_type": "uses",
-      "description": "网关授权回调到关系型决策点"
-    },
-    {
-      "source": "relationship-based-access-control",
       "target": "agent-sandbox",
       "relation_type": "constrains",
       "description": "沙箱能对外做什么，以三方交集为准",
@@ -35958,7 +35188,7 @@
       "source": "requisite-variety",
       "target": "cybernetics-agent-design",
       "relation_type": "grounds",
-      "description": "为控制论 Agent 设计的\"约束维度必须匹配任务不确定性\"提供定律依据"
+      "description": "定律依据：约束维度必须匹配任务不确定性（Regulation 立场）"
     },
     {
       "source": "requisite-variety",
@@ -35980,12 +35210,6 @@
       "target": "harness-engineering",
       "relation_type": "constrains",
       "description": "Harness 的约束丰富度下限由任务扰动多样性决定"
-    },
-    {
-      "source": "requisite-variety",
-      "target": "regulation-first-design",
-      "relation_type": "uses",
-      "description": "定律落到\"每类扰动配一个专门调节器\"的设计步骤"
     },
     {
       "source": "retained-vs-immediate-mode",
@@ -36138,6 +35362,7 @@
       "relation_type": "part-of",
       "description": "按 OntologyBench 的广义切法是企业本体的 S 层；狭义上两者并列——语义模型管\"怎么算\"（粒度、连接、口径），本体管\"是什么\"（身份、角色、关系），不能互相替代",
       "evidence": [
+        "enterprise-ontology-c15",
         "enterprise-ontology-c20",
         "enterprise-ontology-c25",
         "enterprise-ontology-c26"
@@ -36206,15 +35431,6 @@
       "target": "harness-engineering",
       "relation_type": "grounds",
       "description": "Skill Pattern 是 Harness 设计的认知层"
-    },
-    {
-      "source": "skill-pattern",
-      "target": "presentation-preparation",
-      "relation_type": "implements",
-      "description": "演讲准备 skill 是 Inversion 模式的实例：先提问、确认再往下",
-      "evidence": [
-        "presentation-preparation-c02"
-      ]
     },
     {
       "source": "skill-pattern",
@@ -36368,18 +35584,6 @@
     },
     {
       "source": "spec-driven-development",
-      "target": "spec-driven-vs-methodology-framework",
-      "relation_type": "part-of",
-      "description": "规范驱动开发相关的框架取舍"
-    },
-    {
-      "source": "spec-driven-development",
-      "target": "ai-skill-formation",
-      "relation_type": "uses",
-      "description": "AI 写全部代码后，人的概念理解主要用来写出精准的 Spec"
-    },
-    {
-      "source": "spec-driven-development",
       "target": "generation-evaluation-separation",
       "relation_type": "implements",
       "description": "\"AI 起草，人类拍板\"的分工是生成-评估分离原则在规格/合规域的具体实施",
@@ -36518,12 +35722,6 @@
     },
     {
       "source": "turn-taking",
-      "target": "end-of-turn-detection",
-      "relation_type": "part-of",
-      "description": "轮次协调的判停环节：EOU 洗干净判停信号，开轮/生成是另外两个独立决策点"
-    },
-    {
-      "source": "turn-taking",
       "target": "voice-live-agent",
       "relation_type": "uses",
       "description": "Voice Agent 的对话自然度依赖 Turn-Taking 质量"
@@ -36599,15 +35797,6 @@
       "evidence": [
         "world-model-c12",
         "world-model-c13"
-      ]
-    },
-    {
-      "source": "video-generation-model",
-      "target": "video-model-test-plan",
-      "relation_type": "part-of",
-      "description": "视频模型的选型与评估做法",
-      "evidence": [
-        "video-model-test-plan-c01"
       ]
     },
     {
@@ -36783,12 +35972,6 @@
       "evidence": [
         "spatial-intelligence-c01"
       ]
-    },
-    {
-      "source": "world-model",
-      "target": "video-production-route-selection",
-      "relation_type": "extends",
-      "description": "视频生产三条路线是本页\"表示放在哪\"取舍在内容生产里的延伸"
     },
     {
       "source": "agent-in-sandbox-remote-control",
@@ -37234,12 +36417,6 @@
       "description": "研究现场按一小块图给 Agent 上下文，边界清楚胜过多"
     },
     {
-      "source": "personal-knowledge-compiler-workflow",
-      "target": "judgment-ledger",
-      "relation_type": "part-of",
-      "description": "子项：研究阶段单独保存的预测与改判记录"
-    },
-    {
       "source": "pre-run-three-number-accounting",
       "target": "skillopt",
       "relation_type": "constrains",
@@ -37396,7 +36573,7 @@
       "source": "regulation-first-design",
       "target": "harness-engineering",
       "relation_type": "implements",
-      "description": "用调节回路的顺序搭 harness"
+      "description": "用调节回路的顺序搭 harness：先定被调节量，再按回路搭"
     },
     {
       "source": "regulation-first-design",
@@ -37511,7 +36688,7 @@
       "source": "video-model-test-plan",
       "target": "video-generation-model",
       "relation_type": "part-of",
-      "description": "视频模型选型与评估的做法",
+      "description": "视频模型的选型与评估做法",
       "evidence": [
         "video-model-test-plan-c01"
       ]
@@ -37680,15 +36857,6 @@
       "target": "foundry-agent-type-selection",
       "relation_type": "contrasts",
       "description": "同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线"
-    },
-    {
-      "source": "foundry-agent-type-selection",
-      "target": "agent-runtime",
-      "relation_type": "grounds",
-      "description": "Prompt / Hosted 的分水岭是 runtime 归属",
-      "evidence": [
-        "foundry-agent-type-selection-c01"
-      ]
     },
     {
       "source": "foundry-agent-type-selection",
@@ -37921,16 +37089,10 @@
       "description": "训练后端 FSDP/Megatron 的适用规模直接决定 VERL/Slime 的取舍边界"
     },
     {
-      "source": "rl-infra-framework-selection",
-      "target": "automatic-prompt-optimization",
-      "relation_type": "constrains",
-      "description": "APO 的摆动主要来自评估噪声，同一个 reward 进 RL 后仍是第一大不稳定源，选框架前先把 reward / eval 做稳"
-    },
-    {
       "source": "spec-driven-vs-methodology-framework",
       "target": "spec-driven-development",
       "relation_type": "part-of",
-      "description": "规范驱动与方法论框架的取舍"
+      "description": "规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选"
     },
     {
       "source": "spec-driven-vs-methodology-framework",

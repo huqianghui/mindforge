@@ -9,7 +9,7 @@ tags:
 ### Claim: harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）
 - **ID**：copilot-studio-harness-selection-c01
 - **关于**：[[copilot-studio-harness-selection]]、[[agent-harness]]
-- **关于关系**：[[copilot-studio-harness-selection]] `uses` [[agent-harness]]；[[agent-harness]] `uses` [[copilot-studio-harness-selection]]
+- **关于关系**：[[copilot-studio-harness-selection]] `uses` [[agent-harness]]
 - **来源**：[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-11-24

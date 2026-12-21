@@ -9,7 +9,7 @@ tags:
 ### Claim: 微软的三种托管 agent platform 打包的层数不同——Copilot Studio 三层全包、Foundry 的 Prompt Agent 全包而 Hosted Agent 只托管 runtime、Copilot Managed Runtime 托管的是应用而不是 agent；Agent 365 只做狭义 platform
 - **ID**：agent-platform-c01
 - **关于**：[[agent-platform]]、[[copilot-studio]]、[[foundry-agent-service]]、[[copilot-managed-runtime]]
-- **关于关系**：[[agent-platform]] `implements` [[copilot-studio]]；[[copilot-studio]] `implements` [[agent-platform]]；[[agent-platform]] `implements` [[foundry-agent-service]]；[[foundry-agent-service]] `implements` [[agent-platform]]；[[agent-platform]] `implements` [[copilot-managed-runtime]]；[[copilot-managed-runtime]] `implements` [[agent-platform]]
+- **关于关系**：[[copilot-studio]] `implements` [[agent-platform]]；[[foundry-agent-service]] `implements` [[agent-platform]]；[[copilot-managed-runtime]] `implements` [[agent-platform]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]、[[Foundry-Agent三种形态对比与选型]]、[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Agent基础设施系列01：三层划分与自建路线]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16

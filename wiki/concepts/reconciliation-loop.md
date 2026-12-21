@@ -64,10 +64,8 @@ related:
 
 - [[agent-runtime]] — `part-of` agent runtime 的回收与对账靠调和循环兜底
 - [[cybernetics-agent-design]] — `implements` Kubernetes controller 是控制论反馈闭环在软件工程里的实现形态
-- [[agent-platform]] — `uses` agent 定义 controller 周期复查 skills 包
 - [[negative-feedback]] — `uses` 每一路都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
 - [[feedback-loop]] — `part-of` 反馈闭环在运维与平台工程中的具体形态
-- [[agent-sandbox]] — `uses` agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读
 - [[agent-session-control-plane]] — `constrains` 会话层自己的回收只覆盖有记录的资源，必须另配从外往里的对账
 
 ## 来源日记

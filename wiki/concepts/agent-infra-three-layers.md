@@ -53,7 +53,6 @@ related:
 - [[agent-framework]] `part-of` 本页：[[agent-framework-c06]]
 - [[agent-harness]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
 - 本页 `contrasts` [[agent-harness]]：[[agent-infra-three-layers-c02]]
-- 本页 `part-of` [[agent-platform]]：[[agent-infra-three-layers-c01]]
 - [[agent-platform]] `part-of` 本页：[[agent-infra-three-layers-c01]]
 - [[durable-execution]] `part-of` 本页：[[durable-execution-c01]]
 <!-- CLAIMS:END -->
@@ -67,11 +66,7 @@ related:
 
 ## 关联概念
 
-- [[agent-framework]] — `part-of` Framework 层
 - [[agent-harness]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
-- [[agent-runtime]] — `part-of` Runtime 层
-- [[agent-platform]] — `part-of` Platform 层（狭义）
-- [[agent-sandbox]] — `part-of` Runtime 层的隔离原语与沙箱编排两个子层
 - [[harness-engineering]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次
 - [[harness-portability-spectrum]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 Runtime 层归属

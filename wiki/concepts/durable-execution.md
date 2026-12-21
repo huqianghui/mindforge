@@ -42,7 +42,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- [[agent-runtime]] `part-of` 本页：[[agent-runtime-c01]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[durable-execution-c01]]
 - 本页 `part-of` [[agent-runtime]]：[[agent-runtime-c01]]
 <!-- CLAIMS:END -->

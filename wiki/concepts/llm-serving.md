@@ -62,7 +62,6 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 - [[cost-per-task]] `uses` 本页：[[llm-serving-c04]]
 - [[hybrid-inference-framework-selection]] `part-of` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 - 本页 `grounds` [[cost-per-task]]：[[llm-serving-c04]]
-- 本页 `part-of` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -72,16 +71,11 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 
 ## 关联概念
 
-- [[hybrid-linear-attention-architecture]] — `part-of` 模型架构层：注意力怎么存记忆
-- [[prefix-caching]] — `part-of` 贯穿引擎、编排、API 三层的缓存机制
-- [[hybrid-inference-framework-selection]] — `part-of` 单机推理引擎的选型
 - [[throughput-latency-operating-point]] — `uses` 读各层性能数字的方法
-- [[ai-inference-asic]] — `part-of` 硬件层
 - [[model-routing]] — `constrains` 缓存不跨模型共享，限制了上层的路由粒度
 - [[cost-per-task]] — `grounds` 最终比的是每成功任务成本
 - [[agent-runtime]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
 - [[ai-gateway]] — `contrasts` 网关认会话与限流，推理服务负责生成
-- [[inference-routing]] — `part-of` 子项：多副本之间按负载与缓存选落点的入口一层（InferencePool + EPP）
 
 ## 来源日记
 

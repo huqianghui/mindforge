@@ -72,7 +72,6 @@ related_methods:
 
 **说明本页关联的 Claim**
 
-- [[agent-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
 - 本页 `part-of` [[agent-sandbox]]：[[aks-vs-aca-sandbox-c01]]
 - 本页 `uses` [[kata-containers]]：[[aks-vs-aca-sandbox-c02]]
 <!-- CLAIMS:END -->

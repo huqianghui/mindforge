@@ -9,7 +9,7 @@ tags:
 ### Claim: 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标
 - **ID**：enterprise-ontology-c20
 - **关于**：[[enterprise-ontology]]、[[fabric-iq]]、[[semantic-layer]]
-- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]；[[enterprise-ontology]] `part-of` [[semantic-layer]]；[[semantic-layer]] `part-of` [[enterprise-ontology]]
+- **关于关系**：[[fabric-iq]] `implements` [[enterprise-ontology]]；[[semantic-layer]] `part-of` [[enterprise-ontology]]
 - **来源**：[[Ontology系列02：本体能翻译成多少SQL]]
 - **首次出现**：2026-12-05
 - **最近更新**：2026-12-13
