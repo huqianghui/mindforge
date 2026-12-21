@@ -25,7 +25,7 @@ related:
 
 跨 harness 可移植性分层描述 agent 资产在更换宿主（Claude Code / Codex / Copilot / Foundry…）时的存活能力，规律一句话：**离模型越近越可移植**。skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、command、plugin 可移植性低（深度绑定特定 harness 的事件模型与实现细节）。
 
-该分层最初作为 Claim 归口 [[harness-engineering]]（2026-08-04 HOLD），此后三处独立论证使其升格建页：① Copilot Studio 三 harness 产品证据（同一 agent 配置换 harness 跑出不同行为）；② Vibe Coding 系列14 以可移植性为主轴论证 Harness 框架的 Skill 化收敛（Superpowers 三版本目录实证）；③ Computer Use 系列六的 runtime 维度补充（Skill 跨宿主可发现≠可执行）。它是 agent 资产投资决策的基础判据：**资产应优先沉淀在可移植层**。
+该分层最初作为 Claim 归口 [[harness-engineering]]（2026-08-04 HOLD），此后三处独立论证使其升格建页：① Copilot Studio 三 harness 产品证据（同一需求换 harness 要重建 agent、跑出不同行为）；② Vibe Coding 系列14 以可移植性为主轴论证 Harness 框架的 Skill 化收敛（Superpowers 三版本目录实证）；③ Computer Use 系列六的 runtime 维度补充（Skill 跨宿主可发现≠可执行）。它是 agent 资产投资决策的基础判据：**资产应优先沉淀在可移植层**。
 
 ## Claims
 
@@ -51,6 +51,7 @@ related:
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 1、待定 2、长效 2
 - 2026-11-14：AKS Agent Runtime 系列 03/08 注入两条——一个控制面经网关协议转换托管 Messages 与 Responses 两类 harness 的实测，以及无人值守沙箱下 harness 自保检查的适配。
 - 2026-11-29：/loop-revalidate（Loop⑥）——确认 1（文本可发现 ≠ runtime 可执行，本机 App 与 standalone CLI 实查）；"搬家工具成为产品类目"拟降级（官方导入已能迁 hooks / plugins / subagents），进 LOOP_STATE 待审
+- 2026-12-21：[[harness-portability-spectrum-c06]] 按冲突 #10 把 Copilot Studio 的三分运行时映射标为 2026-10 口径，补官方现列三种 harness；[[agent-platform-c01]] 同步
 
 ## 关联概念
 

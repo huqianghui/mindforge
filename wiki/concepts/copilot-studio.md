@@ -84,6 +84,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - 2026-10-26~28：harvest 三轮把 `copilot-studio` 列为边界候选（条件①③满足，②不满足——是产品不是基础技术概念），建议与 `copilot-managed-runtime` 一并裁决。
 - 2026-10-28：系列内部自我更正——CS03 / CS05 / CS06 原"Standard 能被应用调用""titleId 可当 agentId"结论被 CS07 的对照实验推翻，已在原文更正；本页只收更正后的结论。
 - 2026-10-29：建页（用户 AskUserQuestion 裁决"两个都建"）。触发：系列扩到 8 篇，CS08 是本库自己的 agent 从建到发布的独立案例，沿 [[global-secure-access]] / [[entra-agent-id]] "等到独立案例才建页"的先例。`shared-data-coordination`（模式 A）未单独建页，作第一条 Claim 收入，登记 HOLD。
+- 2026-12-21：[[copilot-studio-c06]] 补括注：GitHub Copilot harness 现称 Microsoft Copilot harness
 
 ## 关联概念
 

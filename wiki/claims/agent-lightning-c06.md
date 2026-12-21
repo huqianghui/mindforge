@@ -17,7 +17,6 @@ tags:
 - **状态**：active
 - **证据类型**：产品与服务
 - **复核**：2026-11-07 降级——依据：依据：Agent Lightning releases 与 README：https://github.com/microsoft/agent-lightning/releases；v1.0 README 仅提 Trainer 跑 verl，未列 APO；SFT 另有 Unsloth/Azure 示例
-- **限定**：[[reinforcement-learning-c06]] — "VERL 是 agent-lightning 内置算法"只是 0.3.1 口径，v1.0 架构已改（冲突 #6）
 
 > **现行结论（2026-11-07 降级）**：限定为 0.3.1 源码结论；v1.0 内置算法集合需重新核对（README 仅体现 verl）
 >

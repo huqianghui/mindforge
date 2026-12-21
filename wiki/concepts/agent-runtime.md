@@ -68,7 +68,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[agent-runtime-c05]] Kubernetes 原生机制守底线、L7 组件做判断——RBAC 只在 API server 上看主体与动词、NetworkPolicy 只认 IP 与端口；会话、终端用户、资源动作、模型和不可信的决策要另外补，社区组件提供底座、agent 语义这一层要自己写（0.75 · active）
 - [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（0.7 · active）
 - [[agent-runtime-c07]] 同叫"暂停"，三种后端留下的东西不同——Substrate 留内存与文件、OpenSandbox + BatchSandbox 留整个 rootfs、agent-sandbox 只留 PVC；有状态连接在哪一种之后都要重建，重连归控制面（0.75 · active）
-- [[agent-runtime-c08]] 常驻实现在"能装什么、能花多少"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块两种形态都没有（0.75 · active）
+- [[agent-runtime-c08]] 常驻实现在"能装什么、能花多少"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块，Portal 与 LiteLLM 两个控制台都没有（0.75 · active）
 - [[agent-runtime-c09]] 自建 runtime 交给别人部署时，最先坏的是"手工做过、仓库里没有"的东西——值按三类放：平台约定留在代码、环境值进配置、集群事实部署时现查（0.7 · active）
 - [[agent-runtime-c10]] operator 代管的 Helm 升级会被同一次部署里 operator 自己的滚动更新打断——release 锁在 pending-upgrade，回滚到最后一个 deployed 版本再重跑（0.7 · active）
 
@@ -105,6 +105,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - 2026-11-16：从 [[agent-infra-three-layers]] 拆出独立建页。四子层、三平面、两个问题、授权开销、原生机制守底线 5 条 Claim 原在三层页，原文搬来；新增"自建多承担运维"一条。AKS Agent Runtime 系列整个以本页为主题，系列各篇的细节分别归口上面列出的概念页，本页只放跨这些概念的判断。
 - `agent-runtime-three-planes` 维持不单独建页（三平面作本页 Claim）。
 - 同名不同物：[[copilot-managed-runtime]] 是 M365 的企业 SPA 托管平台，[[skill-runtime]] 是 skill 脚本的执行环境，都不是本页意义上的 agent runtime。
+- 2026-12-21：[[agent-runtime-c08]] 按冲突 #9 改标题主语："两种形态都没有"改为"Portal 与 LiteLLM 两个控制台都没有"
 
 ## 关联概念
 

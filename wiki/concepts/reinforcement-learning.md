@@ -75,6 +75,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - 2026-09-28：注入 FinOps 系列 02 + Jev 文 Claim——RLHF/RLVR 从训练方法对照升到"决定 AI 在哪些任务上好用"的解释框架，并补 RLCD 为第三条训练目标；07-14 GRPO/RLVR 数据流 Claim 获应用侧续证。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 9
 - 2026-12-18：新建子页 [[rlvr]]（解除 09-28 HOLD）；本页 RLHF / RLVR 对照与 GRPO / RLVR 数据流两条 Claim 保留，子页收验证器边界、目标即监督、仿真器即验证器三条。
+- 2026-12-21：按冲突 #6 修订指向 agent-lightning 的关联描述：补上"内置 APO + VERL 是 0.3.1 口径"；撤销误挂在 [[reinforcement-learning-c06]] 上的限定关系（该 Claim 并未提 agent-lightning，旧说法在关联描述里）
 
 ## 关联概念
 
@@ -85,7 +86,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - [[harness-engineering]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[rejection-sampling-finetuning]] — `contrasts` RAFT 用 reward 只过滤不进梯度，是"RL 的数据哲学 + SFT 的更新机制"，SFT 到顶后升级到 RL
 - [[automatic-prompt-optimization]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯
-- [[agent-lightning]] — `part-of` VERL（RL）是 agent-lightning 内置算法，三级阶梯最高级，需 SFT warmup
+- [[agent-lightning]] — `part-of` RL（经 VERL）是 agent-lightning 三级阶梯的最高级，需 SFT warmup；"内置 APO + VERL"是 0.3.1 口径，v1.0 README 只写 Trainer 跑 verl
 - [[online-learning]] — `contrasts` RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient
 - [[skillopt]] — `contrasts` SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）
 - [[world-model]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）

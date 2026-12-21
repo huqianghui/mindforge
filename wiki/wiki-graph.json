@@ -6,7 +6,7 @@
     "orphan_links_removed": 0,
     "claims": 1361,
     "claims_multi_about": 353,
-    "claim_links": 37,
+    "claim_links": 36,
     "links_with_evidence": 245,
     "categories": 16
   },
@@ -1673,14 +1673,7 @@
               "target": "verl"
             }
           ],
-          "relations": [
-            {
-              "type": "qualifies",
-              "label": "限定",
-              "target": "reinforcement-learning-c06",
-              "description": "\"VERL 是 agent-lightning 内置算法\"只是 0.3.1 口径，v1.0 架构已改（冲突 #6）"
-            }
-          ]
+          "relations": []
         },
         {
           "id": "agent-lightning-c07",
@@ -2261,12 +2254,12 @@
           ],
           "source": "Agent基础设施系列04：Framework层与三层串联",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-21",
           "confidence": 0.7,
           "status": "active",
-          "evidence": "Copilot Studio：agent 定义是 Dataverse 的一行，选 harness 就是选 runtime（经典运行时 / Agentic Runtime / M365 Copilot 编排器），治理横跨 Power Platform 与 M365 两个 admin center，三层都定死、建后不能互转（[[copilot-studio]]）。Foundry Agent Service：Prompt Agent 的 planner 与 state 全是平台黑盒；Hosted Agent 是\"framework 自选、runtime 托管\"——每会话 VM 沙箱、空闲回收与带状态恢复、Entra agent identity、Responses / Invocations 端点，Hosted Agent 本身就是托管的 agent runtime（[[foundry-agent-service]]）。Copilot Managed Runtime：M365 侧托管的是企业内部 SPA 应用，替你承担 Entra 登录、分享、条件访问与 DLP，代价是没有自有后端与网络控制，后端只能经 Connector，连 Copilot Studio agent 都调不到（[[copilot-managed-runtime]]）。Agent 365：只有注册表、身份与合规，不运行任何 agent，自家、第三方、自建的 agent 都能登记进来。选型就是看被定死的格子里有没有将来一定要改的东西（锁定矩阵见 [[agent-infra-three-layers]]）。",
+          "evidence": "Copilot Studio：agent 定义是 Dataverse 的一行，选 harness 就是选 runtime（2026-10 口径的经典运行时 / Agentic Runtime / M365 Copilot 编排器；官方现列 Microsoft Copilot、Customer Conversation、Standard 三种 harness），治理横跨 Power Platform 与 M365 两个 admin center，三层都定死、建后不能互转（[[copilot-studio]]）。Foundry Agent Service：Prompt Agent 的 planner 与 state 全是平台黑盒；Hosted Agent 是\"framework 自选、runtime 托管\"——每会话 VM 沙箱、空闲回收与带状态恢复、Entra agent identity、Responses / Invocations 端点，Hosted Agent 本身就是托管的 agent runtime（[[foundry-agent-service]]）。Copilot Managed Runtime：M365 侧托管的是企业内部 SPA 应用，替你承担 Entra 登录、分享、条件访问与 DLP，代价是没有自有后端与网络控制，后端只能经 Connector，连 Copilot Studio agent 都调不到（[[copilot-managed-runtime]]）。Agent 365：只有注册表、身份与合规，不运行任何 agent，自家、第三方、自建的 agent 都能登记进来。选型就是看被定死的格子里有没有将来一定要改的东西（锁定矩阵见 [[agent-infra-three-layers]]）。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 修订（冲突 #10）——依据：[[copilot-studio-harness-selection-c01]]；运行时映射标为 2026-10 口径并补官方现列三种 harness",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -2786,18 +2779,18 @@
         },
         {
           "id": "agent-runtime-c08",
-          "statement": "常驻实现在\"能装什么、能花多少\"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块两种形态都没有",
+          "statement": "常驻实现在\"能装什么、能花多少\"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块，Portal 与 LiteLLM 两个控制台都没有",
           "about": [
             "agent-runtime"
           ],
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-21",
           "confidence": 0.75,
           "status": "active",
           "evidence": "按系列 11 的清单逐项对照常驻实现：harness 白名单、skill 白名单与按 Team 发布、模型白名单、每个 Agent 的预算与限流、Kata 与 Sandbox 的资源边界，都由 CRD 声明、operator 执行，规则执行不了一律不放行（Policy 读不到或无效则挂起 Agent、吊销 key，拿到执行证据才标为已生效）。两边都缺的四块：① 出站只到 Cilium 的\"公网黑名单、内网白名单、按域名封禁\"，做不到\"某 agent 对某资源的某动作\"，也没有撤销后秒级生效；② push、建 PR、部署、调外部系统都在 agent 手里，没有人工审批点——对人下线后还在自主推进的常驻 agent 更要紧；③ 一个 Team 或一个人最多几个 Agent、共占多少 Kata 容量没有上限；④ 日志之间没有共同的会话或轮次 ID，Portal 自己不记操作审计。LiteLLM 已自带、operator 未接的 Guardrails、MCP 网关、Tool Policies、Agents 模块可以复用，但接法应与 key、team 一样从 CRD 单向投影。",
           "evidence_type": "实测经验",
-          "review": "",
+          "review": "2026-12-21 修订（冲突 #9）——依据：来源系列 13 里的\"两边\"指 Portal（operator）与 LiteLLM 两个控制台；会话调度形态的逐请求授权与撤销已实测（[[agent-sandbox-c15]]、[[resident-vs-session-agent-runtime-c02]]），标题主语改正",
           "about_relations": [],
           "relations": []
         },
@@ -3157,10 +3150,10 @@
           "about_relations": [],
           "relations": [
             {
-              "type": "contradicts",
-              "label": "反驳",
+              "type": "qualifies",
+              "label": "限定",
               "target": "agent-runtime-c08",
-              "description": "会话调度形态的逐请求授权与撤销已实测（撤销约 1.2 秒开始 403），原标题的主语应是两个控制台（冲突 #9）"
+              "description": "会话调度形态的逐请求授权与撤销已实测，\"四块都没有\"只指 Portal 与 LiteLLM 两个控制台（对方已据此改主语，原为冲突 #9）"
             }
           ]
         },
@@ -3930,7 +3923,7 @@
               "type": "qualifies",
               "label": "限定",
               "target": "rag-architecture-comparison-c05",
-              "description": "查询侧改得再聪明，知识加工没变时，条款被切断、术语对不上这些失败照样发生（冲突 #11）"
+              "description": "查询侧改得再聪明，知识加工没变时，条款被切断、术语对不上这些失败照样发生（对方已据此收窄，原为冲突 #11）"
             }
           ]
         },
@@ -3961,7 +3954,7 @@
               "type": "qualifies",
               "label": "限定",
               "target": "rag-architecture-comparison-c05",
-              "description": "三种 agent 式多跳方法在 MuSiQue 上分数接近，增量来自知识侧而不是更会分解（冲突 #11）"
+              "description": "三种 agent 式多跳方法在 MuSiQue 上分数接近，增量来自知识侧而不是更会分解（对方已据此收窄，原为冲突 #11）"
             }
           ]
         }
@@ -9067,12 +9060,12 @@
           ],
           "source": "Copilot-Studio系列03：四种Harness对比与选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-21",
           "confidence": 0.8,
           "status": "active",
-          "evidence": "Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 是回调式（必填 `notificationUrl`，给 Power Automate 设计），草稿 agent 被重定向到门户、被 CORS 拦下而 SDK 仍报 success；Work IQ `copilot_chat` 的 `agentId` 收下并回显但不生效。GitHub Copilot harness 在 Connector、协议（只回流式）、应用三层都被堵住。唯一剩下的程序化路径是经 workflow 异步中转。反过来，把同一批文章做成 Standard 知识库 agent 发布到 Teams，用户直接对话，不经过 app 的 CSP 与 Connector——同一份内容于是有 app（浏览、可视化、个人数据）与 agent（聊天里问答）两个出口。",
+          "evidence": "Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 是回调式（必填 `notificationUrl`，给 Power Automate 设计），草稿 agent 被重定向到门户、被 CORS 拦下而 SDK 仍报 success；Work IQ `copilot_chat` 的 `agentId` 收下并回显但不生效。Microsoft Copilot harness（原 GitHub Copilot harness）在 Connector、协议（只回流式）、应用三层都被堵住。唯一剩下的程序化路径是经 workflow 异步中转。反过来，把同一批文章做成 Standard 知识库 agent 发布到 Teams，用户直接对话，不经过 app 的 CSP 与 Connector——同一份内容于是有 app（浏览、可视化、个人数据）与 agent（聊天里问答）两个出口。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 修订（命名残留）——harness 名称按官方现行口径补括注",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -14218,12 +14211,12 @@
           ],
           "source": "Foundry-Toolbox与Skills解析",
           "first_seen": "2026-07-30",
-          "last_updated": "2026-11-24",
+          "last_updated": "2026-12-21",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "Copilot Studio 一个产品里并存多种 harness，官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，原来的经典编排与生成式编排都已归入 standard（概览页另一处写作 GitHub Copilot harness，官方口径尚未统一；原记录\"经典低代码编排、生成式编排、Copilot 运行时\"三分已过时）。同一 agent 配置换 harness 跑出不同行为——\"选 harness 就是选行为语义\"的直接产品证据。由此得出跨 harness 可移植性分层：**skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、plugin 可移植性低（深度绑定特定 harness 实现）**。规律一句话：\"离模型越近越可移植\"——离模型近的资产只依赖模型能读文本，离模型远的资产依赖 harness 私有机制。资产投资应优先沉淀在可移植层。",
+          "evidence": "Copilot Studio 一个产品里并存多种 harness，官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，原来的经典编排与生成式编排都已归入 standard（概览页另一处写作 GitHub Copilot harness，官方口径尚未统一；原记录\"经典低代码编排、生成式编排、Copilot 运行时\"三分已过时）。同一需求换 harness 要重建 agent（harness 建后不能互转），跑出的行为也不同——\"选 harness 就是选行为语义\"的直接产品证据。由此得出跨 harness 可移植性分层：**skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、plugin 可移植性低（深度绑定特定 harness 实现）**。规律一句话：\"离模型越近越可移植\"——离模型近的资产只依赖模型能读文本，离模型远的资产依赖 harness 私有机制。资产投资应优先沉淀在可移植层。",
           "evidence_type": "产品与服务",
-          "review": "2026-11-24 修订——依据：[Copilot Studio agents overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview)、[Harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)（11-22 loop-revalidate 取证，用户裁决写回）",
+          "review": "2026-12-21 修订（冲突 #4）——依据：[[copilot-studio-harness-selection-c01]]（harness 建后不能互转）；\"换 harness\"补上\"要重建\"的限定",
           "about_relations": [],
           "relations": []
         },
@@ -14290,7 +14283,7 @@
       "id": "harness-portability-spectrum",
       "type": "concept",
       "title": "Harness 可移植性分层",
-      "summary": "跨 harness 可移植性分层描述 agent 资产在更换宿主（Claude Code / Codex / Copilot / Foundry…）时的存活能力，规律一句话：**离模型越近越可移植**。skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、command、plugin 可移植性低（深度绑定特定 harness 的事件模型与实现细节）。\n\n该分层最初作为 Claim 归口 [[harness-engineering]]（2026-08-04 HOLD），此后三处独立论证使其升格建页：① Copilot Studio 三 harness 产品证据（同一 agent 配置换 harness 跑出不同行为）；② Vibe Coding 系列14 以可移植性为主轴论证 Harness 框架的 Skill 化收敛（Superpowers 三版本目录实证）；③ Computer Use 系列六的 runtime 维度补充（Skill 跨宿主可发现≠可执行）。它是 agent 资产投资决策的基础判据：**资产应优先沉淀在可移植层**。",
+      "summary": "跨 harness 可移植性分层描述 agent 资产在更换宿主（Claude Code / Codex / Copilot / Foundry…）时的存活能力，规律一句话：**离模型越近越可移植**。skill（纯文本指令）与 MCP（协议标准）可移植性高；instructions/system prompt 中等（各平台注入方式不同）；subagent、hook、command、plugin 可移植性低（深度绑定特定 harness 的事件模型与实现细节）。\n\n该分层最初作为 Claim 归口 [[harness-engineering]]（2026-08-04 HOLD），此后三处独立论证使其升格建页：① Copilot Studio 三 harness 产品证据（同一需求换 harness 要重建 agent、跑出不同行为）；② Vibe Coding 系列14 以可移植性为主轴论证 Harness 框架的 Skill 化收敛（Superpowers 三版本目录实证）；③ Computer Use 系列六的 runtime 维度补充（Skill 跨宿主可发现≠可执行）。它是 agent 资产投资决策的基础判据：**资产应优先沉淀在可移植层**。",
       "tags": [
         "wiki",
         "concept",
@@ -14314,12 +14307,12 @@
           ],
           "source": "Foundry-Toolbox与Skills解析",
           "first_seen": "2026-07-30",
-          "last_updated": "2026-08-30",
+          "last_updated": "2026-12-21",
           "confidence": 0.8,
           "status": "active",
-          "evidence": "离模型近的资产只依赖\"模型能读文本\"这一最普适能力；离模型远的资产依赖 harness 私有机制（hook 挂的是 harness 内部生命周期事件，事件模型本身就是实现细节，换 harness 事件就不存在——hook 可移植性几乎为零）。Copilot Studio 三 harness 并存提供产品级证据：同一 agent 配置换 harness 跑出不同行为，\"选 harness 就是选行为语义\"。",
+          "evidence": "离模型近的资产只依赖\"模型能读文本\"这一最普适能力；离模型远的资产依赖 harness 私有机制（hook 挂的是 harness 内部生命周期事件，事件模型本身就是实现细节，换 harness 事件就不存在——hook 可移植性几乎为零）。Copilot Studio 三 harness 并存提供产品级证据：同一需求换 harness 要重建 agent（harness 建后不能互转），跑出的行为也不同，\"选 harness 就是选行为语义\"。",
           "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
+          "review": "2026-12-21 修订（冲突 #4）——依据：[[copilot-studio-harness-selection-c01]]（harness 建后不能互转）；\"换 harness\"补上\"要重建\"的限定",
           "about_relations": [],
           "relations": []
         },
@@ -14409,12 +14402,12 @@
           ],
           "source": "Agent基础设施系列04：Framework层与三层串联",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
+          "last_updated": "2026-12-21",
           "confidence": 0.7,
           "status": "active",
-          "evidence": "Copilot Studio 里选 harness 就是选 runtime（Standard 跑经典运行时、GitHub Copilot 跑 Agentic Runtime、Copilot Chat 由 M365 Copilot 编排器执行），因为在这类平台里\"运行时\"本身就是 harness 的实现，所以创建后不能互转、调用入口与计费也跟着不同。自建或自带 harness 的栈里两者解耦：kagent 的 Harness 字段可选 ADK、Claude Code、Codex 或自定义镜像（一 runtime 多 harness）；MAF 写的 agent 打成镜像既能上 Hosted Agent 也能上 kagent（一 harness 多 runtime）。Foundry 两种情况并存：Prompt Agent 绑死，Hosted Agent 只提供执行环境。本页其他 Claim 讲 harness 内资产（skill / MCP / hook）能否跨宿主，这条讲 harness 本身能否换宿主，两者叠加才是完整的锁定评估（锁定矩阵见 [[agent-infra-three-layers]]）。",
+          "evidence": "Copilot Studio 里选 harness 就是选 runtime（2026-10 口径：Standard 跑经典运行时、GitHub Copilot 跑 Agentic Runtime、Copilot Chat 由 M365 Copilot 编排器执行；2026-11-24 起官方现列三种 harness——Microsoft Copilot、Customer Conversation、Standard，Copilot Chat 已移出现行选项），因为在这类平台里\"运行时\"本身就是 harness 的实现，所以创建后不能互转、调用入口与计费也跟着不同。自建或自带 harness 的栈里两者解耦：kagent 的 Harness 字段可选 ADK、Claude Code、Codex 或自定义镜像（一 runtime 多 harness）；MAF 写的 agent 打成镜像既能上 Hosted Agent 也能上 kagent（一 harness 多 runtime）。Foundry 两种情况并存：Prompt Agent 绑死，Hosted Agent 只提供执行环境。本页其他 Claim 讲 harness 内资产（skill / MCP / hook）能否跨宿主，这条讲 harness 本身能否换宿主，两者叠加才是完整的锁定评估（锁定矩阵见 [[agent-infra-three-layers]]）。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 修订（冲突 #10）——依据：[[copilot-studio-harness-selection-c01]]（官方现列三种 harness）；旧的三分运行时映射标为 2026-10 口径",
           "about_relations": [
             {
               "source": "harness-portability-spectrum",
@@ -20469,19 +20462,19 @@
         },
         {
           "id": "rag-architecture-comparison-c05",
-          "statement": "检索质量的上限取决于让不让模型自己决定\"搜什么、读哪里、什么时候够\"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练",
+          "statement": "知识加工不变时，查询这一环的效果取决于让不让模型自己决定\"搜什么、读哪里、什么时候够\"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工",
           "about": [
             "rag-architecture-comparison",
             "agentic-rag"
           ],
           "source": "2026-05-28-AgenticRAG",
           "first_seen": "2026-05-28",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-21",
           "confidence": 0.65,
           "status": "active",
           "evidence": "传统 RAG 是固定 pipeline：检索一次再生成。AgenticRAG 把检索做成 agent loop：Search 广度召回（每次至多 10 条候选、默认 5 路子查询并行），Find 在指定文档内定位片段，Open 从行号起读整段原文，Summarize 在上下文接近上限时压缩并保留引用 ID。BRIGHT 数据集上 Claude Sonnet 4.5 从单次检索 8.41% R@1 提到 49.6%（Oracle 上限 94%），推理时集成、不需训练。与 Azure AI Search Agentic Retrieval 的分工对应：搜索引擎只负责召回，\"读不读、读哪段、要不要再搜\"交给模型。论文精读，数字为论文报告值。",
-          "evidence_type": "理论（长效）",
-          "review": "",
+          "evidence_type": "理论",
+          "review": "2026-12-21 修订（冲突 #11）——依据：[[agentic-rag-c02]]、[[agentic-rag-c03]]、[[rag-architecture-comparison-c12]]；\"检索质量的上限\"收窄为\"知识加工不变时查询这一环的效果\"，撤销长效标记",
           "about_relations": [],
           "relations": []
         },
@@ -20634,7 +20627,7 @@
               "type": "qualifies",
               "label": "限定",
               "target": "rag-architecture-comparison-c05",
-              "description": "写进去什么决定能回答什么，检索上限不只取决于让不让模型自己决定搜什么（冲突 #11）"
+              "description": "写进去什么决定能回答什么，检索上限不只取决于让不让模型自己决定搜什么（对方已据此收窄，原为冲突 #11）"
             }
           ]
         },
@@ -20983,10 +20976,10 @@
           "about_relations": [],
           "relations": [
             {
-              "type": "contradicts",
-              "label": "反驳",
+              "type": "supports",
+              "label": "支持",
               "target": "voice-live-agent-c20",
-              "description": "第 ⑦ 条兜底不必重建不带 avatar 的会话：avatar 可设 output_protocol 为 websocket，UDP 不可用时数字人仍能保留（冲突 #1）"
+              "description": "数字人可经 WebSocket 下发，对方第 ⑦ 条已据此补上这条路，不再把重建不带 avatar 的会话当唯一兜底（原为冲突 #1）"
             }
           ]
         }
@@ -22976,7 +22969,7 @@
       "id": "skill-hub-ecosystem",
       "type": "concept",
       "title": "Skill Hub Ecosystem",
-      "summary": "Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多个社区平台提供不同定位的扩展方案。主要玩家包括 OpenClaw（2800+ 社区 Skill）、Superpowers（内置 Skill 工具系统）、GStack（命令行增强）等。生态仍处于早期整合阶段，各平台定位差异明显。",
+      "summary": "Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多个社区平台提供不同定位的扩展方案。主要玩家包括 OpenClaw（社区 Skill 数千至上万，安全审计发现不少恶意 skill）、Superpowers（内置 Skill 工具系统）、GStack（命令行增强）等。生态仍处于早期整合阶段，各平台定位差异明显。",
       "tags": [
         "wiki",
         "concept",
@@ -26078,12 +26071,12 @@
           ],
           "source": "Voice-Live系列12：数字人弱网表现",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-04",
+          "last_updated": "2026-12-21",
           "confidence": 0.85,
           "status": "active",
-          "evidence": "七条已确认事实：① Azure 发送端协商 REMB 并随接收端估计自动降码率（1080p 2382→718 kbps），应用不重复做；② 客户端 `b=AS` 被忽略、会话中 `session.update` 改 `avatar.video.bitrate` 被静默忽略，码率只能建会话时定；③ 1% 丢包 + RTT 约 600 ms 下 1080p 一帧解不出却仍吃约 1 Mbps（抖动缓冲 369 ms < RTT，NACK 迟到，GOP 报废），`freezeCount` 为 0 是假象，同档位 512×512 照片数字人照播；④ 画面与声音共用一条 RTP 传输，3% 丢包下 1080p 死前原始补偿率 31%、关视频轨后 2.5%、RTT 少 340 ms，两轮复现；⑤ 关画面留声音可行（保留 `m=video` 但 `a=inactive`，去掉 `m=video` 被拒）但只能建连时定；⑥ 麦克风上行 PCM16 24 kHz 加封装 540~680 kbps 在 300 kbps 上行下挤死自己的 SDP（自伤），降 16 kHz 消除且 A/B 词错误率均 0.0%；⑦ Azure 只下发 UDP 3478 TURN 无 TCP 候选，UDP 被封既无画面也无声音（avatar 模式下 WS 上不发 `response.audio.delta`），兜底是重建不带 avatar 的会话让 PCM 走 WS。**照片数字人的码率优势只约 2.4 倍**（645 vs 1548 kbps）而非一个数量级——修正系列05 / 11 口径，真正差异是每帧 1~2 包 vs 5 包以上带来的可解码性；原「说话 / 静音码率倒挂（静音期 2.5~3.5 Mbps 最贵）」结论**已于 2026-10-03 作废且不再复测**：两次复现均持平（约 1.6~1.8 Mbps），差别在读题期 12.5 fps / 每帧 17 KB 对静音期 25 fps / 每帧 8 KB，乘积持平，下游不再按静音期突发取值。「唯一杠杆是 bitrate」也已更正：SDK 生成模型里 `VideoParams` 还有 `resolution` / `crop`，`AvatarConfig.scene` 的 `zoom` 已实测有效（0.78 得头肩像）。**前提是 RTT 约 300 ms 起**（亚洲到 Sweden Central），用户在区域附近则同样丢包率不触发——这就是同区域 Azure Virtual Desktop 跑浏览器演示效果更好的机制，选离用户最近的数字人区域比任何码率调优更有效。**两条硬约束**（落地才撞到）：`session.avatar.connect` 每会话只接受一次、中途不可重协商（再发 offer 回 \"WebRTC connection is in connected state\"），开关画面都要重建整条会话约 5 秒；avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；早先「约 20 秒」是错误反推，2026-10-03 更正），被拒会耗尽重连预算把会话打成\"语音不可用\"——与系列02 备忘的配额不是同一限制（单会话最长 60 分钟、数字人说话态 30 分钟 / 空闲 5 分钟、每资源 30 新连接/分钟；移动端 iOS Safari autoplay 与蓝牙回声不在已验证范围）。由此降级必须不对称：关画面立即、开画面冷却 60 秒且失败门槛 45→90→180 翻倍。实施形态（P0~P4 全自动、A~E 五级网络基线、免阈值主触发、六轮真机实践）归方法页 [[weak-network-adaptive-degradation]]；ICE 候选与直连 / 中继拓扑归 [[realtime-protocol-selection]]。五条明确不做：不给用户选网络档位、不自己实现码率自适应、不用 `b=AS`、不用冻结次数当健康指标、上行不改走 WebRTC（官方 WebRTC 模式不支持 avatar）。",
+          "evidence": "七条已确认事实：① Azure 发送端协商 REMB 并随接收端估计自动降码率（1080p 2382→718 kbps），应用不重复做；② 客户端 `b=AS` 被忽略、会话中 `session.update` 改 `avatar.video.bitrate` 被静默忽略，码率只能建会话时定；③ 1% 丢包 + RTT 约 600 ms 下 1080p 一帧解不出却仍吃约 1 Mbps（抖动缓冲 369 ms < RTT，NACK 迟到，GOP 报废），`freezeCount` 为 0 是假象，同档位 512×512 照片数字人照播；④ 画面与声音共用一条 RTP 传输，3% 丢包下 1080p 死前原始补偿率 31%、关视频轨后 2.5%、RTT 少 340 ms，两轮复现；⑤ 关画面留声音可行（保留 `m=video` 但 `a=inactive`，去掉 `m=video` 被拒）但只能建连时定；⑥ 麦克风上行 PCM16 24 kHz 加封装 540~680 kbps 在 300 kbps 上行下挤死自己的 SDP（自伤），降 16 kHz 消除且 A/B 词错误率均 0.0%；⑦ Azure 只下发 UDP 3478 TURN 无 TCP 候选，UDP 被封既无画面也无声音（avatar 模式下 WS 上不发 `response.audio.delta`），现行兜底（[[weak-network-adaptive-degradation]] 第 4 步）是重建不带 avatar 的会话让 PCM 走 WS，但它不再是唯一出路：avatar 设 `output_protocol: websocket` 后音视频以分片 MP4 经 WS 下发、无 ICE（系列17 在端口被改写的企业网络下实测可用，见 [[realtime-protocol-selection]]），UDP 封死时也可先试这条路保留数字人，其弱网表现待重测。（2026-12-21 按冲突 #1 修订，原写法把\"重建不带 avatar 的会话\"当成唯一兜底）**照片数字人的码率优势只约 2.4 倍**（645 vs 1548 kbps）而非一个数量级——修正系列05 / 11 口径，真正差异是每帧 1~2 包 vs 5 包以上带来的可解码性；原「说话 / 静音码率倒挂（静音期 2.5~3.5 Mbps 最贵）」结论**已于 2026-10-03 作废且不再复测**：两次复现均持平（约 1.6~1.8 Mbps），差别在读题期 12.5 fps / 每帧 17 KB 对静音期 25 fps / 每帧 8 KB，乘积持平，下游不再按静音期突发取值。「唯一杠杆是 bitrate」也已更正：SDK 生成模型里 `VideoParams` 还有 `resolution` / `crop`，`AvatarConfig.scene` 的 `zoom` 已实测有效（0.78 得头肩像）。**前提是 RTT 约 300 ms 起**（亚洲到 Sweden Central），用户在区域附近则同样丢包率不触发——这就是同区域 Azure Virtual Desktop 跑浏览器演示效果更好的机制，选离用户最近的数字人区域比任何码率调优更有效。**两条硬约束**（落地才撞到）：`session.avatar.connect` 每会话只接受一次、中途不可重协商（再发 offer 回 \"WebRTC connection is in connected state\"），开关画面都要重建整条会话约 5 秒；avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；早先「约 20 秒」是错误反推，2026-10-03 更正），被拒会耗尽重连预算把会话打成\"语音不可用\"——与系列02 备忘的配额不是同一限制（单会话最长 60 分钟、数字人说话态 30 分钟 / 空闲 5 分钟、每资源 30 新连接/分钟；移动端 iOS Safari autoplay 与蓝牙回声不在已验证范围）。由此降级必须不对称：关画面立即、开画面冷却 60 秒且失败门槛 45→90→180 翻倍。实施形态（P0~P4 全自动、A~E 五级网络基线、免阈值主触发、六轮真机实践）归方法页 [[weak-network-adaptive-degradation]]；ICE 候选与直连 / 中继拓扑归 [[realtime-protocol-selection]]。五条明确不做：不给用户选网络档位、不自己实现码率自适应、不用 `b=AS`、不用冻结次数当健康指标、上行不改走 WebRTC（官方 WebRTC 模式不支持 avatar）。",
           "evidence_type": "",
-          "review": "",
+          "review": "2026-12-21 修订（冲突 #1）——依据：[[realtime-protocol-selection-c12]]（系列17 实测 avatar 经 WS 下发可用），第 ⑦ 条补上 WS 下发数字人这条路，\"唯一兜底\"的说法更正",
           "about_relations": [
             {
               "source": "weak-network-adaptive-degradation",
@@ -29438,13 +29431,13 @@
               "type": "qualifies",
               "label": "限定",
               "target": "harness-engineering-c17",
-              "description": "harness 建后不能互转，\"换 harness\"要重建 agent，不能原地切换（冲突 #4）"
+              "description": "harness 建后不能互转，\"换 harness\"要重建 agent；对方已据此补上限定（原为冲突 #4）"
             },
             {
-              "type": "contradicts",
-              "label": "反驳",
+              "type": "supports",
+              "label": "支持",
               "target": "harness-portability-spectrum-c06",
-              "description": "官方现列三种 harness（Copilot Chat 已移出现行选项），旧的三分运行时映射未标日期（冲突 #10）"
+              "description": "官方现列三种 harness，对方的运行时映射已据此标为 2026-10 口径（原为冲突 #10）"
             }
           ]
         },
@@ -30216,10 +30209,10 @@
           "about_relations": [],
           "relations": [
             {
-              "type": "contradicts",
-              "label": "反驳",
+              "type": "qualifies",
+              "label": "限定",
               "target": "agent-runtime-c08",
-              "description": "执行者型默认拒绝加逐请求授权，会话调度形态并非\"都没有\"（冲突 #9）"
+              "description": "执行者型会话默认拒绝加逐请求授权，\"都没有\"不适用于会话调度形态（对方已据此改主语，原为冲突 #9）"
             }
           ]
         },
@@ -35052,7 +35045,7 @@
       "source": "reinforcement-learning",
       "target": "agent-lightning",
       "relation_type": "part-of",
-      "description": "VERL（RL）是 agent-lightning 内置算法，三级阶梯最高级，需 SFT warmup"
+      "description": "RL（经 VERL）是 agent-lightning 三级阶梯的最高级，需 SFT warmup；\"内置 APO + VERL\"是 0.3.1 口径，v1.0 README 只写 Trainer 跑 verl"
     },
     {
       "source": "reinforcement-learning",
@@ -37222,13 +37215,6 @@
   ],
   "claim_links": [
     {
-      "source": "agent-lightning-c06",
-      "target": "reinforcement-learning-c06",
-      "relation_type": "qualifies",
-      "label": "限定",
-      "description": "\"VERL 是 agent-lightning 内置算法\"只是 0.3.1 口径，v1.0 架构已改（冲突 #6）"
-    },
-    {
       "source": "agent-lightning-c08",
       "target": "rejection-sampling-finetuning-c02",
       "relation_type": "supports",
@@ -37238,23 +37224,23 @@
     {
       "source": "agent-sandbox-c15",
       "target": "agent-runtime-c08",
-      "relation_type": "contradicts",
-      "label": "反驳",
-      "description": "会话调度形态的逐请求授权与撤销已实测（撤销约 1.2 秒开始 403），原标题的主语应是两个控制台（冲突 #9）"
+      "relation_type": "qualifies",
+      "label": "限定",
+      "description": "会话调度形态的逐请求授权与撤销已实测，\"四块都没有\"只指 Portal 与 LiteLLM 两个控制台（对方已据此改主语，原为冲突 #9）"
     },
     {
       "source": "agentic-rag-c02",
       "target": "rag-architecture-comparison-c05",
       "relation_type": "qualifies",
       "label": "限定",
-      "description": "查询侧改得再聪明，知识加工没变时，条款被切断、术语对不上这些失败照样发生（冲突 #11）"
+      "description": "查询侧改得再聪明，知识加工没变时，条款被切断、术语对不上这些失败照样发生（对方已据此收窄，原为冲突 #11）"
     },
     {
       "source": "agentic-rag-c03",
       "target": "rag-architecture-comparison-c05",
       "relation_type": "qualifies",
       "label": "限定",
-      "description": "三种 agent 式多跳方法在 MuSiQue 上分数接近，增量来自知识侧而不是更会分解（冲突 #11）"
+      "description": "三种 agent 式多跳方法在 MuSiQue 上分数接近，增量来自知识侧而不是更会分解（对方已据此收窄，原为冲突 #11）"
     },
     {
       "source": "aks-vs-aca-sandbox-c02",
@@ -37303,14 +37289,14 @@
       "target": "harness-engineering-c17",
       "relation_type": "qualifies",
       "label": "限定",
-      "description": "harness 建后不能互转，\"换 harness\"要重建 agent，不能原地切换（冲突 #4）"
+      "description": "harness 建后不能互转，\"换 harness\"要重建 agent；对方已据此补上限定（原为冲突 #4）"
     },
     {
       "source": "copilot-studio-harness-selection-c01",
       "target": "harness-portability-spectrum-c06",
-      "relation_type": "contradicts",
-      "label": "反驳",
-      "description": "官方现列三种 harness（Copilot Chat 已移出现行选项），旧的三分运行时映射未标日期（冲突 #10）"
+      "relation_type": "supports",
+      "label": "支持",
+      "description": "官方现列三种 harness，对方的运行时映射已据此标为 2026-10 口径（原为冲突 #10）"
     },
     {
       "source": "critical-thinking-c09",
@@ -37401,14 +37387,14 @@
       "target": "rag-architecture-comparison-c05",
       "relation_type": "qualifies",
       "label": "限定",
-      "description": "写进去什么决定能回答什么，检索上限不只取决于让不让模型自己决定搜什么（冲突 #11）"
+      "description": "写进去什么决定能回答什么，检索上限不只取决于让不让模型自己决定搜什么（对方已据此收窄，原为冲突 #11）"
     },
     {
       "source": "realtime-protocol-selection-c12",
       "target": "voice-live-agent-c20",
-      "relation_type": "contradicts",
-      "label": "反驳",
-      "description": "第 ⑦ 条兜底不必重建不带 avatar 的会话：avatar 可设 output_protocol 为 websocket，UDP 不可用时数字人仍能保留（冲突 #1）"
+      "relation_type": "supports",
+      "label": "支持",
+      "description": "数字人可经 WebSocket 下发，对方第 ⑦ 条已据此补上这条路，不再把重建不带 avatar 的会话当唯一兜底（原为冲突 #1）"
     },
     {
       "source": "reconciliation-loop-c01",
@@ -37448,9 +37434,9 @@
     {
       "source": "resident-vs-session-agent-runtime-c02",
       "target": "agent-runtime-c08",
-      "relation_type": "contradicts",
-      "label": "反驳",
-      "description": "执行者型默认拒绝加逐请求授权，会话调度形态并非\"都没有\"（冲突 #9）"
+      "relation_type": "qualifies",
+      "label": "限定",
+      "description": "执行者型会话默认拒绝加逐请求授权，\"都没有\"不适用于会话调度形态（对方已据此改主语，原为冲突 #9）"
     },
     {
       "source": "reward-design-three-inputs-c05",

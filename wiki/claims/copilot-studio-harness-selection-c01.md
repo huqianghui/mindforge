@@ -16,8 +16,8 @@ tags:
 - **置信度**：0.8
 - **状态**：active
 - **复核**：2026-11-24 修订——依据：[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)（官方现列三种：Microsoft Copilot、Customer Conversation、Standard）；"建后不能互转"本轮未见官方变更说明，维持；New agent 菜单四个入口的对照是 2026-10-27 的界面
-- **限定**：[[harness-engineering-c17]] — harness 建后不能互转，"换 harness"要重建 agent，不能原地切换（冲突 #4）
-- **反驳**：[[harness-portability-spectrum-c06]] — 官方现列三种 harness（Copilot Chat 已移出现行选项），旧的三分运行时映射未标日期（冲突 #10）
+- **限定**：[[harness-engineering-c17]] — harness 建后不能互转，"换 harness"要重建 agent；对方已据此补上限定（原为冲突 #4）
+- **支持**：[[harness-portability-spectrum-c06]] — 官方现列三种 harness，对方的运行时映射已据此标为 2026-10 口径（原为冲突 #10）
 
 > **现行结论（2026-11-24 修订）**：harness 仍是建 agent 时最关键、不可逆的选择（本轮未见可以互转的说明）。但组成变了：官方现在列三种——Microsoft Copilot harness、Customer Conversation harness、Standard harness；下面"四个入口对应四种 harness"的菜单对照（含 Copilot Chat 一项）是 2026-10-27 的界面，界面可能已随口径变化，以实际菜单的 Powered by 为准。
 >

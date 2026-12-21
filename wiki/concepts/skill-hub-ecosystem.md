@@ -22,7 +22,7 @@ related:
 
 ## 摘要
 
-Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多个社区平台提供不同定位的扩展方案。主要玩家包括 OpenClaw（2800+ 社区 Skill）、Superpowers（内置 Skill 工具系统）、GStack（命令行增强）等。生态仍处于早期整合阶段，各平台定位差异明显。
+Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多个社区平台提供不同定位的扩展方案。主要玩家包括 OpenClaw（社区 Skill 数千至上万，安全审计发现不少恶意 skill）、Superpowers（内置 Skill 工具系统）、GStack（命令行增强）等。生态仍处于早期整合阶段，各平台定位差异明显。
 
 ## Claims
 
@@ -41,6 +41,7 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 - 2026-11-16：完备性补抽两篇外部参考，三大框架一条由 0.3 stale 修订为 0.5 active，范围收窄为 gstack / Superpowers / CE，Hermes 移出。
 （暂无）
 - 2026-11-07：/revalidate 全库复核（证据分类）——待定 1
+- 2026-12-21：按冲突 #7 修订摘要：OpenClaw 社区 Skill 由"2800+"改为"数千至上万"，与 [[skill-hub-ecosystem-c01]] 的 11-07 降级结论一致
 
 ## 关联概念
 

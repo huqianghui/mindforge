@@ -90,6 +90,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - 2026-11-16：harness 作为实体的 7 条 Claim（OpenForge 定义、与 framework / runtime 的边界、三类归属、托管平台打包、编排接入两式、职责边界）搬到新页 [[agent-harness]]，本页只留"怎么把 harness 做好"的工程方法。
 - 2026-11-22：loop-revalidate（Loop⑥）复核——确认 2
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（`~requires-eval-assessment` 9 个 PR 中 8 个作者自打，GitHub API 实查）
+- 2026-12-21：[[harness-engineering-c17]] 按冲突 #4 修订："同一 agent 配置换 harness"改为"同一需求换 harness 要重建 agent"（建后不能互转）；[[harness-portability-spectrum-c01]] 与 harness-portability-spectrum 页摘要同步
 
 ## 关联概念
 

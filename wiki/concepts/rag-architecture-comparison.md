@@ -39,7 +39,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（0.8 · active）
 - [[rag-architecture-comparison-c03]] 知识图谱是个人与企业 RAG 的关键差距（0.6 · active）
 - [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.4 · active）
-- [[rag-architecture-comparison-c05]] 检索质量的上限取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练（0.65 · active）
+- [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（0.65 · active）
 - [[rag-architecture-comparison-c06]] 消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（0.65 · active）
 - [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（0.55 · active）
 - [[rag-architecture-comparison-c08]] RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量（0.7 · active）
@@ -75,6 +75,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - 2026-11-16：完备性补抽 [[2026-05-28-AgenticRAG]]，新增 1 条 Claim。
 （暂无）
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 2、待定 1
+- 2026-12-21：[[rag-architecture-comparison-c05]] 按冲突 #11 收窄："检索质量的上限"改为"知识加工不变时查询这一环的效果"，撤销理论（长效）标记
 
 ## 关联概念
 

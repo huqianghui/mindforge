@@ -79,6 +79,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 - 2026-10-16：注入 Voice Live 系列17 一条 Claim（降级与恢复都必须新建会话、`connected state` 提示的真实语义、降级到 `output_protocol: websocket`）。10-02 弱网 Claim 末尾的"UDP 封锁无画无声"仍成立（对 WebRTC 下发而言），但兜底不再只有"放弃 avatar"——数字人可改 WS 下发（[[realtime-protocol-selection]]）；端口钉死机制归口 [[ice-nat-traversal]]。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 4、待定 1、确认 1
 - 2026-11-24：/evolve-wiki 按 60 天线标 stale 2 条
+- 2026-12-21：[[voice-live-agent-c20]] 按冲突 #1 更正第 ⑦ 条：UDP 被封时除了重建不带 avatar 的会话，还可先试 avatar 经 WebSocket 下发保留数字人（弱网表现待重测）
 
 ## 关联概念
 
