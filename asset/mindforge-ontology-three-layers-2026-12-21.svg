@@ -116,8 +116,8 @@
   <text x="950" y="374" font-size="13" class="m">· 九种关系 → 九个 rdf:Property</text>
   <text x="950" y="398" font-size="13" class="m">· "典型方向" → domain / range（只是约定）</text>
   <text x="950" y="422" font-size="13" class="m">· 中文名、含义 → rdfs:label、rdfs:comment</text>
-  <text x="950" y="446" font-size="13" class="m">· Claim 的字段格式写在模板里，</text>
-  <text x="950" y="468" font-size="13" class="m">  还没有写成一个正式的类</text>
+  <text x="950" y="446" font-size="13" class="m">· Claim 有自己的模板 _template_claim.md，</text>
+  <text x="950" y="468" font-size="13" class="m">  但还没有写成 RDFS 里的正式类</text>
   <text x="950" y="502" font-size="13" fill="#3d5a80">→ 写成 Turtle 就是一份 RDFS 本体文件</text>
 
   <rect x="930" y="556" width="430" height="276" rx="10" class="card"/>
@@ -128,7 +128,7 @@
   <text x="950" y="694" font-size="14" font-weight="700" fill="#4a7c59">关联：靠所在页面和行格式</text>
   <text x="950" y="716" font-size="13" class="m">所在页是主语，反引号里是谓语，</text>
   <text x="950" y="736" font-size="13" class="m">方括号里是宾语</text>
-  <text x="950" y="768" font-size="14" font-weight="700" fill="#c4453a">Claim：靠 ### Claim 小节 + ID 行</text>
-  <text x="950" y="790" font-size="13" fill="#c4453a">属于哪个概念靠写在哪页；原来没有身份，</text>
-  <text x="950" y="810" font-size="13" fill="#c4453a">现在标题下第一行是稳定 ID</text>
+  <text x="950" y="768" font-size="14" font-weight="700" fill="#c4453a">Claim：靠单独文件 + 「关于」声明</text>
+  <text x="950" y="790" font-size="13" fill="#c4453a">wiki/claims/&lt;ID&gt;.md，文件名即 ID；</text>
+  <text x="950" y="810" font-size="13" fill="#c4453a">关于哪些页由声明决定，可以多个</text>
 </svg>

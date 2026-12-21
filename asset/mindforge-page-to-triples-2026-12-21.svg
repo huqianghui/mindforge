@@ -25,12 +25,11 @@
 
   <rect width="1400" height="860" fill="#f1f4f7"/>
   <text x="40" y="48" font-size="24" font-weight="700" class="t">一个概念页拆成三元组</text>
-  <text x="40" y="76" font-size="15" class="m">左边是 GraphRAG 页的简化截面，右边是同样的内容写成 RDF 图；编号对应同一块内容</text>
+  <text x="40" y="76" font-size="15" class="m">左边是 GraphRAG 页和它的一条 Claim 文件的简化截面，右边是同样的内容写成 RDF 图；编号对应同一块内容</text>
 
-  <!-- left card -->
-  <rect x="40" y="100" width="580" height="600" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- left: page file -->
+  <rect x="40" y="100" width="580" height="400" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="64" y="126" font-size="13" class="m">wiki/concepts/graphrag.md</text>
-  <rect x="56" y="330" width="548" height="190" rx="6" fill="#f5f3ff"/>
   <text x="70" y="160" class="codem">---</text>
   <text x="70" y="186" class="code">title: "GraphRAG"</text>
   <text x="70" y="212" class="code">created: "2026-12-06"</text>
@@ -38,31 +37,35 @@
   <text x="70" y="264" class="code">  - "图增强检索"</text>
   <text x="70" y="290" class="codem">---</text>
   <text x="70" y="320" class="code" font-weight="700">## Claims</text>
-  <text x="70" y="354" class="code">### Claim: GraphRAG 的输出里实体有类型、</text>
-  <text x="70" y="378" class="code">    关系没有类型……</text>
-  <text x="70" y="404" class="code">- **ID**：graphrag-c01</text>
-  <text x="70" y="430" class="code">- **来源**：[[GraphRAG系列01…]]</text>
-  <text x="70" y="456" class="code">- **置信度**：0.85</text>
-  <text x="70" y="482" class="code">- **状态**：active</text>
-  <text x="70" y="508" class="codem">&gt; 证据……</text>
-  <text x="70" y="556" class="code" font-weight="700">## 关联概念</text>
-  <text x="70" y="584" class="code">- [[rag-architecture-comparison]]</text>
-  <text x="70" y="608" class="codem">  — `part-of` RAG 架构里在图上检索的一支</text>
-  <text x="70" y="640" class="code">- [[enterprise-ontology]]</text>
-  <text x="70" y="664" class="codem">  — `contrasts` 有内容没栏目 vs 有栏目没内容</text>
+  <text x="70" y="344" class="codem">- [[graphrag-c01]] GraphRAG 的输出里……（生成的索引）</text>
+  <text x="70" y="376" class="code" font-weight="700">## 关联概念</text>
+  <text x="70" y="402" class="code">- [[rag-architecture-comparison]]</text>
+  <text x="70" y="426" class="codem">  — `part-of` RAG 架构里在图上检索的一支</text>
+  <text x="70" y="456" class="code">- [[enterprise-ontology]]</text>
+  <text x="70" y="480" class="codem">  — `contrasts` 有内容没栏目 vs 有栏目没内容</text>
+
+  <!-- left: claim file -->
+  <rect x="40" y="514" width="580" height="200" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="64" y="540" font-size="13" fill="#6d28d9">wiki/claims/graphrag-c01.md</text>
+  <text x="70" y="572" class="code">### Claim: GraphRAG 的输出里实体有类型、</text>
+  <text x="70" y="596" class="code">    关系没有类型……</text>
+  <text x="70" y="622" class="code">- **ID**：graphrag-c01</text>
+  <text x="70" y="646" class="code">- **关于**：[[graphrag]]</text>
+  <text x="70" y="670" class="code">- **来源**：[[GraphRAG系列01…]]</text>
+  <text x="70" y="694" class="code">- **置信度**：0.85　- **状态**：active</text>
 
   <!-- left markers -->
   <circle cx="586" cy="207" r="12" class="num"/><text x="586" y="212" text-anchor="middle" class="numt">1</text>
   <circle cx="586" cy="259" r="12" class="num"/><text x="586" y="264" text-anchor="middle" class="numt">2</text>
-  <circle cx="586" cy="349" r="12" fill="#7c3aed"/><text x="586" y="354" text-anchor="middle" class="numt">3</text>
-  <circle cx="586" cy="579" r="12" class="num"/><text x="586" y="584" text-anchor="middle" class="numt">4</text>
-  <circle cx="586" cy="635" r="12" class="num"/><text x="586" y="640" text-anchor="middle" class="numt">5</text>
+  <circle cx="586" cy="567" r="12" fill="#7c3aed"/><text x="586" y="572" text-anchor="middle" class="numt">3</text>
+  <circle cx="586" cy="397" r="12" class="num"/><text x="586" y="402" text-anchor="middle" class="numt">4</text>
+  <circle cx="586" cy="451" r="12" class="num"/><text x="586" y="456" text-anchor="middle" class="numt">5</text>
 
   <!-- left footnote -->
-  <rect x="40" y="716" width="580" height="96" rx="12" fill="#e2e8f0"/>
-  <text x="60" y="746" font-size="15" font-weight="700" class="t">每一行关联就是一条三元组</text>
-  <text x="60" y="772" font-size="14" class="t">所在页是主语，反引号里是谓语，方括号里是宾语；</text>
-  <text x="60" y="796" font-size="14" class="t">frontmatter 的字段是挂在页面上的字面值。</text>
+  <rect x="40" y="728" width="580" height="100" rx="12" fill="#e2e8f0"/>
+  <text x="60" y="756" font-size="15" font-weight="700" class="t">每一行关联、每个字段都是一条三元组</text>
+  <text x="60" y="782" font-size="14" class="t">所在页是主语，反引号里是谓语，方括号里是宾语；</text>
+  <text x="60" y="806" font-size="14" class="t">Claim 单独一个文件，「关于」声明它关于哪些页。</text>
 
   <!-- right: graph -->
   <text x="660" y="126" font-size="13" class="m">同样的内容写成 RDF 图</text>
