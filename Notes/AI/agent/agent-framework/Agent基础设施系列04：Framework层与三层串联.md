@@ -44,6 +44,8 @@ Copilot Studio 把"选 harness"做成了建 agent 时的显式选项（见 [Copi
 | Copilot Chat | 给 M365 Copilot 挂指令、知识和动作，执行者是 M365 Copilot 的编排器 | 严格说不是一个独立 harness，而是往别人的 harness 里加配置 |
 | Customer Conversation（预览） | 面向外部客户的聊天与电话，主 agent 加子 agent，答不了转人工 | 平台托管、只能配置，相当于联络中心场景的专用 harness |
 
+**更正（2026-12-21）**：这张表和下文的运行时对应是 2026-10 的口径。官方现在列出的是三种 harness：Microsoft Copilot（原 GitHub Copilot）、Customer Conversation、Standard，Copilot Chat 已经不在现行选项里（见官方文档 [Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)）。各 harness 跑在哪套运行时上，官方没有给出新的对照；"建后不能互转"这一点至今没有看到官方变更。
+
 所以更准确的分法其实是两个维度：**harness 是自己搭的还是现成的**，**runtime 是自己运营的还是平台托管的**。四个组合各有代表：
 
 - 自己搭 + 自己运营：Microsoft Agent Framework 或 LangGraph 跑在 AKS 的 kagent 上；
@@ -55,7 +57,7 @@ Copilot Studio 把"选 harness"做成了建 agent 时的显式选项（见 [Copi
 
 ### 不同的 harness 是不是对应不同的 runtime
 
-在 Copilot Studio 里是的：Standard 跑在 Power Platform 的经典运行时上，GitHub Copilot 跑在 Agentic Runtime 上，Copilot Chat 由 M365 Copilot 的编排器执行（Customer Conversation 跑在哪套服务上，我还没有核实）。原因是在这类平台里，"运行时"本身就是 harness 的实现——经典运行时就是按 topics 和分支走的那套逻辑，Agentic Runtime 就是自主 loop 的那套逻辑。选 harness 就等于选 runtime，所以创建后不能互转，能从哪里调用、怎么计费也跟着不同。
+在 Copilot Studio 里是的（以下为 2026-10 口径，见上方更正）：Standard 跑在 Power Platform 的经典运行时上，GitHub Copilot 跑在 Agentic Runtime 上，Copilot Chat 由 M365 Copilot 的编排器执行（Customer Conversation 跑在哪套服务上，我还没有核实）。原因是在这类平台里，"运行时"本身就是 harness 的实现——经典运行时就是按 topics 和分支走的那套逻辑，Agentic Runtime 就是自主 loop 的那套逻辑。选 harness 就等于选 runtime，所以创建后不能互转，能从哪里调用、怎么计费也跟着不同。
 
 自建或"自带 harness"的栈里，两者是解耦的。这里的 runtime 指执行环境——在哪跑、怎么隔离、怎么挂起和恢复，harness 只是跑在里面的一个进程：
 
