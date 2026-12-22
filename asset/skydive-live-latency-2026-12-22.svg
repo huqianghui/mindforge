@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif">
-  <rect width="1160" height="820" fill="#fbfaf7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="866" viewBox="0 0 1160 866" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif">
+  <rect width="1160" height="866" fill="#fbfaf7"/>
   <text x="40" y="46" font-size="22" font-weight="700" fill="#1f2937">说完一句话到按键按下，各条路径要多久</text>
   <text x="40" y="72" font-size="14" fill="#6b7280">计时从用户说完口令算起。真实桌面 = macOS 计算器实点；合成 = 1280×800 合成按键画面（坐标可精确计分）</text>
 
@@ -9,7 +9,7 @@
     <rect x="190" y="92" width="16" height="12" rx="2" fill="#f59e0b"/><text x="212" y="103">推理模型看图出坐标</text>
     <rect x="370" y="92" width="16" height="12" rx="2" fill="#fca5a5"/><text x="392" y="103">后端没拿到画面时的空跑</text>
     <rect x="574" y="92" width="16" height="12" rx="2" fill="#14b8a6"/><text x="596" y="103">GPT-Live 自己看、自己说出目标</text>
-    <rect x="818" y="92" width="16" height="12" rx="2" fill="#a78bfa"/><text x="840" y="103">截图式实时模型</text>
+    <rect x="818" y="92" width="16" height="12" rx="2" fill="#a78bfa"/><text x="840" y="103">gpt-realtime 不出声的函数调用</text>
   </g>
 
   <!-- panel A -->
@@ -58,7 +58,7 @@
     <text x="793" y="346" font-size="13">4.8 s</text>
 
     <!-- row 5: realtime -->
-    <text x="40" y="394">gpt-realtime-2.1 截图 + click</text>
+    <text x="40" y="394">gpt-realtime-2.1 估像素坐标</text>
     <text x="40" y="411" font-size="12" fill="#6b7280">合成，8/10，误差 10~198 px</text>
     <rect x="330" y="380" width="200" height="26" rx="4" fill="#a78bfa"/>
     <text x="540" y="398" font-size="13">2.1 s</text>
@@ -78,34 +78,38 @@
 
   <!-- panel B -->
   <line x1="40" y1="566" x2="1120" y2="566" stroke="#e5e7eb"/>
-  <text x="40" y="604" font-size="17" font-weight="700" fill="#1f2937">一句话、11 次按键：“帮我算 123 乘 45，再减去 678”（真实桌面，三次都算出 4,857）</text>
+  <text x="40" y="604" font-size="17" font-weight="700" fill="#1f2937">一句话、11 次按键：“帮我算 123 乘 45，再减去 678”（真实桌面，都算出 4,857）</text>
   <!-- axis: x0=330, 13.8 px per second, 0..55 s -->
   <g font-size="12" fill="#9ca3af">
-    <line x1="330" y1="618" x2="330" y2="766" stroke="#e5e7eb"/>
-    <line x1="468" y1="618" x2="468" y2="766" stroke="#e5e7eb"/>
-    <line x1="606" y1="618" x2="606" y2="766" stroke="#e5e7eb"/>
-    <line x1="744" y1="618" x2="744" y2="766" stroke="#e5e7eb"/>
-    <line x1="882" y1="618" x2="882" y2="766" stroke="#e5e7eb"/>
-    <line x1="1020" y1="618" x2="1020" y2="766" stroke="#e5e7eb"/>
-    <text x="330" y="784" text-anchor="middle">0</text>
-    <text x="468" y="784" text-anchor="middle">10 s</text>
-    <text x="606" y="784" text-anchor="middle">20 s</text>
-    <text x="744" y="784" text-anchor="middle">30 s</text>
-    <text x="882" y="784" text-anchor="middle">40 s</text>
-    <text x="1020" y="784" text-anchor="middle">50 s</text>
+    <line x1="330" y1="618" x2="330" y2="810" stroke="#e5e7eb"/>
+    <line x1="468" y1="618" x2="468" y2="810" stroke="#e5e7eb"/>
+    <line x1="606" y1="618" x2="606" y2="810" stroke="#e5e7eb"/>
+    <line x1="744" y1="618" x2="744" y2="810" stroke="#e5e7eb"/>
+    <line x1="882" y1="618" x2="882" y2="810" stroke="#e5e7eb"/>
+    <line x1="1020" y1="618" x2="1020" y2="810" stroke="#e5e7eb"/>
+    <text x="330" y="828" text-anchor="middle">0</text>
+    <text x="468" y="828" text-anchor="middle">10 s</text>
+    <text x="606" y="828" text-anchor="middle">20 s</text>
+    <text x="744" y="828" text-anchor="middle">30 s</text>
+    <text x="882" y="828" text-anchor="middle">40 s</text>
+    <text x="1020" y="828" text-anchor="middle">50 s</text>
   </g>
   <g font-size="14" fill="#1f2937">
-    <text x="40" y="644" font-weight="700">念编号，一次说完</text>
-    <rect x="330" y="628" width="135" height="26" rx="4" fill="#14b8a6"/>
-    <text x="475" y="646" font-size="13" font-weight="700">9.8 s</text>
+    <text x="40" y="644" font-weight="700">gpt-realtime 按元素名，不出声</text>
+    <rect x="330" y="628" width="35" height="26" rx="4" fill="#a78bfa"/>
+    <text x="375" y="646" font-size="13" font-weight="700">2.5 s（不看画面，用辅助功能树里的按键名）</text>
 
-    <text x="40" y="696">念坐标，一次说完</text>
-    <rect x="330" y="680" width="377" height="26" rx="4" fill="#5eead4"/>
-    <text x="717" y="698" font-size="13">27.3 s</text>
+    <text x="40" y="690" font-weight="700">GPT-Live 念编号，一次说完</text>
+    <rect x="330" y="674" width="135" height="26" rx="4" fill="#14b8a6"/>
+    <text x="475" y="692" font-size="13" font-weight="700">9.8 s</text>
 
-    <text x="40" y="748">念坐标，每步回看确认</text>
-    <rect x="330" y="732" width="745" height="26" rx="4" fill="#99f6e4"/>
-    <text x="1085" y="750" font-size="13">54.0 s</text>
+    <text x="40" y="736">GPT-Live 念坐标，一次说完</text>
+    <rect x="330" y="720" width="377" height="26" rx="4" fill="#5eead4"/>
+    <text x="717" y="738" font-size="13">27.3 s</text>
+
+    <text x="40" y="782">GPT-Live 念坐标，每步回看确认</text>
+    <rect x="330" y="766" width="745" height="26" rx="4" fill="#99f6e4"/>
+    <text x="1085" y="784" font-size="13">54.0 s</text>
   </g>
-  <text x="40" y="808" font-size="12" fill="#9ca3af">“念编号”是在发给 GPT-Live 的画面上给每个按键叠一个编号，它只需说出编号；坐标与编号都由应用换算成按键再执行。</text>
+  <text x="40" y="854" font-size="12" fill="#9ca3af">“念编号”是在发给 GPT-Live 的画面上给每个按键叠一个编号，它只需说出编号；坐标与编号都由应用换算成按键再执行。</text>
 </svg>
