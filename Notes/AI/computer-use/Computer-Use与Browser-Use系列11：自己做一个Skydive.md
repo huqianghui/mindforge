@@ -18,7 +18,7 @@ description: 用 Azure 上的 gpt-live-1.2 和本机 Codex App Server 做 Skydiv
 
 Skydive 的演示看下来，最打动我的是速度。说一句话，鼠标就动了，不是那种"截图、想、点、再截图"的节奏，而是边看边做。OpenAI 给的数字是反应速度快 17 到 26 倍，OSWorld 上一个任务从 11 分钟降到 2 分钟左右，准确率差不多。模型还是那个 GPT-6.1 Terra，变的是模型和电脑之间的循环。
 
-Skydive 只能用 Terra，也只在 ChatGPT 桌面版里。我想要的是同样的体验跑在自己的部署上：实时那一层用 gpt-live-1.2，需要推理时用我自己选的模型。Codex 把它的 harness 通过 App Server 开放出来了，这一层我可以直接接，于是就做了一个桌面应用：Azure Live for Codex。
+Skydive 只能用 Terra，也只在 ChatGPT 桌面版里。我想要的是同样的体验跑在自己的部署上：实时那一层用 gpt-live-1.2，需要推理时用我自己选的模型。Codex 把它的 harness 通过 App Server 开放出来了，这一层我可以直接接，于是就做了一个桌面应用：[Azure Live for Codex](https://github.com/huqianghui/azure-live-for-codex)。下面的实验代码、原始数据和实验记录也都在这个仓库里。
 
 ## 一、第一版：Live 听看说，Codex 想和做
 
@@ -133,6 +133,7 @@ Live 在说完 1 秒后发起委托，嘴上说一句"我让后台去读"；应�
 
 ## 参考
 
+- [Azure Live for Codex](https://github.com/huqianghui/azure-live-for-codex)（本文的应用与实验代码；实验记录见仓库里的 `docs/SPIKE-direct-action.md`）
 - [Meet Skydive](https://openai.com/index/meet-skydive)（OpenAI，2026-12-14）
 - [解锁 Codex 运行框架：我们如何构建 App Server](https://openai.com/zh-Hans-CN/index/unlocking-the-codex-harness/)（OpenAI）
 - [Codex App Server](https://learn.chatgpt.com/zh-Hans/docs/app-server)（文档）
