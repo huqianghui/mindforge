@@ -463,6 +463,7 @@
 - [Voice Live 系列 16：传输层概念对齐](Azure/VoiceLive/Voice-Live系列16：传输层概念对齐.md)
 - [Voice Live 系列 17：Global Secure Access 下数字人的网络问题解析](Azure/VoiceLive/Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析.md)
 - [Voice Live 系列 18：走向全双工与视频流输入](Azure/VoiceLive/Voice-Live系列18：走向全双工与视频流输入.md)
+- [Voice Live 系列 19：附和与原生全双工](Azure/VoiceLive/Voice-Live系列19：附和与原生全双工.md)
 
 #### Azure/Foundary-Agent
 
