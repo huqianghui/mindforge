@@ -304,6 +304,9 @@ OpenAI 于 2026-09-10 发布 GPT-Live-1，Microsoft 当时表示一周内上 Fou
 | 7 | 中文全双工 | EoU A/B 的中文素材（Azure TTS 合成，不用 macOS `say`） | 判停准确率、误打断率 |
 | 8 | 成本 | 每分钟会话费加后端 token，与混合式 audio-in token 加 TTS 字符费折算 | 按分钟通话成本 |
 
+> [!NOTE]
+> 2026-12-22 补：Voice Live 12 月 21 日起能接 GPT-Live 预览，托管的正是 `gpt-live-1`，但走的是新路径 `/voice-live/live/sessions` 和原生事件协议（[系列 18 第八节](Voice-Live系列18：走向全双工与视频流输入.md#八azure-上走到哪一步)）。这张表要按新协议重读：第 1 项现在能跑，但文档没有给出 avatar 的接法，Agent Service 的 `live` 接法明确不支持；第 2 项依赖的 `response.create` 与 `pre_generated_assistant_message` 属于 Realtime 协议，新路径上要另找对应事件；第 4 项被协议回答了一半，新路径没有 `speech_stopped`，转写片段跟着音频节奏走，"一轮"要由应用自己拼，催促阈值的计量单位还得重新定义。
+
 ## 十、对系列前文的补充
 
 - [系列 04 第三节](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md#三真开关是-voice-配置不是模型选择数字人的-viseme-闸门)"挂 avatar 就必然落在混合式接线上"：**在会话配置层面不成立**。Azure 接受 avatar 配模型自己的声音，照样下发 ICE，画面在流。成立的是更弱的一句：要口型由 viseme 驱动、要逐字念题，就得落在混合式接线上。

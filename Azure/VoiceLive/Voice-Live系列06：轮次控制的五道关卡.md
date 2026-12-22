@@ -173,7 +173,7 @@ conversation.item.input_audio_transcription.completed
 | ⑤ `tools` 与工具执行 | 客户端声明、客户端执行 function call | Agent 自带（知识库、Foundry 工具），服务端执行 |
 | ⑤ `response.create` 的 per-turn `instructions` | 可用 | 被拒（实测返回 "Overriding instructions in response.create is not supported"） |
 | ⑤ 通过 item 注入 system 消息 | 可用 | 可用（官方示例用法） |
-| ⑤ `interim_response` 填充语及其 instructions | 可用 | 可用，且是 Agent 模式的主要用途（`triggers: ["tool", "latency"]`） |
+| ⑤ `interim_response` 填充语及其 instructions | 只在级联下可用：文本模型配 `azure-speech` 语音输出；realtime 音频模型不支持（2026-12-22 按[官方说明](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-interim-response)更正，初版写的是"可用"） | 可用，且是 Agent 模式的主要用途（`triggers: ["tool", "latency"]`） |
 | ⑤ `conversation: "none"` 旁路生成 | 可用 | 文档未明确，需实测 |
 | ⑥ 语音、viseme、avatar | 客户端 | 客户端 |
 

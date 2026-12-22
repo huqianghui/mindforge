@@ -53,6 +53,9 @@ SDK（`azure-ai-voicelive`）把三条路径表达得很干净，`connect()` 的
 
 [系列 09 第四节](Voice-Live系列09：脚本朗读的机制化.md#四不走-llm-了为什么建连还必须配模型能不配吗)讲过"模型是会话宿主，不是脑子"。本文讨论的是另一个维度：不管这个模型最终当不当脑子，**它从哪里来、经哪条门进会话**。
 
+> [!NOTE]
+> 2026-12-22 补：GPT-Live 进 Voice Live 走的是第四个入口，路径换成 `/voice-live/live/sessions?api-version=v1`，事件是原样透传的 GPT-Live 原生协议，不再是本文三条路径共用的 Realtime 协议。它内部也分托管和自带部署两种：托管只有 `gpt-live-1` 和 `gpt-live-1-datazone`；自带部署靠 `profile=byom-azure-openai-live`，和第四节的 profile 一样，选的是上游协议。详见[系列 18 第八节](Voice-Live系列18：走向全双工与视频流输入.md#八azure-上走到哪一步)。
+
 ## 三、原生路径：清单是全局的，开通是按 region 的
 
 Microsoft Learn 的 Voice Live 概览页有一节 "Supported models and regions"（2026-10-05 抓取），原话是：
