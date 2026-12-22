@@ -8,14 +8,14 @@ tags:
   - full-duplex
   - streaming-video
   - skydive
-description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一起看技术栈怎么走到今天。两篇论文分别解决持续地看和边看边想，GPT-Live 从 1 到 1.2 把全双工、前台与后台分工、会话摘要和视频输入做成了公开接口——前台边听边说、持续收到采样后的画面，推理和工具交给后台，后台每次委派最多拿到八张画面；Skydive 则让同一个前沿模型持续看桌面、边看边做。和开源社区里分散在 MiniCPM-o、JoyAI、Qwen3-Omni 上的双工方案相比，GPT-Live-1.1 和 1.2 是一条已经在用的双工路线；它的内部实现仍未公开，Azure 侧的视频接入目前只见于发布文。
+description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一起看技术栈怎么走到今天。两篇论文分别解决持续地看和边看边想，GPT-Live 从 1 到 1.2 把全双工、前台与后台分工、会话摘要和视频输入做成了公开接口——前台边听边说、持续收到采样后的画面，推理和工具交给后台，后台每次委派最多拿到八张画面；Skydive 则让同一个前沿模型持续看桌面、边看边做。和开源社区里分散在 MiniCPM-o、JoyAI、Qwen3-Omni 上的双工方案相比，GPT-Live-1.1 和 1.2 是一条已经在用的双工路线；它的内部实现仍未公开，Azure 侧的视频接入目前只见于发布文；12 月 21 日起 Azure Speech Voice Live 也能经 WebSocket 接 GPT-Live 预览，走的是一条新路径和原生事件协议，数字人和视频还没有接上。
 ---
 
 # Voice Live 系列 18：走向全双工与视频流输入
 
 写[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 时，GPT-Live-1 刚发布，我的结论是全双工把 Voice Live 里那台"轮次机器"吃掉了：传输层一直是全双工的，真正卡住的是模型层听和说两态轮替的状态机。三个月后，这条路又往前走了两步。这几天为了回答[系列十](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)里 Skydive 留下的问题，我读了 [StreamingVLM](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md) 和 [Thinking in Streaming Video](../../paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)；Skydive 发布四天后，OpenAI 在 12 月 18 日放出 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把实时视频输入开放到了 API。
 
-在系列十里我写过一句："今天做不了的是模型端，没有公开模型能吃视频流出动作流，Realtime API 也只有音频。"这句话现在要部分改写。下面按技术栈记我看到的变化，事实以 2026 年 12 月 20 日的公开文档为准；拿它做实验、和数字人组合、改自己的项目，留到后面做了再回填。
+在系列十里我写过一句："今天做不了的是模型端，没有公开模型能吃视频流出动作流，Realtime API 也只有音频。"这句话现在要部分改写。下面按技术栈记我看到的变化，事实以 2026 年 12 月 20 日的公开文档为准（第八节按 12 月 22 日的文档更新过）；拿它做实验、和数字人组合、改自己的项目，留到后面做了再回填。
 
 ## 一、把四者放在一起
 
@@ -47,6 +47,10 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 
 轮次消失之后，"一轮"这个概念也不再由服务给出。Azure 的 [GPT-Live 转写说明](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-live#read-transcripts)写得很清楚：输入和输出转写各带时间范围，片段边界跟着音频节奏走，不是语义上的轮次；两个人的片段可以交错；服务不会给一个权威的"这一轮结束了"的事件，需要轮次视图就由应用自己拼。[系列 08](Voice-Live系列08：应答门控.md) 里由应用补回的"这句话说完了没、这道题答完了没"，在全双工下仍然是应用的事，只是不再需要应用替模型决定何时开口。
 
+"原生"这个词要说准。OpenAI 讲 GPT-Live 工程实现的 [How we built a realtime system for responsive voice AI in six months](https://openai.com/index/continuous-voice-interaction-with-gpt-live/) 原话是它 "removes the turn detector from the audio path"：语音模型自己边听边说，开始处理输入不必等一个独立的判停器放行。能据此说的只有这一层。降噪、回声消除还在不在模型外面，文章没有提，不能扩成"所有 VAD 都合进了权重"；同一篇文章还写到，把对话切成一条条消息、根据部分转写和时序推断此刻谁在说话的是应用服务器，不是语音模型。停顿时要不要接话也仍然是一个决定，只是交给了模型，开发者用 `speech_eagerness`（`low` / `medium` / `high`）调它的积极程度。
+
+全双工也不等于声音重叠。它有两个方向：**听的时候可以说**，比如附和、按约定插话；**说的时候仍能听**，比如用户插一句"数据必须留在欧洲"，后面的回答跟着改。这里面哪些 Voice Live 的 Semantic VAD 也做得到，哪些才是 GPT-Live 真正不同的地方，我在[系列 19](Voice-Live系列19：附和与原生全双工.md) 里拿一个"嗯"单独推了一遍。
+
 ## 三、GPT-Live-1 到 1.2：一条已经在用的双工路线
 
 读 StreamingVLM 时我花了一整篇去看[开源社区的流式和双工方案](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)。放到 GPT-Live 旁边，会更清楚它们各自走到了哪里。先看 GPT-Live 这几个月的变化（以 OpenAI 的 [API 更新说明](https://developers.openai.com/api/docs/changelog)为准）：
@@ -55,7 +59,9 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 - **10 月中旬**：从文字描述生成自定义音色，加了一批多语种音色。
 - **11 月 2 日**：通过 SIP 外呼，接电话号码。
 - **11 月 19 日，GPT-Live-1.1**：改进多语种对话里的发音、口音一致性和转写；可以用大白话描述什么时候委派给后台；WebRTC 会话支持 standby，没人说话时暂停推理，有人开口再恢复。
-- **12 月 18 日，GPT-Live-1.2**：麦克风音频和视频走同一条 WebRTC 连接，通话中可以开关摄像头；新增十个音色，其中两个是普通话。
+- **12 月 18 日，GPT-Live-1.2**：麦克风音频和视频走同一条 WebRTC 连接，通话中可以开关摄像头；新增十个音色，其中两个是普通话；指令遵循、多语种和语音自然度也有改进，Azure 的模型说明特别提到，用户口头要求放慢语速、只说下一步时，它跟得更稳。
+
+要分清的是：全双工从 GPT-Live-1 起就有，1.2 新增的是视频。[系统卡](https://deploymentsafety.openai.com/gpt-live-1-2)的说法是，它是这个家族里第一个原生支持全双工视频的模型。输入是视频，输出仍是语音，不要读成它能生成视频。
 
 微软的[发布文](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real-time-voice/4583700)提到 1.1 在它发布前一周进了 Foundry，1.2 同日发布。
 
@@ -73,9 +79,11 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 
 ## 四、前台与后台：两部分系统
 
-GPT-Live 的"双工"其实还有第二层含义：听和说同时进行，**感知和推理分给两个模型**。[GPT-Live-1.2 系统卡](https://deploymentsafety.openai.com/gpt-live-1-2)写的是：和之前的版本一样，每个语音模型都是一个两部分系统的前台，前台负责听和说，需要更多推理或工具的请求委派给独立的后台模型；**前台不能直接调用工具，能做的只有委派或结束通话**。
+GPT-Live 还有一个和双工本身无关、但同样关键的架构选择：**感知和推理分给两个模型**。双工说的是听和说能否同时进行，前后台分工说的是推理放在哪里，两者可以分开选；把两个模型当成"双工"的定义，就把这两件事混在一起了。[GPT-Live-1.2 系统卡](https://deploymentsafety.openai.com/gpt-live-1-2)写的是：和之前的版本一样，每个语音模型都是一个两部分系统的前台，前台负责听和说，需要更多推理或工具的请求委派给独立的后台模型；**前台不能直接调用工具，能做的只有委派或结束通话**。
 
 [委派说明](https://developers.openai.com/api/docs/guides/live-delegation)给了两种后台：Responses 委派由 OpenAI 运行后台模型，工具可以是函数、MCP、搜索，也可以是 `computer_call`、shell、apply_patch；客户端委派由应用自己跑任何模型、Agent 或服务。不管哪种，**权限、确认、业务记录和任务状态都在应用手里**。[入门说明](https://developers.openai.com/api/docs/guides/live)还特别写了：用户打断助手时，后台工作可以继续，由应用决定完成还是取消——ThinkStream 下篇里讨论的"用户一打断，原来的目标就失效了"，在这里是 harness 的职责，不在模型里。
+
+两个容易漏的细节。一是**不配 `delegation` 或设为 `null`，默认就是客户端委派**（Azure 的[委派说明](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-live-delegation)原文），服务不会因为选了 GPT-Live 就悄悄配一个推理后台。二是 OpenAI 原生接口的 Responses 委派可以开 `include_input_audio`，除了转写，再把用户最近一次发言末尾最多 15 秒的原始音频交给后台，文档建议配 GPT-6.3 Astra 这类能吃音频的模型；Azure 的委派说明里目前没有这个参数。
 
 Skydive 走的是另一条路。[Meet Skydive](https://openai.com/index/meet-skydive/) 写的是把整个桌面的实时视频持续送给模型，动作执行时它也在看；语音以音频 token 直接进模型；推理栈为实时音视频重新优化，连接模型和电脑的软件也重写了。
 
@@ -119,13 +127,21 @@ Skydive 走的是另一条路。[Meet Skydive](https://openai.com/index/meet-sky
 
 [GPT-6.1 Terra 的 API 模型页](https://developers.openai.com/api/docs/models/gpt-6.1-terra)里，文本进出、图片只进，**音频和视频都标为不支持**；而 Skydive 里，同一个名字的模型持续接收桌面视频和原生音频。这说明谈"模型能力"时至少要分几层：模型的结构和权重，模型接口开放了哪些模态，推理运行时怎样调度输入和状态，harness 怎样执行和接管，最后才是产品。最下面一层不变，上面几层的变化也足以带来完全不同的体验——读 StreamingVLM 时我得出的结论是[连续解说一半在权重里，一半在运行规则里](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)，GPT-Live 和 Skydive 把这件事放大到了产品层面。
 
+GPT-Live 这个名字本身也是这样一个分层的例子。Azure 的[概念页](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-live)第一句说它是 "a full-duplex voice API"，同一页往下又列出 `gpt-live-1`、`gpt-live-1.1`、`gpt-live-1.2` 三个模型，系统卡则把它们叫作前台模型。三种说法指的是三层：GPT-Live 是一个模型家族；`gpt-live-1.2` 是其中一个训练出来的模型，负责听、说和交互时机；GPT-Live API 是围绕它的服务接口，管连接、会话、事件、委派路由和计费。这和平时用 Responses API 调 GPT-6.3 Astra 是同一种关系，只是 API 和模型家族共用了一个名字。一次 `session.start` 里同时出现三样东西：调用的是 GPT-Live API，前台跑 `gpt-live-1.2`，委派的后台可以是 `gpt-6.3-astra`。
+
 ## 八、Azure 上走到哪一步
 
-- **Azure Speech Voice Live**：[模型列表](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live)里还没有 GPT-Live；数字人仍是 Realtime 模型配 Azure Speech 和 Avatar 的组合。
-- **Azure OpenAI GPT-Live**：微软发布文写明 1.2 通过 WebRTC 接收音频、文字和实时视频；但 Azure 自己的 [WebRTC 接入文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-live-webrtc)和[模型概念页](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-live)截至 12 月 20 日还没写视频怎么接，发布文里的部署区域列表也还是待补的占位。
-- **Foundry Agent Service 的 GPT-Live 预览集成**：[配置说明](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/gpt-live-integration#map-real-time-settings-to-gpt-live)明确不支持 `avatar`。
+这一节按 12 月 22 日的文档更新。初稿写的"Voice Live 模型列表里还没有 GPT-Live"，第二天就过时了。
 
-所以在 Azure 上，数字人那条线和 GPT-Live 视频那条线目前还是分开的；[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 里提过的结构性难点——数字人靠 TTS 的 viseme 驱动，而 GPT-Live 输出自己的音频流——也还在。
+- **Azure Speech Voice Live**：12 月 21 日起，[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live) 进入公开预览，有两种接法。
+  - **平台托管**：免部署，前台只有 `gpt-live-1`（全球处理）和 `gpt-live-1-datazone`（数据区内处理），委派后台只能选 `gpt-6.1-sol` 或 `gpt-6-luna`；托管模式还限制了几项设置：委派工具只能是 `function`、不能用 `web_search`、不能用自定义音色。1.1、1.2 和 Astra 都不在托管列表里。
+  - **自带部署**：URL 加 `profile=byom-azure-openai-live`，`session.model` 填同一资源里自己的 GPT-Live 部署名，`delegation.responses.model` 填同资源的 Responses 部署名，托管限制不再适用。按这条规则，1.2 配 Astra 是一个能试的组合，我还没联调。
+  - **协议换了**：路径是 `/voice-live/live/sessions?api-version=v1`，不是原来的 `/voice-live/realtime`；会话建立后，Voice Live 把 GPT-Live 原生事件原样透传（`session.start`、`session.input_audio.append`、`session.output_audio.delta`）。基于 Realtime 协议写的客户端，只换模型名是接不上的；反过来，已经按 GPT-Live 协议写好的应用，换端点和模型名就能接 Voice Live。
+  - **只有 WebSocket，且要从服务端连**：凭据放在查询串里会被 401 拒绝，浏览器不能直连。文档没写 WebRTC，也就没有视频；数字人也没有提。
+- **Azure OpenAI GPT-Live**：微软发布文写明 1.2 通过 WebRTC 接收音频、文字和实时视频；但 Azure 自己的 [WebRTC 接入文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-live-webrtc)和[模型概念页](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-live)截至 12 月 22 日仍只写音频，概念页的输出一栏写的是 "Voice only"；发布文里的部署区域列表也还是待补的占位。
+- **Foundry Agent Service 的 GPT-Live 预览集成**：[配置说明](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/gpt-live-integration#map-real-time-settings-to-gpt-live)要求 `model_type` 为 `self_deployed`，不支持服务托管模型；`turn_detection`、降噪、回声消除不可配，理由是 GPT-Live 自己决定何时回应；`interim_response` 不支持，因为委派期间 GPT-Live 可以接着说；`avatar` 不支持。这些限制只针对这一种接法。
+
+所以在 Azure 上，GPT-Live 已经进了 Voice Live，但进的是一条和原来并列的新协议；数字人那条线和 GPT-Live 视频那条线目前还是分开的；[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 里提过的结构性难点——数字人靠 TTS 的 viseme 驱动，而 GPT-Live 输出自己的音频流——也还在。
 
 ## 九、回头改系列十的判断
 
@@ -142,3 +158,5 @@ Skydive 走的是另一条路。[Meet Skydive](https://openai.com/index/meet-sky
 - 前台的视觉窗口和采样频率：一闪而过的变化、小字号数值能看准多少。
 - 委派带画面的延迟和 token 成本，和客户端委派只给结构化状态相比差多少。
 - 同一页面里同时有 Voice Live 数字人下行和 GPT-Live 视频上行时，两路 WebRTC 能否共存。
+- Voice Live 的 GPT-Live 路径：自带部署下 1.2 配 Astra 能否建连、委派是否正常；这条路径上能否挂数字人。
+- 中文的"嗯"：同一段"我认为有三个原因"，分别试连续讲、换气后接着讲、说完整句后长停顿；再交换说话人，试"嗯""嗯，等一下""慢一点，继续说"。记录谁先说、谁继续、有没有误停或抢答、纠正有没有被吸收、有没有误推进到下一题。传统 Voice Live 可以数 `response.created`，GPT-Live 的转写片段不能直接当成完整话轮。做法见[系列 19](Voice-Live系列19：附和与原生全双工.md)。
