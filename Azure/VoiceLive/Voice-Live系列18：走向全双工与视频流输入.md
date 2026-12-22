@@ -135,9 +135,10 @@ GPT-Live 这个名字本身也是这样一个分层的例子。Azure 的[概念�
 
 - **Azure Speech Voice Live**：12 月 21 日起，[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live) 进入公开预览，有两种接法。
   - **平台托管**：免部署，前台只有 `gpt-live-1`（全球处理）和 `gpt-live-1-datazone`（数据区内处理），委派后台只能选 `gpt-6.1-sol` 或 `gpt-6-luna`；托管模式还限制了几项设置：委派工具只能是 `function`、不能用 `web_search`、不能用自定义音色。1.1、1.2 和 Astra 都不在托管列表里。
-  - **自带部署**：URL 加 `profile=byom-azure-openai-live`，`session.model` 填同一资源里自己的 GPT-Live 部署名，`delegation.responses.model` 填同资源的 Responses 部署名，托管限制不再适用。按这条规则，1.2 配 Astra 是一个能试的组合，我还没联调。
+  - **自带部署**：URL 加 `profile=byom-azure-openai-live`，`session.model` 填同一资源里自己的 GPT-Live 部署名，`delegation.responses.model` 填同资源的 Responses 部署名，托管限制不再适用。
   - **协议换了**：路径是 `/voice-live/live/sessions?api-version=v1`，不是原来的 `/voice-live/realtime`；会话建立后，Voice Live 把 GPT-Live 原生事件原样透传（`session.start`、`session.input_audio.append`、`session.output_audio.delta`）。基于 Realtime 协议写的客户端，只换模型名是接不上的；反过来，已经按 GPT-Live 协议写好的应用，换端点和模型名就能接 Voice Live。
   - **只有 WebSocket，且要从服务端连**：凭据放在查询串里会被 401 拒绝，浏览器不能直连。文档没写 WebRTC，也就没有视频；数字人也没有提。
+  - **12 月 22 日的建连实测**：我在 swedencentral 的一个 Foundry 资源上部署了 `gpt-live-1.2`（GlobalStandard，容量 1），每种接法发几秒静音后关闭，计费 2 到 3 秒。自带部署下，1.2 配同资源的 `gpt-6-sol`，以及不配后台，都能拿到 `session.started`，回显的委派和发送的一致，不配时回显的正是 `client`；托管路径用 `gpt-live-1` 配 `gpt-6.1-sol` 也能建连，填 `gpt-live-1.2` 则被拒，报 "Model 'gpt-live-1.2' is not a GPT Live model available in this region"，和托管列表一致。这个资源关闭了 key 认证，用 Entra token（scope 为 `https://ai.azure.com/.default`）可以连。另外两点：这条路径要求 Foundry（AIServices）资源，老的 Azure OpenAI 类型资源只有 `openai.azure.com` 域名，Voice Live 的地址解析不到；在一个 Azure OpenAI 资源上直连 `/openai/v1/live/sessions`，1.2 配 GPT-6.3 Astra 也能建连。这些都只验证到建连，委派还没有真正跑过一次任务。
 - **Azure OpenAI GPT-Live**：微软发布文写明 1.2 通过 WebRTC 接收音频、文字和实时视频；但 Azure 自己的 [WebRTC 接入文档](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-live-webrtc)和[模型概念页](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-live)截至 12 月 22 日仍只写音频，概念页的输出一栏写的是 "Voice only"；发布文里的部署区域列表也还是待补的占位。
 - **Foundry Agent Service 的 GPT-Live 预览集成**：[配置说明](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/gpt-live-integration#map-real-time-settings-to-gpt-live)要求 `model_type` 为 `self_deployed`，不支持服务托管模型；`turn_detection`、降噪、回声消除不可配，理由是 GPT-Live 自己决定何时回应；`interim_response` 不支持，因为委派期间 GPT-Live 可以接着说；`avatar` 不支持。这些限制只针对这一种接法。
 
@@ -153,10 +154,10 @@ GPT-Live 这个名字本身也是这样一个分层的例子。Azure 的[概念�
 
 ## 十、待验
 
-- 目标订阅里 GPT-Live-1.2 的部署区域和配额，Azure 部署上的 WebRTC 视频协商是否和 OpenAI 示例一致。
+- Azure 部署上的 WebRTC 视频协商是否和 OpenAI 示例一致（12 月 22 日已确认 swedencentral 能部署 1.2，GlobalStandard 容量 1 即可建连）。
 - 中文场景的全双工表现：系列 04 里提过，GPT-Live 的轮次优势是英文基准上测出来的，中文的判停和打断要实测对比。
 - 前台的视觉窗口和采样频率：一闪而过的变化、小字号数值能看准多少。
 - 委派带画面的延迟和 token 成本，和客户端委派只给结构化状态相比差多少。
 - 同一页面里同时有 Voice Live 数字人下行和 GPT-Live 视频上行时，两路 WebRTC 能否共存。
-- Voice Live 的 GPT-Live 路径：自带部署下 1.2 配 Astra 能否建连、委派是否正常；这条路径上能否挂数字人。
+- Voice Live 的 GPT-Live 路径：建连已验证（见第八节）；委派实际跑一次任务的延迟与结果回传，这条路径上能否挂数字人，仍待验。
 - 中文的"嗯"：同一段"我认为有三个原因"，分别试连续讲、换气后接着讲、说完整句后长停顿；再交换说话人，试"嗯""嗯，等一下""慢一点，继续说"。记录谁先说、谁继续、有没有误停或抢答、纠正有没有被吸收、有没有误推进到下一题。传统 Voice Live 可以数 `response.created`，GPT-Live 的转写片段不能直接当成完整话轮。做法见[系列 19](Voice-Live系列19：附和与原生全双工.md)。
