@@ -13,7 +13,7 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 
 # Voice Live 系列 18：走向全双工与视频流输入
 
-写[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 时，GPT-Live-1 刚发布，我的结论是全双工把 Voice Live 里那台"轮次机器"吃掉了：传输层一直是全双工的，真正卡住的是模型层听和说两态轮替的状态机。三个月后，这条路又往前走了两步。这几天为了回答[系列十](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题，我读了 [StreamingVLM](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md) 和 [Thinking in Streaming Video](../../paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)；Skydive 发布四天后，OpenAI 在 12 月 18 日放出 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把实时视频输入开放到了 API。
+写[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 时，GPT-Live-1 刚发布，我的结论是全双工把 Voice Live 里那台"轮次机器"吃掉了：传输层一直是全双工的，真正卡住的是模型层听和说两态轮替的状态机。三个月后，这条路又往前走了两步。这几天为了回答[系列十](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题，我读了 [StreamingVLM](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md) 和 [Thinking in Streaming Video](../../paper/2026-12-20-Thinking-in-Streaming-Video（1）.md)；Skydive 发布四天后，OpenAI 在 12 月 18 日放出 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把实时视频输入开放到了 API。
 
 在系列十里我写过一句："今天做不了的是模型端，没有公开模型能吃视频流出动作流，Realtime API 也只有音频。"这句话现在要部分改写。下面按技术栈记我看到的变化，事实以 2026 年 12 月 20 日的公开文档为准（第八节按 12 月 22 日的文档更新过）；拿它做实验、和数字人组合、改自己的项目，留到后面做了再回填。
 
@@ -53,7 +53,7 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 
 ## 三、GPT-Live-1 到 1.2：一条已经在用的双工路线
 
-读 StreamingVLM 时我花了一整篇去看[开源社区的流式和双工方案](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)。放到 GPT-Live 旁边，会更清楚它们各自走到了哪里。先看 GPT-Live 这几个月的变化（以 OpenAI 的 [API 更新说明](https://developers.openai.com/api/docs/changelog)为准）：
+读 StreamingVLM 时我花了一整篇去看[开源社区的流式和双工方案](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)。放到 GPT-Live 旁边，会更清楚它们各自走到了哪里。先看 GPT-Live 这几个月的变化（以 OpenAI 的 [API 更新说明](https://developers.openai.com/api/docs/changelog)为准）：
 
 - **9 月 10 日，GPT-Live-1**：全双工架构，推理和工具委派给后台（系列 04）。
 - **10 月中旬**：从文字描述生成自定义音色，加了一批多语种音色。
@@ -125,7 +125,7 @@ Skydive 走的是另一条路。[Meet Skydive](https://openai.com/index/meet-sky
 
 ## 七、同一个模型名，不同的接口
 
-[GPT-6.1 Terra 的 API 模型页](https://developers.openai.com/api/docs/models/gpt-6.1-terra)里，文本进出、图片只进，**音频和视频都标为不支持**；而 Skydive 里，同一个名字的模型持续接收桌面视频和原生音频。这说明谈"模型能力"时至少要分几层：模型的结构和权重，模型接口开放了哪些模态，推理运行时怎样调度输入和状态，harness 怎样执行和接管，最后才是产品。最下面一层不变，上面几层的变化也足以带来完全不同的体验——读 StreamingVLM 时我得出的结论是[连续解说一半在权重里，一半在运行规则里](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)，GPT-Live 和 Skydive 把这件事放大到了产品层面。
+[GPT-6.1 Terra 的 API 模型页](https://developers.openai.com/api/docs/models/gpt-6.1-terra)里，文本进出、图片只进，**音频和视频都标为不支持**；而 Skydive 里，同一个名字的模型持续接收桌面视频和原生音频。这说明谈"模型能力"时至少要分几层：模型的结构和权重，模型接口开放了哪些模态，推理运行时怎样调度输入和状态，harness 怎样执行和接管，最后才是产品。最下面一层不变，上面几层的变化也足以带来完全不同的体验——读 StreamingVLM 时我得出的结论是[连续解说一半在权重里，一半在运行规则里](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)，GPT-Live 和 Skydive 把这件事放大到了产品层面。
 
 GPT-Live 这个名字本身也是这样一个分层的例子。Azure 的[概念页](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-live)第一句说它是 "a full-duplex voice API"，同一页往下又列出 `gpt-live-1`、`gpt-live-1.1`、`gpt-live-1.2` 三个模型，系统卡则把它们叫作前台模型。三种说法指的是三层：GPT-Live 是一个模型家族；`gpt-live-1.2` 是其中一个训练出来的模型，负责听、说和交互时机；GPT-Live API 是围绕它的服务接口，管连接、会话、事件、委派路由和计费。这和平时用 Responses API 调 GPT-6.3 Astra 是同一种关系，只是 API 和模型家族共用了一个名字。一次 `session.start` 里同时出现三样东西：调用的是 GPT-Live API，前台跑 `gpt-live-1.2`，委派的后台可以是 `gpt-6.3-astra`。
 

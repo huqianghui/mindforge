@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）
+title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）
 created: 2026-12-19
 tags:
   - paper
@@ -13,9 +13,9 @@ description: StreamingVLM 让现成的 Qwen2.5-VL-7B 对平均两小时以上的
 status: 已读全文
 ---
 
-# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）
+# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）
 
-> 本系列共四篇：总览（本篇）讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)、[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)、[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)按我读论文时依次冒出来的六个疑问逐一展开。
+> 本系列共四篇：总览（本篇）讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)、[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)、[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)按我读论文时依次冒出来的六个疑问逐一展开。
 
 去读 [StreamingVLM: Real-Time Understanding for Infinite Video Streams](https://arxiv.org/html/2510.09608v2)（MIT 与 NVIDIA，Ruyi Xu、Guangxuan Xiao 等，v2），起因是[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里留下的一个问题：OpenAI 说 Skydive 和旧的截图式 computer use 用的是同一个 GPT-6.1 Terra，反应却快了十几倍，官方只说"优化了推理栈，把实时音频和图像尽快流给模型，重建了连接模型和电脑的软件"。同一个模型，换一套运行方式，用起来就是另一种东西——模型本身、推理服务和交互架构各动了多少？Skydive 闭源，看不到。StreamingVLM 是一个能一路查到训练代码、权重和推理代码的公开案例：拿现成的 Qwen2.5-VL-7B-Instruct，让它对平均两个多小时的体育比赛逐秒解说，单张 H100 上稳定实时。
 
@@ -102,12 +102,12 @@ status: 已读全文
 
 读的过程中，问题是一个接一个冒出来的，每个都建立在上一个的回答上。下面是六个疑问、一句话的回答，以及展开的位置：
 
-1. **一个"训练—推理一体的框架"，怎么和 vLLM、SGLang 共用？是要替代它们吗？性能能达到吗？还是只在小众场景胜出？**——共用，不替代。它是训练方法加推理规则，和推理引擎不在一层，交集在 KV cache 和注意力；单路长视频的持续推理优势明确，并发吞吐没证据；价值不限于小众场景。见[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)。
-2. **vLLM 本身已经能流式输入，vLLM-Omni 也有 Qwen3-Omni 的流式视频接口，那还差哪些？社区在推进什么？一般用户用 vLLM-Omni 够不够？**——先把流式视频分成持续输入、增量推理、主动感知、长期运行与记忆四个层次，支持第一层不等于具备后三层；vLLM 核心缺的是活跃会话里淘汰 KV 和位置修正，vLLM-Omni 里 MiniCPM-o 4.5 机制上最接近，JoyAI 在主动感知和记忆上走得最远；大部分验证选对模型就够。见[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)第一至七节、第十三节。
-3. **这四个层次，落到服务器、推理框架、编码阶段、推理阶段、KV cache 管理上，到底各改什么？vLLM-Omni 是不是每个模型都要单独适配？vLLM 核心的持续输入包括多模态吗？**——能力和系统模块是两个维度，交叉成一张矩阵；难点集中在长期请求的状态管理、按模态淘汰 KV、淘汰后位置编码的正确性；vLLM 核心支持追加多模态特征，vLLM-Omni 按模型架构和交互方式各写插件。见[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)第八至十二节。
-4. **表 3 说没做问答微调也提升了问答，这是推理框架加基础模型开箱即用的能力吗？是不是视频任务都该用它？KV cache、注意力、RoPE 在哪个层面确定？**——不是。提升来自微调后的权重，公开评测走普通推理路径；不是所有视频任务都受益；四个层面共同决定，架构定规则、训练学参数、引擎管执行、配置选策略。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)第一节。
-5. **我一直以为微调只改少量权重，推理框架、注意力、KV cache 都不变，那它凭什么能"优化"？**——注意力公式没变，算出来的结果变了；StreamingVLM 冻结视觉、对语言模型整体做 SFT，不是少量权重；16 秒窗口、按模态淘汰、连续 RoPE 都在推理代码里，单靠权重拿不到。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)第二节。
-6. **照这么说推理框架、权重、注意力都相关，那我在训练框架里微调好的模型，怎样在 vLLM 或 SGLang 里同等生效？**——只改权重、数据、损失的微调可以直接迁移；部署时还要执行的新逻辑必须在引擎里重新实现；验收分输入一致、概率一致、收益一致三层。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)第三节。
+1. **一个"训练—推理一体的框架"，怎么和 vLLM、SGLang 共用？是要替代它们吗？性能能达到吗？还是只在小众场景胜出？**——共用，不替代。它是训练方法加推理规则，和推理引擎不在一层，交集在 KV cache 和注意力；单路长视频的持续推理优势明确，并发吞吐没证据；价值不限于小众场景。见[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)。
+2. **vLLM 本身已经能流式输入，vLLM-Omni 也有 Qwen3-Omni 的流式视频接口，那还差哪些？社区在推进什么？一般用户用 vLLM-Omni 够不够？**——先把流式视频分成持续输入、增量推理、主动感知、长期运行与记忆四个层次，支持第一层不等于具备后三层；vLLM 核心缺的是活跃会话里淘汰 KV 和位置修正，vLLM-Omni 里 MiniCPM-o 4.5 机制上最接近，JoyAI 在主动感知和记忆上走得最远；大部分验证选对模型就够。见[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)第一至七节、第十三节。
+3. **这四个层次，落到服务器、推理框架、编码阶段、推理阶段、KV cache 管理上，到底各改什么？vLLM-Omni 是不是每个模型都要单独适配？vLLM 核心的持续输入包括多模态吗？**——能力和系统模块是两个维度，交叉成一张矩阵；难点集中在长期请求的状态管理、按模态淘汰 KV、淘汰后位置编码的正确性；vLLM 核心支持追加多模态特征，vLLM-Omni 按模型架构和交互方式各写插件。见[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)第八至十二节。
+4. **表 3 说没做问答微调也提升了问答，这是推理框架加基础模型开箱即用的能力吗？是不是视频任务都该用它？KV cache、注意力、RoPE 在哪个层面确定？**——不是。提升来自微调后的权重，公开评测走普通推理路径；不是所有视频任务都受益；四个层面共同决定，架构定规则、训练学参数、引擎管执行、配置选策略。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)第一节。
+5. **我一直以为微调只改少量权重，推理框架、注意力、KV cache 都不变，那它凭什么能"优化"？**——注意力公式没变，算出来的结果变了；StreamingVLM 冻结视觉、对语言模型整体做 SFT，不是少量权重；16 秒窗口、按模态淘汰、连续 RoPE 都在推理代码里，单靠权重拿不到。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)第二节。
+6. **照这么说推理框架、权重、注意力都相关，那我在训练框架里微调好的模型，怎样在 vLLM 或 SGLang 里同等生效？**——只改权重、数据、损失的微调可以直接迁移；部署时还要执行的新逻辑必须在引擎里重新实现；验收分输入一致、概率一致、收益一致三层。见[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)第三节。
 
 ## 七、总的结论
 
@@ -127,10 +127,10 @@ status: 已读全文
 
 ## 相关
 
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
-- [论文阅读：Thinking in Streaming Video（上）](2026-12-20-Thinking-in-Streaming-Video（上）.md)：接着读的 ThinkStream，把"持续地看"推进到"持续地想"
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（1）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（2）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（3）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)
+- [论文阅读：Thinking in Streaming Video（1）](2026-12-20-Thinking-in-Streaming-Video（1）.md)：接着读的 ThinkStream，把"持续地看"推进到"持续地想"
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 - [模型与执行框架协同设计（model-harness-codesign）](../wiki/concepts/model-harness-codesign.md)
 

@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：Thinking in Streaming Video（上）
+title: 论文阅读：Thinking in Streaming Video（1）
 created: 2026-12-20
 tags:
   - paper
@@ -13,21 +13,21 @@ description: ThinkStream 让 Qwen2.5-VL-3B 每看一个视频块就先写一小�
 status: 已读全文
 ---
 
-# 论文阅读：Thinking in Streaming Video（上）
+# 论文阅读：Thinking in Streaming Video（1）
 
-> 本系列共三篇，按我读这篇论文时依次冒出来的疑问展开。上篇（本篇）讲论文本身和问题一，它和 StreamingVLM 的总体区别；[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
+> 本系列共三篇，按我读这篇论文时依次冒出来的疑问展开。上篇（本篇）讲论文本身和问题一，它和 StreamingVLM 的总体区别；[中篇](2026-12-20-Thinking-in-Streaming-Video（2）.md)讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；[下篇](2026-12-20-Thinking-in-Streaming-Video（3）.md)讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
 
-昨天刚读完 [StreamingVLM](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)，今天读的是 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1)（中科院自动化所与 OPPO，模型叫 ThinkStream，已被 ECCV 2026 接收），两篇都是为了回答[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题。读完我的概括是：**它提供了更积极的记忆压缩任务，对推理的底层执行也做了修改来处理视频流；对模型做了 SFT 和 RL，最后修改推理框架来进一步适配这种结构，演示 Watch–Think–Speak 这种模式在不同流式视频任务上的提升。**
+昨天刚读完 [StreamingVLM](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)，今天读的是 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1)（中科院自动化所与 OPPO，模型叫 ThinkStream，已被 ECCV 2026 接收），两篇都是为了回答[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题。读完我的概括是：**它提供了更积极的记忆压缩任务，对推理的底层执行也做了修改来处理视频流；对模型做了 SFT 和 RL，最后修改推理框架来进一步适配这种结构，演示 Watch–Think–Speak 这种模式在不同流式视频任务上的提升。**
 
 这个概括里有一处要说得更准确：作者没有写新的 CUDA kernel，改的是**执行方式**——用 CUDA Graph 捕获和重放解码与 KV 淘汰，注意力和采样复用 FlashAttention、FlashInfer，KV 淘汰用 `torch.gather` 实现。其余几点都成立，下篇会拆开看。
 
 读的过程中我陆续问了五个问题，三篇按这个顺序展开：
 
 1. 对比昨天的 StreamingVLM，总体上的主要区别和角度是什么？——本篇第八节起
-2. 流式 RLVR 的奖励函数具体怎么设计，数据集怎么构建？昨天那个黄牌的例子算一个吗，奖励它记得住第一张黄牌？——[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)第一节
-3. 就算这么设计，放到 Skydive 这种实时流里，没有特定任务的预设，用户随时切换和打断，依然有效吗？——[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)第二节
-4. 把中间推理当成压缩的语义记忆，怎么确保记住的信息有效？一直在变，哪些是重要的？如果这种机制有效，为什么 LLM 不把它加进去？——[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)第一节
-5. 它自己到底实现、修改了哪些？不是推理框架，主要是 RCSM 的处理吗？vLLM-Omni 有没有相应的路线图？——[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)第二节
+2. 流式 RLVR 的奖励函数具体怎么设计，数据集怎么构建？昨天那个黄牌的例子算一个吗，奖励它记得住第一张黄牌？——[中篇](2026-12-20-Thinking-in-Streaming-Video（2）.md)第一节
+3. 就算这么设计，放到 Skydive 这种实时流里，没有特定任务的预设，用户随时切换和打断，依然有效吗？——[中篇](2026-12-20-Thinking-in-Streaming-Video（2）.md)第二节
+4. 把中间推理当成压缩的语义记忆，怎么确保记住的信息有效？一直在变，哪些是重要的？如果这种机制有效，为什么 LLM 不把它加进去？——[下篇](2026-12-20-Thinking-in-Streaming-Video（3）.md)第一节
+5. 它自己到底实现、修改了哪些？不是推理框架，主要是 RCSM 的处理吗？vLLM-Omni 有没有相应的路线图？——[下篇](2026-12-20-Thinking-in-Streaming-Video（3）.md)第二节
 
 ## 一、论文要解决什么
 
@@ -128,7 +128,7 @@ ThinkStream 的回答是把两件事分开：每一步都先 `<think>`，再 `<s
 
 ### 还用那张黄牌：任务换成"第二张黄牌提醒我"
 
-昨天的[黄牌例子](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)是蓝队 7 号第 60 分钟吃到一张黄牌。今天把任务稍微改一下：用户说"帮我看着这场比赛，有球员累计吃到第二张黄牌就提醒我，其他时间不用说话"。按两种机制推演（两篇论文都没有直接验证这个场景）：
+昨天的[黄牌例子](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)是蓝队 7 号第 60 分钟吃到一张黄牌。今天把任务稍微改一下：用户说"帮我看着这场比赛，有球员累计吃到第二张黄牌就提醒我，其他时间不用说话"。按两种机制推演（两篇论文都没有直接验证这个场景）：
 
 | 时间 | 发生的事 | StreamingVLM 的机制 | ThinkStream 的思路 |
 |---|---|---|---|
@@ -175,7 +175,7 @@ StreamingVLM 的记忆是**规则决定哪些已有 token 留下**：开头 512�
 
 ### 回到昨天的四个层次，第二层要拆开
 
-昨天在[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)里我把流式视频分成四个层次，今天这篇正好能补充它：
+昨天在[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)里我把流式视频分成四个层次，今天这篇正好能补充它：
 
 | 层次 | StreamingVLM | ThinkStream |
 |---|---|---|
@@ -220,13 +220,13 @@ StreamingVLM 对这个场景的启发是：怎样持续接收屏幕变化、复�
 
 两篇各用一句话概括：**StreamingVLM 问的是，视频无限地流进来，怎样让模型的计算持续下去；ThinkStream 问的是，视频无限地流进来，怎样让模型的思考也持续下去。** 合起来能看到一种新的多模态模型工作方式：持续接收外部世界的变化，在没有用户提问、也没有对外输出的时间里，仍然在观察、思考、更新记忆，等待合适的响应时机。我觉得这才是标题 Thinking in Streaming Video 最值得琢磨的地方。
 
-读到这里，下一个问题已经冒出来：论文说用"带可验证奖励的流式强化学习"让增量推理和响应时机对齐流式交互的需求，这个奖励函数和数据集具体是怎么做出来的？这是[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)的内容。
+读到这里，下一个问题已经冒出来：论文说用"带可验证奖励的流式强化学习"让增量推理和响应时机对齐流式交互的需求，这个奖励函数和数据集具体是怎么做出来的？这是[中篇](2026-12-20-Thinking-in-Streaming-Video（2）.md)的内容。
 
 ## 相关
 
-- [论文阅读：Thinking in Streaming Video（中）](2026-12-20-Thinking-in-Streaming-Video（中）.md)
-- [论文阅读：Thinking in Streaming Video（下）](2026-12-20-Thinking-in-Streaming-Video（下）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
+- [论文阅读：Thinking in Streaming Video（2）](2026-12-20-Thinking-in-Streaming-Video（2）.md)
+- [论文阅读：Thinking in Streaming Video（3）](2026-12-20-Thinking-in-Streaming-Video（3）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考

@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：Thinking in Streaming Video（下）
+title: 论文阅读：Thinking in Streaming Video（3）
 created: 2026-12-20
 tags:
   - paper
@@ -13,9 +13,9 @@ description: RCSM 没有从机制上保证记忆有效——什么时候删旧�
 status: 已读全文
 ---
 
-# 论文阅读：Thinking in Streaming Video（下）
+# 论文阅读：Thinking in Streaming Video（3）
 
-> 本系列共三篇，按我读 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1) 时依次冒出来的疑问展开。[上篇](2026-12-20-Thinking-in-Streaming-Video（上）.md)讲论文本身和问题一，它和 StreamingVLM 的总体区别；[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；下篇（本篇）讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
+> 本系列共三篇，按我读 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1) 时依次冒出来的疑问展开。[上篇](2026-12-20-Thinking-in-Streaming-Video（1）.md)讲论文本身和问题一，它和 StreamingVLM 的总体区别；[中篇](2026-12-20-Thinking-in-Streaming-Video（2）.md)讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；下篇（本篇）讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
 
 ## 一、问题四：怎么确保记住的信息有效
 
@@ -242,7 +242,7 @@ RCSM 允许模型通过后续推理修正之前的判断，但按公式 3 它会
 
 ### RoPE：保留原位置，不重排
 
-删掉一段历史 KV 之后，后面 token 在缓存里的位置变了，可 Key 里已经应用过原来的旋转位置编码，怎么办？StreamingVLM 的答案是连续 RoPE 重排。ThinkStream 不一样，[`CacheEviction.evict()`](https://github.com/CASIA-IVA-Lab/ThinkStream/blob/bd5dc284f84a19d1ea822e8b2ef81f1d91f80225/thinkstream/model/inference.py#L1087-L1099) 的注释写得很明白：把 [end:] 的缓存搬到 [start:]，原地更新 `cache_seqlens`，**Does NOT modify position encodings**。下一次生成要用的位置由 `next_start_pos` 接着往下编。上篇的[对照图](2026-12-20-Thinking-in-Streaming-Video（上）.md)里，删掉 V1 之后 StreamingVLM 的位置是 0、1、2、3，ThinkStream 是 0、2、3、4。
+删掉一段历史 KV 之后，后面 token 在缓存里的位置变了，可 Key 里已经应用过原来的旋转位置编码，怎么办？StreamingVLM 的答案是连续 RoPE 重排。ThinkStream 不一样，[`CacheEviction.evict()`](https://github.com/CASIA-IVA-Lab/ThinkStream/blob/bd5dc284f84a19d1ea822e8b2ef81f1d91f80225/thinkstream/model/inference.py#L1087-L1099) 的注释写得很明白：把 [end:] 的缓存搬到 [start:]，原地更新 `cache_seqlens`，**Does NOT modify position encodings**。下一次生成要用的位置由 `next_start_pos` 接着往下编。上篇的[对照图](2026-12-20-Thinking-in-Streaming-Video（1）.md)里，删掉 V1 之后 StreamingVLM 的位置是 0、1、2、3，ThinkStream 是 0、2、3、4。
 
 | | StreamingVLM | ThinkStream |
 |---|---|---|
@@ -365,14 +365,14 @@ vLLM-Omni 社区在第三方面已经有比较成熟的通用基础设施，在�
 
 回到最开始的概括：**更积极的记忆压缩、底层执行方式的改造、SFT 加 RL、再改推理框架去适配**——这四件事在 ThinkStream 里是一个设计，而不是四个独立的改进。RCSM 定下了"只留推理、淘汰画面"的规则，RLVR 训练模型在这个规则下写出有用的推理，自研引擎让这个规则在训练 rollout 和部署时都能高效执行，FlexAttention 掩码保证训练时看到的上下文形状就是推理时的形状。
 
-和昨天的 StreamingVLM 放在一起，我对"[模型能力有多少在权重里](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)"这个问题有了更细的答案。StreamingVLM 说明：同一份权重，运行规则一变，效果可以差很多，所以权重和运行时要一起设计。ThinkStream 再往前走一步：**运行规则不只是决定模型能看到什么，还反过来定义了模型要学会做什么**——因为旧画面一定会被删，模型才必须学会在删之前把有用的东西写下来；因为写下来的东西要在 RL 里被检验，数据设计才变成了定义能力的地方。对我自己的工作，最实际的启发有两条：做流式或长时间运行的 Agent 时，记忆不能只靠一种机制，模型写下的推理、挑出的原始证据、能回头重新读取的外部状态要分层配合；而要训练模型具备某种能力，先想清楚"什么样的任务，不具备这种能力就拿不到分"。
+和昨天的 StreamingVLM 放在一起，我对"[模型能力有多少在权重里](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)"这个问题有了更细的答案。StreamingVLM 说明：同一份权重，运行规则一变，效果可以差很多，所以权重和运行时要一起设计。ThinkStream 再往前走一步：**运行规则不只是决定模型能看到什么，还反过来定义了模型要学会做什么**——因为旧画面一定会被删，模型才必须学会在删之前把有用的东西写下来；因为写下来的东西要在 RL 里被检验，数据设计才变成了定义能力的地方。对我自己的工作，最实际的启发有两条：做流式或长时间运行的 Agent 时，记忆不能只靠一种机制，模型写下的推理、挑出的原始证据、能回头重新读取的外部状态要分层配合；而要训练模型具备某种能力，先想清楚"什么样的任务，不具备这种能力就拿不到分"。
 
 ## 相关
 
-- [论文阅读：Thinking in Streaming Video（上）](2026-12-20-Thinking-in-Streaming-Video（上）.md)
-- [论文阅读：Thinking in Streaming Video（中）](2026-12-20-Thinking-in-Streaming-Video（中）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
+- [论文阅读：Thinking in Streaming Video（1）](2026-12-20-Thinking-in-Streaming-Video（1）.md)
+- [论文阅读：Thinking in Streaming Video（2）](2026-12-20-Thinking-in-Streaming-Video（2）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（2）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)
 - [模型与执行框架协同设计（model-harness-codesign）](../wiki/concepts/model-harness-codesign.md)
 
 ## 参考

@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）
+title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（1）
 created: 2026-12-19
 tags:
   - paper
@@ -14,11 +14,11 @@ description: StreamingVLM 自称 unified training–inference framework，但它
 status: 已读全文
 ---
 
-# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）
+# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（1）
 
-> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)讲论文本身和总的结论；上篇（本篇）讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
+> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)讲论文本身和总的结论；上篇（本篇）讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
 
-论文本身——它要解决什么、推理时怎样留缓存、训练时怎样切片、主要结果和读数时要注意的地方——见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)。
+论文本身——它要解决什么、推理时怎样留缓存、训练时怎样切片、主要结果和读数时要注意的地方——见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)。
 
 摘要和结论里反复出现的一句话，是我读这篇论文的第一个卡点：
 
@@ -43,7 +43,7 @@ status: 已读全文
 | 分布式推理 | 论文没有系统评估 | TP、PP、DP 等并行机制 |
 | 性能目标 | 持续感知、低延迟、长时间稳定 | 吞吐、延迟、并发、GPU 利用率、成本 |
 
-两者的交集恰好是 **KV cache 和注意力**。这也是为什么 StreamingVLM 既能和 vLLM 共存，又没法完全独立于引擎的底层实现——它要改的正是引擎管的那块：推理时只保留开头 512 个文字 token、最近 512 个文字 token 和最近 16 秒画面，淘汰后用连续 RoPE 重排位置（机制和训练方法见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)第二、三节）。
+两者的交集恰好是 **KV cache 和注意力**。这也是为什么 StreamingVLM 既能和 vLLM 共存，又没法完全独立于引擎的底层实现——它要改的正是引擎管的那块：推理时只保留开头 512 个文字 token、最近 512 个文字 token 和最近 16 秒画面，淘汰后用连续 RoPE 重排位置（机制和训练方法见[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)第二、三节）。
 
 ## 二、为什么直接放进 vLLM 或 SGLang 还不够
 
@@ -176,13 +176,13 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 
 过去谈推理优化，关心的多半是"怎样让一张 GPU 每秒处理更多请求、生成更多 token"。StreamingVLM 关心的是另一个问题："一个 AI 会话要持续运行几个小时甚至几天时，该保留哪些信息、遗忘哪些信息，怎样让每次新增输入的计算成本保持稳定？"两个方向完全可以结合。我更看好这类算法最终成为 vLLM、SGLang 里的一种原生推理模式，就像今天在引擎里选择前缀缓存、滑动窗口注意力和投机解码一样，将来也会为长期运行的多模态会话选择专门的上下文管理策略。
 
-读到这里，我很自然地想到下一个问题：vLLM 本身已经能流式输入了，vLLM-Omni 也有 Qwen3-Omni 的流式视频接口，那和 StreamingVLM 比到底还差什么？这是[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)要回答的。
+读到这里，我很自然地想到下一个问题：vLLM 本身已经能流式输入了，vLLM-Omni 也有 Qwen3-Omni 的流式视频接口，那和 StreamingVLM 比到底还差什么？这是[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)要回答的。
 
 ## 相关
 
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（2）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（3）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考

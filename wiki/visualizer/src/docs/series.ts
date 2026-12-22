@@ -23,9 +23,10 @@ function cnToInt(s: string): number | null {
 
 // “系列”之外，“使用笔记二：”这种写法也算系列
 const RE = /^(.+?)\s*(?:系列|使用笔记)\s*(\d+|[零〇一二两三四五六七八九十]+)\s*(补充)?\s*[：:]\s*(.+)$/;
-// 分篇写在末尾的文章（论文阅读的总览、上、中、下）：分篇当序号，论文名当系列名
+// 分篇写在末尾的文章（论文阅读的 `（0）` 总览、`（1）（2）（3）`）：分篇当序号，论文名当系列名。
+// 旧写法（总览、上、中、下）也认，按这个顺序排
 const PARTS = ['总览', '上', '中', '下'];
-const PART_RE = /^(.+?)\s*（(总览|上|中|下)）$/;
+const PART_RE = /^(.+?)\s*（(\d{1,2}|总览|上|中|下)）$/;
 
 export function parseSeries(title: string): SeriesTitle | null {
   const t = title.trim();
@@ -37,7 +38,9 @@ export function parseSeries(title: string): SeriesTitle | null {
   const p = PART_RE.exec(t);
   if (p) {
     const series = p[1].replace(/^论文(阅读|精读|解读|初读)[：:]\s*/, '').trim();
-    return { series, num: PARTS.indexOf(p[2]), supplement: false, topic: series, part: p[2] };
+    const num = /^\d+$/.test(p[2]) ? Number(p[2]) : PARTS.indexOf(p[2]);
+    const part = /^\d+$/.test(p[2]) ? String(num).padStart(2, '0') : p[2];
+    return { series, num, supplement: false, topic: series, part };
   }
   return null;
 }

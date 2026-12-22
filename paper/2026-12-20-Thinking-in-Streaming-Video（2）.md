@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：Thinking in Streaming Video（中）
+title: 论文阅读：Thinking in Streaming Video（2）
 created: 2026-12-20
 tags:
   - paper
@@ -13,9 +13,9 @@ description: ThinkStream 的 RLVR 没有专门奖励"记住第一张黄牌"，�
 status: 已读全文
 ---
 
-# 论文阅读：Thinking in Streaming Video（中）
+# 论文阅读：Thinking in Streaming Video（2）
 
-> 本系列共三篇，按我读 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1) 时依次冒出来的疑问展开。[上篇](2026-12-20-Thinking-in-Streaming-Video（上）.md)讲论文本身和问题一，它和 StreamingVLM 的总体区别；中篇（本篇）讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
+> 本系列共三篇，按我读 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1) 时依次冒出来的疑问展开。[上篇](2026-12-20-Thinking-in-Streaming-Video（1）.md)讲论文本身和问题一，它和 StreamingVLM 的总体区别；中篇（本篇）讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；[下篇](2026-12-20-Thinking-in-Streaming-Video（3）.md)讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
 
 ## 一、问题二：奖励函数怎么设计，奖励它记得住第一张黄牌吗
 
@@ -361,12 +361,12 @@ StreamingVLM 的核心循环是"看 → 生成"，ThinkStream 是"看 → 想 �
 
 回到问题三：**RLVR 的思想依然有效，对实时 Agent 甚至很有价值，因为计算机环境里有大量能用程序直接验证的任务结果；但 ThinkStream 当前公开的奖励和数据，还不足以覆盖 Skydive 这样的开放式实时交互。** 从 ThinkStream 走到 Skydive，要再解决三件事：从单个固定目标的奖励，发展到随用户指令变化而更新的任务评价；从验证最终回答，扩展到验证整个执行过程中的关键行为、环境状态和操作后果；从学会何时回应，扩展到理解何时该停止、修改目标、让出控制权，以及怎样恢复之前的任务。用户自己都还没完全想好接下来要做什么时，模型怎样一边工作、一边持续理解用户正在形成和改变的意图？这比让模型记住第一张黄牌难得多。
 
-这又把问题推回了论文的核心设计：把中间推理当成压缩的语义记忆、替换过时的视觉 token——怎样确保记住的信息有效？这是[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)的第一个问题。
+这又把问题推回了论文的核心设计：把中间推理当成压缩的语义记忆、替换过时的视觉 token——怎样确保记住的信息有效？这是[下篇](2026-12-20-Thinking-in-Streaming-Video（3）.md)的第一个问题。
 
 ## 相关
 
-- [论文阅读：Thinking in Streaming Video（上）](2026-12-20-Thinking-in-Streaming-Video（上）.md)
-- [论文阅读：Thinking in Streaming Video（下）](2026-12-20-Thinking-in-Streaming-Video（下）.md)
+- [论文阅读：Thinking in Streaming Video（1）](2026-12-20-Thinking-in-Streaming-Video（1）.md)
+- [论文阅读：Thinking in Streaming Video（3）](2026-12-20-Thinking-in-Streaming-Video（3）.md)
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考

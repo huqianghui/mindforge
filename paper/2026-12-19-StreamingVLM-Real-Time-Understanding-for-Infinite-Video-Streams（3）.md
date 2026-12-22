@@ -1,5 +1,5 @@
 ---
-title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）
+title: 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（3）
 created: 2026-12-19
 tags:
   - paper
@@ -15,9 +15,9 @@ description: 表 3 的 VQA 提升来自权重，不来自推理框架，作者�
 status: 已读全文
 ---
 
-# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）
+# 论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（3）
 
-> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；下篇（本篇）讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
+> 本系列共四篇，按我读 [StreamingVLM](https://arxiv.org/html/2510.09608v2) 时依次冒出来的疑问展开。[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)讲问题一，这个训练推理一体框架和 vLLM、SGLang 是什么关系；[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)讲问题二、三，流式视频的四个层次各落在哪些模块，vLLM 和 vLLM-Omni 还差什么；下篇（本篇）讲问题四至六，表 3 的分数从哪来、微调凭什么能优化、微调后的模型怎样在 vLLM 和 SGLang 里同等生效。
 
 前两篇讲的是引擎，剩下的问题都落在模型本身。
 
@@ -509,13 +509,13 @@ StreamingVLM 不能拿来反推 Skydive 的实现：它做连续解说，Skydive
 - **反过来，权重一旦为某种运行方式训练过，就离不开那套运行方式。** 表 2 里换一种淘汰策略就归零。这和 Skydive 不开放换模型是一致的：别家模型没在这种上下文形状下训练过，服务层改得再好也接不上。
 - 所以我对"整体都有修改"的判断可以说得更具体：推理栈和交互软件一定改了，这一点有官方说法；权重是否也动过，公开资料分不出来。即使动过，学的东西也很可能是"适应新的运行时"，而不是"变得更聪明"——就像 StreamingVLM 的 SFT，主要教会模型在残缺的历史里接着说。
 
-模型能力有多少在权重里、有多少在运行时，这个总的结论放在[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)第七节。
+模型能力有多少在权重里、有多少在运行时，这个总的结论放在[总览](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)第七节。
 
 ## 相关
 
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（上）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)
-- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（1）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)
+- [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（2）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 - [模型与执行框架协同设计（model-harness-codesign）](../wiki/concepts/model-harness-codesign.md)
 
