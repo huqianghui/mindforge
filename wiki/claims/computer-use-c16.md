@@ -9,7 +9,7 @@ tags:
 ### Claim: Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据
 - **ID**：computer-use-c16
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]
+- **来源**：[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
 - **置信度**：0.75

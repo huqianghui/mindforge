@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-22",
   "stats": {
     "nodes": 209,
     "links": 934,
@@ -569,7 +569,7 @@
           "about": [
             "action-chunking"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.5,
@@ -1905,7 +1905,7 @@
           "about": [
             "agent-loop-architecture"
           ],
-          "source": "Computer-Use与Browser-Use系列三：自己实现",
+          "source": "Computer-Use与Browser-Use系列03：自己实现",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.75,
@@ -7266,7 +7266,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列一：概念与产品形态",
+          "source": "Computer-Use与Browser-Use系列01：概念与产品形态",
           "first_seen": "2026-08-29",
           "last_updated": "2026-10-14",
           "confidence": 0.8,
@@ -7283,7 +7283,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列一：概念与产品形态",
+          "source": "Computer-Use与Browser-Use系列01：概念与产品形态",
           "first_seen": "2026-10-13",
           "last_updated": "2026-10-14",
           "confidence": 0.8,
@@ -7301,7 +7301,7 @@
             "computer-use",
             "agent-loop-architecture"
           ],
-          "source": "Computer-Use与Browser-Use系列三：自己实现",
+          "source": "Computer-Use与Browser-Use系列03：自己实现",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.8,
@@ -7324,7 +7324,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列二：Codex浏览器运行时",
+          "source": "Computer-Use与Browser-Use系列02：Codex浏览器运行时",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.7,
@@ -7342,7 +7342,7 @@
             "computer-use",
             "skill-pattern"
           ],
-          "source": "Computer-Use与Browser-Use系列六：Codex-CLI与App的分界",
+          "source": "Computer-Use与Browser-Use系列06：Codex-CLI与App的分界",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.7,
@@ -7359,7 +7359,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界",
+          "source": "Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界",
           "first_seen": "2026-08-30",
           "last_updated": "2026-11-07",
           "confidence": 0.7,
@@ -7377,7 +7377,7 @@
             "computer-use",
             "agent-harness"
           ],
-          "source": "Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界",
+          "source": "Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界",
           "first_seen": "2026-08-30",
           "last_updated": "2026-11-24",
           "confidence": 0.85,
@@ -7394,7 +7394,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界",
+          "source": "Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界",
           "first_seen": "2026-08-31",
           "last_updated": "2026-11-07",
           "confidence": 0.8,
@@ -7411,7 +7411,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列五：最佳实践",
+          "source": "Computer-Use与Browser-Use系列05：最佳实践",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.8,
@@ -7428,7 +7428,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列四：产品化",
+          "source": "Computer-Use与Browser-Use系列04：产品化",
           "first_seen": "2026-08-29",
           "last_updated": "2026-08-29",
           "confidence": 0.7,
@@ -7514,7 +7514,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列八：Jev与Codex实践",
+          "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
           "last_updated": "2026-09-28",
           "confidence": 0.75,
@@ -7531,7 +7531,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列八：Jev与Codex实践",
+          "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
           "last_updated": "2026-09-28",
           "confidence": 0.75,
@@ -7548,7 +7548,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列九：三条执行路径对比",
+          "source": "Computer-Use与Browser-Use系列09：三条执行路径对比",
           "first_seen": "2026-10-13",
           "last_updated": "2026-10-13",
           "confidence": 0.65,
@@ -7565,7 +7565,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列九：三条执行路径对比",
+          "source": "Computer-Use与Browser-Use系列09：三条执行路径对比",
           "first_seen": "2026-10-13",
           "last_updated": "2026-10-13",
           "confidence": 0.65,
@@ -7582,7 +7582,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Orca使用笔记二：Computer-Use与Codex-CLI",
+          "source": "Orca使用笔记02：Computer-Use与Codex-CLI",
           "first_seen": "",
           "last_updated": "2026-11-16",
           "confidence": 0.7,
@@ -7599,7 +7599,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Orca使用笔记二：Computer-Use与Codex-CLI",
+          "source": "Orca使用笔记02：Computer-Use与Codex-CLI",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-24",
           "confidence": 0.7,
@@ -7633,7 +7633,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.8,
@@ -7651,7 +7651,7 @@
             "computer-use",
             "agent-harness"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.5,
@@ -7668,7 +7668,7 @@
           "about": [
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.8,
@@ -7686,7 +7686,7 @@
             "computer-use",
             "vision-language-action-model"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.4,
@@ -9236,7 +9236,7 @@
             "cost-per-task",
             "system-one-model"
           ],
-          "source": "Computer-Use与Browser-Use系列八：Jev与Codex实践",
+          "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
           "last_updated": "2026-09-28",
           "confidence": 0.7,
@@ -12651,7 +12651,7 @@
           "about": [
             "generation-evaluation-separation"
           ],
-          "source": "Orca使用笔记：多Agent编排与远程互动",
+          "source": "Orca使用笔记01：多Agent编排与远程互动",
           "first_seen": "2026-07-25",
           "last_updated": "2026-11-24",
           "confidence": 0.8,
@@ -14289,7 +14289,7 @@
           "about": [
             "harness-portability-spectrum"
           ],
-          "source": "Computer-Use与Browser-Use系列六：Codex-CLI与App的分界",
+          "source": "Computer-Use与Browser-Use系列06：Codex-CLI与App的分界",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-29",
           "confidence": 0.75,
@@ -16551,7 +16551,7 @@
             "mcp-vs-cli",
             "model-context-protocol"
           ],
-          "source": "Computer-Use与Browser-Use系列四：产品化",
+          "source": "Computer-Use与Browser-Use系列04：产品化",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-22",
           "confidence": 0.7,
@@ -17238,7 +17238,7 @@
           "about": [
             "model-harness-codesign"
           ],
-          "source": "Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界",
+          "source": "Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界",
           "first_seen": "2026-08-30",
           "last_updated": "2026-11-24",
           "confidence": 0.8,
@@ -17350,7 +17350,7 @@
             "agent-harness",
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.4,
@@ -19572,7 +19572,7 @@
           "about": [
             "personal-knowledge-compiler"
           ],
-          "source": "Computer-Use与Browser-Use系列五：最佳实践",
+          "source": "Computer-Use与Browser-Use系列05：最佳实践",
           "first_seen": "2026-08-29",
           "last_updated": "2026-11-07",
           "confidence": 0.8,
@@ -24301,7 +24301,7 @@
           "about": [
             "system-one-model"
           ],
-          "source": "Computer-Use与Browser-Use系列八：Jev与Codex实践",
+          "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
           "last_updated": "2026-09-28",
           "confidence": 0.75,
@@ -24362,7 +24362,7 @@
           "about": [
             "terminal-multiplexer-for-ai"
           ],
-          "source": "Orca使用笔记：多Agent编排与远程互动",
+          "source": "Orca使用笔记01：多Agent编排与远程互动",
           "first_seen": "2026-07-25",
           "last_updated": "2026-11-07",
           "confidence": 0.7,
@@ -24789,7 +24789,7 @@
             "turn-taking",
             "computer-use"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.5,
@@ -25414,7 +25414,7 @@
           "about": [
             "vision-language-action-model"
           ],
-          "source": "Computer-Use与Browser-Use系列十：从轮询到流式",
+          "source": "Computer-Use与Browser-Use系列10：从轮询到流式",
           "first_seen": "2026-12-16",
           "last_updated": "2026-12-18",
           "confidence": 0.4,
@@ -26849,7 +26849,7 @@
           "about": [
             "decision-policy-executor-split"
           ],
-          "source": "Computer-Use与Browser-Use系列八：Jev与Codex实践",
+          "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
           "last_updated": "2026-09-28",
           "confidence": 0.75,

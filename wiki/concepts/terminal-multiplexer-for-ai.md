@@ -43,4 +43,4 @@ related: []
 
 - [[tmux与Claude远程交互实践]] — tmux 实践
 - [[cmux使用笔记]] — cmux 实践
-- [[Orca使用笔记：多Agent编排与远程互动]] — 遥控执行模型、Tailscale 跨网、worktree 隔离与 fan-out（2026-07-25）
+- [[Orca使用笔记01：多Agent编排与远程互动]] — 遥控执行模型、Tailscale 跨网、worktree 隔离与 fan-out（2026-07-25）

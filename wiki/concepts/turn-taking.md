@@ -77,5 +77,5 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - [[Voice-Live系列03：数字人出场延迟优化]] — 对话轮次延迟分解与多轮稳定性生产实测（第六节）
 - [[Voice-Live系列09：脚本朗读的机制化]] — 3.3 节"它算不算一个 turn"三分法与"中途交给模型时历史是否完整"
 - [[Voice-Live系列06：轮次控制的五道关卡]] — 2026-10-03 实测更正：WS PCM 下行上 `interrupt_response` 空转，截断只能客户端做
-- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — 截图式 computer use 即半双工、用户接管的客户端仲裁与 barge-in 同构
+- [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 截图式 computer use 即半双工、用户接管的客户端仲裁与 barge-in 同构
 

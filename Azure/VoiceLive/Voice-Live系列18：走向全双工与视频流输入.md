@@ -13,7 +13,7 @@ description: 把 StreamingVLM、ThinkStream、GPT-Live-1.2 和 Skydive 放在一
 
 # Voice Live 系列 18：走向全双工与视频流输入
 
-写[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 时，GPT-Live-1 刚发布，我的结论是全双工把 Voice Live 里那台"轮次机器"吃掉了：传输层一直是全双工的，真正卡住的是模型层听和说两态轮替的状态机。三个月后，这条路又往前走了两步。这几天为了回答[系列十](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)里 Skydive 留下的问题，我读了 [StreamingVLM](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md) 和 [Thinking in Streaming Video](../../paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)；Skydive 发布四天后，OpenAI 在 12 月 18 日放出 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把实时视频输入开放到了 API。
+写[系列 04](Voice-Live系列04：GPT-Live-1对数字人方案的影响.md) 时，GPT-Live-1 刚发布，我的结论是全双工把 Voice Live 里那台"轮次机器"吃掉了：传输层一直是全双工的，真正卡住的是模型层听和说两态轮替的状态机。三个月后，这条路又往前走了两步。这几天为了回答[系列十](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题，我读了 [StreamingVLM](../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md) 和 [Thinking in Streaming Video](../../paper/2026-12-20-Thinking-in-Streaming-Video（上）.md)；Skydive 发布四天后，OpenAI 在 12 月 18 日放出 [GPT-Live-1.2](https://openai.com/index/introducing-gpt-live-1-2/)，把实时视频输入开放到了 API。
 
 在系列十里我写过一句："今天做不了的是模型端，没有公开模型能吃视频流出动作流，Realtime API 也只有音频。"这句话现在要部分改写。下面按技术栈记我看到的变化，事实以 2026 年 12 月 20 日的公开文档为准（第八节按 12 月 22 日的文档更新过）；拿它做实验、和数字人组合、改自己的项目，留到后面做了再回填。
 

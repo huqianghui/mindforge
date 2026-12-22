@@ -70,4 +70,4 @@ related:
 - [[TypeSafe-Jev：可校准的决策原语]] — 第二节 RLCD 三对照与 2.4 校准参照物、第三节可靠性表、第四节企业两层校准
 - [[FinOps系列02：数据飞轮与RSI]] — 第五节校准进入 FinOps 账本的方式
 - [[FinOps系列03：落地提纲]] — 置信度校准待核实项与 verify_minutes 分记
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — confidence 门控实测形态与"阈值未校准"边界
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — confidence 门控实测形态与"阈值未校准"边界

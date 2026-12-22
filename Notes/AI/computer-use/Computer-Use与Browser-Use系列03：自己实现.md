@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列三：自己实现
+title: Computer Use 与 Browser Use 系列 03：自己实现
 created: 2026-08-29
 tags:
   - AI
@@ -11,9 +11,9 @@ tags:
   - 跨平台
 ---
 
-# Computer Use 与 Browser Use 系列三：自己实现
+# Computer Use 与 Browser Use 系列 03：自己实现
 
-> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列一：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md) ｜ 本篇 ｜ [系列四：产品化](Computer-Use与Browser-Use系列四：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列五：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
+> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列01：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md) ｜ 本篇 ｜ [系列四：产品化](Computer-Use与Browser-Use系列04：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列05：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)
 
 ## 引言：最容易混淆的三层
 
@@ -63,7 +63,7 @@ Playwright API 或 xdotool 命令（执行层）
 2. **自定义浏览器工具**：你提供"读取页面结构""点击某元素""填某字段"等高层工具，模型通过 tool call 操作
 3. **混合方式**：日常优先 DOM/页面结构，遇到 Canvas、复杂组件或结构不可靠时回退到截图操作
 
-官方把 2、3 称为 **custom harness**——你可以把 Playwright、Selenium、VNC、MCP 或自己的浏览器控制层接给模型。[系列二](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md)解剖的 Codex 运行时（playwright 语义层 + dom_cua 节点层 + cua 坐标层）正是混合方式的完整参考实现。
+官方把 2、3 称为 **custom harness**——你可以把 Playwright、Selenium、VNC、MCP 或自己的浏览器控制层接给模型。[系列二](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md)解剖的 Codex 运行时（playwright 语义层 + dom_cua 节点层 + cua 坐标层）正是混合方式的完整参考实现。
 
 ## 二、执行层路线 A：Playwright（浏览器页面）
 
@@ -256,4 +256,4 @@ get_ui_tree()     → Windows: UIA      ｜ macOS: AXUIElement ｜ Linux: AT-SPI
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。

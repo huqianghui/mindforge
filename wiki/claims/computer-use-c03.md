@@ -10,7 +10,7 @@ tags:
 - **ID**：computer-use-c03
 - **关于**：[[computer-use]]、[[agent-loop-architecture]]
 - **关于关系**：[[computer-use]] `extends` [[agent-loop-architecture]]
-- **来源**：[[Computer-Use与Browser-Use系列三：自己实现]]
+- **来源**：[[Computer-Use与Browser-Use系列03：自己实现]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.8

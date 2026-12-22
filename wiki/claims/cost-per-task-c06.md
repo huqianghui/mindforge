@@ -10,7 +10,7 @@ tags:
 - **ID**：cost-per-task-c06
 - **关于**：[[cost-per-task]]、[[system-one-model]]
 - **关于关系**：[[system-one-model]] `addresses` [[cost-per-task]]
-- **来源**：[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]、[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
+- **来源**：[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]、[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
 - **置信度**：0.7

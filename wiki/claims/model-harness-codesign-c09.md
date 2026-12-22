@@ -9,7 +9,7 @@ tags:
 ### Claim: 搜索挂载点决定覆盖面——挂推理 API 随模型走、挂应用入口只随入口走；能力归属跟请求落点走、不跟产品形态走
 - **ID**：model-harness-codesign-c09
 - **关于**：[[model-harness-codesign]]
-- **来源**：[[Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界]]
+- **来源**：[[Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界]]
 - **首次出现**：2026-08-30
 - **最近更新**：2026-11-24
 - **置信度**：0.8

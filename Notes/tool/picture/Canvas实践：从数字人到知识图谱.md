@@ -154,7 +154,7 @@ Remotion 渲染视频时，是用无头浏览器一帧一帧截图再合成的�
 
 和 SVG 比，Canvas 有一个对我影响很大的缺点：AI 看不见里面是什么。
 
-SVG 画出来就是文本，AI 能直接读、直接改。Canvas 画出来只有像素，在 DOM 里只是一个空标签。做 Computer Use、Browser Use 这类浏览器自动化时，碰到 Canvas 页面就读不到页面结构，只能退回截图识别（见 [Computer Use 与 Browser Use 系列三：自己实现](../../AI/computer-use/Computer-Use与Browser-Use系列三：自己实现.md)）。
+SVG 画出来就是文本，AI 能直接读、直接改。Canvas 画出来只有像素，在 DOM 里只是一个空标签。做 Computer Use、Browser Use 这类浏览器自动化时，碰到 Canvas 页面就读不到页面结构，只能退回截图识别（见 [Computer Use 与 Browser Use 系列 03：自己实现](../../AI/computer-use/Computer-Use与Browser-Use系列03：自己实现.md)）。
 
 数字人那边也一样。判断嘴型有没有跟上模型说的话，帧计数器回答不了，因为服务端在不说话时也会渲染待机动画，"有帧在到"不等于"嘴在说这句话"。最后我是直接从连接上取下视频轨和音轨，用 `MediaRecorder` 录成一个文件，人去看。
 

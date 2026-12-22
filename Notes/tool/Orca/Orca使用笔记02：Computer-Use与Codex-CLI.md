@@ -1,5 +1,5 @@
 ---
-title: Orca 使用笔记二：Computer Use 与 Codex CLI
+title: Orca 使用笔记 02：Computer Use 与 Codex CLI
 created: 2026-08-29
 tags:
   - tool
@@ -10,13 +10,13 @@ tags:
   - desktop-automation
 ---
 
-# Orca 使用笔记二：Computer Use 与 Codex CLI
+# Orca 使用笔记 02：Computer Use 与 Codex CLI
 
 > 本文依据当前安装的 Orca 运行时通过 `orca skills get computer-use` 返回的动态手册整理。Orca 的命令面会随版本变化，实际操作前应重新读取动态手册，不要凭旧笔记猜测 subcommand 或 flag。
 
 ## 一、这项能力解决什么问题
 
-Orca 除了 [多 Agent、worktree 与 Mobile 编排能力](Orca使用笔记：多Agent编排与远程互动.md)，还提供一套独立的 **Computer Use provider**。它让终端里的 Agent 可以通过 `orca computer` 检查和操作本机桌面应用：
+Orca 除了 [多 Agent、worktree 与 Mobile 编排能力](Orca使用笔记01：多Agent编排与远程互动.md)，还提供一套独立的 **Computer Use provider**。它让终端里的 Agent 可以通过 `orca computer` 检查和操作本机桌面应用：
 
 - 枚举正在运行的应用和窗口
 - 获取 Accessibility Tree 与窗口截图
@@ -444,7 +444,7 @@ Orca 和 OpenAI bundled Computer Use 顶层都遵循 action loop，底层都依�
 
 ## 参考与相关笔记
 
-- [Orca 使用笔记：多 Agent 编排与远程互动](Orca使用笔记：多Agent编排与远程互动.md)
-- [Computer Use 与 Browser Use 系列六：Codex CLI 与 App 的分界](../../AI/computer-use/Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)
+- [Orca 使用笔记 01：多 Agent 编排与远程互动](Orca使用笔记01：多Agent编排与远程互动.md)
+- [Computer Use 与 Browser Use 系列 06：Codex CLI 与 App 的分界](../../AI/computer-use/Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)
 - Orca 动态手册：`orca skills get computer-use`
 - Orca CLI 动态手册：`orca skills get orca-cli`

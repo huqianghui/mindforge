@@ -183,7 +183,7 @@ vLLM 那份 RFC 正好给了一组参考数据：H100 80GB、Cosmos3 Nano（BF16
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
-- [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考
 

@@ -9,7 +9,7 @@ tags:
 ### Claim: UI 层天然残缺、数据层天然完整——DOM 虚拟化是页面性质而非工具缺陷
 - **ID**：computer-use-c09
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列五：最佳实践]]
+- **来源**：[[Computer-Use与Browser-Use系列05：最佳实践]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.8

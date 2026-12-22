@@ -146,7 +146,7 @@ description: 在 Codex 模型菜单里加一个 Auto / Jev 入口，由本机网
 | 已实现未启用 | 任务分层兜底与 provisional、(模型, effort) 联合选择与 auto/fixed 策略头，离线 62 项测试通过；归档时共享服务仍是旧版本，不能声称在线 |
 | 待校准或未做 | 阈值与三档兜底的分类质量与真实延迟；Azure 实际费率；28 个组合的质量与费用对比；Desktop 的 Auto effort 控件；修复后菜单选中保持的真实点击 |
 
-放回 [FinOps 系列 01](../../FinOps/FinOps系列01：从token价格到任务花费.md) 的坐标，这条路由链做的是把任务完成花费拆到正确的粒度：绑定按任务而不是按调用，切换算总账而不是比单价，缓存以 usage 为证而不是以配置推断。它与 [Computer Use 系列八](../../AI/computer-use/Computer-Use与Browser-Use系列八：Jev与Codex实践.md) 里 Jev 选 UI 动作的分工同构：Jev 给 typed 判断与置信度，确定性代码守边界。
+放回 [FinOps 系列 01](../../FinOps/FinOps系列01：从token价格到任务花费.md) 的坐标，这条路由链做的是把任务完成花费拆到正确的粒度：绑定按任务而不是按调用，切换算总账而不是比单价，缓存以 usage 为证而不是以配置推断。它与 [Computer Use 系列八](../../AI/computer-use/Computer-Use与Browser-Use系列08：Jev与Codex实践.md) 里 Jev 选 UI 动作的分工同构：Jev 给 typed 判断与置信度，确定性代码守边界。
 
 ## 八、代码与使用
 
@@ -168,7 +168,7 @@ description: 在 Codex 模型菜单里加一个 Auto / Jev 入口，由本机网
 **相关阅读**
 
 - [TypeSafe Jev：System One 模型、RLCD 与校准决策](../../../product/TypeSafe-Jev：可校准的决策原语.md)
-- [Computer Use 与 Browser Use 系列八：Jev × Codex 实践](../../AI/computer-use/Computer-Use与Browser-Use系列八：Jev与Codex实践.md)
+- [Computer Use 与 Browser Use 系列 08：Jev × Codex 实践](../../AI/computer-use/Computer-Use与Browser-Use系列08：Jev与Codex实践.md)
 - [CodexSaver：基于 MCP 的模型路由](../CodexSaver：基于MCP的模型路由.md)
 - [Codex Desktop 系列01：接入 Azure OpenAI GPT-6](Codex-Desktop系列01：接入Azure-OpenAI-GPT-6.md)、[系列05：一个模型条目装下整个 harness](Codex-Desktop系列05：模型条目里的Harness.md)
 - wiki：[模型路由](../../../wiki/concepts/model-routing.md)

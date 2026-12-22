@@ -94,5 +94,5 @@ related:
 - [[2026-09-26-周六]] — 追加讨论：slide 两栏与两变量分界、成本公式、ROI 站接收方；FinOps 系列三篇成文 + 微软定价分档补充
 - [[FinOps系列01：从token价格到任务花费]] — 公式、两变量分界、四条度量推论、Copilot→Cowork→Super App 映射与微软定价
 - [[FinOps系列03：落地提纲]] — 三类数据源能给/缺什么、七字段、推进顺序、开放问题（活文档，多为待核实）
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — 费用账按模型归属、"条件默认"结论与公式一致
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — 费用账按模型归属、"条件默认"结论与公式一致
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — 任务级绑定、缓存切换总账、价格为空禁止成本降档

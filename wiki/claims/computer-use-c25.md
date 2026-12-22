@@ -10,7 +10,7 @@ tags:
 - **ID**：computer-use-c25
 - **关于**：[[computer-use]]、[[vision-language-action-model]]
 - **关于关系**：[[computer-use]] `contrasts` [[vision-language-action-model]]；[[vision-language-action-model]] `contrasts` [[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **来源**：[[Computer-Use与Browser-Use系列10：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18
 - **置信度**：0.4

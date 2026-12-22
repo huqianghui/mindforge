@@ -9,7 +9,7 @@ tags:
 ### Claim: 三条执行路径没有固定的速度与 token 排名——总耗时常由模型判断与循环轮次主导，token 由观察策略而非接入方式决定；"Chrome 扩展更省"、"Computer Use 最费"都不能预设
 - **ID**：computer-use-c17
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列九：三条执行路径对比]]
+- **来源**：[[Computer-Use与Browser-Use系列09：三条执行路径对比]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-13
 - **置信度**：0.65

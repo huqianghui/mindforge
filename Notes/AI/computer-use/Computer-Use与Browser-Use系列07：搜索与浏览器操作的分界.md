@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界
+title: Computer Use 与 Browser Use 系列 07：搜索与浏览器操作的分界
 created: 2026-08-30
 tags:
   - AI
@@ -13,9 +13,9 @@ tags:
   - Tavily
 ---
 
-# Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界
+# Computer Use 与 Browser Use 系列 07：搜索与浏览器操作的分界
 
-> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列一：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列三：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列四：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列五：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) ｜ 本篇
+> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列01：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列03：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列04：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列05：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) ｜ 本篇
 
 ## 引言：一个朴素的疑问
 
@@ -215,7 +215,7 @@ Microsoft Scout 则演示了第三种形态——**自己不长执行器，整�
 
 ## 参考
 
-- 本系列：[系列五](Computer-Use与Browser-Use系列五：最佳实践.md)（场景路由表、DOM 虚拟化教训）、[系列六](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)（Skill ≠ 能力、补位生态）
+- 本系列：[系列五](Computer-Use与Browser-Use系列05：最佳实践.md)（场景路由表、DOM 虚拟化教训）、[系列六](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)（Skill ≠ 能力、补位生态）
 - [Web search with the Responses API（Microsoft Foundry 官方文档，Azure `web_search` 限制说明）](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/web-search)
 - [--search does not inject web_search tool for gpt-5.6-terra/luna with a Responses-compatible custom provider（GitHub Issue #33250）](https://github.com/openai/codex/issues/33250)
 - [web_search = "live" silently omits web.run for custom OpenAI-auth providers（GitHub Issue #40256）](https://github.com/openai/codex/issues/40256)
@@ -232,4 +232,4 @@ Microsoft Scout 则演示了第三种形态——**自己不长执行器，整�
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。

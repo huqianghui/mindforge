@@ -47,5 +47,5 @@ related:
 
 - [[2026-09-17-周四]] — 扩散与 Transformer 分工成文（块内/块间机制）
 - [[2026-09-21-周一]] — RTC 与频率口径校准（VLA04/05）
-- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — 同步停顿与异步过期观察的两难、RTC / VLASH / FASTER / StreamingVLA / 事件触发五种解法
+- [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 同步停顿与异步过期观察的两难、RTC / VLASH / FASTER / StreamingVLA / 事件触发五种解法
 

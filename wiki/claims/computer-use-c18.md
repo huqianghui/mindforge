@@ -9,7 +9,7 @@ tags:
 ### Claim: 账号身份与 model provider 要分开配置——Chrome Browser Use 访问远程网址前有一次以 ChatGPT 身份发起的站点预检，纯 API key / custom provider 模式下会在页面加载前失败；登录 ChatGPT 账号（Free 档即可）并保留 Azure OpenAI provider 后实测恢复
 - **ID**：computer-use-c18
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列九：三条执行路径对比]]
+- **来源**：[[Computer-Use与Browser-Use系列09：三条执行路径对比]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-13
 - **置信度**：0.65

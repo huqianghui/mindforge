@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列四：产品化
+title: Computer Use 与 Browser Use 系列 04：产品化
 created: 2026-08-29
 tags:
   - AI
@@ -12,9 +12,9 @@ tags:
   - 产品化
 ---
 
-# Computer Use 与 Browser Use 系列四：产品化
+# Computer Use 与 Browser Use 系列 04：产品化
 
-> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列一：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列三：自己实现.md) ｜ 本篇 ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列五：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
+> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列01：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列03：自己实现.md) ｜ 本篇 ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列05：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)
 
 ## 引言：一个真实的客户诉求
 
@@ -40,7 +40,7 @@ tags:
 模型：判断下一步、调用浏览器工具
 ```
 
-核心原则只有一条：**模型不应直接持有 Chrome 的控制权限。** 模型只提出动作；你的策略层决定是否允许执行。这与[系列二](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md)解剖的 Codex 安全设计（四级确认策略、读写不对称）一脉相承。
+核心原则只有一条：**模型不应直接持有 Chrome 的控制权限。** 模型只提出动作；你的策略层决定是否允许执行。这与[系列二](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md)解剖的 Codex 安全设计（四级确认策略、读写不对称）一脉相承。
 
 职责划分：
 
@@ -174,7 +174,7 @@ Agent：先预览，发送前向用户确认
 
 ## 四、认证架构：自建产品的三链路
 
-[系列一](Computer-Use与Browser-Use系列一：概念与产品形态.md)实测确认了官方产品的认证分层（扩展继承桌面应用的 provider，包括 Azure OpenAI）。自建产品时对应的架构是：
+[系列一](Computer-Use与Browser-Use系列01：概念与产品形态.md)实测确认了官方产品的认证分层（扩展继承桌面应用的 provider，包括 Azure OpenAI）。自建产品时对应的架构是：
 
 ```
 客户 Chrome 扩展
@@ -264,4 +264,4 @@ Azure OpenAI
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。

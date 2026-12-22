@@ -9,7 +9,7 @@ tags:
 ### Claim: 语义操作优先、坐标操作兜底——Codex 与 Orca 两个独立实现同构收敛
 - **ID**：computer-use-c04
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列二：Codex浏览器运行时]]
+- **来源**：[[Computer-Use与Browser-Use系列02：Codex浏览器运行时]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.7

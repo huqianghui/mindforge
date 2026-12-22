@@ -9,7 +9,7 @@ tags:
 ### Claim: 获取前端与编译后端分离——Codex 管拿回来、Claude Code 管知识化，交接走落盘协议
 - **ID**：personal-knowledge-compiler-c09
 - **关于**：[[personal-knowledge-compiler]]
-- **来源**：[[Computer-Use与Browser-Use系列五：最佳实践]]
+- **来源**：[[Computer-Use与Browser-Use系列05：最佳实践]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.8

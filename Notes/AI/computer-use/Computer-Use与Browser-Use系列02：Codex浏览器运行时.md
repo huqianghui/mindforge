@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列二：Codex 浏览器运行时
+title: Computer Use 与 Browser Use 系列 02：Codex 浏览器运行时
 created: 2026-08-29
 tags:
   - AI
@@ -11,9 +11,9 @@ tags:
   - Playwright
 ---
 
-# Computer Use 与 Browser Use 系列二：Codex 浏览器运行时
+# Computer Use 与 Browser Use 系列 02：Codex 浏览器运行时
 
-> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列一：概念与产品形态.md) ｜ 本篇 ｜ [系列三：自己实现](Computer-Use与Browser-Use系列三：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列四：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列五：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
+> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列01：概念与产品形态.md) ｜ 本篇 ｜ [系列三：自己实现](Computer-Use与Browser-Use系列03：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列04：产品化.md) ｜ [系列五：最佳实践](Computer-Use与Browser-Use系列05：最佳实践.md) ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)
 
 ## 引言：一份意外曝光的运行时文档
 
@@ -195,4 +195,4 @@ Agent 应请用户接管，或找合规替代路径：
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。

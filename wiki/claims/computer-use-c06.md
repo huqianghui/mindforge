@@ -9,7 +9,7 @@ tags:
 ### Claim: 执行位置决定能力归属——Computer Use / Browser Use / Web Search 三例同构，能力越贴近本地状态补位越只能在客户端
 - **ID**：computer-use-c06
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界]]
+- **来源**：[[Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界]]
 - **首次出现**：2026-08-30
 - **最近更新**：2026-11-07
 - **置信度**：0.7

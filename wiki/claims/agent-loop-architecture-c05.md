@@ -9,7 +9,7 @@ tags:
 ### Claim: action loop 是 agent loop 在 GUI 操作域的实例化——观察对象换成屏幕状态、动作换成 UI 事件
 - **ID**：agent-loop-architecture-c05
 - **关于**：[[agent-loop-architecture]]
-- **来源**：[[Computer-Use与Browser-Use系列三：自己实现]]
+- **来源**：[[Computer-Use与Browser-Use系列03：自己实现]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.75

@@ -10,7 +10,7 @@ tags:
 - **ID**：model-harness-codesign-c15
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]、[[computer-use]]
 - **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]；[[computer-use]] `grounds` [[model-harness-codesign]]
-- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **来源**：[[Computer-Use与Browser-Use系列10：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18
 - **置信度**：0.4

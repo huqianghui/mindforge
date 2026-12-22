@@ -9,7 +9,7 @@ tags:
 ### Claim: 实践位置——UI 动作判断与模型/effort 路由；Jev 只判断不执行、不看图、不授权，确定性代码守边界
 - **ID**：system-one-model-c05
 - **关于**：[[system-one-model]]
-- **来源**：[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]、[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
+- **来源**：[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]、[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
 - **置信度**：0.75

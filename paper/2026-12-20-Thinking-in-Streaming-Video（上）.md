@@ -17,7 +17,7 @@ status: 已读全文
 
 > 本系列共三篇，按我读这篇论文时依次冒出来的疑问展开。上篇（本篇）讲论文本身和问题一，它和 StreamingVLM 的总体区别；[中篇](2026-12-20-Thinking-in-Streaming-Video（中）.md)讲问题二、三，奖励和数据怎么设计、放到 Skydive 式实时交互还有没有效；[下篇](2026-12-20-Thinking-in-Streaming-Video（下）.md)讲问题四、五，推理压缩的记忆怎样才算有效、它自己的推理引擎改了什么。
 
-昨天刚读完 [StreamingVLM](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)，今天读的是 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1)（中科院自动化所与 OPPO，模型叫 ThinkStream，已被 ECCV 2026 接收），两篇都是为了回答[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)里 Skydive 留下的问题。读完我的概括是：**它提供了更积极的记忆压缩任务，对推理的底层执行也做了修改来处理视频流；对模型做了 SFT 和 RL，最后修改推理框架来进一步适配这种结构，演示 Watch–Think–Speak 这种模式在不同流式视频任务上的提升。**
+昨天刚读完 [StreamingVLM](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)，今天读的是 [Thinking in Streaming Video](https://arxiv.org/html/2603.12938v1)（中科院自动化所与 OPPO，模型叫 ThinkStream，已被 ECCV 2026 接收），两篇都是为了回答[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里 Skydive 留下的问题。读完我的概括是：**它提供了更积极的记忆压缩任务，对推理的底层执行也做了修改来处理视频流；对模型做了 SFT 和 RL，最后修改推理框架来进一步适配这种结构，演示 Watch–Think–Speak 这种模式在不同流式视频任务上的提升。**
 
 这个概括里有一处要说得更准确：作者没有写新的 CUDA kernel，改的是**执行方式**——用 CUDA Graph 捕获和重放解码与 KV 淘汰，注意力和采样复用 FlashAttention、FlashInfer，KV 淘汰用 `torch.gather` 实现。其余几点都成立，下篇会拆开看。
 
@@ -227,7 +227,7 @@ StreamingVLM 对这个场景的启发是：怎样持续接收屏幕变化、复�
 - [论文阅读：Thinking in Streaming Video（中）](2026-12-20-Thinking-in-Streaming-Video（中）.md)
 - [论文阅读：Thinking in Streaming Video（下）](2026-12-20-Thinking-in-Streaming-Video（下）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)
-- [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考
 

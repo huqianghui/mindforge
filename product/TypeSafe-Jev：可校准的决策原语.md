@@ -258,7 +258,7 @@ P(correct | task, confidence, customer_segment, state)
 
 **相关阅读**
 
-- [Computer Use 与 Browser Use 系列八：Jev × Codex 实践](../Notes/AI/computer-use/Computer-Use与Browser-Use系列八：Jev与Codex实践.md)：实践篇，把 Jev 作为 UI 动作判断层的受控对照与 skill 路由结论
+- [Computer Use 与 Browser Use 系列 08：Jev × Codex 实践](../Notes/AI/computer-use/Computer-Use与Browser-Use系列08：Jev与Codex实践.md)：实践篇，把 Jev 作为 UI 动作判断层的受控对照与 skill 路由结论
 - [Codex Desktop 系列07：用 Jev 做 Auto 模型与推理强度路由](../Notes/tool/codex/Codex-Desktop系列07：用Jev做模型与推理强度路由.md)：实践篇，Jev 在七模型与 effort 间的判断设计，与规则匹配、轻量 LLM 路由的区别
 - [FinOps 系列 01：从 token 价格到任务完成花费](../Notes/FinOps/FinOps系列01：从token价格到任务花费.md)：两变量分界与迁栏阈值，本文第四节阈值策略的来源
 - [FinOps 系列 02：数据飞轮与 RSI](../Notes/FinOps/FinOps系列02：数据飞轮与RSI.md)：RLHF 与 RLVR 对应两栏、置信度校准降低验证成本

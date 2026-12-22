@@ -10,7 +10,7 @@ tags:
 - **ID**：harness-quality-gate-c04
 - **关于**：[[harness-quality-gate]]、[[confidence-calibration]]、[[cost-per-task]]
 - **关于关系**：[[confidence-calibration]] `grounds` [[harness-quality-gate]]
-- **来源**：[[TypeSafe-Jev：可校准的决策原语]]、[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]
+- **来源**：[[TypeSafe-Jev：可校准的决策原语]]、[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
 - **置信度**：0.7

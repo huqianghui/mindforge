@@ -214,7 +214,7 @@ Google 在 Next '26 把 Vertex AI 改成了 Gemini Enterprise Agent Platform，�
 
 另外几个设计也是 coding agent 场景特有的：额度用完时，被截断的一轮在额度恢复后自动续上，或者把整个任务移交给还有额度的另一种 agent；跨 agent 的共享记忆记录每条改动是哪个会话写的，可以回滚；网络这一层，AWS 部署可以选一个出站网关，记录每条连接属于哪个 workspace，并强制白名单。
 
-所以 coding agent 的 fleet 和业务 agent 的 fleet 抓手不同：业务 agent 的流量能收口到网关上，coding agent 自带登录，抓手在启动入口和运行环境。这和我在 [AKS Agent Runtime 系列 03](../../../../Azure/Azure-Kubernetes-Service/AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness.md) 里写的控制面驱动编码 harness、[Orca 使用笔记](../../../tool/Orca/Orca使用笔记：多Agent编排与远程互动.md)里的多 agent 编排是同一个方向。企业那一侧，按 Lyzr 那篇文章的说法，Agent 365 借 Defender 和 Intune 发现本地 agent，OpenClaw 先支持、coding agent 排在后面；即便做到了，也只是发现。
+所以 coding agent 的 fleet 和业务 agent 的 fleet 抓手不同：业务 agent 的流量能收口到网关上，coding agent 自带登录，抓手在启动入口和运行环境。这和我在 [AKS Agent Runtime 系列 03](../../../../Azure/Azure-Kubernetes-Service/AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness.md) 里写的控制面驱动编码 harness、[Orca 使用笔记](../../../tool/Orca/Orca使用笔记01：多Agent编排与远程互动.md)里的多 agent 编排是同一个方向。企业那一侧，按 Lyzr 那篇文章的说法，Agent 365 借 Defender 和 Intune 发现本地 agent，OpenClaw 先支持、coding agent 排在后面；即便做到了，也只是发现。
 
 ### 网关管到哪一层：LLM、AI 还是 Agent
 

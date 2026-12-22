@@ -9,7 +9,7 @@ tags:
 ### Claim: 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少
 - **ID**：computer-use-c07
 - **关于**：[[computer-use]]、[[agent-harness]]
-- **来源**：[[Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界]]
+- **来源**：[[Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界]]
 - **首次出现**：2026-08-30
 - **最近更新**：2026-11-24
 - **置信度**：0.85

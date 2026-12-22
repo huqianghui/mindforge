@@ -9,7 +9,7 @@ tags:
 ### Claim: Orca 遥控执行模型——手机是遥控器，执行永远在电脑
 - **ID**：terminal-multiplexer-for-ai-c02
 - **关于**：[[terminal-multiplexer-for-ai]]
-- **来源**：[[Orca使用笔记：多Agent编排与远程互动]]
+- **来源**：[[Orca使用笔记01：多Agent编排与远程互动]]
 - **首次出现**：2026-07-25
 - **最近更新**：2026-11-07
 - **置信度**：0.7

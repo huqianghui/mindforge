@@ -9,7 +9,7 @@ tags:
 ### Claim: Skill 是说明书、Runtime 才是手脚——CLI/App 共享 Skill 发现机制但执行 runtime 不对等
 - **ID**：computer-use-c05
 - **关于**：[[computer-use]]、[[skill-pattern]]
-- **来源**：[[Computer-Use与Browser-Use系列六：Codex-CLI与App的分界]]
+- **来源**：[[Computer-Use与Browser-Use系列06：Codex-CLI与App的分界]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-07
 - **置信度**：0.7

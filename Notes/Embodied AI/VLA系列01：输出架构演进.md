@@ -91,7 +91,7 @@ tags:
 - **高层任务规划**：VLM 做任务分解和子目标生成（"先去厨房、再找杯子、再抓取"）——这一层是低频、离散的决策，完全可以用 structured output；
 - **低层动作策略**：连续动作头把子目标翻译成高频控制信号。
 
-你熟悉的 planner / executor 结构在这里依然成立，只是 executor 从一段确定性代码换成了一个概率性的控制模型。关于 computer use 这一侧的 action loop 协议与执行器设计，可参考 [Computer Use 与 Browser Use 系列三：自己实现](../AI/computer-use/Computer-Use与Browser-Use系列三：自己实现.md)，对照阅读能更清楚地看到两个世界在"executor"这一层的分岔。
+你熟悉的 planner / executor 结构在这里依然成立，只是 executor 从一段确定性代码换成了一个概率性的控制模型。关于 computer use 这一侧的 action loop 协议与执行器设计，可参考 [Computer Use 与 Browser Use 系列 03：自己实现](../AI/computer-use/Computer-Use与Browser-Use系列03：自己实现.md)，对照阅读能更清楚地看到两个世界在"executor"这一层的分岔。
 
 顺带一提，这对权衡还会在更高的层次重现：3D 内容生产上"Agent 写代码指挥 Blender"与"神经模型直接生成 3D"之争，几乎就是本篇这对路线的放大版——见[空间智能系列03](空间智能系列03：3D内容生产的两条路线.md)。
 

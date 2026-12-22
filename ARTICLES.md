@@ -100,16 +100,16 @@
 
 ### Notes/AI/computer-use
 
-- [Computer Use 与 Browser Use 系列一：概念与产品形态](Notes/AI/computer-use/Computer-Use与Browser-Use系列一：概念与产品形态.md)
-- [Computer Use 与 Browser Use 系列二：Codex 浏览器运行时](Notes/AI/computer-use/Computer-Use与Browser-Use系列二：Codex浏览器运行时.md)
-- [Computer Use 与 Browser Use 系列三：自己实现](Notes/AI/computer-use/Computer-Use与Browser-Use系列三：自己实现.md)
-- [Computer Use 与 Browser Use 系列四：产品化](Notes/AI/computer-use/Computer-Use与Browser-Use系列四：产品化.md)
-- [Computer Use 与 Browser Use 系列五：最佳实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列五：最佳实践.md)
-- [Computer Use 与 Browser Use 系列六：Codex CLI 与 App 的分界](Notes/AI/computer-use/Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)
-- [Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界](Notes/AI/computer-use/Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
-- [Computer Use 与 Browser Use 系列八：Jev 与 Codex 实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列八：Jev与Codex实践.md)
-- [Computer Use 与 Browser Use 系列九：三条执行路径对比](Notes/AI/computer-use/Computer-Use与Browser-Use系列九：三条执行路径对比.md)
-- [Computer Use 与 Browser Use 系列十：从轮询到流式](Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 01：概念与产品形态](Notes/AI/computer-use/Computer-Use与Browser-Use系列01：概念与产品形态.md)
+- [Computer Use 与 Browser Use 系列 02：Codex 浏览器运行时](Notes/AI/computer-use/Computer-Use与Browser-Use系列02：Codex浏览器运行时.md)
+- [Computer Use 与 Browser Use 系列 03：自己实现](Notes/AI/computer-use/Computer-Use与Browser-Use系列03：自己实现.md)
+- [Computer Use 与 Browser Use 系列 04：产品化](Notes/AI/computer-use/Computer-Use与Browser-Use系列04：产品化.md)
+- [Computer Use 与 Browser Use 系列 05：最佳实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列05：最佳实践.md)
+- [Computer Use 与 Browser Use 系列 06：Codex CLI 与 App 的分界](Notes/AI/computer-use/Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)
+- [Computer Use 与 Browser Use 系列 07：搜索与浏览器操作的分界](Notes/AI/computer-use/Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)
+- [Computer Use 与 Browser Use 系列 08：Jev 与 Codex 实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列08：Jev与Codex实践.md)
+- [Computer Use 与 Browser Use 系列 09：三条执行路径对比](Notes/AI/computer-use/Computer-Use与Browser-Use系列09：三条执行路径对比.md)
+- [Computer Use 与 Browser Use 系列 10：从轮询到流式](Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ### Notes/AI/agent-lightning
 
@@ -317,8 +317,8 @@
 
 ### Notes/tool/Orca
 
-- [Orca 使用笔记：多 Agent 编排与远程互动](Notes/tool/Orca/Orca使用笔记：多Agent编排与远程互动.md)
-- [Orca 使用笔记二：Computer Use 与 Codex CLI](Notes/tool/Orca/Orca使用笔记二：Computer-Use与Codex-CLI.md)
+- [Orca 使用笔记 01：多 Agent 编排与远程互动](Notes/tool/Orca/Orca使用笔记01：多Agent编排与远程互动.md)
+- [Orca 使用笔记 02：Computer Use 与 Codex CLI](Notes/tool/Orca/Orca使用笔记02：Computer-Use与Codex-CLI.md)
 
 ### Notes/tool/picture
 

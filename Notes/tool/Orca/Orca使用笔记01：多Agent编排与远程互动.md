@@ -1,5 +1,5 @@
 ---
-title: Orca 使用笔记：多 Agent 编排与远程互动
+title: Orca 使用笔记 01：多 Agent 编排与远程互动
 created: 2026-07-25
 tags:
   - tool
@@ -9,7 +9,7 @@ tags:
   - remote-access
 ---
 
-# Orca 使用笔记：多 Agent 编排与远程互动
+# Orca 使用笔记 01：多 Agent 编排与远程互动
 
 > 官方文档：[Orca Docs](https://www.onorca.dev/docs) ｜ GitHub：[stablyai/orca](https://github.com/stablyai/orca)（MIT 开源，27.7k stars）｜ 本文基于 2026-07 官方文档整理，重点回答两个问题：**Mobile 上能做什么互动**、**跨局域网之外是否可用**。
 
@@ -189,4 +189,4 @@ brew install --cask stablyai/orca/orca
 
 ## 相关笔记
 
-- [Orca 使用笔记二：Computer Use 与 Codex CLI](Orca使用笔记二：Computer-Use与Codex-CLI.md)
+- [Orca 使用笔记 02：Computer Use 与 Codex CLI](Orca使用笔记02：Computer-Use与Codex-CLI.md)

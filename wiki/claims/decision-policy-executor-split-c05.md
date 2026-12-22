@@ -9,7 +9,7 @@ tags:
 ### Claim: 事后询问只会更慢，接管循环才是提速来源；单变量受控对照下判断延迟约为 LLM 的 1/8
 - **ID**：decision-policy-executor-split-c05
 - **关于**：[[decision-policy-executor-split]]
-- **来源**：[[Computer-Use与Browser-Use系列八：Jev与Codex实践]]
+- **来源**：[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
 - **置信度**：0.75

@@ -10,7 +10,7 @@ tags:
 - **ID**：mcp-vs-cli-c06
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
 - **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]
-- **来源**：[[Computer-Use与Browser-Use系列四：产品化]]
+- **来源**：[[Computer-Use与Browser-Use系列04：产品化]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-22
 - **置信度**：0.7

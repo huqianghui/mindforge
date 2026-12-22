@@ -367,7 +367,7 @@ StreamingVLM 的核心循环是"看 → 生成"，ThinkStream 是"看 → 想 �
 
 - [论文阅读：Thinking in Streaming Video（上）](2026-12-20-Thinking-in-Streaming-Video（上）.md)
 - [论文阅读：Thinking in Streaming Video（下）](2026-12-20-Thinking-in-Streaming-Video（下）.md)
-- [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 
 ## 参考
 

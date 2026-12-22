@@ -9,7 +9,7 @@ tags:
 ### Claim: 可移植性有两个维度——文本可发现性 ≠ runtime 可执行性
 - **ID**：harness-portability-spectrum-c03
 - **关于**：[[harness-portability-spectrum]]
-- **来源**：[[Computer-Use与Browser-Use系列六：Codex-CLI与App的分界]]
+- **来源**：[[Computer-Use与Browser-Use系列06：Codex-CLI与App的分界]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-11-29
 - **置信度**：0.75

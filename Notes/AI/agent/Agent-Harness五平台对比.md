@@ -31,7 +31,7 @@ tags: [agent, harness, harness-engineering, deepseek-harness, pi, codex, openhan
 Codex 是五家中唯一的第一方绑定平台，也是对比的基准线：
 
 - **形态**：Rust 单体 CLI（开源，91K+ stars）+ ChatGPT Work/Codex 桌面 App + Cloud 沙箱执行 + Chrome Extension 浏览器接管 + 移动端。2026 上半年补齐了持久 Goals（token 预算）、thread 级 sub-agent 委派、plugin marketplace、实验性 Hooks（与 Claude Code 同构的 5 生命周期事件）、Claude Code 配置一键导入。
-- **架构特征**：模型（GPT-5.5/5.6 系列）与 harness 协同调优，OS 级沙箱是强项。但 CLI 与 App 两个入口 **runtime 不对等**——Computer Use / `@Browser` runtime 只在 App 侧原生存在，Skill 跨端可见但不可执行（"Skill 是说明书，Runtime 才是手脚"），细节见 [Computer Use 与 Browser Use 系列六：Codex CLI 与 App 的分界](../computer-use/Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)。
+- **架构特征**：模型（GPT-5.5/5.6 系列）与 harness 协同调优，OS 级沙箱是强项。但 CLI 与 App 两个入口 **runtime 不对等**——Computer Use / `@Browser` runtime 只在 App 侧原生存在，Skill 跨端可见但不可执行（"Skill 是说明书，Runtime 才是手脚"），细节见 [Computer Use 与 Browser Use 系列 06：Codex CLI 与 App 的分界](../computer-use/Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)。
 - **没有的东西**：Skill 格式官方不支持（截至 2026-08 的横评口径）；harness 内部件不可替换——你不能换掉它的 loop 或 session 存储。
 
 ### 2.2 DeepSeek Harness：把"不可替换"翻转成卖点

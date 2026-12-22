@@ -17,7 +17,7 @@ status: 已读全文
 
 > 本系列共四篇：总览（本篇）讲论文本身和总的结论；[上篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)、[中篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)、[下篇](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)按我读论文时依次冒出来的六个疑问逐一展开。
 
-去读 [StreamingVLM: Real-Time Understanding for Infinite Video Streams](https://arxiv.org/html/2510.09608v2)（MIT 与 NVIDIA，Ruyi Xu、Guangxuan Xiao 等，v2），起因是[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)里留下的一个问题：OpenAI 说 Skydive 和旧的截图式 computer use 用的是同一个 GPT-6.1 Terra，反应却快了十几倍，官方只说"优化了推理栈，把实时音频和图像尽快流给模型，重建了连接模型和电脑的软件"。同一个模型，换一套运行方式，用起来就是另一种东西——模型本身、推理服务和交互架构各动了多少？Skydive 闭源，看不到。StreamingVLM 是一个能一路查到训练代码、权重和推理代码的公开案例：拿现成的 Qwen2.5-VL-7B-Instruct，让它对平均两个多小时的体育比赛逐秒解说，单张 H100 上稳定实时。
+去读 [StreamingVLM: Real-Time Understanding for Infinite Video Streams](https://arxiv.org/html/2510.09608v2)（MIT 与 NVIDIA，Ruyi Xu、Guangxuan Xiao 等，v2），起因是[系列十](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)里留下的一个问题：OpenAI 说 Skydive 和旧的截图式 computer use 用的是同一个 GPT-6.1 Terra，反应却快了十几倍，官方只说"优化了推理栈，把实时音频和图像尽快流给模型，重建了连接模型和电脑的软件"。同一个模型，换一套运行方式，用起来就是另一种东西——模型本身、推理服务和交互架构各动了多少？Skydive 闭源，看不到。StreamingVLM 是一个能一路查到训练代码、权重和推理代码的公开案例：拿现成的 Qwen2.5-VL-7B-Instruct，让它对平均两个多小时的体育比赛逐秒解说，单张 H100 上稳定实时。
 
 ## 一、论文要解决什么
 
@@ -131,7 +131,7 @@ status: 已读全文
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（中）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（下）](2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)
 - [论文阅读：Thinking in Streaming Video（上）](2026-12-20-Thinking-in-Streaming-Video（上）.md)：接着读的 ThinkStream，把"持续地看"推进到"持续地想"
-- [Computer Use 与 Browser Use 系列十：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列十：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 10：从轮询到流式](../Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
 - [模型与执行框架协同设计（model-harness-codesign）](../wiki/concepts/model-harness-codesign.md)
 
 ## 参考

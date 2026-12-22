@@ -9,7 +9,7 @@ tags:
 ### Claim: Skydive 对 VLA 是"印证并加速"而非"改变"——第一次在前沿通用推理模型的规模上证明连续流进、动作流出可行；但云端推理容忍得了 GUI 的百毫秒延迟，容忍不了 50 Hz 的机械臂，机器人侧仍会落成边缘小模型加云端大模型的快慢分工
 - **ID**：vision-language-action-model-c08
 - **关于**：[[vision-language-action-model]]
-- **来源**：[[Computer-Use与Browser-Use系列十：从轮询到流式]]
+- **来源**：[[Computer-Use与Browser-Use系列10：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18
 - **置信度**：0.4

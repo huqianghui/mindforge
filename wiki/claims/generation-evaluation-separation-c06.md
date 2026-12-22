@@ -9,7 +9,7 @@ tags:
 ### Claim: Orca 人机异步分工——编写权给 Agent、手机保留指挥+审阅+提交，是评估环节的移动化实例
 - **ID**：generation-evaluation-separation-c06
 - **关于**：[[generation-evaluation-separation]]
-- **来源**：[[Orca使用笔记：多Agent编排与远程互动]]
+- **来源**：[[Orca使用笔记01：多Agent编排与远程互动]]
 - **首次出现**：2026-07-25
 - **最近更新**：2026-11-24
 - **置信度**：0.8

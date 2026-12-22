@@ -53,4 +53,4 @@ Harness 工程质量门禁体系是通过 pre-commit hook + Harness CI pipeline 
 - [[2026-04-12-周日]] — 追踪任务延续
 - [[2026-04-23-周四]] — Vibe Coding 系列11 深化：四层架构质量门禁、AI 辅助 Review 层
 - [[TypeSafe-Jev：可校准的决策原语]] — 生成与门控分离、confidence 阈值作交接点、阈值带错误成本三输入（2026-09-27）
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — 执行器入口的步数/时长/低置信度交回与独立验收器、有 stakes 动作人工确认（2026-09-27）
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — 执行器入口的步数/时长/低置信度交回与独立验收器、有 stakes 动作人工确认（2026-09-27）

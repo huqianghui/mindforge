@@ -79,5 +79,5 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 - [[2026-09-26-周六]] — FinOps 系列 02 确认 TypeSafe 演讲出处，注明其为 Jev 预热与讲者立场
 - [[2026-09-27-周日]] — 主任务"熟悉和使用 Jev 模型"：概念篇 + 两篇实践篇成文，jev-router 代码随文提交
 - [[TypeSafe-Jev：可校准的决策原语]] — 第一节 System One 与 reasoning 模型分界、1.5 为什么不是换分类头、第五节判断与保留
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — API/skill/执行器三层分清、两种接法
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — API/skill/执行器三层分清、两种接法
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — Jev 只判断的角色边界、四个 typed 问题

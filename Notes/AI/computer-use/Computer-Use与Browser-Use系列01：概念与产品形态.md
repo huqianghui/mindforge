@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列一：概念与产品形态
+title: Computer Use 与 Browser Use 系列 01：概念与产品形态
 created: 2026-08-29
 tags:
   - AI
@@ -11,9 +11,9 @@ tags:
   - Harness
 ---
 
-# Computer Use 与 Browser Use 系列一：概念与产品形态
+# Computer Use 与 Browser Use 系列 01：概念与产品形态
 
-> 系列一讲清概念与产品形态；[系列二](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md)解剖 Codex 的浏览器运行时；[系列三](Computer-Use与Browser-Use系列三：自己实现.md)讲如何自己实现；[系列四](Computer-Use与Browser-Use系列四：产品化.md)讲产品化路径；[系列五](Computer-Use与Browser-Use系列五：最佳实践.md)记录最佳实践与日常使用习惯（实战日志，持续更新）；[系列六](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)实测 Codex CLI 与 App 的能力分界与第三方生态补位；[系列七](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)厘清 Web Search 与浏览器操作的分界、信息获取三级梯与成本转移。
+> 系列一讲清概念与产品形态；[系列二](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md)解剖 Codex 的浏览器运行时；[系列三](Computer-Use与Browser-Use系列03：自己实现.md)讲如何自己实现；[系列四](Computer-Use与Browser-Use系列04：产品化.md)讲产品化路径；[系列五](Computer-Use与Browser-Use系列05：最佳实践.md)记录最佳实践与日常使用习惯（实战日志，持续更新）；[系列六](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)实测 Codex CLI 与 App 的能力分界与第三方生态补位；[系列七](Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)厘清 Web Search 与浏览器操作的分界、信息获取三级梯与成本转移。
 
 ## 引言：一个常见的误解
 
@@ -223,5 +223,5 @@ Chrome 当前网页
 
 ## 延伸阅读
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)：集中比较原生桌面、独立／内置浏览器、Chrome 扩展路径，区分工程判断与实测。
-- [系列十：从轮询到流式](Computer-Use与Browser-Use系列十：从轮询到流式.md)：以 Skydive 为样本，看视频流加音频流进、动作流出之后 harness 哪些变了、哪些没变，以及三个研究社区各自做到了哪一步。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)：集中比较原生桌面、独立／内置浏览器、Chrome 扩展路径，区分工程判断与实测。
+- [系列十：从轮询到流式](Computer-Use与Browser-Use系列10：从轮询到流式.md)：以 Skydive 为样本，看视频流加音频流进、动作流出之后 harness 哪些变了、哪些没变，以及三个研究社区各自做到了哪一步。

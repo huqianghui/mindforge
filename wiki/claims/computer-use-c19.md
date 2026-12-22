@@ -9,7 +9,7 @@ tags:
 ### Claim: 给 CLI agent 接外部 Computer Use 后端，是引入一个有系统权限的执行器——信任边界落在后端 runtime 而不是 agent 本体；元素索引是短生命周期句柄，每次界面变化后要重新取状态
 - **ID**：computer-use-c19
 - **关于**：[[computer-use]]
-- **来源**：[[Orca使用笔记二：Computer-Use与Codex-CLI]]
+- **来源**：[[Orca使用笔记02：Computer-Use与Codex-CLI]]
 - **首次出现**：2026-11
 - **最近更新**：2026-11-16
 - **置信度**：0.7

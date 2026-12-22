@@ -9,7 +9,7 @@ tags:
 ### Claim: 产品化路线是"可审计智能 RPA"——模型提议、策略放行、执行器落地三权分立
 - **ID**：computer-use-c10
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列四：产品化]]
+- **来源**：[[Computer-Use与Browser-Use系列04：产品化]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-08-29
 - **置信度**：0.7

@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列五：最佳实践
+title: Computer Use 与 Browser Use 系列 05：最佳实践
 created: 2026-08-29
 tags:
   - AI
@@ -11,9 +11,9 @@ tags:
   - 工作流
 ---
 
-# Computer Use 与 Browser Use 系列五：最佳实践
+# Computer Use 与 Browser Use 系列 05：最佳实践
 
-> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列一：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列二：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列三：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列四：产品化.md) ｜ 本篇 ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)
+> 系列导航：[系列一：概念与产品形态](Computer-Use与Browser-Use系列01：概念与产品形态.md) ｜ [系列二：Codex 浏览器运行时解剖](Computer-Use与Browser-Use系列02：Codex浏览器运行时.md) ｜ [系列三：自己实现](Computer-Use与Browser-Use系列03：自己实现.md) ｜ [系列四：产品化](Computer-Use与Browser-Use系列04：产品化.md) ｜ 本篇 ｜ [系列六：CLI 与 App 的能力分界](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) ｜ [系列七：Web Search 与浏览器操作的分界](Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)
 
 > **实战日志，持续更新**——前四篇讲"是什么、怎么做的、怎么实现、怎么产品化"，本篇讲"我怎么用"：第一人称的场景路由、使用习惯与踩坑经验。部分小节（browser comments 实测、Azure OpenAI 消耗观察）随实践积累持续回填。
 
@@ -214,4 +214,4 @@ frontmatter 含 title/created/tags，中文正文、英文术语，
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。

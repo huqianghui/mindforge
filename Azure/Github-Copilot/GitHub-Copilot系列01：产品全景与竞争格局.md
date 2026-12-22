@@ -47,7 +47,7 @@ tags: [github-copilot, github-universe, copilot-cli, copilot-app, copilot-sdk, c
 
 app 里还有几样值得注意的能力：
 
-- **Computer Use**：在 macOS 和 Windows 上读取桌面应用内容、点按钮、输入文字、跨应用操作，覆盖那些没有 API、CLI 或 MCP 的老系统。每个应用第一次被控制前都要用户批准，组织可以用 managed settings 整体禁用。这和我之前写的 [Codex 里的 Computer Use](../../Notes/tool/codex/Codex-Desktop系列04：Computer-Use藏身之处.md) 是同一类能力，执行路径的差异可以参考 [Computer Use 三条执行路径对比](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- **Computer Use**：在 macOS 和 Windows 上读取桌面应用内容、点按钮、输入文字、跨应用操作，覆盖那些没有 API、CLI 或 MCP 的老系统。每个应用第一次被控制前都要用户批准，组织可以用 managed settings 整体禁用。这和我之前写的 [Codex 里的 Computer Use](../../Notes/tool/codex/Codex-Desktop系列04：Computer-Use藏身之处.md) 是同一类能力，执行路径的差异可以参考 [Computer Use 三条执行路径对比](../../Notes/AI/computer-use/Computer-Use与Browser-Use系列09：三条执行路径对比.md)。
 - **Canvases**：在 app 里运行、由对话驱动的小型交互应用，比如 Security 扩展提供的安全审查 canvas，能在一个界面里看告警、解释、修复、复查。
 - **Connectors**：外部服务（初期有 Work IQ、Figma，VS Code 侧还有 Slack、Notion、Microsoft Learn）连一次，认证由 GitHub 保存，通过云端 MCP 网关在各个 Copilot 入口复用，不用在本机装 MCP server。
 

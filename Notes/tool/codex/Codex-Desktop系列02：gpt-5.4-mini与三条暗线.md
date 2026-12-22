@@ -215,7 +215,7 @@ launchctl getenv AZURE_OPENAI_API_KEY   # 能打印出 key = 生效
 
 ## 五、汇入主线：断供的第三层——治理层
 
-把暗线三放进断供层级的框架里（见 [Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界](../../AI/computer-use/Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md) 3.3 节）：
+把暗线三放进断供层级的框架里（见 [Computer Use 与 Browser Use 系列 07：搜索与浏览器操作的分界](../../AI/computer-use/Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md) 3.3 节）：
 
 - **工具层**：web_search 声明不发（harness 检测到自定义 provider 后不给模型暴露工具）
 - **目录层**：catalog schema 版本锁定（系列01）
@@ -234,4 +234,4 @@ launchctl getenv AZURE_OPENAI_API_KEY   # 能打印出 key = 生效
 ## 参考
 
 - [openai/codex 仓库](https://github.com/openai/codex)
-- 相关笔记：[Codex Desktop 系列 01：接入 Azure OpenAI GPT-6](Codex-Desktop系列01：接入Azure-OpenAI-GPT-6.md)｜[Codex Desktop 系列 03：bundled 的真正含义](Codex-Desktop系列03：bundled的真正含义.md)｜[Computer Use 与 Browser Use 系列七：搜索与浏览器操作的分界](../../AI/computer-use/Computer-Use与Browser-Use系列七：搜索与浏览器操作的分界.md)｜[Agent = Model + Harness](../Agent=Model+Harness.md)
+- 相关笔记：[Codex Desktop 系列 01：接入 Azure OpenAI GPT-6](Codex-Desktop系列01：接入Azure-OpenAI-GPT-6.md)｜[Codex Desktop 系列 03：bundled 的真正含义](Codex-Desktop系列03：bundled的真正含义.md)｜[Computer Use 与 Browser Use 系列 07：搜索与浏览器操作的分界](../../AI/computer-use/Computer-Use与Browser-Use系列07：搜索与浏览器操作的分界.md)｜[Agent = Model + Harness](../Agent=Model+Harness.md)

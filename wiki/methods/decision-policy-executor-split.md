@@ -136,7 +136,7 @@ related_methods:
 
 ## 来源
 
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — 三层分清、两种接法、两 skill 与分层互斥、口径修正与单变量实验、结果表、6 秒分解、条件默认结论与四个实验
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — 三层分清、两种接法、两 skill 与分层互斥、口径修正与单变量实验、结果表、6 秒分解、条件默认结论与四个实验
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — 三角色分工、四个 typed 问题、确定性规则表、与规则匹配六维、与轻量 LLM 八维、四量平衡与缓存算例、三类事实边界、jev-router 代码
 - [[TypeSafe-Jev：可校准的决策原语]] — "组合而非替代、confidence 阈值是交接点"的概念依据
 - [[2026-09-27-周日]] — 主任务"熟悉和使用 Jev 模型"三篇成文 + jev-router 提交

@@ -77,7 +77,7 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 ## 冲突与演进
 
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Orca 笔记二 +1（动作成功不等于效果达成）、Accio Work +1（客户端加浏览器扩展的分工）。
-- 2026-11-16：完备性补抽 [[Orca使用笔记二：Computer-Use与Codex-CLI]]，新增 1 条 Claim。
+- 2026-11-16：完备性补抽 [[Orca使用笔记02：Computer-Use与Codex-CLI]]，新增 1 条 Claim。
 - 2026-08-30：建页。系列一~七 + Orca 使用笔记二共 8 篇（2026-08-29~30 成文）提供完整素材；browser-use 不单独建页（包含关系即本页第一条 Claim）；action-loop、semantic-first-coordinate-fallback 按"避免同批次碎片化"作页内 Claims 收入。
 - 2026-09-04：注入系列七 08-30/08-31 三波修订的两条新 Claim——两层判断框架（端点层×harness 层，Codex+Azure 断供解剖 + Scout 镜像）与五条执行位置判定指纹（三模型对照实验）。"执行位置决定能力归属"从单层判断细化为两层判断。
 - 2026-09-06：注入 Codex Desktop 系列02/03/04/06 两条新 Claim——治理层断供（审批链路是第二条隐藏模型调用链，断供框架从两层扩展为工具层/目录层/治理层序列，源码常量实锤 + 实测修复闭环）与分发链解剖（分发态 App bundle / 运行态用户目录、feature flag ≠ payload、签名权限进程树不可拆整体）。confirmation_policies 源码原文为"四级确认分类"Claim（系列四）提供第一方源码印证。
@@ -100,7 +100,7 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 
 ## 来源日记
 
-- [[Orca使用笔记二：Computer-Use与Codex-CLI]] — Orca 作为 Codex CLI 的外部 Computer Use 后端：状态读取、动作选择、安全边界
+- [[Orca使用笔记02：Computer-Use与Codex-CLI]] — Orca 作为 Codex CLI 的外部 Computer Use 后端：状态读取、动作选择、安全边界
 - [[2026-08-29-周六]] — 系列一~六成文 + Orca 补位实测（网易云音乐）
 - [[2026-08-30-周日]] — 系列七成文（web search 分界）+ 社区补位生态调研（open-computer-use / cua / UI-TARS）
 - [[Codex-Desktop系列02：gpt-5.4-mini与三条暗线]] — 审批链路 404 排查与 override 修复实测、三种权限模式验证纪律
@@ -108,9 +108,9 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - [[Codex-Desktop系列06：ModelInfo字段手册]] — 审批模型常量与 override 代码路径、治理四件套字段、retirement_at Informational
 - [[Blender系列02：操作入口与官方MCP安装]] — 三入口分工表、Computer Use 三故障实录
 - [[Blender系列03：虎式坦克实战]] — "眼睛不做手"结论的来源实操
-- [[Computer-Use与Browser-Use系列一：概念与产品形态]] — 2026-10-13 重写：产品栏目/操作能力/接入方式三维度、headless 与 Profile 独立、撤回包含关系
-- [[Computer-Use与Browser-Use系列九：三条执行路径对比]] — 六维度拆分、三路径多维对比、性能与 token 测量纪律、屏幕占用三问、认证与 provider 分开的实测
-- [[Computer-Use与Browser-Use系列八：Jev与Codex实践]] — API/skill/执行器三层、两种接法、两 skill 与分层互斥、口径修正与单变量实验、结果表与 6 秒分解、桌面阻塞、条件默认结论与四个实验
+- [[Computer-Use与Browser-Use系列01：概念与产品形态]] — 2026-10-13 重写：产品栏目/操作能力/接入方式三维度、headless 与 Profile 独立、撤回包含关系
+- [[Computer-Use与Browser-Use系列09：三条执行路径对比]] — 六维度拆分、三路径多维对比、性能与 token 测量纪律、屏幕占用三问、认证与 provider 分开的实测
+- [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — API/skill/执行器三层、两种接法、两 skill 与分层互斥、口径修正与单变量实验、结果表与 6 秒分解、桌面阻塞、条件默认结论与四个实验
 - [[Accio-Work：阿里跨境AI-Agent工作台解读]] — 桌面客户端 + 浏览器扩展的双端分工
-- [[Computer-Use与Browser-Use系列十：从轮询到流式]] — Skydive 的流式架构、harness 五变三不变、两级同步安全、三个社区各做一块
+- [[Computer-Use与Browser-Use系列10：从轮询到流式]] — Skydive 的流式架构、harness 五变三不变、两级同步安全、三个社区各做一块
 

@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列十：从轮询到流式
+title: Computer Use 与 Browser Use 系列 10：从轮询到流式
 created: 2026-12-16
 tags:
   - computer-use
@@ -12,7 +12,7 @@ tags:
 description: 以 ChatGPT Skydive 为样本，看 computer use 从"截图、思考、动作、再截图"的轮询式变成视频流加音频流进、动作流出的流式架构后，harness 的哪些部分变了、哪些没变，以及流式视频理解、GUI agent、机器人 VLA 三个社区各自已经做到哪一步
 ---
 
-# Computer Use 与 Browser Use 系列十：从轮询到流式
+# Computer Use 与 Browser Use 系列 10：从轮询到流式
 
 > 本篇接在系列九的三条执行路径之后。前九篇讨论的 computer use 都是同一种循环：截一张图、模型想一步、执行一个动作、再截一张图。2026 年 12 月 14 日 OpenAI 在 ChatGPT 桌面版里发布 Skydive，把这个循环换成了连续的视频流和音频流。这篇记我对它的研究：公开资料能确认什么、我推测什么、架构哪里变了、开源和论文做到了哪里。Skydive 本身闭源，推测的地方都标明。
 
@@ -137,9 +137,9 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 
 ## 相关
 
-- [Computer Use 与 Browser Use 系列三：自己实现](Computer-Use与Browser-Use系列三：自己实现.md)：回合制 action loop 的协议层与执行层实现
-- [Computer Use 与 Browser Use 系列四：产品化](Computer-Use与Browser-Use系列四：产品化.md)：模型提议、策略放行、执行器落地的三权分立
-- [Computer Use 与 Browser Use 系列九：三条执行路径对比](Computer-Use与Browser-Use系列九：三条执行路径对比.md)：观察策略决定 token 成本
+- [Computer Use 与 Browser Use 系列 03：自己实现](Computer-Use与Browser-Use系列03：自己实现.md)：回合制 action loop 的协议层与执行层实现
+- [Computer Use 与 Browser Use 系列 04：产品化](Computer-Use与Browser-Use系列04：产品化.md)：模型提议、策略放行、执行器落地的三权分立
+- [Computer Use 与 Browser Use 系列 09：三条执行路径对比](Computer-Use与Browser-Use系列09：三条执行路径对比.md)：观察策略决定 token 成本
 - [GPT-6.3 Astra 升级背后的后训练逻辑](../post-training/GPT-6.3-Astra升级背后的后训练逻辑.md)：另一种"循环内化"，把生成、校验、修改压进权重
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md)：第一方绑定与多模型路线之争
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（总览）](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（总览）.md)、[上](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（上）.md)、[中](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（中）.md)、[下](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（下）.md)：第四节"注意力公式不变、能看到的 token 变了"的公开案例，权重与运行时各管什么

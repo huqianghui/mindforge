@@ -9,7 +9,7 @@ tags:
 ### Claim: 广义 Computer Use ⊃ Browser Use——操作 UI 层而非 API 层；Chrome integration 是接入方式而非中间层，狭义"原生桌面 Computer Use"与 Browser Use 是并列执行路径
 - **ID**：computer-use-c01
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列一：概念与产品形态]]、[[Computer-Use与Browser-Use系列九：三条执行路径对比]]
+- **来源**：[[Computer-Use与Browser-Use系列01：概念与产品形态]]、[[Computer-Use与Browser-Use系列09：三条执行路径对比]]
 - **首次出现**：2026-08-29
 - **最近更新**：2026-10-14
 - **置信度**：0.8

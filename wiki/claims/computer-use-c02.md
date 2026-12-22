@@ -9,7 +9,7 @@ tags:
 ### Claim: 包含关系之外的正交维度——产品栏目、操作能力、接入方式、观察方式分开理解，产品设置里的归类不等于技术层级；headless/headed 与 Profile 也是两个独立维度
 - **ID**：computer-use-c02
 - **关于**：[[computer-use]]
-- **来源**：[[Computer-Use与Browser-Use系列一：概念与产品形态]]（2026-10-13 重写）、[[Computer-Use与Browser-Use系列九：三条执行路径对比]]
+- **来源**：[[Computer-Use与Browser-Use系列01：概念与产品形态]]（2026-10-13 重写）、[[Computer-Use与Browser-Use系列09：三条执行路径对比]]
 - **首次出现**：2026-10-13
 - **最近更新**：2026-10-14
 - **置信度**：0.8

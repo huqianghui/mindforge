@@ -1,5 +1,5 @@
 ---
-title: Computer Use 与 Browser Use 系列八：Jev 与 Codex 实践
+title: Computer Use 与 Browser Use 系列 08：Jev 与 Codex 实践
 created: 2026-09-27
 tags:
   - computer-use
@@ -14,9 +14,9 @@ tags:
 description: 一次从"拿到 Jev API key"到"受控对照实测"的完整实践：分清 API、skill 与执行器三层；评估 browser-use/jev-ultrafast 与 awlevin/typesafe-computer-use 两个开源执行器并封装成 jev-browser、jev-desktop 两个 Codex skill（自动选择、执行前告知、分层互斥）；从"Jev 反而更慢"的口径错误纠正到"只换判断模型"的单变量实验——同一系统 Browser、DOM 观察器、候选动作、Azure Astra writer，两项网页任务各两次：任务耗时减少 58~66%，公开价估算费用减少 90~96%，成功率两组均 4/4；writer 是 Jev 组最大单项耗时；桌面 Computer Use 因系统截图错误与权限问题尚无有效成绩。结论：Jev skill 可作为 DOM 型、目标明确、有程序化验收的网页任务的条件默认，尚不能作为 browser use / computer use 的无条件优先选择
 ---
 
-# Computer Use 与 Browser Use 系列八：Jev 与 Codex 实践
+# Computer Use 与 Browser Use 系列 08：Jev 与 Codex 实践
 
-> 本篇是实践记录，接在 [系列五](Computer-Use与Browser-Use系列五：最佳实践.md) 的场景路由表和 [系列六](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md) 的 Codex skill 调用链之后，回答一个具体问题：把 Codex 在 UI 操作里"下一步做什么"的判断交给 TypeSafe 的 Jev，省不省时间、省不省钱、准不准，以及能不能因此把 Jev 对应的两个 skill 设为以后 browser use、computer use 的优先选择。Jev 是什么、RLCD 与校准见 [TypeSafe Jev：System One 模型、RLCD 与校准决策](../../../product/TypeSafe-Jev：可校准的决策原语.md)。
+> 本篇是实践记录，接在 [系列五](Computer-Use与Browser-Use系列05：最佳实践.md) 的场景路由表和 [系列六](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md) 的 Codex skill 调用链之后，回答一个具体问题：把 Codex 在 UI 操作里"下一步做什么"的判断交给 TypeSafe 的 Jev，省不省时间、省不省钱、准不准，以及能不能因此把 Jev 对应的两个 skill 设为以后 browser use、computer use 的优先选择。Jev 是什么、RLCD 与校准见 [TypeSafe Jev：System One 模型、RLCD 与校准决策](../../../product/TypeSafe-Jev：可校准的决策原语.md)。
 >
 > 数据来自 2026-09-27 的一组实验（8 次正式受控测试、4 次早期试跑、102 次已记录 API 调用）。所有金额是按公开单价的估算，不是账单。
 
@@ -204,11 +204,11 @@ Jev 组 token 总数是 Astra 组的约 1.9 倍，但 Jev 输入每百万 $0.042
 **相关阅读**
 
 - [TypeSafe Jev：System One 模型、RLCD 与校准决策](../../../product/TypeSafe-Jev：可校准的决策原语.md)：概念篇，两层校准与 confidence 的含义
-- [系列五：最佳实践与日常使用习惯——场景路由表](Computer-Use与Browser-Use系列五：最佳实践.md)
-- [系列六：Codex CLI 与 App 的能力分界——同一套 Skill、两条调用链](Computer-Use与Browser-Use系列六：Codex-CLI与App的分界.md)
+- [系列五：最佳实践与日常使用习惯——场景路由表](Computer-Use与Browser-Use系列05：最佳实践.md)
+- [系列六：Codex CLI 与 App 的能力分界——同一套 Skill、两条调用链](Computer-Use与Browser-Use系列06：Codex-CLI与App的分界.md)
 - [FinOps 系列 01：从 token 价格到任务完成花费](../../FinOps/FinOps系列01：从token价格到任务花费.md)
 - wiki：[Harness 质量门控](../../../wiki/concepts/harness-quality-gate.md)、[Computer Use](../../../wiki/concepts/computer-use.md)
 
 ## 执行路径对比
 
-- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列九：三条执行路径对比.md)。
+- [系列九：三条执行路径对比——实现原理、性能、token 与屏幕占用](Computer-Use与Browser-Use系列09：三条执行路径对比.md)。
