@@ -9,7 +9,7 @@ tags:
 ### Claim: APO ≠ beam search——是「文本梯度 + beam search」的完整方法
 - **ID**：automatic-prompt-optimization-c01
 - **关于**：[[automatic-prompt-optimization]]
-- **来源**：[[Agent-Lightning算法深解：APO]]
+- **来源**：[[Agent-Lightning系列04补充：APO算法深解]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-06-25
 - **置信度**：0.9

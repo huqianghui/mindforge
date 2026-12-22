@@ -13,7 +13,7 @@ tags:
 
 # CodexSaver：基于 MCP 的模型路由
 
-> Token 优化系列第三篇。前两篇分别介绍了 [Caveman](Caveman/Caveman深度解析.md)（通过 Prompt Engineering 压缩 LLM 输出）和 [RTK](rtk/RTK系列01：Rust-Token-Killer简介.md)（通过 CLI 代理压缩工具输出）。本文介绍第三种范式——[CodexSaver](https://github.com/fendouai/CodexSaver)：不压缩 token，而是通过 MCP 将低风险任务路由到廉价模型执行，从根本上降低 token 的单价成本。
+> Token 优化系列第三篇。前两篇分别介绍了 [Caveman](Caveman/Caveman系列01：深度解析.md)（通过 Prompt Engineering 压缩 LLM 输出）和 [RTK](rtk/RTK系列01：Rust-Token-Killer简介.md)（通过 CLI 代理压缩工具输出）。本文介绍第三种范式——[CodexSaver](https://github.com/fendouai/CodexSaver)：不压缩 token，而是通过 MCP 将低风险任务路由到廉价模型执行，从根本上降低 token 的单价成本。
 
 ---
 
@@ -378,6 +378,6 @@ Token 优化不是单一维度的问题。**压缩（减少数量）和路由（
 ## 参考
 
 - [CodexSaver GitHub](https://github.com/fendouai/CodexSaver)
-- [Caveman 深度解析](Caveman/Caveman深度解析.md)
+- [Caveman 系列 01：深度解析](Caveman/Caveman系列01：深度解析.md)
 - [RTK 系列 01：RTK——AI Coding Agent 的 Token 压缩利器](rtk/RTK系列01：Rust-Token-Killer简介.md)
-- [Caveman 与 RTK 对比](Caveman/Caveman与RTK对比.md)
+- [Caveman 系列 02：与 RTK 对比](Caveman/Caveman系列02：与RTK对比.md)

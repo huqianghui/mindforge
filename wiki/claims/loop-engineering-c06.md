@@ -9,7 +9,7 @@ tags:
 ### Claim: cron job 与 dynamic workflow 是两根正交的轴——WHEN vs HOW
 - **ID**：loop-engineering-c06
 - **关于**：[[loop-engineering]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.8

@@ -131,7 +131,7 @@ path_id: "pkc"
 
 **答**：每天的 harvest 循环发现新文章、入待提取队列 → `/extract-knowledge` 建页或把论断注入已有页 → 不建页的裁决写进 HOLD 账本，防止下次被重复提出 → 导出图谱、更新索引。
 
-**出处**：[[Loop-Engineering实践：知识库外循环]]、[[personal-knowledge-compiler-workflow]]
+**出处**：[[Loop-Engineering系列02：知识库外循环实践]]、[[personal-knowledge-compiler-workflow]]
 
 ### Q2 · 解释
 

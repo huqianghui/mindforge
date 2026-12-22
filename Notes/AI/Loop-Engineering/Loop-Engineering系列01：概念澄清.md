@@ -1,5 +1,5 @@
 ---
-title: Loop Engineering 概念澄清
+title: Loop Engineering 系列 01：概念澄清
 created: 2026-06-15
 tags:
   - loop-engineering
@@ -9,7 +9,7 @@ tags:
   - verification
 ---
 
-# Loop Engineering 概念澄清
+# Loop Engineering 系列 01：概念澄清
 
 > 当所有人都在谈"治理、控制、验证的循环"时，Loop Engineering 到底新在哪里？答案藏在两个被混为一谈的高度，和一条被低估的 verifier 谱系里。
 

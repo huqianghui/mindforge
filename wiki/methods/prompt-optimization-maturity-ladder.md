@@ -123,5 +123,5 @@ related_methods:
 
 ## 来源
 
-- [[Prompt优化成熟度阶梯]] — 三层阶梯、迁移阈值、prompt-optimizer 机制、system/user prompt 分工（2026-07-30）
+- [[Prompt优化系列02：成熟度阶梯]] — 三层阶梯、迁移阈值、prompt-optimizer 机制、system/user prompt 分工（2026-07-30）
 - [[FinOps系列02：数据飞轮与RSI]] — 中圈定义、阶梯与人退出程度、L1/L2 对应 RLHF/RLVR 式信号、L2→RSI 阈值开放问题、资产折旧（2026-09-26）

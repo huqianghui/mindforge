@@ -9,7 +9,7 @@ tags:
 ### Claim: Caveman 通过三重防线解决长对话中的风格回退问题
 - **ID**：caveman-token-compression-c04
 - **关于**：[[caveman-token-compression]]
-- **来源**：[[Caveman深度解析]]
+- **来源**：[[Caveman系列01：深度解析]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-04-30
 - **置信度**：0.7

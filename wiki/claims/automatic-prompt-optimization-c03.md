@@ -9,7 +9,7 @@ tags:
 ### Claim: APO 选 beam search 的首要理由是评估成本，不是它最优
 - **ID**：automatic-prompt-optimization-c03
 - **关于**：[[automatic-prompt-optimization]]
-- **来源**：[[Agent-Lightning算法深解：APO]]
+- **来源**：[[Agent-Lightning系列04补充：APO算法深解]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-06-25
 - **置信度**：0.85

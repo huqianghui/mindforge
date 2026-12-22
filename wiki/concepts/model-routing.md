@@ -78,6 +78,6 @@ related:
 - [[Notes/tool/codex/jev-router/README|jev-router README]] — 本机网关的实现取舍：任务级粒度、判断与执行分离、价格为空禁止降档、安装与回滚
 - [[effort-design]] — 模型与 effort 联合路由的设计
 - [[CodexSaver：基于MCP的模型路由]] — 三范式正交、判断/执行分级、MCP 平台无关、成本分析、风险边界、跨平台适配
-- [[Caveman与RTK对比]] — 压缩双工具的对比，路由作为正交第三范式的定位背景
+- [[Caveman系列02：与RTK对比]] — 压缩双工具的对比，路由作为正交第三范式的定位背景
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — provider 层透明路由、任务级绑定、缓存总账算例、与规则匹配六维/轻量 LLM 八维对比、三类事实边界
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — Copilot Fusion：effort 三档与 Single / Cascade / Critique（2026-11-03）

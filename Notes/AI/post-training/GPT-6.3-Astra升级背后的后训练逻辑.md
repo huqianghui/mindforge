@@ -87,7 +87,7 @@ OpenAI 的内部模型看不到细节，CodingDINO 补上了这一块。论文 [
 
 落到我自己的事上：
 
-- **评估集是唯一不会被下一个模型版本抹掉的资产。** [Prompt 优化成熟度阶梯](../agent-lightning/Prompt优化成熟度阶梯.md)里 L2 以上的门槛一直是评估集和 reward 质量，不是优化算法。今天这句话的分量更重了：APO、SkillOpt、SFT、RL 这些手段每一代都在变，但「我这个场景里什么算对」的那份判据，只有我自己能定义，而且每次换模型都用得上。
+- **评估集是唯一不会被下一个模型版本抹掉的资产。** [Prompt 优化系列 02：成熟度阶梯](../agent-lightning/Prompt优化系列02：成熟度阶梯.md)里 L2 以上的门槛一直是评估集和 reward 质量，不是优化算法。今天这句话的分量更重了：APO、SkillOpt、SFT、RL 这些手段每一代都在变，但「我这个场景里什么算对」的那份判据，只有我自己能定义，而且每次换模型都用得上。
 - **先把 reward 做稳再谈训练。** 马自达的反转和我在客户侧看到的 APO 摆动是同一个病：评估噪声和代理指标偏差。[从 Evaluator 到 Reward Function](../evaluation/从Evaluator到Reward-Function.md) 里的分层思路在这里直接适用——验收分逐字节不动，优化 reward 单独设计，两边定期对账。
 - **工具层面。** CodingDINO 是目前「验证器驱动后训练」最完整的公开样本，harness、reward、SFT、RL、评测六个 benchmark 的代码全在一个仓库里。视频还提到几家托管平台（Fireworks AI 支持用 Python 写自定义验证器、Google Cloud 的 Gemini 调优支持自定义 reward、Thinking Machines 的 Tinker 提供远端 GPU 加自定义训练逻辑），这几家当前的具体能力我没有逐个核对。我的选择仍是 verl 本地自控，理由在 [RL 基础设施框架选型](../../../wiki/decisions/rl-infra-framework-selection.md)里写过：自主可控，不引入新的厂商依赖。
 
@@ -101,7 +101,7 @@ OpenAI 的内部模型看不到细节，CodingDINO 补上了这一块。论文 [
 
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md)——模型是引擎、harness 是整辆车，以及第一方绑定为什么可能是结构性最优
 - [Agent Lightning 系列 08：RL 实战](../agent-lightning/Agent-Lightning系列08：RL实战.md)——verl 上的第一个 RL 实跑
-- [Prompt 优化成熟度阶梯](../agent-lightning/Prompt优化成熟度阶梯.md)——评估集是从 L1 到 L2 的门槛
+- [Prompt 优化系列 02：成熟度阶梯](../agent-lightning/Prompt优化系列02：成熟度阶梯.md)——评估集是从 L1 到 L2 的门槛
 - [从 Evaluator 到 Reward Function](../evaluation/从Evaluator到Reward-Function.md)——验收与优化两套指标的分层
 - [SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md)——reward 先天错配的溯源与改良
 - [Blender 系列 01：为什么是 Blender](../../tool/3D-blender/Blender系列01：为什么是Blender.md)——推理端「写脚本、渲染、看图、改」的那条路

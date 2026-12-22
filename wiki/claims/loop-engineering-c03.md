@@ -9,7 +9,7 @@ tags:
 ### Claim: 循环的形状由它的验证信号来源决定，且验证应主动"左移"
 - **ID**：loop-engineering-c03
 - **关于**：[[loop-engineering]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.85

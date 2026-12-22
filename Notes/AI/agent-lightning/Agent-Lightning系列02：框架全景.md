@@ -281,4 +281,4 @@ Rollout（一个 task 的一次执行，可含多次重试 Attempt）
 - 系列 08：VERL 路线实战——在 GPU 环境真正跑通一次 RL 权重微调
 - 系列 09：把框架套到自己的真实 Agent 上（换数据集 + reward + agent 逻辑）
 
-> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)、[Prompt 优化工具选型](Prompt优化工具选型.md)
+> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)、[Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)

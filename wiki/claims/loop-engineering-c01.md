@@ -9,7 +9,7 @@ tags:
 ### Claim: Loop Engineering 一词指着内循环与外循环两个不同高度的对象
 - **ID**：loop-engineering-c01
 - **关于**：[[loop-engineering]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.85

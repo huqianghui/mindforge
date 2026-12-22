@@ -9,7 +9,7 @@ tags:
 ### Claim: Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman
 - **ID**：three-layer-token-optimization-c02
 - **关于**：[[three-layer-token-optimization]]、[[caveman-token-compression]]、[[rtk-token-compression]]
-- **来源**：[[Caveman与RTK对比]]
+- **来源**：[[Caveman系列02：与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
 - **置信度**：0.4

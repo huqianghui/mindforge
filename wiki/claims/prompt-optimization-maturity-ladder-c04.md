@@ -9,7 +9,7 @@ tags:
 ### Claim: prompt-optimizer 是 L1 典型实现——meta-prompt 模板驱动单次改写，模板分语言不分模型
 - **ID**：prompt-optimization-maturity-ladder-c04
 - **关于**：[[prompt-optimization-maturity-ladder]]
-- **来源**：[[Prompt优化成熟度阶梯]]
+- **来源**：[[Prompt优化系列02：成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-11-07
 - **置信度**：0.75

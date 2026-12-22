@@ -298,5 +298,5 @@ python eval.py --config configs/video2frames/default.yaml \
 - 论文精读 → [论文阅读：SkillOpt](../../../paper/2026-07-01-SkillOpt.md)
 - 环境/runbook/踩坑（SearchQA） → [SkillOpt 系列 02：快速上手](SkillOpt系列02：快速上手.md)
 - 框架模块与六阶段执行流 → [SkillOpt 系列 01：源码篇](SkillOpt系列01：源码篇.md)
-- APO 摆动与评估噪声 → [Prompt 优化工具选型](../agent-lightning/Prompt优化工具选型.md)
+- APO 摆动与评估噪声 → [Prompt 优化系列 01：工具选型](../agent-lightning/Prompt优化系列01：工具选型.md)
 - agent-lightning 框架对照 → [Agent Lightning 系列 02：框架全景](../agent-lightning/Agent-Lightning系列02：框架全景.md)

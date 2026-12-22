@@ -9,7 +9,7 @@ tags:
 ### Claim: 文本梯度 = Critic 写、Editor 改，因 prompt 离散不可微而借 LLM 模拟方向信号
 - **ID**：automatic-prompt-optimization-c02
 - **关于**：[[automatic-prompt-optimization]]
-- **来源**：[[Agent-Lightning算法深解：APO]]
+- **来源**：[[Agent-Lightning系列04补充：APO算法深解]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-06-25
 - **置信度**：0.85

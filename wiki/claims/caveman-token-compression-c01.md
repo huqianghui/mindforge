@@ -9,7 +9,7 @@ tags:
 ### Claim: Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens
 - **ID**：caveman-token-compression-c01
 - **关于**：[[caveman-token-compression]]
-- **来源**：[[Caveman深度解析]]
+- **来源**：[[Caveman系列01：深度解析]]
 - **首次出现**：2026-04-28
 - **最近更新**：2026-11-07
 - **置信度**：0.7

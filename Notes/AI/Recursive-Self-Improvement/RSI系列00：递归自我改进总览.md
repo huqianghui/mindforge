@@ -110,7 +110,7 @@ $$
 | 微软 SkillOpt | 自然语言 skill 文档 | 从成功和失败轨迹反思，提出有预算的增删改，通过验证门控决定是否接受；被否决的编辑也作为负面证据 | skill 的训练纪律：有界步长、版本选择、失败更新管理 |
 | Google RRSI | 更广的 agent harness（prompt、控制流、工具、记忆、上下文管理） | 迭代修改组件，同时**约束候选的提出和选择** | 防止优化追逐噪声、拟合 benchmark、无限累积复杂度 |
 
-**APO**：textual gradient 是用自然语言描述 prompt 的问题、再引导语义修改，不是对文本做数值微分。原论文 [Automatic Prompt Optimization with "Gradient Descent" and Beam Search](https://arxiv.org/abs/2305.03495)；机制拆解见 [Agent Lightning 算法深解：APO](../agent-lightning/Agent-Lightning算法深解：APO.md)，实操见 [Agent Lightning 系列 01：用 APO 做 Prompt Tuning](../agent-lightning/Agent-Lightning系列01：用APO做Prompt-Tuning.md)。
+**APO**：textual gradient 是用自然语言描述 prompt 的问题、再引导语义修改，不是对文本做数值微分。原论文 [Automatic Prompt Optimization with "Gradient Descent" and Beam Search](https://arxiv.org/abs/2305.03495)；机制拆解见 [Agent Lightning 系列 04 补充：APO 算法深解](../agent-lightning/Agent-Lightning系列04补充：APO算法深解.md)，实操见 [Agent Lightning 系列 01：用 APO 做 Prompt Tuning](../agent-lightning/Agent-Lightning系列01：用APO做Prompt-Tuning.md)。
 
 **SkillOpt**：把 skill 当作冻结模型之外的可训练状态，把权重空间 SGD 的纪律（有界学习率、拒绝记忆、动量、validation 门控）搬进文本空间。论文 [SkillOpt: A Systematic Controllable Text-Space Optimizer for Agent Skills](https://arxiv.org/abs/2605.23904)，精读见 [论文阅读：SkillOpt](../../../paper/2026-07-01-SkillOpt.md)，系列见 [SkillOpt 系列 01：源码篇](../SkillOpt/SkillOpt系列01：源码篇.md) 起的四篇；两者联用的账怎么算见 [SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md)。
 
@@ -187,7 +187,7 @@ C 借鉴的是 RRSI 的原则；没有按其代码和配置运行，就只能称
 
 **第一，同时设计"执行路径"和"改进路径"。** 执行路径负责交付当前任务；改进路径负责把轨迹转成经过验证的持久更新。日志只有能关联到任务结果、修改版本和成本时，才容易成为学习资源——这是从一开始就要做进 trace 结构里的，事后补很难。
 
-**第二，先检验外部能力层，再决定是否训练权重。** 失败如果来自步骤遗漏、工具理解、上下文组织或验证习惯，skill 和 harness 是优先测试的对象；如果信息充分、流程合理的情况下仍有稳定的领域能力缺口，再比较更强模型、微调和蒸馏。这个顺序是工程建议，不是"外部 skill 必然优于训练"的结论。它和 [Prompt 优化成熟度阶梯](../../../wiki/methods/prompt-optimization-maturity-ladder.md) 的 L0→L2 是同一个方向。
+**第二，先检验外部能力层，再决定是否训练权重。** 失败如果来自步骤遗漏、工具理解、上下文组织或验证习惯，skill 和 harness 是优先测试的对象；如果信息充分、流程合理的情况下仍有稳定的领域能力缺口，再比较更强模型、微调和蒸馏。这个顺序是工程建议，不是"外部 skill 必然优于训练"的结论。它和 [Prompt 优化系列 02：成熟度阶梯](../../../wiki/methods/prompt-optimization-maturity-ladder.md) 的 L0→L2 是同一个方向。
 
 **第三，价值越来越多来自"怎样挑选改进"，而不是"怎样生成改进"。** 候选生成越来越便宜之后，决定系统能否真正积累能力的是：如何判断一个改动值得接受、如何保留负面经验、如何发现瓶颈已经从 prompt 转移到数据或模型、如何衡量单位预算的提升。RRSI 的正则化和 SkillOpt 的门控，本质上都在这一侧下功夫。
 
@@ -210,7 +210,7 @@ C 借鉴的是 RRSI 的原则；没有按其代码和配置运行，就只能称
 - [FinOps 系列 02：数据飞轮与 RSI](../../FinOps/FinOps系列02：数据飞轮与RSI.md) —— 数据飞轮与 RSI 的三层嵌套循环
 - [论文初读：Dream-RSI](../../../paper/2026-09-22-Dream-RSI.md) —— 用探索历史做 replay simulator
 - [SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md) —— 先算账再开跑的三个数
-- [Agent Lightning 算法深解：APO](../agent-lightning/Agent-Lightning算法深解：APO.md) —— textual gradient 与 beam search
+- [Agent Lightning 系列 04 补充：APO 算法深解](../agent-lightning/Agent-Lightning系列04补充：APO算法深解.md) —— textual gradient 与 beam search
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md) —— harness 的定义
 - [Continually Self-Improving AI](../../../wiki/concepts/continual-self-improving-ai.md) —— wiki 概念页
 - [GitHub Copilot 系列 02：Memory、Dreaming 与自我改进](../../../Azure/Github-Copilot/GitHub-Copilot系列02：Memory、Dreaming与自我改进.md) —— 用本篇框架拆一个产品：上下文层的 L1~L3，门控是线上投票

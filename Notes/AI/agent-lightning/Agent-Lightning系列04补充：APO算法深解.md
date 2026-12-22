@@ -1,10 +1,10 @@
 ---
-title: Agent Lightning 算法深解：APO
+title: Agent Lightning 系列 04 补充：APO 算法深解
 created: 2026-06-25
 tags: [agent-lightning, APO, beam-search, textual-gradient, prompt-optimization, search-strategy, ProTeGi, tree-of-thought, self-consistency, algorithm]
 ---
 
-# Agent Lightning 算法深解：APO
+# Agent Lightning 系列 04 补充：APO 算法深解
 
 > APO 不是 beam search——beam search 只是 APO 内部的搜索内核。本篇拆开「宏观优化方法 vs 微观搜索策略」的层级关系，讲透文本梯度的 Critic→Editor 机制，并把 beam search 放进搜索策略谱系里，和 greedy / BFS / DFS / Tree-of-Thought / Self-Consistency 逐个对比。
 
@@ -212,4 +212,4 @@ beam search 的"打分排序取 top-k"是最朴素的选择方式。当评估带
 5. **谱系定位**：greedy（留 1）/ BFS（全留）/ DFS（深挖）/ beam（top-k）/ ToT（带自评估，更贵）/ self-consistency（正交降噪，可叠加）。
 6. **进阶方向**：把 beam 的"等额评估 + max 选择"升级为 bandit（UCB / Successive Rejects）的"自适应预算分配"，是对症系列01「虚高」问题的统计学解药。
 
-> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践 + beam search 内核 + 噪声复盘）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（adapter 接缝 + method-agnostic）、[Prompt 优化工具选型](Prompt优化工具选型.md)
+> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践 + beam search 内核 + 噪声复盘）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（adapter 接缝 + method-agnostic）、[Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)

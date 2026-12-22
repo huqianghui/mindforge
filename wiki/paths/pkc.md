@@ -87,7 +87,7 @@ signals:
 
 ## 第 6 站 · 鲜活：内循环与外循环
 
-- **读**：[[loop-engineering]]、[[Loop-Engineering概念澄清]]、[[Loop-Engineering实践：知识库外循环]]
+- **读**：[[loop-engineering]]、[[Loop-Engineering系列01：概念澄清]]、[[Loop-Engineering系列02：知识库外循环实践]]
 - **前置**：第 4 站
 - **用时**：约 1.5 小时
 - **算会**：

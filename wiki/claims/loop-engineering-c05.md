@@ -9,7 +9,7 @@ tags:
 ### Claim: Ralph Loop 是外循环里"单任务执行"那一格的一种可插拔实现
 - **ID**：loop-engineering-c05
 - **关于**：[[loop-engineering]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.8

@@ -122,9 +122,9 @@
 - [Agent Lightning 系列 07：强化学习与 VERL 入门](Notes/AI/agent-lightning/Agent-Lightning系列07：强化学习与VERL入门.md)
 - [Agent Lightning 系列 08：RL 实战](Notes/AI/agent-lightning/Agent-Lightning系列08：RL实战.md)
 - [Slime 与 VERL 架构对比](Notes/AI/agent-lightning/Slime与VERL架构对比.md)
-- [Prompt 优化工具选型](Notes/AI/agent-lightning/Prompt优化工具选型.md)
-- [Prompt 优化成熟度阶梯](Notes/AI/agent-lightning/Prompt优化成熟度阶梯.md)
-- [Agent Lightning 算法深解：APO](Notes/AI/agent-lightning/Agent-Lightning算法深解：APO.md)
+- [Prompt 优化系列 01：工具选型](Notes/AI/agent-lightning/Prompt优化系列01：工具选型.md)
+- [Prompt 优化系列 02：成熟度阶梯](Notes/AI/agent-lightning/Prompt优化系列02：成熟度阶梯.md)
+- [Agent Lightning 系列 04 补充：APO 算法深解](Notes/AI/agent-lightning/Agent-Lightning系列04补充：APO算法深解.md)
 
 ### Notes/AI/evaluation
 
@@ -152,8 +152,8 @@
 
 ### Notes/AI/Loop-Engineering
 
-- [Loop Engineering 概念澄清](Notes/AI/Loop-Engineering/Loop-Engineering概念澄清.md)
-- [Loop Engineering 实践：知识库外循环](Notes/AI/Loop-Engineering/Loop-Engineering实践：知识库外循环.md)
+- [Loop Engineering 系列 01：概念澄清](Notes/AI/Loop-Engineering/Loop-Engineering系列01：概念澄清.md)
+- [Loop Engineering 系列 02：知识库外循环实践](Notes/AI/Loop-Engineering/Loop-Engineering系列02：知识库外循环实践.md)
 
 ### Notes/AI/Graph-Engineering
 
@@ -231,7 +231,7 @@
 具身智能系列按五条主线组织，两篇导读（总导读含阅读地图；世界模型全景以世界模型为主线串起全系列）：
 
 - [具身智能全景](Notes/Embodied%20AI/具身智能全景.md)
-- [世界模型全景：读懂具身智能的主线](Notes/Embodied%20AI/世界模型全景：读懂具身智能的主线.md)
+- [世界模型系列00：读懂具身智能的主线](Notes/Embodied%20AI/世界模型系列00：读懂具身智能的主线.md)
 
 **空间智能系列（空间层）**
 
@@ -342,8 +342,8 @@
 
 ### Notes/tool/Caveman
 
-- [Caveman 深度解析](Notes/tool/Caveman/Caveman深度解析.md)
-- [Caveman 与 RTK 对比](Notes/tool/Caveman/Caveman与RTK对比.md)
+- [Caveman 系列 01：深度解析](Notes/tool/Caveman/Caveman系列01：深度解析.md)
+- [Caveman 系列 02：与 RTK 对比](Notes/tool/Caveman/Caveman系列02：与RTK对比.md)
 
 ### Notes/pkc
 

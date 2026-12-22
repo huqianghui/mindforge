@@ -161,7 +161,7 @@ LLM Judge 逐维打分：5 / 4 / 4 / 5（1~5 分制）
 第三阶段：rubric 自动生成 + 动态演化（rubric 本身成为被优化的对象）
 ```
 
-演进逻辑与 [automatic-prompt-optimization](../../../wiki/concepts/automatic-prompt-optimization.md) 的"评估信号成熟度决定优化档位"一脉相承：**训练方法在阶梯上走多远，取决于 reward 质量能撑多远；而 rubric 是提升 LLM-judge 型 reward 信噪比的最有效结构化手段**——它把"凭感觉打分"变成"逐维、有锚点、可解释的打分"，正对应 [Prompt 优化成熟度阶梯](../agent-lightning/Prompt优化成熟度阶梯.md) 里 L1→L2 的关键跃迁。
+演进逻辑与 [automatic-prompt-optimization](../../../wiki/concepts/automatic-prompt-optimization.md) 的"评估信号成熟度决定优化档位"一脉相承：**训练方法在阶梯上走多远，取决于 reward 质量能撑多远；而 rubric 是提升 LLM-judge 型 reward 信噪比的最有效结构化手段**——它把"凭感觉打分"变成"逐维、有锚点、可解释的打分"，正对应 [Prompt 优化系列 02：成熟度阶梯](../agent-lightning/Prompt优化系列02：成熟度阶梯.md) 里 L1→L2 的关键跃迁。
 
 ## 六、Reward Hacking：rubric 进训练循环后的新风险
 

@@ -9,7 +9,7 @@ tags:
 ### Claim: RTK 四大过滤策略实现确定性压缩
 - **ID**：rtk-token-compression-c05
 - **关于**：[[rtk-token-compression]]
-- **来源**：[[Caveman与RTK对比]]
+- **来源**：[[Caveman系列02：与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
 - **置信度**：0.7

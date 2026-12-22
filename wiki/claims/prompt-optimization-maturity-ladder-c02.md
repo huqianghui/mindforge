@@ -9,7 +9,7 @@ tags:
 ### Claim: L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒
 - **ID**：prompt-optimization-maturity-ladder-c02
 - **关于**：[[prompt-optimization-maturity-ladder]]
-- **来源**：[[Prompt优化成熟度阶梯]]
+- **来源**：[[Prompt优化系列02：成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04
 - **置信度**：0.75

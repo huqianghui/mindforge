@@ -211,7 +211,7 @@ VS Code 博客最有价值的贡献是把 harness 从隐性工程变成了显性
 
 - [Claude Code 系列 07：Harness 分层架构](../AI/Claude-Code/Claude-Code系列07：Harness分层架构.md)——Claude Code 侧的 harness 分层拆解
 - [Claude Code 系列 01：核心概念与设计哲学](../AI/Claude-Code/Claude-Code系列01：核心概念与设计哲学.md)——第一方 harness 的设计哲学
-- [Loop Engineering 概念澄清](../AI/Loop-Engineering/Loop-Engineering概念澄清.md)——agent loop 在更大循环体系中的位置
+- [Loop Engineering 系列 01：概念澄清](../AI/Loop-Engineering/Loop-Engineering系列01：概念澄清.md)——agent loop 在更大循环体系中的位置
 - [InkOS：AI 小说创作中的 Harness](../AI/agent/InkOS：AI小说创作中的Harness.md)——harness 范式在非 coding 领域的迁移
 - [Computer Use 与 Browser Use 系列 01：概念与产品形态](../AI/computer-use/Computer-Use与Browser-Use系列01：概念与产品形态.md)——浏览器/桌面控制作为 harness 一部分的实证：OpenAI 焊进桌面应用 vs Anthropic 靠 MCP 生态自组（系列共四篇）
 - [论文解读：Meta-Harness](../../paper/2026-04-16-Meta-Harness.md)——第五节 Meta-Harness 论证线的论文精读（Proposer、消融实验、三种落地路径）

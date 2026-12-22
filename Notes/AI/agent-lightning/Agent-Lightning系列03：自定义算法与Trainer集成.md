@@ -43,7 +43,7 @@ prompt_candidates = [
 
 三个**写死的** prompt，挨个跑一遍、各打一次分，最后 `max` 选最高分。**这里没有文本梯度、没有 Critic/Editor、没有 beam search、没有任何迭代生成**——它连"优化"都算不上，本质是个**穷举三选一**。
 
-> 所以你的直觉完全正确：这个例子**没有修改 APO，也没有修改 beam search**。真正的 APO 内核（`algorithm/apo/apo.py` 里的文本梯度 + `_evaluate_and_select_beam` 的 top-k 剪枝，见 [Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md)）在这个文件里**根本没被引用**。作者是**故意**把 APO 这个复杂优化器整个替换成一个三行的占位 stub。
+> 所以你的直觉完全正确：这个例子**没有修改 APO，也没有修改 beam search**。真正的 APO 内核（`algorithm/apo/apo.py` 里的文本梯度 + `_evaluate_and_select_beam` 的 top-k 剪枝，见 [Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md)）在这个文件里**根本没被引用**。作者是**故意**把 APO 这个复杂优化器整个替换成一个三行的占位 stub。
 
 ### 1.2 为什么要用假算法
 
@@ -229,7 +229,7 @@ for round in range(beam_rounds):
 
 对比看得很清楚：**变的只是"怎么产生候选、怎么选候选"（算法的脑子），不变的是"怎么让候选跑起来拿到分"（框架的手脚）**。这正是 [Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md) 反复强调的控制反转——你只负责领域逻辑，执行/追踪/存储交给框架。
 
-> 也正因如此，例子叫 `apo_custom_algorithm` 是一种"反话"：它**不是** APO，而是"如果你想写自己的算法（包括但不限于 APO），接口长这样"的脚手架。理解了这一点，再回头看真 APO（[Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md)），就知道它无非是把这个 for 循环换成了"文本梯度 + beam search"。
+> 也正因如此，例子叫 `apo_custom_algorithm` 是一种"反话"：它**不是** APO，而是"如果你想写自己的算法（包括但不限于 APO），接口长这样"的脚手架。理解了这一点，再回头看真 APO（[Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md)），就知道它无非是把这个 for 循环换成了"文本梯度 + beam search"。
 
 ---
 
@@ -242,4 +242,4 @@ for round in range(beam_rounds):
 5. **三进程 vs Trainer 一键**：手动三进程要 `agl store`（靠 4747 通信）；Trainer **自带内存 store**（`trainer/trainer.py`），一条命令搞定，**不用单独起 store**。两者别混用。
 6. **从玩具到真 APO**：只换 for 循环里的"产生+选择候选"逻辑，框架那 5 个动作不动——这就是 method-agnostic 的落地证明。
 
-> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践接线 + beam search 内核）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（数据流脊柱 + 控制反转）、[Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md)（APO 算法本体）、[Prompt 优化工具选型](Prompt优化工具选型.md)
+> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践接线 + beam search 内核）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（数据流脊柱 + 控制反转）、[Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md)（APO 算法本体）、[Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)

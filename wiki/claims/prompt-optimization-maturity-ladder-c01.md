@@ -9,7 +9,7 @@ tags:
 ### Claim: 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"
 - **ID**：prompt-optimization-maturity-ladder-c01
 - **关于**：[[prompt-optimization-maturity-ladder]]
-- **来源**：[[Prompt优化成熟度阶梯]]
+- **来源**：[[Prompt优化系列02：成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04
 - **置信度**：0.75

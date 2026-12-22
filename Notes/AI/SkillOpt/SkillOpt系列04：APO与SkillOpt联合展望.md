@@ -358,5 +358,5 @@ soft_opt = 0.45 × judge_detail      # english_detail：事件覆盖 / 无幻觉
 - SkillOpt 六阶段执行流与门控实现 → [SkillOpt 系列 01：源码篇](SkillOpt系列01：源码篇.md)
 - 跑通 runbook 与冒烟纪律 → [SkillOpt 系列 02：快速上手](SkillOpt系列02：快速上手.md)
 - APO 的 beam search 本质 → [Agent Lightning 系列 04：APO 源码剖析](../agent-lightning/Agent-Lightning系列04：APO源码剖析.md)
-- APO 摆动与评估噪声的选型分析 → [Prompt 优化工具选型](../agent-lightning/Prompt优化工具选型.md)
+- APO 摆动与评估噪声的选型分析 → [Prompt 优化系列 01：工具选型](../agent-lightning/Prompt优化系列01：工具选型.md)
 - 论文精读（SkillOpt 机制原理） → [论文阅读：SkillOpt](../../../paper/2026-07-01-SkillOpt.md)

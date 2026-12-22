@@ -9,7 +9,7 @@ tags:
 ### Claim: Loop Engineering 的核心是 operator→designer 的角色跃迁
 - **ID**：loop-engineering-c07
 - **关于**：[[loop-engineering]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.8

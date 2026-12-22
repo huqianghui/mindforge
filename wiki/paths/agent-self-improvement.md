@@ -40,7 +40,7 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 
 ## 第 2 站 · prompt 层：APO 与成熟度阶梯
 
-- **读**：[[automatic-prompt-optimization]]、[[prompt-optimization-maturity-ladder]]、[[prompt-optimization-tool-selection]]、[[Agent-Lightning算法深解：APO]]
+- **读**：[[automatic-prompt-optimization]]、[[prompt-optimization-maturity-ladder]]、[[prompt-optimization-tool-selection]]、[[Agent-Lightning系列04补充：APO算法深解]]
 - **前置**：第 1 站
 - **用时**：约 2 小时
 - **⚠️ stale**：[[automatic-prompt-optimization]] 1/12、[[prompt-optimization-tool-selection]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）

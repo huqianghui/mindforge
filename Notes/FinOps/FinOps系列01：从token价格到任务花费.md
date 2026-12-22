@@ -179,6 +179,6 @@ FinOps 的度量指标随阶段演进：
 **相关阅读**
 
 - [Agentic Engineering：质量与成本一体化](../AI/Agentic-Engineering：质量与成本一体化.md)：token 层 FinOps 的 Inform → Optimize → Operate 循环与五类优化手段
-- [Prompt 优化成熟度阶梯——从 vibe check、LLM-judge 到数据闭环](../AI/agent-lightning/Prompt优化成熟度阶梯.md)：评估信号成熟度决定优化层级
+- [Prompt 优化系列 02：成熟度阶梯——从 vibe check、LLM-judge 到数据闭环](../AI/agent-lightning/Prompt优化系列02：成熟度阶梯.md)：评估信号成熟度决定优化层级
 - [从 Evaluator 到 Reward Function](../AI/evaluation/从Evaluator到Reward-Function.md)：评估信号如何变成训练信号
 - wiki：[生成-评估分离](../../wiki/concepts/generation-evaluation-separation.md)、[Reward 设计三份输入与两本账分家](../../wiki/methods/reward-design-three-inputs.md)、[LLM-as-a-Judge](../../wiki/concepts/llm-as-a-judge.md)

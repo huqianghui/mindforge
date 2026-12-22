@@ -10,7 +10,7 @@ tags:
 - **ID**：prompt-optimization-tool-selection-c04
 - **关于**：[[prompt-optimization-tool-selection]]、[[prompt-optimization-maturity-ladder]]
 - **关于关系**：[[prompt-optimization-tool-selection]] `uses` [[prompt-optimization-maturity-ladder]]
-- **来源**：[[Prompt优化成熟度阶梯]]
+- **来源**：[[Prompt优化系列02：成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04
 - **置信度**：0.75

@@ -14,7 +14,7 @@ tags:
 
 # Rust 学习系列 01：从 JVM 视角理解所有权
 
-最近看的几个 AI 基础设施项目都在往 Rust 走。LiteLLM 正在把网关的热路径逐步迁到一个 Rust 核心上：Rust 只负责请求和响应的格式转换、流式分块、token 计数这类纯数据处理，Python 继续管网络 I/O、鉴权和日志；官方的基准里，每个请求的网关开销从 Python 路径的约 7.5ms 降到约 0.05ms（[Migrating LiteLLM to Rust](https://docs.litellm.ai/blog/litellm-rust-launch)）。我之前研究过的 RTK 也是一个 Rust 写的单二进制，零运行时依赖，每条命令的处理开销不到 10ms（见 [Caveman 与 RTK 对比](../tool/Caveman/Caveman与RTK对比.md)）。
+最近看的几个 AI 基础设施项目都在往 Rust 走。LiteLLM 正在把网关的热路径逐步迁到一个 Rust 核心上：Rust 只负责请求和响应的格式转换、流式分块、token 计数这类纯数据处理，Python 继续管网络 I/O、鉴权和日志；官方的基准里，每个请求的网关开销从 Python 路径的约 7.5ms 降到约 0.05ms（[Migrating LiteLLM to Rust](https://docs.litellm.ai/blog/litellm-rust-launch)）。我之前研究过的 RTK 也是一个 Rust 写的单二进制，零运行时依赖，每条命令的处理开销不到 10ms（见 [Caveman 系列 02：与 RTK 对比](../tool/Caveman/Caveman系列02：与RTK对比.md)）。
 
 我写了十几年 Java，对 JVM 很熟，但 Rust 里的 Ownership、Borrowing、Lifetime 一开始读得很吃力。后来发现卡住我的不是语法，而是 Java 让我从来不用回答的一个问题：**没有 GC 的情况下，谁来保证程序不会去访问一块已经释放的内存？** 所以这一篇不从语法讲起，而是从 JVM 和 Rust 的内存管理模型差异讲起。环境搭建和 Cargo 的用法放在 [Rust 开发环境与 Cargo 构建指南](../tool/rtk/Rust开发环境与Cargo构建指南.md)。
 

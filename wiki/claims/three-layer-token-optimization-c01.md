@@ -9,7 +9,7 @@ tags:
 ### Claim: 三层优化覆盖 token 消耗全链路——官方宣称联合节省约 78%，独立实测显著更低
 - **ID**：three-layer-token-optimization-c01
 - **关于**：[[three-layer-token-optimization]]
-- **来源**：[[Caveman与RTK对比]]
+- **来源**：[[Caveman系列02：与RTK对比]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
 - **置信度**：0.4

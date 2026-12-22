@@ -10,7 +10,7 @@ tags:
 - **ID**：loop-engineering-c04
 - **关于**：[[loop-engineering]]、[[agent-harness]]
 - **关于关系**：[[loop-engineering]] `extends` [[agent-harness]]
-- **来源**：[[Loop-Engineering概念澄清]]
+- **来源**：[[Loop-Engineering系列01：概念澄清]]
 - **首次出现**：2026-06-15
 - **最近更新**：2026-06-15
 - **置信度**：0.8

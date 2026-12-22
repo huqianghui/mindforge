@@ -415,7 +415,7 @@ path_id: "harness-agent-architecture"
 
 **答**：确认不改变知识的含义，错了代价小；修订、降级、退役改的是知识本身，而且被很多人共用，写错会误导人。验证信号不够硬的地方，要留人在环里。
 
-**出处**：[[loop-engineering]]、[[Loop-Engineering实践：知识库外循环]]
+**出处**：[[loop-engineering]]、[[Loop-Engineering系列02：知识库外循环实践]]
 
 ### Q4 · 解释
 

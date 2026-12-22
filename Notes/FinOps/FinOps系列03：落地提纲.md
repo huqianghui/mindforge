@@ -63,7 +63,7 @@ description: 系列 01/02 的落地提纲，活文档。盘点 GitHub Copilot、
 
 - **监控** 位于"使用洞见 / 遥测"节点。除了平台自带的用量面板，需要把第三节的字段接入，使监控对象从调用变成任务。监控的输出是分桶后的任务完成花费及其三项分解。
 - **评估** 位于"评估"节点。左栏任务以 LLM-as-a-Judge 加抽样人工校准为主（RLHF 式主观分）；右栏任务优先接客观信号（测试结果、对账结果、审核结论，RLVR 式验证器），并为每个右栏桶明确回答"写得出验证器吗、信号延迟多久"，答不出的桶暂不进入优化阶梯 L2。评估器与被评估的生成方分离，评估集独立于优化用的数据。两本账分家：验收分不动，优化 reward 单设。
-- **优化** 位于"优化"节点。左栏桶用 token 层手段（上下文裁剪、模型路由、输出压缩，见 [Agentic Engineering](../AI/Agentic-Engineering：质量与成本一体化.md)）；右栏桶按 [成熟度阶梯](../AI/agent-lightning/Prompt优化成熟度阶梯.md) 逐级上行：先规范 prompt，评估集到 30~50 条后引入 APO 或 [SkillOpt](../../wiki/concepts/skillopt.md)，有稳定客观 reward 后再考虑 SFT 与 RL。
+- **优化** 位于"优化"节点。左栏桶用 token 层手段（上下文裁剪、模型路由、输出压缩，见 [Agentic Engineering](../AI/Agentic-Engineering：质量与成本一体化.md)）；右栏桶按 [成熟度阶梯](../AI/agent-lightning/Prompt优化系列02：成熟度阶梯.md) 逐级上行：先规范 prompt，评估集到 30~50 条后引入 APO 或 [SkillOpt](../../wiki/concepts/skillopt.md)，有稳定客观 reward 后再考虑 SFT 与 RL。
 
 Azure 博客 [Ship agents faster with expanded model choice, voice agents, and continuous optimization](https://azure.microsoft.com/en-us/blog/ship-agents-faster-with-expanded-model-choice-voice-agents-and-continuous-optimization/) 把这一圈称为 continuous optimization。**待核实**：该博客所述的平台能力具体覆盖上述哪些节点，评估与优化是否共用同一份数据（若共用，需要在使用时手动分家）。
 

@@ -1,5 +1,5 @@
 ---
-title: Prompt 优化工具选型
+title: Prompt 优化系列 01：工具选型
 created: 2026-06-24
 tags:
   - AI
@@ -10,7 +10,7 @@ tags:
   - agent-lightning
 ---
 
-# Prompt 优化工具选型
+# Prompt 优化系列 01：工具选型
 
 > 配套实践复盘见 [Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)。本篇专注**选型决策**：当目标是"为 agent 找最优 prompt"时，该用哪个工具，以及为什么。
 

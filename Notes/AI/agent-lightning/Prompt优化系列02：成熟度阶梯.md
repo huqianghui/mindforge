@@ -1,5 +1,5 @@
 ---
-title: Prompt 优化成熟度阶梯
+title: Prompt 优化系列 02：成熟度阶梯
 created: 2026-07-30
 tags:
   - AI
@@ -11,11 +11,11 @@ tags:
   - SkillOpt
 ---
 
-# Prompt 优化成熟度阶梯
+# Prompt 优化系列 02：成熟度阶梯
 
 > 本篇是 APO / SkillOpt 系列的**前置篇**，回答一个更早的问题：**当你还没有数据集、没有可验证 reward 时，prompt 该怎么优化？以及积累到多少数据后，才值得迁移到 APO / SkillOpt 这类自动闭环工具？**
 >
-> 配套阅读：[Prompt 优化工具选型](Prompt优化工具选型.md)（有数据后的工具选型）、[SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md)（两段式管道）。
+> 配套阅读：[Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)（有数据后的工具选型）、[SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md)（两段式管道）。
 
 ## 一、先给结论：三层成熟度阶梯
 
@@ -131,7 +131,7 @@ prompt-optimizer 并非没有评估——它内置 `evaluation` 模板族（单�
 ## 相关链接
 
 - [prompt-optimizer GitHub](https://github.com/linshenkx/prompt-optimizer) ｜ [在线优化站](https://prompt.always200.com/#/basic/system) ｜ [Prompt Garden](https://garden.always200.com/#all)
-- [Prompt 优化工具选型](Prompt优化工具选型.md)
+- [Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)
 - [Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)
 - [Agent Lightning 系列 04：APO 源码剖析](Agent-Lightning系列04：APO源码剖析.md)
 - [SkillOpt 系列 04：APO 与 SkillOpt 联合展望](../SkillOpt/SkillOpt系列04：APO与SkillOpt联合展望.md)

@@ -1,5 +1,5 @@
 ---
-title: Caveman 与 RTK 对比
+title: Caveman 系列 02：与 RTK 对比
 created: 2026-04-30
 tags:
   - caveman
@@ -11,7 +11,7 @@ tags:
   - rust
 ---
 
-# Caveman 与 RTK 对比
+# Caveman 系列 02：与 RTK 对比
 
 > AI Coding Agent 的 token 膨胀来自三个方向：LLM 自身输出的冗长回复、shell 命令返回的大量噪音、以及每次会话加载的记忆文件。Caveman 和 RTK 分别从不同维度切入这个问题——前者是 Prompt Engineering，后者是数据管道过滤。本文系统对比两者的机制、风险与适用边界，并探讨如何让它们协同工作实现三层 token 全面优化。
 
@@ -37,7 +37,7 @@ Caveman 和 RTK 正是针对这三个方向中的不同环节提出的解决方�
 
 ## 二、Caveman 核心机制回顾
 
-> 详细分析见 [Caveman 深度解析](Caveman深度解析.md)
+> 详细分析见 [Caveman 系列 01：深度解析](Caveman系列01：深度解析.md)
 
 [Caveman](https://github.com/JuliusBrussee/caveman) 是一个面向 40+ AI 编程代理的对话压缩技能插件，其 token 节省分为两层：
 

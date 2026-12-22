@@ -90,7 +90,7 @@ sorted_prompts = sorted(candidates, key=lambda x: x.score, reverse=True)  # :741
 selected_prompts = sorted_prompts[:self.beam_width]   # :742  ★ 取 top-k = beam search 剪枝
 ```
 
-**`sorted(...)[:beam_width]`这一行，就是 beam search 区别于穷举（BFS）的全部秘密**：无论生成多少候选，只留分数最高的 `beam_width` 个，把指数爆炸压成线性（详见 [Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md) §4）。
+**`sorted(...)[:beam_width]`这一行，就是 beam search 区别于穷举（BFS）的全部秘密**：无论生成多少候选，只留分数最高的 `beam_width` 个，把指数爆炸压成线性（详见 [Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md) §4）。
 
 所以这个判断是准确的：**APO 算法 = 多次 `chat.completions.create()`（try 的 rollout、critic、edit）+ 一个 `sorted()`。** 仅此而已。
 
@@ -130,7 +130,7 @@ selected_prompts = sorted_prompts[:self.beam_width]   # :742  ★ 取 top-k = be
 | 谁决定流程 | orchestrator / graph / agent 自主 | 写死的 `for` 循环 |
 | 运行形态 | 多进程 / 多对话上下文 | 单进程、单线程顺序 await |
 
-> **结论**：APO 是"用 prompt 扮演角色"，不是"用对象封装 agent"。它比真多 agent 框架**轻得多**——没有编排开销、没有 agent 间通信、流程完全确定。这是优点（简单、可控、便宜），也是局限（不能让角色自主回溯、不能动态增减角色，对比 [Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md) §4.2 里 ToT 那种"带自评估的搜索"——APO 故意不做，因为评估太贵）。
+> **结论**：APO 是"用 prompt 扮演角色"，不是"用对象封装 agent"。它比真多 agent 框架**轻得多**——没有编排开销、没有 agent 间通信、流程完全确定。这是优点（简单、可控、便宜），也是局限（不能让角色自主回溯、不能动态增减角色，对比 [Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md) §4.2 里 ToT 那种"带自评估的搜索"——APO 故意不做，因为评估太贵）。
 
 ---
 
@@ -143,7 +143,7 @@ selected_prompts = sorted_prompts[:self.beam_width]   # :742  ★ 取 top-k = be
 | 看似一行的代码 | 真正难的部分 | 证据 |
 |---------------|------------|------|
 | `compute_textual_gradient` 一次 LLM 调用 | **批评模板（POML）怎么写**——让 Critic 产出"有用且不带毒"的批评 | `text_gradient_*.poml`；系列01 §4.5：批评里写了正则 `{4}`/JSON，Editor 照抄进模板直接渲染崩 |
-| `sorted()[:beam_width]` 排个序 | **排的是带噪声的分**——同 prompt 摆动 0.2，"sort + 取 max"在统计上系统性上偏（max-over-noise bias） | 系列01 §4.4；解药是 [Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md) §4.3 的 bandit / UCB |
+| `sorted()[:beam_width]` 排个序 | **排的是带噪声的分**——同 prompt 摆动 0.2，"sort + 取 max"在统计上系统性上偏（max-over-noise bias） | 系列01 §4.4；解药是 [Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md) §4.3 的 bandit / UCB |
 | `evaluate_prompt_on_batch` 调一下 | **reward / grader 怎么设计**——reward 是垃圾，优化越狠越垃圾 | grader 函数；系列01 §4.4"越优化越啰嗦反而掉分" |
 | `enqueue_rollout` 推个任务 | **让这堆 LLM 调用真能并发、跨机、容错地大规模跑** | store + async 编排 + `TraceToMessages` adapter+ timeout |
 
@@ -183,7 +183,7 @@ agent-lightning 干的就一件事：**自动优化一个已有 agent，而不�
 
 ### 5.4 选型决策一句话
 
-> **如果你的瓶颈是"算法不够聪明"——agent-lightning 帮不了你（它的算法也就是 LLM 调用 + sorted）。如果你的瓶颈是"有 reward 和数据，但缺一套能自动迭代、可换方法、能扩展跑的优化管道"——这正是它的主场。** 横向参考 [Prompt 优化工具选型](Prompt优化工具选型.md)：纯调 prompt 且不需要 RL/SFT，DSPy/TextGrad 可能更轻；要在 prompt↔权重之间自由切换、要 agent 级 rollout 编排，才轮到 agent-lightning。
+> **如果你的瓶颈是"算法不够聪明"——agent-lightning 帮不了你（它的算法也就是 LLM 调用 + sorted）。如果你的瓶颈是"有 reward 和数据，但缺一套能自动迭代、可换方法、能扩展跑的优化管道"——这正是它的主场。** 横向参考 [Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)：纯调 prompt 且不需要 RL/SFT，DSPy/TextGrad 可能更轻；要在 prompt↔权重之间自由切换、要 agent 级 rollout 编排，才轮到 agent-lightning。
 
 ---
 
@@ -196,4 +196,4 @@ agent-lightning 干的就一件事：**自动优化一个已有 agent，而不�
 5. **难度迁移**：算法平凡，真难点在 POML 批评模板、reward 设计、评估噪声治理——三件框架帮不上的事（呼应 Bitter Lesson）。
 6. **核心使用场景**：有 agent + reward + 数据、想自动迭代 / 想换优化方法 / 要大规模跑 rollout → 该用；一次性任务 / 没好 reward / 数据太小 / 要线上 serving → 别用。**选它是为了管道和方法可换，不是为了算法聪明。**
 
-> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践 + 噪声复盘）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（框架脊柱）、[Agent Lightning 系列 03：自定义算法与 Trainer 集成](Agent-Lightning系列03：自定义算法与Trainer集成.md)（接入契约）、[Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md)（算法理论）、[Prompt 优化工具选型](Prompt优化工具选型.md)、[The Bitter Lesson — 算力终将胜出，对 AI Agent 工程的启示](../../../paper/2026-03-21-The-Bitter-Lesson.md)
+> 相关：[Agent Lightning 系列 01：用 APO 做 Prompt Tuning](Agent-Lightning系列01：用APO做Prompt-Tuning.md)（实践 + 噪声复盘）、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)（框架脊柱）、[Agent Lightning 系列 03：自定义算法与 Trainer 集成](Agent-Lightning系列03：自定义算法与Trainer集成.md)（接入契约）、[Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md)（算法理论）、[Prompt 优化系列 01：工具选型](Prompt优化系列01：工具选型.md)、[The Bitter Lesson — 算力终将胜出，对 AI Agent 工程的启示](../../../paper/2026-03-21-The-Bitter-Lesson.md)

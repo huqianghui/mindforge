@@ -1,5 +1,5 @@
 ---
-title: Loop Engineering 实践：知识库外循环
+title: Loop Engineering 系列 02：知识库外循环实践
 created: 2026-06-16
 tags:
   - loop-engineering
@@ -9,9 +9,9 @@ tags:
   - automation
 ---
 
-# Loop Engineering 实践：知识库外循环
+# Loop Engineering 系列 02：知识库外循环实践
 
-> 上一篇 [把概念辨清了](Loop-Engineering概念澄清.md)：外循环的最小内核是「自动发现 + workflow + 重复(cadence) + 跨轮记忆(state)」。这一篇是把它真的装到自己的知识库上——记录设计取舍、踩到的边界、首跑结果，以及一个比代码更重要的判断：**哪些事该让循环自动做，哪些事永远不能。**
+> 上一篇 [把概念辨清了](Loop-Engineering系列01：概念澄清.md)：外循环的最小内核是「自动发现 + workflow + 重复(cadence) + 跨轮记忆(state)」。这一篇是把它真的装到自己的知识库上——记录设计取舍、踩到的边界、首跑结果，以及一个比代码更重要的判断：**哪些事该让循环自动做，哪些事永远不能。**
 
 ## 一、起点：一个已经在转、但靠手推的循环
 
@@ -182,6 +182,6 @@ rm    .claude/loops/.loop-disabled   # 恢复
 
 ## 参考
 
-- [Loop Engineering 概念澄清](Loop-Engineering概念澄清.md) —— 本文的概念基础（内/外循环之分、最小内核、verifier 谱系）
+- [Loop Engineering 系列 01：概念澄清](Loop-Engineering系列01：概念澄清.md) —— 本文的概念基础（内/外循环之分、最小内核、verifier 谱系）
 - [AutoResearch 概念澄清](../agent/AutoResearch概念澄清.md) —— 另一种外循环形态（自我改进 + 严格约束）
 - [Loop Engineering](https://cobusgreyling.github.io/loop-engineering/)（Cobus Greyling）—— 7 个可抄的外循环 playbook 与 loop-audit / loop-cost 工具

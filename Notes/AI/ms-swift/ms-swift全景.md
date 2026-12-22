@@ -197,7 +197,7 @@ swift rlhf --rlhf_type grpo \
 - 轻量微调 + 顺带跑个 GRPO → ms-swift / LLaMA-Factory
 - 认真做 agentic RL、大规模 RLVR → verl（详见 [Slime 与 VERL 架构对比](../agent-lightning/Slime与VERL架构对比.md)）
 
-**与 prompt 优化也不是一个赛道**：如果目标是优化 prompt 而非权重（APO/DSPy/TextGrad 路线），数据准备方向正好相反——prompt 模板要**从样本中剥离**出来作为优化对象，jsonl 每行只留变量输入 + ground truth，由 agent 代码运行时组装。而 ms-swift 的格式要求模板**渲染进** user content。详见 [Prompt 优化工具选型](../agent-lightning/Prompt优化工具选型.md)。
+**与 prompt 优化也不是一个赛道**：如果目标是优化 prompt 而非权重（APO/DSPy/TextGrad 路线），数据准备方向正好相反——prompt 模板要**从样本中剥离**出来作为优化对象，jsonl 每行只留变量输入 + ground truth，由 agent 代码运行时组装。而 ms-swift 的格式要求模板**渲染进** user content。详见 [Prompt 优化系列 01：工具选型](../agent-lightning/Prompt优化系列01：工具选型.md)。
 
 ## 6. 小结
 

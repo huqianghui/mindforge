@@ -9,7 +9,7 @@ tags:
 ### Claim: Caveman 六档压缩级别覆盖从温和到极致的场景
 - **ID**：caveman-token-compression-c02
 - **关于**：[[caveman-token-compression]]
-- **来源**：[[Caveman深度解析]]
+- **来源**：[[Caveman系列01：深度解析]]
 - **首次出现**：2026-04-30
 - **最近更新**：2026-11-07
 - **置信度**：0.8

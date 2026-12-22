@@ -669,4 +669,4 @@ algo = APO[RoomSelectionTask](
 - 系列 04：VERL 路线——真正微调权重的 RL 训练（GPU 环境）
 - 系列 05：把框架套到自己的真实 Agent 上（换数据集 + reward 函数 + agent 逻辑）
 
-> 相关：[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)、[Agent Lightning 算法深解：APO](Agent-Lightning算法深解：APO.md)、[Agentic Engineering：质量与成本一体化](../Agentic-Engineering：质量与成本一体化.md)、[从 Skill Pattern 到 Agent Runtime](../agent/从Skill-Pattern到Agent-Runtime.md)
+> 相关：[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)、[Agent Lightning 系列 04 补充：APO 算法深解](Agent-Lightning系列04补充：APO算法深解.md)、[Agentic Engineering：质量与成本一体化](../Agentic-Engineering：质量与成本一体化.md)、[从 Skill Pattern 到 Agent Runtime](../agent/从Skill-Pattern到Agent-Runtime.md)

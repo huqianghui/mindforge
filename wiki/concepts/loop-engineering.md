@@ -73,8 +73,8 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 
 ## 来源日记
 
-- [[Loop-Engineering概念澄清]] — 内/外循环双高度、最小内核方程、verifier 谱系、与 Harness/Ralph 的边界、cron vs dynamic workflow
-- [[Loop-Engineering实践：知识库外循环]] — 把外循环装到 PKC 上：管道自动化判断留人、三件套、5loop×3phase、瓶颈是基础设施
+- [[Loop-Engineering系列01：概念澄清]] — 内/外循环双高度、最小内核方程、verifier 谱系、与 Harness/Ralph 的边界、cron vs dynamic workflow
+- [[Loop-Engineering系列02：知识库外循环实践]] — 把外循环装到 PKC 上：管道自动化判断留人、三件套、5loop×3phase、瓶颈是基础设施
 - [[Graph-Engineering的三重含义]] — 单循环四死法与拓扑解法、锚点论（ungrounded vs grounded）、决策矩阵与成本红线
 - [[2026-06-15-周一]] — 了解和学习 Loop Engineering（概念澄清）
 - [[2026-06-16-周二]] — Loop Engineering 实践：把知识库改造成外循环系统

@@ -103,12 +103,12 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 ## 来源日记
 
-- [[Prompt优化工具选型]] — reward/噪声/数据量是真瓶颈、工具对比
-- [[Agent-Lightning算法深解：APO]] — APO≠beam search、文本梯度 Critic→Editor、搜索策略谱系对比
+- [[Prompt优化系列01：工具选型]] — reward/噪声/数据量是真瓶颈、工具对比
+- [[Agent-Lightning系列04补充：APO算法深解]] — APO≠beam search、文本梯度 Critic→Editor、搜索策略谱系对比
 - [[Agent-Lightning系列01：用APO做Prompt-Tuning]] — beam search 内核、三参数三阶段、实践踩坑与噪声复盘
 - [[POML深度解析]] — APO 元提示词全用 POML 写成（critic/editor 变体文件）、PromptTemplate 三引擎、表示层/优化层正交
 - [[SkillOpt系列04：APO与SkillOpt联合展望]] — 探索/精修结构性互补、两段式管道衔接、五份互斥切分、三个数判断式
 - [[SkillOpt系列03：提示词调优实战]] — 100 任务配对对决 APO 边缘胜出、三层机制对比（自由改写+相对重排是摆动直接来源）
 - [[从Evaluator到Reward-Function]] — 评估信号消费强度 APO→SFT→RL 阶梯、前置评估投资逐级不可省略
-- [[Prompt优化成熟度阶梯]] — L2 迁移两前提、数据量阈值、降噪优先于扩量
+- [[Prompt优化系列02：成熟度阶梯]] — L2 迁移两前提、数据量阈值、降噪优先于扩量
 - [[与AI相处之道系列02：内容工程师]] — 语感类主观评估降噪三件套（pairwise/BARS/受控改写实验）

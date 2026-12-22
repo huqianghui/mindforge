@@ -9,7 +9,7 @@ tags:
 ### Claim: 先解决 reward + 噪声 + 数据量，框架只是引擎不是方向盘
 - **ID**：prompt-optimization-tool-selection-c02
 - **关于**：[[prompt-optimization-tool-selection]]
-- **来源**：[[Prompt优化工具选型]]
+- **来源**：[[Prompt优化系列01：工具选型]]
 - **首次出现**：2026-06-24
 - **最近更新**：2026-06-24
 - **置信度**：0.85

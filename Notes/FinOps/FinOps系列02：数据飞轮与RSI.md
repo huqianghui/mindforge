@@ -49,7 +49,7 @@ description: 数据飞轮与递归自我改进（RSI, Recursive Self-Improvement
 
 **外圈是经济飞轮。** 这是 OpenAI [Building abundant intelligence](https://openai.com/index/building-abundant-intelligence) 描述的循环：智能成本下降，更多工作值得开展；采用扩大带来收入、现实反馈与需求洞察；再投入下一代研究与基础设施，成本进一步下降。对使用方而言，外圈决定预算从哪来、往哪投。
 
-**中圈是工程数据飞轮。** 使用洞见与遥测是入口（GitHub Copilot、Copilot Studio、AI Foundry 的 usage insights 都在这一层），经评估（判成功、算成本）进入优化，优化后部署回生产，产生新的使用。这一圈里人还在环中：优化的手段从 prompt 改写到 [APO](../../wiki/concepts/automatic-prompt-optimization.md)、SFT、RL 逐级上升，对应 [Prompt 优化成熟度阶梯](../../wiki/methods/prompt-optimization-maturity-ladder.md) 的 L0 到 L2，每上一级，人的参与从"人改人看"退到"人定评估集、算法闭合回路"。Azure 博客 [Ship agents faster with expanded model choice, voice agents, and continuous optimization](https://azure.microsoft.com/en-us/blog/ship-agents-faster-with-expanded-model-choice-voice-agents-and-continuous-optimization/) 所说的 continuous optimization，指的就是这一圈的平台化。
+**中圈是工程数据飞轮。** 使用洞见与遥测是入口（GitHub Copilot、Copilot Studio、AI Foundry 的 usage insights 都在这一层），经评估（判成功、算成本）进入优化，优化后部署回生产，产生新的使用。这一圈里人还在环中：优化的手段从 prompt 改写到 [APO](../../wiki/concepts/automatic-prompt-optimization.md)、SFT、RL 逐级上升，对应 [Prompt 优化系列 02：成熟度阶梯](../../wiki/methods/prompt-optimization-maturity-ladder.md) 的 L0 到 L2，每上一级，人的参与从"人改人看"退到"人定评估集、算法闭合回路"。Azure 博客 [Ship agents faster with expanded model choice, voice agents, and continuous optimization](https://azure.microsoft.com/en-us/blog/ship-agents-faster-with-expanded-model-choice-voice-agents-and-continuous-optimization/) 所说的 continuous optimization，指的就是这一圈的平台化。
 
 **内圈是 RSI。** 它是中圈的自动化版本。Dream-RSI 的三阶段循环可以直接映射：探索（rollout，产生历史）、历史变成 replay simulator（不再真跑，离线回放）、dreaming 阶段从回放中选出更好的探索策略。中圈里人做的"看数据、改配方、重评估"，在内圈变成 agent 对自身历史的 replay 与策略选择。它比中圈快两个数量级，因为省掉了人的响应时间和真实 rollout 的开销。
 
@@ -148,6 +148,6 @@ FinOps 视角下这条排序有两个直接推论。第一，预算分配应与�
 
 - [系列 01：从 token 价格到任务完成花费](FinOps系列01：从token价格到任务花费.md)
 - [Dream-RSI 论文初读——探索历史即 replay simulator](../../paper/2026-09-22-Dream-RSI.md)：三阶段 RSI 循环、与 SkillOpt 的同构分工、三层学习位置
-- [Prompt 优化成熟度阶梯](../AI/agent-lightning/Prompt优化成熟度阶梯.md)：L0 → L1 → L2 的评估信号成熟度
+- [Prompt 优化系列 02：成熟度阶梯](../AI/agent-lightning/Prompt优化系列02：成熟度阶梯.md)：L0 → L1 → L2 的评估信号成熟度
 - [从 Evaluator 到 Reward Function](../AI/evaluation/从Evaluator到Reward-Function.md)
 - wiki：[SkillOpt](../../wiki/concepts/skillopt.md)、[自动提示优化（APO）](../../wiki/concepts/automatic-prompt-optimization.md)、[Reward 设计三份输入与两本账分家](../../wiki/methods/reward-design-three-inputs.md)、[生成-评估分离](../../wiki/concepts/generation-evaluation-separation.md)

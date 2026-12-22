@@ -13,7 +13,7 @@ tags:
 
 > 本篇是 Evaluation 系列的**概念篇**，把 LLM/Agent 评估领域最容易混淆的一组术语——rubric、evaluator、judge、metric、criteria——梳理成一张正交的三层模型。姊妹篇 [从 Evaluator 到 Reward Function](从Evaluator到Reward-Function.md) 讨论评估信号如何进入训练闭环。
 >
-> 配套阅读：[Prompt 优化成熟度阶梯](../agent-lightning/Prompt优化成熟度阶梯.md)（L1 层的 LLM-judge rubric 打分正是本篇讨论的对象）。
+> 配套阅读：[Prompt 优化系列 02：成熟度阶梯](../agent-lightning/Prompt优化系列02：成熟度阶梯.md)（L1 层的 LLM-judge rubric 打分正是本篇讨论的对象）。
 
 ## 一、先给结论：三层正交模型
 
@@ -217,7 +217,7 @@ Rubric Evaluator = LLM Judge + Rubric + Prompt Template + Scoring Logic
 | Explanation | 分数 + 理由 | 可解释性、审计、textual gradient 的原料 |
 | Structured JSON | `{"accuracy":5,"groundedness":4,"reason":"..."}` | 生产环境首选，可程序化消费 |
 
-值得注意：**Explanation 不只是给人看的**——在 APO 的文本梯度机制里，judge 给出的批评文字本身就是优化信号（见 [Agent Lightning 算法深解：APO](../agent-lightning/Agent-Lightning算法深解：APO.md)）。
+值得注意：**Explanation 不只是给人看的**——在 APO 的文本梯度机制里，judge 给出的批评文字本身就是优化信号（见 [Agent Lightning 系列 04 补充：APO 算法深解](../agent-lightning/Agent-Lightning系列04补充：APO算法深解.md)）。
 
 ## 七、Judge Reliability：2025 年后研究重心的转移
 

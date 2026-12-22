@@ -9,7 +9,7 @@ tags:
 ### Claim: 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架
 - **ID**：automatic-prompt-optimization-c04
 - **关于**：[[automatic-prompt-optimization]]
-- **来源**：[[Prompt优化工具选型]]、[[Agent-Lightning系列01：用APO做Prompt-Tuning]]（三轮实跑复盘）
+- **来源**：[[Prompt优化系列01：工具选型]]、[[Agent-Lightning系列01：用APO做Prompt-Tuning]]（三轮实跑复盘）
 - **首次出现**：2026-06-24
 - **最近更新**：2026-06-24
 - **置信度**：0.85
