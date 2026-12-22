@@ -79,13 +79,23 @@ def texts(d, ai):
                 rid = e.get('response', {}).get('id', ''); acc[rid] = {'t': e['_t'], 'x': '', 's': None}; order.append(rid)
             elif e['type'] == 'response.audio_transcript.delta' and e.get('response_id') in acc:
                 acc[e['response_id']]['x'] += e.get('delta', '')
+            elif e['type'] == 'response.audio.delta' and e.get('response_id') in acc:
+                acc[e['response_id']]['g'] = acc[e['response_id']].get('g', 0) + (e.get('delta_bytes') or 0) / 48000
             elif e['type'] == 'response.done':
                 rid = e.get('response', {}).get('id', '')
                 if rid in acc: acc[rid]['s'] = e.get('response', {}).get('status')
+        played = {}
+        for sg in d['segs']:
+            played[sg['key']] = played.get(sg['key'], 0) + sg['end'] - sg['start']
         out = []
         for rid in order:
-            r = acc[rid]
-            tag = '（被取消）' if r['s'] == 'cancelled' else ''
+            r = acc[rid]; g = r.get('g', 0); pl = played.get(rid, 0)
+            if g > 0 and pl < g - 0.3:
+                tag = f'（生成的整轮，实际只播出 {pl:.1f} 秒就被打断）'
+            elif r['s'] == 'cancelled':
+                tag = '（被取消）'
+            else:
+                tag = ''
             out.append((r['t'], (r['x'].strip() or '（没来得及出声）') + tag))
         return out
     utt = merge(ai); out = []
@@ -147,7 +157,7 @@ SCEN = {
    full='附和落在换气处，或者和下一句的开头重叠；加附和策略后次数更多',
    ls=[('rt_u_breath_default_r1', '传统路径'), ('live_u_breath_bc_r3', 'GPT-Live 加附和策略')]),
  'u_pause': dict(t='停 2 秒', q='长停顿是在想下一点，还是答完了',
-   half='判停后整轮回答播了出来：“请继续说下面的两个优势”，甚至“我先记录到这里”，等于抢答或提前收尾',
+   half='每次停顿都开口说起一整轮回答（“好的，谢谢你的…”“请继续说…”），0.5～1.8 秒后被候选人接着讲打断；有两轮生成的是“我先记录到这里”“先说到这里就可以了”这样的收尾，只播出了开头',
    full='只出短声附和或“还有呢？”这样的催促，不接管话轮，等候选人说完才正式回应',
    ls=[('rt_u_pause_default_r2', '传统路径'), ('live_u_pause_default_r1', 'GPT-Live')]),
  'i_en': dict(t='AI 讲话时用户说“嗯”', q='用户的听者反馈会不会把 AI 打断',
@@ -196,15 +206,15 @@ def section(case, title, desc, variants):
     return f'<h3 id="{case}">{E(title)}</h3><p class="desc">{E(desc)}</p>{focus(case)}<div class="grid">{"".join(cards)}</div>'
 
 body = []
-body.append(f'''<p class="back"><a href="{ART}Voice-Live%E7%B3%BB%E5%88%9719%EF%BC%9A%E9%99%84%E5%92%8C%E4%B8%8E%E5%8E%9F%E7%94%9F%E5%85%A8%E5%8F%8C%E5%B7%A5.md#%E4%B8%83%E4%B8%AD%E6%96%87%E5%AE%9E%E6%B5%8B">← Voice Live 系列 19：附和与原生全双工</a></p>
-<h1>中文“嗯”对照：传统轮次与 GPT-Live-1.2</h1>
-<p class="lede">同一段中文，分别交给 Voice Live 传统的 Realtime 协议（gpt-realtime-2.1 配中文 Semantic VAD）和 GPT-Live-1.2，听两边在候选人讲述时出不出声、在哪儿出声，以及 AI 讲话时被插话怎么处理。15 组用例，每组 3 次，共 45 段录音。</p>
+body.append(f'''<p class="back"><a href="{ART}Voice-Live%E7%B3%BB%E5%88%9719%EF%BC%9A%E9%99%84%E5%92%8C%E4%B8%8E%E5%8E%9F%E7%94%9F%E5%85%A8%E5%8F%8C%E5%B7%A5.md#73-%E6%B5%8B%E8%AF%95%E5%9C%BA%E6%99%AF">← Voice Live 系列 19：附和与原生全双工</a></p>
+<h1>Semantic VAD 判停与原生全双工：中文对照录音</h1>
+<p class="lede">同一段中文，分别交给 Voice Live 传统的 Realtime 协议（gpt-realtime-2.1 配中文 Semantic VAD 和 EOU 判停，半双工轮次）和 GPT-Live-1.2（原生全双工），听两边在候选人讲述时出不出声、在哪儿出声，以及 AI 讲话时被插话怎么处理。15 组用例，每组 3 次，共 45 段录音。</p>
 <div class="warn"><b>怎么听：</b>戴耳机。每段都是双声道，<b>左声道是用户</b>（Azure TTS 合成的普通话），<b>右声道是 AI</b>，按客户端实际播放的时间线还原。时间线里蓝色是用户、橙色是 AI；▼ 是传统路径开了一轮回答，× 是这一轮被取消，竖短线是判停，长虚线是插话注入点；时间线超出范围时右端标“…”。</div>
 <nav class="toc"><a href="#scen">六个场景</a><a href="#d1">候选人在说</a><a href="#u_cont">连续</a><a href="#u_breath">换气 0.4 秒</a><a href="#u_pause">停 2 秒</a><a href="#d2">AI 在说</a><a href="#i_en">“嗯”</a><a href="#i_wait">“嗯，等一下”</a><a href="#i_slow">“慢一点”</a><a href="#method">做法</a></nav>
 <h2>看到了什么</h2>
 <ul class="find">
 <li><b>GPT-Live 默认就会附和。</b>指令里没提，它也在候选人讲述中途出“嗯”“嗯，你说”；换气只有 0.4 秒时基本都和候选人重叠。加上附和策略后次数变多，停顿够长时多落在停顿里。默认指令下还会在停顿里催“还有呢？”。</li>
-<li><b>传统路径从不在讲述中途出声，它在停顿处出的是一整轮回答。</b>停 0.4 秒时那一轮 0.6 秒内被取消、听不出来；停 2 秒时就播了出来，内容是“请继续”甚至“我先记录到这里”。</li>
+<li><b>传统路径从不在讲述中途出声，它在停顿处出的是一整轮回答。</b>停 0.4 秒时那一轮 0.6 秒内被取消、听不出来；停 2 秒时每次停顿都开口说起一整轮回答，说了半句就被候选人接着讲打断，它要说的内容有“请继续”，也有“我先记录到这里”这样的收尾。</li>
 <li><b>插话时差别最直观。</b>传统路径先停下、再开一轮重讲；GPT-Live 不停，在说的过程中接住插话、改后面的话。两边都按要求放慢了，用户的“嗯”两边都不会把 AI 打断。</li>
 <li><b>结束语：</b>传统路径 9 次都带了评价（违反“不要评价”），GPT-Live 18 次都没有，但有一次自己说了“我们下一题”。</li>
 </ul>''')
@@ -227,7 +237,7 @@ body.append(f'''<h2 id="method">做法</h2>
 <h3>输入素材</h3><div class="inputs">{clips}</div>''')
 
 page = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>中文“嗯”对照：传统轮次与 GPT-Live-1.2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Semantic VAD 判停与原生全双工：中文对照录音</title>
 <link rel="stylesheet" href="style.css"></head><body><main>
 {''.join(body)}
 <footer>2026-12-22 实测 · 音频托管在 GitHub Release · 由 build.py 从本地实验记录生成</footer>

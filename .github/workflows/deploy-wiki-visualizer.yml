@@ -63,8 +63,8 @@ jobs:
       - name: Add static media gallery
         run: cp -r site/media-generation _site/media-generation && rm -f _site/media-generation/build.py _site/media-generation/pages.json
 
-      - name: Add Voice Live backchannel comparison page
-        run: cp -r site/voicelive-backchannel _site/voicelive-backchannel && rm -f _site/voicelive-backchannel/build.py
+      - name: Add Voice Live turn-taking vs full-duplex page
+        run: cp -r site/voicelive-turn-vs-duplex _site/voicelive-turn-vs-duplex && rm -f _site/voicelive-turn-vs-duplex/build.py
 
       - name: Build articles search page
         run: python3 wiki/scripts/build-articles-search.py _site/articles
