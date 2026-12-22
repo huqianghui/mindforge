@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#78716c"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="520" fill="#fffdf8"/>
+  <text x="24" y="42" font-size="22" font-weight="700" fill="#1c1917">两层之间传的是什么</text>
+  <text x="24" y="68" font-size="14" fill="#78716c">从“一个模型全包”到“多个通用模型拼起来”，接口从潜向量一路变成文字</text>
+
+  <rect x="24" y="92" width="1112" height="8" rx="4" fill="url(#g)"/>
+  <line x1="300" y1="122" x2="40" y2="122" stroke="#78716c" stroke-width="1.5" marker-end="url(#h)"/>
+  <text x="310" y="127" font-size="13" fill="#0f766e">联合训练，接口是潜向量或 token：快，交接不丢信息，但绑在一起</text>
+  <line x1="860" y1="148" x2="1120" y2="148" stroke="#78716c" stroke-width="1.5" marker-end="url(#h)"/>
+  <text x="850" y="153" font-size="13" fill="#b45309" text-anchor="end">拼接通用模型，接口是文字：每层可以换，但慢、交接会丢信息</text>
+
+  <g font-size="13" fill="#292524">
+    <!-- 8 cards, 132 wide, gap 8, x0 = 24 -->
+    <g>
+      <rect x="24" y="176" width="132" height="300" rx="10" fill="#ecfdf5" stroke="#99f6e4"/>
+      <text x="36" y="204" font-size="15" font-weight="700">Skydive</text>
+      <text x="36" y="226" fill="#0f766e">1 个模型</text>
+      <text x="36" y="256">视频流进</text>
+      <text x="36" y="276">动作直接出</text>
+      <text x="36" y="306">中间不用交接</text>
+      <text x="36" y="346" fill="#78716c">安全检查另分</text>
+      <text x="36" y="366" fill="#78716c">两级：快速探针</text>
+      <text x="36" y="386" fill="#78716c">筛，推理系统</text>
+      <text x="36" y="406" fill="#78716c">复核</text>
+    </g>
+    <g>
+      <rect x="164" y="176" width="132" height="300" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+      <text x="176" y="204" font-size="15" font-weight="700">π0.5</text>
+      <text x="176" y="226" fill="#0f766e">同一套权重</text>
+      <text x="176" y="256">先出一条文字</text>
+      <text x="176" y="276">子任务，再按</text>
+      <text x="176" y="296">它出动作</text>
+      <text x="176" y="336" fill="#78716c">分层在推理</text>
+      <text x="176" y="356" fill="#78716c">步骤里，不在</text>
+      <text x="176" y="376" fill="#78716c">模型之间</text>
+    </g>
+    <g>
+      <rect x="304" y="176" width="132" height="300" rx="10" fill="#f7fee7" stroke="#d9f99d"/>
+      <text x="316" y="204" font-size="15" font-weight="700">GR00T N1</text>
+      <text x="316" y="226" fill="#4d7c0f">两个模块</text>
+      <text x="316" y="246" fill="#4d7c0f">联合训练</text>
+      <text x="316" y="276">System 1 用交</text>
+      <text x="316" y="296">叉注意力读</text>
+      <text x="316" y="316">VLM 的输出</text>
+      <text x="316" y="336">token</text>
+    </g>
+    <g>
+      <rect x="444" y="176" width="132" height="300" rx="10" fill="#fefce8" stroke="#fde68a"/>
+      <text x="456" y="204" font-size="15" font-weight="700">Helix</text>
+      <text x="456" y="226" fill="#a16207">两个模型联合</text>
+      <text x="456" y="246" fill="#a16207">训练，各占一</text>
+      <text x="456" y="266" fill="#a16207">块 GPU</text>
+      <text x="456" y="296">共享内存里的</text>
+      <text x="456" y="316">一个潜向量，</text>
+      <text x="456" y="336">S2 在后台不停</text>
+      <text x="456" y="356">刷新它</text>
+    </g>
+    <g>
+      <rect x="584" y="176" width="132" height="300" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+      <text x="596" y="204" font-size="15" font-weight="700">Hi Robot</text>
+      <text x="596" y="226" fill="#c2410c">两个 VLM</text>
+      <text x="596" y="256">高层说一句</text>
+      <text x="596" y="276">语言指令，</text>
+      <text x="596" y="296">低层照着做</text>
+      <text x="596" y="336" fill="#78716c">论文自己说：</text>
+      <text x="596" y="356" fill="#78716c">将来可以合成</text>
+      <text x="596" y="376" fill="#78716c">一个模型</text>
+    </g>
+    <g>
+      <rect x="724" y="176" width="132" height="300" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+      <text x="736" y="204" font-size="15" font-weight="700">GPT-Live 委托</text>
+      <text x="736" y="226" fill="#c2410c">前台模型 +</text>
+      <text x="736" y="246" fill="#c2410c">后台任意模型</text>
+      <text x="736" y="276">一个委托事件</text>
+      <text x="736" y="296">（不带内容）</text>
+      <text x="736" y="316">加一段文字回</text>
+      <text x="736" y="336">填（≤500 token）</text>
+      <text x="736" y="376" fill="#78716c">后台在 Azure 上</text>
+      <text x="736" y="396" fill="#78716c">拿不到视频帧</text>
+    </g>
+    <g>
+      <rect x="864" y="176" width="132" height="300" rx="10" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+      <text x="876" y="204" font-size="15" font-weight="700">我的设计</text>
+      <text x="876" y="226" fill="#c2410c">3 个模型 +</text>
+      <text x="876" y="246" fill="#c2410c">代码路由</text>
+      <text x="876" y="276">GPT-Live 的转</text>
+      <text x="876" y="296">写文字 → realtime</text>
+      <text x="876" y="316">的函数调用；</text>
+      <text x="876" y="336">委托 → Codex，</text>
+      <text x="876" y="356">文字回填</text>
+    </g>
+    <g>
+      <rect x="1004" y="176" width="132" height="300" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="1016" y="204" font-size="15" font-weight="700">半双工语音</text>
+      <text x="1016" y="226" fill="#b45309">判停器 + 模型</text>
+      <text x="1016" y="256">判停器切好一</text>
+      <text x="1016" y="276">段音频或转写，</text>
+      <text x="1016" y="296">整段交给模型</text>
+      <text x="1016" y="336" fill="#78716c">模型说话时，</text>
+      <text x="1016" y="356" fill="#78716c">听这件事交给</text>
+      <text x="1016" y="376" fill="#78716c">打断检测</text>
+    </g>
+  </g>
+  <text x="24" y="504" font-size="12" fill="#a8a29e">出处：Helix 技术报告、GR00T N1 / Hi Robot / π0.5 论文、Skydive 系统卡附录、GPT-Live 委托文档；“我的设计”与 GPT-Live 委托的限制来自本系列实测。</text>
+</svg>

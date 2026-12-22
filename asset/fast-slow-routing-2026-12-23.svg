@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="680" viewBox="0 0 1160 680" font-family="'Kalam', 'Comic Sans MS', -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9" fill="none" stroke="#1e1e1e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="680" fill="#f8f4ea"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#1e1e1e">我的设计：代码定范围，模型在范围里选，代码再核对</text>
+  <text x="40" y="72" font-size="14" fill="#6b6457">Skydive 模式里，用户每说一句（或打一行字），都先过这三步，再决定交给哪一层</text>
+
+  <!-- input -->
+  <g transform="rotate(-0.6 160 130)">
+    <rect x="40" y="100" width="240" height="60" rx="14" fill="#fff" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="160" y="126" font-size="15" text-anchor="middle" fill="#1e1e1e">用户一句话</text>
+    <text x="160" y="148" font-size="13" text-anchor="middle" fill="#6b6457">语音用 GPT-Live 的转写，打字直接用</text>
+  </g>
+  <path d="M282 130 C 310 128, 318 130, 338 130" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 1 -->
+  <g transform="rotate(0.5 520 170)">
+    <rect x="342" y="96" width="356" height="150" rx="14" fill="#dbeafe" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="362" y="124" font-size="16" font-weight="700" fill="#1e1e1e">① 代码先定范围</text>
+    <text x="362" y="148" font-size="13" fill="#1e1e1e">只看确定的信号：当前模式、输入方式、</text>
+    <text x="362" y="168" font-size="13" fill="#1e1e1e">共享的是屏幕还是摄像头、前台应用有几个</text>
+    <text x="362" y="188" font-size="13" fill="#1e1e1e">带名字的元素、焦点能不能输入、用户设置、</text>
+    <text x="362" y="208" font-size="13" fill="#1e1e1e">应用能不能自己点、有没有配 realtime</text>
+    <text x="362" y="232" font-size="13" font-weight="700" fill="#1d4ed8">→ 这一次允许走哪几条路</text>
+  </g>
+  <path d="M700 170 C 724 168, 732 172, 752 170" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 2 -->
+  <g transform="rotate(-0.4 940 170)">
+    <rect x="756" y="96" width="364" height="150" rx="14" fill="#ede9fe" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="776" y="124" font-size="16" font-weight="700" fill="#1e1e1e">② gpt-realtime 只在范围里选</text>
+    <text x="776" y="148" font-size="13" fill="#1e1e1e">只拿到被允许的工具：做动作（按下、输入、</text>
+    <text x="776" y="168" font-size="13" fill="#1e1e1e">回车）、看画面指点、交给 Codex、只是聊天</text>
+    <text x="776" y="196" font-size="13" fill="#6b6457">没有元素名单，就根本不给它“做动作”；</text>
+    <text x="776" y="216" font-size="13" fill="#6b6457">只能做一半的事，要它别做、交出去</text>
+  </g>
+  <path d="M938 248 C 936 268, 940 276, 938 292" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- step 3 -->
+  <g transform="rotate(0.4 940 340)">
+    <rect x="756" y="296" width="364" height="96" rx="14" fill="#fee2e2" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="776" y="324" font-size="16" font-weight="700" fill="#1e1e1e">③ 代码再核对</text>
+    <text x="776" y="348" font-size="13" fill="#1e1e1e">选项在范围内、参数格式对、每个元素名</text>
+    <text x="776" y="368" font-size="13" fill="#1e1e1e">都在名单里；有一个不对，一个也不按</text>
+  </g>
+  <path d="M754 346 C 690 350, 640 360, 600 400" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- outcomes -->
+  <g transform="rotate(-0.5 170 470)">
+    <rect x="40" y="410" width="262" height="120" rx="14" fill="#ddd6fe" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="58" y="438" font-size="15" font-weight="700" fill="#1e1e1e">realtime 不出声地做</text>
+    <text x="58" y="462" font-size="13" fill="#1e1e1e">有元素名单，或焦点可输入</text>
+    <text x="58" y="482" font-size="13" fill="#1e1e1e">应用按元素执行</text>
+    <text x="58" y="510" font-size="13" font-weight="700" fill="#5b21b6">6 类应用 309/310，1.2~2.1 s</text>
+  </g>
+  <g transform="rotate(0.6 455 470)">
+    <rect x="322" y="410" width="262" height="120" rx="14" fill="#ccfbf1" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="340" y="438" font-size="15" font-weight="700" fill="#1e1e1e">GPT-Live 看画面指点</text>
+    <text x="340" y="462" font-size="13" fill="#1e1e1e">没有名单：Electron 应用、</text>
+    <text x="340" y="482" font-size="13" fill="#1e1e1e">只有画面里才有的东西</text>
+    <text x="340" y="510" font-size="13" font-weight="700" fill="#0f766e">念坐标约 2.2 s 一步</text>
+  </g>
+  <g transform="rotate(-0.4 735 470)">
+    <rect x="604" y="410" width="262" height="120" rx="14" fill="#fed7aa" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="622" y="438" font-size="15" font-weight="700" fill="#1e1e1e">交给 Codex</text>
+    <text x="622" y="462" font-size="13" fill="#1e1e1e">读文件、跑命令、跨应用、</text>
+    <text x="622" y="482" font-size="13" fill="#1e1e1e">只能做一半的事</text>
+    <text x="622" y="510" font-size="13" font-weight="700" fill="#c2410c">一轮 30~60 s</text>
+  </g>
+  <g transform="rotate(0.5 1000 470)">
+    <rect x="886" y="410" width="234" height="120" rx="14" fill="#fff" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="904" y="438" font-size="15" font-weight="700" fill="#1e1e1e">直接回答</text>
+    <text x="904" y="462" font-size="13" fill="#1e1e1e">闲聊、问画面上是什么</text>
+    <text x="904" y="510" font-size="13" font-weight="700" fill="#44403c">GPT-Live 接着聊</text>
+  </g>
+
+  <!-- verify loop -->
+  <path d="M170 534 C 170 584, 300 600, 420 602" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M455 534 C 455 570, 452 590, 450 600" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6"/>
+  <g transform="rotate(-0.4 560 616)">
+    <rect x="420" y="586" width="300" height="60" rx="14" fill="#fef9c3" stroke="#1e1e1e" stroke-width="2"/>
+    <text x="570" y="612" font-size="14" text-anchor="middle" fill="#1e1e1e">做完读一次应用状态确认</text>
+    <text x="570" y="634" font-size="13" text-anchor="middle" fill="#6b6457">不对就转交 Codex</text>
+  </g>
+  <path d="M722 614 C 770 610, 730 560, 735 536" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+  <text x="800" y="630" font-size="13" fill="#6b6457">用户可在设置里改成“总是 GPT-Live”或“总是 Codex”</text>
+</svg>

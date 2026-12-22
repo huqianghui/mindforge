@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif">
+  <rect width="1160" height="640" fill="#fdfcf9"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#1c1917">快层和慢层，各多久出一次结果</text>
+  <text x="40" y="72" font-size="14" fill="#78716c">横轴是对数刻度：每一格差 10 倍。机器人取原文给的频率换算成周期；后三行是本系列在桌面上的实测（说完到动作）</text>
+
+  <g font-size="13" fill="#44403c">
+    <circle cx="48" cy="100" r="7" fill="#0f766e"/><text x="62" y="105">快层</text>
+    <circle cx="118" cy="100" r="7" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/><text x="132" y="105">慢层</text>
+    <circle cx="188" cy="100" r="7" fill="#7c3aed"/><text x="202" y="105">中间层（我的设计里静默出动作的那一层）</text>
+  </g>
+
+  <!-- log axis: x = 250 + 176*log10(t/1ms), 1 ms .. 100 s -->
+  <g font-size="12" fill="#a8a29e">
+    <line x1="250" y1="130" x2="250" y2="560" stroke="#e7e5e4"/>
+    <line x1="426" y1="130" x2="426" y2="560" stroke="#e7e5e4"/>
+    <line x1="602" y1="130" x2="602" y2="560" stroke="#e7e5e4"/>
+    <line x1="778" y1="130" x2="778" y2="560" stroke="#e7e5e4"/>
+    <line x1="954" y1="130" x2="954" y2="560" stroke="#e7e5e4"/>
+    <line x1="1130" y1="130" x2="1130" y2="560" stroke="#e7e5e4"/>
+    <text x="250" y="580" text-anchor="middle">1 ms</text>
+    <text x="426" y="580" text-anchor="middle">10 ms</text>
+    <text x="602" y="580" text-anchor="middle">100 ms</text>
+    <text x="778" y="580" text-anchor="middle">1 s</text>
+    <text x="954" y="580" text-anchor="middle">10 s</text>
+    <text x="1130" y="580" text-anchor="middle">100 s</text>
+  </g>
+
+  <g font-size="14" fill="#1c1917">
+    <!-- Helix: S1 200 Hz (5 ms) -> 373 ; S2 7-9 Hz (111-143 ms) -> 610-629 -->
+    <text x="40" y="166" font-weight="700">Figure Helix</text>
+    <text x="40" y="184" font-size="12" fill="#78716c">机器人上两块 GPU</text>
+    <line x1="373" y1="170" x2="620" y2="170" stroke="#d6d3d1" stroke-width="2"/>
+    <circle cx="373" cy="170" r="8" fill="#0f766e"/>
+    <circle cx="620" cy="170" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="373" y="152" font-size="12" text-anchor="middle" fill="#0f766e">S1 200 Hz</text>
+    <text x="620" y="152" font-size="12" text-anchor="middle" fill="#b45309">S2 7~9 Hz</text>
+
+    <!-- GR00T N1: S1 120 Hz (8.3 ms) -> 412 ; S2 10 Hz (100 ms) -> 602 -->
+    <text x="40" y="234" font-weight="700">NVIDIA GR00T N1</text>
+    <text x="40" y="252" font-size="12" fill="#78716c">System 2 跑在 L40 上</text>
+    <line x1="412" y1="238" x2="602" y2="238" stroke="#d6d3d1" stroke-width="2"/>
+    <circle cx="412" cy="238" r="8" fill="#0f766e"/>
+    <circle cx="602" cy="238" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="412" y="220" font-size="12" text-anchor="middle" fill="#0f766e">System 1 120 Hz</text>
+    <text x="602" y="220" font-size="12" text-anchor="middle" fill="#b45309">System 2 10 Hz</text>
+
+    <!-- Hi Robot: low-level 50 Hz with chunking (20 ms) -> 479 ; high-level every 1 s -> 778 -->
+    <text x="40" y="302" font-weight="700">Hi Robot</text>
+    <text x="40" y="320" font-size="12" fill="#78716c">两个 VLM 分高低层</text>
+    <line x1="479" y1="306" x2="778" y2="306" stroke="#d6d3d1" stroke-width="2"/>
+    <circle cx="479" cy="306" r="8" fill="#0f766e"/>
+    <circle cx="778" cy="306" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="479" y="288" font-size="12" text-anchor="middle" fill="#0f766e">低层动作块，可到 50 Hz</text>
+    <text x="800" y="288" font-size="12" fill="#b45309">高层每 1 s，或用户插话时</text>
+
+    <!-- half duplex: VAD ~0.5 s -> 725 ; realtime answer/click ~2.1 s -> 835 -->
+    <text x="40" y="370" font-weight="700">半双工语音</text>
+    <text x="40" y="388" font-size="12" fill="#78716c">判停之后模型才开始</text>
+    <line x1="725" y1="374" x2="835" y2="374" stroke="#d6d3d1" stroke-width="2"/>
+    <circle cx="725" cy="374" r="8" fill="#0f766e"/>
+    <circle cx="835" cy="374" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="700" y="356" font-size="12" text-anchor="end" fill="#0f766e">判停约 0.5 s</text>
+    <text x="852" y="356" font-size="12" fill="#b45309">出结果约 2 s</text>
+
+    <!-- GPT-Live delegation: front ~1.5 s to delegate -> 809 ; Responses backend click 7.9 s -> 936 -->
+    <text x="40" y="438" font-weight="700">GPT-Live 委托</text>
+    <text x="40" y="456" font-size="12" fill="#78716c">前台一直在听说看</text>
+    <line x1="809" y1="442" x2="936" y2="442" stroke="#d6d3d1" stroke-width="2"/>
+    <circle cx="809" cy="442" r="8" fill="#0f766e"/>
+    <circle cx="936" cy="442" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="790" y="424" font-size="12" text-anchor="end" fill="#0f766e">说完约 1.5 s 发起委托</text>
+    <text x="952" y="424" font-size="12" fill="#b45309">后台出动作 7.9 s</text>
+
+    <!-- my design: realtime 1.2-2.1 s -> 792-835 ; Live coords 2.2 s -> 838 ; Codex 37 s -> 1054 -->
+    <text x="40" y="506" font-weight="700">我的设计</text>
+    <text x="40" y="524" font-size="12" fill="#78716c">真实桌面实测</text>
+    <line x1="792" y1="510" x2="1054" y2="510" stroke="#d6d3d1" stroke-width="2"/>
+    <rect x="792" y="486" width="43" height="12" rx="6" fill="#7c3aed"/>
+    <circle cx="838" cy="510" r="8" fill="#0f766e"/>
+    <circle cx="1054" cy="510" r="8" fill="#fdfcf9" stroke="#b45309" stroke-width="3"/>
+    <text x="780" y="496" font-size="12" text-anchor="end" fill="#7c3aed">realtime 静默操作 1.2~2.1 s</text>
+    <text x="838" y="540" font-size="12" text-anchor="middle" fill="#0f766e">GPT-Live 念坐标 2.2 s</text>
+    <text x="1054" y="540" font-size="12" text-anchor="middle" fill="#b45309">Codex 37 s</text>
+  </g>
+
+  <text x="40" y="614" font-size="13" fill="#78716c">Skydive 不在图上：它是同一个模型边看视频边出动作，没有分层；官方只给了相对数字（比旧的截图式快 17~26 倍），没有公布绝对延迟。</text>
+</svg>
