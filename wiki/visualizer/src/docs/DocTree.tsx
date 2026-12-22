@@ -17,6 +17,7 @@ import InsightsOutlined from '@mui/icons-material/InsightsOutlined';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import { docHash, HOME_DOC } from './content';
 import type { DocEntry } from './content';
+import { compareDocs, parseSeries, seriesNumber } from './series';
 
 interface FolderNode {
   name: string;
@@ -72,12 +73,16 @@ function buildTree(docs: DocEntry[]): FolderNode {
       if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
       return a.name.localeCompare(b.name, 'zh');
     });
-    n.docs.sort((a, b) => a.title.localeCompare(b.title, 'zh'));
+    n.docs.sort(compareDocs);
     n.folders.forEach(sort);
   };
   sort(root);
   return root;
 }
+
+// 一个目录里出现两个及以上的系列名时，导航里的系列文章要带上系列名才分得清
+const mixedSeries = (docs: DocEntry[]) =>
+  new Set(docs.map((d) => parseSeries(d.title)?.series).filter(Boolean)).size > 1;
 
 // 目录名里的连字符换成空格，读起来像标题
 const prettyName = (name: string) => name.replace(/[-_]+/g, ' ');
@@ -153,7 +158,15 @@ function FolderRow({ node, depth, color, open, onToggle, look }: {
   );
 }
 
-function DocRow({ doc, depth, color, selected }: { doc: DocEntry; depth: number; color: string; selected: boolean }) {
+function DocRow({ doc, depth, color, selected, mixedSeries }: {
+  doc: DocEntry;
+  depth: number;
+  color: string;
+  selected: boolean;
+  mixedSeries: boolean;
+}) {
+  // 系列文章：序号放最前面，后面只放主题；同目录有多个系列时带上系列名
+  const s = parseSeries(doc.title);
   return (
     <ButtonBase
       component="a"
@@ -181,6 +194,25 @@ function DocRow({ doc, depth, color, selected }: { doc: DocEntry; depth: number;
           flexShrink: 0,
         }}
       />
+      {s && (
+        <Box
+          component="span"
+          sx={{
+            fontSize: 11,
+            fontWeight: 700,
+            fontVariantNumeric: 'tabular-nums',
+            color,
+            bgcolor: `${color}1a`,
+            px: 0.7,
+            py: 0.1,
+            borderRadius: 1,
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {seriesNumber(s)}
+        </Box>
+      )}
       <Typography
         variant="body2"
         sx={{
@@ -196,7 +228,7 @@ function DocRow({ doc, depth, color, selected }: { doc: DocEntry; depth: number;
         }}
         title={doc.title}
       >
-        {doc.title}
+        {s ? (mixedSeries && !s.part ? `${s.series} · ${s.topic}` : s.topic) : doc.title}
       </Typography>
     </ButtonBase>
   );
@@ -227,7 +259,7 @@ function Branch({ node, depth, color, expanded, toggle, current }: {
               } }}>
                 <Branch node={f} depth={depth + 1} color={c} expanded={expanded} toggle={toggle} current={current} />
                 {f.docs.map((d) => (
-                  <DocRow key={d.path} doc={d} depth={depth} color={c} selected={d.path === current} />
+                  <DocRow key={d.path} doc={d} depth={depth} color={c} selected={d.path === current} mixedSeries={mixedSeries(f.docs)} />
                 ))}
               </Box>
             </Collapse>

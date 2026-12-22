@@ -13,6 +13,7 @@ import ListSubheader from '@mui/material/ListSubheader';
 import { docHash, HOME_DOC, useContentIndex } from './content';
 import type { ContentIndex } from './content';
 import { useReading } from './readingState';
+import { parseSeries, seriesNumber } from './series';
 import type { Snapshot } from './readingState';
 
 interface DocsPageProps {
@@ -27,15 +28,21 @@ function Personal({ index, path, reading }: { index: ContentIndex; path: string;
   const rows = [...reading.states.entries()].filter(([p]) => index.byPath.has(p) && p !== HOME_DOC);
   const favorites = rows.filter(([, s]) => s.favorite).sort((a, b) => b[1].lastReadAt.localeCompare(a[1].lastReadAt));
   const recent = rows.filter(([, s]) => s.lastReadAt).sort((a, b) => b[1].lastReadAt.localeCompare(a[1].lastReadAt)).slice(0, RECENT);
-  const item = ([p, s]: (typeof rows)[number]) => (
-    <ListItemButton key={p} component="a" href={docHash(p)} selected={p === path} sx={{ py: 0.25 }}>
+  const item = ([p, s]: (typeof rows)[number]) => {
+    // 系列文章同目录树的规则：序号放最前面；这里没有目录可看，系列名放到第二行
+    const title = index.byPath.get(p)!.title;
+    const ser = parseSeries(title);
+    const progress = s.scroll >= 0.02 ? `读到 ${Math.round(s.scroll * 100)}%` : '';
+    return (
+    <ListItemButton key={p} component="a" href={docHash(p)} selected={p === path} sx={{ py: 0.25 }} title={title}>
       <ListItemText
-        primary={index.byPath.get(p)!.title}
-        secondary={s.scroll >= 0.02 ? `读到 ${Math.round(s.scroll * 100)}%` : undefined}
+        primary={ser ? `${seriesNumber(ser)} · ${ser.topic}` : title}
+        secondary={[ser && !ser.part ? ser.series : '', progress].filter(Boolean).join(' · ') || undefined}
         slotProps={{ primary: { noWrap: true, sx: { fontSize: 13 } }, secondary: { sx: { fontSize: 11 } } }}
       />
     </ListItemButton>
-  );
+    );
+  };
   return (
     <>
       {favorites.length > 0 && <ListSubheader sx={{ lineHeight: '32px', bgcolor: 'background.default' }}>我的收藏 · {favorites.length}</ListSubheader>}
