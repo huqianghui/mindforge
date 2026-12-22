@@ -131,7 +131,7 @@ GPT-Live 也有一个管停顿的参数。[Managing GPT-Live sessions](https://d
 
 ## 七、中文实测
 
-上面关于"嗯"的判断都是从英文文档和英文基准推出来的，12 月 22 日我用中文做了一轮对照。两套系统放在同一个 Foundry 资源上：传统路径是 Voice Live 的 Realtime 协议配 `gpt-realtime-2.1`，判停用 `azure_semantic_vad_multilingual`（中文，开 `remove_filler_words`，配音频型 EOU），`create_response=true`；GPT-Live 路径是 Voice Live 自带部署的 `gpt-live-1.2`。用户一侧是 Azure TTS 合成的普通话，按实时节奏经 WebSocket 推送；AI 的声音按客户端实际播放的时间线还原，传统路径收到 `speech_started` 就停止播放。每组跑 3 次，共 45 个会话。
+上面关于"嗯"的判断都是从英文文档和英文基准推出来的，12 月 22 日我用中文做了一轮对照。两套系统放在同一个 Foundry 资源上：传统路径是 Voice Live 的 Realtime 协议配 `gpt-realtime-2.1`，判停用 `azure_semantic_vad_multilingual`（中文，开 `remove_filler_words`，配音频型 EOU），`create_response=true`；GPT-Live 路径是 Voice Live 自带部署的 `gpt-live-1.2`。用户一侧是 Azure TTS 合成的普通话，按实时节奏经 WebSocket 推送；AI 的声音按客户端实际播放的时间线还原，传统路径收到 `speech_started` 就停止播放。每组跑 3 次，共 45 个会话。45 段录音（左声道用户、右声道 AI）和每段的说话时间线都放在[中文"嗯"对照页](https://huqianghui.github.io/mindforge/voicelive-backchannel/)，页面开头有六个场景各测什么、先听哪两段。
 
 **候选人在说。** 同一段"微服务架构有三个优势"，三种说法：连续讲完、每个要点后换气 0.4 秒、每句后停 2 秒。面试官的指令是"答完后用一两句话简短致谢，不要评价对错，不要追问"；GPT-Live 另跑一组，在指令里加上附和策略。
 
