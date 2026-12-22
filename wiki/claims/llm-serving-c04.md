@@ -10,7 +10,7 @@ tags:
 - **ID**：llm-serving-c04
 - **关于**：[[llm-serving]]、[[hybrid-inference-framework-selection]]、[[cost-per-task]]
 - **关于关系**：[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]；[[llm-serving]] `grounds` [[cost-per-task]]；[[cost-per-task]] `uses` [[llm-serving]]
-- **来源**：[[SGLang与vLLM的基因之争]]、[[线性注意力时代的推理架构之三：vLLM与SGLang]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
+- **来源**：[[SGLang与vLLM的基因之争]]、[[线性注意力时代的推理架构系列03：vLLM与SGLang]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16
 - **置信度**：0.7

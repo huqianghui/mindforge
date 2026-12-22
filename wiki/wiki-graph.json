@@ -4678,7 +4678,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.8,
@@ -4695,7 +4695,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.5,
@@ -4712,7 +4712,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.5,
@@ -4729,7 +4729,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.8,
@@ -4746,7 +4746,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.5,
@@ -4763,7 +4763,7 @@
           "about": [
             "ai-skill-formation"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.7,
@@ -5325,7 +5325,7 @@
           "about": [
             "automatic-prompt-optimization"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.7,
@@ -12668,7 +12668,7 @@
           "about": [
             "generation-evaluation-separation"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.7,
@@ -14742,7 +14742,7 @@
           "about": [
             "human-ai-collaboration"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.8,
@@ -14760,7 +14760,7 @@
             "human-ai-collaboration",
             "critical-thinking"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.7,
@@ -14790,7 +14790,7 @@
           "about": [
             "human-ai-collaboration"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.6,
@@ -14807,7 +14807,7 @@
           "about": [
             "human-ai-collaboration"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.5,
@@ -14824,7 +14824,7 @@
           "about": [
             "human-ai-collaboration"
           ],
-          "source": "与AI相处之道三：AI时代的健脑房",
+          "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
           "confidence": 0.5,
@@ -14864,7 +14864,7 @@
           "about": [
             "hybrid-linear-attention-architecture"
           ],
-          "source": "线性注意力时代的推理架构之一：Hybrid架构",
+          "source": "线性注意力时代的推理架构系列01：Hybrid架构",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.85,
@@ -14881,7 +14881,7 @@
           "about": [
             "hybrid-linear-attention-architecture"
           ],
-          "source": "线性注意力时代的推理架构之一：Hybrid架构",
+          "source": "线性注意力时代的推理架构系列01：Hybrid架构",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.8,
@@ -14898,7 +14898,7 @@
           "about": [
             "hybrid-linear-attention-architecture"
           ],
-          "source": "线性注意力时代的推理架构之一：Hybrid架构",
+          "source": "线性注意力时代的推理架构系列01：Hybrid架构",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.85,
@@ -14916,7 +14916,7 @@
             "hybrid-linear-attention-architecture",
             "prefix-caching"
           ],
-          "source": "线性注意力时代的推理架构之一：Hybrid架构",
+          "source": "线性注意力时代的推理架构系列01：Hybrid架构",
           "first_seen": "2026-06-22",
           "last_updated": "2026-11-07",
           "confidence": 0.85,
@@ -15935,7 +15935,7 @@
           "about": [
             "llm-serving"
           ],
-          "source": "线性注意力时代的推理架构之二：Prefix-Caching",
+          "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-11-16",
           "last_updated": "2026-11-16",
           "confidence": 0.75,
@@ -16071,7 +16071,7 @@
           "status": "active",
           "evidence": "传统 RAG 的 chunk 质量依赖分块策略，每次查询从原始文档重新检索碎片。LLM Wiki 的文章由 LLM 编译保证质量（已综合、交叉引用），好的回答可写回 wiki 形成自增长循环——Karpathy 所说的 \"the wiki compounds over time\"。",
           "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验",
+          "review": "2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道系列01：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验",
           "about_relations": [
             {
               "source": "llm-wiki",
@@ -19606,7 +19606,7 @@
           "about": [
             "personal-knowledge-compiler"
           ],
-          "source": "与AI相处之道：从工具到认知伙伴",
+          "source": "与AI相处之道系列01：从工具到认知伙伴",
           "first_seen": "",
           "last_updated": "2026-11-16",
           "confidence": 0.6,
@@ -19844,7 +19844,7 @@
           "about": [
             "prefix-caching"
           ],
-          "source": "线性注意力时代的推理架构之二：Prefix-Caching",
+          "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.9,
@@ -19861,7 +19861,7 @@
           "about": [
             "prefix-caching"
           ],
-          "source": "线性注意力时代的推理架构之二：Prefix-Caching",
+          "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.85,
@@ -19878,7 +19878,7 @@
           "about": [
             "prefix-caching"
           ],
-          "source": "线性注意力时代的推理架构之二：Prefix-Caching",
+          "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-06-22",
           "last_updated": "2026-11-07",
           "confidence": 0.9,
@@ -19895,7 +19895,7 @@
           "about": [
             "prefix-caching"
           ],
-          "source": "线性注意力时代的推理架构之二：Prefix-Caching",
+          "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-06-22",
           "last_updated": "2026-06-22",
           "confidence": 0.8,
@@ -20209,7 +20209,7 @@
           "about": [
             "process-reward-model"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.75,
@@ -20226,7 +20226,7 @@
           "about": [
             "process-reward-model"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.7,
@@ -21733,7 +21733,7 @@
           "about": [
             "rejection-sampling-finetuning"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.7,
@@ -28229,7 +28229,7 @@
           "about": [
             "reward-design-three-inputs"
           ],
-          "source": "与AI相处之道二：内容工程师",
+          "source": "与AI相处之道系列02：内容工程师",
           "first_seen": "2026-07-28",
           "last_updated": "2026-08-04",
           "confidence": 0.7,

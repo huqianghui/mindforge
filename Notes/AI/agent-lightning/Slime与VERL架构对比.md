@@ -426,4 +426,4 @@ VERL / Slime         ← RL Infra 层（真正做权重更新的引擎）
 4. **agent-lightning 与 Slime 数据流同构**：agent-lightning 的 `runner→store→algorithm` 飞轮在哲学上与 Slime 的 `Rollout→Data Buffer→Training` 同构（method-agnostic ≈ "Agent workflow = data generation"），反而比它实际绑定的 VERL「Controller + Workers」更近；但二者不同层（agent-lightning 在 RL infra 之上），"更吻合"指"换 Slime 会更统一"，绑 VERL 是工程选型而非哲学错配——本质是 Agent RL 逼出的"数据流"形状在不同层的殊途同归；
 5. **迁移决策取决于规模与瓶颈**：上 MoE / 100B+ / RL scaling 向 Megatron 演进时，Slime 的强绑定成优势；70B 以下、FSDP 够用、需要多 backend 时，VERL 的通用性更省事；架构同构性是加分项而非决定项。Slime 非 drop-in replacement。
 
-> 相关：[Agent Lightning 系列 07：强化学习与 VERL 入门](Agent-Lightning系列07：强化学习与VERL入门.md)、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)、[SGLang 与 vLLM 的基因之争](../inference/SGLang与vLLM的基因之争.md)、[线性注意力时代的推理架构之三：vLLM 与 SGLang](../inference/线性注意力时代的推理架构之三：vLLM与SGLang.md)
+> 相关：[Agent Lightning 系列 07：强化学习与 VERL 入门](Agent-Lightning系列07：强化学习与VERL入门.md)、[Agent Lightning 系列 02：框架全景](Agent-Lightning系列02：框架全景.md)、[SGLang 与 vLLM 的基因之争](../inference/SGLang与vLLM的基因之争.md)、[线性注意力时代的推理架构 系列 03：vLLM 与 SGLang](../inference/线性注意力时代的推理架构系列03：vLLM与SGLang.md)

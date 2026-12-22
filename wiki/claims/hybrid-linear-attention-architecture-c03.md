@@ -9,7 +9,7 @@ tags:
 ### Claim: Hybrid 交错堆叠——多数线性层省显存，少数全注意力层保召回
 - **ID**：hybrid-linear-attention-architecture-c03
 - **关于**：[[hybrid-linear-attention-architecture]]
-- **来源**：[[线性注意力时代的推理架构之一：Hybrid架构]]
+- **来源**：[[线性注意力时代的推理架构系列01：Hybrid架构]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-06-22
 - **置信度**：0.85

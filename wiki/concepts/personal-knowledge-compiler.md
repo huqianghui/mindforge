@@ -58,7 +58,7 @@ related:
 
 - 2026-12-06：与新建的 [[graphrag]] 互指 `contrasts`；"边只来自自己写过的东西"一条漂移复核，结论不变。
 - 2026-12-02：《Obsidian 里的三种知识图谱》补"边只来自自己写过的东西"这一局限；"知识图谱可视化"Claim 补 12-01 时点数字。
-- 2026-11-16：完备性补抽 [[与AI相处之道：从工具到认知伙伴]]，新增 1 条 Claim。
+- 2026-11-16：完备性补抽 [[与AI相处之道系列01：从工具到认知伙伴]]，新增 1 条 Claim。
 - 2026-08-30：注入获取/编译分工 Claim（Computer Use 系列五 + inbox/codex 协议实际走通）。
 - 2026-08-16：Graph Engineering 讨论把 PKC 置入 GraphRAG 坐标系——wikilink vault=80% 图索引、PKC 位于 linter+eval 全球空白 gap 中。4 月的基础 Claims 维持 stale，等 PKC 系列新文复核。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 4、待定 1、确认 1
@@ -72,7 +72,7 @@ related:
 
 ## 来源日记
 
-- [[与AI相处之道：从工具到认知伙伴]] — 用 AI 学习还是用 AI 偷懒，以及 PKC 自评
+- [[与AI相处之道系列01：从工具到认知伙伴]] — 用 AI 学习还是用 AI 偷懒，以及 PKC 自评
 - [[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]] — PKC 实践文章
 - [[2026-04-13-周一]] — 四层知识模型演进、五项高维度改进实施
 - [[Graph-Engineering的三重含义]] — wikilink vault=80% GraphRAG 索引、实体消解从构造上解决、linter+eval 全球空白 gap

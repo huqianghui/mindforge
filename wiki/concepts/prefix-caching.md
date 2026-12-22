@@ -80,8 +80,8 @@ related:
 
 - [[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]] — 分布式推理编排与单机引擎分层、agent hints、KV 感知路由与 pinning
 - [[2026-06-22-周一]] — speculative decoding 与 prefix caching 在 Hybrid 上的冲突、客户落地分步处理
-- [[线性注意力时代的推理架构之二：Prefix-Caching]] — 两条假设、三个障碍、双缓存难题、多模态杀手
-- [[线性注意力时代的推理架构之三：vLLM与SGLang]] — vLLM Hybrid KV Cache Manager 与 SGLang MambaRadixCache 框架支持对比
+- [[线性注意力时代的推理架构系列02：Prefix-Caching]] — 两条假设、三个障碍、双缓存难题、多模态杀手
+- [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — vLLM Hybrid KV Cache Manager 与 SGLang MambaRadixCache 框架支持对比
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 跨厂商缓存命中价对比、峰谷分时计费、prompt 结构稳定性选型判据
 - [[Prompt-Cache系列01：两代缓存框架对比]] — 两代框架总对照、缓存位置与路由、Redis 之问
 - [[Prompt-Cache系列02：显式断点与Cache-Write计费]] — 断点槽位规则、计费公式与 break-even、诊断工具

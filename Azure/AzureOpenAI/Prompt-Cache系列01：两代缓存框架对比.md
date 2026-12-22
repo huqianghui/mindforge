@@ -22,7 +22,7 @@ GPT-5.6 把 prompt caching 从一个"透明的后台优化"变成了**可控制�
 
 官方明确缓存覆盖**完整渲染上下文（full rendered context）**：OpenAI 隐藏指令（hidden system content）、developer 消息、工具定义（tool definitions）、会话历史（含文本、图片、文档和受支持的音频）。复用要求**整个渲染前缀逐字节匹配**——断点之前任何内容或相关设置变化，都会使之后的前缀无法匹配既有条目。
 
-这与推理引擎层的 prefix caching 是同一件事的服务化封装，概念背景见 [prefix-caching](../../wiki/concepts/prefix-caching.md)；为什么 Hybrid 注意力架构做这件事更难，见[线性注意力时代的推理架构之二](../../Notes/AI/inference/线性注意力时代的推理架构之二：Prefix-Caching.md)。
+这与推理引擎层的 prefix caching 是同一件事的服务化封装，概念背景见 [prefix-caching](../../wiki/concepts/prefix-caching.md)；为什么 Hybrid 注意力架构做这件事更难，见[线性注意力时代的推理架构 系列 02](../../Notes/AI/inference/线性注意力时代的推理架构系列02：Prefix-Caching.md)。
 
 ## 两代框架总对照
 
@@ -113,5 +113,5 @@ GPT-5.6 及以后的变化可以概括为"三个换轨"：
 - [Prompt Cache 系列 02：显式断点与 Cache Write 计费](Prompt-Cache系列02：显式断点与Cache-Write计费.md) — 断点槽位、计费公式、prompt 渲染顺序与诊断工具
 - [Prompt Cache 系列 03：Luna 图文缓存实测](Prompt-Cache系列03：Luna图文缓存实测.md) — 实测方法学与异常分析
 - [prefix-caching](../../wiki/concepts/prefix-caching.md) — 推理引擎层的 prefix caching 概念
-- [线性注意力时代的推理架构之二：Prefix Caching](../../Notes/AI/inference/线性注意力时代的推理架构之二：Prefix-Caching.md) — 架构层视角
+- [线性注意力时代的推理架构 系列 02：Prefix Caching](../../Notes/AI/inference/线性注意力时代的推理架构系列02：Prefix-Caching.md) — 架构层视角
 - [Scaling Agentic AI with NVIDIA Dynamo on Azure](../../Notes/AI/inference/Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure.md) — 分布式 KV cache 的业界方案对照

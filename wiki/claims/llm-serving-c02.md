@@ -9,7 +9,7 @@ tags:
 ### Claim: 缓存是贯穿五层的主线——架构决定缓存的形状，引擎决定能不能跨请求复用，编排决定请求能不能落到持有缓存的机器上，API 决定命中怎么计费；任何一层断掉，命中率都会掉到零
 - **ID**：llm-serving-c02
 - **关于**：[[llm-serving]]
-- **来源**：[[线性注意力时代的推理架构之二：Prefix-Caching]]、[[线性注意力时代的推理架构之三：vLLM与SGLang]]、[[SGLang与vLLM的基因之争]]、[[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]]
+- **来源**：[[线性注意力时代的推理架构系列02：Prefix-Caching]]、[[线性注意力时代的推理架构系列03：vLLM与SGLang]]、[[SGLang与vLLM的基因之争]]、[[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16
 - **置信度**：0.75

@@ -80,7 +80,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 ## 来源日记
 
 - [[agentgateway的定位与扩展机制]] — Inference Routing 作为 ext_proc 扩展的完整例子（Claim 已移至 [[inference-routing]]）
-- [[线性注意力时代的推理架构之一：Hybrid架构]] / [[线性注意力时代的推理架构之二：Prefix-Caching]] / [[线性注意力时代的推理架构之三：vLLM与SGLang]] — 架构、缓存失效、引擎现状
+- [[线性注意力时代的推理架构系列01：Hybrid架构]] / [[线性注意力时代的推理架构系列02：Prefix-Caching]] / [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — 架构、缓存失效、引擎现状
 - [[SGLang与vLLM的基因之争]] — token-centric 与 prefix-centric
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 六层降本与每成功任务成本
 - [[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]] — 控制面与引擎分层、agent 负载下的编排

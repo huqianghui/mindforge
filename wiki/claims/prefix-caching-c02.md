@@ -9,7 +9,7 @@ tags:
 ### Claim: 线性注意力的循环状态破坏 prefix caching 的三条假设
 - **ID**：prefix-caching-c02
 - **关于**：[[prefix-caching]]
-- **来源**：[[线性注意力时代的推理架构之二：Prefix-Caching]]
+- **来源**：[[线性注意力时代的推理架构系列02：Prefix-Caching]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-06-22
 - **置信度**：0.85

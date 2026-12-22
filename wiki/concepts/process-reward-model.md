@@ -62,5 +62,5 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 
 ## 来源日记
 
-- [[与AI相处之道二：内容工程师]] — ORM vs PRM 对比表、Let's Verify Step by Step / Math-Shepherd、专家标注价值（2026-07-28）
+- [[与AI相处之道系列02：内容工程师]] — ORM vs PRM 对比表、Let's Verify Step by Step / Math-Shepherd、专家标注价值（2026-07-28）
 - [[FinOps系列02：数据飞轮与RSI]] — RLVR 两个工程限制（覆盖面 / 延迟与稀疏）与近端代理三件（2026-09-26）

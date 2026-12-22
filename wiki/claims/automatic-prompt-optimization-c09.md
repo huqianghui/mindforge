@@ -9,7 +9,7 @@ tags:
 ### Claim: 语感类主观评估的降噪三件套——pairwise 差分、BARS 锚定样例、受控改写实验
 - **ID**：automatic-prompt-optimization-c09
 - **关于**：[[automatic-prompt-optimization]]
-- **来源**：[[与AI相处之道二：内容工程师]]
+- **来源**：[[与AI相处之道系列02：内容工程师]]
 - **首次出现**：2026-07-28
 - **最近更新**：2026-08-04
 - **置信度**：0.7

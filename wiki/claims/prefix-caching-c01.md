@@ -9,7 +9,7 @@ tags:
 ### Claim: prefix caching 成立的两条隐含假设
 - **ID**：prefix-caching-c01
 - **关于**：[[prefix-caching]]
-- **来源**：[[线性注意力时代的推理架构之二：Prefix-Caching]]
+- **来源**：[[线性注意力时代的推理架构系列02：Prefix-Caching]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-06-22
 - **置信度**：0.9

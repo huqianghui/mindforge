@@ -1,12 +1,12 @@
 ---
-title: 线性注意力时代的推理架构之三：vLLM 与 SGLang
+title: 线性注意力时代的推理架构 系列 03：vLLM 与 SGLang
 created: 2026-06-22
 tags: [inference, vllm, sglang, prefix-caching, radixattention, mamba-cache, qwen3.5, tuning, benchmark]
 ---
 
-# 线性注意力时代的推理架构之三：vLLM 与 SGLang
+# 线性注意力时代的推理架构 系列 03：vLLM 与 SGLang
 
-> 系列收尾篇（持续更新）。承接 [线性注意力时代的推理架构之一：Hybrid 架构](线性注意力时代的推理架构之一：Hybrid架构.md) 与 [线性注意力时代的推理架构之二：Prefix Caching](线性注意力时代的推理架构之二：Prefix-Caching.md)，落到工程：**两大推理框架当前对 Hybrid + 多模态模型支持到什么程度，怎么调，怎么压测。**
+> 系列收尾篇（持续更新）。承接 [线性注意力时代的推理架构 系列 01：Hybrid 架构](线性注意力时代的推理架构系列01：Hybrid架构.md) 与 [线性注意力时代的推理架构 系列 02：Prefix Caching](线性注意力时代的推理架构系列02：Prefix-Caching.md)，落到工程：**两大推理框架当前对 Hybrid + 多模态模型支持到什么程度，怎么调，怎么压测。**
 
 ---
 

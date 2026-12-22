@@ -10,7 +10,7 @@ tags:
 - **ID**：human-ai-collaboration-c02
 - **关于**：[[human-ai-collaboration]]、[[critical-thinking]]
 - **关于关系**：[[human-ai-collaboration]] `uses` [[critical-thinking]]
-- **来源**：[[与AI相处之道三：AI时代的健脑房]]
+- **来源**：[[与AI相处之道系列03：AI时代的健脑房]]
 - **首次出现**：2026-12-11
 - **最近更新**：2026-12-13
 - **置信度**：0.7

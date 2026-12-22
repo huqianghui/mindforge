@@ -57,7 +57,7 @@ Hybrid 线性注意力架构是 2025–2026 年 LLM 推理架构的范式迁移�
 ## 来源日记
 
 - [[2026-06-22-周一]] — Qwen3.5 Prefix Caching 失效调研、Hybrid 架构与三篇系列文章
-- [[线性注意力时代的推理架构之一：Hybrid架构]] — Transformer/Mamba/GDN/Hybrid 架构差异
-- [[线性注意力时代的推理架构之二：Prefix-Caching]] — 循环状态为何破坏前缀缓存
-- [[线性注意力时代的推理架构之三：vLLM与SGLang]] — 框架支持对比与调优
+- [[线性注意力时代的推理架构系列01：Hybrid架构]] — Transformer/Mamba/GDN/Hybrid 架构差异
+- [[线性注意力时代的推理架构系列02：Prefix-Caching]] — 循环状态为何破坏前缀缓存
+- [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — 框架支持对比与调优
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — Qwen GDN+QSA 与 GLM 线性+稀疏双实现、内核级读数口径

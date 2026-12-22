@@ -60,6 +60,6 @@ related:
 
 ## 来源日记
 
-- [[与AI相处之道三：AI时代的健脑房]] — 组合效应与批判性思考两项研究、认知经济学三维与 DPI、交付与训练、教练也在成长
-- [[与AI相处之道：从工具到认知伙伴]] — 用 AI 学习还是用 AI 偷懒（相关 Claim 在 [[personal-knowledge-compiler]]）
-- [[与AI相处之道二：内容工程师]] — 人做 reward model 的角色纪律（相关 Claim 在 [[generation-evaluation-separation]]）
+- [[与AI相处之道系列03：AI时代的健脑房]] — 组合效应与批判性思考两项研究、认知经济学三维与 DPI、交付与训练、教练也在成长
+- [[与AI相处之道系列01：从工具到认知伙伴]] — 用 AI 学习还是用 AI 偷懒（相关 Claim 在 [[personal-knowledge-compiler]]）
+- [[与AI相处之道系列02：内容工程师]] — 人做 reward model 的角色纪律（相关 Claim 在 [[generation-evaluation-separation]]）

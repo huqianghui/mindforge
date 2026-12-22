@@ -95,6 +95,6 @@ related:
 - [[Agent-Lightning系列05：SFT路线剖析]] — reward 造标签、target 是评分键、自蒸馏 vs 蒸馏、SFT vs RL 场景边界、工具调用 SFT、单轮 vs 多轮记录
 - [[2026-06-28-RAFT拒绝采样微调]] — RAFT 三步框架、reward 只检票、RAFT vs STaR、demo 退化诊断、社区现状
 - [[Agent-Lightning系列06：SFT实战]] — 实战跑通、动态飞轮实验、K=1 慢爬复盘
-- [[与AI相处之道二：内容工程师]] — 专家示范轨迹当 SFT 数据、"过程和结果都好"的 PRM 级筛选（2026-07-28）
+- [[与AI相处之道系列02：内容工程师]] — 专家示范轨迹当 SFT 数据、"过程和结果都好"的 PRM 级筛选（2026-07-28）
 - [[GPT-6.3-Astra升级背后的后训练逻辑]] — CodingDINO-Single 保留多轮质量 85.4%、仍需多轮的动画与边缘、token 成本低 5~7 倍
 

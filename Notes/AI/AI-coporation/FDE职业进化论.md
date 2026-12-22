@@ -551,7 +551,7 @@ FDE 不是老师（教完就走），不是保姆（替你做事），不是工�
 ## 参考
 
 - [构建 AI Native CSU Team](构建AI-Native-CSU-Team.md) — 四层递进框架、四个结构性条件
-- [与 AI 相处之道：从工具到认知伙伴](与AI相处之道：从工具到认知伙伴.md) — 认知主权、PKC、两种用 AI 的人
+- [与 AI 相处之道 系列 01：从工具到认知伙伴](与AI相处之道系列01：从工具到认知伙伴.md) — 认知主权、PKC、两种用 AI 的人
 - [Vibe Coding 系列 01：Harness Engineering 的来龙去脉](../vibe-coding/Vibe-Coding系列01：Harness-Engineering的来龙去脉.md) — Harness "长出来而非设计出来"、Harness 必须可拆卸
 - [Vibe Coding 系列 02：架构师视角的 Harness 实践](../vibe-coding/Vibe-Coding系列02：架构师视角的Harness实践.md) — One Person Team、架构师先验知识编码
 - [Vibe Coding 系列 07：Coding Agent 时代的代码复用](../vibe-coding/Vibe-Coding系列07：Coding-Agent时代的代码复用.md) — "用约束让 Agent 不得不复用"

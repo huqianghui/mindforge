@@ -97,5 +97,5 @@ related:
 
 - [[2026-06-22-周一]] — llama.cpp vs SGLang 支持对比、客户场景落地分步处理、收益预期
 - [[SGLang与vLLM的基因之争]] — token-centric vs prefix-centric 基因、RadixAttention 时间线、MambaRadixCache 本质
-- [[线性注意力时代的推理架构之三：vLLM与SGLang]] — 框架支持对比与调优、压测计划
+- [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — 框架支持对比与调优、压测计划
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 六层降本归因拆分、每成功任务成本口径、GLM 基于 SGLang 的专用引擎与 EPD 分离

@@ -10,7 +10,7 @@ tags:
 - **ID**：hybrid-linear-attention-architecture-c04
 - **关于**：[[hybrid-linear-attention-architecture]]、[[prefix-caching]]
 - **关于关系**：[[hybrid-linear-attention-architecture]] `constrains` [[prefix-caching]]
-- **来源**：[[线性注意力时代的推理架构之一：Hybrid架构]]
+- **来源**：[[线性注意力时代的推理架构系列01：Hybrid架构]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-11-07
 - **置信度**：0.85

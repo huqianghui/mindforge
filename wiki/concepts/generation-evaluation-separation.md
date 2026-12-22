@@ -93,7 +93,7 @@ related:
 - [[Spec-Kit系列00：SDD、TDD与V-Model融合]] — "AI 起草，人类拍板，脚本验证"（合规/规格验证域实例）
 - [[从Evaluator到Reward-Function]] — judge ≠ policy 分离是 reward hacking 第一道防线（训练循环域实例）
 - [[Orca使用笔记01：多Agent编排与远程互动]] — 编写权给 Agent、手机保留指挥+审阅+提交（人机异步分工实例）
-- [[与AI相处之道二：内容工程师]] — 人肉 gen-eval 系统、"你就是 reward model"（人机协作角色纪律实例）
+- [[与AI相处之道系列02：内容工程师]] — 人肉 gen-eval 系统、"你就是 reward model"（人机协作角色纪律实例）
 - [[Blender系列04：人物面试动画实战]] — 验证报告陈述纪律（能力/执行分陈、数字绑定测量对象）
 - [[Prompt-Cache系列03：Luna图文缓存实测]] — 缓存 benchmark 测量纪律与异常定性措辞（缓存域续证）
 - [[Voice-Live系列03：数字人出场延迟优化]] — 延迟分解测量方法学与直连对照组设计（延迟域续证）

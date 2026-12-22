@@ -9,7 +9,7 @@ tags:
 ### Claim: 内容工程师是人肉评估侧编译器——"你就是 reward model"
 - **ID**：generation-evaluation-separation-c07
 - **关于**：[[generation-evaluation-separation]]
-- **来源**：[[与AI相处之道二：内容工程师]]
+- **来源**：[[与AI相处之道系列02：内容工程师]]
 - **首次出现**：2026-07-28
 - **最近更新**：2026-08-04
 - **置信度**：0.7

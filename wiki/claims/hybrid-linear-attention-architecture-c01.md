@@ -9,7 +9,7 @@ tags:
 ### Claim: 三类架构的本质差异在"记忆怎么存"
 - **ID**：hybrid-linear-attention-architecture-c01
 - **关于**：[[hybrid-linear-attention-architecture]]
-- **来源**：[[线性注意力时代的推理架构之一：Hybrid架构]]
+- **来源**：[[线性注意力时代的推理架构系列01：Hybrid架构]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-06-22
 - **置信度**：0.85

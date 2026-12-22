@@ -10,9 +10,9 @@
 
 ### Notes/AI/AI-coporation
 
-- [与 AI 相处之道：从工具到认知伙伴](Notes/AI/AI-coporation/与AI相处之道：从工具到认知伙伴.md)
-- [与 AI 相处之道二：内容工程师](Notes/AI/AI-coporation/与AI相处之道二：内容工程师.md)
-- [与 AI 相处之道三：AI 时代的健脑房](Notes/AI/AI-coporation/与AI相处之道三：AI时代的健脑房.md)
+- [与 AI 相处之道 系列 01：从工具到认知伙伴](Notes/AI/AI-coporation/与AI相处之道系列01：从工具到认知伙伴.md)
+- [与 AI 相处之道 系列 02：内容工程师](Notes/AI/AI-coporation/与AI相处之道系列02：内容工程师.md)
+- [与 AI 相处之道 系列 03：AI 时代的健脑房](Notes/AI/AI-coporation/与AI相处之道系列03：AI时代的健脑房.md)
 - [构建 AI Native CSU Team](Notes/AI/AI-coporation/构建AI-Native-CSU-Team.md)
 - [FDE 职业进化论](Notes/AI/AI-coporation/FDE职业进化论.md)
 
@@ -200,9 +200,9 @@
 
 ### Notes/AI/inference
 
-- [线性注意力时代的推理架构之一：Hybrid 架构](Notes/AI/inference/线性注意力时代的推理架构之一：Hybrid架构.md)
-- [线性注意力时代的推理架构之二：Prefix Caching](Notes/AI/inference/线性注意力时代的推理架构之二：Prefix-Caching.md)
-- [线性注意力时代的推理架构之三：vLLM 与 SGLang](Notes/AI/inference/线性注意力时代的推理架构之三：vLLM与SGLang.md)
+- [线性注意力时代的推理架构 系列 01：Hybrid 架构](Notes/AI/inference/线性注意力时代的推理架构系列01：Hybrid架构.md)
+- [线性注意力时代的推理架构 系列 02：Prefix Caching](Notes/AI/inference/线性注意力时代的推理架构系列02：Prefix-Caching.md)
+- [线性注意力时代的推理架构 系列 03：vLLM 与 SGLang](Notes/AI/inference/线性注意力时代的推理架构系列03：vLLM与SGLang.md)
 - [SGLang 与 vLLM 的基因之争](Notes/AI/inference/SGLang与vLLM的基因之争.md)
 - [Scaling Agentic AI with NVIDIA Dynamo on Azure](Notes/AI/inference/Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure.md)
 - [Qwen3.8-Flash 与 GLM-5.3-Flash 的降本解剖](Notes/AI/inference/Qwen3.8-Flash与GLM-5.3-Flash的降本解剖.md)
