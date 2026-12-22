@@ -137,6 +137,7 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 
 ## 相关
 
+- [Computer Use 与 Browser Use 系列 11：自己做一个 Skydive](Computer-Use与Browser-Use系列11：自己做一个Skydive.md)：用 gpt-live-1.2 和 Codex App Server 自己做，实测看准与说出动作各要多久
 - [Computer Use 与 Browser Use 系列 03：自己实现](Computer-Use与Browser-Use系列03：自己实现.md)：回合制 action loop 的协议层与执行层实现
 - [Computer Use 与 Browser Use 系列 04：产品化](Computer-Use与Browser-Use系列04：产品化.md)：模型提议、策略放行、执行器落地的三权分立
 - [Computer Use 与 Browser Use 系列 09：三条执行路径对比](Computer-Use与Browser-Use系列09：三条执行路径对比.md)：观察策略决定 token 成本

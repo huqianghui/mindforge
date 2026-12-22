@@ -110,6 +110,7 @@
 - [Computer Use 与 Browser Use 系列 08：Jev 与 Codex 实践](Notes/AI/computer-use/Computer-Use与Browser-Use系列08：Jev与Codex实践.md)
 - [Computer Use 与 Browser Use 系列 09：三条执行路径对比](Notes/AI/computer-use/Computer-Use与Browser-Use系列09：三条执行路径对比.md)
 - [Computer Use 与 Browser Use 系列 10：从轮询到流式](Notes/AI/computer-use/Computer-Use与Browser-Use系列10：从轮询到流式.md)
+- [Computer Use 与 Browser Use 系列 11：自己做一个 Skydive](Notes/AI/computer-use/Computer-Use与Browser-Use系列11：自己做一个Skydive.md)
 
 ### Notes/AI/agent-lightning
 

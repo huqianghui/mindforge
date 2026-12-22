@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="500" viewBox="0 0 1160 500" font-family="-apple-system, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', sans-serif">
+  <rect width="1160" height="500" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#1e1b4b">“看一下 price 文件里的单价和数量，在计算器上算出总价”</text>
+  <text x="40" y="70" font-size="14" fill="#6b7280">真实桌面一次实测。时间从用户说完算起；计算器最后显示 37 × 12 = 444</text>
+
+  <!-- time axis: x0=170, 19 px per second, 0..48 s -->
+  <g font-size="12" fill="#9ca3af">
+    <line x1="170" y1="110" x2="170" y2="390" stroke="#eef2ff"/>
+    <line x1="360" y1="110" x2="360" y2="390" stroke="#eef2ff"/>
+    <line x1="550" y1="110" x2="550" y2="390" stroke="#eef2ff"/>
+    <line x1="740" y1="110" x2="740" y2="390" stroke="#eef2ff"/>
+    <line x1="930" y1="110" x2="930" y2="390" stroke="#eef2ff"/>
+    <line x1="1082" y1="110" x2="1082" y2="390" stroke="#eef2ff"/>
+    <text x="170" y="408" text-anchor="middle">0</text>
+    <text x="360" y="408" text-anchor="middle">10 s</text>
+    <text x="550" y="408" text-anchor="middle">20 s</text>
+    <text x="740" y="408" text-anchor="middle">30 s</text>
+    <text x="930" y="408" text-anchor="middle">40 s</text>
+    <text x="1082" y="408" text-anchor="middle">48 s</text>
+  </g>
+
+  <!-- lanes -->
+  <text x="40" y="168" font-size="16" font-weight="700" fill="#4338ca">GPT-Live</text>
+  <text x="40" y="188" font-size="13" fill="#6b7280">听、看、点</text>
+  <text x="40" y="298" font-size="16" font-weight="700" fill="#be185d">Codex</text>
+  <text x="40" y="318" font-size="13" fill="#6b7280">读文件、推理</text>
+  <line x1="170" y1="172" x2="1090" y2="172" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="170" y1="302" x2="1090" y2="302" stroke="#fbcfe8" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Live: delegates at 1.0 s -->
+  <circle cx="189" cy="172" r="8" fill="#4338ca"/>
+  <text x="200" y="146" font-size="13" fill="#312e81">1.0 s 发起委托，说一句“我让后台去读”</text>
+  <path d="M189 180 L189 294" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- Codex bar 1.0 -> 37.8 -->
+  <rect x="189" y="288" width="699" height="28" rx="6" fill="#f472b6"/>
+  <text x="538" y="307" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Codex 只读查找 price 文件（Terra，冷启动）36.8 s</text>
+
+  <!-- return at 37.8 -->
+  <path d="M888 288 L888 182" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="896" y="248" font-size="13" fill="#831843">37.8 s 回传</text>
+  <text x="896" y="266" font-size="13" fill="#831843">“单价 37 元，数量 12”</text>
+
+  <!-- Live presses 39.7 .. 46.2 -->
+  <rect x="924" y="160" width="124" height="24" rx="6" fill="#6366f1"/>
+  <g fill="#ffffff">
+    <circle cx="924" cy="172" r="3"/><circle cx="947" cy="172" r="3"/><circle cx="964" cy="172" r="3"/>
+    <circle cx="984" cy="172" r="3"/><circle cx="1004" cy="172" r="3"/><circle cx="1021" cy="172" r="3"/><circle cx="1048" cy="172" r="3"/>
+  </g>
+  <text x="900" y="120" font-size="13" fill="#312e81">39.7~46.2 s 按编号点完</text>
+  <text x="900" y="138" font-size="13" fill="#312e81">AC 3 7 × 1 2 =（7 次，6.5 s）</text>
+  <text x="1056" y="200" font-size="14" font-weight="700" fill="#312e81">444</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- takeaway -->
+  <rect x="40" y="432" width="1080" height="46" rx="8" fill="#f5f3ff"/>
+  <text x="60" y="461" font-size="15" fill="#3730a3">46 秒里有 37 秒在等 Codex：GPT-Live 碰不到文件，这一步只能交出去；轮到操作界面时，7 次按键只用了 6.5 秒。</text>
+</svg>
