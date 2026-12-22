@@ -192,7 +192,7 @@ description: Voice Live 数字人语音 Agent 系列的导读页，不含新内�
 - [15 十一](Voice-Live系列15：realtime模型与数字人.md#十一待验)：模型自产音频下口型是否对词（录屏人眼 / CV）；realtime 延迟同日各 3 次；音频型 EoU @1000 持平重复确认、700 变质机理；真人录音；GPT-Live-1 八项（[15 九](Voice-Live系列15：realtime模型与数字人.md#九gpt-live-1-的待测清单)）
 - [17 九](Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析.md#九待验)：企业安全客户端 UDP 端口钉死的复现与反馈、WebSocket 下发数字人的弱网表现与首帧延迟、自建 TURN over TLS 能否绕开。
 - [18 十](Voice-Live系列18：走向全双工与视频流输入.md#十待验)：GPT-Live-1.2 在目标订阅的区域、配额与 Azure 上的视频协商；中文场景的全双工判停与打断；前台视觉窗口与采样频率；委派带画面的成本；数字人下行与视频上行能否共存。
-- [19 七](Voice-Live系列19：附和与原生全双工.md#七中文对照测试录音与结果)：中文"嗯"对照已做（合成语音 45 个会话，[六个测试场景](Voice-Live系列19：附和与原生全双工.md#73-测试场景)，录音在[对照页](https://huqianghui.github.io/mindforge/voicelive-backchannel/)）；真人语音、扬声器回声、数字人仍待测。
+- [19 七](Voice-Live系列19：附和与原生全双工.md#七中文对照测试录音与结果)：中文对照测试已做（合成语音 45 个会话，[六个测试场景](Voice-Live系列19：附和与原生全双工.md#73-测试场景)，录音在[Semantic VAD 判停与原生全双工对照页](https://huqianghui.github.io/mindforge/voicelive-turn-vs-duplex/)）；真人语音、扬声器回声、数字人仍待测。
 - [16 九](Voice-Live系列16：传输层概念对齐.md#九待验)：最终选中候选对类型多网络复测（补系列10 的 n=3）；直连可行时 relay 为何仍胜出；answer 是否 `a=ice-lite`（对端为 srflx 且主动检测，已基本排除 lite）；封 UDP 后 TURN 的 TCP / TLS 能否恢复画面；语音 WebRTC 是否下发 TURN；WebRTC 音轨路上打断是否生效。
 
 ## 四、已定决策与不做项速查

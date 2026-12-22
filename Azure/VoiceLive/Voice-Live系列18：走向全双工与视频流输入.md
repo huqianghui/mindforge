@@ -160,4 +160,4 @@ GPT-Live 这个名字本身也是这样一个分层的例子。Azure 的[概念�
 - 委派带画面的延迟和 token 成本，和客户端委派只给结构化状态相比差多少。
 - 同一页面里同时有 Voice Live 数字人下行和 GPT-Live 视频上行时，两路 WebRTC 能否共存。
 - Voice Live 的 GPT-Live 路径：建连已验证（见第八节）；委派实际跑一次任务的延迟与结果回传，这条路径上能否挂数字人，仍待验。
-- 中文的"嗯"：合成语音的对照已做（12 月 22 日，45 个会话），结果见[系列 19 第七节](Voice-Live系列19：附和与原生全双工.md#七中文对照测试录音与结果)，45 段录音在[中文"嗯"对照页](https://huqianghui.github.io/mindforge/voicelive-backchannel/)；真人语音和扬声器回声下的表现还没测。
+- 中文的"嗯"：合成语音的对照已做（12 月 22 日，45 个会话），结果见[系列 19 第七节](Voice-Live系列19：附和与原生全双工.md#七中文对照测试录音与结果)，45 段录音在[Semantic VAD 判停与原生全双工对照页](https://huqianghui.github.io/mindforge/voicelive-turn-vs-duplex/)；真人语音和扬声器回声下的表现还没测。
