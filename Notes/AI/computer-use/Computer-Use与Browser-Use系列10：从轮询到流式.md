@@ -124,7 +124,7 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 
 真正会变的是 GUI agent 这个领域。桌面是"没有物理、传感器完美、动作确定"的理想具身环境，没有仿真到真机的差距。Skydive 把它从回合制推到流式，之后基准、训练方式、harness 形态都会跟着改。
 
-机器人那边有一条 Skydive 绕不开的约束：Skydive 的推理在云端，GUI 能容忍百毫秒级的网络延迟，50 Hz 的机械臂不能。所以同样的"连续流进、动作流出"模式，机器人上会落成边缘小模型加云端大模型的快慢分工，也就是 [System One Model](../../../wiki/concepts/system-one-model.md) 那页讲的结构，以及 [VLA 页](../../../wiki/concepts/vision-language-action-model.md)上"分层是能力结构，不必然是部署结构"那条。Skydive 更像是把"慢系统"也拉到了流式速度，而不是取消快慢分层。
+机器人那边有一条 Skydive 绕不开的约束：Skydive 的推理在云端，GUI 能容忍百毫秒级的网络延迟，50 Hz 的机械臂不能。所以同样的"连续流进、动作流出"模式，机器人上会落成边缘小模型加云端大模型的快慢分工，也就是 [VLA 页](../../../wiki/concepts/vision-language-action-model.md)上"分层是能力结构，不必然是部署结构"那条（几家的快慢分层放在一起比，见 [系列 12：实时智能体的快慢分层](Computer-Use与Browser-Use系列12：实时智能体的快慢分层.md)）。Skydive 更像是把"慢系统"也拉到了流式速度，而不是取消快慢分层。
 
 对多模型 harness 路线的影响可能比对 VLA 更大。这个形态下模型不可插拔，开源 harness 要等有开源的流式模型才能跟上。我估计是一年上下的时间差，这一条是推测。
 
@@ -145,7 +145,7 @@ OpenAI 工程师在发布直播里说的另一句也要记：模型、网络、�
 - [Agent = Model + Harness](../../tool/Agent=Model+Harness.md)：第一方绑定与多模型路线之争
 - [论文阅读：StreamingVLM——Real-Time Understanding for Infinite Video Streams（0）](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（0）.md)、[上](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（1）.md)、[中](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（2）.md)、[下](../../../paper/2026-12-19-StreamingVLM-Real-Time-Understanding-for-Infinite-Video-Streams（3）.md)：第四节"注意力公式不变、能看到的 token 变了"的公开案例，权重与运行时各管什么
 - [论文阅读：Thinking in Streaming Video（1）](../../../paper/2026-12-20-Thinking-in-Streaming-Video（1）.md)、[中](../../../paper/2026-12-20-Thinking-in-Streaming-Video（2）.md)、[下](../../../paper/2026-12-20-Thinking-in-Streaming-Video（3）.md)：Watch–Think–Speak 与推理压缩记忆，奖励设计与 Skydive 式开放交互的边界
-- Wiki：[Computer Use](../../../wiki/concepts/computer-use.md)、[Turn-Taking](../../../wiki/concepts/turn-taking.md)、[实时协议选型](../../../wiki/concepts/realtime-protocol-selection.md)、[Voice Live Agent](../../../wiki/concepts/voice-live-agent.md)、[Model-Harness Codesign](../../../wiki/concepts/model-harness-codesign.md)、[System One Model](../../../wiki/concepts/system-one-model.md)、[VLA 模型](../../../wiki/concepts/vision-language-action-model.md)
+- Wiki：[Computer Use](../../../wiki/concepts/computer-use.md)、[Turn-Taking](../../../wiki/concepts/turn-taking.md)、[实时协议选型](../../../wiki/concepts/realtime-protocol-selection.md)、[Voice Live Agent](../../../wiki/concepts/voice-live-agent.md)、[Model-Harness Codesign](../../../wiki/concepts/model-harness-codesign.md)、[VLA 模型](../../../wiki/concepts/vision-language-action-model.md)
 
 ## 参考
 
