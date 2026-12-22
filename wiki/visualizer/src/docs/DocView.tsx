@@ -133,6 +133,10 @@ export default function DocView({ index, path, anchor }: DocViewProps) {
         const [ref, frag] = href.split('#');
         const resolved = resolvePath(path, ref);
         if (index.byPath.has(resolved)) return <a href={docHash(resolved, frag)}>{children}</a>;
+        // 文章里链接的视频随内容一起同步，站内直接打开播放（GitHub 文件页不一定能播）
+        if (index.assets[resolved]) {
+          return <a href={contentUrl(index.assets[resolved])} target="_blank" rel="noreferrer">{children}</a>;
+        }
         // 目录或非文章文件：回到 GitHub 上看
         return <a href={REPO_BLOB + resolved} target="_blank" rel="noreferrer">{children}</a>;
       },

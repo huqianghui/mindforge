@@ -27,7 +27,10 @@ import stats
 
 DOC_ROOTS = ("Notes/", "Azure/", "paper/", "book/", "product/", "wiki/")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")
+# 文章里用普通链接指向的视频（常见写法：动图外面套一个指向 mp4 的链接）也一起同步，站内点开即播
+VIDEO_EXT = (".mp4", ".webm", ".mov")
 RE_IMG_MD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
+RE_VIDEO_LINK = re.compile(r"\]\(([^)\s]+\.(?:mp4|webm|mov))\)", re.I)
 RE_IMG_HTML = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
 RE_TITLE = re.compile(r"^title:\s*(.+?)\s*$", re.M)
 RE_H1 = re.compile(r"^#\s+(.+?)\s*$", re.M)
@@ -76,12 +79,13 @@ def main() -> None:
         file = f"d/{key(path)}.md"
         (OUT / file).write_text(text, encoding="utf-8")
         doc_entries.append({"path": path, "title": title_of(text, path), "file": file})
-        for m in list(RE_IMG_MD.finditer(text)) + list(RE_IMG_HTML.finditer(text)):
+        refs = list(RE_IMG_MD.finditer(text)) + list(RE_IMG_HTML.finditer(text)) + list(RE_VIDEO_LINK.finditer(text))
+        for m in refs:
             ref = m.group(1)
             if ref.startswith(("http://", "https://", "data:")):
                 continue
             img = os.path.normpath(os.path.join(os.path.dirname(path), urllib.parse.unquote(ref.split("#")[0])))
-            if img in tracked_set and img.lower().endswith(IMG_EXT) and img not in assets:
+            if img in tracked_set and img.lower().endswith(IMG_EXT + VIDEO_EXT) and img not in assets:
                 file_i = f"i/{key(img)}{Path(img).suffix.lower()}"
                 shutil.copyfile(vault / img, OUT / file_i)
                 assets[img] = file_i
