@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 840" width="1440" height="840" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57534e"/></marker></defs>
+<rect width="1440" height="840" fill="#fbf8f1"/>
+<text x="50" y="56" font-size="26" font-weight="700" fill="#1c1917">等级怎么算：四条判断，命中即停</text>
+<text x="50" y="90" font-size="16" fill="#57534e">LLM 只记证据项；脚本从上往下判断，第一条满足的就是结果</text>
+<rect x="50" y="130" width="660" height="92" rx="12" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="74" y="168" font-size="17" font-weight="700" fill="#1c1917">1. 有未处理的反对证据</text>
+<text x="74" y="198" font-size="14" fill="#57534e">反对证据要人裁决：改写论断、改成限定，或退役</text>
+<line x1="710" y1="176" x2="752" y2="176" stroke="#57534e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="756" y="152" width="104" height="48" rx="24" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="808" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">待验证</text>
+<text x="756" y="220" font-size="13" fill="#57534e">状态同时置为 conflicting</text>
+<line x1="90" y1="222" x2="90" y2="246" stroke="#a8a29e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="100" y="240" font-size="13" fill="#78716c">不满足</text>
+<rect x="50" y="248" width="660" height="92" rx="12" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="74" y="286" font-size="17" font-weight="700" fill="#1c1917">2. 有一条支持的本人实测或实践</text>
+<text x="74" y="316" font-size="14" fill="#57534e">本人实测要写样本量或复现步骤，否则按二手算</text>
+<line x1="710" y1="294" x2="752" y2="294" stroke="#57534e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="756" y="270" width="104" height="48" rx="24" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="808" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">已验证</text>
+<line x1="90" y1="340" x2="90" y2="364" stroke="#a8a29e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="100" y="358" font-size="13" fill="#78716c">不满足</text>
+<rect x="50" y="366" width="660" height="92" rx="12" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="74" y="404" font-size="17" font-weight="700" fill="#1c1917">3. 有一条支持的一手证据，或支持证据来自两个以上独立来源</text>
+<text x="74" y="434" font-size="14" fill="#57534e">独立来源按发布者去重，推断不计入</text>
+<line x1="710" y1="412" x2="752" y2="412" stroke="#57534e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="756" y="388" width="104" height="48" rx="24" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="808" y="418" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">可用</text>
+<line x1="90" y1="458" x2="90" y2="482" stroke="#a8a29e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="100" y="476" font-size="13" fill="#78716c">不满足</text>
+<rect x="50" y="484" width="660" height="92" rx="12" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="74" y="522" font-size="17" font-weight="700" fill="#1c1917">4. 其他情况</text>
+<text x="74" y="552" font-size="14" fill="#57534e">只有推断，或只有单一二手来源</text>
+<line x1="710" y1="530" x2="752" y2="530" stroke="#57534e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="756" y="506" width="104" height="48" rx="24" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="808" y="536" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">待验证</text>
+<rect x="920" y="130" width="470" height="470" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="944" y="168" font-size="18" font-weight="700" fill="#1c1917">例子：三个 issue 只算一个来源</text>
+<rect x="944" y="200" width="422" height="50" rx="8" fill="#f5f5f4"/>
+<text x="960" y="222" font-size="14" font-weight="700" fill="#78716c">推断｜支持</text>
+<text x="960" y="242" font-size="13" fill="#57534e">来源文章 · 不计入来源数</text>
+<rect x="944" y="262" width="422" height="50" rx="8" fill="#f5f5f4"/>
+<text x="960" y="284" font-size="14" font-weight="700" fill="#1c1917">第三方文章｜支持</text>
+<text x="960" y="304" font-size="13" fill="#57534e">推理框架仓库 issue A · 发布者：仓库 owner</text>
+<rect x="944" y="324" width="422" height="50" rx="8" fill="#f5f5f4"/>
+<text x="960" y="346" font-size="14" font-weight="700" fill="#1c1917">第三方文章｜支持</text>
+<text x="960" y="366" font-size="13" fill="#57534e">同一仓库 issue B · 同一发布者</text>
+<rect x="944" y="386" width="422" height="50" rx="8" fill="#f5f5f4"/>
+<text x="960" y="408" font-size="14" font-weight="700" fill="#1c1917">第三方文章｜支持</text>
+<text x="960" y="428" font-size="13" fill="#57534e">同一仓库 issue C · 同一发布者</text>
+<text x="944" y="460" font-size="15" fill="#1c1917">没有反对证据，没有实测，没有一手证据；</text>
+<text x="944" y="488" font-size="15" fill="#1c1917">三个 issue 按发布者归并后只是一个来源</text>
+<text x="944" y="530" font-size="15" fill="#1c1917">→ 落到第 4 条：</text>
+<rect x="1060" y="506" width="104" height="38" rx="19" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="1112" y="531" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">待验证</text>
+<text x="944" y="576" font-size="13" fill="#57534e">再找到一份官方文档或另一个发布者的材料，就会升到可用</text>
+<text x="50" y="640" font-size="18" font-weight="700" fill="#1c1917">三档怎么用</text>
+<rect x="50" y="660" width="430" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="72" y="696" font-size="18" font-weight="700" fill="#15803d">已验证<tspan dx="10" font-size="14" font-weight="400" fill="#57534e">置信度 0.9</tspan></text>
+<text x="72" y="732" font-size="14" fill="#1c1917">自己实测或在项目里用过，可以作为推荐的依据</text>
+<rect x="500" y="660" width="430" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="522" y="696" font-size="18" font-weight="700" fill="#1d4ed8">可用<tspan dx="10" font-size="14" font-weight="400" fill="#57534e">置信度 0.75</tspan></text>
+<text x="522" y="732" font-size="14" fill="#1c1917">有一手出处或两个独立来源，可以引用，注明出处</text>
+<rect x="950" y="660" width="430" height="110" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="972" y="696" font-size="18" font-weight="700" fill="#b45309">待验证<tspan dx="10" font-size="14" font-weight="400" fill="#57534e">置信度 0.5</tspan></text>
+<text x="972" y="732" font-size="14" fill="#1c1917">只有推断或单一二手来源，用之前先核实</text>
+<text x="50" y="810" font-size="13" fill="#78716c">限定证据不降等级，但论断正文要写明条件；失效的证据跳过不算。置信度只是给图谱和方案模式用的标签，由等级派生。</text>
+</svg>

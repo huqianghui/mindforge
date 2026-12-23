@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" width="1440" height="760" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1440" height="760" fill="#f7f9fb"/>
+<text x="50" y="56" font-size="26" font-weight="700" fill="#0f172a">只有两类 Claim 会按日期过期</text>
+<text x="50" y="90" font-size="16" fill="#475569">时效类别按论断讲的是什么来定；stale 只表示该复核了，不改等级</text>
+<line x1="300" y1="640" x2="1380" y2="640" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="300.0" y1="640" x2="300.0" y2="648" stroke="#94a3b8"/><text x="300.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">0 天</text>
+<line x1="480.0" y1="640" x2="480.0" y2="648" stroke="#94a3b8"/><text x="480.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">30 天</text>
+<line x1="660.0" y1="640" x2="660.0" y2="648" stroke="#94a3b8"/><text x="660.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">60 天</text>
+<line x1="840.0" y1="640" x2="840.0" y2="648" stroke="#94a3b8"/><text x="840.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">90 天</text>
+<line x1="1020.0" y1="640" x2="1020.0" y2="648" stroke="#94a3b8"/><text x="1020.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">120 天</text>
+<line x1="1200.0" y1="640" x2="1200.0" y2="648" stroke="#94a3b8"/><text x="1200.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">150 天</text>
+<line x1="1380.0" y1="640" x2="1380.0" y2="648" stroke="#94a3b8"/><text x="1380.0" y="668" text-anchor="middle" font-size="13" fill="#64748b">180 天</text>
+<text x="300" y="700" font-size="13" fill="#64748b">横轴：距离「最近核实」的天数（最新的非推断证据日期，与最近一次确认、修订、降级复核的日期，两者取晚）</text>
+<text x="50" y="156" font-size="18" font-weight="700" fill="#c2410c">产品与服务</text>
+<text x="50" y="182" font-size="13" fill="#64748b">功能、状态、价格、限制、API</text>
+<rect x="300.0" y="136" width="360.0" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="480.0" y="155" text-anchor="middle" font-size="14" fill="#15803d">active</text>
+<rect x="660.0" y="136" width="720.0" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 3"/>
+<text x="1020.0" y="155" text-anchor="middle" font-size="14" fill="#b45309">stale：进复核队列，等级不变</text>
+<line x1="660.0" y1="116" x2="660.0" y2="184" stroke="#c2410c" stroke-width="2"/>
+<text x="660.0" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">60 天</text>
+<text x="300.0" y="206" font-size="13" fill="#475569">复核确认或补到新证据，「最近核实」更新，从 0 重新算</text>
+<text x="50" y="336" font-size="18" font-weight="700" fill="#7c3aed">实测经验</text>
+<text x="50" y="362" font-size="13" fill="#64748b">依赖版本或环境的实测和踩坑</text>
+<rect x="300.0" y="316" width="720.0" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="660.0" y="335" text-anchor="middle" font-size="14" fill="#15803d">active</text>
+<rect x="1020.0" y="316" width="360.0" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 3"/>
+<text x="1200.0" y="335" text-anchor="middle" font-size="14" fill="#b45309">stale：进复核队列，等级不变</text>
+<line x1="1020.0" y1="296" x2="1020.0" y2="364" stroke="#7c3aed" stroke-width="2"/>
+<text x="1020.0" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">120 天</text>
+<text x="300.0" y="386" font-size="13" fill="#475569">复核确认或补到新证据，「最近核实」更新，从 0 重新算</text>
+<text x="50" y="516" font-size="18" font-weight="700" fill="#0f766e">理论与方法</text>
+<text x="50" y="542" font-size="13" fill="#64748b">原理、架构模式、方法论</text>
+<rect x="300.0" y="496" width="1080.0" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="390.0" y="515" font-size="14" fill="#15803d">active，不按日期过期</text>
+<path d="M690.0,488 L702.0,510 L690.0,532 L678.0,510 z" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="690.0" y="558" text-anchor="middle" font-size="13" fill="#0f766e">新证据进来：重算等级</text>
+<path d="M990.0,488 L1002.0,510 L990.0,532 L978.0,510 z" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="990.0" y="558" text-anchor="middle" font-size="13" fill="#0f766e">反对证据：转 conflicting</text>
+<path d="M1272.0,488 L1284.0,510 L1272.0,532 L1260.0,510 z" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="1272.0" y="558" text-anchor="middle" font-size="13" fill="#0f766e">人工发起复核</text>
+<text x="300.0" y="586" font-size="13" fill="#475569">不会自己变 stale；它的变化只来自这三种情况</text>
+</svg>
