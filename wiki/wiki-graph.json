@@ -4,8 +4,8 @@
     "nodes": 209,
     "links": 934,
     "orphan_links_removed": 0,
-    "claims": 1355,
-    "claims_multi_about": 349,
+    "claims": 1349,
+    "claims_multi_about": 353,
     "claim_links": 30,
     "links_with_evidence": 245,
     "categories": 16
@@ -18991,40 +18991,24 @@
       "category": "Claude Code 与扩展生态",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 6,
-      "avg_confidence": 0.67,
+      "claims_count": 5,
+      "avg_confidence": 0.7,
       "claims": [
         {
           "id": "openclaw-agent-gateway-c01",
           "statement": "Agent 本质上是一个循环，不是单次推理",
           "about": [
-            "openclaw-agent-gateway"
+            "openclaw-agent-gateway",
+            "openclaw-five-stage-gateway"
           ],
           "source": "OpenClaw架构解读",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "模型通过 stop_reason 决定何时停止，工具调用是简单 dispatch table（name-to-function mapping）。这种简洁性常被框架抽象掩盖。",
+          "evidence": "模型通过 stop_reason 决定何时停止，工具调用是简单 dispatch table（name-to-function mapping）。这种简洁性常被框架抽象掩盖。 2026-12-23 合并重复 Claim：openclaw-five-stage-gateway-c01 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）；关键词 agent loop / stop_reason",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "openclaw-agent-gateway-c02",
-          "statement": "生产 Agent 网关需要五个递进阶段",
-          "about": [
-            "openclaw-agent-gateway"
-          ],
-          "source": "OpenClaw架构解读",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "基础循环 + 工具 → 网络层 → 智能层（8 层 prompt 组装 + 混合记忆）→ 自主层 → 生产硬化。",
-          "evidence_type": "",
-          "review": "2026-11-07 长效——依据：库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）；五阶段为作者归纳的架构模式，非产品事实",
           "about_relations": [],
           "relations": []
         },
@@ -19107,6 +19091,7 @@
       ],
       "related_claims": [
         "hermes-agent-c05",
+        "openclaw-five-stage-gateway-c02",
         "orchestrator-pattern-multi-agent-c01",
         "orchestrator-pattern-multi-agent-c02"
       ]
@@ -23955,8 +23940,8 @@
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 13,
-      "avg_confidence": 0.69,
+      "claims_count": 12,
+      "avg_confidence": 0.7,
       "claims": [
         {
           "id": "speech-technology-stack-c01",
@@ -23972,24 +23957,6 @@
           "evidence": "Speech In（VAD、降噪、回声消除、AGC）→ Core Processing（ASR、LLM 推理、Turn-Taking）→ Speech Out（TTS、流式合成）。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：三层技术栈 Speech In Core Speech Out",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "speech-technology-stack-c02",
-          "statement": "基础能量 VAD 无法区分思考停顿和说完了",
-          "about": [
-            "speech-technology-stack",
-            "voice-activity-detection"
-          ],
-          "source": "Speech技术全景",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "500ms 静音触发 false end-of-turn，但用户可能只是在思考。",
-          "evidence_type": "",
-          "review": "2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：能量 VAD 思考停顿",
           "about_relations": [],
           "relations": []
         },
@@ -24200,7 +24167,9 @@
           "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "voice-activity-detection-c02"
+      ]
     },
     {
       "id": "system-one-model",
@@ -25471,14 +25440,15 @@
           "id": "voice-activity-detection-c02",
           "statement": "基础能量 VAD 无法区分思考停顿和说完了",
           "about": [
-            "voice-activity-detection"
+            "voice-activity-detection",
+            "speech-technology-stack"
           ],
           "source": "Speech技术全景",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "500ms 静音触发 false end-of-turn，但用户可能只是在思考。Semantic VAD 通过语义分类器解决此问题。",
+          "evidence": "500ms 静音触发 false end-of-turn，但用户可能只是在思考。Semantic VAD 通过语义分类器解决此问题。 2026-12-23 合并重复 Claim：speech-technology-stack-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：语义 VAD 解决思考停顿",
           "about_relations": [],
@@ -25603,7 +25573,6 @@
       ],
       "related_claims": [
         "end-of-turn-detection-c02",
-        "speech-technology-stack-c02",
         "speech-technology-stack-c03",
         "speech-technology-stack-c06",
         "speech-technology-stack-c09",
@@ -25626,8 +25595,8 @@
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 28,
-      "avg_confidence": 0.74,
+      "claims_count": 26,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "id": "voice-live-agent-c01",
@@ -25654,23 +25623,6 @@
           "relations": []
         },
         {
-          "id": "voice-live-agent-c02",
-          "statement": "低延迟关键在于组件重叠执行",
-          "about": [
-            "voice-live-agent"
-          ],
-          "source": "Voice-Live系列01：Agent实现架构",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "不是让单个组件更快，而是 streaming + pipelining。sentence buffer 是 LLM token 输出到 TTS 句子输入的关键管线节点。Salesforce 级联管线实现 ~755ms first-audio latency。",
-          "evidence_type": "",
-          "review": "2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：组件重叠 streaming pipelining；755ms 为来源文章引用数字",
-          "about_relations": [],
-          "relations": []
-        },
-        {
           "id": "voice-live-agent-c03",
           "statement": "语音不是\"界面层\"那么简单",
           "about": [
@@ -25684,23 +25636,6 @@
           "evidence": "实现 < 1 秒端到端延迟需要 STT、LLM、TTS 的精密流水线协调。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾；查过 qmd/grep 关键词：语音 流水线 <1 秒",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "voice-live-agent-c04",
-          "statement": "端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优",
-          "about": [
-            "voice-live-agent"
-          ],
-          "source": "2026-04-06-企业级实时语音Agent",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.75,
-          "status": "active",
-          "evidence": "**现行结论（2026-11-07 降级）**：“唯一生产可行是级联”已过时，应改为“企业场景仍常用级联或混合式，Realtime S2S 已可用于生产但控制力较弱” 以下为原记录： 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。Level 1 Fully E2E（如 Moshi）有研究价值无工程价值，Level 2 Hybrid Omni 本质仍是管线。",
-          "evidence_type": "",
-          "review": "2026-11-07 降级——依据：依据：https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to 与数据隐私页 https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/voice-live/data-privacy-security 把 GPT-Realtime 列为 Voice Live 受支持生产模型；Azure/VoiceLive/Voice-Live系列04：GPT",
           "about_relations": [],
           "relations": []
         },
@@ -26120,7 +26055,10 @@
           "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "cascaded-vs-e2e-voice-c01",
+        "voice-cascaded-pipeline-c01"
+      ]
     },
     {
       "id": "workload-identity",
@@ -27361,45 +27299,31 @@
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
-      "claims_count": 2,
+      "claims_count": 1,
       "avg_confidence": 0.5,
       "claims": [
-        {
-          "id": "openclaw-five-stage-gateway-c01",
-          "statement": "Agent 本质上是一个循环，不是单次推理",
-          "about": [
-            "openclaw-five-stage-gateway"
-          ],
-          "source": "OpenClaw架构解读",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "模型通过 stop_reason 决定何时停止，工具调用是简单 dispatch table（name-to-function mapping）。",
-          "evidence_type": "",
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 agent loop（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
-          "relations": []
-        },
         {
           "id": "openclaw-five-stage-gateway-c02",
           "statement": "生产 Agent 网关需要五个递进阶段",
           "about": [
-            "openclaw-five-stage-gateway"
+            "openclaw-five-stage-gateway",
+            "openclaw-agent-gateway"
           ],
           "source": "OpenClaw架构解读",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "基础循环 + 工具 → 网络层 → 智能层（8 层 prompt 组装 + 混合记忆）→ 自主层 → 生产硬化。",
+          "evidence": "基础循环 + 工具 → 网络层 → 智能层（8 层 prompt 组装 + 混合记忆）→ 自主层 → 生产硬化。 2026-12-23 合并重复 Claim：openclaw-agent-gateway-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 agent loop（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
           "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "openclaw-agent-gateway-c01"
+      ]
     },
     {
       "id": "orchestrator-pattern-multi-agent",
@@ -28766,40 +28690,24 @@
       "category": "",
       "method_type": "architecture-pattern",
       "decision_status": null,
-      "claims_count": 3,
-      "avg_confidence": 0.58,
+      "claims_count": 2,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "voice-cascaded-pipeline-c01",
           "statement": "低延迟关键在于组件重叠执行",
           "about": [
-            "voice-cascaded-pipeline"
+            "voice-cascaded-pipeline",
+            "voice-live-agent"
           ],
           "source": "Voice-Live系列01：Agent实现架构",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "不是让单个组件更快，而是 streaming + pipelining。sentence buffer 是 LLM token 输出到 TTS 句子输入的关键管线节点。",
+          "evidence": "不是让单个组件更快，而是 streaming + pipelining。sentence buffer 是 LLM token 输出到 TTS 句子输入的关键管线节点。 2026-12-23 合并重复 Claim：voice-live-agent-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 streaming（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "voice-cascaded-pipeline-c02",
-          "statement": "端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优",
-          "about": [
-            "voice-cascaded-pipeline"
-          ],
-          "source": "2026-04-06-企业级实时语音Agent",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.75,
-          "status": "active",
-          "evidence": "**现行结论（2026-11-07 降级）**：“唯一生产可行架构仍是级联”过强：Foundry voice agent 已把 gpt-realtime 类 speech-to-speech 作为一等选项，只是 interim response 等能力仅级联支持。 以下为原记录： 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。",
-          "evidence_type": "",
-          "review": "2026-11-07 降级——依据：（同名 Claim，处理一致）依据：Microsoft Learn Build a voice agent with hosted agents 把 speech-to-speech（GPT-4o Realtime、gpt-realtime）与级联并列为官方支持的路径 https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent ；Migrate from Voice Live 文档 https://learn.microsoft.com/en-us/azu",
           "about_relations": [],
           "relations": []
         },
@@ -28821,7 +28729,9 @@
           "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "cascaded-vs-e2e-voice-c01"
+      ]
     },
     {
       "id": "weak-network-adaptive-degradation",
@@ -29089,14 +28999,16 @@
           "id": "cascaded-vs-e2e-voice-c01",
           "statement": "端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优",
           "about": [
-            "cascaded-vs-e2e-voice"
+            "cascaded-vs-e2e-voice",
+            "voice-live-agent",
+            "voice-cascaded-pipeline"
           ],
           "source": "2026-04-06-企业级实时语音Agent",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "**现行结论（2026-11-07 降级）**：“唯一生产可行架构仍是级联”过强：Foundry voice agent 已把 gpt-realtime 类 speech-to-speech 作为一等选项，只是 interim response 等能力仅级联支持。 以下为原记录： 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。Level 1 Fully E2E（如 Moshi）有研究价值无工程价值。",
+          "evidence": "**现行结论（2026-11-07 降级）**：“唯一生产可行架构仍是级联”过强：Foundry voice agent 已把 gpt-realtime 类 speech-to-speech 作为一等选项，只是 interim response 等能力仅级联支持。 以下为原记录： 2026 年企业级唯一生产可行架构仍是 STT → LLM → TTS 级联管线。Level 1 Fully E2E（如 Moshi）有研究价值无工程价值。 2026-12-23 合并重复 Claim：voice-live-agent-c04、voice-cascaded-pipeline-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 降级——依据：依据：Microsoft Learn Build a voice agent with hosted agents 把 speech-to-speech（GPT-4o Realtime、gpt-realtime）与级联并列为官方支持的路径 https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent ；Migrate from Voice Live 文档 https://learn.microsoft.com/en-us/azure/foundry/agen",
           "about_relations": [],
