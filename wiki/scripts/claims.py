@@ -433,6 +433,24 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
+    # 证据项与派生字段（wiki/_scoring.md）：等级、置信度必须等于按证据算出的值；状态随时间变化，不一致只警告
+    import claim_scoring as cs
+    for c in claims:
+        name = c["file"].name
+        if "证据" not in c["fields"]:
+            errors.append(f"{name}：没有「证据」字段（规则见 wiki/_scoring.md）")
+            continue
+        body, _ = split_audit(c["raw"])
+        r = cs.score_text(body)
+        for e in r["errors"]:
+            errors.append(f"{name}：{e}")
+        if c["fields"].get("等级") != r["grade"]:
+            errors.append(f"{name}：等级写的是「{c['fields'].get('等级')}」，按证据应为「{r['grade']}」——运行 claims.py score --write")
+        if confidence_value(c) != r["confidence"]:
+            errors.append(f"{name}：置信度 {c['fields'].get('置信度')} 与等级派生值 {r['confidence']} 不一致")
+        st = status_value(c)
+        if st != r["status"]:
+            warns.append(f"{name}：状态「{st}」按当前日期应为「{r['status']}」——运行 claims.py score --write 刷新")
     # 新边与删边的审批（wiki/_relations.md「审批、依据与审计」）：和 HEAD 比
     errors.extend(edge_approval_errors(claims))
     retired = retired_ids()
