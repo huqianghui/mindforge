@@ -82,14 +82,13 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[personal-knowledge-compiler-workflow-c01]] 日记存在写入与消费的结构错配（0.7 · active）
-- [[personal-knowledge-compiler-workflow-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
-- [[personal-knowledge-compiler-workflow-c03]] wiki 管住了"知道什么"，"正在查什么"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路（0.6 · active）
+- [[personal-knowledge-compiler-workflow-c03]] wiki 管住了"知道什么"，"正在查什么"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路（0.9 · active）
 - [[personal-knowledge-compiler-workflow-c04]] 研究现场借三点——从差距切出一小块图开工（上下文边界清楚胜过多）、证据和结论并排并标出"支持 / 限制适用范围 / 仍待验证"、Agent 查到的东西回到对应位置而不是堆在对话末尾（0.5 · active）
 
-**说明本页关联的 Claim**
+**也关于本页的 Claim**（主页面在别处）
 
-- 本页 `grounds` [[llm-wiki]]：[[personal-knowledge-compiler-workflow-c02]]
+- [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（0.5 · active）
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

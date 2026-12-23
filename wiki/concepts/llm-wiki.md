@@ -37,19 +37,16 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
-- [[personal-knowledge-compiler-workflow-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
 - [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.5 · active）
-- [[wiki-over-rag-for-personal-knowledge-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.7 · active）
-- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.7 · active）
+- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.5 · active）
 
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[rag-architecture-comparison]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - [[personal-knowledge-compiler]] `implements` 本页：[[personal-knowledge-compiler-c02]]
-- [[personal-knowledge-compiler-workflow]] `grounds` 本页：[[personal-knowledge-compiler-workflow-c02]]
 - [[rag-architecture-comparison]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
-- [[wiki-over-rag-for-personal-knowledge]] `grounds` 本页：[[wiki-over-rag-for-personal-knowledge-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
+- [[wiki-over-rag-for-personal-knowledge]] `grounds` 本页：[[wiki-over-rag-for-personal-knowledge-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

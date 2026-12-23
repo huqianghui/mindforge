@@ -61,7 +61,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - [[enterprise-ontology-c21]] LLM 抽取的知识"对不对"可拆成五层——有据、忠实、合规、完整、真实；开放抽取天然能做到有据、可抽样测忠实，合规与完整没有本体就无从判断，真实只有数据和业务的负责人能回答——本体先要做的是让"错"有定义（0.5 · active）
 - [[og-rag-c05]] 实验里上下文召回明显高于 RAG、RAPTOR、GraphRAG，但题目、标准答案和评分都由 LLM 生成，农业数据是专有的，GraphRAG 用默认抽取提示词，而且没有消融——测到的是"本体指导抽取 + 超边检索"整条管线的效果，超边本身贡献多少不知道（0.75 · active）
 - [[og-rag-c07]] OG-RAG、GraphRAG、PIKE-RAG 都出自微软，但来自不同团队，不是一条演进线——GraphRAG（微软研究院，2024-04）先打底，OG-RAG（微软研究院西雅图，2024-12）与 PIKE-RAG（微软亚洲研究院，2025-01）都拿 GraphRAG 做基线，彼此没有引用、代码也不互相依赖，是对 GraphRAG 专业领域短板的两种独立回应：一个让人用本体定结构，一个让 LLM 从语料里归纳结构（0.75 · active）
-- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（0.8 · active）
+- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（0.5 · active）
 - [[pike-rag-c06]] PIKE-RAG 越偏精确检索优势越大、越偏开放生成差距越小——中文 LawBench 法条背诵 GPT-4 判准确率 GraphRAG Local 16.6 对 PIKE 90.1，法律咨询 58.8 对 61.7（0.75 · active）
 - [[pike-rag-c08]] microsoft/PIKE-RAG 仓库已归档、只读，最后一次推送在 2025-09-10——引用它的代码作参考实现可以，不要指望上游继续演进（0.75 · active）
 - [[rag-architecture-comparison-c10]] 基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）（0.5 · active）

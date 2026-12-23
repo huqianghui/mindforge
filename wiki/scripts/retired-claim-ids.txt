@@ -15,3 +15,7 @@ harness-five-dimension-quality-gate-c01	harness-quality-gate-c01	2026-12-23
 harness-five-dimension-quality-gate-c02	harness-quality-gate-c02	2026-12-23
 harness-engineering-c08	meta-harness-c01	2026-12-23
 harness-engineering-c09	meta-harness-c04	2026-12-23
+personal-knowledge-compiler-workflow-c01	personal-knowledge-compiler-c01	2026-12-23
+wiki-over-rag-for-personal-knowledge-c01	personal-knowledge-compiler-c01	2026-12-23
+personal-knowledge-compiler-workflow-c02	personal-knowledge-compiler-c02	2026-12-23
+wiki-over-rag-for-personal-knowledge-c02	personal-knowledge-compiler-c02	2026-12-23
