@@ -18,17 +18,19 @@ tags:
 
 ## 关系类型一览
 
-| 类型 | 中文 | 含义 | 常见方向（参考，不强制） |
-|------|------|------|----------|
-| `implements` | 实现 | A 是 B 的具体实施 | method → concept, method → decision |
-| `grounds` | 理论基础 | A 为 B 提供理论支撑 | concept → concept, concept → decision |
-| `extends` | 扩展 | A 在 B 基础上扩展或细化 | concept → concept |
-| `constrains` | 约束 | A 限制了 B 的选择空间 | concept → decision, concept → method |
-| `contrasts` | 对比 | A 和 B 是替代方案或对立概念 | concept ↔ concept |
-| `part-of` | 组成 | A 是 B 的组成部分 | concept → concept |
-| `uses` | 使用 | A 依赖或使用 B 作为工具/组件 | method → concept, method → tool |
-| `produces` | 产出 | A 的结论/决策产出了 B | decision → method, decision → concept |
-| `addresses` | 解决 | A 解决/缓解 B 这个问题 | concept → concept, method → concept, decision → concept |
+| 类型 | 中文 | 含义 | 判断标准 | 起点（在这一侧声明） |
+|------|------|------|----------|----------|
+| `implements` | 实现 | A 是 B 的具体实施 | 删掉 A，B 的定义不变，只是失去了"怎么做" | 实施的一方 |
+| `grounds` | 理论基础 | A 为 B 提供理论支撑 | A 被推翻的话，B 的合理性要重新评估 | 理论根基 |
+| `extends` | 扩展 | A 在 B 基础上扩展或细化 | A 包含 B 的核心，又比 B 更细、更广或更深 | 派生的一方 |
+| `constrains` | 约束 | A 限制了 B 的选择空间 | A 的存在让 B 不得不排除某些选项 | 限制条件 |
+| `contrasts` | 对比 | A 和 B 是替代方案或对立概念 | 某个场景下要在 A 和 B 之间二选一 | 双向，两侧都写 |
+| `part-of` | 组成 | A 是 B 的组成部分 | A 离开 B 的上下文就不能独立存在，或意义有限 | 部分 |
+| `uses` | 使用 | A 依赖或使用 B 作为工具/组件 | A 要用到 B，B 换成同类东西，A 的核心不变 | 使用方 |
+| `produces` | 产出 | A 的结论/决策产出了 B | B 是 A 的结论或决策直接产出的 | 决策或流程 |
+| `addresses` | 解决 | A 解决/缓解 B 这个问题 | B 是一个问题或失效，A 存在就是为了化解它 | 方案 |
+
+判断标准和起点都按语义定，不按两端节点的类（概念、方法、决策）定；两端的类不限，只有「约束与校验」里禁止的三种组合一定是写反了。
 
 ---
 
@@ -43,9 +45,7 @@ tags:
 3. **可视化如何显示反向**：图谱前端在 target 节点的「入边」区自动以 `source —[类型]→` 的形式展示这条边（来源节点在前、箭头指向本节点），无需在 target 节点写反向行。
 4. **需要在 target 节点表达关联**时，靠入边自动展示即可；确需在 target 节点正向声明，则改用语义方向正确的另一类型（如 A `uses` B，则 B 节点不重复写 `uses`）。
 
-判断 source 的速记：读「常见方向」列，箭头**起点**那一侧就是应当声明该行的节点；两端的类不限，但「约束与校验」里禁止的三种组合一定是写反了。
-
-**关于「常见方向」列的补充说明（2026-09-06，对齐实际用例；2026-12-23 列名由「典型方向」改为「常见方向」）**：「关系类型一览」表格的这一列列出的是各类型最初命名时设想的代表性场景（如 `implements`/`uses` 写成 method → concept），但全库实际统计显示**每种类型 concept → concept 都是最常见甚至占多数的方向**（例：`uses` 61 例 concept-sourced vs 18 例 method-sourced；`implements` 37 例 concept-sourced vs 22 例 method-sourced）——这符合预期，因为概念节点数量远超方法 / 决策节点，多数知识演进本就发生在概念之间。判断 source 时**不要被这一列字面的 method/decision 措辞限制**，只需按各类型的判断标准（如 `grounds` 看谁是"理论根基"、`uses` 看谁是"使用方"、`extends` 看谁是"更细化/派生的一方"）确定谁是 source，两侧节点的类不限（concept/method/decision 任意组合）。
+判断 source 的速记：读上表「起点」一列，那一侧就是应当声明该行的节点；两端的类不限，但「约束与校验」里禁止的三种组合一定是写反了。
 
 ---
 
@@ -223,7 +223,7 @@ A 是针对问题 B 的解决方案或缓解手段。方向是**方案 → 问�
   - **合并**：保留 Claim 和引用多的那个节点，用 `wiki/scripts/merge-nodes.py <保留> <并掉>` 先出草稿、核对后加 `--apply`：迁入别名、保留节点没有的章节、关联、来源与演进记录，Claim 的「关于」「关于关系」和全库链接改指保留节点，证据项的出处按"标失效 + 追加"改指；判定为错边的用 `--skip-edge 类型:目标` 不迁入。被并掉的 slug 登记在 `wiki/scripts/retired-pages.txt`，永不复用。节点文件被删除却没有登记，`check` 报错。
   - **挪走别名**：名字挂错了节点（例如上层节点挂着子节点的名字），从不该有它的节点上去掉。
   - **不是同义词**：记进 `wiki/scripts/synonym-decisions.txt`（写明理由），之后不再列出。
-- **关系方向**：两端的类整体不限（沿用 2026-09-06 的约定，「常见方向」只作参考）——概念这一类很宽，产品、协议、技术都在里面，按类管等于没管。只禁三种必然写反的组合，`check` 报错：
+- **关系方向**：两端的类整体不限——概念这一类很宽，产品、协议、技术都在里面，按类管等于没管。只禁三种必然写反的组合，`check` 报错：
   - 决策做 `grounds` / `constrains` / `implements` 的源头：理论依据、约束、实现都是**指向**决策的（"X 支撑 / 约束了这个决策"），要写在概念或方法一侧；
   - `part-of` 指向决策：决策归属于某个概念，写成"决策 `part-of` 概念"；
   - A `implements` B 的同时又写了 B `part-of` A：抽象不是它的实现的一部分，`part-of` 是写反了的重复，删掉。
