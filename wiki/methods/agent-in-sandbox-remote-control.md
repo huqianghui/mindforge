@@ -93,8 +93,7 @@ related_methods: []
 
 **说明本页关联的 Claim**
 
-- 本页 `implements` [[agent-sandbox]]：[[agent-sandbox-c25]]
-- [[agent-sandbox]] `part-of` 本页：[[agent-sandbox-c25]]
+- 本页 `implements` [[agent-sandbox]]：[[agent-sandbox-c25]]、[[agent-sandbox-c25]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

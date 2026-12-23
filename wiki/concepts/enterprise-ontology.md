@@ -102,7 +102,6 @@ related:
 
 - [[ontology-philosophy]] — `implements` 本体论在企业数据语义层的落地
 - [[rag-architecture-comparison]] — `grounds` Ontology 是企业级 RAG 的语义基础层
-- [[fabric-iq]] — `part-of` 实例：Fabric 上数据不动的虚拟语义层（新版边界见该页）
 - [[graphrag]] — `contrasts` 有栏目没内容 vs 有内容没栏目；关系实例的"从文档抽取"一类
 - [[pike-rag]] — `contrasts` 本体给实体节点、类型化的边和实体消解，PIKE 给往栏目里填的内容——"本体做骨架、PIKE 供血"
 
@@ -120,3 +119,7 @@ related:
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文
 - [[Ontology系列04：语义模型、本体、映射和图]] — 四层分工与何时需要哪层、映射分两步、同叫约束执行者不同、三家写法为何不同
 - [[2026-12-15-周二]] — Ontology 系列 04 成文
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 enterprise-ontology `part-of` fabric-iq｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 963c6dfb

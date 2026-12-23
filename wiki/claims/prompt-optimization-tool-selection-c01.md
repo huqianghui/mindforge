@@ -9,7 +9,7 @@ tags:
 ### Claim: 纯 prompt 调优首选 DSPy，不推荐 agent-lightning
 - **ID**：prompt-optimization-tool-selection-c01
 - **关于**：[[prompt-optimization-tool-selection]]、[[agent-lightning]]
-- **关于关系**：[[prompt-optimization-tool-selection]] `constrains` [[agent-lightning]]
+- **关于关系**：[[agent-lightning]] `constrains` [[prompt-optimization-tool-selection]]
 - **来源**：[[Prompt优化系列01：工具选型]]
 - **首次出现**：2026-06-24
 - **最近更新**：2026-06-24
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 2f5434c2
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜关于关系 prompt-optimization-tool-selection `con…→agent-lightning `constrains` prompt-opt…｜不变｜「关于关系」随边的方向修正一起改：关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 a1460789

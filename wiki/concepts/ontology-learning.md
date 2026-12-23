@@ -64,7 +64,6 @@ related:
 ## 关联概念
 
 - [[enterprise-ontology]] — `part-of` 企业本体的构建环节：本体从哪来、LLM 能做到哪一步
-- [[llm-ontology-construction]] — `part-of` 子项：用 LLM 建本体的七步做法（方法页以 `implements` 指向本页）
 - [[og-rag]] — `contrasts` 本体学习产出本体，OG-RAG 消费本体指导抽取
 - [[owl]] — `uses` 公理发现与 CQ4OE 的产物是 OWL 本体
 
@@ -73,3 +72,7 @@ related:
 - [[2026-12-14-LLM能把本体建到哪一步]] — LLMs4OL 六步与三项任务、三年后要重测的点、OntologyBench 三层本体与构建 / 使用 / 修复闭环
 - [[2026-12-14-OG-RAG]] — 半自动本体构建、本体学习模块与专家审核
 - [[2026-12-14-周一]] — 三篇论文笔记成文
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 ontology-learning `part-of` llm-ontology-construction｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3d9e3b38

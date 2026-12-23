@@ -78,6 +78,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - [[agent-platform]] — `part-of` agent platform 的身份一环
 - [[foundry-agent-type-selection]] — `grounds` 双层身份模型是该决策"身份层三者同源、治理分水岭在内容层"论断的身份层机制依据
 - [[azure-copilot-ecosystem]] — `part-of` Entra Agent ID 是 Azure Agent 生态的身份治理底座
+- [[microsoft-ai-pillars-selection]] — `constrains` 治理面在 Entra Agent ID 与 Agent 365 汇合，三支柱组合方案的身份要按它设计
 
 ## 来源日记
 
@@ -85,3 +86,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - [[2026-08-03-周一]] — 阅读 Foundry Agent Service 文档中 "Blueprint authentication" 一句引发的双层模型梳理，经 ChatGPT 讨论 + Microsoft Learn 官方文档核对成文
 - [[Agent基础设施系列03：kagent与Agent-Substrate]] — Substrate 的 per-actor SPIFFE 身份与环境变量冻结坑（2026-11-02）
 - [[2026-11-13-周五]] / [[AKS-Agent-Runtime系列09：Agent以谁的身份行事]] — OBO / app-only / Agent ID 在 AKS 上的实测
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 entra-agent-id `constrains` microsoft-ai-pillars-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d330c57d

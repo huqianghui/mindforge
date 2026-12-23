@@ -108,7 +108,6 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 ## 关联概念
 
 - [[agent-platform]] — `part-of` 在 Foundry 这个托管 agent platform 上的类型选择
-- [[agent-session-control-plane]] — `constrains` 选 AKS 自建就意味着要自己写并长期维护会话控制面
 - [[copilot-studio]] — `contrasts` Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层
 - [[copilot-studio-harness-selection]] — `contrasts` 同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线
 - [[a2a-protocol]] — `uses` Workflow Agent 退役后，跨 agent 编排下沉到 Hosted Agent 内的 harness，agent 之间经 A2A 互调
@@ -125,3 +124,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - [[Agent基础设施系列04：Framework层与三层串联]] — Hosted Agent 在锁定矩阵中的位置（2026-11-02）
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — 按 loop 归谁分三类（2026-11-13）
 - [[AKS-Agent-Runtime系列10：为什么在AKS上自建]] — 与 Hosted Agents 逐项对照、自建三类理由与代价、判断顺序（2026-11-13）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 foundry-agent-type-selection `constrains` agent-session-control-plane｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 9a44a37d

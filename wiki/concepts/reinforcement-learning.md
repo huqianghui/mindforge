@@ -79,7 +79,6 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 ## 关联概念
 
-- [[rl-infra-framework-selection]] — `part-of` RL 基建框架选型的决策页
 - [[bitter-lesson]] — `grounds` RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）
 - [[continual-self-improving-ai]] — `extends` 自我改进方法试图赋予 LLM Agent 类 RL 的学习能力
 - [[agent-paradigms]] — `grounds` RL 的 trial-and-error 是 Agent 范式的理论起点
@@ -90,6 +89,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - [[online-learning]] — `contrasts` RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient
 - [[skillopt]] — `contrasts` SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）
 - [[world-model]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
+- [[rl-infra-framework-selection]] — `grounds` Agent RL 是系统问题而非算法问题，这是 RL 基建选型的理论根基
 
 ## 来源日记
 
@@ -97,3 +97,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - [[ms-swift全景|ms-swift全景：魔搭一站式微调推理框架的命令体系、数据格式与同类框架对比]] — GRPO 数据格式、solution 列 kwargs 透传、行式对齐 reward 配对
 - [[FinOps系列02：数据飞轮与RSI]] — RLHF vs RLVR 五维对照表、演讲四句逐句对齐、RLVR 两个工程限制（2026-09-26）
 - [[TypeSafe-Jev：可校准的决策原语]] — RLHF / RLVR / RLCD 三目标对照、RLCD 参考分布来源（2026-09-27）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 reinforcement-learning `grounds` rl-infra-framework-selection；去掉关系 reinforcement-learning `part-of` rl-infra-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 b4f9adbc

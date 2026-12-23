@@ -65,7 +65,8 @@ related_methods:
 
 - [[concept]] — `relation-type` {{关系描述}}
 
-<!-- relation-type: implements / grounds / extends / constrains / contrasts / part-of / uses / produces -->
+<!-- 决策节点里能写的 relation-type：uses / produces / contrasts / extends / addresses，以及"本决策 part-of 某概念"。
+     "某概念是此决策的理论基础 / 约束"要写在那个概念节点里（它 grounds / constrains 本决策），不写在这里；check 会报错。见 _relations.md「约束与校验」 -->
 
 ## 关联方法
 

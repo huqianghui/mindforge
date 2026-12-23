@@ -41,7 +41,12 @@ Coding Agent 存在结构性复用缺陷：每次会话倾向从头实现功能�
 ## 关联概念
 
 - [[harness-engineering]] — `part-of` CLAUDE.md 架构约束是 Harness Engineering 的一部分
+- [[architecture-constraint-over-agent-learning]] — `grounds` 为这个决策提供问题定义：Agent 时代代码复用为什么难
 
 ## 来源日记
 
 - [[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]] — Coding Agent 代码复用问题分析与解法
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 code-reuse-in-agent-era `grounds` architecture-constraint-over-agent-learning｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 5c68b50d

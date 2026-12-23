@@ -18,7 +18,7 @@ tags:
 
 ## 关系类型一览
 
-| 类型 | 中文 | 含义 | 典型方向 |
+| 类型 | 中文 | 含义 | 常见方向（参考，不强制） |
 |------|------|------|----------|
 | `implements` | 实现 | A 是 B 的具体实施 | method → concept, method → decision |
 | `grounds` | 理论基础 | A 为 B 提供理论支撑 | concept → concept, concept → decision |
@@ -38,14 +38,14 @@ tags:
 
 **除 `contrasts` 外，其余 8 种关系都是有向的、不对称的**（"A 扩展 B" ≠ "B 扩展 A"）。因此：
 
-1. **有向关系只在 source 侧声明一次**——按「典型方向」判定谁是 source（如 `extends` 里"更细化/派生的一方"是 source，`part-of` 里"部分"是 source，`grounds` 里"理论根基"是 source，`uses` 里"使用方"是 source，`addresses` 里"解决方案"是 source）。**禁止**在 target 节点再镜像声明一条同类型反向行——那会在图谱里生成两条矛盾的反向边。
+1. **有向关系只在 source 侧声明一次**——按各类型的判断标准判定谁是 source（如 `extends` 里"更细化/派生的一方"是 source，`part-of` 里"部分"是 source，`grounds` 里"理论根基"是 source，`uses` 里"使用方"是 source，`addresses` 里"解决方案"是 source）。**禁止**在 target 节点再镜像声明一条同类型反向行——那会在图谱里生成两条矛盾的反向边。
 2. **`contrasts` 是唯一双向对称类型**，可以（也建议）在两侧各声明一次，方向无所谓。
 3. **可视化如何显示反向**：图谱前端在 target 节点的「入边」区自动以 `source —[类型]→` 的形式展示这条边（来源节点在前、箭头指向本节点），无需在 target 节点写反向行。
 4. **需要在 target 节点表达关联**时，靠入边自动展示即可；确需在 target 节点正向声明，则改用语义方向正确的另一类型（如 A `uses` B，则 B 节点不重复写 `uses`）。
 
-判断 source 的速记：读「典型方向」列，箭头**起点**那一侧就是应当声明该行的节点。
+判断 source 的速记：读「常见方向」列，箭头**起点**那一侧就是应当声明该行的节点；两端的类不限，但「约束与校验」里禁止的三种组合一定是写反了。
 
-**关于「典型方向」列的补充说明（2026-09-06，对齐实际用例）**：「关系类型一览」表格的「典型方向」列列出的是各类型最初命名时设想的代表性场景（如 `implements`/`uses` 写成 method → concept），但全库实际统计显示**每种类型 concept → concept 都是最常见甚至占多数的方向**（例：`uses` 61 例 concept-sourced vs 18 例 method-sourced；`implements` 37 例 concept-sourced vs 22 例 method-sourced）——这符合预期，因为概念节点数量远超方法 / 决策节点，多数知识演进本就发生在概念之间。判断 source 时**不要被「典型方向」列字面的 method/decision 措辞限制**，只需按各类型的判断标准（如 `grounds` 看谁是"理论根基"、`uses` 看谁是"使用方"、`extends` 看谁是"更细化/派生的一方"）确定谁是 source，两侧节点的类不限（concept/method/decision 任意组合）。
+**关于「常见方向」列的补充说明（2026-09-06，对齐实际用例；2026-12-23 列名由「典型方向」改为「常见方向」）**：「关系类型一览」表格的这一列列出的是各类型最初命名时设想的代表性场景（如 `implements`/`uses` 写成 method → concept），但全库实际统计显示**每种类型 concept → concept 都是最常见甚至占多数的方向**（例：`uses` 61 例 concept-sourced vs 18 例 method-sourced；`implements` 37 例 concept-sourced vs 22 例 method-sourced）——这符合预期，因为概念节点数量远超方法 / 决策节点，多数知识演进本就发生在概念之间。判断 source 时**不要被这一列字面的 method/decision 措辞限制**，只需按各类型的判断标准（如 `grounds` 看谁是"理论根基"、`uses` 看谁是"使用方"、`extends` 看谁是"更细化/派生的一方"）确定谁是 source，两侧节点的类不限（concept/method/decision 任意组合）。
 
 ---
 
@@ -69,8 +69,8 @@ A 将 B 的抽象概念转化为可执行的步骤或方案。
 A 是 B 存在的理论依据或认知前提。
 
 ```markdown
-## 关联概念（写在决策节点中）
-- [[llm-wiki]] — `grounds` LLM Wiki 模型是此决策的理论基础
+## 关联概念（写在 llm-wiki 节点中：理论根基是 source）
+- [[wiki-over-rag-for-personal-knowledge]] — `grounds` 这个决策的理论基础
 ```
 
 **判断标准**：如果 A 被推翻，B 的合理性需要重新评估。
@@ -95,8 +95,8 @@ A 在 B 的基础上增加了新的维度、适用范围或深度。
 A 限制了 B 的可行选项或设计空间。
 
 ```markdown
-## 关联概念（写在决策节点中）
-- [[context-explosion]] — `constrains` Context 爆炸限制了框架选型的可行方案
+## 关联概念（写在 context-explosion 节点中：施加约束的一方是 source）
+- [[spec-driven-vs-methodology-framework]] — `constrains` Context 爆炸限制了框架选型的可行方案
 ```
 
 **判断标准**：A 的存在让 B 不得不排除某些选项。
@@ -223,7 +223,12 @@ A 是针对问题 B 的解决方案或缓解手段。方向是**方案 → 问�
   - **合并**：保留 Claim 和引用多的那个节点，用 `wiki/scripts/merge-nodes.py <保留> <并掉>` 先出草稿、核对后加 `--apply`：迁入别名、保留节点没有的章节、关联、来源与演进记录，Claim 的「关于」「关于关系」和全库链接改指保留节点，证据项的出处按"标失效 + 追加"改指；判定为错边的用 `--skip-edge 类型:目标` 不迁入。被并掉的 slug 登记在 `wiki/scripts/retired-pages.txt`，永不复用。节点文件被删除却没有登记，`check` 报错。
   - **挪走别名**：名字挂错了节点（例如上层节点挂着子节点的名字），从不该有它的节点上去掉。
   - **不是同义词**：记进 `wiki/scripts/synonym-decisions.txt`（写明理由），之后不再列出。
-- **关系两端的类**：待定。目前沿用 2026-09-06 的约定，两端的类不限，见上文「典型方向」补充说明。
+- **关系方向**：两端的类整体不限（沿用 2026-09-06 的约定，「常见方向」只作参考）——概念这一类很宽，产品、协议、技术都在里面，按类管等于没管。只禁三种必然写反的组合，`check` 报错：
+  - 决策做 `grounds` / `constrains` / `implements` 的源头：理论依据、约束、实现都是**指向**决策的（"X 支撑 / 约束了这个决策"），要写在概念或方法一侧；
+  - `part-of` 指向决策：决策归属于某个概念，写成"决策 `part-of` 概念"；
+  - A `implements` B 的同时又写了 B `part-of` A：抽象不是它的实现的一部分，`part-of` 是写反了的重复，删掉。
+
+  2026-12-23 首次开启时修正了 25 条：删 11 条重复或写反的边，反向 14 条。多数源自本文件旧版里 `grounds`、`constrains` 两个写反方向的示例，示例已改正。
 
 ---
 

@@ -86,12 +86,12 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 
 ## 关联概念
 
-- [[voice-agent-build-approach]] — `part-of` 语音 agent 怎么搭的决策页
 - [[viseme]] — `uses` 数字人 video 头像的口型驱动信号与时间轴事件协议
 - [[end-of-turn-detection]] — `uses` turn_detection 内可选的 EOU 子对象，判停精度的第二代/三代方法
 
 - [[intelligent-dictation]] — `extends` Voice Agent 输出可从"记录说了什么"升级为"写出想表达什么"
 - [[foundry-agent-type-selection]] — `grounds` Voice Live 组合方向为 Foundry Agent 类型选型提供依据
+- [[cascaded-vs-e2e-voice]] — `grounds` 这个架构选型的上下文概念
 
 ## 来源日记
 
@@ -115,3 +115,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 - [[Voice-Live系列14：模型接入的三条路径]] — 模型接入三条路径：原生清单按 region、BYOM profile 定直通或级联、推理模型与语音会话模型拆开
 - [[Voice-Live系列15：realtime模型与数字人]] — realtime 与数字人：EoU 两种实现、文本驱动已验证、音频驱动证据边界、realtime 文本面只走 WS
 - [[2026-10-05-周一]] — 系列14/15 成文的当日记录
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 voice-live-agent `grounds` cascaded-vs-e2e-voice；去掉关系 voice-live-agent `part-of` voice-agent-build-approach｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d27198f2

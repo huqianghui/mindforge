@@ -155,7 +155,6 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 ## 关联概念
 
-- [[codex-desktop-architecture]] — `part-of` 具体实现：Codex Desktop 的架构拆解
 - [[harness-engineering]] — `grounds` harness 的概念基础；怎么把它做好见 harness-engineering
 - [[claude-code-memory-system]] — `part-of` 一个具体 harness 的记忆与指令加载机制
 - [[agent-framework]] — `contrasts` framework 是开发期材料，harness 是运行期成品
@@ -176,3 +175,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[Agent基础设施系列04：Framework层与三层串联]] — 三类归属、何时直接选 harness
 - [[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]] / [[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]] — 编码 harness 进沙箱与被控制面驱动
 - [[PKC系列03：Huabu与知识库的研究工作台]] — 经 ACP 接入 Huabu 的 Copilot 与 Codex：权限随 harness 走
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `part-of` codex-desktop-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 21a5f123

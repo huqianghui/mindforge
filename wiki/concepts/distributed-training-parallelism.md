@@ -52,7 +52,12 @@ related:
 - [[reinforcement-learning]] — `grounds` 大模型 RL 必须大规模训练，并行策略是其物理前提
 - [[prefix-caching]] — `contrasts` 推理并行（vLLM/SGLang TP/PP，无 backward）与训练并行的本质区别
 - [[hybrid-linear-attention-architecture]] — `uses` MoE / 超大 Hybrid 模型训练依赖 Megatron 的 EP/TP/PP
+- [[rl-infra-framework-selection]] — `constrains` 训练后端 FSDP / Megatron 的适用规模直接决定 VERL 与 Slime 的取舍边界
 
 ## 来源日记
 
 - [[Slime与VERL架构对比]] — §三栈分层（Ray/Megatron/FSDP/PyTorch/推理-训练并行）、§3.4 FSDP 深度机制
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 distributed-training-parallelism `constrains` rl-infra-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 455c5cf7

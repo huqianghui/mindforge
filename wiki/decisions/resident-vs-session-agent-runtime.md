@@ -153,8 +153,6 @@ related_methods: []
 - [[agent-sandbox]] — `uses` 两种形态共用的 Kata 隔离与沙箱底线
 - [[agent-memory-lifecycle]] — `uses` 常驻形态多出的私有记忆层与"记忆不授予权限"
 - [[ai-gateway]] — `uses` 两种形态的模型请求都只走网关；常驻侧是 LiteLLM，月度预算是软上限
-- [[relationship-based-access-control]] — `constrains` 要写企业资源时，无论哪种形态出站都要逐请求授权
-- [[credential-out-of-sandbox]] — `constrains` 令牌不进沙箱是两种形态共同的底线
 - [[entra-agent-id]] — `uses` 常驻实现的有效权限包含 Agent ID 授权上限，代表用户 OBO 需要管理员同意
 - [[foundry-agent-type-selection]] — `extends` 先决定托管还是自建，自建之后再在本页选形态
 
@@ -170,3 +168,7 @@ related_methods: []
 - [[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]] — 三个入口、日志与治理缺口
 - [[AKS-Agent-Runtime系列05：会话生命周期与回收]] / [[AKS-Agent-Runtime系列06：会话管理与高可用]] — 会话调度一侧的恢复与接管数字
 - [[AKS-Agent-Runtime系列04：出站治理与逐请求授权]] — 默认拒绝加逐请求授权
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 resident-vs-session-agent-runtime `constrains` credential-out-of-sandbox；去掉关系 resident-vs-session-agent-runtime `constrains` relationship-based-access-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 629ee4ff

@@ -122,6 +122,26 @@ def page_edges_detail() -> dict[tuple[str, str, str], bool]:
     return out
 
 
+# 决策不是理论依据、约束或实现的源头：这三种关系指向决策（"X 支撑 / 约束了这个决策"），写在概念、方法一侧
+DECISION_NOT_SOURCE = ("grounds", "constrains", "implements")
+
+
+def direction_errors(edges) -> list[str]:
+    """必然写反的方向：决策做 grounds / constrains / implements 的源头；part-of 指向决策；
+    A implements B 的同时 B part-of A（实现不是抽象的整体，part-of 是写反了的重复）。"""
+    kinds = {slug: page_type(p) for slug, p in page_files().items()}
+    errs = []
+    es = set(edges)
+    for (s, t, d) in sorted(es):
+        if kinds.get(s) == "decision" and t in DECISION_NOT_SOURCE:
+            errs.append(f"方向写反：决策 {s} `{t}` {d}——{t} 应由 {d} 指向决策，写在 {d} 一侧")
+        if t == "part-of" and kinds.get(d) == "decision" and kinds.get(s) != "decision":
+            errs.append(f"方向写反：{s} `part-of` 决策 {d}——决策归属于概念，应写成 {d} `part-of` {s}")
+        if t == "implements" and (d, "part-of", s) in es:
+            errs.append(f"重复且写反：{s} `implements` {d}，同时 {d} `part-of` {s}——删掉 {d} 里的 part-of 行")
+    return errs
+
+
 HIERARCHY_TYPES = ("part-of", "extends")
 
 
@@ -494,6 +514,9 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
+    # 方向规则（wiki/_relations.md「约束与校验」）：两端的类整体不限，只禁几种必然写反的组合
+    for msg in direction_errors(edges):
+        errors.append(msg)
     # 层级不成环：part-of、extends 是层级关系，沿同一类型走不能回到起点（wiki/_relations.md「约束与校验」）
     for cyc in hierarchy_cycles(edges):
         typ = cyc[0]

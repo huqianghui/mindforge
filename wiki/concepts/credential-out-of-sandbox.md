@@ -75,6 +75,7 @@ related:
 - [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
 - [[entra-agent-id]] — `uses` 下游身份是平台、用户还是 agent 自己，由令牌服务按会话换取
 - [[relationship-based-access-control]] — `uses` "授权通过"由关系判断给出
+- [[resident-vs-session-agent-runtime]] — `constrains` 令牌不进沙箱是两种运行形态共同的底线
 
 ## 来源日记
 
@@ -89,3 +90,7 @@ related:
 - [[AKS-Agent-Runtime系列03补充：沙箱后端agent-sandbox与OpenSandbox]] — OpenSandbox 不带策略时出站不受限
 - [[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]] — 兜底在命名空间策略与节点元数据限制
 - [[AKS-Agent-Runtime系列14：让PoC能交给别人部署]] — 沙箱 agent 的委托连接要显式开集成
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 credential-out-of-sandbox `constrains` resident-vs-session-agent-runtime｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 627da55c

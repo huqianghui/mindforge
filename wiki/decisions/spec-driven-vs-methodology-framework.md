@@ -78,7 +78,6 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 ## 关联概念
 
 - [[spec-driven-development]] — `part-of` 规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选
-- [[framework-selection]] — `grounds` 此决策的概念基础
 - [[three-layer-plugin-architecture]] — `produces` 决策产物：GSD + Superpowers + gstack 三层架构
 
 ## 关联方法
@@ -91,3 +90,7 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 - [[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]] — 框架选型分析
 - [[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]] — 三层架构定位
 - [[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]] — 框架融合与路由
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 spec-driven-vs-methodology-framework `grounds` framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d9c217e4

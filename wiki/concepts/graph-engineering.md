@@ -62,10 +62,13 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 - [[model-harness-codesign]] — `uses` 含义①（编排图）的两条实现路线（Claude 显式 vs Codex 隐式）是第一方 harness 的路线分歧新轴
 - [[personal-knowledge-compiler]] — `grounds` 含义③（类型化知识图）为 PKC 提供 GraphRAG 坐标系定位：wikilink vault 已是 80% 图索引，缺 linter + eval
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 图 vs 向量胜负域的独立基准数字为该决策补充"按问题类型路由"的支撑
-- [[graphrag]] — `part-of` 子项：含义③（知识图）在检索里的工程形态，关系无类型是它与本体的分界
 
 ## 来源日记
 
 - [[Graph-Engineering的三重含义]] — 核心来源：词源考据、三含义拆分、模型写图、决策矩阵、治理要点、GraphRAG 基准综述
 - [[2026-08-07-周五]] — graph engineering 研究成文记录
 - [[Obsidian里的三种知识图谱]] — Graph View / autograph / wiki 图谱三层分工、外部共现作候选边
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 graph-engineering `part-of` graphrag｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3665e30a

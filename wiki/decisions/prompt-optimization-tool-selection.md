@@ -72,7 +72,7 @@ related_methods: []
 
 **说明本页关联的 Claim**
 
-- 本页 `constrains` [[agent-lightning]]：[[prompt-optimization-tool-selection-c01]]
+- [[agent-lightning]] `constrains` 本页：[[prompt-optimization-tool-selection-c01]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[prompt-optimization-tool-selection-c03]]
 - 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c02]]
 - 本页 `uses` [[skillopt]]：[[prompt-optimization-tool-selection-c03]]
@@ -84,7 +84,6 @@ related_methods: []
 
 ## 关联概念
 
-- [[agent-lightning]] — `constrains` 本决策的核心被评估对象——其差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
 - [[automatic-prompt-optimization]] — `uses` agent-lightning 的 APO 是本决策评估的候选算法之一，但 APO 内置不构成选 agent-lightning 的理由
 - [[rejection-sampling-finetuning]] — `contrasts` "是否走向权重微调（SFT/RL）"是本决策的关键前提——若会，则 agent-lightning 的 method-agnostic 价值才兑现
 - [[skillopt]] — `uses` APO 与 SkillOpt 的场景选型决策表
@@ -98,3 +97,7 @@ related_methods: []
 - [[Prompt优化系列01：工具选型]] — 决策结论、工具对比、典型场景路径、真瓶颈
 - [[SkillOpt系列04：APO与SkillOpt联合展望]] — APO vs SkillOpt 六行场景选型决策表、"都不跑"判据、两条通用纪律
 - [[Prompt优化系列02：成熟度阶梯]] — L0/L1/L2 前置分层、L1 与 L2 是上下游非竞品（2026-07-30）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 prompt-optimization-tool-selection `constrains` agent-lightning｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 58c591bd

@@ -54,7 +54,6 @@ Agent 跨会话记忆不只是"存下来、下次读"，而是一条带信任与
 ## 关联概念
 
 - [[claude-code-memory-system]] — `contrasts` 前者靠分层与人工提权管理记忆，本页靠核对、投票、过期自动管理
-- [[github-copilot]] — `part-of` 本页机制目前唯一的产品实现样本是 GitHub Copilot 的 Memory 与 Dreaming
 - [[agent-runtime]] — `part-of` 常驻形态的 runtime 里，长期记忆是平台提供的一层（HOME 盘上的私有记忆 skill）
 - [[recursive-self-improvement]] — `part-of` 记忆生命周期是 RSI 中"持久状态改进"在上下文层的一种实现
 
@@ -65,3 +64,7 @@ Agent 跨会话记忆不只是"存下来、下次读"，而是一条带信任与
 - [[2026-11-06-周五]] — GitHub Copilot 系列 03 成文
 - [[GitHub-Copilot系列03：Memory与Dreaming的分层配置]] — Dreaming 三类能力的前提与生效方式、开启范围与计费、关掉不回滚
 - [[AKS-Agent-Runtime系列12：常驻实例与会话调度]] — 常驻实现的私有记忆五条规矩、团队 Skills 发布
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-memory-lifecycle `part-of` github-copilot｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 ffdfb5d9

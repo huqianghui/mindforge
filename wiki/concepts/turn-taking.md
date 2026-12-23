@@ -69,6 +69,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - [[speech-technology-stack]] — `part-of` Turn-Taking 是 Core Processing 层的关键组件
 - [[grapheme-to-phoneme]] — `contrasts` Semantic VAD 决定"什么时候说"，G2P 决定"怎么说"——不同层级但存在间接耦合
 - [[computer-use]] — `contrasts` 同一轮次状态机问题的 GUI 域版本：截图式 computer use 是半双工，流式 computer use 把轮次内化进模型
+- [[voice-agent-build-approach]] — `constrains` 选项 C 的工程量主要来自轮次控制
 
 ## 来源日记
 
@@ -79,3 +80,6 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 - [[Voice-Live系列06：轮次控制的五道关卡]] — 2026-10-03 实测更正：WS PCM 下行上 `interrupt_response` 空转，截断只能客户端做
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 截图式 computer use 即半双工、用户接管的客户端仲裁与 barge-in 同构
 
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 turn-taking `constrains` voice-agent-build-approach｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 eada1461

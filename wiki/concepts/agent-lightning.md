@@ -55,10 +55,10 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 **说明本页关联的 Claim**
 
+- 本页 `constrains` [[prompt-optimization-tool-selection]]：[[prompt-optimization-tool-selection-c01]]
 - 本页 `contrasts` [[slime-rl-framework]]：[[agent-lightning-c10]]
 - 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]
 - [[automatic-prompt-optimization]] `part-of` 本页：[[agent-lightning-c05]]、[[agent-lightning-c06]]
-- [[prompt-optimization-tool-selection]] `constrains` 本页：[[prompt-optimization-tool-selection-c01]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c04]]
 - [[slime-rl-framework]] `contrasts` 本页：[[agent-lightning-c10]]
 <!-- CLAIMS:END -->
@@ -84,6 +84,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - [[slime-rl-framework]] — `contrasts` Slime 的 Data Buffer 数据流与 agent-lightning 的 store 飞轮同构，比所绑的 VERL 更近（但不同层）
 - [[skillopt]] — `contrasts` 权重级（policy/θ，需 GPU）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加
 - [[environment-agnostic]] — `contrasts` 其环境契约是隐式形态（rollout 函数 + tracer 上报），与 SkillOpt 的显式 EnvAdapter 形态构成"小而隐式 vs 大而显式"的取舍两端
+- [[prompt-optimization-tool-selection]] — `constrains` 差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
 
 ## 来源日记
 
@@ -96,3 +97,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - [[Agent-Lightning系列07：强化学习与VERL入门]] — RL 这一级绑定 VERL 的选型逻辑与架构锁定本质
 - [[Slime与VERL架构对比]] — agent-lightning 飞轮与 Slime 数据流同构、不同层的殊途同归
 - [[Agent-Lightning系列08：RL实战]] — calc_x 首跑暴露架构锁定的版本窗口（0.3.1↔verl≤0.7.0）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-lightning `constrains` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3811bd78

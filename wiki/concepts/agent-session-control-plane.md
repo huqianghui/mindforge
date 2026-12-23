@@ -95,6 +95,7 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[harness-portability-spectrum]] — `uses` 一个控制面经适配器托管多种 harness，正是 harness 与 runtime 不绑死的实例
 - [[meta-harness]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层
 - [[ai-gateway]] — `uses` 会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查
+- [[foundry-agent-type-selection]] — `constrains` 选 AKS 自建就要自己写并长期维护会话控制面，这笔成本约束了选型
 
 ## 来源日记
 
@@ -109,3 +110,7 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[AKS-Agent-Runtime系列00：导读]] — 系列术语与全景
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — 应用定义与调用三层
 - [[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]] — 五类日志与按轮次追溯的缺口
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-session-control-plane `constrains` foundry-agent-type-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 84acf912

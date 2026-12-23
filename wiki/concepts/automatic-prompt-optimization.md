@@ -91,7 +91,6 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 ## 关联概念
 
-- [[prompt-optimization-tool-selection]] — `part-of` APO 工具选型的决策页
 - [[agent-lightning]] — `part-of` APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民），三级阶梯第一级
 - [[method-agnostic]] — `part-of` APO 是 method-agnostic 三级阶梯最低一档（不动权重、`sorted()[:beam_width]` 用 reward 排序选 prompt）
 - [[rejection-sampling-finetuning]] — `contrasts` 同属 agent-lightning method-agnostic 阶梯，APO 用 reward 排序选 prompt（不动权重）、RAFT 用 reward 筛轨迹做微调（改权重），共享同一份 grader
@@ -112,3 +111,7 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - [[从Evaluator到Reward-Function]] — 评估信号消费强度 APO→SFT→RL 阶梯、前置评估投资逐级不可省略
 - [[Prompt优化系列02：成熟度阶梯]] — L2 迁移两前提、数据量阈值、降噪优先于扩量
 - [[与AI相处之道系列02：内容工程师]] — 语感类主观评估降噪三件套（pairwise/BARS/受控改写实验）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 automatic-prompt-optimization `part-of` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 706e2ab9

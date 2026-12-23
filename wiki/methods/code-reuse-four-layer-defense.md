@@ -90,7 +90,6 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 
 - [[code-reuse-in-agent-era]] — `implements` 此方法的概念定义页
 - [[harness-engineering]] — `implements` CLAUDE.md 架构约束是 Harness Engineering 的一部分
-- [[claude-code-agent-subagent]] — `constrains` Subagent 上下文隔离加剧了复用困难
 
 ## 关联方法
 
@@ -98,3 +97,7 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 ## 来源
 
 - [[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]] — Coding Agent 时代代码复用问题分析与解法
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 code-reuse-four-layer-defense `constrains` claude-code-agent-subagent｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 00fe0f1f

@@ -71,7 +71,6 @@ Coding Agent 每次会话倾向从头实现功能而非复用已有代码，因�
 
 ## 关联概念
 
-- [[code-reuse-in-agent-era]] — `grounds` 问题定义
 - [[harness-engineering]] — `uses` CLAUDE.md 约束是 Harness 的核心
 
 ## 关联方法
@@ -82,3 +81,7 @@ Coding Agent 每次会话倾向从头实现功能而非复用已有代码，因�
 
 - [[Vibe-Coding系列07：Coding-Agent时代的代码复用|Vibe Coding系列07]] — 代码复用问题深度分析
 - [[Voice-Live系列09：脚本朗读的机制化]] — 读题三代路径（prompt 约束→机制约束）、代码与 prompt 分工原则表、决策清单五问
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 architecture-constraint-over-agent-learning `grounds` code-reuse-in-agent-era｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 39f7dbc0

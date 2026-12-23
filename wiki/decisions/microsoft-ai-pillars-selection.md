@@ -97,7 +97,6 @@ related_methods: []
 - [[copilot-studio]] — `uses` 选项 A 的产品
 - [[foundry-agent-service]] — `uses` 选项 B、C 的产品
 - [[github-copilot]] — `uses` 选项 D 的产品
-- [[entra-agent-id]] — `constrains` 治理面在 Entra Agent ID 与 Agent 365 汇合，组合方案的身份要按它设计
 
 ## 关联方法
 
@@ -107,3 +106,7 @@ related_methods: []
 
 - [[Foundry-Agent与Copilot-Studio的选型]] — 分层、技术差异、硬约束、可任选场景、决策树、前期决策清单
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — GitHub Copilot 的定位与选型问题
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 microsoft-ai-pillars-selection `constrains` entra-agent-id｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 68534d42

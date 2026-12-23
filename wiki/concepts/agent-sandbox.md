@@ -75,9 +75,8 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - [[actor-snapshot-scheduling]] `part-of` 本页：[[actor-snapshot-scheduling-c01]]、[[agent-sandbox-c18]]
 - [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
-- [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]
+- [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]、[[agent-sandbox-c25]]
 - 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
-- 本页 `part-of` [[agent-in-sandbox-remote-control]]：[[agent-sandbox-c25]]
 - [[aks-vs-aca-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
@@ -107,9 +106,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
 - [[ai-gateway]] — `uses` 出站只剩一条路，路上的判断在网关
 - [[reconciliation-loop]] — `uses` agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读
-- [[aca-sandboxes]] — `part-of` 自己掌控的云上沙箱：ACA 的 microVM 与 sandbox group
 - [[harness-terminal-sandbox]] — `contrasts` 本机上的策略级终端沙箱，不是 VM
-- [[agent-in-sandbox-remote-control]] — `part-of` agent 整个住进沙箱的用法
 
 ## 来源日记
 
@@ -132,3 +129,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[AKS-Agent-Runtime系列14：让PoC能交给别人部署]] — 入口三道处理与网络策略、三种报错的定位、OpenSandbox dashboard 补放行
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — 产品侧实例：Copilot session 默认跑在 GitHub 托管的隔离 micro-VM 云沙箱，关闭时存快照、可跨入口恢复
 - [[AKS-Agent-Runtime系列03补充：沙箱后端agent-sandbox与OpenSandbox]] — 两个后端在 AKS 上的实测与三种组合
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-sandbox `part-of` aca-sandboxes；去掉关系 agent-sandbox `part-of` agent-in-sandbox-remote-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 c49eda16

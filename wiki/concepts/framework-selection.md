@@ -45,8 +45,13 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 
 - [[three-layer-plugin-architecture]] — `produces` 框架选型的三层架构方案
 - [[agent-framework]] — `contrasts` 同名不同物：Vibe Coding 方法论框架
+- [[spec-driven-vs-methodology-framework]] — `grounds` 这个框架取舍的概念基础
 
 ## 来源日记
 
 - [[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]] — 框架选型分析
 - [[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]] — 项目复杂度分级
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 framework-selection `grounds` spec-driven-vs-methodology-framework｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 e9699c9e

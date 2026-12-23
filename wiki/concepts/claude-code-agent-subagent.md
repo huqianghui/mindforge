@@ -54,6 +54,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 - [[claude-code-extension-system]] — `uses` Agent 是扩展体系的第三层
 - [[code-reuse-in-agent-era]] — `constrains` Subagent 上下文隔离加剧了复用困难
 - [[model-routing]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制
+- [[code-reuse-four-layer-defense]] — `constrains` Subagent 的上下文隔离加剧了复用困难，四层防线要应对这一点
 
 ## 来源日记
 
@@ -61,3 +62,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 - [[Claude-Code系列02：learn-claude-code|learn-claude-code]] — 进程隔离洞察
 - [[2026-04-16-周四]] — 再次学习 Claude Code 原理，Teammate 概念补充
 - [[Claude-Code系列01：核心概念与设计哲学]] — subagent 作为上下文防火墙的取舍
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 claude-code-agent-subagent `constrains` code-reuse-four-layer-defense｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 fa698618

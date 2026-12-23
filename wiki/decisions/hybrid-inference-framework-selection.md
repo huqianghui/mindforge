@@ -91,7 +91,6 @@ related:
 
 - [[llm-serving]] — `part-of` 推理服务里单机引擎的选型
 - [[prefix-caching]] — `addresses` 本决策是 prefix caching 在 Hybrid 模型上失效后的框架应对方案
-- [[hybrid-linear-attention-architecture]] — `constrains` Hybrid 架构的循环状态是触发本选型的根因，约束了哪些框架能用
 
 ## 来源
 
@@ -99,3 +98,7 @@ related:
 - [[SGLang与vLLM的基因之争]] — token-centric vs prefix-centric 基因、RadixAttention 时间线、MambaRadixCache 本质
 - [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — 框架支持对比与调优、压测计划
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 六层降本归因拆分、每成功任务成本口径、GLM 基于 SGLang 的专用引擎与 EPD 分离
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 hybrid-inference-framework-selection `constrains` hybrid-linear-attention-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 81458d8c

@@ -53,6 +53,7 @@ Hybrid 线性注意力架构是 2025–2026 年 LLM 推理架构的范式迁移�
 - [[llm-serving]] — `part-of` 推理服务的模型架构层
 - [[prefix-caching]] — `constrains` Hybrid 的循环状态破坏了 prefix caching 的三条隐含假设，导致命中率归零
 - [[cascaded-pipeline]] — `contrasts` 推理架构选型与级联/端到端管线选型同属"为约束选架构"的工程决策family
+- [[hybrid-inference-framework-selection]] — `constrains` 循环状态是触发这次推理框架选型的根因，约束了哪些框架能用
 
 ## 来源日记
 
@@ -61,3 +62,7 @@ Hybrid 线性注意力架构是 2025–2026 年 LLM 推理架构的范式迁移�
 - [[线性注意力时代的推理架构系列02：Prefix-Caching]] — 循环状态为何破坏前缀缓存
 - [[线性注意力时代的推理架构系列03：vLLM与SGLang]] — 框架支持对比与调优
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — Qwen GDN+QSA 与 GLM 线性+稀疏双实现、内核级读数口径
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 hybrid-linear-attention-architecture `constrains` hybrid-inference-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 08837790

@@ -63,9 +63,14 @@ related:
 - [[agent-platform]] — `uses` agent 调 agent 的批准与调用授权
 - [[agent-sandbox]] — `constrains` 沙箱能对外做什么，以三方交集为准
 - [[agent-session-control-plane]] — `uses` 控制器把应用定义、批准对象、资源声明投影成元组；每轮按当前关系重算权限
+- [[resident-vs-session-agent-runtime]] — `constrains` 要写企业资源时，无论哪种形态出站都要逐请求授权
 
 ## 来源日记
 
 - [[AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权]] — 概念、模型、本机实测（交集、缓存与撤销、条件、模型版本、延迟）
 - [[AKS-Agent-Runtime系列04：出站治理与逐请求授权]] — 三方交集与撤销的集群实测
 - [[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]] — RBAC 为什么表达不了三方交集
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 relationship-based-access-control `constrains` resident-vs-session-agent-runtime｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 e0f56a41

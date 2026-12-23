@@ -102,7 +102,6 @@ related_methods:
 - [[voice-live-agent]] — `uses` 三种构建方式都建在 Voice Live 之上
 - [[foundry-agent-service]] — `uses` 选项 A、B 是 Foundry 的两类 agent
 - [[copilot-studio]] — `contrasts` 电话与数字人入口下 Copilot Studio 的能力边界
-- [[turn-taking]] — `constrains` 选项 C 的工程量主要来自轮次控制
 
 ## 关联方法
 
@@ -118,3 +117,4 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 14:44｜人工（用户裁决，Claude Code 执行）｜新增关系 voice-agent-build-approach `uses` cascaded-pipeline；去掉关系 voice-agent-build-approach `uses` voice-cascaded-pipeline｜—｜同义词合并：voice-cascaded-pipeline 并入 cascaded-pipeline，关联改指保留的节点｜校验 0f854700
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 voice-agent-build-approach `constrains` turn-taking｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 220a616f

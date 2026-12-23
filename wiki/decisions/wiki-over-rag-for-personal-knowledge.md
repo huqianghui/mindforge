@@ -72,7 +72,7 @@ related_methods:
 
 **说明本页关联的 Claim**
 
-- 本页 `grounds` [[llm-wiki]]：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
+- [[llm-wiki]] `grounds` 本页：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -81,8 +81,6 @@ related_methods:
 
 ## 关联概念
 
-- [[llm-wiki]] — `grounds` 理论基础
-- [[personal-knowledge-compiler]] — `implements` 实践框架
 - [[rag-architecture-comparison]] — `contrasts` 架构对比分析
 
 ## 关联方法
@@ -98,3 +96,4 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜新增关系 wiki-over-rag-for-personal-knowledge `produces` personal-knowledge-compiler；去掉关系 wiki-over-rag-for-personal-knowledge `produces` personal-knowledge-compiler-workflow｜—｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 4afbdb88
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 wiki-over-rag-for-personal-knowledge `grounds` llm-wiki；去掉关系 wiki-over-rag-for-personal-knowledge `implements` personal-knowledge-compiler｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 7ae02d6f

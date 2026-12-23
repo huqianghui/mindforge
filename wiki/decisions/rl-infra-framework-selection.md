@@ -97,12 +97,14 @@ related_methods: []
 
 - [[verl]] — `produces` 本决策的默认选择，Agent RL 的事实标准分布式基础设施
 - [[slime-rl-framework]] — `produces` 本决策在规模/backend 对齐时的迁移目标（数据流路线）
-- [[reinforcement-learning]] — `grounds` Agent RL=系统问题而非算法问题，是本选型逻辑的理论根基
 - [[agent-lightning]] — `produces` agent-lightning 架构锁定 VERL，约束了上层可选的 RL 后端
-- [[distributed-training-parallelism]] — `constrains` 训练后端 FSDP/Megatron 的适用规模直接决定 VERL/Slime 的取舍边界
 
 ## 来源
 
 - [[Agent-Lightning系列07：强化学习与VERL入门]] — 三框架谱系对比（§三）、选型建议（§3.7）、agent-lightning 选 VERL 逻辑（§四）、替代方案与替换成本（§六）
 - [[Slime与VERL架构对比]] — VERL vs Slime 架构级对比、迁移决策 checklist 与三信号（§六）、架构同构性（§五）
 - [[2026-11-01-周日]]、[[2026-11-16-周一]] — agent-lightning 与 rllm 的收敛稳定性对比（追踪任务"知识差距·RL 主线"）
+
+## 修改记录
+
+- 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 rl-infra-framework-selection `constrains` distributed-training-parallelism；去掉关系 rl-infra-framework-selection `grounds` reinforcement-learning｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 82487d7b
