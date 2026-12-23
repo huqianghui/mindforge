@@ -13,7 +13,18 @@ tags:
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]、[[Copilot-Studio系列03：四种Harness对比与选型]]
 - **首次出现**：2026-11-07
 - **最近更新**：2026-11-07
-- **置信度**：0.7
-- **状态**：active
+- **最近核实**：无
+- **等级**：待验证
+- **置信度**：0.5
+- **状态**：stale
+- **时效类别**：产品与服务
+- **证据**：
+  - 推断｜2026-11-07｜支持｜[[Foundry-Agent与Copilot-Studio的选型]]
+  - 推断｜2026-11-07｜支持｜[[GitHub-Copilot系列01：产品全景与竞争格局]]
+  - 推断｜2026-11-07｜支持｜[[Copilot-Studio系列03：四种Harness对比与选型]]
 
 > 三者的构建者、计费和治理各不相同：[[github-copilot]] 面向开发者，入口是 IDE / CLI / app / github.com，底座是 GitHub Enterprise 的策略与度量，按席位加 AI credits；[[copilot-studio]] 面向业务制作者与 fusion team，地基是 Power Platform 环境、Dataverse、Connector、DLP，按 Copilot Credits；[[foundry-agent-service]] 面向专业开发者，地基是 Azure 订阅、RBAC、私网，按量计费。把它们连起来的有两样：同一套 Copilot harness（GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness），以及治理面的 Entra Agent ID 与 Agent 365。大企业里三者常同时存在、分属不同团队，选型的重点是接缝处走哪条官方支持的路。
+
+## 修改记录
+
+- 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 5d97bae2

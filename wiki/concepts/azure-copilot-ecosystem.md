@@ -26,17 +26,17 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[azure-copilot-ecosystem-c01]] Azure Copilot Agents 的对话交互只在 Portal，通用调用 API/SDK 未见文档——Observability Agent 可经 ARM / Bicep 部署是例外（0.8 · active）
-- [[azure-copilot-ecosystem-c02]] Azure 编程化 Agentic 路径 = Azure Skills + Azure MCP Server + CLI（0.7 · active）
-- [[azure-copilot-ecosystem-c03]] Azure MCP Server 覆盖 40+ 服务、59 个工具（按服务命名空间合并）（0.7 · active）
-- [[azure-copilot-ecosystem-c04]] AI Shell (aish) 已归档，az copilot 命令不存在（0.8 · active）
-- [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（0.8 · active）
-- [[azure-copilot-ecosystem-c06]] Azure Skills 预编排工具路由而非让 Agent 自行选择（0.8 · active）
-- [[azure-copilot-ecosystem-c07]] AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持（0.8 · active）
+- [[azure-copilot-ecosystem-c01]] Azure Copilot Agents 的对话交互只在 Portal，通用调用 API/SDK 未见文档——Observability Agent 可经 ARM / Bicep 部署是例外（0.75 · active）
+- [[azure-copilot-ecosystem-c02]] Azure 编程化 Agentic 路径 = Azure Skills + Azure MCP Server + CLI（0.75 · active）
+- [[azure-copilot-ecosystem-c03]] Azure MCP Server 覆盖 40+ 服务、59 个工具（按服务命名空间合并）（0.5 · active）
+- [[azure-copilot-ecosystem-c04]] AI Shell (aish) 已归档，az copilot 命令不存在（0.75 · active）
+- [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（0.75 · active）
+- [[azure-copilot-ecosystem-c06]] Azure Skills 预编排工具路由而非让 Agent 自行选择（0.75 · active）
+- [[azure-copilot-ecosystem-c07]] AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持（0.75 · active）
 - [[azure-copilot-ecosystem-c08]] Foundry Agents 侧 Skill 加载三路径均未文档化打通——toolbox 不可变版本 + 显式 publish 是治理特征（0.75 · outdated）
-- [[azure-copilot-ecosystem-c09]] Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是"借 C 端 agent 形态提升企业渗透"（0.7 · active）
-- [[azure-copilot-ecosystem-c10]] 生态里补上了"低代码构建"与"应用托管"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或"人直接用 agent"衔接（0.75 · active）
-- [[azure-copilot-ecosystem-c11]] 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队（0.7 · active）
+- [[azure-copilot-ecosystem-c09]] Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是"借 C 端 agent 形态提升企业渗透"（0.5 · stale）
+- [[azure-copilot-ecosystem-c10]] 生态里补上了"低代码构建"与"应用托管"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或"人直接用 agent"衔接（0.5 · stale）
+- [[azure-copilot-ecosystem-c11]] 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队（0.5 · stale）
 
 **说明本页关联的 Claim**
 

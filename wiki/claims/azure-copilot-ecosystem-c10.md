@@ -13,7 +13,19 @@ tags:
 - **来源**：[[Copilot-Studio系列01：产品全景与环境]]、[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]、[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]、[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-10-29
-- **置信度**：0.75
-- **状态**：active
+- **最近核实**：无
+- **等级**：待验证
+- **置信度**：0.5
+- **状态**：stale
+- **时效类别**：产品与服务
+- **证据**：
+  - 推断｜2026-10-26｜支持｜[[Copilot-Studio系列01：产品全景与环境]]
+  - 推断｜2026-10-26｜支持｜[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]
+  - 推断｜2026-10-26｜支持｜[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]
+  - 推断｜2026-10-26｜支持｜[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]
 
 > 两层的细节分别归口 [[copilot-studio]] 与 [[copilot-managed-runtime]]，harness 选型归口 [[copilot-studio-harness-selection]]。与本页既有的 Azure Copilot Agents / Skills / MCP 不同，这两层的地基是 Power Platform（环境、Dataverse、Connector、DLP），治理横跨 M365 与 Power Platform 两个 admin center；与 Foundry Agent Service 不在同一层（SaaS 构建产品 vs Azure agent 运行时）。
+
+## 修改记录
+
+- 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 4fae9926
