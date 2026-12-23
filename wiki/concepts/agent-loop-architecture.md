@@ -38,7 +38,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 
 - [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（0.75 · active）
 - [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（0.75 · active）
-- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（0.8 · active）
+- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（0.75 · active）
 - [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.8 · active）
 
 **说明本页关联的 Claim**

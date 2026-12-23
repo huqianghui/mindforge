@@ -68,8 +68,8 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（0.6 · active）
 - [[agent-zero-c03]] Agent Zero 的核心问题是 Harness 太弱——自由 ≠ 稳定（0.8 · active）
 - [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
-- [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.85 · active）
-- [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（0.85 · active）
+- [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.75 · active）
+- [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（0.9 · active）
 - [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（0.5 · active）
 - [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.8 · active）
 - [[copilot-studio-c06]] 浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制（0.9 · active）
