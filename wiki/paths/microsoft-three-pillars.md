@@ -32,10 +32,10 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 
 ## 第 1 站 · 全景：三个支柱怎么分工
 
-- **读**：[[microsoft-ai-ecosystem]]（领域根节点，三个支柱与共用底座的归口）、[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」「生态里补上了低代码构建与应用托管两层」）、[[Foundry-Agent与Copilot-Studio的选型]]（「两个平台加一层语音」「技术差异」两节）
+- **读**：[[microsoft-ai-ecosystem]]（领域根节点；Claim「微软 AI 技术栈有三个支柱」「生态里补上了低代码构建与应用托管两层」）、[[azure-copilot-ecosystem]]（Azure 自带的 Copilot 一层）、[[Foundry-Agent与Copilot-Studio的选型]]（「两个平台加一层语音」「技术差异」两节）
 - **前置**：无
 - **用时**：约 45 分钟
-- ⚠️ [[azure-copilot-ecosystem]] 里讲三支柱的 c09~c11 三条是 stale（待验证、只有推断），结论仍可读；这三条讲的是整个微软生态，2026-12-23 起归口改为 [[microsoft-ai-ecosystem]]，原节点只讲 Azure 自带的 Copilot 一层
+- ⚠️ 讲三支柱的 c09~c11 三条是 stale（待验证、只有推断），结论仍可读；2026-12-23 起它们的主节点改为 [[microsoft-ai-ecosystem]]，ID 前缀仍是 azure-copilot-ecosystem
 - **算会**：
   - 能说出三个产品各自面向谁、怎么计费、治理建在什么地基上（GitHub Enterprise / Power Platform / Azure 订阅）
   - 能说出把三者连起来的两样东西：同一套 Copilot harness，治理面的 Entra Agent ID 与 Agent 365
@@ -150,7 +150,7 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 - **读**：[[microsoft-ai-pillars-selection]]、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」「决策树」两节）、[[foundry-agent-service]]（Claim「硬约束集中在接缝上」）、[[agent-platform]]（Claim「一个完整的 agent 方案要七层」）、[[ai-gateway]]（Claim「网关有两种定义」）、[[Agent基础设施系列05：完整Agent方案的三条路线]]、[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]
 - **前置**：第 5、7、8、10 站
 - **用时**：约 1.5 小时
-- ⚠️ [[microsoft-ai-pillars-selection]] 七条都是待验证，c03、c04、c06 还是 stale；[[Foundry-Agent与Copilot-Studio的选型]]「必须遵循的硬约束」一节写的"managed app 同步调用只能用 Standard harness"已被已验证的 Claim 推翻（四种 harness 实测都调不到，见 [[copilot-studio-harness-selection]] c03），以 Claim 为准
+- ⚠️ [[microsoft-ai-pillars-selection]] 七条都是待验证，c03、c04、c06 还是 stale
 - **算会**：
   - 给一个客户场景（如"员工在 Teams 里用、要接内部系统、要语音"），能按"入口 → 大脑要不要自己控制 → 语音 → 治理"给出组合方案
   - 能说出三处接缝上的硬约束，以及哪些是可以任选、只有 trade-off 的地带
@@ -180,8 +180,7 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 
 排路径时发现缺这些页，补上后路径会更完整：
 
-- **概念页缺失**：Power Platform 地基（环境、Dataverse、DLP 目前散在 [[copilot-studio]] 里）、M365 Copilot 本体与声明式 agent、Agent 365、Microsoft Agent Framework、Work IQ；2026-12-23 新建了领域根节点 [[microsoft-ai-ecosystem]]，但讲三支柱的三条 Claim 还挂在 [[azure-copilot-ecosystem]] 名下，宜改由根节点作主节点
+- **概念页缺失**：Power Platform 地基（环境、Dataverse、DLP 目前散在 [[copilot-studio]] 里）、M365 Copilot 本体与声明式 agent、Agent 365、Microsoft Agent Framework、Work IQ；2026-12-23 新建了领域根节点 [[microsoft-ai-ecosystem]]，讲三支柱的三条 Claim 已改由它作主节点
 - **决策页缺失**：员工侧与客户侧入口的选择（"三支柱怎么选与组合"已补为 [[microsoft-ai-pillars-selection]]，"语音 agent 的构建方式"已补为 [[voice-agent-build-approach]]）
 - **stale 回升**：2026-12-23 证据迁移后 stale 改由脚本按时效计算，路径上 18 个节点共 49 条 stale，集中在 [[microsoft-ai-pillars-selection]]、[[copilot-studio]]、[[foundry-agent-service]]、[[copilot-managed-runtime]]，这四页宜先 `/revalidate`
-- **原文与 Claim 冲突**：[[Foundry-Agent与Copilot-Studio的选型]] 的"硬约束"与问题 9 仍写 managed app 只能同步调 Standard harness，和已验证的 [[copilot-studio-harness-selection]] c03 矛盾，原文待改
 - **harness 口径**：[[copilot-studio-harness-selection]] 已按官方三种加现行口径说明（2026-11-24），但选项分析仍按四种展开，素材更新后可重写成三种

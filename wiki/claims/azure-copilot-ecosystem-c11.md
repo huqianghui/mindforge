@@ -8,7 +8,7 @@ tags:
 
 ### Claim: 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队
 - **ID**：azure-copilot-ecosystem-c11
-- **关于**：[[azure-copilot-ecosystem]]、[[github-copilot]]、[[copilot-studio]]、[[foundry-agent-service]]、[[microsoft-ai-ecosystem]]
+- **关于**：[[microsoft-ai-ecosystem]]、[[github-copilot]]、[[copilot-studio]]、[[foundry-agent-service]]
 - **关于关系**：[[foundry-agent-service]] `uses` [[github-copilot]]；[[github-copilot]] `part-of` [[microsoft-ai-ecosystem]]；[[copilot-studio]] `part-of` [[microsoft-ai-ecosystem]]；[[foundry-agent-service]] `part-of` [[microsoft-ai-ecosystem]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]、[[Copilot-Studio系列03：四种Harness对比与选型]]
 - **首次出现**：2026-11-07
@@ -30,3 +30,4 @@ tags:
 - 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 5d97bae2
 - 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 github-copilot `part-of` azure-copilot-…→github-copilot `part-of` azure-copilot-…｜不变｜补「关于关系」：这条 Claim 说明了 foundry-agent-service uses github-copilot｜校验 0fd47daa
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于 azure-copilot-ecosystem、github-copilot、…→azure-copilot-ecosystem、github-copilot、…；关于关系 github-copilot `part-of` azure-copilot-…→foundry-agent-service `uses` github-cop…｜不变｜关系类型按用户裁决改写：github-copilot part-of azure-copilot-ecosystem、copilot-studio part-of azure-copilot-ecosystem、foundry-agent-service part-of azure-copilot-ecosystem｜校验 5419f762
+- 2026-12-23 19:16｜人工（用户裁决，Claude Code 执行）｜关于 azure-copilot-ecosystem、github-copilot、…→microsoft-ai-ecosystem、github-copilot、c…｜不变｜主节点改为 microsoft-ai-ecosystem：这条讲的是整个微软 AI 生态，azure-copilot-ecosystem 收回只讲 Azure 自带的一层（用户裁决）｜校验 91a1d506

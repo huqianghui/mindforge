@@ -8,7 +8,7 @@ tags:
 
 ### Claim: Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是"借 C 端 agent 形态提升企业渗透"
 - **ID**：azure-copilot-ecosystem-c09
-- **关于**：[[azure-copilot-ecosystem]]、[[cost-per-task]]
+- **关于**：[[microsoft-ai-ecosystem]]、[[azure-copilot-ecosystem]]、[[cost-per-task]]
 - **关于关系**：[[cost-per-task]] `grounds` [[azure-copilot-ecosystem]]
 - **来源**：[[FinOps系列01：从token价格到任务花费]]
 - **首次出现**：2026-09-26
@@ -31,3 +31,4 @@ tags:
 - 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、第三方文章/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 a0c8b36c
 - 2026-12-23 13:01｜Claude Code（合并重复）｜关于 azure-copilot-ecosystem→azure-copilot-ecosystem、cost-per-…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 f7506d57
 - 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→cost-per-task `grounds` azure-copilot-e…｜不变｜补「关于关系」：这条 Claim 说明了 cost-per-task grounds azure-copilot-ecosystem｜校验 8660e68c
+- 2026-12-23 19:16｜人工（用户裁决，Claude Code 执行）｜关于 azure-copilot-ecosystem、cost-per-task→microsoft-ai-ecosystem、azure-copilot-ec…｜不变｜主节点改为 microsoft-ai-ecosystem：这条讲的是整个微软 AI 生态，azure-copilot-ecosystem 收回只讲 Azure 自带的一层（用户裁决）｜校验 9c31106d

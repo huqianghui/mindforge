@@ -29,7 +29,7 @@ path_id: "microsoft-three-pillars"
 
 **答**：GitHub Copilot 面向开发者，按席位加 AI credits，底座是 GitHub Enterprise 的策略与度量；Copilot Studio 面向业务制作者和 fusion team，按 Copilot Credits，地基是 Power Platform 的环境、Dataverse、Connector、DLP；Foundry 面向专业开发者，按 Azure 用量计费，地基是 Azure 订阅、RBAC、私网。
 
-**出处**：[[microsoft-ai-ecosystem]]、[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
+**出处**：[[microsoft-ai-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
 
 ### Q3 · 解释
 
@@ -37,7 +37,7 @@ path_id: "microsoft-three-pillars"
 
 **答**：一是同一套 Copilot harness——GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness；二是治理面的 Entra Agent ID 与 Agent 365。
 
-**出处**：[[microsoft-ai-ecosystem]]、[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
+**出处**：[[microsoft-ai-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
 
 ### Q4 · 场景
 
@@ -487,7 +487,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：三支柱之间的硬约束集中在哪几处接缝？
 
-**答**：三处：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent（2026-10 实测四种都是否，只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。注意选型文章「必须遵循的硬约束」一节还写着"managed app 同步调用只能用 Standard"，已被后来的实测推翻。
+**答**：三处：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent（2026-10 实测四种都是否，只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。选型文章初版写过"managed app 同步调用只能用 Standard"，后来实测推翻，原文已改正。
 
 **出处**：[[copilot-studio-harness-selection]]（Claim「能否被应用同步调用对所有 harness 都是否」）、[[copilot-studio]]（Claim「浏览器里的 managed app 同步调不到任何 harness 的 agent」）、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
 
