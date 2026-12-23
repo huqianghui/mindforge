@@ -357,6 +357,7 @@
 ### Notes/enterprise-knowledge-center
 
 - [Enterprise Knowledge Center 系列 01：设计初衷与原则](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列01：设计初衷与原则.md)
+- [Enterprise Knowledge Center 系列 02：节点与关系的定义](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列02：节点与关系的定义.md)
 
 ### Notes/Ontology
 
