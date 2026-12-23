@@ -29279,7 +29279,7 @@
           "about_relations": [
             {
               "source": "hybrid-inference-framework-selection",
-              "relation_type": "part-of",
+              "relation_type": "belongs-to",
               "target": "llm-serving"
             },
             {
@@ -52866,7 +52866,7 @@
           "about_relations": [
             {
               "source": "aks-vs-aca-sandbox",
-              "relation_type": "part-of",
+              "relation_type": "belongs-to",
               "target": "agent-sandbox"
             }
           ],
@@ -54127,7 +54127,7 @@
           "about_relations": [
             {
               "source": "hybrid-inference-framework-selection",
-              "relation_type": "part-of",
+              "relation_type": "belongs-to",
               "target": "llm-serving"
             }
           ],
@@ -62714,7 +62714,7 @@
     {
       "source": "aks-vs-aca-sandbox",
       "target": "agent-sandbox",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "执行平面隔离层的选型",
       "evidence": [
         "aks-vs-aca-sandbox-c01"
@@ -62772,7 +62772,7 @@
     {
       "source": "cascaded-vs-e2e-voice",
       "target": "speech-technology-stack",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "管线各阶段的技术栈选择",
       "support": "无依据",
       "approved": true
@@ -62808,7 +62808,7 @@
     {
       "source": "copilot-studio-harness-selection",
       "target": "copilot-studio",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "Copilot Studio 里建 agent 时的 harness 选型：定义在同一处、执行在三套服务里、建后不能互转",
       "support": "无依据",
       "approved": true
@@ -62829,7 +62829,7 @@
     {
       "source": "foundry-agent-type-selection",
       "target": "agent-platform",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "在 Foundry 这个托管 agent platform 上的类型选择",
       "support": "无依据",
       "approved": true
@@ -62858,13 +62858,14 @@
     {
       "source": "hybrid-inference-framework-selection",
       "target": "llm-serving",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "推理服务里单机引擎的选型",
       "evidence": [
         "hybrid-inference-framework-selection-c01",
         "llm-serving-c04"
       ],
-      "support": "有依据"
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "hybrid-inference-framework-selection",
@@ -62876,7 +62877,7 @@
     {
       "source": "microsoft-ai-pillars-selection",
       "target": "microsoft-ai-ecosystem",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "三支柱分工的选型落地",
       "support": "无依据",
       "approved": true
@@ -62955,7 +62956,7 @@
     {
       "source": "resident-vs-session-agent-runtime",
       "target": "agent-runtime",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "自建 agent runtime 的形态选择",
       "support": "无依据",
       "approved": true
@@ -63043,7 +63044,7 @@
     {
       "source": "spec-driven-vs-methodology-framework",
       "target": "spec-driven-development",
-      "relation_type": "part-of",
+      "relation_type": "belongs-to",
       "description": "规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选",
       "support": "无依据",
       "approved": true
