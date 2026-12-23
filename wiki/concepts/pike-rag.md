@@ -46,7 +46,7 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agentic-rag-c03]] 普通 agent 式多跳方法（Self-Ask、IRCoT、Iter-RetGen）的分解器不知道库里有什么，子问题常常落空；MuSiQue 上几种方法准确率在 49~56 之间，彼此接近（0.75 · active）
-- [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（0.35 · active）
+- [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（0.5 · active）
 - [[graphrag-c03]] PIKE-RAG 的核心不是实体关系图，而是多层异构图、用原子问题做索引和按知识拆解任务；问题按难度分 L1~L4，同一个问题属于哪一类会随知识库里有什么而变（0.75 · active）
 - [[graphrag-c09]] 问题分三类，只有两类需要图——全局型（整体在讲什么、反复出现的模式，对应 Global）、关联型（某个实体和哪些有关，对应 Local / DRIFT）；精确事实型交给向量 RAG、Agentic RAG 或 PIKE-RAG（0.65 · active）
 - [[graphrag-c12]] 开源库现状——microsoft/graphrag 已"largely in maintenance mode"、不再加新功能；Fast 索引用 NLP 名词短语与同块共现替代 LLM 抽取，默认 NLTK 主要适合英文；LazyGraphRAG 不在开源库、经 Microsoft Discovery 提供；Azure 上的 Solution Accelerator 2025-05-27 归档（0.85 · active）

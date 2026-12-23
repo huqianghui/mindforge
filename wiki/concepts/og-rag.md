@@ -45,7 +45,7 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[ontology-learning-c09]] 半自动构建是现实起点——OG-RAG 的农业本体由专有本体学习模块生成、多位作物栽培专家审核，新闻本体在现成的 SNaP 本体上裁剪；作者明说本体学习的意义是给专家一个可修改的初稿，而不是从零构建（0.8 · active）
+- [[ontology-learning-c09]] 半自动构建是现实起点——OG-RAG 的农业本体由专有本体学习模块生成、多位作物栽培专家审核，新闻本体在现成的 SNaP 本体上裁剪；作者明说本体学习的意义是给专家一个可修改的初稿，而不是从零构建（0.75 · active）
 - [[rag-architecture-comparison-c13]] OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应（0.75 · active）
 
 **说明本页关联的 Claim**

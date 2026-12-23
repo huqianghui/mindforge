@@ -13,12 +13,21 @@ tags:
 - **来源**：[[Microsoft-Fabric-IQ与本体论]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
-- **置信度**：0.8
+- **最近核实**：2026-11-07
+- **等级**：可用
+- **置信度**：0.75
 - **状态**：active
-- **证据类型**：产品与服务
+- **时效类别**：产品与服务
+- **证据**：
+  - 官方文档｜2026-11-07｜支持｜[learn.microsoft.com/en-us/fabric/iq/overview](https://learn.microsoft.com/en-us/fabric/iq/overview)
+  - 推断｜2026-04-13｜支持｜[[Microsoft-Fabric-IQ与本体论]]
 - **复核**：2026-11-07 修订——依据：Fabric IQ 文档 https://learn.microsoft.com/en-us/fabric/iq/overview 显示 Ontology 为 Fabric IQ 的核心 item，但仍标注 (preview)；'首次'一词本轮无官方佐证
 
 > **现行结论（2026-11-07 修订）**：Fabric IQ 及 Ontology 目前仍为 preview（预览），并去掉或弱化'首次'的断言
 >
 > 以下为原记录：
 > 首次在数据平台产品中正式使用该术语。
+
+## 修改记录
+
+- 2026-12-23 11:51｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 356e0899
