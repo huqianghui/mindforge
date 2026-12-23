@@ -29,19 +29,19 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[vision-language-action-model-c01]] 动作输出从离散 token 转向连续动作头的四个原因——精度平滑性、频率延迟、多峰分布（最本质）、维度间耦合；主流系统仍是分层的（0.7 · active）
+- [[vision-language-action-model-c01]] 动作输出从离散 token 转向连续动作头的四个原因——精度平滑性、频率延迟、多峰分布（最本质）、维度间耦合；主流系统仍是分层的（0.5 · active）
 - [[vision-language-action-model-c02]] π0 证明 VLM 知识可以接到连续控制上——双专家共享 self-attention 交互 + 流匹配整块生成；但权重分离 ≠ 梯度隔离，动作损失仍侵蚀 VLM 主干（KI 因此而生）（0.75 · active）
 - [[vision-language-action-model-c03]] FAST 证明离散路线的瓶颈在分词而非离散本身——离散/连续是分工不是替代（0.75 · active）
-- [[vision-language-action-model-c04]] π0.5 的开放世界泛化靠数据组合而非架构魔法——97.6% 预训练数据来自非目标平台，环境数 3→104 性能单调上升（0.75 · active）
-- [[vision-language-action-model-c05]] 分层是能力结构，不必然是部署结构——Hi Robot 双模型分层 vs π0.5 同权重分层（0.7 · active）
-- [[vision-language-action-model-c06]] 评估 VLA 声明的维度清单——新环境/新物体/新技能是三件事，成功率必须挂实验设置，三个频率口径必须分开（0.75 · active）
-- [[vision-language-action-model-c07]] VLA 选型看场景而非排名——GR00T/π0/OpenVLA 定位本质不同（0.65 · active）
-- [[vision-language-action-model-c08]] Skydive 对 VLA 是"印证并加速"而非"改变"——第一次在前沿通用推理模型的规模上证明连续流进、动作流出可行；但云端推理容忍得了 GUI 的百毫秒延迟，容忍不了 50 Hz 的机械臂，机器人侧仍会落成边缘小模型加云端大模型的快慢分工（0.4 · active）
+- [[vision-language-action-model-c04]] π0.5 的开放世界泛化靠数据组合而非架构魔法——97.6% 预训练数据来自非目标平台，环境数 3→104 性能单调上升（0.5 · active）
+- [[vision-language-action-model-c05]] 分层是能力结构，不必然是部署结构——Hi Robot 双模型分层 vs π0.5 同权重分层（0.75 · active）
+- [[vision-language-action-model-c06]] 评估 VLA 声明的维度清单——新环境/新物体/新技能是三件事，成功率必须挂实验设置，三个频率口径必须分开（0.5 · active）
+- [[vision-language-action-model-c07]] VLA 选型看场景而非排名——GR00T/π0/OpenVLA 定位本质不同（0.5 · active）
+- [[vision-language-action-model-c08]] Skydive 对 VLA 是"印证并加速"而非"改变"——第一次在前沿通用推理模型的规模上证明连续流进、动作流出可行；但云端推理容忍得了 GUI 的百毫秒延迟，容忍不了 50 Hz 的机械臂，机器人侧仍会落成边缘小模型加云端大模型的快慢分工（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[computer-use-c25]] "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的（0.5 · active）
-- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.65 · active）
+- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.5 · active）
 - [[prefix-caching-c11]] 推理基建判据跨域成立——VLA 的 prefill/decode 类比与视频 token 自回归的 KV cache 继承（0.5 · active）
 
 **说明本页关联的 Claim**

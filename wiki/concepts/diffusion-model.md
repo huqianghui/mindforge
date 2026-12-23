@@ -29,10 +29,10 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[diffusion-model-c01]] 高维/连续/多峰三属性是扩散的选型判据——三属性的精确含义须与 LLM 逐一对照（0.7 · active）
-- [[diffusion-model-c02]] 扩散与 flow matching 是同一框架的两种参数化——谱系 DDPM → score-based SDE → flow matching，直线路径换来步数优势与确定性复现（0.7 · active）
-- [[diffusion-model-c03]] flow matching 已成具身域跨线路共同底座；Cosmos 双轨是"表示连续还是离散决定生成机制"的受控对照（0.7 · active）
-- [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（0.65 · active）
+- [[diffusion-model-c01]] 高维/连续/多峰三属性是扩散的选型判据——三属性的精确含义须与 LLM 逐一对照（0.5 · active）
+- [[diffusion-model-c02]] 扩散与 flow matching 是同一框架的两种参数化——谱系 DDPM → score-based SDE → flow matching，直线路径换来步数优势与确定性复现（0.5 · active）
+- [[diffusion-model-c03]] flow matching 已成具身域跨线路共同底座；Cosmos 双轨是"表示连续还是离散决定生成机制"的受控对照（0.75 · active）
+- [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（0.5 · active）
 
 **说明本页关联的 Claim**
 

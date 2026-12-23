@@ -28,14 +28,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（0.7 · active）
-- [[spatial-intelligence-c02]] 从几何到记忆隔着两层——3DGS 不是 Spatial Memory；Spatial Memory 不是一张地图而是一个数据库（0.7 · active）
-- [[spatial-intelligence-c03]] 选用边界——需要 XYZ 才建显式 3D，且建到需求对应的那一层为止；显式与隐式是平行路线不是上下游（0.7 · active）
-- [[spatial-intelligence-c04]] 神经 3D 生成的开源版图是三层分工——场景生成铺环境、资产生成出道具、Agent 操作引擎组装规则与物理（0.65 · active）
+- [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（0.5 · active）
+- [[spatial-intelligence-c02]] 从几何到记忆隔着两层——3DGS 不是 Spatial Memory；Spatial Memory 不是一张地图而是一个数据库（0.5 · active）
+- [[spatial-intelligence-c03]] 选用边界——需要 XYZ 才建显式 3D，且建到需求对应的那一层为止；显式与隐式是平行路线不是上下游（0.5 · active）
+- [[spatial-intelligence-c04]] 神经 3D 生成的开源版图是三层分工——场景生成铺环境、资产生成出道具、Agent 操作引擎组装规则与物理（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[embodied-ai-c02]] 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体（0.7 · active）
+- [[embodied-ai-c02]] 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体（0.5 · active）
 
 **说明本页关联的 Claim**
 

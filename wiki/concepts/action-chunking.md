@@ -26,10 +26,10 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[action-chunking-c01]] 块内并行去噪 + 块间闭环重规划的分工——因果依赖由重规划承担，不由生成顺序承担（0.7 · active）
+- [[action-chunking-c01]] 块内并行去噪 + 块间闭环重规划的分工——因果依赖由重规划承担，不由生成顺序承担（0.5 · active）
 - [[action-chunking-c02]] RTC 把动作块边界的执行停顿转化为 inpainting——延迟约束下闭环重规划的工程形态（0.75 · active）
-- [[action-chunking-c03]] 三个频率口径必须分开——块生成延迟 ≠ 串行推理调用速率 ≠ 控制执行频率 ≠ 重规划频率（0.75 · active）
-- [[action-chunking-c04]] 实时推理的两难——同步推理每个动作块之间要停、异步推理不停但新块基于过期观察——已有五种解法：RTC 冻结必执行的动作补全其余、VLASH 条件化在推演出的未来状态、FASTER 把反应时间定义为首动作时间与执行步长共同决定、StreamingVLA 放弃分块改动作流匹配、事件触发式推理按场景变化调推理间隔（0.5 · active）
+- [[action-chunking-c03]] 三个频率口径必须分开——块生成延迟 ≠ 串行推理调用速率 ≠ 控制执行频率 ≠ 重规划频率（0.5 · active）
+- [[action-chunking-c04]] 实时推理的两难——同步推理每个动作块之间要停、异步推理不停但新块基于过期观察——已有五种解法：RTC 冻结必执行的动作补全其余、VLASH 条件化在推演出的未来状态、FASTER 把反应时间定义为首动作时间与执行步长共同决定、StreamingVLA 放弃分块改动作流匹配、事件触发式推理按场景变化调推理间隔（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
