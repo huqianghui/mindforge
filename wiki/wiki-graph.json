@@ -7,7 +7,7 @@
     "claims": 1315,
     "claims_multi_about": 360,
     "claim_links": 29,
-    "links_with_evidence": 243,
+    "links_with_evidence": 260,
     "categories": 16
   },
   "nodes": [
@@ -3191,6 +3191,11 @@
               "source": "slime-rl-framework",
               "relation_type": "contrasts",
               "target": "agent-lightning"
+            },
+            {
+              "source": "slime-rl-framework",
+              "relation_type": "contrasts",
+              "target": "verl"
             }
           ],
           "relations": []
@@ -10190,7 +10195,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "cost-per-task",
+              "relation_type": "grounds",
+              "target": "azure-copilot-ecosystem"
+            }
+          ],
           "relations": []
         },
         {
@@ -10314,6 +10325,11 @@
               "source": "foundry-agent-service",
               "relation_type": "part-of",
               "target": "azure-copilot-ecosystem"
+            },
+            {
+              "source": "foundry-agent-service",
+              "relation_type": "uses",
+              "target": "github-copilot"
             }
           ],
           "relations": []
@@ -13137,6 +13153,11 @@
               "source": "programmatic-video",
               "relation_type": "uses",
               "target": "compute-locus-spectrum"
+            },
+            {
+              "source": "programmatic-video",
+              "relation_type": "uses",
+              "target": "frame-driven-rendering"
             }
           ],
           "relations": []
@@ -14226,7 +14247,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "confidence-calibration",
+              "relation_type": "grounds",
+              "target": "cost-per-task"
+            }
+          ],
           "relations": []
         },
         {
@@ -19515,7 +19542,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "enterprise-ontology",
+              "relation_type": "implements",
+              "target": "ontology-philosophy"
+            }
+          ],
           "relations": []
         },
         {
@@ -25021,7 +25054,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-harness",
+              "relation_type": "grounds",
+              "target": "harness-engineering"
+            }
+          ],
           "relations": []
         },
         {
@@ -25391,7 +25430,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-harness",
+              "relation_type": "grounds",
+              "target": "harness-engineering"
+            }
+          ],
           "relations": []
         },
         {
@@ -25902,6 +25947,11 @@
               "source": "confidence-calibration",
               "relation_type": "grounds",
               "target": "harness-quality-gate"
+            },
+            {
+              "source": "confidence-calibration",
+              "relation_type": "grounds",
+              "target": "cost-per-task"
             }
           ],
           "relations": []
@@ -29940,6 +29990,11 @@
               "source": "agent-harness",
               "relation_type": "extends",
               "target": "meta-harness"
+            },
+            {
+              "source": "meta-harness",
+              "relation_type": "extends",
+              "target": "harness-engineering"
             }
           ],
           "relations": []
@@ -31359,7 +31414,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "decision-policy-executor-split",
+              "relation_type": "extends",
+              "target": "model-routing"
+            }
+          ],
           "relations": []
         },
         {
@@ -32097,7 +32158,13 @@
             }
           ],
           "review": "2026-12-14 核对——依据：arXiv 2610.36335v1 §2：\"Most existing methods, however, assume a fully symbolic problem representation ... we study a hybrid setting in which the relevant premises span formal axioms, informal annotations, and the LLM's parametric knowledge\"",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "oa-rag",
+              "relation_type": "uses",
+              "target": "owl"
+            }
+          ],
           "relations": []
         },
         {
@@ -37763,6 +37830,11 @@
               "source": "feedback-loop",
               "relation_type": "uses",
               "target": "negative-feedback"
+            },
+            {
+              "source": "reconciliation-loop",
+              "relation_type": "uses",
+              "target": "negative-feedback"
             }
           ],
           "relations": []
@@ -43371,7 +43443,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "voice-activity-detection",
+              "relation_type": "extends",
+              "target": "turn-taking"
+            }
+          ],
           "relations": []
         },
         {
@@ -47961,7 +48039,18 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 代码复用（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "code-reuse-four-layer-defense",
+              "relation_type": "implements",
+              "target": "code-reuse-in-agent-era"
+            },
+            {
+              "source": "architecture-constraint-over-agent-learning",
+              "relation_type": "produces",
+              "target": "code-reuse-four-layer-defense"
+            }
+          ],
           "relations": []
         }
       ],
@@ -48528,7 +48617,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "gsd-project-scale-selection",
+              "relation_type": "implements",
+              "target": "framework-selection"
+            }
+          ],
           "relations": []
         },
         {
@@ -48979,7 +49074,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 agent loop（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "openclaw-five-stage-gateway",
+              "relation_type": "implements",
+              "target": "openclaw-agent-gateway"
+            }
+          ],
           "relations": []
         }
       ],
@@ -50440,7 +50541,13 @@
             }
           ],
           "review": "2026-11-07 待定——依据：描述的是当时 demo 的实现细节，需对照 agent-lightning 当前源码核查，本轮未查",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "sft-rejection-sampling-hands-on",
+              "relation_type": "implements",
+              "target": "rejection-sampling-finetuning"
+            }
+          ],
           "relations": []
         }
       ],
@@ -53522,6 +53629,11 @@
               "source": "rl-infra-framework-selection",
               "relation_type": "produces",
               "target": "slime-rl-framework"
+            },
+            {
+              "source": "slime-rl-framework",
+              "relation_type": "contrasts",
+              "target": "verl"
             }
           ],
           "relations": []
@@ -54603,7 +54715,11 @@
       "target": "harness-engineering",
       "relation_type": "grounds",
       "description": "harness 的概念基础；怎么把它做好见 harness-engineering",
-      "support": "无依据"
+      "evidence": [
+        "harness-engineering-c06",
+        "harness-engineering-c19"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "agent-harness",
@@ -56047,7 +56163,11 @@
       "target": "cost-per-task",
       "relation_type": "grounds",
       "description": "校准是\"人工验证成本\"项能从复核 100% 降到复核被标记部分的机制，直接改变迁栏阈值的可达性",
-      "support": "无依据"
+      "evidence": [
+        "confidence-calibration-c04",
+        "harness-quality-gate-c04"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "confidence-calibration",
@@ -56475,7 +56595,10 @@
       "target": "azure-copilot-ecosystem",
       "relation_type": "grounds",
       "description": "Copilot → Cowork → Super App 分档定价（席位 vs Copilot Credits）的解释框架：人在环位置后移",
-      "support": "无依据"
+      "evidence": [
+        "azure-copilot-ecosystem-c09"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "cost-per-task",
@@ -56800,7 +56923,10 @@
       "target": "ontology-philosophy",
       "relation_type": "implements",
       "description": "本体论在企业数据语义层的落地",
-      "support": "无依据"
+      "evidence": [
+        "enterprise-ontology-c08"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "enterprise-ontology",
@@ -57075,7 +57201,10 @@
       "target": "github-copilot",
       "relation_type": "uses",
       "description": "Foundry 托管 harness（`microsoft_copilot_preview`）用的就是 GitHub Copilot 的那套 Copilot harness",
-      "support": "无依据"
+      "evidence": [
+        "azure-copilot-ecosystem-c11"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "foundry-agent-service",
@@ -58092,7 +58221,10 @@
       "target": "harness-engineering",
       "relation_type": "extends",
       "description": "Meta-Harness 是 Harness Engineering 的自动化演进——从手工设计到搜索优化",
-      "support": "无依据"
+      "evidence": [
+        "meta-harness-c04"
+      ],
+      "support": "有依据"
     },
     {
       "source": "meta-harness",
@@ -58420,7 +58552,10 @@
       "target": "owl",
       "relation_type": "uses",
       "description": "Whelk 推理机预算 OWL EL 推理闭包、存成 RDF 三元组供 SPARQL 查询",
-      "support": "无依据"
+      "evidence": [
+        "oa-rag-c07"
+      ],
+      "support": "有依据"
     },
     {
       "source": "oa-rag",
@@ -58975,7 +59110,10 @@
       "target": "negative-feedback",
       "relation_type": "uses",
       "description": "每一路都以\"读当前状态 → 比对 → 修偏差\"的负反馈为单元",
-      "support": "无依据"
+      "evidence": [
+        "reconciliation-loop-c01"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "reconciliation-loop",
@@ -59657,7 +59795,11 @@
       "target": "verl",
       "relation_type": "contrasts",
       "description": "同档 RL 框架两条路线：Slime 数据流系统（Training-Buffer-Rollout）vs VERL 调度系统（Controller+Workers）",
-      "support": "无依据"
+      "evidence": [
+        "agent-lightning-c10",
+        "rl-infra-framework-selection-c03"
+      ],
+      "support": "有依据"
     },
     {
       "source": "slime-rl-framework",
@@ -59918,7 +60060,7 @@
       "target": "slime-rl-framework",
       "relation_type": "contrasts",
       "description": "同档 RL 框架两条路线：VERL 是调度系统（Controller+Workers），Slime 是数据流系统",
-      "support": "无依据"
+      "support": "有依据"
     },
     {
       "source": "verl",
@@ -60066,7 +60208,10 @@
       "target": "turn-taking",
       "relation_type": "extends",
       "description": "Semantic VAD 本质是 Turn-Taking Policy 的接口，打断需要完整 Turn State Machine",
-      "support": "无依据"
+      "evidence": [
+        "speech-technology-stack-c09"
+      ],
+      "support": "有依据"
     },
     {
       "source": "voice-activity-detection",
@@ -60250,7 +60395,10 @@
       "target": "code-reuse-in-agent-era",
       "relation_type": "implements",
       "description": "此方法的概念定义页",
-      "support": "无依据"
+      "evidence": [
+        "code-reuse-four-layer-defense-c01"
+      ],
+      "support": "有依据"
     },
     {
       "source": "code-reuse-four-layer-defense",
@@ -60320,7 +60468,10 @@
       "target": "model-routing",
       "relation_type": "extends",
       "description": "在\"昂贵模型判断、廉价模型执行\"之上加了第三个角色：判断本身也可以交给不生成文本的决策模型，并把粒度从每请求提到每任务",
-      "support": "无依据"
+      "evidence": [
+        "model-routing-c05"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "decision-policy-executor-split",
@@ -60442,7 +60593,10 @@
       "target": "framework-selection",
       "relation_type": "implements",
       "description": "此方法的概念定义页",
-      "support": "无依据"
+      "evidence": [
+        "gsd-project-scale-selection-c02"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "gsd-project-scale-selection",
@@ -60565,7 +60719,10 @@
       "target": "openclaw-agent-gateway",
       "relation_type": "implements",
       "description": "此方法的概念定义页",
-      "support": "无依据"
+      "evidence": [
+        "openclaw-five-stage-gateway-c02"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "openclaw-five-stage-gateway",
@@ -60680,7 +60837,10 @@
       "target": "frame-driven-rendering",
       "relation_type": "uses",
       "description": "整条工作流以帧号为唯一时间源：分镜按帧区间写、动画按帧号算、导出可并行且确定",
-      "support": "无依据"
+      "evidence": [
+        "compute-locus-spectrum-c09"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "programmatic-video",
@@ -60829,7 +60989,10 @@
       "target": "rejection-sampling-finetuning",
       "relation_type": "implements",
       "description": "本流程是拒绝采样微调原理的可执行落地（采样→reward 过滤→LoRA 训练→存 checkpoint）",
-      "support": "无依据"
+      "evidence": [
+        "sft-rejection-sampling-hands-on-c03"
+      ],
+      "support": "有依据"
     },
     {
       "source": "six-layer-thinking-loop",
@@ -61028,7 +61191,10 @@
       "target": "code-reuse-four-layer-defense",
       "relation_type": "produces",
       "description": "此决策的实施方法",
-      "support": "无依据"
+      "evidence": [
+        "code-reuse-four-layer-defense-c01"
+      ],
+      "support": "有依据"
     },
     {
       "source": "cascaded-vs-e2e-voice",
