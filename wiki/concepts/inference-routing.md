@@ -47,7 +47,7 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（0.6 · active）
+- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（0.5 · stale）
 
 **说明本页关联的 Claim**
 
