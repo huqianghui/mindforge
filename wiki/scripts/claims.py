@@ -740,6 +740,56 @@ def edge_approval_errors(claims: list[dict]) -> list[str]:
     return errs
 
 
+VERDICT_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s*(确认|核对一致|修订|降级|退役|待定|长效|合并)")
+
+
+def calibrate(as_of_review: bool = True) -> dict:
+    """按等级统计复核结果：被改动（修订 + 降级 + 退役）与被削弱（降级 + 退役）的比例。规则见 wiki/_scoring.md「校准」。
+
+    as_of_review=True（回溯）：只用复核日期之前的证据计算等级，避免"复核时才查到的证据"抬高复核前的等级。
+    "长效""待定""合并"不算外部核实结论，不进分母。"""
+    import claim_scoring as cs
+    from collections import defaultdict
+    rows = defaultdict(lambda: defaultdict(int))
+    for c in load_claims():
+        if "证据" not in c["fields"]:
+            continue
+        m = VERDICT_RE.match(c["fields"].get("复核", ""))
+        if not m:
+            continue
+        rdate, verdict = m.group(1), m.group(2)
+        verdict = "确认" if verdict == "核对一致" else verdict
+        if verdict in ("长效", "待定", "合并"):
+            continue
+        items, _ = cs.parse_evidence(c["raw"])
+        if as_of_review:
+            items = [it for it in items if it["date"] < rdate]
+        g, _ = cs.grade(items)
+        cls = c["fields"].get("时效类别", "")
+        for key in (("全部", g), (cls, g)):
+            rows[key]["n"] += 1
+            rows[key][verdict] += 1
+    out = {}
+    for (cls, g), r in rows.items():
+        n = r["n"]
+        changed = r["修订"] + r["降级"] + r["退役"]
+        weakened = r["降级"] + r["退役"]
+        out[(cls, g)] = dict(n=n, 确认=r["确认"], 修订=r["修订"], 降级=r["降级"], 退役=r["退役"],
+                             改动率=round(changed / n, 3) if n else None, 削弱率=round(weakened / n, 3) if n else None)
+    return out
+
+
+def print_calibration(as_of_review: bool) -> None:
+    res = calibrate(as_of_review)
+    print("口径：" + ("回溯——只用复核日期之前的证据计算等级" if as_of_review else "当前等级（含复核时追加的证据，仅作对照）"))
+    for cls in ("全部", "产品与服务", "实测经验", "理论与方法"):
+        print(f"\n[{cls}]  等级 | 外部核实 n | 确认 | 修订 | 降级+退役 | 被改动率 | 被削弱率")
+        for g in ("待验证", "可用", "已验证"):
+            r = res.get((cls, g))
+            if r:
+                print(f"  {g} | {r['n']} | {r['确认']} | {r['修订']} | {r['降级'] + r['退役']} | {r['改动率']:.0%} | {r['削弱率']:.0%}")
+
+
 def history(cid: str) -> list[dict]:
     """某条 Claim 的修改记录，供页面展示。"""
     _, audit = split_audit((CLAIM_DIR / f"{cid}.md").read_text(encoding="utf-8"))
@@ -807,6 +857,10 @@ if __name__ == "__main__":
         if "--list" in sys.argv:
             for e, v in sorted(sup.items(), key=lambda x: (x[1] != "无依据", x[0])):
                 print(f"{v}\t{e[0]} `{e[1]}` {e[2]}" + ("\t候选" if det[e] else ""))
+        sys.exit(0)
+    if len(sys.argv) > 1 and sys.argv[1] == "calibrate":
+        # claims.py calibrate [--current]：默认回溯口径；--current 用当前等级作对照
+        print_calibration(as_of_review="--current" not in sys.argv)
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "reconcile":
         sys.exit(reconcile("--write" in sys.argv))
