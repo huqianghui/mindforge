@@ -1,8 +1,8 @@
 ---
 title: Personal Knowledge Wiki
 created: 2026-04-13
-updated: 2026-11-07
-stats: "142 concepts, 24 methods, 12 decisions, 1112 claims"
+updated: 2026-12-23
+stats: "164 concepts, 31 methods, 14 decisions, 1315 claims"
 tags:
   - wiki
   - index
@@ -21,7 +21,7 @@ tags:
 概念页是知识库的核心单元。每个概念页包含：
 
 - **摘要**——概念的 1-2 段定义性描述
-- **Claims**——来自日记/文章的论断，附带证据来源、置信度和生命周期状态
+- **Claims**——来自日记 / 文章的论断，附带结构化证据项、按证据算出的等级和生命周期状态
 - **关联概念**——与其他概念页的 `[[wikilinks]]`
 - **来源日记**——知识的原始出处
 
@@ -45,10 +45,10 @@ tags:
 | 命令                   | 用途                        | 触发频率  |
 | -------------------- | ------------------------- | ----- |
 | `/extract-knowledge` | 从日记/文章中提取概念、方法和论断到 wiki   | 每日或按需 |
-| `/evolve-wiki`       | 更新置信度、生成摘要、刷新关联           | 每周    |
+| `/evolve-wiki`       | 按证据重算等级与状态、生成摘要、检查关联   | 每周    |
 | `/detect-conflict`   | 扫描 wiki 发现冲突论断            | 每周或按需 |
 | `/learning-path`     | 生成 / 刷新学习路径与题库，无参数时推荐候选领域 | 按需 |
-| `/revalidate`        | 按证据复核 stale Claims：确认 / 修订 / 降级 / 退役 | 每周或按需 |
+| `/revalidate`        | 按证据复核 stale Claims：追加或标记证据项（确认 / 修订 / 降级 / 退役） | 每周或按需 |
 | `/knowledge-gap`     | 分析知识库差距，生成学习建议报告          | 每周或按需 |
 | `/wiki-query`        | 跨切面查询：关系图谱、Claims 检索、决策查询 | 按需    |
 | `/weekly-review`     | 每周知识回顾与统计报告               | 每周    |
@@ -57,23 +57,20 @@ tags:
 
 **Claim 生命周期**：
 
-```
-active → conflicting（发现矛盾证据）
-active → outdated（被新证据取代）
-active → stale（60+ 天未更新）
-stale → active（/revalidate 确认或修订）
-stale → outdated（/revalidate 退役，正文保留）
-stale → conflicting（/revalidate 发现部分被反驳）
-conflicting → active（人工裁决后）
-```
+状态由 `claims.py score` 按证据项和日期计算，只有 outdated 由人裁决写入：
+
+- active → stale：最近核实超过所属时效类别的复核周期（产品与服务 60 天、实测经验 120 天；理论与方法不按日期过期）
+- stale → active：`/revalidate` 或 Loop⑥ 追加了本次查到的证据
+- 任意 → conflicting：追加了未处理的「反对」证据，等人裁决（改写为限定、或退役）
+- 任意 → outdated：人裁决退役或被新 Claim 取代，正文保留
 
 **Claim 存储**（2026-12-21 起）：每条 Claim 一个文件 `wiki/claims/<ID>.md`（模板 [[_template_claim]]）。ID 为 `<最初所属页面>-cNN`，全库唯一、不复用、分配后永不修改，退役改状态不删除；重复 Claim 合并后直接删除，被删 ID 记入 `wiki/scripts/retired-claim-ids.txt` 永不复用。「关于」列出它所关于的概念 / 方法 / 决策页（第一个是主页面），所以一条 Claim 可以同时关于多个页面；Claim 在说明某条关联时用「关于关系」写明是哪条边（`[[A]] `类型` [[B]]`），页面索引里会列出"说明本页关联的 Claim"，图谱里这条边带上 evidence；Claim 之间有四种关系——支持、反驳、限定、取代（只在源 Claim 一侧声明）。概念 / 方法 / 决策页的 `## Claims` 小节是 `wiki/scripts/claims.py index` 生成的索引，勿手改。`claims.py` 不带参数即校验（缺 ID、文件名与 ID 不符、「关于」或关系指向不存在的目标、取代对象未退役、索引过期、HEAD 里有而工作区消失的 ID），`assign` 给新 Claim 分配 ID。
 
-**置信度（Confidence）**：`0.0`（纯猜测）~ `1.0`（充分验证），由证据数量和一致性决定。
+**证据与等级**（2026-12-23 起，规则见 [[_scoring]]）：每条 Claim 记结构化证据项（类型｜日期｜立场｜出处｜说明）。脚本按顺序判定等级——有未处理的反对证据为**待验证**；有本人实测、实践或写了依据的人工审定为**已验证**；有一手出处（官方文档、规范、读过全文的论文、著作）或两个以上独立来源为**可用**；其余为待验证。置信度由等级派生（0.5 / 0.75 / 0.9），只为兼容旧界面。所有修改经 `claims.py edit / page-edit` 写入并在文件末尾留下修改记录；新边要么有 Claim 支撑、要么标「（候选）」等人批准（见 [[_relations]]「审批、依据与审计」）。
 
 **关联类型（Relation Types）**：
 
-wiki 页面之间的关联使用类型化前缀标注，格式：`- [[page]] — \`relation-type\` 描述`
+wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] — \`relation-type\` 描述`
 
 完整定义见 [[_relations]]（9 种类型 + 判断标准 + 示例 + 扩展指南）。
 
