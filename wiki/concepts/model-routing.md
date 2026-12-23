@@ -35,14 +35,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[model-routing-c01]] 压缩与路由是两条正交的 Token 优化轴（0.85 · active）
-- [[model-routing-c02]] 昂贵模型判断、廉价模型执行——按风险分级而非按能力高低（0.85 · active）
-- [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.8 · active）
-- [[model-routing-c04]] 路由不损失信息但引入执行质量与延迟风险（0.8 · active）
-- [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（0.75 · active）
-- [[model-routing-c06]] 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一（0.7 · active）
-- [[model-routing-c07]] 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档（0.65 · active）
-- [[model-routing-c08]] 产品侧把路由做成"选 effort 不选模型"——Copilot Fusion 按任务在 Single / Cascade / Critique 三种工作方式里选，代价是同一提示两次可能走不同模型组合（0.6 · active）
+- [[model-routing-c01]] 压缩与路由是两条正交的 Token 优化轴（0.75 · active）
+- [[model-routing-c02]] 昂贵模型判断、廉价模型执行——按风险分级而非按能力高低（0.75 · active）
+- [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.5 · active）
+- [[model-routing-c04]] 路由不损失信息但引入执行质量与延迟风险（0.5 · active）
+- [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（0.5 · active）
+- [[model-routing-c06]] 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一（0.5 · active）
+- [[model-routing-c07]] 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档（0.5 · active）
+- [[model-routing-c08]] 产品侧把路由做成"选 effort 不选模型"——Copilot Fusion 按任务在 Single / Cascade / Critique 三种工作方式里选，代价是同一提示两次可能走不同模型组合（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

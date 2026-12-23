@@ -66,7 +66,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[mcp-vs-cli-c07]] MCP 的非典型用法——同一产品内部 CLI↔native helper 的解耦协议（0.9 · active）
 - [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（0.9 · active）
 - [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.5 · active）
-- [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.8 · active）
+- [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.5 · active）
 - [[notion-as-ai-layer-c03]] Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口（0.5 · active）
 - [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
 

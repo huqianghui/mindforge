@@ -76,17 +76,9 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
-- [[throughput-latency-operating-point-c02]] 内核级读数 ≠ 端到端读数；"相对自己"的提升 ≠ 可横比的优势——第 2 次实践把方法从硬件对比扩展到架构降本归因（0.8 · active）
-- [[throughput-latency-operating-point-c03]] 度量口径即立场——per-kW vs per-chip、峰时 vs 谷时，读任何厂商数字前先确认分母（0.75 · active）
-
-**也关于本页的 Claim**（主页面在别处）
-
-- [[ai-inference-asic-c02]] benchmark 工作点读数法——1.9× 与 104× 不矛盾，它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
-
-**说明本页关联的 Claim**
-
-- 本页 `grounds` [[ai-inference-asic]]：[[ai-inference-asic-c02]]
+- [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.5 · active）
+- [[throughput-latency-operating-point-c02]] 内核级读数 ≠ 端到端读数；"相对自己"的提升 ≠ 可横比的优势——第 2 次实践把方法从硬件对比扩展到架构降本归因（0.5 · active）
+- [[throughput-latency-operating-point-c03]] 度量口径即立场——per-kW vs per-chip、峰时 vs 谷时，读任何厂商数字前先确认分母（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

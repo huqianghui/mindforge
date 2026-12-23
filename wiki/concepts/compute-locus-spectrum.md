@@ -29,15 +29,15 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[compute-locus-spectrum-c01]] 内容复杂度 × 实时性来源决定画面计算发生在哪里——四层光谱各配"内容存在哪/谁计算/实时性来源"判据（0.75 · active）
-- [[compute-locus-spectrum-c02]] 复杂度每上一个台阶，内容离"文件"更远一步——乐谱/舞台/转播三隐喻（0.75 · active）
-- [[compute-locus-spectrum-c03]] 本地 DCC 渲染是光谱的"本地重计算端"实例——像素由渲染器输出、模型负责规划操作修正（0.7 · active）
-- [[compute-locus-spectrum-c04]] 跨位面组合形态——云端语音 API 的 viseme 事件流驱动本地渲染载体，时间轴是两个位面的耦合接口（0.8 · active）
-- [[compute-locus-spectrum-c05]] 云端渲染推流层的延迟成本首批实测量化——首帧固有成本=握手 RTT+渲染冷启动，媒体流直连不经后端、每场只付一次（0.8 · active）
-- [[compute-locus-spectrum-c06]] 云端渲染推流层内部再分两条合成路线——素材回放+局部神经渲染 vs 单图逐帧生成；并发单位成本与资产结构是层内判据（0.8 · active）
-- [[compute-locus-spectrum-c07]] 3D 内容生产为光谱补"离线生产端"实例——神经 3D 生成可端侧实时 vs Agent+Blender 云端高延迟；可参数化编辑的工程资产仍归传统工具路线（0.65 · active）
-- [[compute-locus-spectrum-c08]] 云端渲染推流层的弱网判据是每帧 RTP 包数而非像素或码率——像素→比特→包数三步换算都不是线性的（8 倍像素→2.4 倍码率→5 包 vs 1~2 包/帧），多包帧在 RTT > 抖动缓冲时必死；照片数字人码率只低约 2.4 倍而非一个数量级，真正差异是可解码性（0.85 · active）
-- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.75 · active）
+- [[compute-locus-spectrum-c01]] 内容复杂度 × 实时性来源决定画面计算发生在哪里——四层光谱各配"内容存在哪/谁计算/实时性来源"判据（0.5 · active）
+- [[compute-locus-spectrum-c02]] 复杂度每上一个台阶，内容离"文件"更远一步——乐谱/舞台/转播三隐喻（0.5 · active）
+- [[compute-locus-spectrum-c03]] 本地 DCC 渲染是光谱的"本地重计算端"实例——像素由渲染器输出、模型负责规划操作修正（0.5 · active）
+- [[compute-locus-spectrum-c04]] 跨位面组合形态——云端语音 API 的 viseme 事件流驱动本地渲染载体，时间轴是两个位面的耦合接口（0.75 · active）
+- [[compute-locus-spectrum-c05]] 云端渲染推流层的延迟成本首批实测量化——首帧固有成本=握手 RTT+渲染冷启动，媒体流直连不经后端、每场只付一次（0.9 · active）
+- [[compute-locus-spectrum-c06]] 云端渲染推流层内部再分两条合成路线——素材回放+局部神经渲染 vs 单图逐帧生成；并发单位成本与资产结构是层内判据（0.5 · active）
+- [[compute-locus-spectrum-c07]] 3D 内容生产为光谱补"离线生产端"实例——神经 3D 生成可端侧实时 vs Agent+Blender 云端高延迟；可参数化编辑的工程资产仍归传统工具路线（0.5 · active）
+- [[compute-locus-spectrum-c08]] 云端渲染推流层的弱网判据是每帧 RTP 包数而非像素或码率——像素→比特→包数三步换算都不是线性的（8 倍像素→2.4 倍码率→5 包 vs 1~2 包/帧），多包帧在 RTT > 抖动缓冲时必死；照片数字人码率只低约 2.4 倍而非一个数量级，真正差异是可解码性（0.9 · active）
+- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.5 · active）
 
 **说明本页关联的 Claim**
 

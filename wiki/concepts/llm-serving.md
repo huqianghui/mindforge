@@ -46,16 +46,16 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-serving-c01]] 推理成本按五层归因——架构定长期价格下限，引擎与系统定可售吞吐，编排守住缓存命中，API 定计费口径，硬件定能效；理论 FLOPs 降低要穿过引擎与系统层才会变成账单降价（0.7 · active）
-- [[llm-serving-c02]] 缓存是贯穿五层的主线——架构决定缓存的形状，引擎决定能不能跨请求复用，编排决定请求能不能落到持有缓存的机器上，API 决定命中怎么计费；任何一层断掉，命中率都会掉到零（0.75 · active）
-- [[llm-serving-c03]] 服务架构在往"拆开"走——控制面与引擎分层、Prefill 与 Decode（以及多模态 Encode）拆成独立工作池分别扩缩容；推动它的是 agent 负载：长上下文、多轮复用、前后台请求并行（0.65 · active）
-- [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（0.7 · active）
+- [[llm-serving-c01]] 推理成本按五层归因——架构定长期价格下限，引擎与系统定可售吞吐，编排守住缓存命中，API 定计费口径，硬件定能效；理论 FLOPs 降低要穿过引擎与系统层才会变成账单降价（0.5 · active）
+- [[llm-serving-c02]] 缓存是贯穿五层的主线——架构决定缓存的形状，引擎决定能不能跨请求复用，编排决定请求能不能落到持有缓存的机器上，API 决定命中怎么计费；任何一层断掉，命中率都会掉到零（0.5 · active）
+- [[llm-serving-c03]] 服务架构在往"拆开"走——控制面与引擎分层、Prefill 与 Decode（以及多模态 Encode）拆成独立工作池分别扩缩容；推动它的是 agent 负载：长上下文、多轮复用、前后台请求并行（0.5 · stale）
+- [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（0.5 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[hybrid-inference-framework-selection-c01]] 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档（0.8 · active）
-- [[hybrid-inference-framework-selection-c02]] SGLang 领先是设计基因（prefix-centric）而非团队速度（0.75 · active）
-- [[hybrid-inference-framework-selection-c05]] GLM-5.3-Flash 基于 SGLang 的专用引擎 + EPD 分离架构——"SGLang 基因领先"获生产级强续证（0.9 · active）
+- [[hybrid-inference-framework-selection-c01]] 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档（0.75 · active）
+- [[hybrid-inference-framework-selection-c02]] SGLang 领先是设计基因（prefix-centric）而非团队速度（0.5 · active）
+- [[hybrid-inference-framework-selection-c05]] GLM-5.3-Flash 基于 SGLang 的专用引擎 + EPD 分离架构——"SGLang 基因领先"获生产级强续证（0.75 · active）
 
 **说明本页关联的 Claim**
 

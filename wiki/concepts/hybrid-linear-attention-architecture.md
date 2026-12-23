@@ -31,11 +31,11 @@ Hybrid 线性注意力架构是 2025–2026 年 LLM 推理架构的范式迁移�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[hybrid-linear-attention-architecture-c01]] 三类架构的本质差异在"记忆怎么存"（0.85 · active）
-- [[hybrid-linear-attention-architecture-c02]] GDN（Gated DeltaNet）= delta rule + 指数门控，仍属线性注意力家族（0.8 · active）
-- [[hybrid-linear-attention-architecture-c03]] Hybrid 交错堆叠——多数线性层省显存，少数全注意力层保召回（0.85 · active）
-- [[hybrid-linear-attention-architecture-c04]] Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug（0.85 · active）
-- [[hybrid-linear-attention-architecture-c05]] Hybrid 路线进入商用兑现期——Qwen GDN+QSA 3:1 与 GLM 线性+稀疏+IndexPool 双实现同构；内核级读数 ≠ 端到端读数（0.9 · active）
+- [[hybrid-linear-attention-architecture-c01]] 三类架构的本质差异在"记忆怎么存"（0.5 · active）
+- [[hybrid-linear-attention-architecture-c02]] GDN（Gated DeltaNet）= delta rule + 指数门控，仍属线性注意力家族（0.5 · active）
+- [[hybrid-linear-attention-architecture-c03]] Hybrid 交错堆叠——多数线性层省显存，少数全注意力层保召回（0.5 · active）
+- [[hybrid-linear-attention-architecture-c04]] Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug（0.5 · active）
+- [[hybrid-linear-attention-architecture-c05]] Hybrid 路线进入商用兑现期——Qwen GDN+QSA 3:1 与 GLM 线性+稀疏+IndexPool 双实现同构；内核级读数 ≠ 端到端读数（0.75 · active）
 
 **说明本页关联的 Claim**
 

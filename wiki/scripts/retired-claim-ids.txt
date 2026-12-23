@@ -21,3 +21,4 @@ personal-knowledge-compiler-workflow-c02	personal-knowledge-compiler-c02	2026-12
 wiki-over-rag-for-personal-knowledge-c02	personal-knowledge-compiler-c02	2026-12-23
 verl-c03	agent-lightning-c09	2026-12-23
 rejection-sampling-finetuning-c03	sft-rejection-sampling-hands-on-c03	2026-12-23
+ai-inference-asic-c02	throughput-latency-operating-point-c01	2026-12-23

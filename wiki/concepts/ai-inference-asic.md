@@ -30,16 +30,15 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ai-inference-asic-c01]] 推理芯片 vs 训练芯片不是 ISA 划界而是电路/算子/系统/经济四层联合优化目标的差异（0.75 · active）
-- [[ai-inference-asic-c02]] benchmark 工作点读数法——1.9× 与 104× 不矛盾，它们是吞吐—延迟曲线上不同工作点的读数（0.8 · active）
-- [[ai-inference-asic-c03]] per-kW vs per-chip 度量口径即立场——电力成为数据中心第一约束时能效是新竞争维度（0.7 · active）
+- [[ai-inference-asic-c01]] 推理芯片 vs 训练芯片不是 ISA 划界而是电路/算子/系统/经济四层联合优化目标的差异（0.5 · active）
+- [[ai-inference-asic-c03]] per-kW vs per-chip 度量口径即立场——电力成为数据中心第一约束时能效是新竞争维度（0.75 · active）
 - [[ai-inference-asic-c04]] "begin deploying" ≠ 大规模量产——芯片交付十阶段的位置判断（0.75 · active）
-- [[ai-inference-asic-c05]] co-design 逻辑下沉到硬件层——模型+推理软件栈+芯片同司联合优化，且 AI 开始加速芯片设计本身（0.8 · stale）
+- [[ai-inference-asic-c05]] co-design 逻辑下沉到硬件层——模型+推理软件栈+芯片同司联合优化，且 AI 开始加速芯片设计本身（0.5 · active）
 - [[ai-inference-asic-c06]] 国产芯片侧的 co-design 实证——架构×硬件联合设计把国产加速器拉近 NVIDIA 水平；"3 倍端到端"与"训练 1/9"都要先还原口径（0.75 · active）
 
-**说明本页关联的 Claim**
+**也关于本页的 Claim**（主页面在别处）
 
-- [[throughput-latency-operating-point]] `grounds` 本页：[[ai-inference-asic-c02]]
+- [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
