@@ -38,3 +38,11 @@ generation-evaluation-separation-c13	cost-per-task-c03	2026-12-23
 cascaded-pipeline-c03	harness-engineering-c04	2026-12-23
 intelligent-dictation-c02	speech-technology-stack-c07	2026-12-23
 forward-deployed-engineer-c05	one-person-team-c04	2026-12-23
+framework-selection-c01	spec-driven-vs-methodology-framework-c01	2026-12-23
+framework-selection-c02	spec-driven-vs-methodology-framework-c02	2026-12-23
+framework-selection-c03	gsd-project-scale-selection-c01	2026-12-23
+framework-selection-c04	gsd-project-scale-selection-c02	2026-12-23
+framework-selection-c05	gsd-project-scale-selection-c03	2026-12-23
+three-layer-plugin-architecture-c02	gsd-five-step-workflow-c01	2026-12-23
+three-layer-plugin-architecture-c04	gsd-five-step-workflow-c02	2026-12-23
+llm-wiki-c01	rag-architecture-comparison-c04	2026-12-23

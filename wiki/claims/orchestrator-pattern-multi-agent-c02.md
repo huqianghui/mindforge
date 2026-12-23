@@ -12,12 +12,21 @@ tags:
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07
-- **置信度**：0.8
+- **最近核实**：2026-11-07
+- **等级**：可用
+- **置信度**：0.75
 - **状态**：active
-- **证据类型**：产品与服务
+- **时效类别**：产品与服务
+- **证据**：
+  - 官方文档｜2026-11-07｜支持｜[docs.openclaw.ai/tools/subagents/nesting](https://docs.openclaw.ai/tools/subagents/nesting)
+  - 推断｜2026-05-07｜支持｜[[Hermes-Agent与OpenClaw对比]]
 - **复核**：2026-11-07 修订——依据：依据：OpenClaw 官方文档 Nested sub-agents https://docs.openclaw.ai/tools/subagents/nesting （extract 原文）：默认深度边界为 5，depth 1 起默认即 orchestrator，maxSpawnDepth 可配置，每个会话 maxChildrenPerAgent 默认 5
 
 > **现行结论（2026-11-07 修订）**：“最深 5 层”与当前默认边界一致；但“推荐 2 层”只对应最初 changelog 里的 maxSpawnDepth: 2 示例，现行文档没有这条推荐。
 >
 > 以下为原记录：
 > maxSpawnDepth 范围 1-5，默认 1（不允许嵌套）。设为 2 时 Orchestrator 获得 sessions_spawn 权限可 spawn worker。Depth 2 的 leaf worker 无 session 工具，不能再 spawn。每 session 最多 5 个活跃子 Agent（maxChildrenPerAgent），全局并发上限默认 8。来源：OpenClaw 官方文档 docs.openclaw.ai/tools/subagents。
+
+## 修改记录
+
+- 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 2868218f

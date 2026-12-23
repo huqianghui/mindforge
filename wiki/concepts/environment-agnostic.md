@@ -28,9 +28,9 @@ Environment-agnostic 指训练/优化框架把"任务环境"完全隔离到单�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[environment-agnostic-c01]] 接新任务只写 EnvAdapter——trainer 零修改零 fork，所有框架要客户提供的东西本质相同：数据、执行、打分（0.85 · active）
-- [[environment-agnostic-c02]] 环境契约有隐式/显式两种形状——取舍是上手成本 vs 可排查性，交付客户长期维护选显式（0.8 · active）
-- [[environment-agnostic-c03]] 显式契约也有暗面——接口之外的隐式要求会静默退化，"接口实现完"≠"数据流追通过"（0.85 · active）
+- [[environment-agnostic-c01]] 接新任务只写 EnvAdapter——trainer 零修改零 fork，所有框架要客户提供的东西本质相同：数据、执行、打分（0.75 · active）
+- [[environment-agnostic-c02]] 环境契约有隐式/显式两种形状——取舍是上手成本 vs 可排查性，交付客户长期维护选显式（0.5 · active）
+- [[environment-agnostic-c03]] 显式契约也有暗面——接口之外的隐式要求会静默退化，"接口实现完"≠"数据流追通过"（0.9 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

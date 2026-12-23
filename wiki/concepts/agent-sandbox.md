@@ -69,7 +69,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（0.75 · active）
 - [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（0.5 · stale）
 - [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（0.75 · active）
-- [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（0.85 · active）
+- [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（0.5 · active）
 
 **说明本页关联的 Claim**
 

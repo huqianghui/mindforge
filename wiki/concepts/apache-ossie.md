@@ -34,11 +34,11 @@ Apache Ossie（孵化中）是在 BI、AI 工具之间交换**语义模型、本
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（0.8 · active）
-- [[apache-ossie-c02]] 三份文档各管一层，映射也要分两层——语义模型的 `source` / `expression` 已经在做"物理列 → 分析字段"，映射文档做的是下一步"分析模型里的记录或字段 → 本体里的对象、身份和角色"（`concept_mappings` / `object_mappings` / `link_mappings`）；几个来源各有内部键时还需要一个对照或实体解析步骤（0.75 · active）
-- [[apache-ossie-c03]] Ossie 的约束建立在函数依赖与逻辑表达式上——`ManyToOne` 表示"至多一个"（每个订单至多一个下单日，多张订单可同一天下单），要求"每个都有"得另加存在性约束 `requires`；三元以上关系表示前 n−1 个角色决定第 n 个；官方验证器会提示 `requires` 和 `derived_by` 里的表达式不做语法检查，这类表达式跨工具怎么执行曾在规范仓库专门讨论（0.7 · active）
-- [[apache-ossie-c04]] 版本碎片——唯一正式版是 `0.1.1`（2025-12-11）；开发草案 `0.3.0.dev0` 写明没有 0.2.0 正式版、声明 `0.2.0.dev0` 的文档都要改成 `0.3.0.dev0`，并带一批不兼容修改（`custom_extensions` → `nonportable_extensions`、表达式 `dialects` → `nonportable_dialects`、一份文档只放一个模型、`semantic_model` 数组移除）；而 Snowflake 语义视图返回 `0.1.1`、Fabric 语义视图与 OntologyBench 用 `0.2.0.dev0`、Microsoft 转换器跟到 `0.3.0.dev0`——"都支持 Ossie"不等于能直接互换，接之前先对版本（0.7 · active）
-- [[apache-ossie-c05]] 转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向且往返保留 ID、SQL 和原生元数据；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）、没有 `rdfs:domain` 的属性也会被丢；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数（0.75 · active）
+- [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（0.75 · active）
+- [[apache-ossie-c02]] 三份文档各管一层，映射也要分两层——语义模型的 `source` / `expression` 已经在做"物理列 → 分析字段"，映射文档做的是下一步"分析模型里的记录或字段 → 本体里的对象、身份和角色"（`concept_mappings` / `object_mappings` / `link_mappings`）；几个来源各有内部键时还需要一个对照或实体解析步骤（0.9 · active）
+- [[apache-ossie-c03]] Ossie 的约束建立在函数依赖与逻辑表达式上——`ManyToOne` 表示"至多一个"（每个订单至多一个下单日，多张订单可同一天下单），要求"每个都有"得另加存在性约束 `requires`；三元以上关系表示前 n−1 个角色决定第 n 个；官方验证器会提示 `requires` 和 `derived_by` 里的表达式不做语法检查，这类表达式跨工具怎么执行曾在规范仓库专门讨论（0.75 · active）
+- [[apache-ossie-c04]] 版本碎片——唯一正式版是 `0.1.1`（2025-12-11）；开发草案 `0.3.0.dev0` 写明没有 0.2.0 正式版、声明 `0.2.0.dev0` 的文档都要改成 `0.3.0.dev0`，并带一批不兼容修改（`custom_extensions` → `nonportable_extensions`、表达式 `dialects` → `nonportable_dialects`、一份文档只放一个模型、`semantic_model` 数组移除）；而 Snowflake 语义视图返回 `0.1.1`、Fabric 语义视图与 OntologyBench 用 `0.2.0.dev0`、Microsoft 转换器跟到 `0.3.0.dev0`——"都支持 Ossie"不等于能直接互换，接之前先对版本（0.75 · active）
+- [[apache-ossie-c05]] 转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向且往返保留 ID、SQL 和原生元数据；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）、没有 `rdfs:domain` 的属性也会被丢；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数（0.5 · stale）
 - [[apache-ossie-c06]] 与 OWL 互转保住的是信息、不是推理——FOAF 导入示例把 `owl:Person` 写成 `EntityType`，用 IRI 连回来源，把 `owl:equivalentClass` 的原文存进 `annotations`（支持注释的 PR 于 2026-11-19 合入）；等价类推理要由能解释这条公理的工具来做，Ossie 文档本身不执行（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）

@@ -27,6 +27,9 @@ tags:
 >
 > 原记录：基于 Karpathy LLM Wiki 概念的 Azure 企业级方案：AI Search 做搜索主体（BM25 + Vector + 语义重排），CosmosDB Gremlin API 做 Entity/Relationship 存储与遍历（对应 Obsidian Graph View/Backlinks）。OmniRAG 路由——语义查询走 AI Search，关系查询走 Gremlin 图遍历，复合查询先图遍历缩小范围再 AI Search 精排。小规模成本 ~$80-115/月（AI Search Basic + CosmosDB Serverless）。
 
+> 2026-12-23 合并重复 Claim：llm-wiki-c01 并入本条（同一论断），来源、证据与「关于」已合并。
+
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/旁证、官方文档/旁证、推断/支持｜等级 （无）→待验证；置信度 0.4→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f5fa2b3d
+- 2026-12-23 13:07｜Claude Code（合并重复）｜引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 452c0e27

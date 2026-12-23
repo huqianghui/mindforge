@@ -52,8 +52,8 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.5 · stale）
 - [[ai-gateway-c04]] MCP 聚合有两面——多个 server 合成一个入口、按工具授权让 tools/list 只露出允许的；但任一目标起不来整个入口初始化失败（0.9 · active）
 - [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（0.5 · stale）
-- [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（0.7 · active）
-- [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（0.6 · active）
+- [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（0.75 · active）
+- [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（0.5 · active）
 - [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（0.75 · active）
 - [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.5 · active）
 - [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.75 · active）
@@ -67,7 +67,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（0.9 · active）
 - [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.5 · active）
 - [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.5 · active）
-- [[notion-as-ai-layer-c03]] Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口（0.5 · active）
+- [[notion-as-ai-layer-c03]] Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口（0.75 · active）
 - [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
 
 **说明本页关联的 Claim**

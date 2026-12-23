@@ -25,10 +25,13 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[three-layer-plugin-architecture-c01]] Superpowers 是 workflow-first，gstack 是 tool-first（0.8 · active）
-- [[three-layer-plugin-architecture-c02]] 三层定位——GSD/Superpowers/gstack（0.9 · active）
-- [[three-layer-plugin-architecture-c03]] 没有一个框架能独立覆盖全链路（0.9 · active）
-- [[three-layer-plugin-architecture-c04]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（0.7 · active）
+- [[three-layer-plugin-architecture-c01]] Superpowers 是 workflow-first，gstack 是 tool-first（0.75 · active）
+- [[three-layer-plugin-architecture-c03]] 没有一个框架能独立覆盖全链路（0.5 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（0.75 · active）
+- [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

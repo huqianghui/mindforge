@@ -27,9 +27,9 @@ AI Agent 的三种经典范式——ReAct（试错迭代）、Plan-and-Solve（�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-paradigms-c01]] 三种经典范式映射人类认知策略（0.8 · active）
-- [[agent-paradigms-c02]] 成熟 Agent 系统总是混合使用多种范式（0.7 · active）
-- [[agent-paradigms-c03]] 所有 Agent 框架本质只做三件事（0.7 · active）
+- [[agent-paradigms-c01]] 三种经典范式映射人类认知策略（0.5 · active）
+- [[agent-paradigms-c02]] 成熟 Agent 系统总是混合使用多种范式（0.5 · active）
+- [[agent-paradigms-c03]] 所有 Agent 框架本质只做三件事（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

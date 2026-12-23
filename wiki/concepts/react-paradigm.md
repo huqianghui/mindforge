@@ -33,9 +33,9 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[react-paradigm-c01]] ReAct 对应人类"试错迭代"认知模式（0.8 · active）
-- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.8 · active）
-- [[react-paradigm-c03]] ReAct 的 Skill 组合可由 Google 五种 Pattern 解构（0.7 · active）
+- [[react-paradigm-c01]] ReAct 对应人类"试错迭代"认知模式（0.5 · active）
+- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.5 · active）
+- [[react-paradigm-c03]] ReAct 的 Skill 组合可由 Google 五种 Pattern 解构（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

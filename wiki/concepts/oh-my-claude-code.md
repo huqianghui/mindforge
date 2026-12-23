@@ -33,7 +33,7 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.7 · active）
+- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

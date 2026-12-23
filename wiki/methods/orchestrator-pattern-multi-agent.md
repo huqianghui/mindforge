@@ -84,9 +84,9 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（0.8 · stale）
-- [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（0.8 · active）
-- [[orchestrator-pattern-multi-agent-c03]] sessions_spawn 是非阻塞调用，立即返回 accepted 状态（0.9 · active）
+- [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（0.5 · stale）
+- [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（0.75 · active）
+- [[orchestrator-pattern-multi-agent-c03]] sessions_spawn 是非阻塞调用，立即返回 accepted 状态（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

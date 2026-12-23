@@ -29,11 +29,10 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-wiki-c01]] Azure 企业级 LLM Wiki 的一种候选架构：AI Search 为主 + CosmosDB Gremlin 补图（0.4 · active）
-- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（0.45 · active）
-- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（0.6 · active）
-- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.7 · active）
-- [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（0.7 · active）
+- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（0.5 · active）
+- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（0.5 · active）
+- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.5 · active）
+- [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

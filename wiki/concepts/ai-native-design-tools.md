@@ -25,10 +25,10 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（0.7 · active）
-- [[ai-native-design-tools-c02]] Excalidraw 与 Draw.io 互补（0.4 · active）
-- [[ai-native-design-tools-c03]] AI 在画布上设计要有"操作、截图、对照"的闭环——先读画布状态、设计指南和可用组件，再批量操作、截图验证、重复；生成代码时沿用项目已有的框架与样式方案，颜色走 CSS 变量，并用截图对照设计稿（0.65 · active）
-- [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（0.6 · active）
+- [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（0.75 · active）
+- [[ai-native-design-tools-c02]] Excalidraw 与 Draw.io 互补（0.5 · active）
+- [[ai-native-design-tools-c03]] AI 在画布上设计要有"操作、截图、对照"的闭环——先读画布状态、设计指南和可用组件，再批量操作、截图验证、重复；生成代码时沿用项目已有的框架与样式方案，颜色走 CSS 变量，并用截图对照设计稿（0.5 · active）
+- [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（0.5 · active）
 
 **说明本页关联的 Claim**
 

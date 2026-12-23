@@ -25,11 +25,15 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[framework-selection-c01]] 规范驱动与方法论框架互补不可互替（0.9 · active）
-- [[framework-selection-c02]] GSD/SpecKit/OpenSpec 建议三选一——经验建议而非产品限制（0.55 · active）
-- [[framework-selection-c03]] 项目复杂度应按 Context 信息量而非代码行数定级（0.8 · active）
-- [[framework-selection-c04]] L1 项目不存在 Context Rot，GSD 是纯开销（0.8 · active）
-- [[framework-selection-c05]] L2 项目是 GSD 的"甜蜜点"（0.8 · active）
+（本页暂无以它为主页面的 Claim）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[gsd-project-scale-selection-c01]] 项目复杂度应按 Context 信息量而非代码行数定级（0.5 · active）
+- [[gsd-project-scale-selection-c02]] L1 项目不存在 Context Rot，GSD 是纯开销（0.5 · active）
+- [[gsd-project-scale-selection-c03]] L2 项目是 GSD 的"甜蜜点"（0.5 · active）
+- [[spec-driven-vs-methodology-framework-c01]] 规范驱动与方法论框架互补不可互替（0.5 · active）
+- [[spec-driven-vs-methodology-framework-c02]] GSD/SpecKit/OpenSpec 只能三选一（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
