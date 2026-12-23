@@ -354,6 +354,10 @@
 - [PKC 系列 03：Huabu 与知识库的研究工作台](Notes/pkc/PKC系列03：Huabu与知识库的研究工作台.md)
 - [PKC 系列 04：用本体的眼光看 Mindforge](Notes/pkc/PKC系列04：用本体的眼光看Mindforge.md)
 
+### Notes/enterprise-knowledge-center
+
+- [Enterprise Knowledge Center 系列 01：设计初衷与原则](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列01：设计初衷与原则.md)
+
 ### Notes/Ontology
 
 - [Ontology 系列 01：本体不只是外键](Notes/Ontology/Ontology系列01：本体不只是外键.md)

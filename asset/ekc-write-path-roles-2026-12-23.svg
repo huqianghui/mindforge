@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 800" width="1500" height="800" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .t{fill:#1f2937}
+      .h{font-size:16px;font-weight:700}
+      .b{font-size:14px}
+      .s{font-size:13px;fill:#4b5563}
+      .lane{font-size:17px;font-weight:700}
+      .box{fill:#ffffff;stroke-width:1.6}
+      .arrow{stroke:#374151;stroke-width:1.8;fill:none;marker-end:url(#arr)}
+    </style>
+  </defs>
+
+  <rect width="1500" height="800" fill="#fbfaf7"/>
+
+  <text x="40" y="44" class="t" font-size="22" font-weight="700">一条知识从材料到被使用：LLM、脚本、人各管哪一步</text>
+  <text x="40" y="70" class="s">所有写入都经过同一个接口；记录"发生了什么"归 Agent，决定"意味着什么"归人</text>
+
+  <!-- lanes -->
+  <rect x="20" y="95" width="1150" height="185" rx="10" fill="#eef3fb" stroke="#3b6fd4" stroke-width="1.2"/>
+  <rect x="20" y="300" width="1150" height="190" rx="10" fill="#fbf1e4" stroke="#c2702a" stroke-width="1.2"/>
+  <rect x="20" y="510" width="1150" height="190" rx="10" fill="#edf6ef" stroke="#3f8f5a" stroke-width="1.2"/>
+
+  <text x="40" y="180" class="lane" fill="#2d5bb8">LLM</text>
+  <text x="40" y="204" class="lane" fill="#2d5bb8">Agent</text>
+  <text x="40" y="385" class="lane" fill="#a35a1e">写入接口</text>
+  <text x="40" y="409" class="lane" fill="#a35a1e">与脚本</text>
+  <text x="40" y="607" class="lane" fill="#2f7448">人</text>
+
+  <!-- lane A -->
+  <rect x="170" y="125" width="220" height="120" rx="8" class="box" stroke="#3b6fd4"/>
+  <text x="280" y="160" text-anchor="middle" class="t h">抽取 · 复核 · 实践回写</text>
+  <text x="280" y="188" text-anchor="middle" class="t b">只记证据项</text>
+  <text x="280" y="214" text-anchor="middle" class="s">类型｜日期｜立场｜出处</text>
+
+  <rect x="420" y="125" width="220" height="120" rx="8" class="box" stroke="#3b6fd4"/>
+  <text x="530" y="160" text-anchor="middle" class="t h">提议</text>
+  <text x="530" y="188" text-anchor="middle" class="t b">候选关系、含义修订</text>
+  <text x="530" y="214" text-anchor="middle" class="t b">降级、退役、建页</text>
+
+  <rect x="670" y="145" width="220" height="80" rx="8" fill="none" stroke="#3b6fd4" stroke-dasharray="5 4" stroke-width="1.2"/>
+  <text x="780" y="178" text-anchor="middle" class="t b">LLM 不写等级、</text>
+  <text x="780" y="202" text-anchor="middle" class="t b">置信度和状态</text>
+
+  <rect x="920" y="125" width="220" height="120" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.6"/>
+  <text x="1030" y="162" text-anchor="middle" class="t h" fill="#a93226">绕过接口</text>
+  <text x="1030" y="188" text-anchor="middle" class="t b">用编辑工具直接改</text>
+  <text x="1030" y="212" text-anchor="middle" class="t b">Claim 或关系行</text>
+  <line x1="1030" y1="245" x2="1030" y2="296" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+  <text x="1046" y="276" fill="#a93226" font-size="14" font-weight="700">✗ 钩子拦下</text>
+
+  <!-- lane B -->
+  <rect x="170" y="330" width="470" height="130" rx="8" class="box" stroke="#c2702a"/>
+  <text x="405" y="366" text-anchor="middle" class="t h">写入接口</text>
+  <text x="405" y="396" text-anchor="middle" class="t b">读旧版本 → 应用改动 → 校验</text>
+  <text x="405" y="424" text-anchor="middle" class="s">格式错、删证据项、缺操作者或理由：拒绝写入</text>
+
+  <rect x="670" y="330" width="220" height="130" rx="8" class="box" stroke="#c2702a"/>
+  <text x="780" y="366" text-anchor="middle" class="t h">脚本计算</text>
+  <text x="780" y="396" text-anchor="middle" class="t b">等级 · 置信度</text>
+  <text x="780" y="422" text-anchor="middle" class="t b">状态 · 最近核实</text>
+
+  <rect x="920" y="330" width="220" height="130" rx="8" class="box" stroke="#c2702a"/>
+  <text x="1030" y="366" text-anchor="middle" class="t h">修改记录</text>
+  <text x="1030" y="396" text-anchor="middle" class="t b">每次写入追加一行</text>
+  <text x="1030" y="422" text-anchor="middle" class="s">改动由新旧版本比对生成</text>
+
+  <!-- lane C -->
+  <rect x="420" y="545" width="220" height="120" rx="8" class="box" stroke="#3f8f5a"/>
+  <text x="530" y="580" text-anchor="middle" class="t h">裁决</text>
+  <text x="530" y="608" text-anchor="middle" class="t b">含义修订 · 降级 · 退役</text>
+  <text x="530" y="634" text-anchor="middle" class="t b">建页 · 批准候选关系</text>
+
+  <rect x="920" y="545" width="220" height="120" rx="8" class="box" stroke="#3f8f5a"/>
+  <text x="1030" y="580" text-anchor="middle" class="t h">直接编辑文件</text>
+  <text x="1030" y="608" text-anchor="middle" class="t b">提交时对账</text>
+  <text x="1030" y="634" text-anchor="middle" class="s">补记"人工（直接编辑）"</text>
+
+  <!-- arrows -->
+  <line x1="280" y1="245" x2="280" y2="328" class="arrow"/>
+  <text x="290" y="292" class="s">写入</text>
+  <line x1="530" y1="245" x2="530" y2="328" class="arrow"/>
+  <text x="540" y="292" class="s">写成候选</text>
+
+  <line x1="495" y1="460" x2="495" y2="543" class="arrow"/>
+  <text x="485" y="506" text-anchor="end" class="s">待裁决</text>
+  <line x1="565" y1="545" x2="565" y2="462" class="arrow"/>
+  <text x="575" y="506" class="s">批准 / 拒绝</text>
+
+  <line x1="640" y1="395" x2="668" y2="395" class="arrow"/>
+  <line x1="890" y1="395" x2="918" y2="395" class="arrow"/>
+  <line x1="1030" y1="545" x2="1030" y2="462" class="arrow"/>
+  <text x="1040" y="506" class="s">对账补记</text>
+
+  <!-- use column -->
+  <rect x="1195" y="95" width="285" height="605" rx="10" fill="#f6f3fb" stroke="#7a5cb8" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="1337" y="134" text-anchor="middle" class="lane" fill="#5b3f99">使用</text>
+  <text x="1337" y="158" text-anchor="middle" class="s">方案，尚未实现</text>
+  <text x="1215" y="210" class="t h">按本体检索</text>
+  <text x="1215" y="238" class="t b">认出问题在说哪一页</text>
+  <text x="1215" y="262" class="t b">沿关系走一步</text>
+  <text x="1215" y="286" class="t b">收集挂在上面的 Claim</text>
+  <text x="1215" y="342" class="t h">按等级决定怎么用</text>
+  <text x="1215" y="370" class="t b">已验证：可作推荐依据</text>
+  <text x="1215" y="394" class="t b">可用：引用注明出处</text>
+  <text x="1215" y="418" class="t b">待验证：先核实</text>
+  <text x="1215" y="442" class="t b">冲突：两边都给</text>
+  <text x="1215" y="466" class="t b">过时：说明被谁取代</text>
+  <text x="1215" y="522" class="t h">代码检查引用</text>
+  <text x="1215" y="550" class="t b">只靠待验证的推荐</text>
+  <text x="1215" y="574" class="t b">补上提示</text>
+  <text x="1215" y="630" class="t h">新判断不直接进库</text>
+  <text x="1215" y="658" class="t b">作为候选走写入接口</text>
+
+  <line x1="1140" y1="395" x2="1193" y2="395" class="arrow"/>
+  <text x="1167" y="385" text-anchor="middle" class="s">Claim</text>
+
+  <!-- legend -->
+  <line x1="40" y1="745" x2="80" y2="745" stroke="#374151" stroke-width="1.8"/>
+  <text x="90" y="750" class="s">已在执行</text>
+  <rect x="190" y="735" width="40" height="20" rx="4" fill="none" stroke="#7a5cb8" stroke-dasharray="6 4"/>
+  <text x="240" y="750" class="s">方案</text>
+  <line x1="310" y1="745" x2="350" y2="745" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="360" y="750" class="s">被拒绝的路径</text>
+  <text x="520" y="750" class="s">企业版：钩子换成数据库加写入服务，操作者记登录身份；裁决人是领域负责人，复核人不能是抽取人</text>
+</svg>
