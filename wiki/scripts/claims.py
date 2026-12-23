@@ -91,6 +91,30 @@ def page_edges() -> set[tuple[str, str, str]]:
     return out
 
 
+CANDIDATE_MARK = "（候选）"
+
+
+def edges_in_text(slug: str, text: str) -> dict[tuple[str, str, str], bool]:
+    """页面文本里声明的边 → 是否候选。只看「关联概念 / 关联方法」两节。"""
+    out: dict[tuple[str, str, str], bool] = {}
+    sec = None
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            sec = line[3:].strip()
+        elif sec in ("关联概念", "关联方法"):
+            m = RE_PAGE_EDGE.match(line)
+            if m:
+                out[(slug, m.group(2), m.group(1).strip())] = line.rstrip().endswith(CANDIDATE_MARK)
+    return out
+
+
+def page_edges_detail() -> dict[tuple[str, str, str], bool]:
+    out: dict[tuple[str, str, str], bool] = {}
+    for slug, p in page_files().items():
+        out.update(edges_in_text(slug, p.read_text(encoding="utf-8")))
+    return out
+
+
 def page_type(path: Path) -> str:
     return {"concepts": "concept", "methods": "method", "decisions": "decision"}[path.parent.name]
 
@@ -409,6 +433,8 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
+    # 新边与删边的审批（wiki/_relations.md「审批、依据与审计」）：和 HEAD 比
+    errors.extend(edge_approval_errors(claims))
     retired = retired_ids()
     for rid in sorted(retired & set(by_id)):
         errors.append(f"{rid}：已列入 retired-claim-ids.txt，却仍有文件")
@@ -573,8 +599,145 @@ def reconcile(write: bool) -> int:
         base = head_body + (f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit) if audit else "")
         ok, msg = write_claim(p.stem, body, "人工（直接编辑）", "未填写理由（直接编辑文件，由对账补记；改动相对上次提交）", base=base)
         print(("补记 " if ok else "失败 ") + msg)
+    # 页面：只看结构（边、候选标记、建页）
+    for slug, p in page_files().items():
+        cur = p.read_text(encoding="utf-8")
+        body, audit = split_audit(cur)
+        rel = p.relative_to(ROOT).as_posix()
+        head = subprocess.run(["git", "show", f"HEAD:{rel}"], capture_output=True, text=True, cwd=ROOT)
+        h = last_hash(audit)
+        if h is not None:
+            if h == page_structure_hash(slug, body):
+                continue
+            base_body = None
+        else:
+            if head.returncode == 0 and page_structure_hash(slug, split_audit(head.stdout)[0]) == page_structure_hash(slug, body):
+                continue
+            base_body = split_audit(head.stdout)[0] if head.returncode == 0 else None
+        n += 1
+        if not write:
+            print(f"{slug}：页面结构被直接编辑，缺修改记录")
+            continue
+        if h is None and base_body is None:  # 新页面
+            p.unlink()
+            ok, msg = write_page(slug, body, "人工（直接编辑）", "未填写理由（直接新建页面，由对账补记）",
+                                 create_dir=p.parent.name)
+        else:
+            base = (base_body if base_body is not None else body) + (f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit) if audit else "")
+            if h is not None:  # 有记录但结构变了：拿最后一次记录时的结构无从还原，按 HEAD 比较
+                base = (split_audit(head.stdout)[0] if head.returncode == 0 else body) + f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit)
+            ok, msg = write_page(slug, body, "人工（直接编辑）", "未填写理由（直接编辑页面结构，由对账补记；改动相对上次提交）", base=base)
+        print(("补记 " if ok else "失败 ") + msg)
     print(f"直接编辑待补记 {n} 条" + ("（已处理）" if write else ""))
     return 0
+
+
+# ---------------------------------------------------------------- pages：结构改动的审计（规则见 wiki/_relations.md「审批、依据与审计」）
+
+RE_INDEX_BLOCK = re.compile(re.escape(INDEX_START) + r".*?" + re.escape(INDEX_END), re.S)
+
+
+def page_structure_hash(slug: str, body: str) -> str:
+    """页面结构的哈希：只看边（含候选标记）与是否存在，正文、摘要、Claims 索引的改动不影响它。"""
+    edges = edges_in_text(slug, body)
+    return body_hash("\n".join(f"{a} {t} {b} {int(c)}" for (a, t, b), c in sorted(edges.items())))
+
+
+def describe_page_change(slug: str, old: str | None, new: str) -> str:
+    ea = edges_in_text(slug, old) if old is not None else {}
+    eb = edges_in_text(slug, new)
+    fmt = lambda e: f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    parts = ["建页"] if old is None else []
+    for e in sorted(set(eb) - set(ea)):
+        parts.append(("新增候选 " if eb[e] else "新增关系 ") + fmt(e))
+    for e in sorted(set(ea) - set(eb)):
+        parts.append(("去掉候选 " if ea[e] else "去掉关系 ") + fmt(e))
+    for e in sorted(set(ea) & set(eb)):
+        if ea[e] and not eb[e]:
+            parts.append("批准关系 " + fmt(e))
+        elif not ea[e] and eb[e]:
+            parts.append("改回候选 " + fmt(e))
+    return "；".join(parts)
+
+
+def page_path(slug: str) -> Path | None:
+    return page_files().get(slug)
+
+
+def write_page(slug: str, draft: str, actor: str, reason: str, create_dir: str | None = None,
+               base: str | None = None, now: str | None = None) -> tuple[bool, str]:
+    """写入页面新版本，结构改动追加到页面「修改记录」。create_dir=concepts/methods/decisions 时为建页。"""
+    from datetime import datetime
+    if not actor.strip() or not reason.strip():
+        return False, "操作者和理由都必须填写"
+    path = page_path(slug)
+    if create_dir:
+        if path is not None:
+            return False, f"{slug} 已存在"
+        path = WIKI / create_dir / f"{slug}.md"
+        old_body, audit = None, []
+    else:
+        if path is None:
+            return False, f"{slug} 不存在（建页用 --create <目录>）"
+        old_full = base if base is not None else path.read_text(encoding="utf-8")
+        old_body, audit = split_audit(old_full)
+    new_body, _ = split_audit(draft)
+    change = describe_page_change(slug, old_body, new_body)
+    if change:
+        stamp = now or datetime.now().strftime("%Y-%m-%d %H:%M")
+        audit.append(f"- {stamp}｜{_short(actor, 30)}｜{change}｜—｜{reason.replace('｜', '/').strip()}"
+                     f"｜校验 {page_structure_hash(slug, new_body)}")
+    text = new_body + (f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit) if audit else "") + "\n"
+    path.write_text(text, encoding="utf-8")
+    return True, f"{slug}：{change or '只有正文改动（不记）'}"
+
+
+def edge_support(claims: list[dict] | None = None) -> dict[tuple[str, str, str], str]:
+    """每条已声明的边 → 有依据 / 依据弱 / 无依据（按「关于关系」指向它的 Claim 的等级）。"""
+    claims = claims if claims is not None else load_claims()
+    best: dict[tuple[str, str, str], int] = {}
+    rank = {"已验证": 2, "可用": 2, "待验证": 1}
+    for c in claims:
+        if status_value(c) == "outdated":
+            continue
+        g = rank.get(c["fields"].get("等级", ""), 1)  # 没迁移的按待验证
+        for a, t, b in c["about_edges"]:
+            for e in ((a, t, b), (b, t, a)) if t == "contrasts" else ((a, t, b),):
+                best[e] = max(best.get(e, 0), g)
+    label = {2: "有依据", 1: "依据弱", 0: "无依据"}
+    return {e: label[best.get(e, 0)] for e in page_edges_detail()}
+
+
+def edge_approval_errors(claims: list[dict]) -> list[str]:
+    """新出现且未标候选的边，要有 Claim 支撑或人工批准记录；删掉的已批准边，要有人工记录。"""
+    errs: list[str] = []
+    supported = {e for c in claims for e in c["about_edges"]}
+    supported |= {(b, t, a) for (a, t, b) in supported if t == "contrasts"}
+    fmt = lambda e: f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    for slug, p in page_files().items():
+        rel = p.relative_to(ROOT).as_posix()
+        head = subprocess.run(["git", "show", f"HEAD:{rel}"], capture_output=True, text=True, cwd=ROOT)
+        cur = p.read_text(encoding="utf-8")
+        if head.returncode == 0 and head.stdout == cur:
+            continue
+        old = edges_in_text(slug, split_audit(head.stdout)[0]) if head.returncode == 0 else {}
+        old_audit = split_audit(head.stdout)[1] if head.returncode == 0 else []
+        body, audit = split_audit(cur)
+        new = edges_in_text(slug, body)
+        human = [l for l in audit[len(old_audit):] if "｜人工" in l.split("｜", 2)[0] + "｜" + l.split("｜", 2)[1]]
+        approved = lambda e, verbs: any(any(f"{v} {fmt(e)}" in l for v in verbs) for l in human)
+        for e, cand in new.items():
+            was = old.get(e)
+            if cand or e in supported:
+                continue
+            if was is None and not approved(e, ("新增关系", "批准关系")):
+                errs.append(f"{rel}：新边 {fmt(e)} 没有 Claim 支撑也没有人工批准——标「（候选）」或补一条「关于关系」指向它的 Claim")
+            elif was is True and not approved(e, ("批准关系",)):
+                errs.append(f"{rel}：候选边 {fmt(e)} 的标记被去掉，但没有人工批准记录")
+        for e, cand in old.items():
+            if e not in new and not cand and not approved(e, ("去掉关系",)):
+                errs.append(f"{rel}：已批准的边 {fmt(e)} 被删除，没有人工记录")
+    return errs
 
 
 def history(cid: str) -> list[dict]:
@@ -626,6 +789,25 @@ if __name__ == "__main__":
         if ok:
             write_index()
         sys.exit(0 if ok else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "page-edit":
+        # claims.py page-edit <slug> <草稿文件> --actor 谁 --reason 为什么 [--create concepts|methods|decisions]
+        import argparse
+        ap = argparse.ArgumentParser(prog="claims.py page-edit")
+        ap.add_argument("cmd"); ap.add_argument("slug"); ap.add_argument("draft")
+        ap.add_argument("--actor", required=True); ap.add_argument("--reason", required=True)
+        ap.add_argument("--create", choices=PAGE_DIRS)
+        a = ap.parse_args()
+        ok, msg = write_page(a.slug, Path(a.draft).read_text(encoding="utf-8"), a.actor, a.reason, create_dir=a.create)
+        print(msg)
+        sys.exit(0 if ok else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "edges":
+        from collections import Counter
+        sup = edge_support(); det = page_edges_detail()
+        print("边", len(sup), dict(Counter(sup.values())), "候选", sum(det.values()))
+        if "--list" in sys.argv:
+            for e, v in sorted(sup.items(), key=lambda x: (x[1] != "无依据", x[0])):
+                print(f"{v}\t{e[0]} `{e[1]}` {e[2]}" + ("\t候选" if det[e] else ""))
+        sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "reconcile":
         sys.exit(reconcile("--write" in sys.argv))
     if len(sys.argv) > 1 and sys.argv[1] == "score":
