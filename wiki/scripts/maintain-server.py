@@ -72,15 +72,8 @@ def fmt_edge(e: tuple[str, str, str]) -> str:
 
 
 def approved_edges() -> set[tuple[str, str, str]]:
-    """节点修改记录里由人批准过的边。"""
-    out: set[tuple[str, str, str]] = set()
-    for slug, p in C.page_files().items():
-        _, audit = C.split_audit(p.read_text(encoding="utf-8"))
-        human = [l for l in audit if "｜人工" in l[:40]]
-        for e in C.edges_in_text(slug, p.read_text(encoding="utf-8")):
-            if any(f"批准关系 {fmt_edge(e)}" in l or f"新增关系 {fmt_edge(e)}" in l for l in human):
-                out.add(e)
-    return out
+    """节点修改记录里由人批准过的边。修改记录里的边 2026-12-23 起写成纯文本，带链接和不带链接两种都认（见 claims.approved_edges）。"""
+    return C.approved_edges()
 
 
 def edges() -> list[dict]:

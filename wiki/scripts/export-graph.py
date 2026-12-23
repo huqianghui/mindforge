@@ -149,6 +149,8 @@ def claim_record(c: dict) -> dict:
         "evidence_type": c["fields"].get("时效类别", "") or c["fields"].get("证据类型", ""),
         "time_class": c["fields"].get("时效类别", ""),
         "grade": c["fields"].get("等级", ""),
+        # 等级为什么是这一档（claim_scoring.grade 的依据说明，维护页显示）
+        "grade_why": claim_scoring.grade(claim_scoring.parse_evidence(c["raw"])[0])[1],
         "last_verified": date("最近核实"),
         "evidence_items": [
             {k: it[k] for k in ("kind", "date", "stance", "source", "note")}
@@ -410,6 +412,7 @@ def main():
             edge_ev.setdefault((e["source"], e["relation_type"], e["target"]), []).append(r["id"])
     support = claimstore.edge_support()  # 有依据 / 依据弱 / 无依据（wiki/_relations.md「边的依据」）
     candidates = claimstore.page_edges_detail()
+    approved = claimstore.approved_edges()  # 节点修改记录里由人批准过的边
     for l in all_links:
         key = (l["source"], l["relation_type"], l["target"])
         ev = edge_ev.get(key)
@@ -419,6 +422,8 @@ def main():
             l["support"] = support[key]
         if candidates.get(key):
             l["candidate"] = True
+        if key in approved:
+            l["approved"] = True
 
     # Validate links: only keep links whose target exists as a node
     node_ids = {n["id"] for n in all_nodes}

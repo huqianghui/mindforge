@@ -838,6 +838,23 @@ def edge_support(claims: list[dict] | None = None) -> dict[tuple[str, str, str],
     return {e: label[best.get(e, 0)] for e in page_edges_detail()}
 
 
+def approved_edges() -> set[tuple[str, str, str]]:
+    """节点修改记录里由人批准或人工新增过的边（维护界面的关系审批、export-graph 都按这个判断）。"""
+    out: set[tuple[str, str, str]] = set()
+    fmt = lambda e: f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    plain = lambda e: f"{e[0]} `{e[1]}` {e[2]}"
+    for slug, p in page_files().items():
+        text = p.read_text(encoding="utf-8")
+        _, audit = split_audit(text)
+        human = [l for l in audit if "｜人工" in l[:40]]
+        if not human:
+            continue
+        for e in edges_in_text(slug, text):
+            if any(f"{v} {f(e)}" in l for l in human for v in ("批准关系", "新增关系") for f in (fmt, plain)):
+                out.add(e)
+    return out
+
+
 def edge_approval_errors(claims: list[dict]) -> list[str]:
     """新出现且未标候选的边，要有 Claim 支撑或人工批准记录；删掉的已批准边，要有人工记录。"""
     errs: list[str] = []
