@@ -43,6 +43,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 - [[ag-ui-protocol]] `part-of` 本页：[[azure-copilot-ecosystem-c07]]
 - [[copilot-managed-runtime]] `part-of` 本页：[[azure-copilot-ecosystem-c10]]
 - [[copilot-studio]] `part-of` 本页：[[azure-copilot-ecosystem-c10]]、[[azure-copilot-ecosystem-c11]]
+- [[cost-per-task]] `grounds` 本页：[[azure-copilot-ecosystem-c09]]
 - [[foundry-agent-service]] `part-of` 本页：[[azure-copilot-ecosystem-c11]]
 - [[github-copilot]] `part-of` 本页：[[azure-copilot-ecosystem-c11]]
 <!-- CLAIMS:END -->

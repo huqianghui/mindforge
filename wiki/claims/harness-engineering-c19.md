@@ -9,6 +9,7 @@ tags:
 ### Claim: Agentic Engineering 是学科，Harness Engineering 是其中"怎么控制 agent"的技术方法；harness 不是 agent、prompt 或 workflow，而是持续回答五个问题的系统
 - **ID**：harness-engineering-c19
 - **关于**：[[harness-engineering]]、[[agent-harness]]
+- **关于关系**：[[agent-harness]] `grounds` [[harness-engineering]]
 - **来源**：[[Agentic-Engineering：质量与成本一体化]]
 - **首次出现**：2026-05-31
 - **最近更新**：2026-11-24
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.65→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 227007a1
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→agent-harness `grounds` harness-enginee…｜不变｜补「关于关系」：这条 Claim 说明了 agent-harness grounds harness-engineering｜校验 58805264

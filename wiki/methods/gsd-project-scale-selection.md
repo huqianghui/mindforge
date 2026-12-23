@@ -70,6 +70,10 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 - [[gsd-project-scale-selection-c01]] 项目复杂度应按 Context 信息量而非代码行数定级（待验证 · active）
 - [[gsd-project-scale-selection-c02]] L1 项目不存在 Context Rot，GSD 是纯开销（待验证 · active）
 - [[gsd-project-scale-selection-c03]] L2 项目是 GSD 的"甜蜜点"（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[framework-selection]]：[[gsd-project-scale-selection-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

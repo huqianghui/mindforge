@@ -57,7 +57,9 @@ related:
 
 **说明本页关联的 Claim**
 
+- [[confidence-calibration]] `grounds` 本页：[[confidence-calibration-c04]]、[[harness-quality-gate-c04]]
 - 本页 `extends` [[generation-evaluation-separation]]：[[cost-per-task-c03]]
+- 本页 `grounds` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c09]]
 - 本页 `grounds` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c04]]
 - 本页 `uses` [[llm-serving]]：[[llm-serving-c04]]
 - 本页 `uses` [[reward-design-three-inputs]]：[[reward-design-three-inputs-c07]]

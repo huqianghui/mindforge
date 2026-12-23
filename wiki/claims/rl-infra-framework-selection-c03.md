@@ -9,7 +9,7 @@ tags:
 ### Claim: VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性
 - **ID**：rl-infra-framework-selection-c03
 - **关于**：[[rl-infra-framework-selection]]、[[slime-rl-framework]]、[[verl]]
-- **关于关系**：[[rl-infra-framework-selection]] `produces` [[slime-rl-framework]]
+- **关于关系**：[[rl-infra-framework-selection]] `produces` [[slime-rl-framework]]；[[slime-rl-framework]] `contrasts` [[verl]]
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:01｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.85→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d89930bf
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 rl-infra-framework-selection `produces`…→rl-infra-framework-selection `produces`…｜不变｜补「关于关系」：这条 Claim 说明了 slime-rl-framework contrasts verl｜校验 00698cad

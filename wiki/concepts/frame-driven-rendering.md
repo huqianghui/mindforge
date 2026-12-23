@@ -43,6 +43,7 @@ related:
 - [[clock-driven-rendering]] `contrasts` 本页：[[clock-driven-rendering-c04]]
 - 本页 `contrasts` [[clock-driven-rendering]]：[[clock-driven-rendering-c04]]
 - 本页 `extends` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
+- [[programmatic-video]] `uses` 本页：[[compute-locus-spectrum-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

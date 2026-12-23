@@ -9,7 +9,7 @@ tags:
 ### Claim: 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人
 - **ID**：reconciliation-loop-c01
 - **关于**：[[reconciliation-loop]]、[[feedback-loop]]、[[negative-feedback]]
-- **关于关系**：[[reconciliation-loop]] `part-of` [[feedback-loop]]；[[feedback-loop]] `uses` [[negative-feedback]]
+- **关于关系**：[[reconciliation-loop]] `part-of` [[feedback-loop]]；[[feedback-loop]] `uses` [[negative-feedback]]；[[reconciliation-loop]] `uses` [[negative-feedback]]
 - **来源**：[[Azure资源标签守护：事件订阅与定时扫描的自动修复]]
 - **首次出现**：2026-10-26
 - **最近更新**：2026-12-21
@@ -29,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:14｜迁移（第 7 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 7697d7e2
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 reconciliation-loop `part-of` feedback-…→reconciliation-loop `part-of` feedback-…｜不变｜补「关于关系」：这条 Claim 说明了 reconciliation-loop uses negative-feedback｜校验 ac2fac56

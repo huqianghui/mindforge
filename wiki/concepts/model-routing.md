@@ -52,6 +52,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[codex-desktop-architecture]] `uses` 本页：[[codex-desktop-architecture-c04]]
+- [[decision-policy-executor-split]] `extends` 本页：[[model-routing-c05]]
 - 本页 `uses` [[system-one-model]]：[[model-routing-c06]]
 - [[prefix-caching]] `constrains` 本页：[[model-routing-c07]]、[[prefix-caching-c12]]
 <!-- CLAIMS:END -->

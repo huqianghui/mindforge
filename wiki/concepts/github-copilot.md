@@ -48,6 +48,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 
 **说明本页关联的 Claim**
 
+- [[foundry-agent-service]] `uses` 本页：[[azure-copilot-ecosystem-c11]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[agent-harness]]：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c06]]

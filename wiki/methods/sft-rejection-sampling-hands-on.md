@@ -100,6 +100,10 @@ related_methods: []
 - [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（已验证 · active）
 - [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（已验证 · stale）
 - [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（可用 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[rejection-sampling-finetuning]]：[[sft-rejection-sampling-hands-on-c03]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

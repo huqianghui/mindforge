@@ -9,6 +9,7 @@ tags:
 ### Claim: 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证
 - **ID**：speech-technology-stack-c09
 - **关于**：[[speech-technology-stack]]、[[turn-taking]]、[[voice-activity-detection]]
+- **关于关系**：[[voice-activity-detection]] `extends` [[turn-taking]]
 - **来源**：[[Voice-Live系列06：轮次控制的五道关卡]]
 - **首次出现**：2026-09-23
 - **最近更新**：2026-09-25
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:28｜迁移（第 2 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 50be997b
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→voice-activity-detection `extends` turn…｜不变｜补「关于关系」：这条 Claim 说明了 voice-activity-detection extends turn-taking｜校验 13b7ad11

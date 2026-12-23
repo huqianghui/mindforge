@@ -58,6 +58,7 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 - 本页 `implements` [[agent-runtime]]：[[foundry-agent-service-c06]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[agent-harness]]：[[foundry-agent-service-c03]]
+- 本页 `uses` [[github-copilot]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[skill-pattern]]：[[foundry-agent-service-c05]]
 <!-- CLAIMS:END -->
 

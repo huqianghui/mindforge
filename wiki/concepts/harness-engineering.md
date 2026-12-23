@@ -63,9 +63,11 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 **说明本页关联的 Claim**
 
+- [[agent-harness]] `grounds` 本页：[[harness-engineering-c06]]、[[harness-engineering-c19]]
 - [[cascaded-pipeline]] `grounds` 本页：[[harness-engineering-c04]]
 - [[context-engineering]] `part-of` 本页：[[harness-engineering-c01]]
 - [[cybernetics-agent-design]] `grounds` 本页：[[harness-engineering-c10]]
+- [[meta-harness]] `extends` 本页：[[meta-harness-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

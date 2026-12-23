@@ -77,6 +77,11 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[code-reuse-in-agent-era-c02]] 现有框架均未直接解决代码复用（待验证 · outdated）
+
+**说明本页关联的 Claim**
+
+- [[architecture-constraint-over-agent-learning]] `produces` 本页：[[code-reuse-four-layer-defense-c01]]
+- 本页 `implements` [[code-reuse-in-agent-era]]：[[code-reuse-four-layer-defense-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

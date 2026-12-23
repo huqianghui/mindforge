@@ -80,6 +80,7 @@ related:
 - [[apache-ossie]] `part-of` 本页：[[apache-ossie-c02]]
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c02]]
 - 本页 `contrasts` [[pike-rag]]：[[enterprise-ontology-c23]]
+- 本页 `implements` [[ontology-philosophy]]：[[enterprise-ontology-c08]]
 - [[fabric-iq]] `implements` 本页：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
 - [[graphrag]] `contrasts` 本页：[[graphrag-c02]]
 - [[owl]] `part-of` 本页：[[enterprise-ontology-c26]]

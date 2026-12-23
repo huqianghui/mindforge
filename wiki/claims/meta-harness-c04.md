@@ -9,7 +9,7 @@ tags:
 ### Claim: Harness 优化本质上是一个搜索问题
 - **ID**：meta-harness-c04
 - **关于**：[[meta-harness]]、[[agent-harness]]、[[harness-engineering]]
-- **关于关系**：[[agent-harness]] `extends` [[meta-harness]]
+- **关于关系**：[[agent-harness]] `extends` [[meta-harness]]；[[meta-harness]] `extends` [[harness-engineering]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16
@@ -31,3 +31,4 @@ tags:
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 493124a0
 - 2026-12-23 11:45｜Claude Code（合并重复）｜关于 meta-harness、agent-harness→meta-harness、agent-harness、ha…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 17f4fe8e
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 agent-harness `extends` meta-harness→agent-harness `extends` meta-harness；me…｜不变｜补「关于关系」：这条 Claim 说明了 meta-harness extends harness-engineering｜校验 24ace8e6

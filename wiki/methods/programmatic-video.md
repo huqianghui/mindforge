@@ -117,6 +117,7 @@ related_methods: []
 **说明本页关联的 Claim**
 
 - 本页 `uses` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
+- 本页 `uses` [[frame-driven-rendering]]：[[compute-locus-spectrum-c09]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

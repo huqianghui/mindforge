@@ -83,6 +83,10 @@ related_methods: []
 **也关于本页的 Claim**（主页面在别处）
 
 - [[openclaw-agent-gateway-c01]] Agent 本质上是一个循环，不是单次推理（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[openclaw-agent-gateway]]：[[openclaw-five-stage-gateway-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

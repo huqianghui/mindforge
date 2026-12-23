@@ -63,6 +63,7 @@ related:
 - [[automatic-prompt-optimization]] `contrasts` 本页：[[rejection-sampling-finetuning-c02]]
 - 本页 `contrasts` [[automatic-prompt-optimization]]：[[rejection-sampling-finetuning-c02]]
 - 本页 `contrasts` [[skillopt]]：[[skillopt-c03]]
+- [[sft-rejection-sampling-hands-on]] `implements` 本页：[[sft-rejection-sampling-hands-on-c03]]
 - [[skillopt]] `contrasts` 本页：[[skillopt-c03]]
 <!-- CLAIMS:END -->
 

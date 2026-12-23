@@ -9,6 +9,7 @@ tags:
 ### Claim: 企业落地是两层校准加一层业务策略——模型层校准（RLCD）不能替代应用层校准；阈值从可靠性表反推并带上错误成本
 - **ID**：confidence-calibration-c04
 - **关于**：[[confidence-calibration]]、[[cost-per-task]]
+- **关于关系**：[[confidence-calibration]] `grounds` [[cost-per-task]]
 - **来源**：[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 7fdf245f
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→confidence-calibration `grounds` cost-p…｜不变｜补「关于关系」：这条 Claim 说明了 confidence-calibration grounds cost-per-task｜校验 71105d1e

@@ -63,6 +63,10 @@ Coding Agent 每次会话倾向从头实现功能而非复用已有代码，因�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（可用 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `produces` [[code-reuse-four-layer-defense]]：[[code-reuse-four-layer-defense-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

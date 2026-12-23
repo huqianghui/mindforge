@@ -46,6 +46,7 @@ related:
 **说明本页关联的 Claim**
 
 - 本页 `part-of` [[feedback-loop]]：[[reconciliation-loop-c01]]
+- 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

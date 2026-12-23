@@ -40,6 +40,10 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（待验证 · stale）
+
+**说明本页关联的 Claim**
+
+- [[enterprise-ontology]] `implements` 本页：[[enterprise-ontology-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -130,6 +130,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - 本页 `contrasts` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c02]]
 - 本页 `contrasts` [[agent-runtime]]：[[agent-harness-c03]]
 - 本页 `extends` [[meta-harness]]：[[meta-harness-c01]]、[[meta-harness-c04]]
+- 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c06]]、[[harness-engineering-c19]]
 - [[agent-infra-three-layers]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
 - [[agent-runtime]] `contrasts` 本页：[[agent-harness-c03]]
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]

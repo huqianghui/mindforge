@@ -47,6 +47,7 @@ related:
 
 **说明本页关联的 Claim**
 
+- 本页 `grounds` [[cost-per-task]]：[[confidence-calibration-c04]]、[[harness-quality-gate-c04]]
 - 本页 `grounds` [[harness-quality-gate]]：[[harness-quality-gate-c04]]
 - [[system-one-model]] `uses` 本页：[[confidence-calibration-c02]]
 <!-- CLAIMS:END -->

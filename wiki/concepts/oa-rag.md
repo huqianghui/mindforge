@@ -46,6 +46,7 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 
 **说明本页关联的 Claim**
 
+- 本页 `uses` [[owl]]：[[oa-rag-c07]]
 - 本页 `uses` [[react-paradigm]]：[[oa-rag-c02]]
 <!-- CLAIMS:END -->
 

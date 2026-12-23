@@ -9,7 +9,7 @@ tags:
 ### Claim: 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队
 - **ID**：azure-copilot-ecosystem-c11
 - **关于**：[[azure-copilot-ecosystem]]、[[github-copilot]]、[[copilot-studio]]、[[foundry-agent-service]]
-- **关于关系**：[[github-copilot]] `part-of` [[azure-copilot-ecosystem]]；[[copilot-studio]] `part-of` [[azure-copilot-ecosystem]]；[[foundry-agent-service]] `part-of` [[azure-copilot-ecosystem]]
+- **关于关系**：[[github-copilot]] `part-of` [[azure-copilot-ecosystem]]；[[copilot-studio]] `part-of` [[azure-copilot-ecosystem]]；[[foundry-agent-service]] `part-of` [[azure-copilot-ecosystem]]；[[foundry-agent-service]] `uses` [[github-copilot]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[GitHub-Copilot系列01：产品全景与竞争格局]]、[[Copilot-Studio系列03：四种Harness对比与选型]]
 - **首次出现**：2026-11-07
 - **最近更新**：2026-11-07
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 5d97bae2
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 github-copilot `part-of` azure-copilot-…→github-copilot `part-of` azure-copilot-…｜不变｜补「关于关系」：这条 Claim 说明了 foundry-agent-service uses github-copilot｜校验 0fd47daa

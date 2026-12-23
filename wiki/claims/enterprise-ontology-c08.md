@@ -9,6 +9,7 @@ tags:
 ### Claim: Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别
 - **ID**：enterprise-ontology-c08
 - **关于**：[[enterprise-ontology]]、[[ontology-philosophy]]、[[semantic-layer]]
+- **关于关系**：[[enterprise-ontology]] `implements` [[ontology-philosophy]]
 - **来源**：[[Palantir-Ontology的工程实践]]
 - **首次出现**：2026-03-18
 - **最近更新**：2026-11-24
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:51｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 a08f60ae
+- 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→enterprise-ontology `implements` ontolo…｜不变｜补「关于关系」：这条 Claim 说明了 enterprise-ontology implements ontology-philosophy｜校验 1b8d2aa8

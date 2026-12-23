@@ -103,6 +103,10 @@ related_methods:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `extends` [[model-routing]]：[[model-routing-c05]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

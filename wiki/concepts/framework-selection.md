@@ -34,6 +34,10 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 - [[gsd-project-scale-selection-c03]] L2 项目是 GSD 的"甜蜜点"（待验证 · active）
 - [[spec-driven-vs-methodology-framework-c01]] 规范驱动与方法论框架互补不可互替（待验证 · active）
 - [[spec-driven-vs-methodology-framework-c02]] GSD/SpecKit/OpenSpec 只能三选一（可用 · active）
+
+**说明本页关联的 Claim**
+
+- [[gsd-project-scale-selection]] `implements` 本页：[[gsd-project-scale-selection-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

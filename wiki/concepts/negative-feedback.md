@@ -46,6 +46,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[feedback-loop]] `uses` 本页：[[reconciliation-loop-c01]]
+- [[reconciliation-loop]] `uses` 本页：[[reconciliation-loop-c01]]
 - [[six-layer-thinking-loop]] `implements` 本页：[[six-layer-thinking-loop-c01]]
 <!-- CLAIMS:END -->
 
