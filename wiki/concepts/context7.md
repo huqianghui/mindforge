@@ -25,7 +25,7 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[context7-c01]] Context7 解决 LLM 使用过时 API 的问题（可用 · active）
-- [[context7-c02]] 架构极简——仅 2 个工具（可用 · active）
+- [[context7-c02]] Context7 的 MCP 仍只有 2 个工具，另有不走 MCP 的 CLI+Skills 模式（可用 · active）
 - [[context7-c03]] 支持版本特定查询和数千库文档（可用 · active）
 <!-- CLAIMS:END -->
 

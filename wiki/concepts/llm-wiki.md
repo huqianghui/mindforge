@@ -27,7 +27,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（待验证 · active）
+- [[llm-wiki-c02]] OmniRAG 是 RAG 侧的一种混合检索路由思路，不与 LLM Wiki 绑定（待验证 · active）
 - [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（待验证 · active）
 - [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（待验证 · active）
 - [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（待验证 · active）
@@ -35,7 +35,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（可用 · active）
-- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（待验证 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · active）
 - [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
 
 **说明本页关联的 Claim**

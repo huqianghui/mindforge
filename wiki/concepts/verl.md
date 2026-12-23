@@ -39,7 +39,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 - [[verl-c04]] 最大瓶颈在 rollout 而非训练，理想态是 rollout/training overlap（可用 · active）
 - [[verl-c05]] SFT 与 RL 是两个独立入口，RL 冷启动靠配置 `model.path` 而非自动 SFT（可用 · active）
 - [[verl-c06]] verl 0.8.0 删除 `verl.workers.fsdp_workers`，agentlightning 0.3.1 须锁 verl ≤0.7.0——`uv sync --frozen` 保证"按锁装"不保证"能跑通"（已验证 · active）
-- [[verl-c07]] 训练期有两条独立 LLM 通路——debug 走外部 `OPENAI_BASE_URL`、训练走 store 注入的内部 vLLM（已验证 · active）
+- [[verl-c07]] 0.3.1 观察到的两条独立 LLM 通路在 v1.0 中改由 API Gateway 统一代理模型请求（已验证 · active）
 - [[verl-c08]] verl 与 ms-swift/LLaMA-Factory 是"改权重"的两个量级——同名 GRPO 不同赛道，按训练规模选型（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）

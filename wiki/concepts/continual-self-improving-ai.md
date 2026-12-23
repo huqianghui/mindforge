@@ -34,7 +34,7 @@ related:
 - [[continual-self-improving-ai-c01]] LLM 面临三个根本限制（可用 · active）
 - [[continual-self-improving-ai-c02]] EntiGraph 用极小源语料实现接近 RAG 的性能（可用 · active）
 - [[continual-self-improving-ai-c03]] EntiGraph + RAG 优于纯 RAG（可用 · active）
-- [[continual-self-improving-ai-c04]] SBP 用高熵训练目标提升跨文档关系建模（可用 · active）
+- [[continual-self-improving-ai-c04]] SBP 通过学习文档间关系合成新语料（可用 · active）
 - [[continual-self-improving-ai-c05]] CL-RL 四篇全景——一刀切在「改不改 base 参数」（可用 · active）
 - [[continual-self-improving-ai-c06]] skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」（可用 · active）
 - [[continual-self-improving-ai-c07]] 持续学习的最优架构很可能是 hybrid——短期 JitRL + 长期 LifeSkill（待验证 · active）

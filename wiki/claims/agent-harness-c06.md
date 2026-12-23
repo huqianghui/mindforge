@@ -24,7 +24,7 @@ tags:
   - 第三方文章｜2026-11-07｜支持｜[microsoft.com/en-us/copilot/blog/copilot-studio/ne](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context)
 - **复核**：2026-11-07 修订——依据：Microsoft Learn Harnesses in Copilot Studio https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview ；GA 公告 https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context
 
-> **现行结论（2026-11-24 修订）**：官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，经典编排与生成式编排已归入 standard；概览页另一处写作 GitHub Copilot harness，官方口径尚未统一（依据 [Harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)）。下面原记录里的三 harness 名单（Copilot Chat / Standard / GitHub Copilot）已过时，"Copilot Chat harness 对应无代码执行"等细节应对照最新文档
+> **修订说明（2026-11-24 修订）**：官方现行组成是 Microsoft Copilot harness、Customer Conversation harness、standard harness，经典编排与生成式编排已归入 standard；概览页另一处写作 GitHub Copilot harness，官方口径尚未统一（依据 [Harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)）。下面原记录里的三 harness 名单（Copilot Chat / Standard / GitHub Copilot）已过时，"Copilot Chat harness 对应无代码执行"等细节应对照最新文档
 >
 > 2026-11-07 的修订说明：三 harness 名单仍属实（Copilot Chat / Standard / GitHub Copilot，后者 2026-08-03 GA），但官方文档现称"四种 harness"（另有 Customer Conversation harness）；正文应补第四种
 >
@@ -34,3 +34,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持、第三方文章/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 827d203b
+- 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 a1f0253e

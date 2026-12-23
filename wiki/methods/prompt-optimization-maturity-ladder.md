@@ -87,7 +87,7 @@ related_methods:
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[prompt-optimization-maturity-ladder-c01]] 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"（待验证 · active）
 - [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（待验证 · active）
-- [[prompt-optimization-maturity-ladder-c04]] prompt-optimizer 是 L1 典型实现——meta-prompt 模板驱动单次改写，模板分语言不分模型（可用 · active）
+- [[prompt-optimization-maturity-ladder-c04]] prompt-optimizer 是 L1 典型实现——除单次改写外，还支持测试、评估和版本历史等功能（可用 · active）
 - [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）

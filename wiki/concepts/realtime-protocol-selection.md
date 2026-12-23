@@ -29,7 +29,7 @@ related:
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[realtime-protocol-selection-c01]] WebSocket 是控制总线，WebRTC 是实时传输通道（可用 · active）
 - [[realtime-protocol-selection-c02]] SDP 是"协商格式"而非通信协议，WebSocket 是其传输渠道（可用 · active）
-- [[realtime-protocol-selection-c03]] 双通道架构中两条路径职责严格解耦（待验证 · active）
+- [[realtime-protocol-selection-c03]] Voice Live 事件主要走 WebSocket，DataChannel 非必需（待验证 · active）
 - [[realtime-protocol-selection-c04]] WebSocket 传音频有五个结构性缺陷（待验证 · active）
 - [[realtime-protocol-selection-c05]] 协议选型决策框架——场景驱动而非技术偏好（待验证 · active）
 - [[realtime-protocol-selection-c06]] 渐进式架构升级是通用设计原则（待验证 · active）

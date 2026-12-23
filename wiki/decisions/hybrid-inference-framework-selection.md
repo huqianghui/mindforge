@@ -66,7 +66,7 @@ related:
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[hybrid-inference-framework-selection-c01]] 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档（可用 · active）
-- [[hybrid-inference-framework-selection-c02]] SGLang 领先是设计基因（prefix-centric）而非团队速度（待验证 · active）
+- [[hybrid-inference-framework-selection-c02]] 2026 年中 SGLang 在 hybrid 推理上更稳，vLLM 已追上基础能力（待验证 · active）
 - [[hybrid-inference-framework-selection-c03]] benchmark 解读先辨工作点——峰值吞吐、最低 TBT、matched TBT 三读数各有语境（待验证 · active）
 - [[hybrid-inference-framework-selection-c04]] 六层降本归因拆分——架构定长期价格下限、推理系统定可售吞吐、限时折扣定短期市场价；选型口径应升级为"每成功任务成本"（可用 · active）
 - [[hybrid-inference-framework-selection-c05]] GLM-5.3-Flash 基于 SGLang 的专用引擎 + EPD 分离架构——"SGLang 基因领先"获生产级强续证（可用 · active）

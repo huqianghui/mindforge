@@ -30,10 +30,10 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[claude-code-agent-subagent-c01]] Agent 和 Subagent 是同一个东西的两面（可用 · active）
-- [[claude-code-agent-subagent-c02]] Subagent Context 与主 session 完全隔离（可用 · active）
+- [[claude-code-agent-subagent-c02]] Subagent 的上下文与主 session 隔离、只返回摘要；fork 是例外，继承父对话（可用 · active）
 - [[claude-code-agent-subagent-c03]] "Process isolation gives context isolation for free"（可用 · active）
-- [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（可用 · active）
-- [[claude-code-agent-subagent-c05]] Claude Code 形成三层 Agent 架构——Subagent / Runtime Task / Teammate（可用 · active）
+- [[claude-code-agent-subagent-c04]] Teammate 对应官方的 Agent teams：队友有独立上下文、可以互发消息、共享任务列表，由 lead 协调；名字加 JSONL 收件箱的做法是教学实现（可用 · active）
+- [[claude-code-agent-subagent-c05]] Claude Code 官方是 subagent 与 Agent teams 两档；Subagent / Runtime Task / Teammate 三层只作分析框架，Runtime Task 是 subagent 的后台运行方式（可用 · active）
 - [[claude-code-agent-subagent-c06]] Subagent 是对上下文膨胀的架构级回答——与其让一个上下文不断变大再压缩，不如把子任务放进独立上下文，只带回摘要；摘要也是有损的，要完整结果就让它写文件（待验证 · active）
 
 **说明本页关联的 Claim**

@@ -32,7 +32,7 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 - [[agent-zero-c02]] 三种 Agent 设计哲学形成光谱——自主性 vs 确定性 vs 自我改进（待验证 · active）
 - [[agent-zero-c03]] Agent Zero 的核心问题是 Harness 太弱——自由 ≠ 稳定（待验证 · active）
 - [[agent-zero-c04]] Agent Zero 的真正学习价值是"暴露问题"而非"提供方案"（待验证 · active）
-- [[agent-zero-c05]] SKILL.md 已成跨平台开放标准，正在催生 agent-native package ecosystem（可用 · active）
+- [[agent-zero-c05]] SKILL.md 已成多家主流 agent/IDE 采纳的跨平台开放标准（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

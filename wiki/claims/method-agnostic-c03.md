@@ -22,7 +22,7 @@ tags:
   - 推断｜2026-06-25｜支持｜[[Agent-Lightning系列02：框架全景]]
 - **复核**：2026-11-07 降级——依据：依据：v1.0 README 架构不再列 Store：https://github.com/microsoft/agent-lightning（v1.0 README 架构：Trainer 跑 verl+vLLM / API Gateway / Rollout Controller）
 
-> **现行结论（2026-11-07 降级）**：限定为 0.x 的 store 设计；method-agnostic 原则本身不变
+> **修订说明（2026-11-07 降级）**：限定为 0.x 的 store 设计；method-agnostic 原则本身不变
 >
 > 以下为原记录：
 > 自定义算法不依赖内置 `APO`/`VERL` 类，自己写优化循环，核心接入契约就是一组 store 动作（`enqueue_rollout` 等 5 个）。store 不是被动存储，而是 runner↔algorithm 之间的协调中枢——正因为有这个居中的控制平面，生产者与消费者才能各自替换而互不影响。没有 store，method-agnostic 只是愿望；有了 store，它才有物理支点。
@@ -30,3 +30,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.7→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 059c51cd
+- 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 65d28031

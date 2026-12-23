@@ -35,7 +35,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 - [[grapheme-to-phoneme-c01]] G2P 有三种实现方式，工程最常用 Hybrid 方案（待验证 · active）
 - [[grapheme-to-phoneme-c02]] Lexicon 是 G2P 的 Override 层而非普通词典（可用 · active）
 - [[grapheme-to-phoneme-c03]] Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML（待验证 · active）
-- [[grapheme-to-phoneme-c04]] G2P 控制能力决定 Voice Agent "做大之后会不会崩"（可用 · active）
+- [[grapheme-to-phoneme-c04]] 发音不可控只对纯 S2S 路线成立——Voice Live 混合式（Realtime 出文本 + Azure TTS）可以用 Lexicon 控制发音（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

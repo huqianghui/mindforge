@@ -32,7 +32,7 @@ related:
 - [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（可用 · active）
 - [[speech-technology-stack-c04]] Speech Out 层核心是 G2P 转换与发音控制体系（待验证 · active）
 - [[speech-technology-stack-c05]] 音频前处理链有严格执行顺序（待验证 · active）
-- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（可用 · active）
+- [[speech-technology-stack-c06]] Semantic VAD 是 Azure 的独立能力，不是 GPT-4o 的内部能力；"Turn-Taking Policy 接口壳"的说法没有官方依据（可用 · active）
 - [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（待验证 · active）
 - [[speech-technology-stack-c08]] 音量包络驱动是"简化口型同步"与"精细口型同步"的分界——只认音量不认发音（已验证 · active）
 - [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）

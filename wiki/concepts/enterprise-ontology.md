@@ -41,12 +41,12 @@ related:
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[enterprise-ontology-c01]] 企业数据物理统一但语义碎片化（待验证 · active）
-- [[enterprise-ontology-c02]] Fabric IQ 是微软首次正式采用"Ontology"（可用 · active）
-- [[enterprise-ontology-c03]] Ontology 将数据从"可查询"升级为"可理解、可推理、可行动"（可用 · active）
-- [[enterprise-ontology-c04]] Palantir Ontology 是操作语义层而非数据库（可用 · active）
+- [[enterprise-ontology-c02]] Fabric IQ 把 Ontology 作为核心 item，目前仍是预览（可用 · active）
+- [[enterprise-ontology-c03]] Fabric IQ 的 Ontology 让数据可理解，但推理和行动需另靠其他组件（可用 · active）
+- [[enterprise-ontology-c04]] Palantir Ontology 是语义与动作的操作层而非单纯数据库（可用 · active）
 - [[enterprise-ontology-c05]] DDD 是"蓝图思维"，Palantir Ontology 超越纯数据建模（可用 · active）
 - [[enterprise-ontology-c06]] Ontology 为 AI/ML 模型提供结构化语义基础（待验证 · active）
-- [[enterprise-ontology-c07]] Fabric IQ Graph 是真正的 LPG 图数据库引擎——Ontology 做语义路由层、Graph 做计算层（可用 · active）
+- [[enterprise-ontology-c07]] Fabric IQ Graph 是 LPG 图数据库引擎——Ontology 定义语义、ontology agent 负责路由、Graph 执行关系计算（可用 · active）
 - [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（待验证 · stale）
 - [[enterprise-ontology-c09]] 本体在 AI 平台里承担三件事——把 LLM 的回答锚定在定义好的实体与关系上、把已有业务流程变成 AI 可调用的工具、把 AI 决策带着人工审核与审计写回业务系统（待验证 · stale）
 - [[enterprise-ontology-c10]] Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端（待验证 · stale）

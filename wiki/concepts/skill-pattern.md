@@ -40,7 +40,7 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-zero-c05]] SKILL.md 已成跨平台开放标准，正在催生 agent-native package ecosystem（可用 · active）
+- [[agent-zero-c05]] SKILL.md 已成多家主流 agent/IDE 采纳的跨平台开放标准（可用 · active）
 - [[azure-copilot-ecosystem-c08]] Foundry Agents 侧 Skill 加载三路径均未文档化打通——toolbox 不可变版本 + 显式 publish 是治理特征（可用 · outdated）
 - [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（可用 · active）
 - [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（待验证 · active）

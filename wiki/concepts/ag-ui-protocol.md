@@ -33,7 +33,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[ag-ui-protocol-c01]] 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI（可用 · active）
 - [[ag-ui-protocol-c02]] 三层设计——协议 / 传输（有意不绑定）/ SDK；关心 Client 而非 View Library（可用 · active）
-- [[ag-ui-protocol-c03]] 生态缺口在 Frontend SDK 层——Backend 可互换已基本做到，`@ag-ui/react` 类框架适配层缺失（可用 · active）
+- [[ag-ui-protocol-c03]] Frontend SDK 生态缺口已部分补上——useAgent 类 hook 仅 CopilotKit 提供，仍缺中立的 `@ag-ui/react`（可用 · active）
 - [[ag-ui-protocol-c04]] Voice Agent 本质也是一种 UI——interrupt/partial transcript/barge-in 可放进 AG-UI Event Flow（可用 · active）
 - [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（待验证 · stale）
 

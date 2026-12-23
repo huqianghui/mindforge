@@ -46,8 +46,8 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 **也关于本页的 Claim**（主页面在别处）
 
 - [[apache-ossie-c01]] Ossie 是交换格式而非逻辑语言——前身 OSI 的核心是在 BI、AI 工具之间交换语义模型，因为光统一模型结构仍不知道两个字段是不是同一业务身份，工作组才加了本体与映射两份文档；支持本体和映射的 PR 于 2026-05-29 合入，项目 2026-06-22 进入 Apache 孵化，是两条不同的时间线（可用 · active）
-- [[enterprise-ontology-c02]] Fabric IQ 是微软首次正式采用"Ontology"（可用 · active）
-- [[enterprise-ontology-c07]] Fabric IQ Graph 是真正的 LPG 图数据库引擎——Ontology 做语义路由层、Graph 做计算层（可用 · active）
+- [[enterprise-ontology-c02]] Fabric IQ 把 Ontology 作为核心 item，目前仍是预览（可用 · active）
+- [[enterprise-ontology-c07]] Fabric IQ Graph 是 LPG 图数据库引擎——Ontology 定义语义、ontology agent 负责路由、Graph 执行关系计算（可用 · active）
 - [[enterprise-ontology-c10]] Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端（待验证 · stale）
 - [[enterprise-ontology-c14]] 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连（待验证 · stale）
 - [[enterprise-ontology-c16]] 关系要分两层维护——定义层由领域专家像代码一样评审、版本化，变化慢；实例层大多自动产生，来源有四种：从结构化数据映射、从文档抽取、由规则推出、专家手工补（待验证 · active）

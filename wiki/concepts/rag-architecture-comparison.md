@@ -38,7 +38,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[rag-architecture-comparison-c01]] qmd 与 Foundry IQ 定位不同（可用 · active）
 - [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（可用 · active）
 - [[rag-architecture-comparison-c03]] 知识图谱是个人与企业 RAG 的关键差距（待验证 · active）
-- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（待验证 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · active）
 - [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（可用 · active）
 - [[rag-architecture-comparison-c06]] 消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（可用 · active）
 - [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（待验证 · stale）

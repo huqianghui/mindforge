@@ -44,7 +44,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（可用 · active）
+- [[speech-technology-stack-c06]] Semantic VAD 是 Azure 的独立能力，不是 GPT-4o 的内部能力；"Turn-Taking Policy 接口壳"的说法没有官方依据（可用 · active）
 - [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）
 
 **说明本页关联的 Claim**
