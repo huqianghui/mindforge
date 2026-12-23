@@ -68,7 +68,8 @@ def claim_detail(cid: str) -> dict | None:
 
 
 def fmt_edge(e: tuple[str, str, str]) -> str:
-    return f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    # 修改记录里的边写成纯文本（与 claims.describe_page_change 一致；带 [[ ]] 被截断时会成坏链接）
+    return f"{e[0]} `{e[1]}` {e[2]}"
 
 
 def approved_edges() -> set[tuple[str, str, str]]:

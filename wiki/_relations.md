@@ -227,6 +227,7 @@ A 是针对问题 B 的解决方案或缓解手段。方向是**方案 → 问�
 
 - **Agent**（Claude Code 里的 knowledge-extractor、knowledge-maintainer、各命令）：改 Claim 文件、改节点的关联行、新建节点，都必须经 `claims.py edit` / `claims.py page-edit`，并如实填操作者；新建节点的理由里写明谁批准建这个节点。直接用编辑工具做这几件事会被 `.claude/hooks/guard-wiki-write.py` 拦下；改节点的摘要和正文不受限制。
 - **人**：可以用维护界面，也可以直接在 Obsidian 里改。直接改的，提交时由 `claims.py reconcile` 补记修改记录，操作者记"人工（直接编辑）"。因为 Agent 直接改会被钩子拦住，这个记法才可信。
+- **其他人**（managed app「维护」页签）：不能直接改，只能提建议——追加证据（人工审定、反对证据也算）、修改论断、批准或退役关系，存在各自的账号里。建议导出成 `inbox/proposals/<日期>.json` 后，负责人在本机用 `wiki/scripts/apply-proposals.py` 先预览、再逐条采纳或驳回：采纳的经 `claims.py` 写入，操作者记"人工（维护建议：提交人）"；修改论断只生成草稿，改了含义的由负责人裁决；提交后内容已经变了的会标出来，默认不写。
 - **已知缺口**：钩子只拦 Claude Code 的编辑工具。用 shell 命令改文件、或者其他 Agent 工具（如 Codex）改文件，钩子拦不住，会被记成人工直接编辑。企业版由数据库和登录身份解决这个问题。
 
 ## 约束与校验（2026-12-23 起）
