@@ -90,12 +90,12 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[presentation-preparation-c01]] 每次准备演讲都从四个问题开始——目的、听众与诉求、罗马石柱、为什么是这个顺序；前两个容易想到，后两个才决定结构（0.7 · active）
-- [[presentation-preparation-c02]] 这套准备流程适合做成"先提问、确认再往下"的分阶段 skill，放在 PPT 生成之前（0.6 · active）
+- [[presentation-preparation-c01]] 每次准备演讲都从四个问题开始——目的、听众与诉求、罗马石柱、为什么是这个顺序；前两个容易想到，后两个才决定结构（0.75 · active）
+- [[presentation-preparation-c02]] 这套准备流程适合做成"先提问、确认再往下"的分阶段 skill，放在 PPT 生成之前（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[communication-c02]] 表达的准备顺序是先想清楚再动手——先回答目的、受众和要点，再选结构，最后才是页面或文字；交给 AI 生成时，这一步也不能省（0.6 · active）
+- [[communication-c02]] 表达的准备顺序是先想清楚再动手——先回答目的、受众和要点，再选结构，最后才是页面或文字；交给 AI 生成时，这一步也不能省（0.5 · active）
 
 **说明本页关联的 Claim**
 

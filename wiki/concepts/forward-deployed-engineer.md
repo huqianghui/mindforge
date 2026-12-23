@@ -28,15 +28,15 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[forward-deployed-engineer-c01]] FDE 是调节器不是老师——"教会客户"是错误框架，调节关系不会"教完"（0.75 · active）
-- [[forward-deployed-engineer-c02]] 个人复利 = 模式库 × Harness 库 × 信任资本，乘法关系任何一项为零整体归零（0.75 · active）
-- [[forward-deployed-engineer-c03]] 可持续商业模式是伙伴制不是项目制——卖"持续的 Regulation 能力"而非"知识转移"（0.7 · active）
-- [[forward-deployed-engineer-c04]] 长期策略——价值锚从"操作知识"（会被模型吞噬）迁移到三种元能力（0.75 · active）
-- [[forward-deployed-engineer-c05]] AI Native FDE 团队 = 2-3 人精英组 + AI Agent 编队，协调通过 Spec 不通过会议（0.7 · active）
+- [[forward-deployed-engineer-c01]] FDE 是调节器不是老师——"教会客户"是错误框架，调节关系不会"教完"（0.5 · active）
+- [[forward-deployed-engineer-c02]] 个人复利 = 模式库 × Harness 库 × 信任资本，乘法关系任何一项为零整体归零（0.5 · active）
+- [[forward-deployed-engineer-c03]] 可持续商业模式是伙伴制不是项目制——卖"持续的 Regulation 能力"而非"知识转移"（0.5 · active）
+- [[forward-deployed-engineer-c04]] 长期策略——价值锚从"操作知识"（会被模型吞噬）迁移到三种元能力（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[enterprise-ontology-c13]] 本体不是买来就能用的产品，而是要深度实施的方案——派驻前线部署工程师手工梳理每个对象类型和关系，AI 能辅助但业务理解靠人；全组织共享后还要解决变更冲突、版本发布与权限隔离（0.5 · stale）
+- [[one-person-team-c04]] 团队形态收敛为 2-3 人精英组 + AI Agent 编队——协调通过 Spec 不通过会议（0.5 · active）
 - [[requisite-variety-c02]] 定律决定 FDE 的存在条件——内部 Regulator 有 variety 天花板，外部调节器天然更丰富（0.5 · active）
 
 **说明本页关联的 Claim**

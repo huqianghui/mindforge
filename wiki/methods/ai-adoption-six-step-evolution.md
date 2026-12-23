@@ -86,8 +86,8 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ai-adoption-six-step-evolution-c01]] AI 工具采纳是渐进认知迭代，非一步到位（0.8 · active）
-- [[ai-adoption-six-step-evolution-c02]] Step 4（稳赢任务外包）不一定适合所有人（0.7 · active）
+- [[ai-adoption-six-step-evolution-c01]] AI 工具采纳是渐进认知迭代，非一步到位（0.5 · active）
+- [[ai-adoption-six-step-evolution-c02]] Step 4（稳赢任务外包）不一定适合所有人（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

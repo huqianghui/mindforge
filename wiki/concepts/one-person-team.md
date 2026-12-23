@@ -25,14 +25,14 @@ AI 正在重新定义技术角色的能力边界，一个掌握 AI 编排能力�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[one-person-team-c01]] AI 重新定义了 Cloud Solution Architect 的角色边界（0.7 · active）
-- [[one-person-team-c02]] 架构师核心价值从"亲自写代码"转变为"驾驭 AI 的能力"（0.7 · active）
-- [[one-person-team-c03]] GSD + Superpowers 是 L2 项目中社区最推荐的个人开发者组合（0.5 · stale）
-- [[one-person-team-c04]] 团队形态收敛为 2-3 人精英组 + AI Agent 编队——协调通过 Spec 不通过会议（0.7 · active）
-- [[one-person-team-c05]] AI Native 是结构性条件而不是技术选型——人才密度高、决策链短、容错承受力强、协调开销低四个条件缺一不可；技术服务团队往这个方向走，按认知、文化、工程、组织四层递进，层与层之间是乘法（0.55 · active）
-- [[one-person-team-c06]] AI Native Team 的前提是每个成员先成为 AI Native Person——用 AI 学习而不是用 AI 免学；三个特征是保持认知主权、把学到的东西编译沉淀、持续扩展能力边界；个人这一项为零，后面的工程体系和组织模式都是零（0.6 · active）
-- [[one-person-team-c07]] 推进团队 AI 化要"不教工具、教范式"——在真实交付里把约束工程化，每做一个项目约束系统就积累一层；交付物从代码扩展到客户能自己运行的 harness（0.6 · active）
-- [[one-person-team-c08]] 对技术服务团队，"毛利率"实际是人才单位时间的产出价值——AI 化是把现有架构师升级的内生进化，不是外部抢人才的军备竞赛；落地先从高频、模式化的交付环节突破（0.55 · active）
+- [[one-person-team-c01]] AI 重新定义了 Cloud Solution Architect 的角色边界（0.5 · active）
+- [[one-person-team-c02]] 架构师核心价值从"亲自写代码"转变为"驾驭 AI 的能力"（0.5 · active）
+- [[one-person-team-c03]] GSD + Superpowers 是 L2 项目中社区最推荐的个人开发者组合（0.5 · active）
+- [[one-person-team-c04]] 团队形态收敛为 2-3 人精英组 + AI Agent 编队——协调通过 Spec 不通过会议（0.5 · active）
+- [[one-person-team-c05]] AI Native 是结构性条件而不是技术选型——人才密度高、决策链短、容错承受力强、协调开销低四个条件缺一不可；技术服务团队往这个方向走，按认知、文化、工程、组织四层递进，层与层之间是乘法（0.5 · active）
+- [[one-person-team-c06]] AI Native Team 的前提是每个成员先成为 AI Native Person——用 AI 学习而不是用 AI 免学；三个特征是保持认知主权、把学到的东西编译沉淀、持续扩展能力边界；个人这一项为零，后面的工程体系和组织模式都是零（0.5 · active）
+- [[one-person-team-c07]] 推进团队 AI 化要"不教工具、教范式"——在真实交付里把约束工程化，每做一个项目约束系统就积累一层；交付物从代码扩展到客户能自己运行的 harness（0.5 · active）
+- [[one-person-team-c08]] 对技术服务团队，"毛利率"实际是人才单位时间的产出价值——AI 化是把现有架构师升级的内生进化，不是外部抢人才的军备竞赛；落地先从高频、模式化的交付环节突破（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -90,10 +90,10 @@ related_methods: []
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（0.5 · active）
-- [[six-layer-thinking-loop-c02]] 最容易跳过的是 L1 和 L2——遇到问题的第一反应往往已经是结论；一个模糊的问题被定义清楚，思考深度通常就提高了一截（0.6 · active）
+- [[six-layer-thinking-loop-c02]] 最容易跳过的是 L1 和 L2——遇到问题的第一反应往往已经是结论；一个模糊的问题被定义清楚，思考深度通常就提高了一截（0.5 · active）
 - [[six-layer-thinking-loop-c03]] L5 至少准备三个假设，各配行动与验证指标，再问哪个最值得先验证、哪个最便宜、哪个失败了也有信息（0.5 · active）
-- [[six-layer-thinking-loop-c04]] L3 的专项练习是"对方认可的反方"（ideological Turing test）——写三条隐含假设，用对方口吻第一人称写五到八句最有力的说法，按 1~5 分自评，5 分是对方读了会说"这就是我想说的"（0.6 · active）
-- [[six-layer-thinking-loop-c05]] 实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个"谁"，L3 把"所以应该"写成三句话，写出中间那条原则（0.6 · active）
+- [[six-layer-thinking-loop-c04]] L3 的专项练习是"对方认可的反方"（ideological Turing test）——写三条隐含假设，用对方口吻第一人称写五到八句最有力的说法，按 1~5 分自评，5 分是对方读了会说"这就是我想说的"（0.5 · active）
+- [[six-layer-thinking-loop-c05]] 实然与应然之分落在 L2 和 L3——L2 先点明问的是哪一个"谁"，L3 把"所以应该"写成三句话，写出中间那条原则（0.5 · active）
 
 **说明本页关联的 Claim**
 

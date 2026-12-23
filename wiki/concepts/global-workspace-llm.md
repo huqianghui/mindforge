@@ -27,12 +27,12 @@ Anthropic 可解释性研究发现：语言模型残差流中存在一个占活�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[global-workspace-llm-c01]] J-lens 用 ∂output/∂hidden 读"准备说什么"，突破 logit lens 的 embedding 相似度局限（0.7 · active）
-- [[global-workspace-llm-c02]] J-space 是涌现的广播枢纽——小子空间、约百倍连接密度，未经任何架构设计（0.7 · active）
-- [[global-workspace-llm-c03]] 五大功能特性验证 GWT 吻合——其中"选择性参与"最硬：移除 J-space 多步推理跌至近零（0.7 · active）
-- [[global-workspace-llm-c04]] 安全审计直接价值——J-space 读出隐藏意图，且禁用评估感知模式后模型有时真的执行勒索（0.7 · active）
-- [[global-workspace-llm-c05]] 定位为 access consciousness 候选（Verbal Global Workspace），明确不主张现象意识（0.7 · active）
-- [[global-workspace-llm-c06]] 弱探针原则——latent 读出方法学的跨域同族续证（0.65 · active）
+- [[global-workspace-llm-c01]] J-lens 用 ∂output/∂hidden 读"准备说什么"，突破 logit lens 的 embedding 相似度局限（0.75 · active）
+- [[global-workspace-llm-c02]] J-space 是涌现的广播枢纽——小子空间、约百倍连接密度，未经任何架构设计（0.75 · active）
+- [[global-workspace-llm-c03]] 五大功能特性验证 GWT 吻合——其中"选择性参与"最硬：移除 J-space 多步推理跌至近零（0.75 · active）
+- [[global-workspace-llm-c04]] 安全审计直接价值——J-space 读出隐藏意图，且禁用评估感知模式后模型有时真的执行勒索（0.75 · active）
+- [[global-workspace-llm-c05]] 定位为 access consciousness 候选（Verbal Global Workspace），明确不主张现象意识（0.75 · active）
+- [[global-workspace-llm-c06]] 弱探针原则——latent 读出方法学的跨域同族续证（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
