@@ -101,7 +101,7 @@ related_methods:
 
 ## 关联概念
 
-- [[cybernetics-agent-design]] — `part-of` 控制论 agent 设计在项目层面的操作方法
+- [[cybernetics-agent-design]] — `implements` 控制论 agent 设计在项目层面的操作方法
 - [[requisite-variety]] — `uses` 第 4 步"每类扰动都有专门调节器"的定律依据
 - [[harness-engineering]] — `implements` 用调节回路的顺序搭 harness：先定被调节量，再按回路搭
 
@@ -112,3 +112,7 @@ related_methods:
 ## 来源
 
 - [[Vibe-Coding系列13：控制论指导Harness-Engineering]] — Regulation-First 五步、两个被调节量、调节层级、扰动与调节器对照、二阶调节、启动清单与诊断表
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 regulation-first-design `implements` cybernetics-agent-design；去掉关系 regulation-first-design `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1e7a2f26

@@ -72,3 +72,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 - [[2026-04-11-周六]] — Speech 相关技术调研中的 VAD 部分
 - [[2026-04-12-周日]] — 追踪任务延续
 - [[2026-04-27-周一]] — VAD 论文精读，深度学习 VAD 三条路径、Semantic VAD ≠ 打断、KWS vs VAD
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 voice-activity-detection `part-of` cascaded-pipeline；批准关系 voice-activity-detection `part-of` speech-technology-stack；批准关系 voice-activity-detection `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 954dee01

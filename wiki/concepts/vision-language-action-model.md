@@ -68,3 +68,7 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 - [[2026-09-20-周日]] — 分层选型决策
 - [[2026-09-21-周一]] — π 系列（π0/FAST/Hi Robot/π0.5/KI/RTC）两篇成文
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 印证并加速、云端延迟与 50 Hz 控制的差距、快慢分工仍在
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 vision-language-action-model `part-of` embodied-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 fe2999c9

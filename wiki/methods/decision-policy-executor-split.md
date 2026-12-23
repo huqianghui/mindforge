@@ -106,7 +106,7 @@ related_methods:
 
 **说明本页关联的 Claim**
 
-- 本页 `extends` [[model-routing]]：[[model-routing-c05]]
+- 本页 `implements` [[model-routing]]：[[model-routing-c05]]
 <!-- CLAIMS:END -->
 
 ## 实践记录
@@ -133,13 +133,12 @@ related_methods:
 - [[confidence-calibration]] — `uses` 阈值与兜底依赖 confidence；未做应用层校准前阈值只能标为"策略值"
 - [[generation-evaluation-separation]] — `implements` 生成与门控分离的一种实现：判断层不生成、执行层不自判、验收独立于两者
 - [[cost-per-task]] — `uses` 费用按模型归属记账、切换算缓存总账、价格为空不报节省——任务完成花费口径在路由与执行器层的落地
-- [[model-routing]] — `extends` 在"昂贵模型判断、廉价模型执行"之上加了第三个角色：判断本身也可以交给不生成文本的决策模型，并把粒度从每请求提到每任务
+- [[model-routing]] — `implements` 在"昂贵模型判断、廉价模型执行"之上加第三个角色：判断交给不生成文本的决策模型，粒度从每请求提到每任务
 - [[computer-use]] — `addresses` 解决 GUI action loop 里"每步都让 LLM 完整思考一次"导致的串行慢与贵；不解决纯视觉与桌面权限问题
 - [[prefix-caching]] — `uses` 任务级绑定与最小保持时间的依据是缓存不跨模型共享，切换要算总账
 
 ## 关联方法
 
-- [[harness-quality-gate]] — `extends` 质量门禁从代码/架构维度延伸到运行时决策：门控信号从布尔开关变成带 confidence 的阈值策略
 
 ## 来源
 
@@ -151,3 +150,4 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 decision-policy-executor-split `extends` harness-quality-gate；去掉关系 decision-policy-executor-split `extends` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 ea0c4bdd
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 decision-policy-executor-split `implements` model-routing；去掉关系 decision-policy-executor-split `extends` harness-quality-gate；去掉关系 decision-policy-executor-split `extends` model-routing｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d5a37437

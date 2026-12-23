@@ -62,7 +62,7 @@ related:
 
 - [[cybernetics-agent-design]] — `part-of` 负反馈是控制论三大机制之一
 - [[harness-engineering]] — `grounds` 负反馈是 Harness 约束系统的理论基础
-- [[feedback-loop]] — `part-of` 负反馈是反馈闭环的核心驱动机制
+- [[feedback-loop]] — `is-a` 一种以缩小偏差为目标的反馈闭环，是闭环稳定的核心驱动
 - [[agent-loop-architecture]] — `uses` Agent Loop 的每次迭代都是一次负反馈修正
 - [[loop-engineering]] — `grounds` verifier 上限 = 控制器上限是负反馈控制论的直接推论
 
@@ -72,3 +72,8 @@ related:
 - [[控制论相关概念澄清]] — 负反馈与 reward 的作用层级、快慢两层回路
 - [[Claude-Code系列07：Harness分层架构]] — 三层控制模型中的负反馈角色
 - [[如何训练自己的思考]] — 六层循环 L6 回到 L1、实践校验思维
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 negative-feedback `is-a` feedback-loop；去掉关系 negative-feedback `part-of` feedback-loop｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27cffd7a
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 negative-feedback `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27cffd7a

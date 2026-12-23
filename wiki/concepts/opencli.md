@@ -39,10 +39,13 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 
 ## 关联概念
 
-- [[openclaw-agent-gateway]] — `part-of` Agent 网关的工具调用层
 - [[mcp-vs-cli]] — `contrasts` OpenCLI 为 CLI 路线提供标准化接口描述，与 MCP 协议路线互为替代
 
 ## 来源日记
 
 - [[OpenCLI：万物皆可CLI]] — OpenCLI 规范解析
 - [[Agent-Reach与OpenCLI]] — 两条路线对比
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 opencli `part-of` openclaw-agent-gateway｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 5d81631e

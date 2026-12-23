@@ -41,11 +41,14 @@ related:
 
 ## 关联概念
 
-- [[skill-runtime]] — `extends` Skill Creator 构建的是 Skill Runtime 的编排层
-- [[claude-code-extension-system]] — `part-of` Skill 是 Claude Code 扩展体系的核心组件
+- [[skill-runtime]] — `part-of` Skill Runtime 的编排层：多 Skill 的决策与路由
 - [[presentation-preparation]] — `contrasts` 上游讨论内容与结构，本页的 skill 是下游生成幻灯片
 
 ## 来源日记
 
 - [[用Skill-Creator打造CSA演示工具|使用Skill-Creator融合多个PPT Skill]] — Skill 融合实践
 - [[Claude-Code系列06：Plugin生态与开发]] — 跨平台兼容性
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 skill-creator-orchestration `part-of` skill-runtime；去掉关系 skill-creator-orchestration `extends` skill-runtime；去掉关系 skill-creator-orchestration `part-of` claude-code-extension-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1ce47216

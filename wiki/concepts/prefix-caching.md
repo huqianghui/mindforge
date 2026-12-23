@@ -87,3 +87,7 @@ related:
 - [[Prompt-Cache系列02：显式断点与Cache-Write计费]] — 断点槽位规则、计费公式与 break-even、诊断工具
 - [[Prompt-Cache系列03：Luna图文缓存实测]] — 1,899 次请求实测、Gotcha #1 多模态复刻、Chat API 异常定性
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — 缓存切换总账算例、任务级绑定与保持/冷却参数、同回合缓存复用实测、SSE 观察器读 usage
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 prefix-caching `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c6b65844

@@ -65,3 +65,7 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 - [[Agent基础设施系列15：几种沙箱的区分]] — 四种沙箱的定位与叠加规则
 - [[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]] — 在 ACA 里缺 /dev/net/tun 的实测与原因
 - [[Agent基础设施系列12：本地coding-agent调用ACA沙箱]] — 本地 agent 必须另外禁止本机执行
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 harness-terminal-sandbox `part-of` agent-harness｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d1b73c44

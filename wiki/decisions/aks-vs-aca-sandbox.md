@@ -98,3 +98,7 @@ related_methods:
 - [[Agent基础设施系列11：AKS与ACA的沙箱选型]] — Kata 与 microVM、能力分层、决策树、上线前要补的事
 - [[Agent基础设施系列09：AKS-Pod-Sandboxing]] — AKS 一侧的能力与限制
 - [[Agent基础设施系列10：ACA-Sandboxes]] — ACA 一侧的能力与可靠性
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 aks-vs-aca-sandbox `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ba8a3954

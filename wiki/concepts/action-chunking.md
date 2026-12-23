@@ -40,7 +40,6 @@ related:
 ## 关联概念
 
 - [[vision-language-action-model]] — `part-of` VLA 连续动作头的输出单位
-- [[agent-loop-architecture]] — `extends` "块内一次联合生成 + 块间拿 observation 重规划"是 agent loop 在高频控制域的实例化
 - [[diffusion-model]] — `uses` 块内几十步动作由扩散 / flow matching 一次联合去噪生成
 
 ## 来源日记
@@ -49,3 +48,7 @@ related:
 - [[2026-09-21-周一]] — RTC 与频率口径校准（VLA04/05）
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 同步停顿与异步过期观察的两难、RTC / VLASH / FASTER / StreamingVLA / 事件触发五种解法
 
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 action-chunking `extends` agent-loop-architecture｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1946b2aa
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 action-chunking `part-of` vision-language-action-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1946b2aa

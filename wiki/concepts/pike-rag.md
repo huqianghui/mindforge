@@ -63,7 +63,7 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c03]]、[[pike-rag-c06]]
 - 本页 `contrasts` [[og-rag]]：[[og-rag-c07]]
 - 本页 `extends` [[agentic-rag]]：[[agentic-rag-c03]]
-- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -73,7 +73,7 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `part-of` RAG 架构里重做知识加工、为多跳精确答案设计的一支
+- [[rag-architecture-comparison]] — `is-a` 一种重做知识加工、为多跳精确答案设计的 RAG
 - [[graphrag]] — `contrasts` 都重做第 ① 环：PIKE 写"知识怎么被找到"、答案短而确定；GraphRAG 写整体结构、答案是综述式
 - [[og-rag]] — `contrasts` 同为对 GraphRAG 短板的回应：LLM 从语料归纳结构 vs 人用本体定结构；论文与代码互不引用
 - [[agentic-rag]] — `extends` 在线分解与 agentic 多跳同源，增量在分解对着原子问题库提
@@ -89,3 +89,8 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 - [[RAG系列02：三种方案各改了哪一环]] — 四环节定位、与 GraphRAG 的 EM / 准确率对照、离线字段 + 在线路由的叠加
 - [[RAG系列05：LLM抽取的知识怎么保证正确]] — 本体做骨架、PIKE 供血的五处对接
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 pike-rag `is-a` rag-architecture-comparison；去掉关系 pike-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27459e4d
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 pike-rag `part-of` rag-staged-rollout｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27459e4d

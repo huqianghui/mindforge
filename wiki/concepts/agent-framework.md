@@ -91,3 +91,7 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - [[Foundry-Agent三种形态对比与选型]] — Hosted Agent 里 planner 与 state 归你的框架、Workflows 退役后的编排选型
 - [[AG-UI协议解析]] — framework 作为可互换 backend
 - [[Agent-Lightning系列08：RL实战]] — 同一 trainer 训练不同框架写的 agent
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-framework `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a7030a0d

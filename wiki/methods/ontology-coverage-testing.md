@@ -126,3 +126,7 @@ related_methods:
 - [[Ontology系列02：本体能翻译成多少SQL]] — 六项做法的完整定义
 - [[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]] — 六项做法逐项对照 Fabric IQ
 - [[GraphRAG系列02：LazyGraphRAG与本体先行]] — 四组对比验证沿用路径覆盖
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ontology-coverage-testing `part-of` enterprise-ontology｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 4b937c93

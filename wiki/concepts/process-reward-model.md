@@ -58,9 +58,13 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 
 ## 关联方法
 
-- [[reward-design-three-inputs]] — `part-of` ORM/PRM 选择是 reward 设计的输入之一（信噪比与标注预算的权衡）
 
 ## 来源日记
 
 - [[与AI相处之道系列02：内容工程师]] — ORM vs PRM 对比表、Let's Verify Step by Step / Math-Shepherd、专家标注价值（2026-07-28）
 - [[FinOps系列02：数据飞轮与RSI]] — RLVR 两个工程限制（覆盖面 / 延迟与稀疏）与近端代理三件（2026-09-26）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 process-reward-model `part-of` reward-design-three-inputs｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 86f1b005
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 process-reward-model `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 86f1b005

@@ -68,3 +68,7 @@ related:
 
 - [[2026-03-18-How-AI-Impacts-Skill-Formation]] — 论文精读笔记
 - [[与AI相处之道系列03：AI时代的健脑房]] — 健脑房类比、脚力与核心力量、教练不代练、三项外部研究
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-skill-formation `part-of` human-ai-collaboration｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47f86a66

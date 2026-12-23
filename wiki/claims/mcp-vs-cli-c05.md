@@ -9,7 +9,7 @@ tags:
 ### Claim: Azure Skills 是 MCP/CLI 共存互补的最佳实战案例
 - **ID**：mcp-vs-cli-c05
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
-- **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]
+- **关于关系**：[[mcp-vs-cli]] `part-of` [[model-context-protocol]]
 - **来源**：[[Azure-Copilot生态：Skills、MCP与Agents的协作]]
 - **首次出现**：2026-05-14
 - **最近更新**：2026-11-22
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ac24c04c
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 mcp-vs-cli `extends` model-context-prot…→mcp-vs-cli `part-of` model-context-prot…｜不变｜关系类型按用户裁决改写：mcp-vs-cli extends model-context-protocol｜校验 6e0ab7c5

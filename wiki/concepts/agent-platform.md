@@ -77,7 +77,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 - [[agent-fleet-management]] — `contrasts` platform 管造和跑、治理止于自家托管；fleet 管跨平台运营
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
-- [[agent-runtime]] — `part-of` 广义 platform 的核心；与狭义 platform 相比，runtime 在数据路径上逐请求执行，platform 管台账与合规
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card；能被发现不等于能被调用
 - [[ai-gateway]] — `contrasts` 注册中心解决"找得到"，agent 网关解决"调得通、管得住"
 - [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
@@ -98,3 +97,8 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - [[Agent基础设施系列04：Framework层与三层串联]] — Runtime ↔ Platform 接口
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — Agent CRD、revision、发现三层、注册中心选型
 - [[AKS-Agent-Runtime系列09：Agent以谁的身份行事]] — agent 身份
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-platform `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-platform `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5

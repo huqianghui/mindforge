@@ -112,7 +112,7 @@ related_methods:
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `part-of` RAG 选型落地的演进方法：七种架构都是基础 RAG 加一个部件，按失效决定先加哪个
+- [[rag-architecture-comparison]] — `implements` RAG 选型落地的演进方法：七种架构都是基础 RAG 加一个部件，按失效决定先加哪个
 - [[llm-as-a-judge]] — `uses` 答案层判定与全局型问题的两两比较都靠 LLM 裁判；判官本身的错误率要用人工小样本校准
 
 ## 关联方法
@@ -124,3 +124,7 @@ related_methods:
 - [[RAG系列01：基础RAG的三个前提]] — 问题分级表、黄金集与 A/B、四步演进与停止条件
 - [[RAG系列03：GraphRAG的适用边界]] — GraphRAG 三步与停止条件、客户案例、全局型问题怎么评
 - [[RAG系列04：PIKE-RAG把专业知识写进知识库]] — PIKE-RAG 三步与停止条件、ROI 算法
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rag-staged-rollout `implements` rag-architecture-comparison；去掉关系 rag-staged-rollout `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 bb805df0

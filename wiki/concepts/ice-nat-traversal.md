@@ -73,3 +73,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 - [[2026-10-14-周三]] — 诊断 GSA 下数字人无画无声，成文系列17 与 GSA 产品页
 - [[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] — 端口钉死、同 socket 多目标对照、Chrome 侧验证工具箱
 - [[Global-Secure-Access：微软SSE的设计与实时媒体问题]] — 透明代理按 socket 建流、客户端日志证据、影响面
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ice-nat-traversal `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8e9cb132

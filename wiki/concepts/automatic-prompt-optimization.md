@@ -69,7 +69,6 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - 本页 `contrasts` [[rejection-sampling-finetuning]]：[[rejection-sampling-finetuning-c02]]
 - 本页 `contrasts` [[skillopt]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - 本页 `part-of` [[agent-lightning]]：[[agent-lightning-c05]]、[[agent-lightning-c06]]
-- 本页 `part-of` [[method-agnostic]]：[[method-agnostic-c04]]
 - [[prompt-optimization-maturity-ladder]] `uses` 本页：[[automatic-prompt-optimization-c08]]
 - [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c03]]
 - [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]
@@ -92,7 +91,6 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 ## 关联概念
 
 - [[agent-lightning]] — `part-of` APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民），三级阶梯第一级
-- [[method-agnostic]] — `part-of` APO 是 method-agnostic 三级阶梯最低一档（不动权重、`sorted()[:beam_width]` 用 reward 排序选 prompt）
 - [[rejection-sampling-finetuning]] — `contrasts` 同属 agent-lightning method-agnostic 阶梯，APO 用 reward 排序选 prompt（不动权重）、RAFT 用 reward 筛轨迹做微调（改权重），共享同一份 grader
 - [[skillopt]] — `contrasts` 同为文本空间优化，但 APO 优化一次性 prompt、无优化器纪律；SkillOpt 优化持久 skill artifact 且带 validation gate/bounded LR/rejected buffer/slow-meta 四块纪律
 - [[generation-evaluation-separation]] — `uses` Judge 打分与 Critic 诊断/生成分离，是生成-评估分离原则的体现
@@ -115,3 +113,4 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 automatic-prompt-optimization `part-of` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 706e2ab9
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 automatic-prompt-optimization `part-of` method-agnostic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 28905b71

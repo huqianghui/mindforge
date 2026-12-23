@@ -52,7 +52,6 @@ related:
 **说明本页关联的 Claim**
 
 - [[computer-use]] `grounds` 本页：[[model-harness-codesign-c15]]
-- [[model-context-protocol]] `extends` 本页：[[model-harness-codesign-c05]]
 - 本页 `extends` [[agent-harness]]：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
 <!-- CLAIMS:END -->
 
@@ -95,3 +94,6 @@ related:
 - [[GPT-6.3-Astra升级背后的后训练逻辑]] — 推理端循环与训练端内化五维对照、验证器在谁手里决定 harness 的留存价值
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 流式形态下模型不可插拔、开源 harness 的时间差
 
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-harness-codesign `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 35ec59cb

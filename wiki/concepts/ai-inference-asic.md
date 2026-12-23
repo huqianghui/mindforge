@@ -55,8 +55,7 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 
 ## 关联概念
 
-- [[llm-serving]] — `part-of` 推理服务的硬件层
-- [[model-harness-codesign]] — `extends` co-design 路线从 model+harness 下沉到 model+软件栈+芯片的硬件层
+- [[model-harness-codesign]] — `extends` 模型厂商自研推理芯片（如 Jalapeño）把第一方绑定从模型加 harness 延伸到芯片；一般的软硬件协同设计不在此列
 - [[hybrid-inference-framework-selection]] — `grounds` 工作点读数法（峰值/最低TBT/matched）为推理框架与硬件选型的 benchmark 解读提供方法论
 - [[prefix-caching]] — `uses` KV Cache 管理、prefill/decode 分离是芯片-软件栈联合优化的软件侧对象
 
@@ -64,3 +63,8 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 
 - [[2026-08-26-周三]] — Jalapeño 文章成文（官方首测结果解读）
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 国产芯片 co-design 实证、"3 倍/1-9"口径澄清
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-inference-asic `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2fc49f7c
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-inference-asic `extends` model-harness-codesign｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2fc49f7c

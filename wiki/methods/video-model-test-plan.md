@@ -137,3 +137,6 @@ related_methods: []
 - [[Media-Generation系列05：用关键帧纠错重拍长镜头]] — 纠错重拍五步、原请求重抽对照、抽帧密度与口型的验收教训
 - [[Media-Generation系列06：只改文字还是只改画面]] — 四种做法对照、踩点测试与随机基线、对白四项分开记、人工与机器分歧
 
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 video-model-test-plan `part-of` video-generation-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 628bf704

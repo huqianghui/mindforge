@@ -50,7 +50,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 ## 关联概念
 
 - [[agent-loop-architecture]] — `uses` Subagent 和 Teammate 都运行独立的 Agent Loop 实例
-- [[harness-engineering]] — `part-of` Context 隔离是 Harness 设计的重要机制
+- [[harness-engineering]] — `implements` 用进程级 Context 隔离、任务委派与结构化通信落实 Harness 设计
 - [[claude-code-extension-system]] — `uses` Agent 是扩展体系的第三层
 - [[code-reuse-in-agent-era]] — `constrains` Subagent 上下文隔离加剧了复用困难
 - [[model-routing]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制
@@ -66,3 +66,4 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 claude-code-agent-subagent `constrains` code-reuse-four-layer-defense｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 fa698618
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 claude-code-agent-subagent `implements` harness-engineering；去掉关系 claude-code-agent-subagent `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ead96674

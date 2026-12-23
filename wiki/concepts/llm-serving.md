@@ -76,6 +76,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 - [[cost-per-task]] — `grounds` 最终比的是每成功任务成本
 - [[agent-runtime]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
 - [[ai-gateway]] — `contrasts` 网关认会话与限流，推理服务负责生成
+- [[ai-inference-asic]] — `uses` 推理服务的硬件层可以用推理 ASIC，也可以换成 GPU
 
 ## 来源日记
 
@@ -85,3 +86,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 六层降本与每成功任务成本
 - [[Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure]] — 控制面与引擎分层、agent 负载下的编排
 - [[OpenAI-Jalapeño推理芯片解读]] — 硬件层与工作点读数
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 llm-serving `uses` ai-inference-asic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 68794e5e

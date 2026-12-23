@@ -47,7 +47,6 @@ AI 正在重新定义技术角色的能力边界，一个掌握 AI 编排能力�
 
 - [[oh-my-claude-code]] — `uses` OMC 的 Autopilot 模式助力一人团队
 - [[ai-skill-formation]] — `contrasts` AI 技能形成的放大器效应与一人团队模式的张力
-- [[forward-deployed-engineer]] — `extends` FDE 的 2-3 人精英组是一人团队模式在交付组织层的扩展形态
 
 ## 来源日记
 
@@ -55,3 +54,7 @@ AI 正在重新定义技术角色的能力边界，一个掌握 AI 编排能力�
 - [[Vibe-Coding系列02：架构师视角的Harness实践|Vibe Coding系列02]] — 架构师角色转变
 - [[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]] — 框架组合实践
 - [[FDE职业进化论]] — 2-3 人精英组 + Agent 编队、Spec 代替会议（2026-05-30）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 one-person-team `extends` forward-deployed-engineer｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a51430f2

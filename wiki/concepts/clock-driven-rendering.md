@@ -63,3 +63,7 @@ related:
 - [[Remotion系列03：从洛杉矶飞到上海]] — 地图 `flyTo()` 不可用、改为每帧先算状态再绘制
 - [[2026-11-01-周日]] — SVG 实践成文：动态 SVG 逐帧渲染成 MP4
 - [[SVG实践：我和AI之间的视觉语言]] — 暂停 SMIL / CSS 动画后按帧设时间截图
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 clock-driven-rendering `extends` compute-locus-spectrum｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 7932de0b

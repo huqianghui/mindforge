@@ -9,7 +9,7 @@ tags:
 ### Claim: MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面
 - **ID**：mcp-vs-cli-c08
 - **关于**：[[mcp-vs-cli]]、[[model-context-protocol]]
-- **关于关系**：[[mcp-vs-cli]] `extends` [[model-context-protocol]]
+- **关于关系**：[[mcp-vs-cli]] `part-of` [[model-context-protocol]]
 - **来源**：[[Blender系列02：操作入口与官方MCP安装]]
 - **首次出现**：2026-09-07
 - **最近更新**：2026-11-29
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜证据类型 产品与服务→（删）；时效类别 （无）→实测经验；新增证据 第三方文章/支持、本人实测/支持｜等级 （无）→已验证；置信度 0.75（本机安装实录 + 官方手册核对）→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d3f15a06
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 mcp-vs-cli `extends` model-context-prot…→mcp-vs-cli `part-of` model-context-prot…｜不变｜关系类型按用户裁决改写：mcp-vs-cli extends model-context-protocol｜校验 f43089d2

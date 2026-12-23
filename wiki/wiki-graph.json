@@ -1,13 +1,13 @@
 {
   "generated_at": "2026-12-23",
   "stats": {
-    "nodes": 205,
-    "links": 912,
+    "nodes": 206,
+    "links": 917,
     "orphan_links_removed": 0,
-    "claims": 1315,
-    "claims_multi_about": 360,
+    "claims": 1316,
+    "claims_multi_about": 361,
     "claim_links": 29,
-    "links_with_evidence": 259,
+    "links_with_evidence": 255,
     "categories": 16
   },
   "nodes": [
@@ -10453,7 +10453,8 @@
           "about": [
             "azure-copilot-ecosystem",
             "copilot-studio",
-            "copilot-managed-runtime"
+            "copilot-managed-runtime",
+            "microsoft-ai-ecosystem"
           ],
           "source": "Copilot-Studio系列01：产品全景与环境",
           "first_seen": "2026-10-26",
@@ -10501,12 +10502,12 @@
             {
               "source": "copilot-studio",
               "relation_type": "part-of",
-              "target": "azure-copilot-ecosystem"
+              "target": "microsoft-ai-ecosystem"
             },
             {
               "source": "copilot-managed-runtime",
               "relation_type": "part-of",
-              "target": "azure-copilot-ecosystem"
+              "target": "microsoft-ai-ecosystem"
             }
           ],
           "relations": []
@@ -10518,7 +10519,8 @@
             "azure-copilot-ecosystem",
             "github-copilot",
             "copilot-studio",
-            "foundry-agent-service"
+            "foundry-agent-service",
+            "microsoft-ai-ecosystem"
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-11-07",
@@ -10557,24 +10559,24 @@
           "review": "",
           "about_relations": [
             {
+              "source": "foundry-agent-service",
+              "relation_type": "uses",
+              "target": "github-copilot"
+            },
+            {
               "source": "github-copilot",
               "relation_type": "part-of",
-              "target": "azure-copilot-ecosystem"
+              "target": "microsoft-ai-ecosystem"
             },
             {
               "source": "copilot-studio",
               "relation_type": "part-of",
-              "target": "azure-copilot-ecosystem"
+              "target": "microsoft-ai-ecosystem"
             },
             {
               "source": "foundry-agent-service",
               "relation_type": "part-of",
-              "target": "azure-copilot-ecosystem"
-            },
-            {
-              "source": "foundry-agent-service",
-              "relation_type": "uses",
-              "target": "github-copilot"
+              "target": "microsoft-ai-ecosystem"
             }
           ],
           "relations": []
@@ -17303,11 +17305,6 @@
               "target": "cost-per-task"
             },
             {
-              "source": "cost-per-task",
-              "relation_type": "extends",
-              "target": "generation-evaluation-separation"
-            },
-            {
               "source": "recursive-self-improvement",
               "relation_type": "constrains",
               "target": "generation-evaluation-separation"
@@ -18615,13 +18612,7 @@
             }
           ],
           "review": "",
-          "about_relations": [
-            {
-              "source": "data-flywheel",
-              "relation_type": "extends",
-              "target": "bitter-lesson"
-            }
-          ],
+          "about_relations": [],
           "relations": []
         },
         {
@@ -20639,9 +20630,9 @@
               "target": "enterprise-ontology"
             },
             {
-              "source": "owl",
-              "relation_type": "part-of",
-              "target": "enterprise-ontology"
+              "source": "enterprise-ontology",
+              "relation_type": "uses",
+              "target": "owl"
             }
           ],
           "relations": []
@@ -30349,7 +30340,7 @@
           "about_relations": [
             {
               "source": "mcp-vs-cli",
-              "relation_type": "extends",
+              "relation_type": "part-of",
               "target": "model-context-protocol"
             }
           ],
@@ -30393,7 +30384,7 @@
           "about_relations": [
             {
               "source": "mcp-vs-cli",
-              "relation_type": "extends",
+              "relation_type": "part-of",
               "target": "model-context-protocol"
             }
           ],
@@ -30444,7 +30435,7 @@
           "about_relations": [
             {
               "source": "mcp-vs-cli",
-              "relation_type": "extends",
+              "relation_type": "part-of",
               "target": "model-context-protocol"
             }
           ],
@@ -30519,7 +30510,7 @@
           "about_relations": [
             {
               "source": "mcp-vs-cli",
-              "relation_type": "extends",
+              "relation_type": "part-of",
               "target": "model-context-protocol"
             }
           ],
@@ -30967,13 +30958,7 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：APO SFT RL 共享 reward",
-          "about_relations": [
-            {
-              "source": "automatic-prompt-optimization",
-              "relation_type": "part-of",
-              "target": "method-agnostic"
-            }
-          ],
+          "about_relations": [],
           "relations": []
         },
         {
@@ -31050,6 +31035,36 @@
         }
       ],
       "related_claims": []
+    },
+    {
+      "id": "microsoft-ai-ecosystem",
+      "type": "concept",
+      "title": "Microsoft AI Ecosystem",
+      "summary": "微软 AI 生态的领域根节点，把分散在几个产品上的 agent 能力放在一起看。三个支柱各在一层：[[copilot-studio]] 是 Power Platform 上的 SaaS 构建产品，面向业务团队；[[foundry-agent-service]] 是 Azure 上的 PaaS agent 运行时，面向要把 AI 做进自己产品的专业开发者；[[github-copilot]] 是开发者与代码平台上的 coding agent。它们共用的底座有两块：身份治理走 [[entra-agent-id]]，Microsoft 365 侧的应用托管走 [[copilot-managed-runtime]]。[[azure-copilot-ecosystem]] 是 Azure 自带的 Copilot 一层（Copilot Agents、Azure Skills、Azure MCP Server）。\n\n三支柱怎么选、怎么组合见 [[microsoft-ai-pillars-selection]]。各产品的事实与 Claim 记在各自节点，本页只做归口。",
+      "tags": [
+        "wiki",
+        "concept",
+        "azure"
+      ],
+      "aliases": [
+        "微软 AI 生态",
+        "Microsoft Copilot 生态"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 0,
+      "avg_confidence": 0.0,
+      "grade_counts": {
+        "已验证": 0,
+        "可用": 0,
+        "待验证": 0
+      },
+      "claims": [],
+      "related_claims": [
+        "azure-copilot-ecosystem-c10",
+        "azure-copilot-ecosystem-c11"
+      ]
     },
     {
       "id": "model-context-protocol",
@@ -31526,13 +31541,7 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [
-            {
-              "source": "model-context-protocol",
-              "relation_type": "extends",
-              "target": "model-harness-codesign"
-            }
-          ],
+          "about_relations": [],
           "relations": []
         },
         {
@@ -32176,7 +32185,7 @@
           "about_relations": [
             {
               "source": "decision-policy-executor-split",
-              "relation_type": "extends",
+              "relation_type": "implements",
               "target": "model-routing"
             }
           ],
@@ -34143,6 +34152,7 @@
       ],
       "related_claims": [
         "cybernetics-agent-design-c10",
+        "recursive-self-improvement-c11",
         "reinforcement-learning-c08"
       ]
     },
@@ -37918,7 +37928,7 @@
           "about_relations": [
             {
               "source": "graphrag",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "rag-architecture-comparison"
             }
           ],
@@ -37987,17 +37997,17 @@
           "about_relations": [
             {
               "source": "agentic-rag",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "rag-architecture-comparison"
             },
             {
               "source": "graphrag",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "rag-architecture-comparison"
             },
             {
               "source": "pike-rag",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "rag-architecture-comparison"
             }
           ],
@@ -38057,7 +38067,7 @@
           "about_relations": [
             {
               "source": "og-rag",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "rag-architecture-comparison"
             }
           ],
@@ -38739,11 +38749,6 @@
           "review": "2026-12-21 合并——并入重复 Claim feedback-loop-c04（已删除），保留本条",
           "about_relations": [
             {
-              "source": "reconciliation-loop",
-              "relation_type": "part-of",
-              "target": "feedback-loop"
-            },
-            {
               "source": "feedback-loop",
               "relation_type": "uses",
               "target": "negative-feedback"
@@ -38752,6 +38757,11 @@
               "source": "reconciliation-loop",
               "relation_type": "uses",
               "target": "negative-feedback"
+            },
+            {
+              "source": "reconciliation-loop",
+              "relation_type": "is-a",
+              "target": "feedback-loop"
             }
           ],
           "relations": []
@@ -38961,12 +38971,12 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 10,
+      "claims_count": 11,
       "avg_confidence": 0.5,
       "grade_counts": {
         "已验证": 0,
         "可用": 0,
-        "待验证": 10
+        "待验证": 11
       },
       "claims": [
         {
@@ -39300,6 +39310,44 @@
           "review": "",
           "about_relations": [],
           "relations": []
+        },
+        {
+          "id": "recursive-self-improvement-c11",
+          "statement": "RSI 里只有在运行中改模型权重的那一支属于在线学习——不改权重的自我改进落在 harness 层，按配方分轮离线训练也不算",
+          "about": [
+            "recursive-self-improvement",
+            "online-learning"
+          ],
+          "source": "RSI系列00：递归自我改进总览",
+          "first_seen": "2026-12-23",
+          "last_updated": "2026-12-23",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "两个节点的定义对照：在线学习要求\"运行中改模型参数\"（快回路改行为、慢回路改参数）；RSI 要求\"对自身的持久修改会影响之后的改进怎么产生、评估和选中\"，被改的可以是 skill、工具、工作流、记忆，不一定是权重。所以两者只在\"运行中改权重、且改进机制本身也被改\"的那一支重合，RSI 不能整体连成\"是一种在线学习\"；按人定配方一轮一轮离线训练，即使改了权重，既不满足在线学习的\"运行中\"，也不一定是递归。2026-12-23 组成 / 扩展边复核时由用户提出、对照两节点原文确认。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "待验证",
+          "grade_why": "只有推断或单一来源",
+          "last_verified": "",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-12-23",
+              "stance": "支持",
+              "source": "[[RSI系列00：递归自我改进总览]]",
+              "note": "RSI 的可改进对象是模型、harness、数据系统、训练系统四个，权重更新不是唯一途径"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-23",
+              "stance": "支持",
+              "source": "[[控制论相关概念澄清]]",
+              "note": "在线学习的硬标准是运行中改了模型参数，不改参数的 prompt 改写、memory、self-reflection 都算 harness"
+            }
+          ],
+          "review": "",
+          "about_relations": [],
+          "relations": []
         }
       ],
       "related_claims": [
@@ -39484,7 +39532,7 @@
           "about_relations": [
             {
               "source": "rlvr",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "reinforcement-learning"
             }
           ],
@@ -39807,7 +39855,7 @@
           "about_relations": [
             {
               "source": "rlvr",
-              "relation_type": "part-of",
+              "relation_type": "is-a",
               "target": "reinforcement-learning"
             }
           ],
@@ -55632,7 +55680,8 @@
       "evidence": [
         "agent-protocol-stack-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "a2a-protocol",
@@ -55680,7 +55729,8 @@
       "evidence": [
         "agent-protocol-stack-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "a2ui-protocol",
@@ -55749,14 +55799,8 @@
       "target": "vision-language-action-model",
       "relation_type": "part-of",
       "description": "VLA 连续动作头的输出单位",
-      "support": "无依据"
-    },
-    {
-      "source": "action-chunking",
-      "target": "agent-loop-architecture",
-      "relation_type": "extends",
-      "description": "\"块内一次联合生成 + 块间拿 observation 重规划\"是 agent loop 在高频控制域的实例化",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "action-chunking",
@@ -55766,11 +55810,18 @@
       "support": "无依据"
     },
     {
+      "source": "action-chunking",
+      "target": "agent-loop-architecture",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "actor-snapshot-scheduling",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "agent runtime 的调度与生命周期子层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "actor-snapshot-scheduling",
@@ -55788,7 +55839,8 @@
       "target": "agent-session-control-plane",
       "relation_type": "part-of",
       "description": "Durable 会话的暂停 / 恢复由会话控制面编排",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "actor-snapshot-scheduling",
@@ -55812,7 +55864,8 @@
       "target": "reinforcement-learning",
       "relation_type": "part-of",
       "description": "优势函数是 RL 策略改进的核心构造，GRPO/PPO/RLVR 都以 advantage 为梯度信号",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "advantage-function",
@@ -55857,7 +55910,8 @@
       "evidence": [
         "agent-protocol-stack-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "ag-ui-protocol",
@@ -55874,13 +55928,6 @@
       "target": "mcp-vs-cli",
       "relation_type": "contrasts",
       "description": "MCP 解决 Agent 向下的工具集成，AG-UI 解决向上的 UI 集成——同为协议路线但方向相反",
-      "support": "无依据"
-    },
-    {
-      "source": "ag-ui-protocol",
-      "target": "voice-live-agent",
-      "relation_type": "extends",
-      "description": "Voice UI 的事件需求（barge-in、partial transcript）可纳入 AG-UI 事件流，为语音层提供协议化出口",
       "support": "无依据"
     },
     {
@@ -55915,11 +55962,18 @@
       "support": "有依据"
     },
     {
+      "source": "ag-ui-protocol",
+      "target": "voice-live-agent",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "agent-fleet-management",
       "target": "agent-platform",
       "relation_type": "extends",
       "description": "把 platform 的治理延伸到跨平台：不论 agent 是谁建的、跑在哪",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-fleet-management",
@@ -55975,7 +56029,8 @@
       "evidence": [
         "agent-framework-c06"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agent-framework",
@@ -56035,13 +56090,6 @@
         "harness-engineering-c19"
       ],
       "support": "依据弱"
-    },
-    {
-      "source": "agent-harness",
-      "target": "claude-code-memory-system",
-      "relation_type": "part-of",
-      "description": "一个具体 harness 的记忆与指令加载机制",
-      "support": "无依据"
     },
     {
       "source": "agent-harness",
@@ -56214,11 +56262,36 @@
       "approved": true
     },
     {
+      "source": "agent-lightning",
+      "target": "method-agnostic",
+      "relation_type": "implements",
+      "description": "控制平面解耦、算法槽位可替换，落实 method-agnostic 设计原则",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "agent-lightning",
+      "target": "reinforcement-learning",
+      "relation_type": "uses",
+      "description": "三级阶梯的最高级：RL（经 VERL），需 SFT warmup",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "agent-lightning",
+      "target": "rejection-sampling-finetuning",
+      "relation_type": "uses",
+      "description": "三级阶梯的第二级：SFT / RAFT 走自定义算法扩展点",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "agent-loop-architecture",
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "Agent Loop 是 Harness 的运行时核心",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-loop-architecture",
@@ -56236,17 +56309,9 @@
     },
     {
       "source": "agent-memory-lifecycle",
-      "target": "agent-runtime",
-      "relation_type": "part-of",
-      "description": "常驻形态的 runtime 里，长期记忆是平台提供的一层（HOME 盘上的私有记忆 skill）",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-memory-lifecycle",
       "target": "recursive-self-improvement",
-      "relation_type": "part-of",
-      "description": "记忆生命周期是 RSI 中\"持久状态改进\"在上下文层的一种实现",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-paradigms",
@@ -56281,13 +56346,6 @@
       "target": "agent-protocol-stack",
       "relation_type": "uses",
       "description": "发现与注册依赖 A2A 卡片",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-platform",
-      "target": "agent-runtime",
-      "relation_type": "part-of",
-      "description": "广义 platform 的核心；与狭义 platform 相比，runtime 在数据路径上逐请求执行，platform 管台账与合规",
       "support": "无依据"
     },
     {
@@ -56336,14 +56394,16 @@
       "evidence": [
         "agent-infra-three-layers-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agent-protocol-stack",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "runtime 对外、对下的协议面",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-protocol-stack",
@@ -56367,7 +56427,8 @@
       "target": "agent-platform",
       "relation_type": "part-of",
       "description": "完整方案七层里的注册与发现",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-registry",
@@ -56426,7 +56487,8 @@
       "target": "agent-infra-three-layers",
       "relation_type": "part-of",
       "description": "三层中的 Runtime 层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-runtime",
@@ -56467,18 +56529,28 @@
       "support": "无依据"
     },
     {
+      "source": "agent-runtime",
+      "target": "reconciliation-loop",
+      "relation_type": "uses",
+      "description": "回收与对账靠调和循环兜底",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "agent-sandbox",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "执行平面：本页是 agent runtime 的隔离原语与沙箱编排两个子层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-sandbox",
       "target": "agent-infra-three-layers",
       "relation_type": "part-of",
       "description": "Runtime 层的隔离原语与沙箱编排子层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-sandbox",
@@ -56512,13 +56584,6 @@
       "support": "依据弱"
     },
     {
-      "source": "agent-search-tools",
-      "target": "context-engineering",
-      "relation_type": "part-of",
-      "description": "搜索工具是 Context Engineering 的信息获取层",
-      "support": "无依据"
-    },
-    {
       "source": "agent-session-control-plane",
       "target": "model-context-protocol",
       "relation_type": "uses",
@@ -56537,7 +56602,8 @@
       "evidence": [
         "agent-runtime-c02"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agent-session-control-plane",
@@ -56554,7 +56620,8 @@
       "target": "agent-infra-three-layers",
       "relation_type": "part-of",
       "description": "Runtime 层持久执行与调度生命周期两个子层的具体形态（会话平面）",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "agent-session-control-plane",
@@ -56651,19 +56718,19 @@
     {
       "source": "agent-zero",
       "target": "skill-hub-ecosystem",
-      "relation_type": "extends",
-      "description": "SKILL.md standard 可能扩展 Skill Hub 生态",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agentic-rag",
       "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
-      "description": "RAG 架构里只改查询环的一支，与 GraphRAG、PIKE-RAG 叠加",
+      "relation_type": "is-a",
+      "description": "一种只改查询环的 RAG，与 GraphRAG、PIKE-RAG 叠加",
       "evidence": [
         "rag-architecture-comparison-c12"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agentic-rag",
@@ -56687,7 +56754,8 @@
       "target": "rag-staged-rollout",
       "relation_type": "part-of",
       "description": "演进路线第 2 步：多知识库路由、子查询并行；多条件问题占比低就不上",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-gateway",
@@ -56717,7 +56785,8 @@
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "模型网关与出站网关在 runtime 的数据路径上",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-gateway",
@@ -56727,14 +56796,8 @@
       "evidence": [
         "agent-platform-c02"
       ],
-      "support": "依据弱"
-    },
-    {
-      "source": "ai-gateway",
-      "target": "credential-out-of-sandbox",
-      "relation_type": "part-of",
-      "description": "出站网关是\"凭据由出口处可信中介注入\"的出口，也是 AI 网关三种角色之一",
-      "support": "无依据"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "ai-gateway",
@@ -56788,17 +56851,11 @@
     },
     {
       "source": "ai-inference-asic",
-      "target": "llm-serving",
-      "relation_type": "part-of",
-      "description": "推理服务的硬件层",
-      "support": "无依据"
-    },
-    {
-      "source": "ai-inference-asic",
       "target": "model-harness-codesign",
       "relation_type": "extends",
-      "description": "co-design 路线从 model+harness 下沉到 model+软件栈+芯片的硬件层",
-      "support": "无依据"
+      "description": "模型厂商自研推理芯片（如 Jalapeño）把第一方绑定从模型加 harness 延伸到芯片；一般的软硬件协同设计不在此列",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-inference-asic",
@@ -56813,14 +56870,6 @@
       "relation_type": "uses",
       "description": "KV Cache 管理、prefill/decode 分离是芯片-软件栈联合优化的软件侧对象",
       "support": "无依据"
-    },
-    {
-      "source": "ai-native-design-tools",
-      "target": "ai-native-five-layer-pipeline",
-      "relation_type": "part-of",
-      "description": "设计工具是 AI-Native Pipeline 的第一层",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "ai-native-design-tools",
@@ -56859,7 +56908,8 @@
       "target": "human-ai-collaboration",
       "relation_type": "part-of",
       "description": "人机协作里人这一侧：协作中人的能力会不会流失、怎么练",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-skill-formation",
@@ -56880,7 +56930,8 @@
       "target": "communication",
       "relation_type": "part-of",
       "description": "沟通与表达里\"写\"的一侧",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-writing-fingerprint",
@@ -56943,7 +56994,8 @@
       "target": "harness-quality-gate",
       "relation_type": "part-of",
       "description": "架构测试是 Harness 质量门禁第 2 维度（架构验证）",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "architecture-testing",
@@ -56969,16 +57021,6 @@
         "agent-lightning-c06"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "automatic-prompt-optimization",
-      "target": "method-agnostic",
-      "relation_type": "part-of",
-      "description": "APO 是 method-agnostic 三级阶梯最低一档（不动权重、`sorted()[:beam_width]` 用 reward 排序选 prompt）",
-      "evidence": [
-        "method-agnostic-c04"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "automatic-prompt-optimization",
@@ -57031,6 +57073,12 @@
       "support": "无依据"
     },
     {
+      "source": "automatic-prompt-optimization",
+      "target": "method-agnostic",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "autoresearch",
       "target": "agent-loop-architecture",
       "relation_type": "uses",
@@ -57066,6 +57114,14 @@
       "support": "无依据"
     },
     {
+      "source": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
+      "relation_type": "part-of",
+      "description": "微软 AI 生态里 Azure 自带的 Copilot 一层：Copilot Agents、Azure Skills、Azure MCP Server",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "bitter-lesson",
       "target": "harness-engineering",
       "relation_type": "contrasts",
@@ -57096,9 +57152,8 @@
     {
       "source": "brevity-constraints",
       "target": "context-engineering",
-      "relation_type": "extends",
-      "description": "Scale-Aware Prompt Engineering 是 Context Engineering 的进阶形式",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "cascaded-pipeline",
@@ -57113,9 +57168,10 @@
     {
       "source": "cascaded-pipeline",
       "target": "speech-technology-stack",
-      "relation_type": "part-of",
-      "description": "级联流水线是 Speech 三层栈的组织形式",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "把语音三层栈按独立模块流式串联起来的组织方式",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "cascaded-pipeline",
@@ -57175,10 +57231,11 @@
     },
     {
       "source": "caveman-token-compression",
-      "target": "harness-engineering",
+      "target": "three-layer-token-optimization",
       "relation_type": "part-of",
-      "description": "Token 压缩是 Harness 工程的优化环节",
-      "support": "无依据"
+      "description": "三层压缩（compact / RTK / Caveman）里压缩模型输出的一层",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "caveman-token-compression",
@@ -57195,11 +57252,18 @@
       "support": "无依据"
     },
     {
+      "source": "caveman-token-compression",
+      "target": "harness-engineering",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "claim-based-schema",
       "target": "personal-knowledge-compiler",
       "relation_type": "part-of",
       "description": "Claim-Based Schema 是 PKC 的核心数据模型",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "claim-based-schema",
@@ -57228,9 +57292,10 @@
     {
       "source": "claude-code-agent-subagent",
       "target": "harness-engineering",
-      "relation_type": "part-of",
-      "description": "Context 隔离是 Harness 设计的重要机制",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "用进程级 Context 隔离、任务委派与结构化通信落实 Harness 设计",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "claude-code-agent-subagent",
@@ -57266,13 +57331,6 @@
       "target": "skill-runtime",
       "relation_type": "uses",
       "description": "Skill 的运行时执行模型",
-      "support": "无依据"
-    },
-    {
-      "source": "claude-code-memory-system",
-      "target": "claude-code-extension-system",
-      "relation_type": "extends",
-      "description": "Memory 系统与 Skills/Agents/Commands 扩展层协同工作",
       "support": "无依据"
     },
     {
@@ -57318,6 +57376,20 @@
       "support": "无依据"
     },
     {
+      "source": "claude-code-memory-system",
+      "target": "agent-harness",
+      "relation_type": "part-of",
+      "description": "一个具体 harness（Claude Code）的记忆与指令加载子系统",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "claude-code-memory-system",
+      "target": "claude-code-extension-system",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "clock-driven-rendering",
       "target": "frame-driven-rendering",
       "relation_type": "contrasts",
@@ -57342,14 +57414,16 @@
       "evidence": [
         "compute-locus-spectrum-c09"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "code-reuse-in-agent-era",
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "CLAUDE.md 架构约束是 Harness Engineering 的一部分",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "code-reuse-in-agent-era",
@@ -57503,16 +57577,14 @@
     {
       "source": "confidence-calibration",
       "target": "generation-evaluation-separation",
-      "relation_type": "extends",
-      "description": "校准把\"评估\"从判对错细化到\"判断自己判对的概率\"；结果标签回流是评估侧独立于生成侧的数据前提",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "confidence-calibration",
       "target": "reinforcement-learning",
-      "relation_type": "extends",
-      "description": "RLCD 是 RLHF / RLVR 之外的第三条训练目标：优化对象从人类偏好 / 可验证正确性换成校准过的概率分布",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "conjugate-transformation",
@@ -57522,7 +57594,8 @@
       "evidence": [
         "conjugate-transformation-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "conjugate-transformation",
@@ -57580,7 +57653,8 @@
       "evidence": [
         "harness-engineering-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "context-engineering",
@@ -57604,6 +57678,14 @@
       "support": "无依据"
     },
     {
+      "source": "context-engineering",
+      "target": "agent-search-tools",
+      "relation_type": "uses",
+      "description": "信息获取靠 Agent 搜索工具；工具本身属于工具交互层",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "context-explosion",
       "target": "context-engineering",
       "relation_type": "constrains",
@@ -57615,7 +57697,8 @@
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "Context 管理是 Harness 的关键能力",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "context-explosion",
@@ -57651,9 +57734,10 @@
     {
       "source": "context-projection",
       "target": "context-engineering",
-      "relation_type": "extends",
-      "description": "投影是 Context Engineering 的高级策略",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "Context Engineering 的一种高级做法：状态持久化在外、按需投影成模型上下文",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "context-projection",
@@ -57665,16 +57749,10 @@
     {
       "source": "context7",
       "target": "agent-search-tools",
-      "relation_type": "part-of",
-      "description": "Context7 是 Agent 搜索三剑客之一",
-      "support": "无依据"
-    },
-    {
-      "source": "continual-self-improving-ai",
-      "target": "bitter-lesson",
-      "relation_type": "extends",
-      "description": "持续自我改进是 Bitter Lesson（计算胜过人工知识）向部署期学习信号的延伸",
-      "support": "无依据"
+      "relation_type": "is-a",
+      "description": "一种专查版本对应技术文档的 Agent 搜索工具（三剑客之一）",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "continual-self-improving-ai",
@@ -57685,17 +57763,22 @@
     },
     {
       "source": "continual-self-improving-ai",
-      "target": "online-learning",
-      "relation_type": "extends",
-      "description": "CL-RL 四篇在\"存储位面/适应延迟\"轴上的分工，是在线学习硬标准的前沿实例",
-      "support": "无依据"
-    },
-    {
-      "source": "continual-self-improving-ai",
       "target": "advantage-function",
       "relation_type": "uses",
       "description": "JitRL 用非参数 kNN 估 advantage 做 test-time 策略改进",
       "support": "无依据"
+    },
+    {
+      "source": "continual-self-improving-ai",
+      "target": "bitter-lesson",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "continual-self-improving-ai",
+      "target": "online-learning",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "contract-testing",
@@ -57709,7 +57792,8 @@
       "target": "harness-quality-gate",
       "relation_type": "part-of",
       "description": "契约测试是质量门禁测试层的一部分",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "copilot-managed-runtime",
@@ -57730,13 +57814,14 @@
     },
     {
       "source": "copilot-managed-runtime",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
-      "description": "Managed Runtime 是微软 Copilot 生态里\"应用托管\"这一层",
+      "description": "微软 AI 生态里 Microsoft 365 侧的应用托管这一层",
       "evidence": [
         "azure-copilot-ecosystem-c10"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "copilot-managed-runtime",
@@ -57767,6 +57852,12 @@
       "support": "无依据"
     },
     {
+      "source": "copilot-managed-runtime",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "copilot-studio",
       "target": "agent-platform",
       "relation_type": "implements",
@@ -57788,14 +57879,15 @@
     },
     {
       "source": "copilot-studio",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
-      "description": "Copilot Studio 是微软 Copilot 生态里面向低代码构建的那一块",
+      "description": "微软 AI 生态里面向低代码构建的那一支（Power Platform 上的 SaaS）",
       "evidence": [
         "azure-copilot-ecosystem-c10",
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "copilot-studio",
@@ -57868,22 +57960,18 @@
       "support": "有依据"
     },
     {
+      "source": "copilot-studio",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "cost-per-task",
       "target": "llm-serving",
       "relation_type": "uses",
       "description": "推理成本归因最终落到每成功任务成本",
       "evidence": [
         "llm-serving-c04"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "cost-per-task",
-      "target": "generation-evaluation-separation",
-      "relation_type": "extends",
-      "description": "\"成功判定归接收方、验收口径与优化口径分开\"是分离原则在 FinOps 度量上的延伸——判分的一方不能是写答案的一方",
-      "evidence": [
-        "cost-per-task-c03"
       ],
       "support": "依据弱"
     },
@@ -57923,13 +58011,6 @@
     },
     {
       "source": "cost-per-task",
-      "target": "bitter-lesson",
-      "relation_type": "extends",
-      "description": "金字塔 algorithms < compute < data < doing the right task 把 Bitter Lesson 再推一层：连方法都不是关键，关键是选对任务",
-      "support": "无依据"
-    },
-    {
-      "source": "cost-per-task",
       "target": "reward-design-three-inputs",
       "relation_type": "uses",
       "description": "两本账分家（验收分不动、优化 reward 单设）是防 cost per task 被 Goodhart 的手段",
@@ -57937,6 +58018,12 @@
         "reward-design-three-inputs-c07"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "cost-per-task",
+      "target": "bitter-lesson",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "credential-out-of-sandbox",
@@ -57950,7 +58037,8 @@
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "agent runtime 治理平面的凭据注入",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "credential-out-of-sandbox",
@@ -57960,7 +58048,8 @@
       "evidence": [
         "agent-sandbox-c05"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "credential-out-of-sandbox",
@@ -57988,6 +58077,14 @@
       "target": "resident-vs-session-agent-runtime",
       "relation_type": "constrains",
       "description": "令牌不进沙箱是两种运行形态共同的底线",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "credential-out-of-sandbox",
+      "target": "ai-gateway",
+      "relation_type": "uses",
+      "description": "凭据由出口处的可信中介注入，AI 网关的出站网关角色是一种实现",
       "support": "无依据",
       "approved": true
     },
@@ -58061,16 +58158,6 @@
     },
     {
       "source": "data-flywheel",
-      "target": "bitter-lesson",
-      "relation_type": "extends",
-      "description": "金字塔 doing the right task 把 Bitter Lesson 再推一层：飞轮与 RSI 都不能纠正任务选错",
-      "evidence": [
-        "data-flywheel-c05"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "data-flywheel",
       "target": "skillopt",
       "relation_type": "uses",
       "description": "`best_skill.md` 是 RSI 积累\"能力本身\"这类资产的具体形态；bad-case mining 是中圈到内圈的同一循环",
@@ -58099,6 +58186,12 @@
       "relation_type": "uses",
       "description": "两本账分家与\"确定性规则分白送零噪声信号\"是内圈安全阀的具体做法",
       "support": "无依据"
+    },
+    {
+      "source": "data-flywheel",
+      "target": "bitter-lesson",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "diffusion-model",
@@ -58161,7 +58254,8 @@
       "evidence": [
         "agent-runtime-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "durable-execution",
@@ -58178,7 +58272,8 @@
       "evidence": [
         "durable-execution-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "durable-execution",
@@ -58192,7 +58287,8 @@
       "target": "agent-loop-architecture",
       "relation_type": "extends",
       "description": "软件 Agent loop 在具身系统里扩展为分层多频率控制回路（任务层 0.1–1Hz / 策略层 10–50Hz / 控制层 100–1000Hz + 独立安全监视器），五个本质分野：结束信号来源/时间角色/工具性质/观测性质/安全边界位置",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "embodied-ai",
@@ -58216,14 +58312,16 @@
       "evidence": [
         "end-of-turn-detection-c02"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "end-of-turn-detection",
       "target": "turn-taking",
       "relation_type": "part-of",
       "description": "轮次协调的判停环节：EOU 洗干净判停信号，开轮/生成是另外两个独立决策点",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "end-of-turn-detection",
@@ -58279,11 +58377,23 @@
       "support": "依据弱"
     },
     {
+      "source": "enterprise-ontology",
+      "target": "owl",
+      "relation_type": "uses",
+      "description": "计算机本体的标准表示语言；落到执行层的五条路线见本页",
+      "evidence": [
+        "enterprise-ontology-c26"
+      ],
+      "support": "依据弱",
+      "approved": true
+    },
+    {
       "source": "entra-agent-id",
       "target": "agent-platform",
       "relation_type": "part-of",
       "description": "agent platform 的身份一环",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "entra-agent-id",
@@ -58294,10 +58404,11 @@
     },
     {
       "source": "entra-agent-id",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
-      "description": "Entra Agent ID 是 Azure Agent 生态的身份治理底座",
-      "support": "无依据"
+      "description": "微软 AI 生态的 agent 身份治理底座",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "entra-agent-id",
@@ -58306,6 +58417,12 @@
       "description": "治理面在 Entra Agent ID 与 Agent 365 汇合，三支柱组合方案的身份要按它设计",
       "support": "无依据",
       "approved": true
+    },
+    {
+      "source": "entra-agent-id",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "environment-agnostic",
@@ -58327,9 +58444,10 @@
     {
       "source": "ephemeral-environment",
       "target": "harness-quality-gate",
-      "relation_type": "extends",
-      "description": "作为质量门禁的环境基础设施层",
-      "support": "无依据"
+      "relation_type": "part-of",
+      "description": "质量门禁的环境基础设施层：给 CI 集成测试提供 PR 级隔离环境",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ephemeral-environment",
@@ -58446,13 +58564,6 @@
       "support": "依据弱"
     },
     {
-      "source": "fitness-functions",
-      "target": "harness-quality-gate",
-      "relation_type": "extends",
-      "description": "适应度函数将质量门禁从固定检查扩展为可演化的架构评估",
-      "support": "无依据"
-    },
-    {
       "source": "forward-deployed-engineer",
       "target": "harness-engineering",
       "relation_type": "uses",
@@ -58472,6 +58583,14 @@
       "relation_type": "uses",
       "description": "\"复杂决策场景 AI 是放大器而非替代器\"支撑信任资本的基础能力前提",
       "support": "无依据"
+    },
+    {
+      "source": "forward-deployed-engineer",
+      "target": "one-person-team",
+      "relation_type": "extends",
+      "description": "FDE 的 2-3 人精英组把一人团队模式延伸到交付组织层",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "forward-deployed-engineer",
@@ -58502,13 +58621,14 @@
     },
     {
       "source": "foundry-agent-service",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
-      "description": "Foundry Agent Service 是微软 Copilot / AI 生态里的 PaaS agent 运行时这一支",
+      "description": "微软 AI 生态里的 PaaS agent 运行时这一支",
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "foundry-agent-service",
@@ -58572,6 +58692,12 @@
       "support": "有依据"
     },
     {
+      "source": "foundry-agent-service",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "frame-driven-rendering",
       "target": "clock-driven-rendering",
       "relation_type": "contrasts",
@@ -58589,7 +58715,8 @@
       "evidence": [
         "compute-locus-spectrum-c09"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "framework-selection",
@@ -58639,13 +58766,14 @@
     },
     {
       "source": "github-copilot",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
-      "description": "GitHub Copilot 是微软 Copilot 生态里面向开发者与代码平台的那一支",
+      "description": "微软 AI 生态里面向开发者与代码平台的那一支",
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "github-copilot",
@@ -58692,6 +58820,12 @@
         "github-copilot-c03"
       ],
       "support": "有依据"
+    },
+    {
+      "source": "github-copilot",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "global-secure-access",
@@ -58750,7 +58884,8 @@
       "target": "loop-engineering",
       "relation_type": "extends",
       "description": "含义②（循环之图）是 loop engineering 的自然延伸：设计单位从单循环升级为带锚点的循环网络（Perez 文标题即 \"From Loop Engineering to Graph Engineering\"）",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "graph-engineering",
@@ -58781,7 +58916,8 @@
       "evidence": [
         "speech-technology-stack-c04"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "grapheme-to-phoneme",
@@ -58802,18 +58938,20 @@
       "target": "cascaded-pipeline",
       "relation_type": "part-of",
       "description": "G2P 是级联 TTS 管线的内部组件",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "graphrag",
       "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
-      "description": "RAG 架构里\"在图上检索\"的那一支，与向量 RAG、AgenticRAG 并列",
+      "relation_type": "is-a",
+      "description": "一种在图上检索的 RAG，与向量 RAG、AgenticRAG 并列",
       "evidence": [
         "rag-architecture-comparison-c10",
         "rag-architecture-comparison-c12"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "graphrag",
@@ -58971,7 +59109,8 @@
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "可移植性分层是 harness 资产投资决策的一个判据维度，原始 Claim 归口该页",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "harness-portability-spectrum",
@@ -59004,23 +59143,16 @@
     {
       "source": "harness-quality-gate",
       "target": "generation-evaluation-separation",
-      "relation_type": "extends",
-      "description": "门禁是分离原则在\"放行与否\"这一步的工程化：开发期由 Lint/架构测试/AI Review 判，运行时由带 confidence 阈值的决策层判",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "分离原则在\"放行与否\"这一步的工程化：开发期由 Lint / 架构测试 / AI Review 判，运行时由带 confidence 阈值的决策层判",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "harness-quality-gate",
       "target": "testcontainers",
       "relation_type": "uses",
       "description": "Step 4 集成测试的核心工具",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "harness-quality-gate",
-      "target": "ai-native-five-layer-pipeline",
-      "relation_type": "part-of",
-      "description": "Pipeline Step 4/5 的质量保障",
       "support": "无依据",
       "approved": true
     },
@@ -59033,11 +59165,20 @@
       "approved": true
     },
     {
+      "source": "harness-quality-gate",
+      "target": "fitness-functions",
+      "relation_type": "implements",
+      "description": "架构验证、性能测试等自动检查落实适应度函数的理念",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "harness-terminal-sandbox",
       "target": "agent-harness",
       "relation_type": "part-of",
       "description": "harness 自带的终端沙箱：本机上的策略级执行约束",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "harness-terminal-sandbox",
@@ -59085,20 +59226,6 @@
     },
     {
       "source": "hermes-agent",
-      "target": "skill-hub-ecosystem",
-      "relation_type": "part-of",
-      "description": "Hermes 的 agentskills.io 是 Skill Hub 生态的一部分",
-      "support": "无依据"
-    },
-    {
-      "source": "hermes-agent",
-      "target": "ai-skill-formation",
-      "relation_type": "extends",
-      "description": "Skill 自动生成是 AI Skill Formation 的工程化落地",
-      "support": "无依据"
-    },
-    {
-      "source": "hermes-agent",
       "target": "agent-zero",
       "relation_type": "contrasts",
       "description": "三种 Agent 哲学光谱中的极端自主端",
@@ -59122,6 +59249,18 @@
         "hermes-agent-c03"
       ],
       "support": "有依据"
+    },
+    {
+      "source": "hermes-agent",
+      "target": "ai-skill-formation",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "hermes-agent",
+      "target": "skill-hub-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "human-ai-collaboration",
@@ -59166,7 +59305,8 @@
       "target": "llm-serving",
       "relation_type": "part-of",
       "description": "推理服务的模型架构层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "hybrid-linear-attention-architecture",
@@ -59215,14 +59355,16 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "数字人 WebRTC 下行通道的建连层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "inference-routing",
       "target": "llm-serving",
       "relation_type": "part-of",
       "description": "多副本推理服务的流量入口一层：在引擎之前决定请求落到哪个副本",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "inference-routing",
@@ -59263,7 +59405,8 @@
       "target": "critical-thinking",
       "relation_type": "part-of",
       "description": "思考与认知领域里，从事实走到\"应该\"时要补出的那一步",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "is-ought-problem",
@@ -59290,7 +59433,8 @@
       "evidence": [
         "agent-sandbox-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "kata-containers",
@@ -59396,6 +59540,14 @@
       "support": "无依据"
     },
     {
+      "source": "llm-serving",
+      "target": "ai-inference-asic",
+      "relation_type": "uses",
+      "description": "推理服务的硬件层可以用推理 ASIC，也可以换成 GPU",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "llm-wiki",
       "target": "azure-copilot-ecosystem",
       "relation_type": "uses",
@@ -59437,7 +59589,8 @@
       "target": "harness-engineering",
       "relation_type": "extends",
       "description": "Loop Engineering 是 Harness Engineering 的时间维度切片：内循环 ⊂ Harness 的 L6 Eval 层，外循环 ⊃ Harness（补上人退出后系统怎么自转）",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "loop-engineering",
@@ -59489,27 +59642,22 @@
       "evidence": [
         "loop-engineering-c04"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "mcp-vs-cli",
       "target": "model-context-protocol",
-      "relation_type": "extends",
-      "description": "MCP 本身的定义与 runtime 落点",
+      "relation_type": "part-of",
+      "description": "MCP 的子话题：与 CLI 怎么取舍、context 膨胀与 tool search",
       "evidence": [
         "mcp-vs-cli-c04",
         "mcp-vs-cli-c05",
         "mcp-vs-cli-c06",
         "mcp-vs-cli-c08"
       ],
-      "support": "有依据"
-    },
-    {
-      "source": "mcp-vs-cli",
-      "target": "context-engineering",
-      "relation_type": "part-of",
-      "description": "MCP 是 Context Engineering 的工具接入层",
-      "support": "无依据"
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "mcp-vs-cli",
@@ -59547,6 +59695,12 @@
       "support": "无依据"
     },
     {
+      "source": "mcp-vs-cli",
+      "target": "context-engineering",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "meta-harness",
       "target": "harness-engineering",
       "relation_type": "extends",
@@ -59566,9 +59720,10 @@
     {
       "source": "meta-harness",
       "target": "context-engineering",
-      "relation_type": "extends",
-      "description": "Meta-Harness 优化的核心正是\"给模型看什么、怎么组织上下文\"",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "自动搜索\"给模型看什么、怎么组织上下文\"的存储、检索与呈现策略",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "meta-harness",
@@ -59641,13 +59796,6 @@
     },
     {
       "source": "method-agnostic",
-      "target": "agent-lightning",
-      "relation_type": "part-of",
-      "description": "method-agnostic 是 agent-lightning 的核心设计原则，本页是该原则的归口",
-      "support": "无依据"
-    },
-    {
-      "source": "method-agnostic",
       "target": "verl",
       "relation_type": "contrasts",
       "description": "VERL 在 RL 引擎内部实现\"算法可插拔\"，是同一原则在更低一层的表达",
@@ -59678,7 +59826,8 @@
       "evidence": [
         "agent-protocol-stack-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "model-context-protocol",
@@ -59708,16 +59857,6 @@
       "description": "harness 是 MCP 客户端",
       "evidence": [
         "model-context-protocol-c03"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "model-context-protocol",
-      "target": "model-harness-codesign",
-      "relation_type": "extends",
-      "description": "MCP 把接入成本转成治理成本",
-      "evidence": [
-        "model-harness-codesign-c05"
       ],
       "support": "依据弱"
     },
@@ -59753,7 +59892,8 @@
       "target": "harness-engineering",
       "relation_type": "extends",
       "description": "把 harness 从工程实践议题延伸到产品战略层：引擎和车要不要同厂造",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "model-harness-codesign",
@@ -59802,7 +59942,8 @@
       "target": "three-layer-token-optimization",
       "relation_type": "extends",
       "description": "三层压缩（compact/RTK/Caveman）之外的第四正交轴；叠加路由后成本可从 ~78% 压缩进一步降到约 12%",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "model-routing",
@@ -59833,7 +59974,8 @@
       "target": "cybernetics-agent-design",
       "relation_type": "part-of",
       "description": "负反馈是控制论三大机制之一",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "negative-feedback",
@@ -59845,9 +59987,10 @@
     {
       "source": "negative-feedback",
       "target": "feedback-loop",
-      "relation_type": "part-of",
-      "description": "负反馈是反馈闭环的核心驱动机制",
-      "support": "无依据"
+      "relation_type": "is-a",
+      "description": "一种以缩小偏差为目标的反馈闭环，是闭环稳定的核心驱动",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "negative-feedback",
@@ -59873,9 +60016,10 @@
     {
       "source": "oa-rag",
       "target": "agentic-rag",
-      "relation_type": "extends",
-      "description": "Agentic RAG 的变种：查询对象换成本体服务，能形式推理的交给推理机",
-      "support": "无依据"
+      "relation_type": "is-a",
+      "description": "一种 Agentic RAG：查询对象换成本体服务，能形式推理的交给推理机",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "oa-rag",
@@ -59914,12 +60058,13 @@
     {
       "source": "og-rag",
       "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
-      "description": "RAG 架构里重做知识加工、由本体事先定结构的一支",
+      "relation_type": "is-a",
+      "description": "一种重做知识加工、由本体事先定结构的 RAG",
       "evidence": [
         "rag-architecture-comparison-c13"
       ],
-      "support": "有依据"
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "og-rag",
@@ -59992,13 +60137,6 @@
       "support": "无依据"
     },
     {
-      "source": "one-person-team",
-      "target": "forward-deployed-engineer",
-      "relation_type": "extends",
-      "description": "FDE 的 2-3 人精英组是一人团队模式在交付组织层的扩展形态",
-      "support": "无依据"
-    },
-    {
       "source": "online-learning",
       "target": "reinforcement-learning",
       "relation_type": "contrasts",
@@ -60017,7 +60155,8 @@
       "evidence": [
         "cybernetics-agent-design-c10"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "online-learning",
@@ -60058,7 +60197,8 @@
       "target": "enterprise-ontology",
       "relation_type": "part-of",
       "description": "企业本体的构建环节：本体从哪来、LLM 能做到哪一步",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ontology-learning",
@@ -60106,13 +60246,6 @@
     },
     {
       "source": "openclaw-agent-gateway",
-      "target": "skill-hub-ecosystem",
-      "relation_type": "part-of",
-      "description": "OpenClaw 也是 Skill Hub 生态的一部分",
-      "support": "无依据"
-    },
-    {
-      "source": "openclaw-agent-gateway",
       "target": "hermes-agent",
       "relation_type": "contrasts",
       "description": "单体自主进程 vs Gateway+Node 分布式架构",
@@ -60136,11 +60269,10 @@
       "support": "无依据"
     },
     {
-      "source": "opencli",
-      "target": "openclaw-agent-gateway",
-      "relation_type": "part-of",
-      "description": "Agent 网关的工具调用层",
-      "support": "无依据"
+      "source": "openclaw-agent-gateway",
+      "target": "skill-hub-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "opencli",
@@ -60150,14 +60282,10 @@
       "support": "无依据"
     },
     {
-      "source": "owl",
-      "target": "enterprise-ontology",
-      "relation_type": "part-of",
-      "description": "计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页",
-      "evidence": [
-        "enterprise-ontology-c26"
-      ],
-      "support": "依据弱"
+      "source": "opencli",
+      "target": "openclaw-agent-gateway",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "owl",
@@ -60216,12 +60344,13 @@
     {
       "source": "pike-rag",
       "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
-      "description": "RAG 架构里重做知识加工、为多跳精确答案设计的一支",
+      "relation_type": "is-a",
+      "description": "一种重做知识加工、为多跳精确答案设计的 RAG",
       "evidence": [
         "rag-architecture-comparison-c12"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "pike-rag",
@@ -60269,14 +60398,16 @@
       "target": "rag-staged-rollout",
       "relation_type": "part-of",
       "description": "演进路线第 3 步（知识侧）：切分、标签、原子问题作为字段写进现有索引，黄金集 A/B 不达门槛就停",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "prefix-caching",
       "target": "llm-serving",
       "relation_type": "part-of",
       "description": "贯穿推理服务各层的缓存主线",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "prefix-caching",
@@ -60301,7 +60432,8 @@
       "target": "communication",
       "relation_type": "part-of",
       "description": "沟通与表达里\"说\"的一侧",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "presentation",
@@ -60329,7 +60461,8 @@
       "target": "reinforcement-learning",
       "relation_type": "part-of",
       "description": "PRM/ORM 是 RL reward 信号设计的基础分类",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "process-reward-model",
@@ -60355,9 +60488,8 @@
     {
       "source": "process-reward-model",
       "target": "reward-design-three-inputs",
-      "relation_type": "part-of",
-      "description": "ORM/PRM 选择是 reward 设计的输入之一（信噪比与标注预算的权衡）",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "rag-architecture-comparison",
@@ -60382,14 +60514,16 @@
       "target": "context-engineering",
       "relation_type": "part-of",
       "description": "RAG 是上下文供应链里\"即时检索\"那一段；agentic 检索里的 Summarize 就是上下文压缩",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "react-paradigm",
       "target": "agent-paradigms",
-      "relation_type": "part-of",
-      "description": "ReAct 是三种经典范式之一",
-      "support": "无依据"
+      "relation_type": "is-a",
+      "description": "一种 Agent 范式（三种经典范式之一）：思考、行动、观察循环",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "react-paradigm",
@@ -60420,14 +60554,8 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "协议选型是 Voice Live Agent 架构的基础设施层决策",
-      "support": "无依据"
-    },
-    {
-      "source": "reconciliation-loop",
-      "target": "agent-runtime",
-      "relation_type": "part-of",
-      "description": "agent runtime 的回收与对账靠调和循环兜底",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "reconciliation-loop",
@@ -60449,12 +60577,13 @@
     {
       "source": "reconciliation-loop",
       "target": "feedback-loop",
-      "relation_type": "part-of",
-      "description": "反馈闭环在运维与平台工程中的具体形态",
+      "relation_type": "is-a",
+      "description": "反馈闭环在运维与平台工程中的具体形态：持续对比期望状态并消除偏差",
       "evidence": [
         "reconciliation-loop-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "reconciliation-loop",
@@ -60468,7 +60597,8 @@
       "target": "continual-self-improving-ai",
       "relation_type": "extends",
       "description": "RSI 在持续学习之上再加一层：被持续改进的不只是模型或 skill，还有改进机制本身",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "recursive-self-improvement",
@@ -60516,22 +60646,14 @@
     {
       "source": "recursive-self-improvement",
       "target": "harness-engineering",
-      "relation_type": "extends",
-      "description": "把 harness（prompt、skill、工具、流程、记忆）作为可被自动改进的对象 $H$",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "reinforcement-learning",
       "target": "bitter-lesson",
       "relation_type": "grounds",
       "description": "RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）",
-      "support": "无依据"
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "continual-self-improving-ai",
-      "relation_type": "extends",
-      "description": "自我改进方法试图赋予 LLM Agent 类 RL 的学习能力",
       "support": "无依据"
     },
     {
@@ -60560,13 +60682,6 @@
       "target": "automatic-prompt-optimization",
       "relation_type": "contrasts",
       "description": "APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯",
-      "support": "无依据"
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "agent-lightning",
-      "relation_type": "part-of",
-      "description": "RL（经 VERL）是 agent-lightning 三级阶梯的最高级，需 SFT warmup；\"内置 APO + VERL\"是 0.3.1 口径，v1.0 README 只写 Trainer 跑 verl",
       "support": "无依据"
     },
     {
@@ -60606,18 +60721,10 @@
       "approved": true
     },
     {
-      "source": "rejection-sampling-finetuning",
-      "target": "agent-lightning",
-      "relation_type": "part-of",
-      "description": "SFT/RAFT 走 agent-lightning 自定义算法扩展点，是 APO→SFT→RL 三级阶梯的第二级",
-      "support": "无依据"
-    },
-    {
-      "source": "rejection-sampling-finetuning",
-      "target": "method-agnostic",
-      "relation_type": "part-of",
-      "description": "SFT/RAFT 是 method-agnostic 三级阶梯中档（用 reward 筛轨迹做微调、改权重），与 APO 共享同一 reward",
-      "support": "无依据"
+      "source": "reinforcement-learning",
+      "target": "continual-self-improving-ai",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "rejection-sampling-finetuning",
@@ -60696,11 +60803,18 @@
       "support": "无依据"
     },
     {
+      "source": "rejection-sampling-finetuning",
+      "target": "method-agnostic",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "relationship-based-access-control",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "agent runtime 治理平面的逐请求授权",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "relationship-based-access-control",
@@ -60753,24 +60867,24 @@
     },
     {
       "source": "requisite-variety",
-      "target": "negative-feedback",
-      "relation_type": "part-of",
-      "description": "同属 Ashby 控制论体系：负反馈是调节的机制，必要多样性是调节的容量条件",
-      "support": "无依据"
-    },
-    {
-      "source": "requisite-variety",
       "target": "harness-engineering",
       "relation_type": "constrains",
       "description": "Harness 的约束丰富度下限由任务扰动多样性决定",
       "support": "无依据"
     },
     {
+      "source": "requisite-variety",
+      "target": "negative-feedback",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "retained-vs-immediate-mode",
       "target": "compute-locus-spectrum",
       "relation_type": "extends",
       "description": "计算光谱讲画面在哪里算，本页补\"算完是图形对象还是像素\"这一维",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "retained-vs-immediate-mode",
@@ -60789,13 +60903,14 @@
     {
       "source": "rlvr",
       "target": "reinforcement-learning",
-      "relation_type": "part-of",
-      "description": "LLM RL 按 reward 来源分出的一支（另两支是 RLHF 与 RLCD）",
+      "relation_type": "is-a",
+      "description": "一种按 reward 来源划分的 LLM 强化学习（另两支是 RLHF 与 RLCD）",
       "evidence": [
         "reinforcement-learning-c04",
         "reinforcement-learning-c12"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "rlvr",
@@ -60857,10 +60972,11 @@
     },
     {
       "source": "rtk-token-compression",
-      "target": "context-engineering",
-      "relation_type": "extends",
-      "description": "RTK 是 Context Engineering 在工具链层面的实践——通过压缩工具输出来优化 LLM 可用上下文",
-      "support": "无依据"
+      "target": "three-layer-token-optimization",
+      "relation_type": "part-of",
+      "description": "三层压缩（compact / RTK / Caveman）里压缩工具输出的一层",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "rtk-token-compression",
@@ -60882,6 +60998,12 @@
       "relation_type": "contrasts",
       "description": "RTK 压缩工具输出是手工 Harness 优化，Meta-Harness 将此过程自动化",
       "support": "无依据"
+    },
+    {
+      "source": "rtk-token-compression",
+      "target": "context-engineering",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "rubric",
@@ -60964,16 +61086,10 @@
     {
       "source": "skill-creator-orchestration",
       "target": "skill-runtime",
-      "relation_type": "extends",
-      "description": "Skill Creator 构建的是 Skill Runtime 的编排层",
-      "support": "无依据"
-    },
-    {
-      "source": "skill-creator-orchestration",
-      "target": "claude-code-extension-system",
       "relation_type": "part-of",
-      "description": "Skill 是 Claude Code 扩展体系的核心组件",
-      "support": "无依据"
+      "description": "Skill Runtime 的编排层：多 Skill 的决策与路由",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "skill-creator-orchestration",
@@ -60981,6 +61097,12 @@
       "relation_type": "contrasts",
       "description": "上游讨论内容与结构，本页的 skill 是下游生成幻灯片",
       "support": "无依据"
+    },
+    {
+      "source": "skill-creator-orchestration",
+      "target": "claude-code-extension-system",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "skill-hub-ecosystem",
@@ -60992,9 +61114,8 @@
     {
       "source": "skill-hub-ecosystem",
       "target": "claude-code-extension-system",
-      "relation_type": "part-of",
-      "description": "Skill Hub 是 Claude Code 扩展体系的社区生态",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "skill-pattern",
@@ -61173,7 +61294,8 @@
       "evidence": [
         "embodied-ai-c02"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "spatial-intelligence",
@@ -61238,7 +61360,8 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "语音技术栈服务于 Voice Live Agent",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "speech-technology-stack",
@@ -61266,13 +61389,6 @@
         "confidence-calibration-c02"
       ],
       "support": "依据弱"
-    },
-    {
-      "source": "system-one-model",
-      "target": "generation-evaluation-separation",
-      "relation_type": "extends",
-      "description": "\"生成归 LLM、判断该不该执行归专门决策层\"是分离原则从流程/角色层下沉到模型层：判断用不生成文本的模型来做",
-      "support": "无依据"
     },
     {
       "source": "system-one-model",
@@ -61306,11 +61422,18 @@
       "support": "无依据"
     },
     {
+      "source": "system-one-model",
+      "target": "generation-evaluation-separation",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "testcontainers",
       "target": "harness-quality-gate",
       "relation_type": "part-of",
       "description": "Testcontainers 是 Harness 质量门禁第 4 层（CI 编译与集成测试）的核心工具",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "testcontainers",
@@ -61332,9 +61455,10 @@
     {
       "source": "three-layer-plugin-architecture",
       "target": "harness-engineering",
-      "relation_type": "part-of",
-      "description": "CLAUDE.md 路由是 Harness 的一部分",
-      "support": "无依据"
+      "relation_type": "implements",
+      "description": "用插件职责划分、交接协议和 CLAUDE.md 声明式路由落实 Harness 设计",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "three-layer-plugin-architecture",
@@ -61355,7 +61479,8 @@
       "target": "speech-technology-stack",
       "relation_type": "part-of",
       "description": "Turn-Taking 是 Core Processing 层的关键组件",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "turn-taking",
@@ -61420,9 +61545,10 @@
     {
       "source": "video-generation-model",
       "target": "diffusion-model",
-      "relation_type": "extends",
-      "description": "主流视频模型是扩散模型在时间维上的延伸",
-      "support": "无依据"
+      "relation_type": "uses",
+      "description": "主流视频模型用扩散方法在时间维上生成；也有自回归等其他路线",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "video-generation-model",
@@ -61454,14 +61580,8 @@
       "target": "speech-technology-stack",
       "relation_type": "part-of",
       "description": "TTS/Speech Out 环节的口型输出单位",
-      "support": "无依据"
-    },
-    {
-      "source": "viseme",
-      "target": "grapheme-to-phoneme",
-      "relation_type": "extends",
-      "description": "G2P 之后的下一段映射：phoneme → viseme 多对一收敛",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "viseme",
@@ -61471,11 +61591,18 @@
       "support": "无依据"
     },
     {
+      "source": "viseme",
+      "target": "grapheme-to-phoneme",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "vision-language-action-model",
       "target": "embodied-ai",
       "relation_type": "part-of",
       "description": "具身智能五条主线的行动层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "vision-language-action-model",
@@ -61518,14 +61645,16 @@
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "Voice Live Agent 依赖 VAD 实现语音交互",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "voice-activity-detection",
       "target": "speech-technology-stack",
       "relation_type": "part-of",
       "description": "VAD 是 Speech 技术栈的基础组件",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "voice-activity-detection",
@@ -61542,7 +61671,8 @@
       "target": "cascaded-pipeline",
       "relation_type": "part-of",
       "description": "VAD 是级联流水线的第一个模块（KWS → VAD → ASR → LLM → TTS）",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "voice-live-agent",
@@ -61556,13 +61686,6 @@
       "target": "end-of-turn-detection",
       "relation_type": "uses",
       "description": "turn_detection 内可选的 EOU 子对象，判停精度的第二代/三代方法",
-      "support": "无依据"
-    },
-    {
-      "source": "voice-live-agent",
-      "target": "intelligent-dictation",
-      "relation_type": "extends",
-      "description": "Voice Agent 输出可从\"记录说了什么\"升级为\"写出想表达什么\"",
       "support": "无依据"
     },
     {
@@ -61581,11 +61704,18 @@
       "approved": true
     },
     {
+      "source": "voice-live-agent",
+      "target": "intelligent-dictation",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "workload-identity",
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "治理平面里认工作负载的那一层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "workload-identity",
@@ -61606,7 +61736,8 @@
       "evidence": [
         "world-model-c07"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "world-model",
@@ -61634,6 +61765,12 @@
         "spatial-intelligence-c01"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "world-model",
+      "target": "video-production-route-selection",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-in-sandbox-remote-control",
@@ -61682,18 +61819,16 @@
     },
     {
       "source": "ai-adoption-six-step-evolution",
-      "target": "ai-native-five-layer-pipeline",
-      "relation_type": "extends",
-      "description": "扩展了 AI-Native 开发流水线的采纳视角",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "ai-adoption-six-step-evolution",
       "target": "gsd-five-step-workflow",
       "relation_type": "contrasts",
       "description": "GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变",
       "support": "无依据"
+    },
+    {
+      "source": "ai-adoption-six-step-evolution",
+      "target": "ai-native-five-layer-pipeline",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "ai-native-five-layer-pipeline",
@@ -61708,6 +61843,22 @@
       "relation_type": "uses",
       "description": "Pipeline 各阶段对应不同框架选型",
       "support": "无依据"
+    },
+    {
+      "source": "ai-native-five-layer-pipeline",
+      "target": "ai-native-design-tools",
+      "relation_type": "uses",
+      "description": "第一层（设计）用 AI-Native 设计工具产出视觉信息",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "ai-native-five-layer-pipeline",
+      "target": "harness-quality-gate",
+      "relation_type": "uses",
+      "description": "Step 4 / 5 的质量保障用 Harness 质量门禁",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ai-native-five-layer-pipeline",
@@ -61793,12 +61944,13 @@
     {
       "source": "decision-policy-executor-split",
       "target": "model-routing",
-      "relation_type": "extends",
-      "description": "在\"昂贵模型判断、廉价模型执行\"之上加了第三个角色：判断本身也可以交给不生成文本的决策模型，并把粒度从每请求提到每任务",
+      "relation_type": "implements",
+      "description": "在\"昂贵模型判断、廉价模型执行\"之上加第三个角色：判断交给不生成文本的决策模型，粒度从每请求提到每任务",
       "evidence": [
         "model-routing-c05"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "decision-policy-executor-split",
@@ -61817,10 +61969,8 @@
     {
       "source": "decision-policy-executor-split",
       "target": "harness-quality-gate",
-      "relation_type": "extends",
-      "description": "质量门禁从代码/架构维度延伸到运行时决策：门控信号从布尔开关变成带 confidence 的阈值策略",
-      "support": "无依据",
-      "approved": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "four-layer-architecture-quality-gate",
@@ -61841,7 +61991,8 @@
       "target": "harness-quality-gate",
       "relation_type": "extends",
       "description": "将五维线性模型深化为四层递进模型，增加 AI Review 层",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "four-layer-test-environment-strategy",
@@ -61901,7 +62052,8 @@
       "target": "ai-native-five-layer-pipeline",
       "relation_type": "part-of",
       "description": "五层 Pipeline 是更宏观的流程，GSD 五步对应其 Step 3",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "gsd-five-step-workflow",
@@ -62003,7 +62155,8 @@
       "target": "enterprise-ontology",
       "relation_type": "part-of",
       "description": "本体落地时的验证环节：把\"能不能全覆盖\"变成逐项可核对的清单",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "ontology-coverage-testing",
@@ -62077,27 +62230,20 @@
       "target": "agent-loop-architecture",
       "relation_type": "extends",
       "description": "在单 Agent Loop 基础上扩展为多 Agent 协作",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "orchestrator-pattern-multi-agent",
       "target": "openclaw-five-stage-gateway",
-      "relation_type": "extends",
-      "description": "五阶段网关的\"自主层\"为 Orchestrator Pattern 提供基础",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "pre-run-three-number-accounting",
       "target": "skillopt",
       "relation_type": "constrains",
       "description": "判断式是 SkillOpt 门控开跑前的统计学前置检查——δ_remain ≤ δ_min 时 gate 抛硬币，训练不应启动",
-      "support": "无依据"
-    },
-    {
-      "source": "pre-run-three-number-accounting",
-      "target": "automatic-prompt-optimization",
-      "relation_type": "extends",
-      "description": "把 APO 页\"reward+噪声+数据量是真瓶颈\"的事后教训操作化为开跑前的三个数例行判断式",
       "support": "无依据"
     },
     {
@@ -62109,10 +62255,24 @@
     },
     {
       "source": "pre-run-three-number-accounting",
+      "target": "prompt-optimization-maturity-ladder",
+      "relation_type": "extends",
+      "description": "把 L2 的评估信号判断延伸到每一轮开跑前的算账（σ_d / δ_min / δ_remain）",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "pre-run-three-number-accounting",
       "target": "reward-design-three-inputs",
       "relation_type": "produces",
       "description": "判断式给出\"停\"时，矛头指回 reward 结构——两本账分家与 reward v2 是让判断式翻转为\"值得跑\"的对症改造",
       "support": "无依据"
+    },
+    {
+      "source": "pre-run-three-number-accounting",
+      "target": "automatic-prompt-optimization",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "presentation-preparation",
@@ -62122,14 +62282,16 @@
       "evidence": [
         "communication-c02"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "presentation-preparation",
       "target": "presentation",
       "relation_type": "part-of",
       "description": "演讲领域的准备步骤",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "presentation-preparation",
@@ -62146,13 +62308,6 @@
       "target": "skill-creator-orchestration",
       "relation_type": "contrasts",
       "description": "本流程产出简报与逐页大纲，交给 PPT 生成 skill 去做幻灯片",
-      "support": "无依据"
-    },
-    {
-      "source": "programmatic-video",
-      "target": "clock-driven-rendering",
-      "relation_type": "part-of",
-      "description": "时钟驱动渲染是两种驱动方式之一",
       "support": "无依据"
     },
     {
@@ -62215,24 +62370,19 @@
     },
     {
       "source": "prompt-optimization-maturity-ladder",
-      "target": "pre-run-three-number-accounting",
-      "relation_type": "extends",
-      "description": "到达 L2 后开跑前的算账判断式（σ_d / δ_min / δ_remain）",
-      "support": "无依据"
-    },
-    {
-      "source": "prompt-optimization-maturity-ladder",
       "target": "reward-design-three-inputs",
-      "relation_type": "extends",
+      "relation_type": "uses",
       "description": "L2 的 reward 怎么设计：三份输入与两本账分家",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "rag-staged-rollout",
       "target": "rag-architecture-comparison",
-      "relation_type": "part-of",
+      "relation_type": "implements",
       "description": "RAG 选型落地的演进方法：七种架构都是基础 RAG 加一个部件，按失效决定先加哪个",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "rag-staged-rollout",
@@ -62251,9 +62401,10 @@
     {
       "source": "regulation-first-design",
       "target": "cybernetics-agent-design",
-      "relation_type": "part-of",
+      "relation_type": "implements",
       "description": "控制论 agent 设计在项目层面的操作方法",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "regulation-first-design",
@@ -62322,7 +62473,8 @@
       "target": "critical-thinking",
       "relation_type": "part-of",
       "description": "\"思考与认知\"领域里\"怎么想\"的那条路",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "six-layer-thinking-loop",
@@ -62374,14 +62526,16 @@
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "Token 优化是 Harness 工程的效率环节",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "throughput-latency-operating-point",
       "target": "llm-serving",
       "relation_type": "part-of",
       "description": "读推理服务各层性能数字的方法",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "throughput-latency-operating-point",
@@ -62408,7 +62562,8 @@
       "evidence": [
         "video-model-test-plan-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "video-model-test-plan",
@@ -62453,14 +62608,14 @@
       "target": "compute-locus-spectrum",
       "relation_type": "extends",
       "description": "为云端渲染推流层补弱网维度：像素→比特→包数三步换算，层内判据从并发单位成本扩到每帧包数与可解码性",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "weak-network-adaptive-degradation",
       "target": "pre-run-three-number-accounting",
-      "relation_type": "extends",
-      "description": "把\"开跑前先算三个数再决定\"的纪律从训练预算迁到客户网络基线（UDP 门 + RTT / 丢包 / 下行）",
-      "support": "无依据"
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "aks-vs-aca-sandbox",
@@ -62470,7 +62625,8 @@
       "evidence": [
         "aks-vs-aca-sandbox-c01"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "aks-vs-aca-sandbox",
@@ -62524,7 +62680,8 @@
       "target": "speech-technology-stack",
       "relation_type": "part-of",
       "description": "管线各阶段的技术栈选择",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "cascaded-vs-e2e-voice",
@@ -62556,10 +62713,11 @@
     },
     {
       "source": "copilot-studio-harness-selection",
-      "target": "harness-engineering",
-      "relation_type": "extends",
-      "description": "产品内多 harness 并存的实例：定义在同一处、执行在三套服务里、建后不能互转",
-      "support": "无依据"
+      "target": "copilot-studio",
+      "relation_type": "part-of",
+      "description": "Copilot Studio 里建 agent 时的 harness 选型：定义在同一处、执行在三套服务里、建后不能互转",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "copilot-studio-harness-selection",
@@ -62569,11 +62727,18 @@
       "support": "无依据"
     },
     {
+      "source": "copilot-studio-harness-selection",
+      "target": "harness-engineering",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "foundry-agent-type-selection",
       "target": "agent-platform",
       "relation_type": "part-of",
       "description": "在 Foundry 这个托管 agent platform 上的类型选择",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "foundry-agent-type-selection",
@@ -62616,10 +62781,11 @@
     },
     {
       "source": "microsoft-ai-pillars-selection",
-      "target": "azure-copilot-ecosystem",
+      "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
       "description": "三支柱分工的选型落地",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "microsoft-ai-pillars-selection",
@@ -62648,6 +62814,12 @@
         "microsoft-ai-pillars-selection-c06"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "microsoft-ai-pillars-selection",
+      "target": "azure-copilot-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "prompt-optimization-tool-selection",
@@ -62691,7 +62863,8 @@
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "自建 agent runtime 的形态选择",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "resident-vs-session-agent-runtime",
@@ -62740,7 +62913,8 @@
       "target": "foundry-agent-type-selection",
       "relation_type": "extends",
       "description": "先决定托管还是自建，自建之后再在本页选形态",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "rl-infra-framework-selection",
@@ -62777,7 +62951,8 @@
       "target": "spec-driven-development",
       "relation_type": "part-of",
       "description": "规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选",
-      "support": "无依据"
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "spec-driven-vs-methodology-framework",
@@ -62798,13 +62973,6 @@
       "target": "gsd-five-step-workflow",
       "relation_type": "produces",
       "description": "基于此决策的 GSD 执行流程",
-      "support": "无依据"
-    },
-    {
-      "source": "video-production-route-selection",
-      "target": "world-model",
-      "relation_type": "extends",
-      "description": "三种生产方式把场景状态放在代码、3D 场景、模型权重里，是世界模型\"表示放在哪\"这组取舍在内容生产里的延伸",
       "support": "无依据"
     },
     {
@@ -63278,6 +63446,7 @@
       "id": "azure",
       "name": "Azure 与云平台",
       "members": [
+        "microsoft-ai-ecosystem",
         "azure-copilot-ecosystem",
         "rag-architecture-comparison",
         "agentic-rag",

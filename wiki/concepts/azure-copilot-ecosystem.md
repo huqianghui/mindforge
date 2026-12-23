@@ -41,11 +41,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 **说明本页关联的 Claim**
 
 - [[ag-ui-protocol]] `part-of` 本页：[[azure-copilot-ecosystem-c07]]
-- [[copilot-managed-runtime]] `part-of` 本页：[[azure-copilot-ecosystem-c10]]
-- [[copilot-studio]] `part-of` 本页：[[azure-copilot-ecosystem-c10]]、[[azure-copilot-ecosystem-c11]]
 - [[cost-per-task]] `grounds` 本页：[[azure-copilot-ecosystem-c09]]
-- [[foundry-agent-service]] `part-of` 本页：[[azure-copilot-ecosystem-c11]]
-- [[github-copilot]] `part-of` 本页：[[azure-copilot-ecosystem-c11]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -62,6 +58,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 
 - [[mcp-vs-cli]] — `implements` Azure Skills 是 MCP 与 CLI 共存互补的最佳实战案例
 - [[skill-hub-ecosystem]] — `contrasts` Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补
+- [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里 Azure 自带的 Copilot 一层：Copilot Agents、Azure Skills、Azure MCP Server
 
 ## 来源日记
 
@@ -77,3 +74,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — 四层全景、五个入口、二次开发三层、治理与度量、竞争格局
 - [[2026-11-06-周五]] — GitHub Copilot 系列 03 成文
 - [[GitHub-Copilot系列03：Memory与Dreaming的分层配置]] — Memory 与 Dreaming 的四层设置、多组织取最严格、Disabled 反推排查顺序
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 azure-copilot-ecosystem `part-of` microsoft-ai-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 aed9b623

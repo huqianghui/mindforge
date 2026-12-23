@@ -51,9 +51,13 @@ related:
 ## 关联概念
 
 - [[context-explosion]] — `addresses` 上下文投影是解决 Context 爆炸的核心机制
-- [[context-engineering]] — `extends` 投影是 Context Engineering 的高级策略
+- [[context-engineering]] — `implements` Context Engineering 的一种高级做法：状态持久化在外、按需投影成模型上下文
 - [[conjugate-transformation]] — `uses` 投影过程本质上是一种共轭变换（选择性编码）
 
 ## 来源日记
 
 - [[Vibe-Coding系列05：大项目落地困局]] — Section 三 Context Projection 的完整定义
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context-projection `implements` context-engineering；去掉关系 context-projection `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47e588c3

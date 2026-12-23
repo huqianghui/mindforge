@@ -65,7 +65,6 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 ## 关联概念
 
 - [[confidence-calibration]] — `uses` System One 模型的可用性建立在校准之上：RLCD 是模型层校准，应用层校准由使用方补
-- [[generation-evaluation-separation]] — `extends` "生成归 LLM、判断该不该执行归专门决策层"是分离原则从流程/角色层下沉到模型层：判断用不生成文本的模型来做
 - [[llm-as-a-judge]] — `contrasts` 两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）
 - [[harness-quality-gate]] — `grounds` 为门控提供可读的不确定性信号（confidence + 候选概率），使"该不该执行"从布尔开关变成带阈值的策略
 - [[cost-per-task]] — `addresses` 判断层压低成本里的第一项和时间；成功率与错误成本仍靠验收器、门控与人工确认
@@ -81,3 +80,7 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 - [[TypeSafe-Jev：可校准的决策原语]] — 第一节 System One 与 reasoning 模型分界、1.5 为什么不是换分类头、第五节判断与保留
 - [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — API/skill/执行器三层分清、两种接法
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — Jev 只判断的角色边界、四个 typed 问题
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 system-one-model `extends` generation-evaluation-separation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 b2aac0eb

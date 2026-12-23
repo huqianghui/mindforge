@@ -56,7 +56,7 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 
 ## 关联概念
 
-- [[agentic-rag]] — `extends` Agentic RAG 的变种：查询对象换成本体服务，能形式推理的交给推理机
+- [[agentic-rag]] — `is-a` 一种 Agentic RAG：查询对象换成本体服务，能形式推理的交给推理机
 - [[owl]] — `uses` Whelk 推理机预算 OWL EL 推理闭包、存成 RDF 三元组供 SPARQL 查询
 - [[react-paradigm]] — `uses` 三段式里的第二段是标准 ReAct 循环
 - [[og-rag]] — `contrasts` 多轮查询本体本身与推理结果 vs 用本体整理文档事实、一次检索
@@ -66,3 +66,7 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 
 - [[2026-12-14-OA-RAG]] — 三种情况与四档依据强度、架构与本体服务、评测设计与结果、检索是瓶颈、消融、与 Text2SQL 的关系
 - [[2026-12-14-周一]] — OA-RAG 论文笔记成文
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 oa-rag `is-a` agentic-rag；去掉关系 oa-rag `extends` agentic-rag｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f04794e6

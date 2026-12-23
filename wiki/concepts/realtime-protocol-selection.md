@@ -70,3 +70,7 @@ related:
 - [[2026-09-30-周三]] — 系列10/11/12 成文与"直连推翻 relay-only"修正记录
 - [[Voice-Live系列16：传输层概念对齐]] — WebRTC vs WS 全维度对比、媒体直连的架构代价、WS 分层观测工具；ICE 部分归 [[ice-nat-traversal]]
 - [[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] — avatar 走 WS 下发实测、TCP 一对一不受端口钉死影响
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 realtime-protocol-selection `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 5d7bf17b

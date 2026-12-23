@@ -53,3 +53,7 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 ## 来源日记
 
 - [[2026-04-23-周四]] — Vibe Coding 系列11：架构测试全景文章撰写
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 architecture-testing `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6140daeb

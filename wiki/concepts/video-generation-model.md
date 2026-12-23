@@ -65,7 +65,7 @@ related:
 
 ## 关联概念
 
-- [[diffusion-model]] — `extends` 主流视频模型是扩散模型在时间维上的延伸
+- [[diffusion-model]] — `uses` 主流视频模型用扩散方法在时间维上生成；也有自回归等其他路线
 - [[programmatic-video]] — `contrasts` 用代码与时间线确定性合成 vs 模型概率生成
 - [[world-model]] — `contrasts` 生成像素的视频模型不等于对世界状态建模
 - [[llm-as-a-judge]] — `uses` 两轮复测用 Astra 做诊断与换序盲评；机器偏好与人能不能用要分开记
@@ -80,3 +80,6 @@ related:
 - [[Media-Generation系列05：用关键帧纠错重拍长镜头]] — 关键帧纠错的五步、尾帧约束的末帧差、外观改善与动作口型未改善
 - [[Media-Generation系列06：只改文字还是只改画面]] — 四种做法 × 三次重拍、文字管运动画面管一致性、外观跟着图走、人工 6 批
 
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 video-generation-model `uses` diffusion-model；去掉关系 video-generation-model `extends` diffusion-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d3598c19

@@ -58,7 +58,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 **说明本页关联的 Claim**
 
 - 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
-- 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c10]]
+- 本页 `part-of` [[microsoft-ai-ecosystem]]：[[azure-copilot-ecosystem-c10]]
 - [[copilot-studio]] `uses` 本页：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]
 <!-- CLAIMS:END -->
 
@@ -74,7 +74,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 
 - [[agent-platform]] — `implements` M365 侧托管应用的平台，替你承担身份、分享与治理
 - [[agent-runtime]] — `contrasts` 名字带 runtime，但托管的是应用不是 agent
-- [[azure-copilot-ecosystem]] — `part-of` Managed Runtime 是微软 Copilot 生态里"应用托管"这一层
+- [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里 Microsoft 365 侧的应用托管这一层
 - [[copilot-studio-harness-selection]] — `constrains` 应用只能经 Connector 出站且收不到回调，使"能否被应用同步调用"这一维对所有 harness 都是否
 - [[generation-evaluation-separation]] — `uses` "调用成功 ≠ agent 接手"的判定沿用指纹 + 对照的验证纪律
 - [[agent-sandbox]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
@@ -98,3 +98,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - [[Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型]] — API Key 共享连接、allowedActions、两后端对比
 - [[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]] — 后端与存储选型、Connector 七关、平台边界
 - [[Copilot-Managed-Runtime系列13：静态内容缓存与深链限制]] — 按路径缓存与版本号、深链不传入
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-managed-runtime `part-of` microsoft-ai-ecosystem；去掉关系 copilot-managed-runtime `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ea4ab78a

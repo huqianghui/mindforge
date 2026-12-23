@@ -80,7 +80,6 @@ related_methods:
 
 ## 关联概念
 
-- [[world-model]] — `extends` 三种生产方式把场景状态放在代码、3D 场景、模型权重里，是世界模型"表示放在哪"这组取舍在内容生产里的延伸
 - [[video-generation-model]] — `uses` 选项 C
 - [[frame-driven-rendering]] — `uses` 选项 A 的确定性来源
 
@@ -92,3 +91,7 @@ related_methods:
 ## 来源
 
 - [[世界模型系列06：视频的三种生产方式]] — 先看画面主体、三种方式把世界放在哪、工程对比、两种组合、三条路线靠拢
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 video-production-route-selection `extends` world-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 411ffb55

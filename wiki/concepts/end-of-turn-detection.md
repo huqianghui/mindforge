@@ -66,3 +66,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 
 - [[2026-09-23-周三]] — Voice Live 轮次控制讨论成文（VL06，09-24 拆出 VL08 应答门控篇）
 - [[Voice-Live系列15：realtime模型与数字人]] — 第三节：EoU 文本型 / 音频型两种实现、五组合可达性矩阵与分段等价实测
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 end-of-turn-detection `extends` voice-activity-detection；批准关系 end-of-turn-detection `part-of` turn-taking｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 5c6b659b

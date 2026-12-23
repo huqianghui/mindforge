@@ -51,7 +51,6 @@ related:
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[recursive-self-improvement]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
-- 本页 `extends` [[bitter-lesson]]：[[data-flywheel-c05]]
 - 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c05]]
 - [[recursive-self-improvement]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 <!-- CLAIMS:END -->
@@ -69,7 +68,6 @@ related:
 - [[cost-per-task]] — `uses` 任务完成花费是贯穿三层循环的同一把刻度（单位经济学 / 评估目标 / RSI 优化对象），也是迁栏阈值的来源
 - [[recursive-self-improvement]] — `contrasts` RSI 是飞轮去掉人之后的样子：同一循环形状，主语从产品/公司换成 agent 系统，积累从数据资本换成能力本身，时间常数差两到三个量级
 - [[reinforcement-learning]] — `uses` 内圈 RSI 几乎只能建立在 RLVR 式可验证信号之上；RLHF 式主观分对应左栏、在离线回放中无法重新获得
-- [[bitter-lesson]] — `extends` 金字塔 doing the right task 把 Bitter Lesson 再推一层：飞轮与 RSI 都不能纠正任务选错
 - [[skillopt]] — `uses` `best_skill.md` 是 RSI 积累"能力本身"这类资产的具体形态；bad-case mining 是中圈到内圈的同一循环
 - [[generation-evaluation-separation]] — `uses` 内圈加速的刹车：判分的评估器不能与被优化策略共享目标函数
 
@@ -85,3 +83,7 @@ related:
 - [[2026-09-26-周六]] — 追加：右栏迁左栏路线、RLHF/RLVR 两栏对应、金字塔底层与 FLAN lesson；系列 02 成文
 - [[FinOps系列02：数据飞轮与RSI]] — 全部五条 Claims 的来源专论
 - [[2026-09-22-Dream-RSI]] — 内圈 RSI 三阶段循环（探索 / replay simulator / dreaming）的机制参照
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 data-flywheel `extends` bitter-lesson｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d7a8ec04

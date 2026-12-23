@@ -105,7 +105,7 @@ related:
 ## 关联概念
 
 - [[voice-live-agent]] — `implements` Voice Live Agent 基于级联流水线构建
-- [[speech-technology-stack]] — `part-of` 级联流水线是 Speech 三层栈的组织形式
+- [[speech-technology-stack]] — `implements` 把语音三层栈按独立模块流式串联起来的组织方式
 - [[turn-taking]] — `uses` Turn Detection 是级联流水线的关键环节
 - [[voice-activity-detection]] — `uses` VAD 是 Speech In 一步的关键子技术
 - [[harness-engineering]] — `grounds` 级联失败驱动了 Harness Engineering 的出现
@@ -121,3 +121,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 14:43｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-pipeline `uses` voice-activity-detection｜—｜同义词合并：voice-cascaded-pipeline 与本节点讲同一个语音级联管线架构，按用户裁决并入本节点，适用条件、步骤、决策点与关联一并迁入｜校验 cb2246c4
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-pipeline `implements` speech-technology-stack；去掉关系 cascaded-pipeline `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 56acb210

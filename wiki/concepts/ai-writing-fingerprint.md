@@ -55,3 +55,7 @@ related:
 ## 来源日记
 
 - [[去除AI味]] — AI 味的四类模式、中英差异、四个成因、四层去除方法、检测军备竞赛与"人味"的追问
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-writing-fingerprint `part-of` communication｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 457e8842

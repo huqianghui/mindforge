@@ -66,3 +66,4 @@ Hybrid 线性注意力架构是 2025–2026 年 LLM 推理架构的范式迁移�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 hybrid-linear-attention-architecture `constrains` hybrid-inference-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 08837790
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 hybrid-linear-attention-architecture `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 08837790

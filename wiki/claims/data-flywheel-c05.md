@@ -9,7 +9,6 @@ tags:
 ### Claim: 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零
 - **ID**：data-flywheel-c05
 - **关于**：[[data-flywheel]]、[[bitter-lesson]]
-- **关于关系**：[[data-flywheel]] `extends` [[bitter-lesson]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28
@@ -26,3 +25,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.65→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 288f89aa
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 data-flywheel `extends` bitter-lesson→（删）｜不变｜关系类型按用户裁决改写：data-flywheel extends bitter-lesson｜校验 971cc8c4

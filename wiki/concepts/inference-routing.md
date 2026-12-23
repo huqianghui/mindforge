@@ -72,3 +72,7 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 
 - [[agentgateway的定位与扩展机制]] — InferencePool、EPP、ext_proc 的调用流程与按 KV cache 选副本的道理
 - [[AGC推理网关：托管边界与实测]] — AGC 托管边界、BBR、v1.6 拆分、EPP 调度验证与失败模式、失去的能力、benchmark
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 inference-routing `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9c0cf1b7

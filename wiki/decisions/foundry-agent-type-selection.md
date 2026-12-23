@@ -128,3 +128,4 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 foundry-agent-type-selection `constrains` agent-session-control-plane｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 9a44a37d
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 foundry-agent-type-selection `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9a44a37d

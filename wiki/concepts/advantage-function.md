@@ -57,3 +57,7 @@ related:
 
 - [[2026-07-06-CL-RL全景与JitRL]] — 第四节 reward/return/value/advantage 四量辨析、减基线的 variance reduction、reward 用法光谱
 - [[2026-07-07-LifeSkill]] — advantage 的非参数（JitRL）vs 参数化（GRPO/PPO）实现对照
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 advantage-function `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47ffd191

@@ -111,8 +111,12 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 
 ## 关联方法
 
-- [[openclaw-five-stage-gateway]] — `extends` 五阶段网关的"自主层"为 Orchestrator Pattern 提供基础
 
 ## 来源
 
 - [[Hermes-Agent与OpenClaw对比]] — Hermes Agent vs OpenClaw 深度技术对比文章
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 orchestrator-pattern-multi-agent `extends` openclaw-five-stage-gateway｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ccd55d99
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 orchestrator-pattern-multi-agent `extends` agent-loop-architecture｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ccd55d99

@@ -78,3 +78,7 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 - [[Graph-Engineering的三重含义]] — 单循环四死法与拓扑解法、锚点论（ungrounded vs grounded）、决策矩阵与成本红线
 - [[2026-06-15-周一]] — 了解和学习 Loop Engineering（概念澄清）
 - [[2026-06-16-周二]] — Loop Engineering 实践：把知识库改造成外循环系统
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 loop-engineering `extends` agent-harness；批准关系 loop-engineering `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 876d5eb4

@@ -122,3 +122,7 @@ related_methods: []
 
 - [[魏斯曼演讲大师课读书笔记：结构、开场与串联]] — 四个关键问题、从框架表格到叙述结构的步骤
 - [presentation-prep skill 仓库](https://github.com/huqianghui/presentation-prep-skill) — 十个阶段、审稿模式、简报格式
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 presentation-preparation `part-of` communication；批准关系 presentation-preparation `part-of` presentation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2514d2b1

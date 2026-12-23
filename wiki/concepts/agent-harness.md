@@ -157,7 +157,6 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` harness 的概念基础；怎么把它做好见 harness-engineering
-- [[claude-code-memory-system]] — `part-of` 一个具体 harness 的记忆与指令加载机制
 - [[agent-framework]] — `contrasts` framework 是开发期材料，harness 是运行期成品
 - [[agent-runtime]] — `contrasts` harness 面向模型，runtime 面向基础设施；runtime 把 harness 当可替换进程托管
 - [[agent-sandbox]] — `constrains` 多租户平台上 harness 自身也当不可信，整个放进沙箱免确认运行
@@ -180,3 +179,4 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `part-of` codex-desktop-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 21a5f123
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `part-of` claude-code-memory-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 62ae6d08

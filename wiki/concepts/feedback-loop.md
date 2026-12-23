@@ -44,7 +44,7 @@ related:
 
 - 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 - [[meta-harness]] `implements` 本页：[[feedback-loop-c02]]
-- [[reconciliation-loop]] `part-of` 本页：[[reconciliation-loop-c01]]
+- [[reconciliation-loop]] `is-a` 本页：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

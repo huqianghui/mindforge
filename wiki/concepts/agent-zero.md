@@ -47,8 +47,11 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 - [[hermes-agent]] — `contrasts` 三种 Agent 哲学之一：self-improving cognitive loop
 - [[openclaw-agent-gateway]] — `contrasts` 三种 Agent 哲学之一：stable runtime + enterprise gateway
 - [[cybernetics-agent-design]] — `grounds` Hermes 与 cybernetics 方向最契合，Agent Zero 缺乏负反馈约束
-- [[skill-hub-ecosystem]] — `extends` SKILL.md standard 可能扩展 Skill Hub 生态
 
 ## 来源日记
 
 - [[2026-05-07-周四]] — 学习和对比 Agent Zero，与 ChatGPT 讨论得出三种 Agent 哲学框架
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-zero `extends` skill-hub-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 437a0627

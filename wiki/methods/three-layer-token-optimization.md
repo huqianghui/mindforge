@@ -107,3 +107,7 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 - [[2026-04-28-周二]] — 首次研究 Caveman 与 RTK
 - [[2026-04-30-周四]] — 叠加测试，产出对比文章
 - [[Caveman系列02：与RTK对比]] — 系统性对比与联合使用分析
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 three-layer-token-optimization `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f385e641

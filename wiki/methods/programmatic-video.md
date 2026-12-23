@@ -132,7 +132,6 @@ related_methods: []
 
 ## 关联概念
 
-- [[clock-driven-rendering]] — `part-of` 时钟驱动渲染是两种驱动方式之一
 - [[frame-driven-rendering]] — `uses` 整条工作流以帧号为唯一时间源：分镜按帧区间写、动画按帧号算、导出可并行且确定
 - [[compute-locus-spectrum]] — `uses` 用计算位置判据决定渲染位置（服务端 vs 客户端）与图形技术（CSS 足够 vs 上 WebGL/WebGPU），并区分 Blender 离线资产与浏览器实时光栅化
 - [[feedback-loop]] — `implements` "agent 写代码 → 内置浏览器播放 → 按画面发现问题 → 改代码"是反馈闭环在视频生产域的实例
@@ -145,3 +144,7 @@ related_methods: []
 - [[Remotion系列01：Agent-Skills与帧号驱动渲染]] — 两条路线对比、交互式视频两类需求与播放器对比、动画库接入表、选型小结
 - [[Remotion系列02：快速上手]] — Codex 三步上手与内置浏览器闭环、PPT 对照、五层功能、渲染三维度、授权
 - [[Remotion系列03：从洛杉矶飞到上海]] — 分镜表、技术组合、Blender 配合、问题与处理、导出与嵌入
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 programmatic-video `part-of` clock-driven-rendering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d534d28e

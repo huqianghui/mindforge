@@ -62,3 +62,7 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 
 - [[2026-04-30-周四]] — Speech 调研完成，产出 Speech Out 深入文章
 - [[Speech-Out深入：从G2P到SSML]] — 完整 G2P 工程解析
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 grapheme-to-phoneme `part-of` cascaded-pipeline；批准关系 grapheme-to-phoneme `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 0012466d

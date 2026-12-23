@@ -90,7 +90,6 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[model-context-protocol]] — `uses` 网关上的 MCP 聚合与按工具授权
 - [[agent-runtime]] — `part-of` 模型网关与出站网关在 runtime 的数据路径上
 - [[agent-platform]] — `part-of` agent 网关是自建 agent platform 的统一入口
-- [[credential-out-of-sandbox]] — `part-of` 出站网关是"凭据由出口处可信中介注入"的出口，也是 AI 网关三种角色之一
 - [[relationship-based-access-control]] — `uses` 网关的授权回调交给关系型授权决策点
 - [[a2a-protocol]] — `uses` agent 网关代理 A2A 调用、改写 Agent Card
 - [[agent-sandbox]] — `constrains` 沙箱网络策略只放行到网关，网关才是"出站唯一一条路"上的判断点
@@ -111,3 +110,8 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]] — CRD 单向投影、控制台该改什么、Agents 模块是 A2A 注册表
 - [[Rust学习系列01：从JVM视角理解所有权]] — 开头引的 LiteLLM 热路径迁 Rust 与开销数字
 - [[AGC推理网关：托管边界与实测]] — AGC 推理网关只管自托管模型，托管端点归 AI Gateway / APIM
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-gateway `part-of` credential-out-of-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-gateway `part-of` agent-platform；批准关系 ai-gateway `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872

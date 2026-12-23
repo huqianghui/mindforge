@@ -56,3 +56,7 @@ related:
 - [[agentregistry的定位与部署实践]] — 资源模型、三条部署路径、AKS 接通与版本坑、安全边界、与其他注册中心的区别
 - [[Agent基础设施系列05：完整Agent方案的三条路线]] — 七层里的注册与发现
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — CRD 即注册表、A2A Agent Card、发现与授权分开
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-registry `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 71b0a5d7

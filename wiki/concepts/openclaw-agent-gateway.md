@@ -58,7 +58,6 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 ## 关联概念
 
 - [[agent-loop-architecture]] — `uses` Agent 网关的核心仍是 Agent Loop
-- [[skill-hub-ecosystem]] — `part-of` OpenClaw 也是 Skill Hub 生态的一部分
 - [[hermes-agent]] — `contrasts` 单体自主进程 vs Gateway+Node 分布式架构
 - [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
 - [[ai-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
@@ -70,3 +69,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 
 - [[OpenClaw架构解读]] — claw0 架构解读
 - [[Hermes-Agent与OpenClaw对比]] — Hermes vs OpenClaw 深度技术对比
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 openclaw-agent-gateway `part-of` skill-hub-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8c85deb3

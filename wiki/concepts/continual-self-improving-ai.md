@@ -51,12 +51,14 @@ related:
 
 ## 关联概念
 
-- [[bitter-lesson]] — `extends` 持续自我改进是 Bitter Lesson（计算胜过人工知识）向部署期学习信号的延伸
 - [[rag-architecture-comparison]] — `uses` EntiGraph + RAG 互补关系
-- [[online-learning]] — `extends` CL-RL 四篇在"存储位面/适应延迟"轴上的分工，是在线学习硬标准的前沿实例
 - [[advantage-function]] — `uses` JitRL 用非参数 kNN 估 advantage 做 test-time 策略改进
 
 ## 来源日记
 
 - [[2026-03-22-Continually-Self-Improving-AI]] — 论文精读
 - [[FinOps系列02：数据飞轮与RSI]] — RSI 定义与术语边界、飞轮 vs RSI 三维、内圈 = 中圈自动化版本、进内圈判据（2026-09-26；相关 Claim 已于 2026-10-24 迁至 [[recursive-self-improvement]]）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 continual-self-improving-ai `extends` bitter-lesson；去掉关系 continual-self-improving-ai `extends` online-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6d9f2c54

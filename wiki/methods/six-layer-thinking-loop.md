@@ -139,3 +139,7 @@ related_methods: []
 - [[把六层思考用在人身上]] — 第一次实践、最弱层 L3、对方认可的反方的做法与 4 分实练
 - [[实然与应然：中间那条原则]] — 接进 L2 的三个"谁"与 L3 的三句话
 - [[把实然与应然用在人身上]] — 第二次实践：L3 把"这个办法让我放下"拆成五种解释
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 six-layer-thinking-loop `part-of` critical-thinking｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f671003c

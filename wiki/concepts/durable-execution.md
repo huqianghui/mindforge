@@ -67,3 +67,7 @@ related:
 - [[AKS-Agent-Runtime系列06：会话管理与高可用]] — 少重做、启动围栏改按 lease
 - [[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]] — 先写意图再执行、不确定不重放
 - [[Agent基础设施系列01：三层划分与自建路线]] — Dapr Workflow 持久执行子层
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 durable-execution `part-of` agent-infra-three-layers；批准关系 durable-execution `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 55f77af6

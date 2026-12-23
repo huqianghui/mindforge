@@ -65,3 +65,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 
 - [[2026-10-20-周二]] — 熟悉和对比 A2UI，成文 A2UI 协议解析
 - [[A2UI协议解析]] — 核心概念与 v0.9 消息、Renderer 与 Catalog、Top 10 柱状图案例、A2UI vs AG-UI 边界、三协议发起方与组合（2026-10-20）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 a2ui-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6ad38e50

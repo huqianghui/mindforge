@@ -65,7 +65,7 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 
 - [[harness-engineering]] — `extends` Meta-Harness 是 Harness Engineering 的自动化演进——从手工设计到搜索优化
 - [[agent-loop-architecture]] — `uses` Meta-Harness 的 Proposer 运行在 Agent Loop 之上
-- [[context-engineering]] — `extends` Meta-Harness 优化的核心正是"给模型看什么、怎么组织上下文"
+- [[context-engineering]] — `implements` 自动搜索"给模型看什么、怎么组织上下文"的存储、检索与呈现策略
 - [[bitter-lesson]] — `implements` Meta-Harness 用搜索替代人工设计，呼应 Bitter Lesson 的核心主张
 - [[claude-code-agent-subagent]] — `uses` 论文选用 Claude Code 作为 Proposer
 - [[rtk-token-compression]] — `contrasts` RTK 压缩工具输出是手工 Harness 优化，Meta-Harness 将此过程自动化
@@ -80,3 +80,7 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[2026-04-16-周四]] — 研读 Meta-Harness 论文并撰写解读文章
 - [[2026-04-15-周三]] — 今天主任务中首次提及 Meta-Harness 论文
 - [[Agent=Model+Harness]] — 选择性评测 vs 全量评测的经济学对比、门禁演化推演（守护→驱动）、SkillOpt gate 同构印证
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 meta-harness `implements` context-engineering；去掉关系 meta-harness `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 72cdc4fe

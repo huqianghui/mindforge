@@ -40,7 +40,6 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 
 **说明本页关联的 Claim**
 
-- [[data-flywheel]] `extends` 本页：[[data-flywheel-c05]]
 - [[scaling-laws]] `implements` 本页：[[scaling-laws-c01]]
 <!-- CLAIMS:END -->
 

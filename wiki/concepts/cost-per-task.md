@@ -58,7 +58,6 @@ related:
 **说明本页关联的 Claim**
 
 - [[confidence-calibration]] `grounds` 本页：[[confidence-calibration-c04]]、[[harness-quality-gate-c04]]
-- 本页 `extends` [[generation-evaluation-separation]]：[[cost-per-task-c03]]
 - 本页 `grounds` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c09]]
 - 本页 `grounds` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c04]]
 - 本页 `uses` [[llm-serving]]：[[llm-serving-c04]]
@@ -77,12 +76,10 @@ related:
 ## 关联概念
 
 - [[llm-serving]] — `uses` 推理成本归因最终落到每成功任务成本
-- [[generation-evaluation-separation]] — `extends` "成功判定归接收方、验收口径与优化口径分开"是分离原则在 FinOps 度量上的延伸——判分的一方不能是写答案的一方
 - [[model-routing]] — `constrains` 路由只优化第一项、只对左栏任务有效；切换模型须算缓存总账而非比单价
 - [[three-layer-token-optimization]] — `constrains` token 压缩手段的适用边界：右栏任务第三项主导，压第一项过头会让第三项涨回来
 - [[hybrid-inference-framework-selection]] — `grounds` 该决策页"选型口径升级为每成功任务成本"Claim 的理论展开（三项公式 + 分桶）
 - [[azure-copilot-ecosystem]] — `grounds` Copilot → Cowork → Super App 分档定价（席位 vs Copilot Credits）的解释框架：人在环位置后移
-- [[bitter-lesson]] — `extends` 金字塔 algorithms < compute < data < doing the right task 把 Bitter Lesson 再推一层：连方法都不是关键，关键是选对任务
 
 ## 关联方法
 
@@ -97,3 +94,7 @@ related:
 - [[FinOps系列03：落地提纲]] — 三类数据源能给/缺什么、七字段、推进顺序、开放问题（活文档，多为待核实）
 - [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — 费用账按模型归属、"条件默认"结论与公式一致
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — 任务级绑定、缓存切换总账、价格为空禁止成本降档
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 cost-per-task `extends` bitter-lesson；去掉关系 cost-per-task `extends` generation-evaluation-separation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 bbf3cff3

@@ -9,7 +9,7 @@ tags:
 ### Claim: OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应
 - **ID**：rag-architecture-comparison-c13
 - **关于**：[[rag-architecture-comparison]]、[[og-rag]]、[[graphrag]]、[[pike-rag]]
-- **关于关系**：[[og-rag]] `part-of` [[rag-architecture-comparison]]
+- **关于关系**：[[og-rag]] `is-a` [[rag-architecture-comparison]]
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]、[[2026-12-14-OG-RAG]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-15
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 文献核对 + 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持、实验论文/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 4124e71d
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 og-rag `part-of` rag-architecture-compa…→og-rag `is-a` rag-architecture-comparis…｜不变｜关系类型按用户裁决改写：og-rag part-of rag-architecture-comparison｜校验 9d6a8db7

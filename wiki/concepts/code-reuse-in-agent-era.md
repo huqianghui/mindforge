@@ -54,3 +54,4 @@ Coding Agent 存在结构性复用缺陷：每次会话倾向从头实现功能�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 code-reuse-in-agent-era `grounds` architecture-constraint-over-agent-learning｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 5c68b50d
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 code-reuse-in-agent-era `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 5c68b50d

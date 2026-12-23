@@ -61,7 +61,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - [[online-learning]] `contrasts` 本页：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `contrasts` [[online-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `contrasts` [[world-model]]：[[reinforcement-learning-c10]]
-- [[rlvr]] `part-of` 本页：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
+- [[rlvr]] `is-a` 本页：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
 - [[world-model]] `contrasts` 本页：[[reinforcement-learning-c10]]
 <!-- CLAIMS:END -->
 
@@ -80,12 +80,10 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 ## 关联概念
 
 - [[bitter-lesson]] — `grounds` RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）
-- [[continual-self-improving-ai]] — `extends` 自我改进方法试图赋予 LLM Agent 类 RL 的学习能力
 - [[agent-paradigms]] — `grounds` RL 的 trial-and-error 是 Agent 范式的理论起点
 - [[harness-engineering]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[rejection-sampling-finetuning]] — `contrasts` RAFT 用 reward 只过滤不进梯度，是"RL 的数据哲学 + SFT 的更新机制"，SFT 到顶后升级到 RL
 - [[automatic-prompt-optimization]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯
-- [[agent-lightning]] — `part-of` RL（经 VERL）是 agent-lightning 三级阶梯的最高级，需 SFT warmup；"内置 APO + VERL"是 0.3.1 口径，v1.0 README 只写 Trainer 跑 verl
 - [[online-learning]] — `contrasts` RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient
 - [[skillopt]] — `contrasts` SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）
 - [[world-model]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
@@ -101,3 +99,4 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 reinforcement-learning `grounds` rl-infra-framework-selection；去掉关系 reinforcement-learning `part-of` rl-infra-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 b4f9adbc
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 reinforcement-learning `extends` continual-self-improving-ai；去掉关系 reinforcement-learning `part-of` agent-lightning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6c7db8bd

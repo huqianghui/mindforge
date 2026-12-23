@@ -9,7 +9,7 @@ tags:
 ### Claim: 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行
 - **ID**：enterprise-ontology-c26
 - **关于**：[[enterprise-ontology]]、[[semantic-layer]]、[[owl]]、[[fabric-iq]]
-- **关于关系**：[[semantic-layer]] `part-of` [[enterprise-ontology]]；[[owl]] `part-of` [[enterprise-ontology]]
+- **关于关系**：[[semantic-layer]] `part-of` [[enterprise-ontology]]；[[enterprise-ontology]] `uses` [[owl]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:51｜迁移（第 5 批）｜证据类型 理论（作者手算示例贯穿，Ossie 文件经官方验证器、OWL 文件经 Herm…→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d81035de
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 semantic-layer `part-of` enterprise-ont…→semantic-layer `part-of` enterprise-ont…｜不变｜关系类型按用户裁决改写：owl part-of enterprise-ontology｜校验 ce490c87

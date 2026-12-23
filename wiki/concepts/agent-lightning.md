@@ -85,6 +85,9 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - [[skillopt]] — `contrasts` 权重级（policy/θ，需 GPU）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加
 - [[environment-agnostic]] — `contrasts` 其环境契约是隐式形态（rollout 函数 + tracer 上报），与 SkillOpt 的显式 EnvAdapter 形态构成"小而隐式 vs 大而显式"的取舍两端
 - [[prompt-optimization-tool-selection]] — `constrains` 差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
+- [[method-agnostic]] — `implements` 控制平面解耦、算法槽位可替换，落实 method-agnostic 设计原则
+- [[reinforcement-learning]] — `uses` 三级阶梯的最高级：RL（经 VERL），需 SFT warmup
+- [[rejection-sampling-finetuning]] — `uses` 三级阶梯的第二级：SFT / RAFT 走自定义算法扩展点
 
 ## 来源日记
 
@@ -101,3 +104,4 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-lightning `constrains` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3811bd78
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-lightning `implements` method-agnostic；新增关系 agent-lightning `uses` reinforcement-learning；新增关系 agent-lightning `uses` rejection-sampling-finetuning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 05fb9383

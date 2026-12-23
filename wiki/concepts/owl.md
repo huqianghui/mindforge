@@ -55,10 +55,10 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 **说明本页关联的 Claim**
 
 - [[apache-ossie]] `contrasts` 本页：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
+- [[enterprise-ontology]] `uses` 本页：[[enterprise-ontology-c26]]
 - [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c07]]
 - [[oa-rag]] `uses` 本页：[[oa-rag-c07]]
 - 本页 `contrasts` [[apache-ossie]]：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
-- 本页 `part-of` [[enterprise-ontology]]：[[enterprise-ontology-c26]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -69,7 +69,6 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 
 ## 关联概念
 
-- [[enterprise-ontology]] — `part-of` 计算机本体的标准表示语言；企业本体落到执行层的五条路线见该页
 - [[apache-ossie]] — `contrasts` OWL 是逻辑语言、开放世界、键与基数参与推理；Ossie 是交换格式、约束是函数依赖与表达式、由接收方执行；经 LinkML 互转会丢推导规则与映射
 
 （[[oa-rag]] 以 `uses` 指向本页：用 Whelk 物化推论、SPARQL 查询；[[ontology-philosophy]] 以 `grounds` 指向本页。）
@@ -83,3 +82,7 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 - [[2026-12-14-周一]] — OA-RAG 论文笔记成文
 - [[Ontology系列04：语义模型、本体、映射和图]] — `hasKey` 身份推理与 HermiT 四种情况、开放世界下缺链接不报错、多元关系模式、OWL 不管口径与来源
 - [[2026-12-15-周二]] — Ontology 系列 04 成文
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 owl `part-of` enterprise-ontology｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 39572a5f

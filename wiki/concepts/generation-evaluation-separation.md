@@ -56,7 +56,6 @@ related:
 **说明本页关联的 Claim**
 
 - [[ai-writing-fingerprint]] `uses` 本页：[[generation-evaluation-separation-c03]]
-- [[cost-per-task]] `extends` 本页：[[cost-per-task-c03]]
 - 本页 `grounds` [[cost-per-task]]：[[cost-per-task-c03]]
 - [[meta-harness]] `implements` 本页：[[generation-evaluation-separation-c02]]
 - [[recursive-self-improvement]] `constrains` 本页：[[cost-per-task-c03]]

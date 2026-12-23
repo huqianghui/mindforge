@@ -65,3 +65,7 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 - [[企业级A2A方案：从微服务治理到Agent互操作层]] — A2A 补的是语义层
 - [[03-Model-Context-Protocol]] — MCP 的定义
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — 协议到会话 API 的适配
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-protocol-stack `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d51b827c

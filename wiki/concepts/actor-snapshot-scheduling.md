@@ -69,3 +69,7 @@ related:
 - [[Agent基础设施系列03：kagent与Agent-Substrate]] — actor / worker 模型、快照范围
 - [[AKS-Agent-Runtime系列05：会话生命周期与回收]] — rootfs commit、耗时、恢复时白名单重发
 - [[AKS-Agent-Runtime系列02：Harness放在沙箱内还是沙箱外]] — 暂停恢复后 harness 记得上一轮
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 actor-snapshot-scheduling `part-of` agent-runtime；批准关系 actor-snapshot-scheduling `part-of` agent-session-control-plane｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a78c222b

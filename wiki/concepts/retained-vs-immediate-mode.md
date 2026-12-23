@@ -55,3 +55,7 @@ related:
 - [[SVG实践：我和AI之间的视觉语言]] — SVG 是人与 AI 共用的媒介、渲染 PNG 核对、README 与 PPT 的处理
 - [[浏览器动态内容的计算光谱]] — 首次以保留模式 / 立即模式命名 SVG 与 Canvas 的区别
 - [[动态SVG全景]] — 保留模式导致几千元素同时动画卡顿
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 retained-vs-immediate-mode `extends` compute-locus-spectrum｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 41c94da0

@@ -116,3 +116,7 @@ related:
 
 - [[OpenAI-Jalapeño推理芯片解读]] — 三工作点读数、per-kW 口径之争（第 1 次实践）
 - [[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]] — 内核级/端到端区分、基线还原、峰谷分时（第 2 次实践）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 throughput-latency-operating-point `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 29c2af04

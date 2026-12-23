@@ -100,3 +100,4 @@ related_methods: []
 
 - 2026-12-23 14:44｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-vs-e2e-voice `produces` cascaded-pipeline；去掉关系 cascaded-vs-e2e-voice `produces` voice-cascaded-pipeline｜—｜同义词合并：voice-cascaded-pipeline 并入 cascaded-pipeline，关联改指保留的节点｜校验 73ad700c
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 cascaded-vs-e2e-voice `grounds` voice-live-agent｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 cbf80f5c
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 cascaded-vs-e2e-voice `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 cbf80f5c

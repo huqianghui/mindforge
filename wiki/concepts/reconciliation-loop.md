@@ -45,7 +45,7 @@ related:
 
 **说明本页关联的 Claim**
 
-- 本页 `part-of` [[feedback-loop]]：[[reconciliation-loop-c01]]
+- 本页 `is-a` [[feedback-loop]]：[[reconciliation-loop-c01]]
 - 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
@@ -60,10 +60,9 @@ related:
 
 ## 关联概念
 
-- [[agent-runtime]] — `part-of` agent runtime 的回收与对账靠调和循环兜底
 - [[cybernetics-agent-design]] — `implements` Kubernetes controller 是控制论反馈闭环在软件工程里的实现形态
 - [[negative-feedback]] — `uses` 每一路都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
-- [[feedback-loop]] — `part-of` 反馈闭环在运维与平台工程中的具体形态
+- [[feedback-loop]] — `is-a` 反馈闭环在运维与平台工程中的具体形态：持续对比期望状态并消除偏差
 - [[agent-session-control-plane]] — `constrains` 会话层自己的回收只覆盖有记录的资源，必须另配从外往里的对账
 
 ## 来源日记
@@ -74,3 +73,7 @@ related:
 - [[AKS-Agent-Runtime系列05：会话生命周期与回收]] — 从状态库往外 vs 从外往里、保守规则、快照仓库
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — controller 周期复查 tag 挪动
 - [[AKS-Agent-Runtime系列14：让PoC能交给别人部署]] — 完整部署按 chart 版本号覆盖手工改动；operator 启动时读的平台登记
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 reconciliation-loop `is-a` feedback-loop；去掉关系 reconciliation-loop `part-of` agent-runtime；去掉关系 reconciliation-loop `part-of` feedback-loop｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 702aec7a

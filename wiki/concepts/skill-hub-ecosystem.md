@@ -46,7 +46,6 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 ## 关联概念
 
 - [[azure-copilot-ecosystem]] — `contrasts` Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补
-- [[claude-code-extension-system]] — `part-of` Skill Hub 是 Claude Code 扩展体系的社区生态
 
 ## 来源日记
 
@@ -55,3 +54,7 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 - [[Claude-Code双插件搭配：superpowers与gstack]] — superpowers 是大脑、gstack 是手脚（外部参考）
 - [[2026-04-11-周六]] — 社区 Skill Hub 和 Plugin Hub 生态调研
 - [[2026-04-13-周一]] — 调查和学习 gstack 任务
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 skill-hub-ecosystem `part-of` claude-code-extension-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 55cf481d

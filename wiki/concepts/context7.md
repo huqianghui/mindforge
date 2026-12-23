@@ -36,8 +36,12 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 
 ## 关联概念
 
-- [[agent-search-tools]] — `part-of` Context7 是 Agent 搜索三剑客之一
+- [[agent-search-tools]] — `is-a` 一种专查版本对应技术文档的 Agent 搜索工具（三剑客之一）
 
 ## 来源日记
 
 - [[Context7：实时获取最新文档的MCP-Server]] — Context7 使用实践
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context7 `is-a` agent-search-tools；去掉关系 context7 `part-of` agent-search-tools｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 83dbe841

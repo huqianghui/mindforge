@@ -44,9 +44,13 @@ viseme 是语音驱动动画领域的基础单位，跨 TTS、数字人、3D 动
 ## 关联概念
 
 - [[speech-technology-stack]] — `part-of` TTS/Speech Out 环节的口型输出单位
-- [[grapheme-to-phoneme]] — `extends` G2P 之后的下一段映射：phoneme → viseme 多对一收敛
 - [[compute-locus-spectrum]] — `uses` viseme 时间轴是"云端计算 × 本地渲染"跨位面组合形态的耦合接口
 
 ## 来源日记
 
 - [[2026-09-23-周三]] — Voice Live 两类数字人头像讨论与成文（VL05）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 viseme `extends` grapheme-to-phoneme｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 cfc4f563
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 viseme `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 cfc4f563

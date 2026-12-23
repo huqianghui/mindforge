@@ -9,7 +9,7 @@ tags:
 ### Claim: 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"
 - **ID**：model-routing-c05
 - **关于**：[[model-routing]]、[[decision-policy-executor-split]]、[[system-one-model]]
-- **关于关系**：[[decision-policy-executor-split]] `extends` [[model-routing]]
+- **关于关系**：[[decision-policy-executor-split]] `implements` [[model-routing]]
 - **来源**：[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]、[[Notes/tool/codex/jev-router/README|jev-router README]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
@@ -32,3 +32,4 @@ tags:
 - 2026-12-23 12:04｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 本人实测/旁证、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c74bfa3b
 - 2026-12-23 12:58｜Claude Code（合并重复）｜关于 model-routing→model-routing、decision-policy-exe…；新增证据 推断/支持；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 e9c95a3e
 - 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→decision-policy-executor-split `extends…｜不变｜补「关于关系」：这条 Claim 说明了 decision-policy-executor-split extends model-routing｜校验 ce4a048e
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 decision-policy-executor-split `extends…→decision-policy-executor-split `impleme…｜不变｜关系类型按用户裁决改写：decision-policy-executor-split extends model-routing｜校验 7b6aee6d

@@ -94,8 +94,8 @@ related_methods:
 ## 关联概念
 
 - [[skillopt]] — `constrains` 判断式是 SkillOpt 门控开跑前的统计学前置检查——δ_remain ≤ δ_min 时 gate 抛硬币，训练不应启动
-- [[automatic-prompt-optimization]] — `extends` 把 APO 页"reward+噪声+数据量是真瓶颈"的事后教训操作化为开跑前的三个数例行判断式
 - [[generation-evaluation-separation]] — `implements` 算账依赖独立、逐任务的评估产物——评估质量决定三个数的可信度
+- [[prompt-optimization-maturity-ladder]] — `extends` 把 L2 的评估信号判断延伸到每一轮开跑前的算账（σ_d / δ_min / δ_remain）
 
 ## 关联方法
 
@@ -105,3 +105,7 @@ related_methods:
 
 - [[SkillOpt系列04：APO与SkillOpt联合展望]] — §四完整方法（5 任务玩具例、公式、val 大小表、video2frames 四步实算）、§五"停"字归因
 - [[SkillOpt系列03：提示词调优实战]] — 100 任务配对对决提供 σ_d/配对差值的实测数据源（+0.0210±0.0114, t=1.84）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 pre-run-three-number-accounting `extends` prompt-optimization-maturity-ladder；去掉关系 pre-run-three-number-accounting `extends` automatic-prompt-optimization｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a3a1f6f0

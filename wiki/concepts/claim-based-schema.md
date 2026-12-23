@@ -49,3 +49,7 @@ Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——�
 ## 来源日记
 
 - [[PKC系列02：个人知识编译器进化]] — Section 2.1 Claim-Based Schema 完整定义
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 claim-based-schema `part-of` personal-knowledge-compiler｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1d680a09

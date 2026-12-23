@@ -44,7 +44,6 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 
 ## 关联概念
 
-- [[ai-native-five-layer-pipeline]] — `part-of` 设计工具是 AI-Native Pipeline 的第一层
 - [[model-context-protocol]] — `uses` 设计工具经 MCP 让 AI 读写画布、主导设计
 
 ## 来源日记
@@ -55,3 +54,4 @@ AI-Native 设计工具正在改变设计-开发协作模式。Pencil 的核心�
 ## 修改记录
 
 - 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜新增关系 ai-native-design-tools `part-of` ai-native-five-layer-pipeline；去掉关系 ai-native-design-tools `part-of` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 7b0cb3b7
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-native-design-tools `part-of` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 50ce3438

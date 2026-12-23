@@ -45,7 +45,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c09]]
-- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
 - [[graphrag]] `contrasts` 本页：[[graphrag-c09]]
 - [[pike-rag]] `extends` 本页：[[agentic-rag-c03]]
 <!-- CLAIMS:END -->
@@ -57,7 +57,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `part-of` RAG 架构里只改查询环的一支，与 GraphRAG、PIKE-RAG 叠加
+- [[rag-architecture-comparison]] — `is-a` 一种只改查询环的 RAG，与 GraphRAG、PIKE-RAG 叠加
 - [[graphrag]] — `contrasts` 改查询 vs 改知识：GraphRAG 从第 ① 环重做，Agentic RAG 不碰知识
 - [[agent-platform]] — `uses` Multi-Agent 结构里 Agent 以谁的身份访问业务系统、怎么观测，归平台层治理
 
@@ -74,3 +74,8 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 - [[2026-05-28-AgenticRAG]] — 论文精读（Claim 在 [[rag-architecture-comparison]]）
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文
 - [[2026-12-14-OA-RAG]] — 查询对象换成本体服务的变种（Claim 在 [[oa-rag]]）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agentic-rag `is-a` rag-architecture-comparison；去掉关系 agentic-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 359a2b2a
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agentic-rag `part-of` rag-staged-rollout｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 359a2b2a

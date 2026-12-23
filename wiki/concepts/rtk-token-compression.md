@@ -59,7 +59,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 ## 关联概念
 
 - [[caveman-token-compression]] — `contrasts` RTK 压缩 input tokens（工具输出），Caveman 压缩 output tokens（LLM 回复），两者互补
-- [[context-engineering]] — `extends` RTK 是 Context Engineering 在工具链层面的实践——通过压缩工具输出来优化 LLM 可用上下文
+- [[three-layer-token-optimization]] — `part-of` 三层压缩（compact / RTK / Caveman）里压缩工具输出的一层
 - [[mcp-vs-cli]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现了两条工具集成路线的不同取舍
 - [[model-routing]] — `contrasts` RTK 压缩 token 数量，模型路由降 token 单价，两条正交优化轴可叠加
 - [[meta-harness]] — `contrasts` RTK 压缩工具输出是手工 Harness 优化，Meta-Harness 将此过程自动化
@@ -72,3 +72,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 - [[2026-04-14-周二]] — 首次研究 RTK，本地安装试用
 - [[2026-04-15-周三]] — 深度源码分析，撰写 RTK 系列 3 篇文章
 - [[2026-04-30-周四]] — 与 Caveman 对比，产出三层优化对比文章
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rtk-token-compression `part-of` three-layer-token-optimization；去掉关系 rtk-token-compression `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 088b3a98

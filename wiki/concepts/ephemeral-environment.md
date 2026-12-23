@@ -46,9 +46,13 @@ Ephemeral Environment（临时环境）是一种按需创建、用完销毁的�
 
 ## 关联概念
 
-- [[harness-quality-gate]] — `extends` 作为质量门禁的环境基础设施层
+- [[harness-quality-gate]] — `part-of` 质量门禁的环境基础设施层：给 CI 集成测试提供 PR 级隔离环境
 - [[testcontainers]] — `contrasts` Testcontainers 解决测试级隔离，Ephemeral Environment 解决 PR 级隔离
 
 ## 来源日记
 
 - [[2026-04-23-周四]] — Vibe Coding 系列12：测试环境即代码文章撰写
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 ephemeral-environment `part-of` harness-quality-gate；去掉关系 ephemeral-environment `extends` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9f50c10b

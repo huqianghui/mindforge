@@ -76,6 +76,7 @@ related:
 - [[entra-agent-id]] — `uses` 下游身份是平台、用户还是 agent 自己，由令牌服务按会话换取
 - [[relationship-based-access-control]] — `uses` "授权通过"由关系判断给出
 - [[resident-vs-session-agent-runtime]] — `constrains` 令牌不进沙箱是两种运行形态共同的底线
+- [[ai-gateway]] — `uses` 凭据由出口处的可信中介注入，AI 网关的出站网关角色是一种实现
 
 ## 来源日记
 
@@ -94,3 +95,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 credential-out-of-sandbox `constrains` resident-vs-session-agent-runtime｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 627da55c
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 credential-out-of-sandbox `uses` ai-gateway｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8582c238
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 credential-out-of-sandbox `part-of` agent-runtime；批准关系 credential-out-of-sandbox `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8582c238

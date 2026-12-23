@@ -45,6 +45,7 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（待验证 · active）
+- [[recursive-self-improvement-c11]] RSI 里只有在运行中改模型权重的那一支属于在线学习——不改权重的自我改进落在 harness 层，按配方分轮离线训练也不算（待验证 · active）
 - [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（可用 · active）
 
 **说明本页关联的 Claim**
@@ -76,3 +77,7 @@ related:
 - [[控制论相关概念澄清]] — 在线学习双回路、自适应控制、硬判断标准、伪在线学习、三个致命问题、Harness-First 优先级
 - [[控制论与科学方法论]] — 控制论五层框架，在线学习作为运行时改参数层的定位
 - [[2026-03-21-The-Bitter-Lesson]] — RL 背景下的 learning vs harness 边界
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 online-learning `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 093a93c4

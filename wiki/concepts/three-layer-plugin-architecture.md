@@ -42,10 +42,14 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 
 ## 关联概念
 
-- [[harness-engineering]] — `part-of` CLAUDE.md 路由是 Harness 的一部分
+- [[harness-engineering]] — `implements` 用插件职责划分、交接协议和 CLAUDE.md 声明式路由落实 Harness 设计
 - [[claude-code-extension-system]] — `uses` 三层架构基于 Claude Code 扩展体系
 
 ## 来源日记
 
 - [[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]] — GSD + Superpowers + gstack 三层分析
 - [[Vibe-Coding系列09：开源框架融合实践|Vibe Coding系列09]] — 框架融合与路由
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 three-layer-plugin-architecture `implements` harness-engineering；去掉关系 three-layer-plugin-architecture `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 e484de3b

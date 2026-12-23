@@ -116,10 +116,13 @@ related_methods:
 
 ## 关联方法
 
-- [[pre-run-three-number-accounting]] — `extends` 到达 L2 后开跑前的算账判断式（σ_d / δ_min / δ_remain）
-- [[reward-design-three-inputs]] — `extends` L2 的 reward 怎么设计：三份输入与两本账分家
+- [[reward-design-three-inputs]] — `uses` L2 的 reward 怎么设计：三份输入与两本账分家
 
 ## 来源
 
 - [[Prompt优化系列02：成熟度阶梯]] — 三层阶梯、迁移阈值、prompt-optimizer 机制、system/user prompt 分工（2026-07-30）
 - [[FinOps系列02：数据飞轮与RSI]] — 中圈定义、阶梯与人退出程度、L1/L2 对应 RLHF/RLVR 式信号、L2→RSI 阈值开放问题、资产折旧（2026-09-26）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 prompt-optimization-maturity-ladder `uses` reward-design-three-inputs；去掉关系 prompt-optimization-maturity-ladder `extends` pre-run-three-number-accounting；去掉关系 prompt-optimization-maturity-ladder `extends` reward-design-three-inputs｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 4958d78c

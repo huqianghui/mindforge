@@ -63,3 +63,7 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 
 - [[Claude-Code系列02：learn-claude-code|learn-claude-code]] — Agent Loop 架构完整拆解
 - [[Claude-Code系列01：核心概念与设计哲学]] — 循环的继续原因、工具路由表与控制面
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-loop-architecture `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16087440

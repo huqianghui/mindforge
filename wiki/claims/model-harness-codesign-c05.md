@@ -9,7 +9,6 @@ tags:
 ### Claim: MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域
 - **ID**：model-harness-codesign-c05
 - **关于**：[[model-harness-codesign]]、[[model-context-protocol]]
-- **关于关系**：[[model-context-protocol]] `extends` [[model-harness-codesign]]
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-08
 - **最近更新**：2026-07-14
@@ -27,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 98fc0711
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 model-context-protocol `extends` model-…→（删）｜不变｜关系类型按用户裁决改写：model-context-protocol extends model-harness-codesign｜校验 5a3291f1

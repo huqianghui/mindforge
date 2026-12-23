@@ -54,7 +54,7 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 
 ## 关联概念
 
-- [[agent-paradigms]] — `part-of` ReAct 是三种经典范式之一
+- [[agent-paradigms]] — `is-a` 一种 Agent 范式（三种经典范式之一）：思考、行动、观察循环
 - [[agent-loop-architecture]] — `implements` ReAct 的 T-A-O 循环是 Agent Loop 的最小实现
 - [[feedback-loop]] — `uses` ReAct 每步 Observation 构成微观反馈闭环
 - [[negative-feedback]] — `uses` 每次 Observation 与预期的偏差驱动下一步 Thought
@@ -63,3 +63,7 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 
 - [[Agent范式与人类问题处理模式]] — ReAct 范式完整定义与人类认知对应
 - [[从Skill-Pattern到Agent-Runtime]] — ReAct 与 Skill Pattern 的组合关系
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 react-paradigm `is-a` agent-paradigms；去掉关系 react-paradigm `part-of` agent-paradigms｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9dcbcdcb

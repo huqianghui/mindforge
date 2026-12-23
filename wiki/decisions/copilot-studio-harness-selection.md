@@ -98,7 +98,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 - [[agent-harness]] — `uses` Copilot Studio 里怎么选 harness
 - [[agent-platform]] — `uses` 托管 platform 上的不可逆选择
-- [[harness-engineering]] — `extends` 产品内多 harness 并存的实例：定义在同一处、执行在三套服务里、建后不能互转
+- [[copilot-studio]] — `part-of` Copilot Studio 里建 agent 时的 harness 选型：定义在同一处、执行在三套服务里、建后不能互转
 - [[foundry-agent-type-selection]] — `contrasts` 同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线
 
 ## 关联方法
@@ -114,3 +114,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 - [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]] — 四种 harness 都调不到
 - [[Foundry-Agent与Copilot-Studio的选型]] — 与 Foundry Agent 的层级对比
 - [[Agent基础设施系列04：Framework层与三层串联]] — 四种 harness 在三层锁定矩阵中的位置（2026-11-02）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-studio-harness-selection `part-of` copilot-studio；去掉关系 copilot-studio-harness-selection `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 293d4129

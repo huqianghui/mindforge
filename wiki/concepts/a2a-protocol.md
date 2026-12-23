@@ -90,3 +90,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - [[2026-10-20-周二]] — 熟悉 A2A 与微服务架构的区别和联系，成文企业级 A2A 方案
 - [[企业级A2A方案：从微服务治理到Agent互操作层]] — 1.0 报文解剖、与微服务治理对照、Nacos Registry 现状、企业落地方案（2026-10-20）
 - [[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]] — 从 Agent CRD 生成 1.x 卡片、发现三层、发现与调用授权分离（2026-11-13）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 a2a-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f06a50aa

@@ -78,7 +78,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - 本页 `contrasts` [[og-rag]]：[[og-rag-c05]]、[[og-rag-c07]]
 - 本页 `contrasts` [[personal-knowledge-compiler]]：[[personal-knowledge-compiler-c07]]
 - 本页 `contrasts` [[pike-rag]]：[[graphrag-c03]]、[[pike-rag-c06]]
-- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
 - 本页 `part-of` [[rag-staged-rollout]]：[[rag-staged-rollout-c01]]
 - [[og-rag]] `contrasts` 本页：[[og-rag-c05]]、[[og-rag-c07]]
 - [[personal-knowledge-compiler]] `contrasts` 本页：[[personal-knowledge-compiler-c07]]
@@ -93,7 +93,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `part-of` RAG 架构里"在图上检索"的那一支，与向量 RAG、AgenticRAG 并列
+- [[rag-architecture-comparison]] — `is-a` 一种在图上检索的 RAG，与向量 RAG、AgenticRAG 并列
 - [[graph-engineering]] — `implements` graph engineering 含义③（知识图）最常见的工程形态
 - [[enterprise-ontology]] — `contrasts` 有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填
 - [[personal-knowledge-compiler]] — `contrasts` 模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图
@@ -115,3 +115,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - [[RAG系列02：三种方案各改了哪一环]] — 四环节里与 PIKE-RAG 的对照、综述式回答
 - [[RAG系列05：LLM抽取的知识怎么保证正确]] — 有据、忠实过关，合规、完整、真实无从对照
 - [[2026-12-08-周二]] — RAG 系列 01~05 成文（追踪任务"对比 graphrag 和 ontology"下的 ✅ 行）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 graphrag `is-a` rag-architecture-comparison；去掉关系 graphrag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 73cd53ed

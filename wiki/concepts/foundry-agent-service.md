@@ -56,7 +56,7 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 - 本页 `contrasts` [[copilot-studio]]：[[foundry-agent-service-c04]]
 - 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
 - 本页 `implements` [[agent-runtime]]：[[foundry-agent-service-c06]]
-- 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
+- 本页 `part-of` [[microsoft-ai-ecosystem]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[agent-harness]]：[[foundry-agent-service-c03]]
 - 本页 `uses` [[github-copilot]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[skill-pattern]]：[[foundry-agent-service-c05]]
@@ -71,7 +71,7 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 
 - [[agent-platform]] — `implements` Foundry 整体是托管 agent platform
 - [[agent-runtime]] — `implements` Hosted Agent 本身是托管的 agent runtime
-- [[azure-copilot-ecosystem]] — `part-of` Foundry Agent Service 是微软 Copilot / AI 生态里的 PaaS agent 运行时这一支
+- [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里的 PaaS agent 运行时这一支
 - [[copilot-studio]] — `contrasts` Copilot Studio 是 SaaS 构建产品，Foundry 是 PaaS 运行时，不在同一层，常分层组合
 - [[github-copilot]] — `uses` Foundry 托管 harness（`microsoft_copilot_preview`）用的就是 GitHub Copilot 的那套 Copilot harness
 - [[entra-agent-id]] — `uses` 每个 agent 签发 Entra agent identity，Prompt 与 Hosted 身份层同源
@@ -88,3 +88,7 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 - [[Foundry-Agent与Copilot-Studio的选型]] — 与 Copilot Studio、Voice Live 的分层关系、2026 Roadmap、硬约束与决策树
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — Microsoft Copilot harness in Foundry（公开预览）
 - [[AKS-Agent-Runtime系列10：为什么在AKS上自建]] — Hosted Agents 与 AKS 自建九篇逐项对照（2026-11-13）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 foundry-agent-service `part-of` microsoft-ai-ecosystem；去掉关系 foundry-agent-service `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c38d0f68

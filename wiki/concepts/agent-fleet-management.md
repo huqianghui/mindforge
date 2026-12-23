@@ -51,3 +51,7 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 - [[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]] — 两个范围、五个指标、两条分界、三朵云、跨云四类方案、换模型演练
 - [[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]] — Entra 窄义 fleet 与自建 fleet 的安全边界
 - [[Agent基础设施系列05：完整Agent方案的三条路线]] — 七层方案与微软栈边界
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-fleet-management `extends` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6c0eb03c

@@ -120,6 +120,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[agent-memory-lifecycle]] — `uses` 常驻形态多出的长期记忆层
 - [[llm-serving]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
 - [[skill-runtime]] — `contrasts` 同名不同物：skill 脚本的执行环境
+- [[reconciliation-loop]] — `uses` 回收与对账靠调和循环兜底
 
 ## 来源日记
 
@@ -133,3 +134,8 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]] — 原生机制守底线
 - [[AKS-Agent-Runtime系列12：常驻实例与会话调度]] — 常驻实例与会话调度两种形态
 - [[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]] — 常驻实现的治理覆盖与缺口
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-runtime `uses` reconciliation-loop｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c286e19b
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-runtime `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c286e19b

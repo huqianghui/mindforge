@@ -108,3 +108,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 - [[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]] — GSD + Superpowers 组合实践
 - [[Vibe-Coding系列08：三层插件架构|Vibe Coding系列08]] — 三层架构与定位分析
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 gsd-five-step-workflow `part-of` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 154e8613

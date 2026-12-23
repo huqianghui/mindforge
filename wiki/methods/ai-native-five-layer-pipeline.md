@@ -100,6 +100,8 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 
 - [[harness-engineering]] — `implements` Pipeline 是 Harness Engineering 的具体工作流实现
 - [[framework-selection]] — `uses` Pipeline 各阶段对应不同框架选型
+- [[ai-native-design-tools]] — `uses` 第一层（设计）用 AI-Native 设计工具产出视觉信息
+- [[harness-quality-gate]] — `uses` Step 4 / 5 的质量保障用 Harness 质量门禁
 
 ## 关联方法
 
@@ -112,3 +114,4 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 ## 修改记录
 
 - 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-native-five-layer-pipeline `implements` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 3f31a083
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 ai-native-five-layer-pipeline `uses` ai-native-design-tools；新增关系 ai-native-five-layer-pipeline `uses` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 21962668

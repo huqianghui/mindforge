@@ -52,7 +52,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[codex-desktop-architecture]] `uses` 本页：[[codex-desktop-architecture-c04]]
-- [[decision-policy-executor-split]] `extends` 本页：[[model-routing-c05]]
+- [[decision-policy-executor-split]] `implements` 本页：[[model-routing-c05]]
 - 本页 `uses` [[system-one-model]]：[[model-routing-c06]]
 - [[prefix-caching]] `constrains` 本页：[[model-routing-c07]]、[[prefix-caching-c12]]
 <!-- CLAIMS:END -->
@@ -82,3 +82,7 @@ related:
 - [[Caveman系列02：与RTK对比]] — 压缩双工具的对比，路由作为正交第三范式的定位背景
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — provider 层透明路由、任务级绑定、缓存总账算例、与规则匹配六维/轻量 LLM 八维对比、三类事实边界
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — Copilot Fusion：effort 三档与 Single / Cascade / Critique（2026-11-03）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-routing `extends` three-layer-token-optimization｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 965ce354

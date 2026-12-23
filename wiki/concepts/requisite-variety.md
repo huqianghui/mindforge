@@ -54,10 +54,13 @@ related:
 
 - [[cybernetics-agent-design]] — `grounds` 定律依据：约束维度必须匹配任务不确定性（Regulation 立场）
 - [[forward-deployed-engineer]] — `grounds` FDE 的存在条件（跨客户 variety 优势）与持续调节商业模式的理论地基
-- [[negative-feedback]] — `part-of` 同属 Ashby 控制论体系：负反馈是调节的机制，必要多样性是调节的容量条件
 - [[harness-engineering]] — `constrains` Harness 的约束丰富度下限由任务扰动多样性决定
 
 ## 来源日记
 
 - [[Vibe-Coding系列13：控制论指导Harness-Engineering]] — Regulation vs Optimization、定律的 Harness 侧应用
 - [[FDE职业进化论]] — 定律的组织/商业侧应用：FDE 存在条件三推论
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 requisite-variety `part-of` negative-feedback｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c0f9e4b0

@@ -70,6 +70,7 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 - [[context7]] — `uses` Context7 是 Context Engineering 的文档层工具
 - [[cybernetics-agent-design]] — `implements` Context 管理是共轭变换（表示层设计）的工程实践
 - [[claude-code-memory-system]] — `uses` 压缩后从磁盘重新注入指令，与"压缩 + 完整日志按需取回"同一思路
+- [[agent-search-tools]] — `uses` 信息获取靠 Agent 搜索工具；工具本身属于工具交互层
 
 ## 来源日记
 
@@ -84,3 +85,8 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 - [[Claude-Code系列01：核心概念与设计哲学]] — 上下文组装顺序、压缩的触发与对策
 - [[Agentic-Engineering：质量与成本一体化]] — 上下文腐化、分层加载与 MCP 裁剪
 - [[PKC系列03：Huabu与知识库的研究工作台]] — 空间上下文、跨会话延续的四种组织单位
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context-engineering `uses` agent-search-tools｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6679da34
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 context-engineering `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6679da34

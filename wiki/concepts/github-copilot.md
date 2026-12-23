@@ -49,7 +49,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 **说明本页关联的 Claim**
 
 - [[foundry-agent-service]] `uses` 本页：[[azure-copilot-ecosystem-c11]]
-- 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c11]]
+- 本页 `part-of` [[microsoft-ai-ecosystem]]：[[azure-copilot-ecosystem-c11]]
 - 本页 `uses` [[agent-harness]]：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c06]]
 <!-- CLAIMS:END -->
@@ -61,7 +61,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 
 ## 关联概念
 
-- [[azure-copilot-ecosystem]] — `part-of` GitHub Copilot 是微软 Copilot 生态里面向开发者与代码平台的那一支
+- [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里面向开发者与代码平台的那一支
 - [[agent-memory-lifecycle]] — `implements` Copilot Memory 与 Dreaming 是该页记忆生命周期机制的产品实现
 - [[copilot-studio]] — `contrasts` 同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent
 - [[harness-engineering]] — `implements` VS Code、CLI、app 统一到同一个 harness，harness 决定 agent 表现
@@ -76,3 +76,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — 五个入口、harness 与 Fusion、二次开发三层、治理与度量、竞争格局
 - [[GitHub-Copilot系列02：Memory、Dreaming与自我改进]] — Memory 与 Dreaming 的机制、放进 RSI 框架看
 - [[GitHub-Copilot系列03：Memory与Dreaming的分层配置]] — 企业 / 组织 / 个人 / 仓库四层设置、多组织取最严格、Disabled 反推排查
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 github-copilot `part-of` microsoft-ai-ecosystem；去掉关系 github-copilot `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 22125e8b

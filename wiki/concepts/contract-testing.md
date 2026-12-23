@@ -43,3 +43,7 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 ## 来源日记
 
 - [[2026-04-23-周四]] — Vibe Coding 系列12：测试环境即代码文章撰写
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 contract-testing `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8f1237b3

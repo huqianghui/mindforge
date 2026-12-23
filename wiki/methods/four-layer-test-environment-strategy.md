@@ -107,3 +107,4 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 four-layer-test-environment-strategy `extends` harness-quality-gate；去掉关系 four-layer-test-environment-strategy `extends` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 8a470272
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 four-layer-test-environment-strategy `extends` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8a470272

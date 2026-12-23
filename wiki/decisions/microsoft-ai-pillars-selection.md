@@ -93,7 +93,7 @@ related_methods: []
 
 ## 关联概念
 
-- [[azure-copilot-ecosystem]] — `part-of` 三支柱分工的选型落地
+- [[microsoft-ai-ecosystem]] — `part-of` 三支柱分工的选型落地
 - [[copilot-studio]] — `uses` 选项 A 的产品
 - [[foundry-agent-service]] — `uses` 选项 B、C 的产品
 - [[github-copilot]] — `uses` 选项 D 的产品
@@ -110,3 +110,4 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 microsoft-ai-pillars-selection `constrains` entra-agent-id｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 68534d42
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 microsoft-ai-pillars-selection `part-of` microsoft-ai-ecosystem；去掉关系 microsoft-ai-pillars-selection `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 3e2d0a7c

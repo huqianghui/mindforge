@@ -139,7 +139,6 @@ related_methods:
 
 ## 关联方法
 
-- [[pre-run-three-number-accounting]] — `extends` 把"开跑前先算三个数再决定"的纪律从训练预算迁到客户网络基线（UDP 门 + RTT / 丢包 / 下行）
 
 ## 来源
 
@@ -149,3 +148,8 @@ related_methods:
 - [[Voice-Live系列11：自建TURN中继]] — Azure 只下发 UDP TURN 的部署含义
 - [[2026-09-30-周三]] — 落地回填、实测回填与客户网络基线三段的当日记录
 - [[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] — E′ 级（端口语义被改）识别与 WS 下发兜底实测
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 weak-network-adaptive-degradation `extends` pre-run-three-number-accounting｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 93cf5572
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 weak-network-adaptive-degradation `extends` compute-locus-spectrum｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 93cf5572

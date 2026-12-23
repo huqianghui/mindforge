@@ -9,7 +9,7 @@ tags:
 ### Claim: 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由
 - **ID**：rag-architecture-comparison-c12
 - **关于**：[[rag-architecture-comparison]]、[[agentic-rag]]、[[graphrag]]、[[pike-rag]]
-- **关于关系**：[[agentic-rag]] `part-of` [[rag-architecture-comparison]]；[[graphrag]] `part-of` [[rag-architecture-comparison]]；[[pike-rag]] `part-of` [[rag-architecture-comparison]]
+- **关于关系**：[[agentic-rag]] `is-a` [[rag-architecture-comparison]]；[[graphrag]] `is-a` [[rag-architecture-comparison]]；[[pike-rag]] `is-a` [[rag-architecture-comparison]]
 - **来源**：[[RAG系列02：三种方案各改了哪一环]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-15
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 25a4f2a9
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 agentic-rag `part-of` rag-architecture-…→agentic-rag `is-a` rag-architecture-com…｜不变｜关系类型按用户裁决改写：agentic-rag part-of rag-architecture-comparison、graphrag part-of rag-architecture-comparison、pike-rag part-of rag-architecture-comparison｜校验 e204b83c

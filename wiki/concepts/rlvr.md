@@ -53,7 +53,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 **说明本页关联的 Claim**
 
 - 本页 `constrains` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c05]]
-- 本页 `part-of` [[reinforcement-learning]]：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
+- 本页 `is-a` [[reinforcement-learning]]：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
 - 本页 `uses` [[process-reward-model]]：[[process-reward-model-c03]]
 <!-- CLAIMS:END -->
 
@@ -63,7 +63,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 
 ## 关联概念
 
-- [[reinforcement-learning]] — `part-of` LLM RL 按 reward 来源分出的一支（另两支是 RLHF 与 RLCD）
+- [[reinforcement-learning]] — `is-a` 一种按 reward 来源划分的 LLM 强化学习（另两支是 RLHF 与 RLCD）
 - [[rejection-sampling-finetuning]] — `contrasts` 同一数据哲学（验证器挑出好答案写进权重），RAFT 用 SFT 更新、RLVR 用策略梯度
 - [[process-reward-model]] — `uses` 终点信号延迟稀疏时用 PRM 作近端代理
 - [[generation-evaluation-separation]] — `implements` 生成由策略做、判定交给独立验证器，是分离原则在训练循环里的落点
@@ -81,3 +81,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 - [[FinOps系列02：数据飞轮与RSI]] — RLHF 与 RLVR 对应两栏、覆盖面与延迟稀疏两个工程限制
 - [[TypeSafe-Jev：可校准的决策原语]] — RLHF / RLVR / RLCD 三种 reward 来源
 - [[Agent-Lightning系列07：强化学习与VERL入门]] — RLVR 定义与 VERL 中的可插拔位置
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rlvr `is-a` reinforcement-learning；去掉关系 rlvr `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f14dfcfc

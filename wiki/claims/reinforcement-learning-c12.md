@@ -9,7 +9,7 @@ tags:
 ### Claim: RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标
 - **ID**：reinforcement-learning-c12
 - **关于**：[[reinforcement-learning]]、[[cost-per-task]]、[[rlvr]]
-- **关于关系**：[[rlvr]] `part-of` [[reinforcement-learning]]
+- **关于关系**：[[rlvr]] `is-a` [[reinforcement-learning]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]、[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 9424c76c
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 rlvr `part-of` reinforcement-learning→rlvr `is-a` reinforcement-learning｜不变｜关系类型按用户裁决改写：rlvr part-of reinforcement-learning｜校验 a96a09cf

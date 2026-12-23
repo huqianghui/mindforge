@@ -172,3 +172,4 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 resident-vs-session-agent-runtime `constrains` credential-out-of-sandbox；去掉关系 resident-vs-session-agent-runtime `constrains` relationship-based-access-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 629ee4ff
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 resident-vs-session-agent-runtime `extends` foundry-agent-type-selection；批准关系 resident-vs-session-agent-runtime `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 629ee4ff

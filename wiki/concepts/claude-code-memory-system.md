@@ -46,16 +46,20 @@ Claude Code 拥有一套完整的六层记忆与持久化体系——从硬性�
 
 ## 关联概念
 
-- [[claude-code-extension-system]] — `extends` Memory 系统与 Skills/Agents/Commands 扩展层协同工作
 - [[claude-code-agent-subagent]] — `uses` Subagent Memory 依赖 Agent/Subagent 进程隔离架构
 - [[personal-knowledge-compiler]] — `grounds` PKC 的 Auto Memory 和 Agent 记忆是知识编译系统的持久化基础
 - [[context-engineering]] — `implements` 压缩后从磁盘重新注入规则，是"不删原件、只换工作集"的上下文压缩做法
 - [[terminal-multiplexer-for-ai]] — `uses` tmux 持久会话与 Session 记忆互补
 - [[global-workspace-llm]] — `contrasts` 外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的"状态保持"
 - [[agent-memory-lifecycle]] — `contrasts` 前者靠分层与人工提权管理记忆，本页靠核对、投票、过期自动管理
+- [[agent-harness]] — `part-of` 一个具体 harness（Claude Code）的记忆与指令加载子系统
 
 ## 来源日记
 
 - [[Claude-Code系列05：六层记忆体系]] — 六层记忆体系的原文：加载策略、压缩存活规则、Memory 与 CLAUDE.md 的 framing 差异
 - [[2026-04-13-周一]] — Claude Code 记忆全景文章创作、Memory 文件结构分析
 - [[GitHub-Copilot系列02：Memory、Dreaming与自我改进]] — Copilot 文档与 Claude Code 踩坑得出同一"事实 vs 规则"分层（2026-11-03）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 claude-code-memory-system `part-of` agent-harness；去掉关系 claude-code-memory-system `extends` claude-code-extension-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a776fb07

@@ -67,3 +67,7 @@ related:
 - [[2026-08-29-周六]] — Computer Use 系列六成文（Skill 可见但 runtime 缺失实测）
 - [[Agent基础设施系列04：Framework层与三层串联]] — harness 是否平台代码决定与 runtime 是否绑死（2026-11-02）
 - [[AKS-Agent-Runtime系列08：模型接入层]] — Messages → Responses 网关转换、Claude Code 与 Codex 对照、IS_SANDBOX（2026-11-13）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 harness-portability-spectrum `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 17c858be

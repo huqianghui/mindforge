@@ -133,3 +133,4 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-sandbox `part-of` aca-sandboxes；去掉关系 agent-sandbox `part-of` agent-in-sandbox-remote-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 c49eda16
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-sandbox `part-of` agent-infra-three-layers；批准关系 agent-sandbox `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c49eda16

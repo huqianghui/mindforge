@@ -73,3 +73,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 - [[AKS-Agent-Runtime系列01补充：Kata运行时与节点池]] — 换的是哪一层、Kata 节点镜像、混跑单向、资源账实测
 - [[Agent基础设施系列02：Kubernetes上的Agent沙箱]] — Kata 是 VM 还是容器、与 microVM 的关系
 - [[Agent基础设施系列11：AKS与ACA的沙箱选型]] — 与 ACA microVM 的逐项对比
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 kata-containers `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 48815eef

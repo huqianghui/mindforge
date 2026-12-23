@@ -40,7 +40,7 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 
 **说明本页关联的 Claim**
 
-- 本页 `extends` [[model-context-protocol]]：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
+- 本页 `part-of` [[model-context-protocol]]：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -55,8 +55,7 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 
 ## 关联概念
 
-- [[model-context-protocol]] — `extends` MCP 本身的定义与 runtime 落点
-- [[context-engineering]] — `part-of` MCP 是 Context Engineering 的工具接入层
+- [[model-context-protocol]] — `part-of` MCP 的子话题：与 CLI 怎么取舍、context 膨胀与 tool search
 - [[opencli]] — `contrasts` OpenCLI 为 CLI 路线提供标准化接口描述
 - [[rtk-token-compression]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现两条工具集成路线的不同取舍
 - [[a2a-protocol]] — `contrasts` MCP 管 Agent↔工具，A2A 管 Agent↔Agent；两者可嵌套（被委派的 Agent 内部用 MCP 调工具）
@@ -69,3 +68,7 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 - [[Azure-Copilot生态：Skills、MCP与Agents的协作]] — Azure Skills 的 MCP/CLI 分工实证
 - [[Codex-Desktop系列04：Computer-Use藏身之处]] — MCP 作同产品内 CLI↔native helper 解耦协议的非典型用法
 - [[Blender系列02：操作入口与官方MCP安装]] — MCP 效率归因辨析与运行/分发两层面
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 mcp-vs-cli `part-of` model-context-protocol；去掉关系 mcp-vs-cli `extends` model-context-protocol；去掉关系 mcp-vs-cli `part-of` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 18f21108

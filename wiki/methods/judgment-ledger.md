@@ -115,3 +115,4 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 ## 修改记录
 
 - 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜新增关系 judgment-ledger `part-of` personal-knowledge-compiler；去掉关系 judgment-ledger `part-of` personal-knowledge-compiler-workflow｜—｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 946b65bd
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 judgment-ledger `part-of` personal-knowledge-compiler｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 946b65bd

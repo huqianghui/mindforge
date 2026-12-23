@@ -9,7 +9,6 @@ tags:
 ### Claim: 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同
 - **ID**：method-agnostic-c04
 - **关于**：[[method-agnostic]]、[[automatic-prompt-optimization]]
-- **关于关系**：[[automatic-prompt-optimization]] `part-of` [[method-agnostic]]
 - **来源**：[[automatic-prompt-optimization]]、[[rejection-sampling-finetuning]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-07-02
@@ -28,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:00｜迁移（第 8 批）｜首次出现 2026-06→2026-06-29；证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.85→0.5｜按 wiki/_scoring.md 整理证据项；「首次出现」原只写到月份，按所引两个页面的创建日期补为 2026-06-29｜校验 d16b616e
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 automatic-prompt-optimization `part-of`…→（删）｜不变｜关系类型按用户裁决改写：automatic-prompt-optimization part-of method-agnostic｜校验 1f8b4a8b

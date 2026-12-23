@@ -56,12 +56,12 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 **说明本页关联的 Claim**
 
-- [[agentic-rag]] `part-of` 本页：[[rag-architecture-comparison-c12]]
+- [[agentic-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
 - [[fabric-iq]] `part-of` 本页：[[rag-architecture-comparison-c02]]
-- [[graphrag]] `part-of` 本页：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
+- [[graphrag]] `is-a` 本页：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
 - [[llm-wiki]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
-- [[og-rag]] `part-of` 本页：[[rag-architecture-comparison-c13]]
-- [[pike-rag]] `part-of` 本页：[[rag-architecture-comparison-c12]]
+- [[og-rag]] `is-a` 本页：[[rag-architecture-comparison-c13]]
+- [[pike-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
 - 本页 `contrasts` [[llm-wiki]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 <!-- CLAIMS:END -->
 
@@ -96,3 +96,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[2026-05-28-AgenticRAG]] — 把检索控制权交给模型：四工具迭代与消融
 - [[qmd与Foundry-IQ的RAG能力对比]] — RAG 对比分析
 - [[2026-04-12-周日]] — Azure 企业级 LLM Wiki 架构方案探索
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 rag-architecture-comparison `part-of` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f6ba3459

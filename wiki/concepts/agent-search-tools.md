@@ -40,9 +40,12 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 
 ## 关联概念
 
-- [[context-engineering]] — `part-of` 搜索工具是 Context Engineering 的信息获取层
 
 ## 来源日记
 
 - [[Agent搜索三剑客：Exa、Tavily与Context7]] — 搜索工具对比与配置
 - [[Agent-Reach与OpenCLI]] — 检索、访问、描述、执行四层工具栈
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-search-tools `part-of` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 da39a3ee

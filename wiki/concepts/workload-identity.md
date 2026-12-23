@@ -62,3 +62,7 @@ related:
 - [[Agent基础设施系列05：完整Agent方案的三条路线]] — 开源身份积木
 - [[Agent基础设施系列03：kagent与Agent-Substrate]] — Substrate 每 actor 一张 SPIFFE 证书
 - [[AKS-Agent-Runtime系列04：出站治理与逐请求授权]] — 出站网关凭 Pod 证书认身份
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 workload-identity `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a63f3a5c

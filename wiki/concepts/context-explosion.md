@@ -62,3 +62,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 ## 来源日记
 
 - [[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]] — Context 爆炸问题的系统分析
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 context-explosion `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 db04599d

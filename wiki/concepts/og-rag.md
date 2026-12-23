@@ -53,7 +53,7 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 - [[graphrag]] `contrasts` 本页：[[og-rag-c05]]、[[og-rag-c07]]
 - 本页 `contrasts` [[graphrag]]：[[og-rag-c05]]、[[og-rag-c07]]
 - 本页 `contrasts` [[pike-rag]]：[[og-rag-c07]]
-- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c13]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c13]]
 - [[ontology-learning]] `contrasts` 本页：[[ontology-learning-c09]]
 - [[pike-rag]] `contrasts` 本页：[[og-rag-c07]]
 <!-- CLAIMS:END -->
@@ -64,7 +64,7 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `part-of` RAG 架构里重做知识加工、由本体事先定结构的一支
+- [[rag-architecture-comparison]] — `is-a` 一种重做知识加工、由本体事先定结构的 RAG
 - [[enterprise-ontology]] — `uses` 本体在这里只当抽取模板：规定一条事实由哪些字段组成
 - [[graphrag]] — `contrasts` 结构由人定 vs LLM 通用抽取；整组事实召回 vs 实体邻域与社区报告
 - [[pike-rag]] — `contrasts` 同为对 GraphRAG 短板的回应：人用本体定结构 vs LLM 从语料归纳结构；彼此无引用
@@ -75,3 +75,7 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 - [[2026-12-14-OG-RAG]] — 构建三步、超边即键值对集合、检索与执行器、贪心最优说过头、实验读法、决策模型、微软三条线、抽取验收
 - [[RAG系列02：三种方案各改了哪一环]] — OG-RAG 作为第四种改法、三份工作的时间与关系
 - [[2026-12-14-周一]] — OG-RAG 论文笔记成文
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 og-rag `is-a` rag-architecture-comparison；去掉关系 og-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 97b598bd

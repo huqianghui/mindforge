@@ -55,6 +55,7 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 - [[harness-engineering]] — `uses` Harness 资产库是三资产之一；"Harness 是长出来的、必须可拆卸"支撑"不可能教完"论证
 - [[personal-knowledge-compiler]] — `uses` 跨客户模式库的编译机制：日记捕获 → LLM 编译 → 人工审核 → 知识演进
 - [[ai-skill-formation]] — `uses` "复杂决策场景 AI 是放大器而非替代器"支撑信任资本的基础能力前提
+- [[one-person-team]] — `extends` FDE 的 2-3 人精英组把一人团队模式延伸到交付组织层
 
 ## 关联方法
 
@@ -63,3 +64,7 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 ## 来源日记
 
 - [[FDE职业进化论]] — Regulator 视角、三资产乘法、伙伴制商业模式、团队组织设计（2026-05-30）
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 forward-deployed-engineer `extends` one-person-team｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 06e89583

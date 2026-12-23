@@ -114,3 +114,4 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-session-control-plane `constrains` foundry-agent-type-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 84acf912
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-session-control-plane `part-of` agent-infra-three-layers；批准关系 agent-session-control-plane `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 84acf912

@@ -44,6 +44,7 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[recursive-self-improvement-c08]] RSI = Recursive Self-Improvement（用改进后的能力再改进自己），不是 recurrent 也不指"递归超级智能"；它是数据飞轮去掉人之后的样子，进内圈的判据是"写得出验证器"（待验证 · active）
 - [[recursive-self-improvement-c09]] 同一个产品的记忆系统会横跨 L1~L3——用户明示是 L1、AI 开 PR 人审是 L2、自写自验自淘汰是 L3，改进机制固定所以到不了 L4（待验证 · active）
 - [[recursive-self-improvement-c10]] 同在 L3，研究方法与产品的分界是门控位置——研究方法上线前先在同批任务上与旧版本比较，产品先上线、靠使用中的投票评估（待验证 · active）
+- [[recursive-self-improvement-c11]] RSI 里只有在运行中改模型权重的那一支属于在线学习——不改权重的自我改进落在 harness 层，按配方分轮离线训练也不算（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -76,7 +77,6 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[automatic-prompt-optimization]] — `uses` APO 是 prompt 层固定机制自我改进（L3）的代表
 - [[data-flywheel]] — `contrasts` 飞轮默认人在环、积累数据与资本、季度级；RSI 目标人不在环、积累能力本身、小时到天级
 - [[generation-evaluation-separation]] — `constrains` 评估门控必须独立于优化目标，否则系统可以通过改变计分方式制造提升
-- [[harness-engineering]] — `extends` 把 harness（prompt、skill、工具、流程、记忆）作为可被自动改进的对象 $H$
 
 ## 来源日记
 
@@ -86,3 +86,8 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[FinOps系列02：数据飞轮与RSI]] — RSI 术语澄清、飞轮对照、进内圈判据（2026-09-26，从 continual-self-improving-ai 迁入）
 - [[2026-11-03-周二]] — GitHub Copilot 系列 02 成文：Memory 与 Dreaming 放进 RSI 框架拆解
 - [[GitHub-Copilot系列02：Memory、Dreaming与自我改进]] — L1~L3 定位、门控对照表、两种 dreaming、五问检验
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 recursive-self-improvement `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a28c61ab
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 recursive-self-improvement `extends` continual-self-improving-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a28c61ab

@@ -37,8 +37,11 @@ Fitness Functions（架构适应度函数）是 Neal Ford 等人在《Building E
 
 ## 关联概念
 
-- [[harness-quality-gate]] — `extends` 适应度函数将质量门禁从固定检查扩展为可演化的架构评估
 
 ## 来源日记
 
 - [[2026-04-23-周四]] — Vibe Coding 系列11 中详细阐述适应度函数概念与工具
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 fitness-functions `extends` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 da39a3ee

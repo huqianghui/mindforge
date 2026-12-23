@@ -61,8 +61,6 @@ related:
 
 - [[cost-per-task]] — `grounds` 校准是"人工验证成本"项能从复核 100% 降到复核被标记部分的机制，直接改变迁栏阈值的可达性
 - [[harness-quality-gate]] — `grounds` 门控阈值只有在校准成立时才是有意义的信号；阈值策略至少三个输入（校准后概率、错误成本、复核成本）
-- [[generation-evaluation-separation]] — `extends` 校准把"评估"从判对错细化到"判断自己判对的概率"；结果标签回流是评估侧独立于生成侧的数据前提
-- [[reinforcement-learning]] — `extends` RLCD 是 RLHF / RLVR 之外的第三条训练目标：优化对象从人类偏好 / 可验证正确性换成校准过的概率分布
 
 ## 来源日记
 
@@ -72,3 +70,7 @@ related:
 - [[FinOps系列02：数据飞轮与RSI]] — 第五节校准进入 FinOps 账本的方式
 - [[FinOps系列03：落地提纲]] — 置信度校准待核实项与 verify_minutes 分记
 - [[Computer-Use与Browser-Use系列08：Jev与Codex实践]] — confidence 门控实测形态与"阈值未校准"边界
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 confidence-calibration `extends` generation-evaluation-separation；去掉关系 confidence-calibration `extends` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 20f9a992

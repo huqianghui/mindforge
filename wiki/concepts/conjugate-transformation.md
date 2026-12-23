@@ -67,3 +67,7 @@ related:
 ## 来源日记
 
 - [[控制论与科学方法论]] — Section 3.2 共轭变换的完整定义与工程映射
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 conjugate-transformation `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 929a5ccd

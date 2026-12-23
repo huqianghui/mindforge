@@ -39,7 +39,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- [[automatic-prompt-optimization]] `part-of` 本页：[[method-agnostic-c04]]
 - [[environment-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
 - 本页 `contrasts` [[environment-agnostic]]：[[method-agnostic-c06]]
 <!-- CLAIMS:END -->
@@ -55,7 +54,6 @@ related:
 ## 关联概念
 
 - [[bitter-lesson]] — `implements` method-agnostic 阶梯让优化方法可随算力升级，体现"计算胜过人工设计"
-- [[agent-lightning]] — `part-of` method-agnostic 是 agent-lightning 的核心设计原则，本页是该原则的归口
 - [[verl]] — `contrasts` VERL 在 RL 引擎内部实现"算法可插拔"，是同一原则在更低一层的表达
 
 > 反向入边（在对方页面声明，此处仅备注不重复建边）：[[automatic-prompt-optimization]] 与 [[rejection-sampling-finetuning]] 各以 `part-of` 指向本页（三级阶梯的两档）；[[prompt-optimization-tool-selection]] 以 method-agnostic 是否用得上作为选型关键。
@@ -67,3 +65,7 @@ related:
 ## 来源日记
 
 - 归口自 agent-lightning 系列 02/03/07/08 与 SkillOpt 源码篇，非单篇日记，故不列具体日记条目。
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 method-agnostic `part-of` agent-lightning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 54f6961f

@@ -60,3 +60,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 - [[2026-04-11-周六]] — Testcontainers 技术栈调查与研究；Harness 质量门禁中的 CI 集成测试
 - [[2026-04-12-周日]] — 追踪任务延续
 - [[2026-04-23-周四]] — Vibe Coding 系列12 深度分析：docker-compose vs Testcontainers 本质区别、12 语言生态、测试分层策略
+
+## 修改记录
+
+- 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 testcontainers `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 30ec9b2d
