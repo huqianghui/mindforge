@@ -132,12 +132,13 @@ function ClaimsChart({ history }: { history: History }) {
         <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
         <XAxis dataKey="date" tickFormatter={shortDate} fontSize={11} />
         <YAxis yAxisId="n" fontSize={11} />
-        <YAxis yAxisId="c" orientation="right" domain={[0.5, 1]} fontSize={11} />
+        <YAxis yAxisId="c" orientation="right" domain={[0, 1]} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} fontSize={11} />
         <Tooltip />
         <Legend />
         <Area yAxisId="n" type="monotone" dataKey="active" name="active" stackId="s" stroke={ACTIVE_COLOR} fill={ACTIVE_COLOR} fillOpacity={0.5} />
         <Area yAxisId="n" type="monotone" dataKey="stale" name="stale" stackId="s" stroke={STALE_COLOR} fill={STALE_COLOR} fillOpacity={0.6} />
-        <Line yAxisId="c" type="monotone" dataKey="avgConfidence" name="平均置信度" stroke="#37474f" dot={false} />
+        {/* 旧快照没有等级，这条线从迁移到证据项等级后开始 */}
+        <Line yAxisId="c" type="monotone" dataKey="usableShare" name="可用及以上占比" stroke="#37474f" dot={false} connectNulls={false} />
       </ComposedChart>
     </ResponsiveContainer>
   );

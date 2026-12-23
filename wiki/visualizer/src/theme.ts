@@ -19,6 +19,18 @@ export const RELATION_COLORS: Record<string, string> = {
   untyped: '#95A5A6',
 };
 
+// Claim 等级（由 wiki/scripts/claim_scoring.py 按证据项计算，见 wiki/_scoring.md），从低到高
+export const GRADES = ['待验证', '可用', '已验证'] as const;
+export const GRADE_COLORS: Record<string, string> = {
+  待验证: '#ffb74d',
+  可用: '#4A90D9',
+  已验证: '#43a047',
+};
+export const GRADE_MUI: Record<string, 'warning' | 'primary' | 'success'> = { 待验证: 'warning', 可用: 'primary', 已验证: 'success' };
+
+// 边的依据强弱（export-graph.py 按指向这条边的 Claim 等级算出）
+export const SUPPORT_LEVELS = ['有依据', '依据弱', '无依据'] as const;
+
 export const NODE_SIZE_MIN = 4;
 export const NODE_SIZE_MAX = 20;
 

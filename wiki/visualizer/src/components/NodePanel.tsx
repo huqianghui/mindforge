@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
-import LinearProgress from '@mui/material/LinearProgress';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -12,7 +11,7 @@ import Link from '@mui/material/Link';
 import CloseIcon from '@mui/icons-material/Close';
 import { docHash, useContentIndex } from '../docs/content';
 import type { GraphNode, WikiLink } from '../types';
-import { NODE_COLORS, NODE_TYPE_LABELS, RELATION_COLORS, RELATION_TYPE_LABELS } from '../theme';
+import { GRADE_COLORS, GRADES, NODE_COLORS, NODE_TYPE_LABELS, RELATION_COLORS, RELATION_TYPE_LABELS } from '../theme';
 
 interface NodePanelProps {
   node: GraphNode | null;
@@ -21,10 +20,22 @@ interface NodePanelProps {
   onNavigate: (nodeId: string) => void;
 }
 
-function confidenceColor(c: number): 'success' | 'warning' | 'error' {
-  if (c >= 0.7) return 'success';
-  if (c >= 0.4) return 'warning';
-  return 'error';
+// 边的依据强弱：有可用以上的 Claim 说明它 = 有依据；只有待验证的 = 依据弱；没有 = 无依据
+const SUPPORT_STYLE: Record<string, { color: string; border: string }> = {
+  有依据: { color: '#2e7d32', border: '#43a047' },
+  依据弱: { color: '#e65100', border: '#ffb74d' },
+  无依据: { color: '#9e9e9e', border: '#e0e0e0' },
+};
+
+function SupportChip({ link }: { link: WikiLink }) {
+  const s = link.candidate ? '候选' : link.support;
+  if (!s) return null;
+  const st = SUPPORT_STYLE[s] ?? { color: '#757575', border: '#bdbdbd' };
+  return (
+    <Chip label={s} size="small" variant="outlined"
+      title={link.evidence?.length ? `说明这条边的 Claim：${link.evidence.join('、')}` : '还没有 Claim 说明这条边'}
+      sx={{ fontSize: 10, height: 18, color: st.color, borderColor: st.border }} />
+  );
 }
 
 // 关系描述：短则完整平铺，长则夹到 3 行 + hover 显示完整。
@@ -125,7 +136,7 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
 
         {pageDoc && (
           <Link href={docHash(pageDoc.path)} variant="body2" sx={{ display: 'inline-block', mt: 1 }}>
-            阅读完整页面 →
+            阅读节点原文 →
           </Link>
         )}
 
@@ -140,8 +151,8 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
 
       <Box sx={{ p: 2 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-          论断 ({node.claims.length}) &mdash; 平均置信度{' '}
-          {(node.avg_confidence * 100).toFixed(0)}%
+          论断 ({node.claims.length}) &mdash;{' '}
+          {GRADES.slice().reverse().map((g) => `${g} ${node.grade_counts?.[g] ?? 0}`).join(' · ')}
         </Typography>
         {node.claims.map((claim, i) => (
           <Box key={i} sx={{ mb: 1.5 }}>
@@ -149,14 +160,14 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
               {claim.statement}
             </Typography>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <LinearProgress
-                variant="determinate"
-                value={claim.confidence * 100}
-                color={confidenceColor(claim.confidence)}
-                sx={{ flex: 1, height: 6, borderRadius: 3 }}
+              <Chip
+                label={claim.grade || '待验证'}
+                size="small"
+                title={claim.evidence_items?.map((e) => `${e.kind}｜${e.date}｜${e.stance}`).join('\n') || '没有证据项'}
+                sx={{ fontSize: 10, height: 18, color: '#fff', bgcolor: GRADE_COLORS[claim.grade] ?? GRADE_COLORS['待验证'] }}
               />
-              <Typography variant="caption" sx={{ minWidth: 32 }}>
-                {(claim.confidence * 100).toFixed(0)}%
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {claim.time_class} · 证据 {claim.evidence_items?.length ?? 0} 项
               </Typography>
               <Chip
                 label={claim.status}
@@ -182,7 +193,7 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
         {outgoing.length > 0 && (
           <>
             <Typography variant="caption" sx={{ fontWeight: 600, display: 'block', mb: 0.5 }}>
-              出边（本页指向别处）
+              出边（本节点指向别处）
             </Typography>
             <List dense disablePadding>
               {outgoing.map((l, i) => (
@@ -210,6 +221,7 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
                       <Typography variant="body2" sx={{ fontWeight: 500 }}>
                         {l.target}
                       </Typography>
+                      <SupportChip link={l} />
                     </Box>
                     {l.description && <RelationDescription text={l.description} />}
                   </Box>
@@ -222,7 +234,7 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
         {incoming.length > 0 && (
           <>
             <Typography variant="caption" sx={{ fontWeight: 600, display: 'block', mt: 1, mb: 0.5 }}>
-              入边（别处指向本页）
+              入边（别处指向本节点）
             </Typography>
             <List dense disablePadding>
               {incoming.map((l, i) => (
@@ -253,6 +265,7 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
                       <Typography variant="caption" sx={{ color: 'text.disabled' }}>
                         &rarr;
                       </Typography>
+                      <SupportChip link={l} />
                     </Box>
                     {l.description && <RelationDescription text={l.description} />}
                   </Box>

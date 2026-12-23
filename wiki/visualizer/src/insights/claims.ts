@@ -10,9 +10,14 @@ export interface ClaimRow {
   tags: string[];
   /** 关联这个节点的 gap 主题 slug（来自差距报告 trends 的 nodes） */
   gaps: string[];
+  claimId: string;
   statement: string;
-  confidence: number;
+  /** 待验证 / 可用 / 已验证 */
+  grade: string;
   status: string;
+  timeClass: string;
+  lastVerified: string;
+  evidenceCount: number;
   source: string;
   firstSeen: string;
   lastUpdated: string;
@@ -31,9 +36,13 @@ export function flatten(graph: WikiGraph, nodeGaps: Map<string, string[]> = new 
       category: n.category || UNCATEGORIZED,
       tags: n.tags,
       gaps: nodeGaps.get(n.id) ?? [],
+      claimId: c.id,
       statement: c.statement,
-      confidence: c.confidence,
+      grade: c.grade || '待验证',
       status: c.status,
+      timeClass: c.time_class,
+      lastVerified: c.last_verified,
+      evidenceCount: c.evidence_items?.length ?? 0,
       source: c.source,
       firstSeen: c.first_seen,
       lastUpdated: c.last_updated,
@@ -49,11 +58,11 @@ export interface Filters {
   tag: string | null;
   gap: string | null; // gap 主题 slug
   month: string | null; // last_updated 的 YYYY-MM
-  conf: [number, number];
+  grades: string[];
   q: string;
 }
 
-export const EMPTY: Filters = { types: [], statuses: [], categories: [], tag: null, gap: null, month: null, conf: [0, 1], q: '' };
+export const EMPTY: Filters = { types: [], statuses: [], categories: [], tag: null, gap: null, month: null, grades: [], q: '' };
 
 export function apply(rows: ClaimRow[], f: Filters, except?: keyof Filters): ClaimRow[] {
   const q = f.q.trim().toLowerCase();
@@ -65,7 +74,7 @@ export function apply(rows: ClaimRow[], f: Filters, except?: keyof Filters): Cla
       (except === 'tag' || !f.tag || r.tags.includes(f.tag)) &&
       (except === 'gap' || !f.gap || r.gaps.includes(f.gap)) &&
       (except === 'month' || !f.month || r.lastUpdated.startsWith(f.month)) &&
-      (except === 'conf' || (r.confidence >= f.conf[0] && r.confidence <= f.conf[1])) &&
+      (except === 'grades' || f.grades.length === 0 || f.grades.includes(r.grade)) &&
       (!q || r.statement.toLowerCase().includes(q) || r.nodeTitle.toLowerCase().includes(q)),
   );
 }
@@ -74,7 +83,6 @@ export function apply(rows: ClaimRow[], f: Filters, except?: keyof Filters): Cla
 export function parseFilters(query: string): Filters {
   const p = new URLSearchParams(query);
   const list = (k: string) => (p.get(k) ? p.get(k)!.split(',').filter(Boolean) : []);
-  const conf = (p.get('conf') ?? '').split('-').map(Number);
   return {
     types: list('type'),
     statuses: list('status'),
@@ -82,7 +90,7 @@ export function parseFilters(query: string): Filters {
     tag: p.get('tag'),
     gap: p.get('gap'),
     month: p.get('month'),
-    conf: conf.length === 2 && conf.every((x) => !Number.isNaN(x)) ? [conf[0], conf[1]] : [0, 1],
+    grades: list('grade'),
     q: p.get('q') ?? '',
   };
 }
@@ -95,7 +103,7 @@ export function stringifyFilters(f: Filters): string {
   if (f.tag) p.set('tag', f.tag);
   if (f.gap) p.set('gap', f.gap);
   if (f.month) p.set('month', f.month);
-  if (f.conf[0] > 0 || f.conf[1] < 1) p.set('conf', `${f.conf[0]}-${f.conf[1]}`);
+  if (f.grades.length) p.set('grade', f.grades.join(','));
   if (f.q) p.set('q', f.q);
   return p.toString();
 }

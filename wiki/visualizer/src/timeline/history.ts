@@ -24,8 +24,8 @@ export interface GraphPoint {
   claims: number;
   active: number;
   stale: number;
-  lowConfidence: number;
-  avgConfidence: number;
+  /** 可用及以上的 Claim 占比；迁移到证据项等级之前的快照为 null */
+  usableShare: number | null;
   categories: Record<string, number>;
 }
 

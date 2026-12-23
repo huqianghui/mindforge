@@ -57,7 +57,7 @@ export default function Detail({ item, history, related, contributes, onSelect, 
             {item.node.summary.replace(/\*\*/g, '')}
           </Typography>
           <Typography variant="caption" sx={{ display: 'block', mt: 1, color: 'text.secondary' }}>
-            {item.node.claims_count} 条 Claims · 平均置信度 {item.node.avg_confidence.toFixed(2)} · {item.node.category || '未分类'}
+            {item.node.claims_count} 条 Claims · 可用及以上 {(item.node.grade_counts?.['可用'] ?? 0) + (item.node.grade_counts?.['已验证'] ?? 0)} 条 · {item.node.category || '未分类'}
           </Typography>
         </>
       )}

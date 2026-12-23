@@ -6,8 +6,8 @@ import type { Filters } from '../insights/claims';
 // 建议卡片：固定规则 + 固定阈值，以数据自身的日期为基准（不看今天），同一份数据每次结果相同。
 // 每张卡写清"依据"（数字怎么说）和"动作"（该做什么），并给出涉及的节点与洞察页的筛选入口。
 
-export const LOW_CONFIDENCE = 0.6;
-export const CONFIDENT_BUT_STALE = 0.8;
+// 等级由 wiki/scripts/claim_scoring.py 按证据项算出；这里只读，不重算
+const USABLE = ['可用', '已验证'];
 export const MOSTLY_STALE_SHARE = 0.8;
 export const MOSTLY_STALE_MIN_CLAIMS = 5;
 export const STALE_CATEGORY_SHARE = 0.8;
@@ -48,8 +48,8 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
   const claims = nodes.flatMap((n) => n.claims.map((c) => ({ n, c })));
   const staleOf = (n: WikiNode) => n.claims.filter((c) => c.status === 'stale').length;
 
-  // 行动：曾经很有把握、现在过时——最值得复核的一批
-  const confidentStale = claims.filter(({ c }) => c.status === 'stale' && c.confidence >= CONFIDENT_BUT_STALE);
+  // 行动：等级已到可用以上、但已过时效——回答里最容易被当真，最值得先复核
+  const confidentStale = claims.filter(({ c }) => c.status === 'stale' && USABLE.includes(c.grade));
   if (confidentStale.length) {
     const byNode = new Map<WikiNode, number>();
     for (const { n } of confidentStale) byNode.set(n, (byNode.get(n) ?? 0) + 1);
@@ -57,11 +57,11 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
     out.push({
       id: 'confident-stale',
       level: 'act',
-      title: '曾经很有把握、现在过时的结论',
-      evidence: `${confidentStale.length} 条 Claim 置信度 ≥ ${CONFIDENT_BUT_STALE} 却已标为 stale，分布在 ${byNode.size} 个节点；占全部 Claim 的 ${pct(confidentStale.length / claims.length)}。`,
-      moves: ['从下面 Claim 最多的节点开始，逐条判断"仍成立 / 已被推翻 / 需要更新数字"', '仍成立的改回 active 并补上新的证据日期'],
+      title: '有证据支撑、但已过时效的结论',
+      evidence: `${confidentStale.length} 条 Claim 等级为可用或已验证，却已超过时效标为 stale，分布在 ${byNode.size} 个节点；占全部 Claim 的 ${pct(confidentStale.length / claims.length)}。`,
+      moves: ['从下面 Claim 最多的节点开始用 /revalidate 复核，逐条判断"确认 / 修订 / 降级 / 退役"', '仍成立的追加一条新日期的证据项，状态由脚本算回 active'],
       targets: top.slice(0, 12).map(([n, k]) => nodeTarget(n, `${k} 条`)),
-      insights: { statuses: ['stale'], conf: [CONFIDENT_BUT_STALE, 1] },
+      insights: { statuses: ['stale'], grades: USABLE },
     });
   }
 
@@ -74,8 +74,8 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
       id: 'mostly-stale-nodes',
       level: 'act',
       title: '大部分结论已过时的节点',
-      evidence: `${mostlyStale.length} 个节点有 ≥ ${MOSTLY_STALE_MIN_CLAIMS} 条 Claim，且 ≥ ${pct(MOSTLY_STALE_SHARE)} 是 stale。这些页面整体可能已经落后于现状。`,
-      moves: ['优先重读这些节点的来源文章，整页更新而不是逐条修补', '确实过时的主题，在页面开头写明"历史记录"以免误用'],
+      evidence: `${mostlyStale.length} 个节点有 ≥ ${MOSTLY_STALE_MIN_CLAIMS} 条 Claim，且 ≥ ${pct(MOSTLY_STALE_SHARE)} 是 stale。这些节点整体可能已经落后于现状。`,
+      moves: ['优先重读这些节点的来源文章，整体更新而不是逐条修补', '确实过时的主题，在节点开头写明"历史记录"以免误用'],
       targets: mostlyStale.slice(0, 12).map((n) => nodeTarget(n, `${staleOf(n)}/${n.claims.length} stale`)),
       insights: { statuses: ['stale'] },
     });
@@ -96,7 +96,7 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
         id: `stale-category:${cat}`,
         level: 'act',
         title: `「${cat}」整体过时`,
-        evidence: `这个分类 ${ns.length} 个节点、${cl.length} 条 Claim，其中 ${pct(share)} 是 stale，平均置信度 ${(cl.reduce((s, c) => s + c.confidence, 0) / cl.length).toFixed(2)}。`,
+        evidence: `这个分类 ${ns.length} 个节点、${cl.length} 条 Claim，其中 ${pct(share)} 是 stale，可用及以上占 ${pct(cl.filter((c) => USABLE.includes(c.grade)).length / cl.length)}。`,
         moves: ['先确认这个方向是否还在关注：不再关注就归档，仍关注就安排一次集中更新', '更新时顺便补方法页，让概念能落到可操作的步骤'],
         targets: ns.map((n) => nodeTarget(n)),
         insights: { categories: [cat] },
@@ -119,18 +119,18 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
     });
   }
 
-  // 核查：低置信度
-  const low = claims.filter(({ c }) => c.confidence < LOW_CONFIDENCE);
+  // 核查：待验证（只有推断或二手来源支撑）
+  const low = claims.filter(({ c }) => !USABLE.includes(c.grade));
   if (low.length) {
     const ns = [...new Set(low.map(({ n }) => n))];
     out.push({
-      id: 'low-confidence',
+      id: 'unverified',
       level: 'check',
-      title: '低置信度的结论',
-      evidence: `${low.length} 条 Claim 置信度 < ${LOW_CONFIDENCE}，分布在 ${ns.length} 个节点。`,
-      moves: ['补一个独立来源再判断：能证实就提高置信度，证实不了就标注"待验证"'],
+      title: '待验证的结论',
+      evidence: `${low.length} 条 Claim 等级为待验证（只有推断、二手来源，或只读了摘要），分布在 ${ns.length} 个节点。`,
+      moves: ['补一条一手来源（官方文档、实验论文全文）或亲历证据，等级由脚本重算', '补不到就保持待验证，回答里引用时注明'],
       targets: ns.map((n) => nodeTarget(n)),
-      insights: { conf: [0, Number((LOW_CONFIDENCE - 0.05).toFixed(2))] },
+      insights: { grades: ['待验证'] },
     });
   }
 
@@ -144,7 +144,7 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
       level: 'check',
       title: '只有一个来源的节点',
       evidence: `${single.length} 个节点有 ≥ ${SINGLE_SOURCE_MIN_CLAIMS} 条 Claim，但全部来自同一篇文章，尚未经过交叉验证。`,
-      moves: ['为 Claim 最多的几个节点各找一篇不同来源的材料', '两个来源说法不一致时，把分歧写进页面'],
+      moves: ['为 Claim 最多的几个节点各找一篇不同来源的材料', '两个来源说法不一致时，把分歧写进节点'],
       targets: single.slice(0, 12).map((n) => nodeTarget(n, `${n.claims.length} 条`)),
     });
   }
@@ -207,7 +207,7 @@ export function buildSuggestions(graph: WikiGraph, history: History | null): Sug
       id: 'recent',
       level: 'note',
       title: `最近 ${RECENT_DAYS} 天学了什么`,
-      evidence: `截至 ${ref}：新建 ${recentPages.length} 个 wiki 页面，${recentClaims.length} 条 Claim 有更新，涉及 ${ns.length} 个节点。`,
+      evidence: `截至 ${ref}：新建 ${recentPages.length} 个 wiki 节点，${recentClaims.length} 条 Claim 有更新，涉及 ${ns.length} 个节点。`,
       moves: ['趁记忆新鲜，给这些节点补上与旧知识的关系'],
       targets: [
         ...recentPages.map(([p]) => ({ label: p.split('/').pop()!.replace(/\.md$/, ''), path: p })),

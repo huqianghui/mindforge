@@ -145,8 +145,9 @@ def graph_snapshots(vault: Path) -> list:
             "claims": len(claims),
             "active": sum(c.get("status") == "active" for c in claims),
             "stale": sum(c.get("status") == "stale" for c in claims),
-            "lowConfidence": sum(c.get("confidence", 1) < 0.6 for c in claims),
-            "avgConfidence": round(sum(c.get("confidence", 0) for c in claims) / len(claims), 3) if claims else 0,
+            # 可用及以上的占比；2026-12-23 迁移到证据项等级之前的快照没有 grade，记为 None（图上不画）
+            "usableShare": (round(sum(c.get("grade") in ("可用", "已验证") for c in claims) / len(claims), 3)
+                            if claims and all("grade" in c for c in claims) else None),
             "categories": {c["name"]: len(c.get("members", [])) for c in g.get("categories", [])},
         })
     return points
