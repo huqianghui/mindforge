@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1226" width="1400" height="1226" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1400" height="1226" fill="#f8f7f4"/>
+<text x="50" y="56" font-size="26" font-weight="700" fill="#111827">一条 Claim 的解剖</text>
+<text x="50" y="90" font-size="16" fill="#4b5563">左边据一条真实 Claim 简化（出处换成了一般描述）；右边是每组字段由谁写、对应 nanopublication 的哪一部分</text>
+<rect x="50" y="150" width="820" height="932" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="70" y="138" font-size="14" fill="#6b7280">prefix-caching-c03.md</text>
+<rect x="62" y="174" width="6" height="31" rx="3" fill="#2563eb"/>
+<text x="82" y="194" font-size="15" font-weight="700" fill="#1f2937">### Claim: Hybrid 模型做前缀缓存，难点在同时管两套异构缓存</text>
+<line x1="876" y1="189.5" x2="910" y2="189.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="189.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="195.5" font-size="16" font-weight="700" fill="#111827">论断</text>
+<rect x="1032" y="176.5" width="104" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1084.0" y="194.5" text-anchor="middle" font-size="13" fill="#2563eb">LLM 抽取</text>
+<rect x="1144" y="176.5" width="48" height="26" rx="4" fill="#7c3aed"/>
+<text x="1168.0" y="194.5" text-anchor="middle" font-size="13" fill="#ffffff">断言</text>
+<rect x="62" y="227" width="6" height="31" rx="3" fill="#c2410c"/>
+<text x="82" y="247" font-size="15" fill="#1f2937">- ID：prefix-caching-c03</text>
+<line x1="876" y1="242.5" x2="910" y2="242.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="242.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="248.5" font-size="16" font-weight="700" fill="#111827">身份</text>
+<rect x="1032" y="229.5" width="146" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1105.0" y="247.5" text-anchor="middle" font-size="13" fill="#c2410c">脚本分配，永不修改</text>
+<rect x="1186" y="229.5" width="76" height="26" rx="4" fill="#475569"/>
+<text x="1224.0" y="247.5" text-anchor="middle" font-size="13" fill="#ffffff">发布信息</text>
+<rect x="62" y="280" width="6" height="60" rx="3" fill="#2563eb"/>
+<text x="82" y="300" font-size="15" fill="#1f2937">- 关于：[[prefix-caching]]</text>
+<text x="82" y="329" font-size="15" fill="#1f2937">- 关于关系：（这条没有）</text>
+<line x1="876" y1="310.0" x2="910" y2="310.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="310.0" r="3.5" fill="#94a3b8"/>
+<text x="920" y="316.0" font-size="16" font-weight="700" fill="#111827">挂在哪</text>
+<rect x="1032" y="297.0" width="104" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1084.0" y="315.0" text-anchor="middle" font-size="13" fill="#2563eb">LLM 提议</text>
+<rect x="1144" y="297.0" width="48" height="26" rx="4" fill="#7c3aed"/>
+<text x="1168.0" y="315.0" text-anchor="middle" font-size="13" fill="#ffffff">断言</text>
+<text x="1204" y="315.0" font-size="13" fill="#0f766e">→ 节点、边</text>
+<rect x="62" y="362" width="6" height="89" rx="3" fill="#2563eb"/>
+<text x="82" y="382" font-size="15" fill="#1f2937">- 来源：[[推理架构系列 02：Prefix-Caching]]</text>
+<text x="82" y="411" font-size="15" fill="#1f2937">- 首次出现：2026-06-22</text>
+<text x="82" y="440" font-size="15" fill="#1f2937">- 最近更新：2026-11-07</text>
+<line x1="876" y1="406.5" x2="910" y2="406.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="406.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="412.5" font-size="16" font-weight="700" fill="#111827">出处与时间</text>
+<rect x="1032" y="393.5" width="104" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1084.0" y="411.5" text-anchor="middle" font-size="13" fill="#2563eb">LLM 填写</text>
+<rect x="1144" y="393.5" width="48" height="26" rx="4" fill="#0e7490"/>
+<text x="1168.0" y="411.5" text-anchor="middle" font-size="13" fill="#ffffff">溯源</text>
+<rect x="62" y="473" width="6" height="118" rx="3" fill="#c2410c"/>
+<text x="82" y="493" font-size="15" fill="#1f2937">- 最近核实：2026-11-07</text>
+<text x="82" y="522" font-size="15" fill="#1f2937">- 等级：待验证</text>
+<text x="82" y="551" font-size="15" fill="#1f2937">- 置信度：0.5</text>
+<text x="82" y="580" font-size="15" fill="#1f2937">- 状态：active</text>
+<line x1="876" y1="532.0" x2="910" y2="532.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="532.0" r="3.5" fill="#94a3b8"/>
+<text x="920" y="538.0" font-size="16" font-weight="700" fill="#111827">派生字段</text>
+<rect x="1032" y="519.0" width="174" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1119.0" y="537.0" text-anchor="middle" font-size="13" fill="#c2410c">脚本计算，LLM 不写</text>
+<rect x="62" y="613" width="6" height="31" rx="3" fill="#2563eb"/>
+<text x="82" y="633" font-size="15" fill="#1f2937">- 时效类别：产品与服务</text>
+<line x1="876" y1="628.5" x2="910" y2="628.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="628.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="634.5" font-size="16" font-weight="700" fill="#111827">时效类别</text>
+<rect x="1032" y="615.5" width="104" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1084.0" y="633.5" text-anchor="middle" font-size="13" fill="#2563eb">LLM 提议</text>
+<rect x="1144" y="615.5" width="76" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1182.0" y="633.5" text-anchor="middle" font-size="13" fill="#c2410c">脚本校验</text>
+<rect x="62" y="666" width="6" height="118" rx="3" fill="#2563eb"/>
+<text x="82" y="686" font-size="15" fill="#1f2937">- 证据：</text>
+<text x="106" y="715" font-size="15" fill="#1f2937">- 推断｜2026-06-22｜支持｜[[来源文章]]</text>
+<text x="106" y="744" font-size="15" fill="#1f2937">- 第三方文章｜2026-06-22｜支持｜[推理框架仓库的 issue]</text>
+<text x="106" y="773" font-size="15" fill="#1f2937">- 第三方文章｜2026-11-07｜支持｜[同一仓库另一个 issue]｜复核时核对</text>
+<line x1="876" y1="725.0" x2="910" y2="725.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="725.0" r="3.5" fill="#94a3b8"/>
+<text x="920" y="731.0" font-size="16" font-weight="700" fill="#111827">证据项</text>
+<rect x="1032" y="712.0" width="174" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1119.0" y="730.0" text-anchor="middle" font-size="13" fill="#2563eb">LLM 追加，只增不删</text>
+<rect x="1214" y="712.0" width="48" height="26" rx="4" fill="#0e7490"/>
+<text x="1238.0" y="730.0" text-anchor="middle" font-size="13" fill="#ffffff">溯源</text>
+<text x="1274" y="730.0" font-size="13" fill="#0f766e">→ 材料</text>
+<rect x="62" y="806" width="6" height="31" rx="3" fill="#2563eb"/>
+<text x="82" y="826" font-size="15" fill="#1f2937">- 复核：2026-11-07 确认——依据：仓库 issue 里的默认行为</text>
+<line x1="876" y1="821.5" x2="910" y2="821.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="821.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="827.5" font-size="16" font-weight="700" fill="#111827">复核</text>
+<rect x="1032" y="808.5" width="90" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1077.0" y="826.5" text-anchor="middle" font-size="13" fill="#2563eb">LLM 写</text>
+<rect x="1130" y="808.5" width="132" height="26" rx="13" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<text x="1196.0" y="826.5" text-anchor="middle" font-size="13" fill="#15803d">含义改变要人裁决</text>
+<rect x="1270" y="808.5" width="48" height="26" rx="4" fill="#0e7490"/>
+<text x="1294.0" y="826.5" text-anchor="middle" font-size="13" fill="#ffffff">溯源</text>
+<rect x="62" y="859" width="6" height="31" rx="3" fill="#2563eb"/>
+<text x="82" y="879" font-size="15" fill="#1f2937">- 限定：[[另一条 Claim]] — 一句说明（这条没有）</text>
+<line x1="876" y1="874.5" x2="910" y2="874.5" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="874.5" r="3.5" fill="#94a3b8"/>
+<text x="920" y="880.5" font-size="16" font-weight="700" fill="#111827">Claim 关系</text>
+<rect x="1032" y="861.5" width="174" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1119.0" y="879.5" text-anchor="middle" font-size="13" fill="#2563eb">源 Claim 一侧写</text>
+<rect x="1214" y="861.5" width="48" height="26" rx="4" fill="#7c3aed"/>
+<text x="1238.0" y="879.5" text-anchor="middle" font-size="13" fill="#ffffff">断言</text>
+<text x="1274" y="879.5" font-size="13" fill="#0f766e">→ 另一条 Claim</text>
+<rect x="62" y="912" width="6" height="60" rx="3" fill="#6b7280"/>
+<text x="82" y="932" font-size="15" fill="#6b7280">&gt; Hybrid 模型里全注意力层和线性层交错存在，</text>
+<text x="82" y="961" font-size="15" fill="#6b7280">&gt; 两套缓存的粒度、生命周期都不同……</text>
+<line x1="876" y1="942.0" x2="910" y2="942.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="942.0" r="3.5" fill="#94a3b8"/>
+<text x="920" y="948.0" font-size="16" font-weight="700" fill="#111827">引文块</text>
+<rect x="1032" y="929.0" width="188" height="26" rx="13" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1126.0" y="947.0" text-anchor="middle" font-size="13" fill="#6b7280">给人读的说明，不参与计算</text>
+<rect x="1228" y="929.0" width="48" height="26" rx="4" fill="#7c3aed"/>
+<text x="1252.0" y="947.0" text-anchor="middle" font-size="13" fill="#ffffff">断言</text>
+<rect x="62" y="994" width="6" height="60" rx="3" fill="#c2410c"/>
+<text x="82" y="1014" font-size="15" font-weight="700" fill="#1f2937">## 修改记录</text>
+<text x="82" y="1043" font-size="15" fill="#1f2937">- 2026-12-23｜迁移｜新增证据 推断/支持…｜等级 （无）→待验证｜…</text>
+<line x1="876" y1="1024.0" x2="910" y2="1024.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<circle cx="876" cy="1024.0" r="3.5" fill="#94a3b8"/>
+<text x="920" y="1030.0" font-size="16" font-weight="700" fill="#111827">修改记录</text>
+<rect x="1032" y="1011.0" width="132" height="26" rx="13" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1098.0" y="1029.0" text-anchor="middle" font-size="13" fill="#c2410c">写入接口自动生成</text>
+<rect x="1172" y="1011.0" width="76" height="26" rx="4" fill="#475569"/>
+<text x="1210.0" y="1029.0" text-anchor="middle" font-size="13" fill="#ffffff">发布信息</text>
+<text x="50" y="1116" font-size="15" font-weight="700" fill="#111827">谁写</text>
+<rect x="110" y="1100" width="14" height="20" rx="3" fill="#2563eb"/><text x="132" y="1116" font-size="14" fill="#374151">LLM</text>
+<rect x="215" y="1100" width="14" height="20" rx="3" fill="#c2410c"/><text x="237" y="1116" font-size="14" fill="#374151">脚本或写入接口</text>
+<rect x="380" y="1100" width="14" height="20" rx="3" fill="#15803d"/><text x="402" y="1116" font-size="14" fill="#374151">人</text>
+<text x="570" y="1116" font-size="15" font-weight="700" fill="#111827">nanopublication</text>
+<rect x="710" y="1100" width="14" height="20" rx="3" fill="#7c3aed"/><text x="732" y="1116" font-size="14" fill="#374151">断言</text>
+<rect x="810" y="1100" width="14" height="20" rx="3" fill="#0e7490"/><text x="832" y="1116" font-size="14" fill="#374151">溯源</text>
+<rect x="910" y="1100" width="14" height="20" rx="3" fill="#475569"/><text x="932" y="1116" font-size="14" fill="#374151">发布信息</text>
+<text x="50" y="1156" font-size="14" fill="#6b7280">往外连的线有四种：「关于」指向节点，「关于关系」指向边，证据项指向材料，Claim 关系指向另一条 Claim。</text>
+</svg>
