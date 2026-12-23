@@ -3,6 +3,8 @@ title: "AI-Native Five-Layer Pipeline"
 aliases:
   - "AI-Native 五层开发流水线"
   - "AI-Native Development Pipeline"
+  - "AI-Native 五层开发 Pipeline"
+  - "五层 Pipeline"
 created: "2026-04-13"
 updated: "2026-11-07"
 tags:
@@ -14,7 +16,6 @@ tags:
   - superpowers
 method_type: "pipeline"
 related_concepts:
-  - "[[ai-native-pipeline]]"
   - "[[harness-engineering]]"
   - "[[framework-selection]]"
 related_methods:
@@ -83,6 +84,7 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[ai-native-five-layer-pipeline-c01]] 五层 Pipeline 是思维模式的转换（待验证 · active）
 - [[ai-native-five-layer-pipeline-c02]] 每阶段输出的 context 类型完全不同（待验证 · active）
+- [[ai-native-pipeline-c01]] 从 Figma 直接让 AI 写代码效果差（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录
@@ -91,10 +93,11 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 
 （暂无实践记录）
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2
+- 2026-11-07：/revalidate 全库复核（证据分类）——确认 3（原 ai-native-pipeline）
+- 2026-12-23：同义词合并——原概念节点 AI-Native Development Pipeline（ai-native-pipeline）讲的是同一件事，并入本节点：别名、章节、Claim 与关联一并迁入
 
 ## 关联概念
 
-- [[ai-native-pipeline]] — `implements` 此方法的概念定义页
 - [[harness-engineering]] — `implements` Pipeline 是 Harness Engineering 的具体工作流实现
 - [[framework-selection]] — `uses` Pipeline 各阶段对应不同框架选型
 
@@ -105,3 +108,7 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 ## 来源
 
 - [[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]] — AI-Native 开发实践：从 Figma 到 Spec-Delta 工作流
+
+## 修改记录
+
+- 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-native-five-layer-pipeline `implements` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 3f31a083

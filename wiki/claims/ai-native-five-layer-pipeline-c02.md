@@ -8,7 +8,7 @@ tags:
 
 ### Claim: 每阶段输出的 context 类型完全不同
 - **ID**：ai-native-five-layer-pipeline-c02
-- **关于**：[[ai-native-five-layer-pipeline]]、[[ai-native-pipeline]]
+- **关于**：[[ai-native-five-layer-pipeline]]
 - **来源**：[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -29,3 +29,4 @@ tags:
 
 - 2026-12-23 13:01｜迁移（第 8 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 97ecba95
 - 2026-12-23 13:01｜Claude Code（合并重复）｜关于 ai-native-five-layer-pipeline→ai-native-five-layer-pipeline、ai-…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 9e309258
+- 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜关于 ai-native-five-layer-pipeline、ai-native…→ai-native-five-layer-pipeline｜不变｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 0f8a2dae

@@ -17,7 +17,6 @@ related_concepts:
   - "[[fitness-functions]]"
   - "[[harness-quality-gate]]"
 related_methods:
-  - "[[harness-five-dimension-quality-gate]]"
 ---
 
 # Four-Layer Architecture Quality Gate（四层架构质量门禁）
@@ -97,8 +96,12 @@ related_methods:
 
 ## 关联方法
 
-- [[harness-five-dimension-quality-gate]] — `extends` 从五维线性扩展为四层递进，增加 AI Review 层
+- [[harness-quality-gate]] — `extends` 从五维线性扩展为四层递进，增加 AI Review 层
 
 ## 来源
 
 - [[Vibe-Coding系列11：架构测试全景]] — 四层门禁完整设计
+
+## 修改记录
+
+- 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜去掉关系 four-layer-architecture-quality-gate `extends` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 e06eb52e

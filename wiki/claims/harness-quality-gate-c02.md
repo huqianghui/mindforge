@@ -8,7 +8,7 @@ tags:
 
 ### Claim: ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代
 - **ID**：harness-quality-gate-c02
-- **关于**：[[harness-quality-gate]]、[[architecture-testing]]、[[harness-five-dimension-quality-gate]]
+- **关于**：[[harness-quality-gate]]、[[architecture-testing]]
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-04-11
@@ -30,3 +30,4 @@ tags:
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 71838c99
 - 2026-12-23 11:45｜Claude Code（合并重复）｜关于 harness-quality-gate、architecture…→harness-quality-gate、architecture…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 596f1f84
+- 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜关于 harness-quality-gate、architecture-testi…→harness-quality-gate、architecture-testi…｜不变｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 3d322c35

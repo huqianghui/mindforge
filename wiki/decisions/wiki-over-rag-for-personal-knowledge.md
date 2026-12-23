@@ -13,7 +13,6 @@ related_concepts:
   - "[[personal-knowledge-compiler]]"
   - "[[rag-architecture-comparison]]"
 related_methods:
-  - "[[personal-knowledge-compiler-workflow]]"
 ---
 
 # LLM Wiki 优于 RAG：个人知识管理架构
@@ -52,7 +51,7 @@ related_methods:
 ## 影响范围
 
 - **受影响的概念**：[[llm-wiki]]、[[personal-knowledge-compiler]]
-- **受影响的方法**：[[personal-knowledge-compiler-workflow]] 完全基于此决策
+- **受影响的方法**：[[personal-knowledge-compiler]] 完全基于此决策
 
 ## 验证状态
 
@@ -88,10 +87,14 @@ related_methods:
 
 ## 关联方法
 
-- [[personal-knowledge-compiler-workflow]] — `produces` 基于此决策的工作流
+- [[personal-knowledge-compiler]] — `produces` 基于此决策的工作流
 
 ## 来源
 
 - [[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]] — PKC 实践
 - [[2026-04-23-周四]] — 取消 RAG+Wiki 合并方案，确认两者是不同范式
 - [[Graph-Engineering的三重含义]] — 图 vs 向量胜负域独立基准、按问题类型路由共识、LightRAG/Mem0 评测警示
+
+## 修改记录
+
+- 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜新增关系 wiki-over-rag-for-personal-knowledge `produces` personal-knowledge-compiler；去掉关系 wiki-over-rag-for-personal-knowledge `produces` personal-knowledge-compiler-workflow｜—｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 4afbdb88

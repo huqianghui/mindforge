@@ -16,7 +16,7 @@ method_type: "quality-gate"
 related_concepts:
   - "[[cybernetics-agent-design]]"
   - "[[regulation-first-design]]"
-  - "[[harness-five-dimension-quality-gate]]"
+  - "[[harness-quality-gate]]"
 related_methods:
   - "[[ai-native-five-layer-pipeline]]"
 ---
@@ -98,7 +98,7 @@ related_methods:
 ## 关联概念
 
 - [[cybernetics-agent-design]] — `implements` 本方法是控制论五层的实践落地工具
-- [[harness-five-dimension-quality-gate]] — `contrasts` 质量门禁关注运行时检查，Design Sheet 关注设计时检查
+- [[harness-quality-gate]] — `contrasts` 质量门禁关注运行时检查，Design Sheet 关注设计时检查
 
 ## 关联方法
 
@@ -108,3 +108,7 @@ related_methods:
 ## 来源
 
 - [[控制论与科学方法论]] — 第四节 Harness Design Sheet
+
+## 修改记录
+
+- 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 cybernetics-harness-design-sheet `contrasts` harness-quality-gate；去掉关系 cybernetics-harness-design-sheet `contrasts` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 8e4e7dc3

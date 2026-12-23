@@ -23,7 +23,7 @@ related_concepts:
   - "[[computer-use]]"
   - "[[prefix-caching]]"
 related_methods:
-  - "[[harness-five-dimension-quality-gate]]"
+  - "[[harness-quality-gate]]"
 ---
 
 # Decision-Policy-Executor Split（决策-策略-执行三分）
@@ -135,7 +135,7 @@ related_methods:
 
 ## 关联方法
 
-- [[harness-five-dimension-quality-gate]] — `extends` 质量门禁从代码/架构维度延伸到运行时决策：门控信号从布尔开关变成带 confidence 的阈值策略
+- [[harness-quality-gate]] — `extends` 质量门禁从代码/架构维度延伸到运行时决策：门控信号从布尔开关变成带 confidence 的阈值策略
 
 ## 来源
 
@@ -143,3 +143,7 @@ related_methods:
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — 三角色分工、四个 typed 问题、确定性规则表、与规则匹配六维、与轻量 LLM 八维、四量平衡与缓存算例、三类事实边界、jev-router 代码
 - [[TypeSafe-Jev：可校准的决策原语]] — "组合而非替代、confidence 阈值是交接点"的概念依据
 - [[2026-09-27-周日]] — 主任务"熟悉和使用 Jev 模型"三篇成文 + jev-router 提交
+
+## 修改记录
+
+- 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 decision-policy-executor-split `extends` harness-quality-gate；去掉关系 decision-policy-executor-split `extends` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 ea0c4bdd

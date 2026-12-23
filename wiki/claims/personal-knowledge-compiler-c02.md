@@ -8,8 +8,8 @@ tags:
 
 ### Claim: LLM Wiki 模型——LLM 是维护者不是问答者
 - **ID**：personal-knowledge-compiler-c02
-- **关于**：[[personal-knowledge-compiler]]、[[llm-wiki]]、[[personal-knowledge-compiler-workflow]]、[[wiki-over-rag-for-personal-knowledge]]
-- **关于关系**：[[personal-knowledge-compiler]] `implements` [[llm-wiki]]；[[personal-knowledge-compiler-workflow]] `grounds` [[llm-wiki]]；[[wiki-over-rag-for-personal-knowledge]] `grounds` [[llm-wiki]]
+- **关于**：[[personal-knowledge-compiler]]、[[llm-wiki]]、[[wiki-over-rag-for-personal-knowledge]]
+- **关于关系**：[[personal-knowledge-compiler]] `implements` [[llm-wiki]]；[[wiki-over-rag-for-personal-knowledge]] `grounds` [[llm-wiki]]
 - **来源**：[[PKC系列01：从日记到知识库|从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -32,3 +32,4 @@ tags:
 - 2026-12-23 11:54｜迁移（第 5 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、著作/支持｜等级 （无）→可用；置信度 0.7→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8f12b77a
 - 2026-12-23 11:54｜Claude Code（合并重复）｜关于 personal-knowledge-compiler、llm-w…→personal-knowledge-compiler、llm-w…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 fcbdc2f8
 - 2026-12-23 13:02｜Claude Code（合并修复）｜关于关系 personal-knowledge-compiler `implem…→personal-knowledge-compiler `implem…｜不变｜合并重复时漏并被删条目的「关于关系」，从 git 历史取回补上｜校验 9cb7e937
+- 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜关于 personal-knowledge-compiler、llm-wiki、pe…→personal-knowledge-compiler、llm-wiki、wi…；关于关系 personal-knowledge-compiler `implements…→personal-knowledge-compiler `implements…｜不变｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 cf35fc50

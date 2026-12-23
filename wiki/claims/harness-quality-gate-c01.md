@@ -8,7 +8,7 @@ tags:
 
 ### Claim: 质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试
 - **ID**：harness-quality-gate-c01
-- **关于**：[[harness-quality-gate]]、[[harness-five-dimension-quality-gate]]
+- **关于**：[[harness-quality-gate]]
 - **来源**：[[2026-04-11-周六]]
 - **首次出现**：2026-04-11
 - **最近更新**：2026-04-12
@@ -29,3 +29,4 @@ tags:
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 22795463
 - 2026-12-23 11:45｜Claude Code（合并重复）｜关于 harness-quality-gate→harness-quality-gate、harness-five…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 3d2b233b
+- 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜关于 harness-quality-gate、harness-five-dimen…→harness-quality-gate｜不变｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 ae239c53

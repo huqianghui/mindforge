@@ -1,2 +1,5 @@
 # 合并或退役的节点：slug 永不复用。格式：slug<TAB>并入的节点<TAB>日期<TAB>理由
 voice-cascaded-pipeline	cascaded-pipeline	2026-12-23	同义词合并：与 cascaded-pipeline 讲同一个语音级联管线架构（用户裁决）
+ai-native-pipeline	ai-native-five-layer-pipeline	2026-12-23	同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline
+harness-five-dimension-quality-gate	harness-quality-gate	2026-12-23	同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入
+personal-knowledge-compiler-workflow	personal-knowledge-compiler	2026-12-23	同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入

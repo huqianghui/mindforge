@@ -174,7 +174,6 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### Vibe Coding 框架与工作流
 
-- [[ai-native-pipeline]] — AI-Native 五层开发 Pipeline
 - [[framework-selection]] — Vibe Coding 框架选型：规范驱动 vs 方法论
 - [[three-layer-plugin-architecture]] — GSD + Superpowers + gstack 三层插件架构
 - [[spec-driven-development]] — SDD：Power Inversion（代码服务于规格）+ 规格/验证双轨演进
@@ -322,7 +321,6 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 ### Workflow（工作流）
 
 - [[agent-in-sandbox-remote-control]] — 把 coding agent 装进沙箱、本地只遥控：固化基线 → 凭据 → 起沙箱送代码 → 发任务 → 取回收尾；脚本与 Agents window 两种遥控器
-- [[personal-knowledge-compiler-workflow]] — 日记到知识库编译流程；跨几天的研究放在 wiki 之外的研究现场，结果用研究简报回到 Claim 流程
 - [[judgment-ledger]] — 判断账本：看结果前写预测 → 打类型 → 记改判 → 按类型季度汇总预测命中率、首查命中率、下场比例 → 换场景复测；不进 Claim
 - [[gsd-five-step-workflow]] — GSD 五步开发工作流
 - [[reward-design-three-inputs]] — Reward 设计三份输入与两本账分家：验收分不动、优化 reward 按信噪比设计、盲选反推权重
@@ -340,7 +338,6 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### Quality Gate（质量门禁）
 
-- [[harness-five-dimension-quality-gate]] — Harness 五维质量门禁
 - [[cybernetics-harness-design-sheet]] — 控制论 Harness Design Sheet：五层设计维度检查表
 - [[ontology-coverage-testing]] — 本体覆盖测试：覆盖清单 → 绑定检查 → 按关系路径出题 → 硬规则确定性检查 → 线上查询记录 → 多跳两条路对照（尚无实践）
 

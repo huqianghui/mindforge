@@ -15,7 +15,7 @@ method_type: "pipeline"
 related_concepts:
   - "[[harness-engineering]]"
   - "[[one-person-team]]"
-  - "[[ai-native-pipeline]]"
+  - "[[ai-native-five-layer-pipeline]]"
 related_methods:
   - "[[gsd-five-step-workflow]]"
 ---
@@ -105,7 +105,7 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 
 - [[harness-engineering]] — `implements` 约束系统（Step 5）正是 Harness Engineering 的实践
 - [[one-person-team]] — `grounds` 六步进化的最终状态对应 One Person Team 概念
-- [[ai-native-pipeline]] — `extends` 扩展了 AI-Native 开发流水线的采纳视角
+- [[ai-native-five-layer-pipeline]] — `extends` 扩展了 AI-Native 开发流水线的采纳视角
 
 ## 关联方法
 
@@ -116,3 +116,7 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 - [[2026-04-15-周三]] — 根据 Mitchell Hashimoto 文章重构日常工作模式
 - [Mitchell Hashimoto: My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) — 原文
 - [从AI怀疑论者到重度用户：一位资深工程师的六步进化之路](https://news.qq.com/rain/a/20260206A04LU500) — 中文解读
+
+## 修改记录
+
+- 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜新增关系 ai-adoption-six-step-evolution `extends` ai-native-five-layer-pipeline；去掉关系 ai-adoption-six-step-evolution `extends` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 c828e225

@@ -18,7 +18,7 @@ related_concepts:
   - "[[confidence-calibration]]"
   - "[[critical-thinking]]"
 related_methods:
-  - "[[personal-knowledge-compiler-workflow]]"
+  - "[[personal-knowledge-compiler]]"
 ---
 
 # Judgment Ledger（判断账本）
@@ -101,7 +101,7 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 
 ## 关联概念
 
-- [[personal-knowledge-compiler-workflow]] — `part-of` 研究阶段的一部分：预测与改判两栏随研究简报单独保存
+- [[personal-knowledge-compiler]] — `part-of` 研究阶段的一部分：预测与改判两栏随研究简报单独保存
 - [[ai-skill-formation]] — `addresses` 针对"用 Agent 久了判断会不会变差"这个问题给出计量办法
 - [[confidence-calibration]] — `uses` 记几成把握、按类型看命中率，是把校准的思路用在自己的判断上
 - [[critical-thinking]] — `uses` 预测—取证—改判对应六层思考里的推演与反思
@@ -111,3 +111,7 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 
 - [[PKC系列03：Huabu与知识库的研究工作台]] — 判断账本的设计：两条记录、五类问题、三个指标、三条规矩
 - [[与AI相处之道系列03：AI时代的健脑房]] — 作为健脑房"能计量"一条的器械
+
+## 修改记录
+
+- 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜新增关系 judgment-ledger `part-of` personal-knowledge-compiler；去掉关系 judgment-ledger `part-of` personal-knowledge-compiler-workflow｜—｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 946b65bd

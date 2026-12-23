@@ -66,7 +66,7 @@ signals:
 
 ## 第 4 站 · 流程：从日记到概念页
 
-- **读**：[[personal-knowledge-compiler-workflow]]、[[PKC系列02：个人知识编译器进化]]
+- **读**：[[personal-knowledge-compiler]]、[[PKC系列02：个人知识编译器进化]]
 - **前置**：第 3 站
 - **用时**：约 1.5 小时
 - **算会**：
