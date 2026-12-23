@@ -37,30 +37,30 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[a2a-protocol-c01]] A2A 补的是语义层，协议层与治理层复用微服务——它是互操作层而非新基础设施（0.75 · active）
-- [[a2a-protocol-c02]] Agent Card 描述"能做什么"而非"有哪些 endpoint"——Skill 不是函数签名，Well-Known URI 不是发现算法（0.8 · active）
-- [[a2a-protocol-c03]] Task 的意义是生命周期与发起它的 HTTP 请求解耦——三个 ID 不能混，`GetTask` 是权威状态来源（0.8 · active）
-- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（0.7 · active）
-- [[a2a-protocol-c05]] 协议层已成型、中间件层还在拼装——官方无统一 Registry API，企业应自定义一层薄 Registry 抽象防锁定（0.75 · active）
-- [[a2a-protocol-c06]] 读旧资料必看 0.3→1.0 的破坏性改名——0.3 客户端解析不了 1.0 的 Agent Card（0.8 · active）
-- [[a2a-protocol-c07]] 跨 Agent 调用至少三种身份——不得把用户 Token 原样转给下一个 Agent，发现能力与授权能力必须分开（0.7 · active）
-- [[a2a-protocol-c08]] 值不值得上 A2A 看能否降低跨 Agent 集成与治理成本——同团队、共享状态、延迟敏感的步骤留在框架内编排（0.7 · active）
-- [[a2a-protocol-c09]] 能被发现不等于能被调用——Agent Card 只写"怎么认证"，能不能调要过被调用方 owner 的审批；撤销后卡片照样可见、调用被拒，不合格的 agent 根本不发卡片（0.75 · active）
-- [[a2a-protocol-c10]] A2A 1.x 卡片入口从单个 url 改成 supportedInterfaces 列表——每项写地址、协议绑定与协议版本；官方 Python SDK 的 AgentCard 是 protobuf 定义，可用严格模式防字段名拼错被悄悄忽略（0.8 · active）
+- [[a2a-protocol-c01]] A2A 补的是语义层，协议层与治理层复用微服务——它是互操作层而非新基础设施（0.5 · active）
+- [[a2a-protocol-c02]] Agent Card 描述"能做什么"而非"有哪些 endpoint"——Skill 不是函数签名，Well-Known URI 不是发现算法（0.75 · stale）
+- [[a2a-protocol-c03]] Task 的意义是生命周期与发起它的 HTTP 请求解耦——三个 ID 不能混，`GetTask` 是权威状态来源（0.75 · stale）
+- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（0.5 · stale）
+- [[a2a-protocol-c05]] 协议层已成型、中间件层还在拼装——官方无统一 Registry API，企业应自定义一层薄 Registry 抽象防锁定（0.5 · stale）
+- [[a2a-protocol-c06]] 读旧资料必看 0.3→1.0 的破坏性改名——0.3 客户端解析不了 1.0 的 Agent Card（0.75 · stale）
+- [[a2a-protocol-c07]] 跨 Agent 调用至少三种身份——不得把用户 Token 原样转给下一个 Agent，发现能力与授权能力必须分开（0.5 · stale）
+- [[a2a-protocol-c08]] 值不值得上 A2A 看能否降低跨 Agent 集成与治理成本——同团队、共享状态、延迟敏感的步骤留在框架内编排（0.5 · active）
+- [[a2a-protocol-c09]] 能被发现不等于能被调用——Agent Card 只写"怎么认证"，能不能调要过被调用方 owner 的审批；撤销后卡片照样可见、调用被拒，不合格的 agent 根本不发卡片（0.9 · active）
+- [[a2a-protocol-c10]] A2A 1.x 卡片入口从单个 url 改成 supportedInterfaces 列表——每项写地址、协议绑定与协议版本；官方 Python SDK 的 AgentCard 是 protobuf 定义，可用严格模式防字段名拼错被悄悄忽略（0.9 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[ag-ui-protocol-c01]] 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI（0.85 · active）
-- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（0.7 · active）
+- [[ag-ui-protocol-c01]] 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI（0.75 · active）
+- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（0.5 · stale）
 - [[agent-framework-c06]] framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写（0.65 · active）
-- [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（0.7 · active）
-- [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（0.75 · active）
-- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（0.7 · active）
-- [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.7 · active）
+- [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（0.5 · stale）
+- [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（0.5 · active）
+- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（0.5 · stale）
+- [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（0.5 · active）
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.75 · active）
-- [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（0.75 · active）
-- [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（0.75 · active）
-- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（0.7 · active）
+- [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（0.9 · active）
+- [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（0.5 · stale）
+- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（0.5 · stale）
 
 **说明本页关联的 Claim**
 

@@ -59,7 +59,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-infra-three-layers-c02]] 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管（0.7 · active）
 - [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（0.7 · active）
 - [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（0.6 · active）
-- [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（0.6 · active）
+- [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（0.5 · stale）
 - [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.5 · active）
 - [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（0.75 · active）
 - [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（0.7 · active）
@@ -112,8 +112,8 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[meta-harness-c05]] Meta-Harness 落地存在三种路径（0.8 · active）
 - [[meta-harness-c06]] 全量评测体制溶解"哪些改动敏感"的判断题——门禁从守护 harness 变为驱动 harness（0.8 · active）
 - [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（0.5 · stale）
-- [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（0.7 · active）
-- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.75 · active）
+- [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（0.5 · active）
+- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.5 · stale）
 - [[model-harness-codesign-c01]] Agent = Model + Harness——模型是引擎，harness 是整辆车（0.9 · active）
 - [[model-harness-codesign-c02]] 多模型适配成本是 per-model prompt × tool × 会话管理的笛卡尔积——"The harness is the product"（0.9 · active）
 - [[model-harness-codesign-c04]] ChatGPT Work 发布印证第一方 harness 泛化路线——Codex 从开发者工具变成通用工作 harness（0.85 · active）

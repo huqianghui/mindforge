@@ -36,7 +36,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[ai-gateway-c12]] Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝（0.6 · active）
+- [[ai-gateway-c12]] Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝（0.5 · stale）
 - [[entra-agent-id-c04]] 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App（0.5 · active）
 - [[entra-agent-id-c08]] agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读（0.75 · active）
 

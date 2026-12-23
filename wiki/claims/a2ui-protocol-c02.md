@@ -12,7 +12,17 @@ tags:
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-10-24
-- **置信度**：0.8
-- **状态**：active
+- **最近核实**：2026-10-20
+- **等级**：可用
+- **置信度**：0.75
+- **状态**：stale
+- **时效类别**：产品与服务
+- **证据**：
+  - 推断｜2026-10-20｜支持｜[[A2UI协议解析]]
+  - 规范｜2026-10-20｜支持｜[A2UI Protocol v0.9](https://a2ui.org/specification/v0.9-a2ui)
 
 > v0.9 消息：`createSurface`（强制 `catalogId`）、`updateComponents`、`updateDataModel`、`deleteSurface`，回传 `action`；v0.8 消息名完全不同（`beginRendering`、`surfaceUpdate`、`userAction`），不同版本示例不能混用。组件以邻接表形式下发，可逐个流式、局部更新而不必重发整棵树；用户输入只改本地 Data Model、不触发网络请求，直到 action 触发时 `context` 按 path 取值发回。Top 10 柱状图案例里"只看上海团队"只需再发 `updateDataModel`，图表就地刷新；排序切换这类纯展示交互留在前端，不必绕回 Agent。
+
+## 修改记录
+
+- 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、规范/支持｜等级 （无）→可用；置信度 0.8→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 7fc1923e

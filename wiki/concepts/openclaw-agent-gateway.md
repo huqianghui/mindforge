@@ -30,12 +30,12 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[openclaw-agent-gateway-c01]] Agent 本质上是一个循环，不是单次推理（0.7 · active）
-- [[openclaw-agent-gateway-c02]] 生产 Agent 网关需要五个递进阶段（0.7 · active）
-- [[openclaw-agent-gateway-c03]] Channel、Peer、Session 是三个常混淆的不同概念（0.6 · active）
-- [[openclaw-agent-gateway-c04]] OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排（0.8 · active）
-- [[openclaw-agent-gateway-c05]] 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）（0.8 · active）
-- [[openclaw-agent-gateway-c06]] OpenClaw 支持 Persistent Agents 和 Sub-Agents 两种多 Agent 模式（0.7 · active）
+- [[openclaw-agent-gateway-c01]] Agent 本质上是一个循环，不是单次推理（0.5 · active）
+- [[openclaw-agent-gateway-c02]] 生产 Agent 网关需要五个递进阶段（0.5 · active）
+- [[openclaw-agent-gateway-c03]] Channel、Peer、Session 是三个常混淆的不同概念（0.75 · active）
+- [[openclaw-agent-gateway-c04]] OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排（0.75 · active）
+- [[openclaw-agent-gateway-c05]] 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）（0.75 · active）
+- [[openclaw-agent-gateway-c06]] OpenClaw 支持 Persistent Agents 和 Sub-Agents 两种多 Agent 模式（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
