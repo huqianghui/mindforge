@@ -30,4 +30,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.85→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 beb9ff6e
-- 2026-12-23 13:04｜Claude Code（合并重复）｜关于 [[harness-engineering]]、[[agent-harness…→[[harness-engineering]]、[[agent-harness…；关于关系 （无）→[[cascaded-pipeline]] `grounds` [[harne…；新增证据 推断/支持；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 34e30488
+- 2026-12-23 13:04｜Claude Code（合并重复）｜关于 harness-engineering、agent-harness…→harness-engineering、agent-harness…；关于关系 （无）→cascaded-pipeline `grounds` harne…；新增证据 推断/支持；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 34e30488

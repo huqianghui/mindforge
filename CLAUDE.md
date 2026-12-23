@@ -69,7 +69,7 @@ Core rules that apply everywhere:
 |-------|------|------|
 | `obsidian-agent` | `.claude/agents/obsidian-agent.md` | Vault 操作主力：日记管理、任务追踪、笔记创建、wiki 页面 I/O |
 | `knowledge-extractor` | `.claude/agents/knowledge-extractor.md` | 知识提取：从日记/文章中识别概念/方法/决策、提取 Claims |
-| `knowledge-maintainer` | `.claude/agents/knowledge-maintainer.md` | 知识维护：更新置信度、标记 stale、生成摘要、刷新关联 |
+| `knowledge-maintainer` | `.claude/agents/knowledge-maintainer.md` | 知识维护：按证据重算等级与状态、生成摘要、刷新关联、列出待复核 |
 | `conflict-detector` | `.claude/agents/conflict-detector.md` | 冲突检测：扫描 Claims 发现矛盾（只读） |
 | `editor-agent` | `.claude/agents/editor-agent.md` | 文章编辑：质量润色、结构优化、格式统一 |
 | `cultivation-master` | `.claude/agents/cultivation-master.md` | 修行陪伴导师：性命双修指导、打卡分析、经典导读、个人日记管理 |
@@ -130,7 +130,7 @@ The vault includes a **Personal Knowledge Wiki** (`wiki/`) following the Karpath
 
 1. **Vault is Source of Truth** — `wiki/` Markdown files are the persistent knowledge store. Claude Code is the maintainer, not the brain.
 2. **Single-Writer** — All file I/O to `wiki/` goes through sequential command pipelines. Never have multiple agents write to the same file simultaneously.
-3. **Claim-based Schema** — Knowledge is structured as assertions with evidence, confidence scores (0.0~1.0), and lifecycle status (active/conflicting/outdated/stale).
+3. **Claim-based Schema** — Knowledge is structured as assertions with structured evidence items, a grade computed from that evidence by `wiki/scripts/claims.py` (待验证 / 可用 / 已验证; confidence is derived from the grade), a time class, and lifecycle status (active/conflicting/outdated/stale). Rules: `wiki/_scoring.md`; all writes go through `claims.py edit / page-edit` and leave an audit trail.
 4. **Incremental Evolution** — Wiki pages evolve through repeated extraction and review cycles. Don't try to build a complete knowledge base in one pass.
 5. **Atomic Concept Extraction** — 提取知识时，不仅提取复合/应用层概念，还必须识别**重要的原子概念**并独立建页。判断标准（需同时满足）：① 在文章中被**定义或深入解释**（而非仅提及）；② 是某个领域（技术、哲学、认知、表达都算）的**基础性概念**（如"控制论"、"负反馈"、"RAG"、"本体论"），而非通用术语（如 API、JSON）；③ 被 2+ 篇文章引用或作为其他概念页的理论基础。宁缺勿滥——不确定时不建页。
 6. **书、论文、文章按同一标准提取**（2026-11-24 用户要求）——三类都是认识世界的一部分，最终都是为了提升人的能力和认知水平；技术是手段和路径，不是目的，也不是全部。用户原话："书，论文，文章都按照统一标准来处理……技术是手段是路径，不是目的不是全部。"执行上：① 同一套提取、建页、复核标准适用于 `Notes/` `Azure/` `product/` 的文章与 `book/` `paper/`，**不得**以"非技术领域""与技术图谱关联弱"为由不提取或登记覆盖豁免；② 技术论点着墨多，是因为它发展快、是专业领域、文章本身也聚焦技术，这是**篇幅上的差别，不是对待上的差别**；哲学、认知、表达这类内容同样完整提取，领域在 wiki 里还没有页时建领域根页、index 新增分类；③ 每次 `/extract-knowledge` 都按同一把尺子检查抽取厚度，长文只抽了一两条的要补，不分来源目录。2026-11-23 曾把魏斯曼读书笔记判为非技术而不进 wiki，11-24 被纠正；随后把规则写成"书和论文要特殊照顾"，再次被纠正为"统一标准"。

@@ -29,4 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:01｜迁移（第 8 批）｜证据类型 实测经验→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 stale→active｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 68ab8dff
-- 2026-12-23 13:07｜Claude Code（合并重复）｜关于 [[gsd-five-step-workflow]]→[[gsd-five-step-workflow]]、[[three-laye…；新增证据 官方文档/支持；引文改写｜等级 待验证→可用；置信度 0.5→0.75｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 ce15fe25
+- 2026-12-23 13:07｜Claude Code（合并重复）｜关于 gsd-five-step-workflow→gsd-five-step-workflow、three-laye…；新增证据 官方文档/支持；引文改写｜等级 待验证→可用；置信度 0.5→0.75｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 ce15fe25

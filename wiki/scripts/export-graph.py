@@ -40,12 +40,6 @@ VALID_RELATION_TYPES = {
 # --- Regex patterns ---
 
 RE_FRONTMATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
-RE_CLAIM_HEADING = re.compile(r"^### Claim:\s*(.+)$")
-RE_CLAIM_SOURCE = re.compile(r"^-\s*\*\*\u6765\u6e90\*\*\uff1a\[\[(.+?)\]\]")
-RE_CLAIM_FIRST_SEEN = re.compile(r"^-\s*\*\*\u9996\u6b21\u51fa\u73b0\*\*\uff1a(\d{4}-\d{2}-\d{2})")
-RE_CLAIM_LAST_UPDATED = re.compile(r"^-\s*\*\*\u6700\u8fd1\u66f4\u65b0\*\*\uff1a(\d{4}-\d{2}-\d{2})")
-RE_CLAIM_CONFIDENCE = re.compile(r"^-\s*\*\*\u7f6e\u4fe1\u5ea6\*\*\uff1a(\d+\.?\d*)")
-RE_CLAIM_STATUS = re.compile(r"^-\s*\*\*\u72b6\u6001\*\*\uff1a(active|conflicting|outdated|stale)")
 RE_TYPED_RELATION = re.compile(r"^-\s*\[\[(.+?)\]\]\s*\u2014\s*`([a-z-]+)`\s*(.+)$")
 RE_UNTYPED_RELATION = re.compile(r"^-\s*\[\[(.+?)\]\]\s*\u2014\s*([^`].+)$")
 RE_WIKILINK = re.compile(r"\[\[(.+?)\]\]")
@@ -78,64 +72,6 @@ def extract_summary(content: str) -> str:
                 break
             summary_lines.append(line)
     return "\n".join(summary_lines).strip()
-
-
-def extract_claims(content: str) -> list[dict]:
-    lines = content.split("\n")
-    claims = []
-    i = 0
-    while i < len(lines):
-        m = RE_CLAIM_HEADING.match(lines[i])
-        if m:
-            claim = {
-                "id": "",
-                "statement": m.group(1).strip(),
-                "source": "",
-                "first_seen": "",
-                "last_updated": "",
-                "confidence": 0.0,
-                "status": "active",
-                "evidence": "",
-                "evidence_type": "",
-                "review": "",
-            }
-            i += 1
-            # Parse metadata lines
-            while i < len(lines):
-                line = lines[i]
-                if line.startswith("- **ID**："):
-                    claim["id"] = line.split("：", 1)[1].strip()
-                elif (sm := RE_CLAIM_SOURCE.match(line)):
-                    claim["source"] = sm.group(1)
-                elif (sm := RE_CLAIM_FIRST_SEEN.match(line)):
-                    claim["first_seen"] = sm.group(1)
-                elif (sm := RE_CLAIM_LAST_UPDATED.match(line)):
-                    claim["last_updated"] = sm.group(1)
-                elif (sm := RE_CLAIM_CONFIDENCE.match(line)):
-                    claim["confidence"] = float(sm.group(1))
-                elif (sm := RE_CLAIM_STATUS.match(line)):
-                    claim["status"] = sm.group(1)
-                elif line.startswith("- **证据类型**："):
-                    claim["evidence_type"] = line.split("：", 1)[1].strip()
-                elif line.startswith("- **复核**："):
-                    claim["review"] = line.split("：", 1)[1].strip()
-                elif line.startswith(">"):
-                    # Collect evidence blockquote
-                    ev_lines = []
-                    while i < len(lines) and lines[i].startswith(">"):
-                        ev_lines.append(lines[i].lstrip("> "))
-                        i += 1
-                    claim["evidence"] = " ".join(ev_lines).strip()
-                    break
-                elif line.strip() == "":
-                    pass  # skip blank lines
-                elif RE_CLAIM_HEADING.match(line) or RE_H2.match(line):
-                    break  # next claim or section
-                i += 1
-            claims.append(claim)
-        else:
-            i += 1
-    return claims
 
 
 def extract_relations(content: str) -> list[dict]:

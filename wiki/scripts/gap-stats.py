@@ -42,10 +42,11 @@ def claims(text):
         block = block.split("\n## ", 1)[0]
         title = block.split("\n", 1)[0][10:].strip()
         c = re.search(r"\*\*置信度\*\*：([\d.]+)", block)
+        g = re.search(r"\*\*等级\*\*：(\S+)", block)  # 等级由 claims.py 按证据算（wiki/_scoring.md）
         s = re.search(r"\*\*状态\*\*：(\w+)", block)
         u = re.search(r"\*\*最近更新\*\*：([\d-]+)", block)
         f = re.search(r"\*\*首次出现\*\*：([\d-]+)", block)
-        out.append({"title": title, "conf": float(c.group(1)) if c else None,
+        out.append({"title": title, "conf": float(c.group(1)) if c else None, "grade": g.group(1) if g else "",
                     "status": s.group(1) if s else "", "updated": u.group(1) if u else "",
                     "first": f.group(1) if f else "", "body": block})
     return out
@@ -87,9 +88,11 @@ for slug, v in pages.items():
     active = [c for c in cl if c["status"] in ("active", "")]
     confs = [c["conf"] for c in cl if c["conf"] is not None]
     avg = sum(confs) / len(confs) if confs else 0
+    strong = sum(1 for c in cl if c["grade"] in ("可用", "已验证")) / len(cl) if cl else 0  # 可用 + 已验证占比
     n = len(cl)
     s_claim = 0 if n == 0 else (1 if n <= 2 else 2 if n <= 4 else 3)
-    s_conf = 0 if not confs else (1 if avg < 0.5 else 2 if avg <= 0.7 else 3)
+    # 证据等级分（/knowledge-gap 维度 3）：可用 + 已验证占比 <30%=1, 30%-60%=2, >60%=3
+    s_conf = 0 if not cl else (1 if strong < 0.3 else 2 if strong <= 0.6 else 3)
     ns = len(src_items)
     s_src = 0 if ns == 0 else (1 if ns == 1 else 2 if ns == 2 else 3)
     nr = len(rels)
@@ -105,23 +108,23 @@ for slug, v in pages.items():
         if tg not in names and tg not in pages:
             dark[tg].append(slug)
     rows[slug] = dict(kind=v["kind"], cat=cat_of.get(slug, "（未入 index）"), claims=n, active=len(active),
-                      avg=round(avg, 3), low=sum(1 for c in confs if c <= 0.5), sources=ns, rels=nr,
+                      avg=round(avg, 3), low=sum(1 for c in cl if c["grade"] == "待验证"), sources=ns, rels=nr,
                       method=links_method, practice=practice, score=round(score, 3), level=level,
                       stale=sum(1 for c in cl if c["status"] == "stale"),
                       new_since=sum(1 for c in cl if c["first"] > "2026-11-23"),
-                      unv_new=sum(1 for c in cl if c["first"] > "2026-11-23" and c["conf"] is not None and c["conf"] < 0.7))
+                      unv_new=sum(1 for c in cl if c["first"] > "2026-11-23" and c["grade"] == "待验证"))
 
 tot_claims = sum(r["claims"] for r in rows.values())
 wavg = sum(r["score"] * r["claims"] for r in rows.values()) / max(1, tot_claims)
 print("pages", len(rows), {k: sum(1 for r in rows.values() if r["kind"] == k) for k in ("concept", "method", "decision")})
 print("claims", tot_claims, "status:", {s: sum(1 for p in pages.values() for c in claims(p["text"]) if c["status"] == s) for s in ("active", "stale", "conflicting", "outdated", "retired")})
-print("new claims since 11-23:", sum(r["new_since"] for r in rows.values()), " of which conf<0.7:", sum(r["unv_new"] for r in rows.values()))
+print("new claims since 11-23:", sum(r["new_since"] for r in rows.values()), " of which 待验证:", sum(r["unv_new"] for r in rows.values()))
 print("weighted maturity", round(wavg, 3))
 lv = defaultdict(int)
 for r in rows.values():
     lv[r["level"]] += 1
 print("levels", dict(lv))
-print("low conf (<=0.5) total", sum(r["low"] for r in rows.values()))
+print("待验证 total", sum(r["low"] for r in rows.values()))
 print("single-source pages", sum(1 for r in rows.values() if r["sources"] <= 1), "zero-source", sum(1 for r in rows.values() if r["sources"] == 0))
 print("orphans (0 rels)", [s for s, r in rows.items() if r["rels"] == 0])
 

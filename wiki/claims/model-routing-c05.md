@@ -29,4 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:04｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 本人实测/旁证、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c74bfa3b
-- 2026-12-23 12:58｜Claude Code（合并重复）｜关于 [[model-routing]]→[[model-routing]]、[[decision-policy-exe…；新增证据 推断/支持；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 e9c95a3e
+- 2026-12-23 12:58｜Claude Code（合并重复）｜关于 model-routing→model-routing、decision-policy-exe…；新增证据 推断/支持；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 e9c95a3e

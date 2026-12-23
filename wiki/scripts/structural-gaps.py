@@ -4,7 +4,7 @@
 按四个角度组织：完备性（5 覆盖）、准确性（6 漂移、4 张力）、缺失性（1 名词、2 层级、3 验证）、引导性（7 路径）。
   1. 名词缺口：进 git 的文章里反复出现的 tag，wiki 里没有对应页（slug / title / alias 都不匹配）
   2. 层级缺口：没有任何 part-of / implements / extends 关联的页——平铺挂着、找不到上层概念
-  3. 验证缺口：标着"未实测 / 设计推论 / 单一实现"或置信度 < 0.7 的 active Claim——下一批实验清单
+  3. 验证缺口：标着"未实测 / 设计推论 / 单一实现"或等级为待验证的 active Claim——下一批实验清单（等级由 claims.py 按证据算，见 wiki/_scoring.md）
   4. 张力缺口：Claim 正文自己写着"两种说法 / 一处说"的地方
   5. 覆盖缺口：进 git 的文章没有被任何 wiki 页引用——写了但没编译进知识库（coverage-exempt.txt 里的手册、附录除外）
   6. 漂移缺口：Claim 的来源文章在 Claim「最近更新」之后又改过——wiki 结论可能落后于文章
@@ -127,9 +127,9 @@ def claims(pages):
         for block in re.split(r"(?m)^(?=### Claim: )", v["text"])[1:]:
             block = block.split("\n## ", 1)[0]
             title = block.split("\n", 1)[0][10:].strip()
-            conf = re.search(r"\*\*置信度\*\*：([\d.]+)", block)
+            conf = re.search(r"\*\*等级\*\*：(\S+)", block)  # 等级：待验证 / 可用 / 已验证
             status = re.search(r"\*\*状态\*\*：(\w+)", block)
-            yield slug, title, float(conf.group(1)) if conf else None, status.group(1) if status else "", block
+            yield slug, title, conf.group(1) if conf else None, status.group(1) if status else "", block
 
 
 def article_index(arts):
@@ -273,15 +273,15 @@ def main():
             if status != "active":
                 continue
             body = block.split("\n> ", 1)[-1]
-            if UNVERIFIED.search(body) or (conf is not None and conf < 0.7):
+            if UNVERIFIED.search(body) or conf == "待验证":
                 unv[slug].append((conf, title))
             if TENSION.search(body):
                 ten[slug].append(title)
         if "3" in secs:
-            print(f"## 3. 验证缺口（未实测 / 推论 / 置信度 < 0.7 的 active Claim）：{sum(map(len, unv.values()))}\n")
+            print(f"## 3. 验证缺口（未实测 / 推论 / 等级为待验证的 active Claim）：{sum(map(len, unv.values()))}\n")
             for slug in sorted(unv, key=lambda s: -len(unv[s])):
                 print(f"- [[{slug}]]（{len(unv[slug])}）")
-                for conf, title in sorted(unv[slug], key=lambda x: x[0] or 0):
+                for conf, title in sorted(unv[slug], key=lambda x: x[0] or ""):
                     print(f"  - {conf} · {title[:80]}")
             print()
         if "4" in secs:

@@ -28,4 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 22795463
-- 2026-12-23 11:45｜Claude Code（合并重复）｜关于 [[harness-quality-gate]]→[[harness-quality-gate]]、[[harness-five…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 3d2b233b
+- 2026-12-23 11:45｜Claude Code（合并重复）｜关于 harness-quality-gate→harness-quality-gate、harness-five…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 3d2b233b

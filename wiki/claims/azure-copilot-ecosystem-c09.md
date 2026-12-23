@@ -28,4 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:11｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、第三方文章/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 a0c8b36c
-- 2026-12-23 13:01｜Claude Code（合并重复）｜关于 [[azure-copilot-ecosystem]]→[[azure-copilot-ecosystem]]、[[cost-per-…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 f7506d57
+- 2026-12-23 13:01｜Claude Code（合并重复）｜关于 azure-copilot-ecosystem→azure-copilot-ecosystem、cost-per-…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 f7506d57

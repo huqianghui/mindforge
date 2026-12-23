@@ -28,4 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6825fa05
-- 2026-12-23 11:42｜Claude Code（合并重复）｜关于 [[voice-activity-detection]]→[[voice-activity-detection]]、[[speech-t…；引文改写｜不变｜同一论断重复建了多条，按 extractor 规则并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 38c2b35f
+- 2026-12-23 11:42｜Claude Code（合并重复）｜关于 voice-activity-detection→voice-activity-detection、speech-t…；引文改写｜不变｜同一论断重复建了多条，按 extractor 规则并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 38c2b35f

@@ -389,7 +389,7 @@ def main():
 
     # header (no data counts — nothing here goes stale)
     a('<text x="36" y="54" font-size="26" font-weight="700" fill="#e2e8f0">Mindforge Wiki 知识图谱</text>')
-    a('<text x="36" y="84" font-size="14" fill="#64748b">Personal Knowledge Compiler · 概念 / 方法 / 决策 + 带证据与置信度的 Claims · 按社区（category）聚类 · 类型化关系</text>')
+    a('<text x="36" y="84" font-size="14" fill="#64748b">Personal Knowledge Compiler · 概念 / 方法 / 决策 + 按证据分级的 Claims · 按社区（category）聚类 · 类型化关系</text>')
 
     # ================= camera viewport =================
     a(f'<rect x="{GX0}" y="{GY0}" width="{GW}" height="{GH}" rx="12" fill="#0b1120" stroke="#1e293b"/>')

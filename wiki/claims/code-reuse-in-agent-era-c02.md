@@ -32,4 +32,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:01｜迁移（第 8 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/反对、官方文档/反对、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 04f995cd
-- 2026-12-23 13:01｜Claude Code（合并重复）｜关于 [[code-reuse-in-agent-era]]→[[code-reuse-in-agent-era]]、[[code-reus…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 6840e770
+- 2026-12-23 13:01｜Claude Code（合并重复）｜关于 code-reuse-in-agent-era→code-reuse-in-agent-era、code-reus…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 6840e770

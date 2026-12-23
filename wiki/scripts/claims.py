@@ -18,16 +18,22 @@
     - **来源**：[[...]]
     - **首次出现**：YYYY-MM-DD
     - **最近更新**：YYYY-MM-DD
-    - **置信度**：0.85
-    - **状态**：active
+    - **最近核实**：YYYY-MM-DD          ← 脚本算
+    - **等级**：可用                    ← 脚本算（待验证 / 可用 / 已验证）
+    - **置信度**：0.75                  ← 由等级派生
+    - **状态**：active                  ← 脚本算（outdated 除外）
+    - **时效类别**：产品与服务
+    - **证据**：
+      - 官方文档｜YYYY-MM-DD｜支持｜[标题](URL)｜说明
     - **限定**：[[rag-architecture-comparison-c03]] — 一句话说明
 
     > 证据
 
 规则：
 - ID = 文件名 = `<最初所属页面>-c<两位以上数字>`；分配后永不修改，不复用；退役改状态，不删文件。
-- 「关于」列出这条 Claim 所关于的概念 / 方法 / 决策页，至少一个；第一个是主页面（统计、图谱里归它）。
-- 「关于关系」：Claim 在说明某条页面之间的关联（边）时，写明是哪条边；边必须已在 source 页的关联里声明，两端都要在「关于」里。
+- 「关于」列出这条 Claim 所关于的概念 / 方法 / 决策节点，至少一个；第一个是主节点（统计、图谱里归它）。
+- 「关于关系」：Claim 在说明节点之间的某条关联（边）时，写明是哪条边；边必须已在 source 节点的关联里声明，两端都要在「关于」里。
+- 证据项、等级、时效与状态的规则见 wiki/_scoring.md；所有修改经 edit / page-edit 写入并留修改记录（见本文件 write 一节）。
 - Claim 之间的关系只在源 Claim 一侧声明，四种：支持、反驳、限定、取代（A 取代 B ⇒ B 应为 outdated）。
 - 概念 / 方法 / 决策页里的 `## Claims` 小节是由本脚本生成的索引，勿手改。
 
@@ -210,7 +216,7 @@ def claims_text_by_page(claims: list[dict] | None = None) -> dict[str, str]:
     claims = claims if claims is not None else load_claims()
     out: dict[str, list[str]] = defaultdict(list)
     for c in claims:
-        body = c["raw"]
+        body = split_audit(c["raw"])[0]  # 修改记录不属于 Claim 正文，旧格式解析方不应读到
         if body.startswith("---\n"):
             end = body.find("\n---", 4)
             body = body[end + 4:].lstrip("\n")
@@ -511,6 +517,8 @@ def last_hash(audit: list[str]) -> str | None:
 
 
 def _short(v: str, n: int = 40) -> str:
+    # 修改记录不用 wikilink：截断后会留下半截 [[...，在 Obsidian 里成为未解析链接
+    v = re.sub(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]", r"\1", v).replace("[[", "").replace("]]", "")
     v = v.replace("｜", "/").strip()
     return v if len(v) <= n else v[: n - 1] + "…"
 
@@ -532,7 +540,7 @@ def describe_change(old: str, new: str) -> str:
     ra = {(r["type"], r["target"]) for r in a["relations"]}
     rb = {(r["type"], r["target"]) for r in b["relations"]}
     for t, g in sorted(rb - ra):
-        parts.append(f"新增关系 {t} {g}")
+        parts.append(f"新增关系 {t} {g}")  # g 是 Claim ID，纯文本
     for t, g in sorted(ra - rb):
         parts.append(f"去掉关系 {t} {g}")
     ea, _ = cs.parse_evidence(old)
@@ -667,7 +675,7 @@ def page_structure_hash(slug: str, body: str) -> str:
 def describe_page_change(slug: str, old: str | None, new: str) -> str:
     ea = edges_in_text(slug, old) if old is not None else {}
     eb = edges_in_text(slug, new)
-    fmt = lambda e: f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    fmt = lambda e: f"{e[0]} `{e[1]}` {e[2]}"  # 修改记录不用 wikilink
     parts = ["建页"] if old is None else []
     for e in sorted(set(eb) - set(ea)):
         parts.append(("新增候选 " if eb[e] else "新增关系 ") + fmt(e))
@@ -735,6 +743,7 @@ def edge_approval_errors(claims: list[dict]) -> list[str]:
     supported = {e for c in claims for e in c["about_edges"]}
     supported |= {(b, t, a) for (a, t, b) in supported if t == "contrasts"}
     fmt = lambda e: f"[[{e[0]}]] `{e[1]}` [[{e[2]}]]"
+    plain = lambda e: f"{e[0]} `{e[1]}` {e[2]}"
     for slug, p in page_files().items():
         rel = p.relative_to(ROOT).as_posix()
         head = subprocess.run(["git", "show", f"HEAD:{rel}"], capture_output=True, text=True, cwd=ROOT)
@@ -746,7 +755,7 @@ def edge_approval_errors(claims: list[dict]) -> list[str]:
         body, audit = split_audit(cur)
         new = edges_in_text(slug, body)
         human = [l for l in audit[len(old_audit):] if "｜人工" in l.split("｜", 2)[0] + "｜" + l.split("｜", 2)[1]]
-        approved = lambda e, verbs: any(any(f"{v} {fmt(e)}" in l for v in verbs) for l in human)
+        approved = lambda e, verbs: any(any(f"{v} {fmt(e)}" in l or f"{v} {plain(e)}" in l for v in verbs) for l in human)
         for e, cand in new.items():
             was = old.get(e)
             if cand or e in supported:
