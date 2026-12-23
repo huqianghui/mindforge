@@ -51,7 +51,7 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[data-flywheel-c02]] 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代（0.65 · active）
 - [[generation-evaluation-separation-c13]] FinOps 域实例：ROI 站在接收方算——"成功"由接收方判定不由生成方；评估门控独立于优化目标是内圈 RSI 的刹车；决策层可用不生成文本的模型来做（0.75 · active）
 - [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
-- [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（0.6 · active）
+- [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（0.5 · active）
 - [[skillopt-c08]] SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay（0.5 · active）
 - [[skillopt-c09]] best_skill.md 是 RSI"积累能力本身"这类资产的具体形态；bad-case 挖掘循环同构于 Jev 企业侧校准回流——优化对象从 skill 文本换成决策模型 + confidence + workflow 策略（0.5 · active）
 

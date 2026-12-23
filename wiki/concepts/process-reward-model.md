@@ -30,13 +30,13 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[process-reward-model-c01]] ORM vs PRM——打分对象、数据成本与风险的三重权衡（0.75 · active）
-- [[process-reward-model-c02]] PRM 的标注瓶颈定义了领域专家的不可替代性——"这一步想歪了"只有专家能标（0.7 · active）
-- [[process-reward-model-c03]] RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏（0.65 · active）
+- [[process-reward-model-c01]] ORM vs PRM——打分对象、数据成本与风险的三重权衡（0.5 · active）
+- [[process-reward-model-c02]] PRM 的标注瓶颈定义了领域专家的不可替代性——"这一步想歪了"只有专家能标（0.5 · active）
+- [[process-reward-model-c03]] RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
+- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.5 · active）
 
 **说明本页关联的 Claim**
 

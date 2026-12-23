@@ -49,7 +49,7 @@ related:
 
 - [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（0.65 · active）
 - [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.65 · active）
-- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（0.7 · active）
+- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（0.5 · active）
 - [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（0.7 · active）
 
 **说明本页关联的 Claim**

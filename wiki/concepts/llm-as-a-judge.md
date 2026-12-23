@@ -32,18 +32,18 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-as-a-judge-c01]] Evaluator 有三个正交维度——Judge（谁评）× Strategy（怎么评）× Criteria（评什么），不应压成一棵树（0.7 · active）
-- [[llm-as-a-judge-c02]] Judge 四种实现各有定位——Human 是校准锚点、Rule/Metric 零噪声优先、Reward Model 与 LLM Judge 边界正在收敛（0.7 · active）
-- [[llm-as-a-judge-c03]] 产品层与研究层是两套话语——Rubric Evaluator = LLM Judge + Rubric + Prompt Template + Scoring Logic（0.8 · active）
-- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"，降噪可以按病灶选药（0.7 · active）
-- [[llm-as-a-judge-c05]] 评估策略与下游 Optimizer 有天然配对——选评估策略时就已经在选优化路线（0.7 · active）
-- [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.75 · active）
-- [[llm-as-a-judge-c07]] 左栏开放式生成没有 ground truth 只能靠 LLM judge——它是 RLHF 的推理时版本；右栏任务优先接程序化验证器，judge 退为兜底；typed 决策模型是同一判断层的另一种实现（0.7 · active）
-- [[llm-as-a-judge-c08]] 机器偏好不等于可用——视频评审模型每批都能选出一条，包括人一条都不要的批次；它只看静帧，看不见脸的变形、听不到节拍、判断不了口型，重复换序也不增加样本（0.6 · active）
+- [[llm-as-a-judge-c01]] Evaluator 有三个正交维度——Judge（谁评）× Strategy（怎么评）× Criteria（评什么），不应压成一棵树（0.5 · active）
+- [[llm-as-a-judge-c02]] Judge 四种实现各有定位——Human 是校准锚点、Rule/Metric 零噪声优先、Reward Model 与 LLM Judge 边界正在收敛（0.5 · active）
+- [[llm-as-a-judge-c03]] 产品层与研究层是两套话语——Rubric Evaluator = LLM Judge + Rubric + Prompt Template + Scoring Logic（0.5 · active）
+- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"，降噪可以按病灶选药（0.5 · active）
+- [[llm-as-a-judge-c05]] 评估策略与下游 Optimizer 有天然配对——选评估策略时就已经在选优化路线（0.5 · active）
+- [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.5 · active）
+- [[llm-as-a-judge-c07]] 左栏开放式生成没有 ground truth 只能靠 LLM judge——它是 RLHF 的推理时版本；右栏任务优先接程序化验证器，judge 退为兜底；typed 决策模型是同一判断层的另一种实现（0.5 · active）
+- [[llm-as-a-judge-c08]] 机器偏好不等于可用——视频评审模型每批都能选出一条，包括人一条都不要的批次；它只看静帧，看不见脸的变形、听不到节拍、判断不了口型，重复换序也不增加样本（0.9 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.7 · active）
+- [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.5 · active）
 
 **说明本页关联的 Claim**
 

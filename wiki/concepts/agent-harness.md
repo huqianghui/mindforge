@@ -54,7 +54,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（0.8 · active）
+- [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（0.75 · active）
 - [[agent-framework-c04]] 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness（0.5 · stale）
 - [[agent-infra-three-layers-c02]] 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管（0.7 · active）
 - [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（0.75 · active）
@@ -118,10 +118,10 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[model-harness-codesign-c11]] Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层（0.75 · active）
 - [[model-harness-codesign-c13]] 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截（0.75 · active）
 - [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.5 · active）
-- [[online-learning-c01]] 在线学习是双回路混合系统，不能归为 Harness（0.85 · active）
-- [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（0.9 · active）
-- [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（0.85 · active）
-- [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（0.75 · active）
+- [[online-learning-c01]] 在线学习是双回路混合系统，不能归为 Harness（0.5 · active）
+- [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（0.5 · active）
+- [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（0.5 · active）
+- [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（0.5 · active）
 
 **说明本页关联的 Claim**
 

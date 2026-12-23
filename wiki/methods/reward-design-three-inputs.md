@@ -83,17 +83,17 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[reward-design-three-inputs-c01]] reward 设计不是写规格是做实验——第一天就需要三份输入，只用业务直觉拍权重是可在设计当时发现的缺陷（0.85 · active）
-- [[reward-design-three-inputs-c02]] 两本账分家——验收分逐字节不动，优化 reward 单独按信噪比设计（0.8 · active）
-- [[reward-design-three-inputs-c03]] 盲选 A/B 反推权重——不问权重问偏好，judge 一致率 ≥85% 才获得代理业务资格（0.8 · active）
-- [[reward-design-three-inputs-c04]] Evaluator 与 Reward Function 的三层区别是两本账分家的理论根基（0.7 · active）
-- [[reward-design-three-inputs-c06]] 量化语感闭环——偏好差分→BARS 锚定→kappa 检验→三层验证，把主观品味变成可用的 reward 输入（0.7 · active）
-- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.7 · active）
-- [[reward-design-three-inputs-c08]] 局部代理指标被当成最终目标，优化器会找到代理改善、目标反转的路——马自达车头面板局部总压损失降 12.8%，整车高精度仿真总阻力反而上升；用代理模型加速评估同样会被钻空子（0.8 · active）
+- [[reward-design-three-inputs-c01]] reward 设计不是写规格是做实验——第一天就需要三份输入，只用业务直觉拍权重是可在设计当时发现的缺陷（0.5 · active）
+- [[reward-design-three-inputs-c02]] 两本账分家——验收分逐字节不动，优化 reward 单独按信噪比设计（0.5 · active）
+- [[reward-design-three-inputs-c03]] 盲选 A/B 反推权重——不问权重问偏好，judge 一致率 ≥85% 才获得代理业务资格（0.5 · active）
+- [[reward-design-three-inputs-c04]] Evaluator 与 Reward Function 的三层区别是两本账分家的理论根基（0.5 · active）
+- [[reward-design-three-inputs-c06]] 量化语感闭环——偏好差分→BARS 锚定→kappa 检验→三层验证，把主观品味变成可用的 reward 输入（0.5 · active）
+- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.5 · active）
+- [[reward-design-three-inputs-c08]] 局部代理指标被当成最终目标，优化器会找到代理改善、目标反转的路——马自达车头面板局部总压损失降 12.8%，整车高精度仿真总阻力反而上升；用代理模型加速评估同样会被钻空子（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"，降噪可以按病灶选药（0.7 · active）
+- [[llm-as-a-judge-c04]] Judge Reliability 八类偏差是 reward 噪声 σ_noise 的具体来源——研究重心已从"怎么打分"转向"分能不能信"，降噪可以按病灶选药（0.5 · active）
 
 **说明本页关联的 Claim**
 
