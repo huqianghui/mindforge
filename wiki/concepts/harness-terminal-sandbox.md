@@ -38,7 +38,7 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[aca-sandboxes-c07]] 沙箱里可以跑 code tunnel，把这台 microVM 接进 VS Code Agents window 当远程主机；但 harness 的终端沙箱在里面因缺 /dev/net/tun 起不来，要关掉（0.7 · active）
+- [[aca-sandboxes-c07]] 沙箱里可以跑 code tunnel，把这台 microVM 接进 VS Code Agents window 当远程主机；但 harness 的终端沙箱在里面因缺 /dev/net/tun 起不来，要关掉（0.9 · active）
 - [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（0.6 · active）
 
 **说明本页关联的 Claim**

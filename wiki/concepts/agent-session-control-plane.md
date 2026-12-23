@@ -60,8 +60,8 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-runtime-c02]] Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上（0.75 · active）
-- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（0.7 · active）
+- [[agent-runtime-c02]] Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上（0.5 · active）
+- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（0.5 · stale）
 - [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.75 · active）
 
 **说明本页关联的 Claim**

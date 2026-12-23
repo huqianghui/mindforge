@@ -138,11 +138,11 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[resident-vs-session-agent-runtime-c01]] 两种形态的根本分歧是"状态跟着谁走"——常驻实例的状态就是一块 RWO HOME 盘，会话调度的状态是一串快照加状态库（0.8 · active）
-- [[resident-vs-session-agent-runtime-c02]] 出站的两种默认对应 agent 的两种用途——助手型公网默认放行加黑名单、风险在外传；执行者型默认拒绝加逐请求授权；要写企业资源就必须收进网关（0.75 · active）
-- [[resident-vs-session-agent-runtime-c03]] 常驻实例的入口分三层且只对 owner 开放——Agent UI 对话、Terminal 直接操作环境、Desktop 看和接手浏览器；exec 被准入策略拒绝、Kata Pod 无法 port-forward，Terminal 是唯一正式 shell 入口（0.75 · active）
-- [[resident-vs-session-agent-runtime-c04]] 两种形态会走到同一个样子——轻量常驻入口加会话执行池；中间要补的接口是执行池带发起人身份与记忆只读视图、任务结束只回写结论（0.55 · active）
-- [[resident-vs-session-agent-runtime-c05]] 管理员也作为一个 agent 运行，但权限由平台在 agent 之外收窄——没有 exec 例外、不能读写 Secret、改不了自己的登录元数据，针对它的准入 webhook 都是 fail-closed（0.7 · active）
+- [[resident-vs-session-agent-runtime-c01]] 两种形态的根本分歧是"状态跟着谁走"——常驻实例的状态就是一块 RWO HOME 盘，会话调度的状态是一串快照加状态库（0.5 · stale）
+- [[resident-vs-session-agent-runtime-c02]] 出站的两种默认对应 agent 的两种用途——助手型公网默认放行加黑名单、风险在外传；执行者型默认拒绝加逐请求授权；要写企业资源就必须收进网关（0.5 · stale）
+- [[resident-vs-session-agent-runtime-c03]] 常驻实例的入口分三层且只对 owner 开放——Agent UI 对话、Terminal 直接操作环境、Desktop 看和接手浏览器；exec 被准入策略拒绝、Kata Pod 无法 port-forward，Terminal 是唯一正式 shell 入口（0.5 · stale）
+- [[resident-vs-session-agent-runtime-c04]] 两种形态会走到同一个样子——轻量常驻入口加会话执行池；中间要补的接口是执行池带发起人身份与记忆只读视图、任务结束只回写结论（0.5 · active）
+- [[resident-vs-session-agent-runtime-c05]] 管理员也作为一个 agent 运行，但权限由平台在 agent 之外收窄——没有 exec 例外、不能读写 Secret、改不了自己的登录元数据，针对它的准入 webhook 都是 fail-closed（0.5 · stale）
 <!-- CLAIMS:END -->
 
 ## 关联概念

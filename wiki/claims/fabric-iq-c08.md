@@ -13,9 +13,19 @@ tags:
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16
-- **置信度**：0.8
+- **最近核实**：2026-12-16
+- **等级**：可用
+- **置信度**：0.75
 - **状态**：active
-- **证据类型**：产品与服务（预览）
+- **时效类别**：产品与服务
+- **证据**：
+  - 官方文档｜2026-12-16｜支持｜[learn.microsoft.com/en-us/fabric/iq/ontology/how-t](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models)
+  - 官方文档｜2026-12-16｜支持｜[learn.microsoft.com/en-us/fabric/fundamentals/sema](https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview)
+  - 推断｜2026-12-15｜支持｜[[Ontology系列04：语义模型、本体、映射和图]]
 - **复核**：2026-12-16 核对——依据：Generate an ontology (preview) from semantic models https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models ：生成 "Entity types … that match the tables"、"Properties"、"Relationship types … that follow relationships defined in the semantic model"、"Metrics on entity types based on DAX measures"；"After generating an ontology, complete these actions manually: … Review entity type keys and add any that are missing, especially for multi-key scenarios. Bind relationship types to data. Rename …"、"doesn't create properties for time series data automatically"；Semantic views (preview) 概览 https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview ："open YAML format based on Apache Ossie (incubating)"、"creates a read-only Direct Lake on OneLake semantic model for DAX execution"、"creating ontologies from the generated model aren't supported"
 
 > 这条补全了 [[enterprise-ontology]] "语义模型回答怎么算、本体回答是什么、Fabric IQ 从语义模型生成本体但不重新实现 DAX"一条的操作面：生成器能搬结构，搬不了身份与角色的判断。一个本体还能并入第二个语义模型，由 agent 归并重复实体、建跨模型关系。语义模型这一层见 [[semantic-layer]]，Ossie 版本碎片见 [[apache-ossie]]。
+
+## 修改记录
+
+- 2026-12-23 11:31｜迁移（第 2 批）｜证据类型 产品与服务（预览）→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8ad62875
