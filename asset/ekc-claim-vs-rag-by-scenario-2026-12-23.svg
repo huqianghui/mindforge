@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 666" width="1240" height="666" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1240" height="666" fill="#ffffff"/>
+<text x="40" y="50" font-size="24" font-weight="700" fill="#191919">Claim 加文章，在哪些场景比单独 RAG 好</text>
+<text x="40" y="82" font-size="15" fill="#666666">每类 6 题、跑两遍合并（每点 12 题次）；回答模型 gpt-6.1-terra，评分模型 gpt-6.3-astra；2026-12-23</text>
+<circle cx="48" cy="116" r="7" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<text x="62" y="121" font-size="15" fill="#191919">单独 RAG</text>
+<circle cx="198" cy="116" r="7" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="212" y="121" font-size="15" fill="#191919">Claim 加文章</text>
+<text x="300" y="154" font-size="16" font-weight="700" fill="#191919">答对分（0–2，越高越好）</text>
+<text x="800" y="154" font-size="16" font-weight="700" fill="#191919">说错了的比例（越低越好）</text>
+<line x1="300.0" y1="164" x2="300.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="300.0" y="598" text-anchor="middle" font-size="13" fill="#666666">0</text>
+<line x1="400.0" y1="164" x2="400.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="400.0" y="598" text-anchor="middle" font-size="13" fill="#666666">0.5</text>
+<line x1="500.0" y1="164" x2="500.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="500.0" y="598" text-anchor="middle" font-size="13" fill="#666666">1</text>
+<line x1="600.0" y1="164" x2="600.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="600.0" y="598" text-anchor="middle" font-size="13" fill="#666666">1.5</text>
+<line x1="700.0" y1="164" x2="700.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="700.0" y="598" text-anchor="middle" font-size="13" fill="#666666">2</text>
+<line x1="800.0" y1="164" x2="800.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="800.0" y="598" text-anchor="middle" font-size="13" fill="#666666">0%</text>
+<line x1="895.0" y1="164" x2="895.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="895.0" y="598" text-anchor="middle" font-size="13" fill="#666666">25%</text>
+<line x1="990.0" y1="164" x2="990.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="990.0" y="598" text-anchor="middle" font-size="13" fill="#666666">50%</text>
+<line x1="1085.0" y1="164" x2="1085.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1085.0" y="598" text-anchor="middle" font-size="13" fill="#666666">75%</text>
+<line x1="1180.0" y1="164" x2="1180.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
+<text x="1180.0" y="598" text-anchor="middle" font-size="13" fill="#666666">100%</text>
+<text x="40" y="204.0" font-size="16" fill="#191919">① 会过时的事实</text>
+<line x1="450.0" y1="199.0" x2="600.0" y2="199.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="450.0" cy="199.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="600.0" cy="199.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="436.0" y="204.0" text-anchor="end" font-size="13" fill="#666666">0.75</text>
+<text x="614.0" y="204.0" font-size="13" fill="#666666">1.50</text>
+<line x1="990.0" y1="199.0" x2="925.4" y2="199.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="990.0" cy="199.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="925.4" cy="199.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="911.4" y="204.0" text-anchor="end" font-size="13" fill="#666666">33%</text>
+<text x="1004.0" y="204.0" font-size="13" fill="#666666">50%</text>
+<text x="40" y="262.0" font-size="16" fill="#191919">② 矛盾或被取代</text>
+<line x1="484.0" y1="257.0" x2="600.0" y2="257.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="484.0" cy="257.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="600.0" cy="257.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="470.0" y="262.0" text-anchor="end" font-size="13" fill="#666666">0.92</text>
+<text x="614.0" y="262.0" font-size="13" fill="#666666">1.50</text>
+<line x1="959.6" y1="257.0" x2="830.4" y2="257.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="959.6" cy="257.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="830.4" cy="257.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="816.4" y="262.0" text-anchor="end" font-size="13" fill="#666666">8%</text>
+<text x="973.6" y="262.0" font-size="13" fill="#666666">42%</text>
+<text x="40" y="320.0" font-size="16" fill="#191919">③ 推荐与选型</text>
+<line x1="534.0" y1="315.0" x2="584.0" y2="315.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="534.0" cy="315.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="584.0" cy="315.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="520.0" y="320.0" text-anchor="end" font-size="13" fill="#666666">1.17</text>
+<text x="598.0" y="320.0" font-size="13" fill="#666666">1.42</text>
+<line x1="990.0" y1="315.0" x2="864.6" y2="315.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="990.0" cy="315.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="864.6" cy="315.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="850.6" y="320.0" text-anchor="end" font-size="13" fill="#666666">17%</text>
+<text x="1004.0" y="320.0" font-size="13" fill="#666666">50%</text>
+<text x="40" y="378.0" font-size="16" fill="#191919">④ 跨节点比较</text>
+<line x1="600.0" y1="373.0" x2="650.0" y2="373.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="600.0" cy="373.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="650.0" cy="373.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="586.0" y="378.0" text-anchor="end" font-size="13" fill="#666666">1.50</text>
+<text x="664.0" y="378.0" font-size="13" fill="#666666">1.75</text>
+<line x1="895.0" y1="373.0" x2="864.6" y2="373.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="895.0" cy="373.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="864.6" cy="373.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="850.6" y="378.0" text-anchor="end" font-size="13" fill="#666666">17%</text>
+<text x="909.0" y="378.0" font-size="13" fill="#666666">25%</text>
+<text x="40" y="436.0" font-size="16" fill="#191919">⑤ 依据与审计</text>
+<line x1="466.0" y1="431.0" x2="534.0" y2="431.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="466.0" cy="431.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="534.0" cy="431.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="452.0" y="436.0" text-anchor="end" font-size="13" fill="#666666">0.83</text>
+<text x="548.0" y="436.0" font-size="13" fill="#666666">1.17</text>
+<line x1="1149.6" y1="431.0" x2="959.6" y2="431.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="1149.6" cy="431.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="959.6" cy="431.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="945.6" y="436.0" text-anchor="end" font-size="13" fill="#666666">42%</text>
+<text x="1163.6" y="436.0" font-size="13" fill="#666666">92%</text>
+<text x="40" y="494.0" font-size="16" fill="#191919">⑥ 单篇细节</text>
+<line x1="616.0" y1="489.0" x2="584.0" y2="489.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="616.0" cy="489.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="584.0" cy="489.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="570.0" y="494.0" text-anchor="end" font-size="13" fill="#666666">1.42</text>
+<text x="630.0" y="494.0" font-size="13" fill="#666666">1.58</text>
+<line x1="864.6" y1="489.0" x2="925.4" y2="489.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="864.6" cy="489.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="925.4" cy="489.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="850.6" y="494.0" text-anchor="end" font-size="13" fill="#666666">17%</text>
+<text x="939.4" y="494.0" font-size="13" fill="#666666">33%</text>
+<text x="40" y="552.0" font-size="16" fill="#191919">⑦ 未编译或库里没有</text>
+<line x1="616.0" y1="547.0" x2="650.0" y2="547.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="616.0" cy="547.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="650.0" cy="547.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="602.0" y="552.0" text-anchor="end" font-size="13" fill="#666666">1.58</text>
+<text x="664.0" y="552.0" font-size="13" fill="#666666">1.75</text>
+<line x1="925.4" y1="547.0" x2="864.6" y2="547.0" stroke="#b3b3b3" stroke-width="2"/>
+<circle cx="925.4" cy="547.0" r="8" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
+<circle cx="864.6" cy="547.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
+<text x="850.6" y="552.0" text-anchor="end" font-size="13" fill="#666666">17%</text>
+<text x="939.4" y="552.0" font-size="13" fill="#666666">33%</text>
+<text x="40" y="634" font-size="14" fill="#666666">⑥ 单篇细节是唯一 Claim 加文章不占优的一类：步骤和命令原文就有，RAG 就够；Claim 占掉了一部分上下文。</text>
+</svg>

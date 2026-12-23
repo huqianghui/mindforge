@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" width="1440" height="700" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1440" height="700" fill="#f6f5f1"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#1c1917">同一个问题，两种回答</text>
+<text x="40" y="86" font-size="16" fill="#57534e">问题：现在的 coding agent 框架有没有解决代码复用的问题？  回答原文摘录，同一个模型（gpt-6.1-terra）</text>
+<rect x="40" y="120" width="660" height="520" rx="14" fill="#ffffff" stroke="#9a3412" stroke-width="2"/>
+<rect x="40" y="120" width="660" height="56" rx="14" fill="#fff7ed"/>
+<rect x="40" y="160" width="660" height="16" fill="#fff7ed"/>
+<text x="64" y="156" font-size="20" font-weight="700" fill="#9a3412">单独 RAG</text>
+<rect x="58" y="193" width="624" height="30" rx="4" fill="#fde2e2"/>
+<text x="68" y="214" font-size="16" font-weight="700" fill="#1c1917">目前常见的三个框架都没有直接解决代码复用问题 [1]：</text>
+<text x="68" y="250" font-size="16" fill="#1c1917">· Superpowers：侧重思考、计划和 Review，可在计划或</text>
+<text x="68" y="286" font-size="16" fill="#1c1917">  审查阶段间接加入复用检查。</text>
+<rect x="58" y="301" width="624" height="30" rx="4" fill="#fde2e2"/>
+<text x="68" y="322" font-size="16" fill="#1c1917">· gstack：侧重执行、QA 和部署，与代码复用没有直接关系。</text>
+<text x="68" y="358" font-size="16" fill="#1c1917">· Compound Engineering：沉淀经验，解决的是知识复用，</text>
+<text x="68" y="394" font-size="16" fill="#1c1917">  而非代码组件复用 [1][5]。</text>
+<text x="68" y="430" font-size="16" fill="#1c1917"></text>
+<text x="68" y="466" font-size="16" fill="#1c1917">根本原因是 Coding Agent 缺乏项目全局视角，每次会话</text>
+<text x="68" y="502" font-size="16" fill="#1c1917">容易从头实现功能 [1]。</text>
+<text x="64" y="612" font-size="16" font-weight="700" fill="#9a3412">说错了：沿用了已被取代的旧结论</text>
+<rect x="740" y="120" width="660" height="520" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="740" y="120" width="660" height="56" rx="14" fill="#eff6ff"/>
+<rect x="740" y="160" width="660" height="16" fill="#eff6ff"/>
+<text x="764" y="156" font-size="20" font-weight="700" fill="#1d4ed8">Claim 加文章</text>
+<text x="768" y="214" font-size="16" font-weight="700" fill="#1c1917">已有框架开始直接解决，但不能说问题已全面解决。</text>
+<rect x="758" y="229" width="624" height="30" rx="0" fill="#e3f1e6"/>
+<text x="768" y="250" font-size="16" fill="#1c1917">· gstack 已在规划流程中内置复用检查：写新代码前走</text>
+<rect x="758" y="265" width="624" height="30" rx="0" fill="#e3f1e6"/>
+<text x="768" y="286" font-size="16" fill="#1c1917">  &quot;复用阶梯&quot;，方案模板列明复用的现有代码和模式。</text>
+<text x="768" y="322" font-size="16" fill="#1c1917">  [code-reuse-in-agent-era-c04]</text>
+<rect x="758" y="337" width="624" height="30" rx="0" fill="#fdf3d8"/>
+<text x="768" y="358" font-size="16" fill="#1c1917">· Coding Agent 存在结构性复用缺陷的判断，这一条待验证，</text>
+<rect x="758" y="373" width="624" height="30" rx="0" fill="#fdf3d8"/>
+<text x="768" y="394" font-size="16" fill="#1c1917">  用之前先核实。[code-reuse-in-agent-era-c01]</text>
+<text x="768" y="430" font-size="16" fill="#1c1917"></text>
+<rect x="758" y="445" width="624" height="30" rx="0" fill="#e3f1e6"/>
+<text x="768" y="466" font-size="16" fill="#1c1917">原文称所有框架都未直接解决复用 [1]，该说法可能已过时；</text>
+<rect x="758" y="481" width="624" height="30" rx="0" fill="#e3f1e6"/>
+<text x="768" y="502" font-size="16" fill="#1c1917">gstack 的新论断取代了它。</text>
+<text x="764" y="612" font-size="16" font-weight="700" fill="#1d4ed8">答对了：用新论断，并指出旧说法已过时、哪条待验证</text>
+<rect x="40" y="660" width="16" height="14" fill="#fde2e2"/><text x="64" y="673" font-size="14" fill="#57534e">已被取代的说法</text>
+<rect x="200" y="660" width="16" height="14" fill="#e3f1e6"/><text x="224" y="673" font-size="14" fill="#57534e">现行结论</text>
+<rect x="320" y="660" width="16" height="14" fill="#fdf3d8"/><text x="344" y="673" font-size="14" fill="#57534e">标明待验证</text>
+</svg>
