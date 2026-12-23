@@ -487,6 +487,9 @@ def check() -> int:
         for field in ("来源", "首次出现", "最近更新", "置信度", "状态"):
             if field not in c["fields"]:
                 errors.append(f"{name}：缺字段「{field}」")
+        # 含义修订要改标题：旧式写法只在引文里加"现行结论"、标题停在旧说法，检索和问答读到的就是旧结论
+        if "**现行结论" in c["raw"]:
+            errors.append(f"{name}：引文里有「现行结论」标记——把标题改成现行结论，旧标题写成「**原论断**：」，说明写成「**修订说明（日期 修订）**：」")
         seen = set()
         for r in c["relations"]:
             if not r["target"]:
