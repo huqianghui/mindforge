@@ -38,7 +38,7 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（0.55 · active）
+- [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（0.5 · active）
 - [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.75 · active）
 - [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（0.8 · active）
 - [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（0.8 · active）

@@ -31,7 +31,7 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（0.8 · active）
+- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（0.5 · active）
 
 **说明本页关联的 Claim**
 

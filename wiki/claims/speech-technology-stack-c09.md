@@ -12,7 +12,17 @@ tags:
 - **来源**：[[Voice-Live系列06：轮次控制的五道关卡]]
 - **首次出现**：2026-09-23
 - **最近更新**：2026-09-25
-- **置信度**：0.8
-- **状态**：active
+- **最近核实**：2026-09-23
+- **等级**：可用
+- **置信度**：0.75
+- **状态**：stale
+- **时效类别**：产品与服务
+- **证据**：
+  - 推断｜2026-09-23｜支持｜[[Voice-Live系列06：轮次控制的五道关卡]]
+  - 官方文档｜2026-09-23｜支持｜[Voice Live API reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)｜schema 里检测器与策略开关分开
 
 > `turn_detection` 是跨层混合对象：检测器参数（`threshold`/`prefix_padding_ms`/`silence_duration_ms`/`end_of_utterance_detection`）归 Speech 层，行为策略开关（`create_response`/`interrupt_response`/`auto_truncate`）归编排层——`server_vad` 下行为开关确实只有 `create_response` 一个。这把本页"Semantic VAD 本质是 Turn-Taking Policy 的接口壳"（04-30）从分析推断升级为产品 schema 层面的显式分离证据。注意本页三层技术栈（Speech In / Core / Speech Out，功能流水线切分）与 VL06 三层归属（Speech 层/编排层/LLM 层，控制权切分）是不同切分轴，互为 extends 不冲突。
+
+## 修改记录
+
+- 2026-12-23 11:28｜迁移（第 2 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 50be997b

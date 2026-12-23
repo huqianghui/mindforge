@@ -28,19 +28,19 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[speech-technology-stack-c01]] 实时语音 Agent 涉及三层技术栈（0.7 · active）
-- [[speech-technology-stack-c02]] 基础能量 VAD 无法区分思考停顿和说完了（0.7 · active）
-- [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（0.8 · active）
-- [[speech-technology-stack-c04]] Speech Out 层核心是 G2P 转换与发音控制体系（0.7 · active）
-- [[speech-technology-stack-c05]] 音频前处理链有严格执行顺序（0.8 · active）
-- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.6 · active）
-- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（0.8 · active）
-- [[speech-technology-stack-c08]] 音量包络驱动是"简化口型同步"与"精细口型同步"的分界——只认音量不认发音（0.75 · active）
-- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.8 · active）
-- [[speech-technology-stack-c10]] AEC 的参考信号从哪来是数字人场景的隐藏维度——服务端默认参考失配，需 Live-Reference AEC（0.8 · active）
-- [[speech-technology-stack-c11]] 采样率与编解码按方向分——上行为机器听（识别器原生 16 kHz，8 kHz 以内信息足够），下行为人听（TTS 24 kHz 保 8~12 kHz 亮度）；Voice Live 输入默认 24 kHz 是协议继承，级联配置降 16 kHz 省三分之一上行且转写无差异；WS 上行只收 pcm16 / G.711 无 Opus，Opus 48 kHz 只是时钟标签（0.8 · active）
-- [[speech-technology-stack-c12]] Speech Out 层的"声"与 LLM 层的"字"是两套控制面——语速、表现力 / 情绪、发音走 `session.voice` 会话级参数而非逐句 SSML；旋钮不等于生效要靠回显断言；`voice.type` 与模型是硬约束，配错静默失败（0.8 · active）
-- [[speech-technology-stack-c13]] Opus 是编码格式而非 WebRTC 专属，"只有 WebRTC 能用 Opus"是 Voice Live WS 接口限制——WS 输入只收 pcm16 / G.711；只想省带宽可只在浏览器到后端一段用 Opus，想消除卡顿则必须换 WebRTC（0.8 · active）
+- [[speech-technology-stack-c01]] 实时语音 Agent 涉及三层技术栈（0.5 · active）
+- [[speech-technology-stack-c02]] 基础能量 VAD 无法区分思考停顿和说完了（0.5 · active）
+- [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（0.75 · active）
+- [[speech-technology-stack-c04]] Speech Out 层核心是 G2P 转换与发音控制体系（0.5 · active）
+- [[speech-technology-stack-c05]] 音频前处理链有严格执行顺序（0.5 · active）
+- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.75 · active）
+- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（0.5 · active）
+- [[speech-technology-stack-c08]] 音量包络驱动是"简化口型同步"与"精细口型同步"的分界——只认音量不认发音（0.9 · active）
+- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.75 · stale）
+- [[speech-technology-stack-c10]] AEC 的参考信号从哪来是数字人场景的隐藏维度——服务端默认参考失配，需 Live-Reference AEC（0.75 · stale）
+- [[speech-technology-stack-c11]] 采样率与编解码按方向分——上行为机器听（识别器原生 16 kHz，8 kHz 以内信息足够），下行为人听（TTS 24 kHz 保 8~12 kHz 亮度）；Voice Live 输入默认 24 kHz 是协议继承，级联配置降 16 kHz 省三分之一上行且转写无差异；WS 上行只收 pcm16 / G.711 无 Opus，Opus 48 kHz 只是时钟标签（0.9 · stale）
+- [[speech-technology-stack-c12]] Speech Out 层的"声"与 LLM 层的"字"是两套控制面——语速、表现力 / 情绪、发音走 `session.voice` 会话级参数而非逐句 SSML；旋钮不等于生效要靠回显断言；`voice.type` 与模型是硬约束，配错静默失败（0.9 · stale）
+- [[speech-technology-stack-c13]] Opus 是编码格式而非 WebRTC 专属，"只有 WebRTC 能用 Opus"是 Voice Live WS 接口限制——WS 输入只收 pcm16 / G.711；只想省带宽可只在浏览器到后端一段用 Opus，想消除卡顿则必须换 WebRTC（0.75 · active）
 
 **说明本页关联的 Claim**
 

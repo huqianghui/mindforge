@@ -62,13 +62,13 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.6 · active）
-- [[cascaded-vs-e2e-voice-c02]] Voice Live 把级联与端到端统一在同一 API 后面，切换成本降到配置级（0.9 · active）
+- [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
+- [[cascaded-vs-e2e-voice-c02]] Voice Live 把级联与端到端统一在同一 API 后面，切换成本降到配置级（0.75 · active）
 - [[cascaded-vs-e2e-voice-c03]] 模型配置的真分水岭是 region 可用性而非模型类型——"两类都支持"获部署实测直接续证（0.9 · active）
-- [[cascaded-vs-e2e-voice-c04]] GPT-Live-1 触发前提重评估，方向是坐标系更换而非切换 E2E；"切换成本降到配置级"的副作用是控制面归属随之翻转（0.75 · active）
-- [[cascaded-vs-e2e-voice-c05]] "配置级切换"的另一面是宿主不可拆——Voice Live 会话必须配模型，模型是会话宿主（VAD / STT / TTS / avatar 都挂在模型会话上）；嘴型会话里它一句不生成只当宿主与保险丝；彻底不配模型要换成 Speech 服务的实时 TTS avatar 并自建 VAD / STT，即退回自建级联流水线（0.8 · active）
-- [[cascaded-vs-e2e-voice-c06]] 本产品落在「混合式」而非「语音到语音」的真正原因是逐字念题必须走 Azure TTS——逐字念题不能押在模型的指令跟随上，靠 `pre_generated` 机制保证；realtime 宿主上文本驱动数字人已验证；此前"realtime 用不了"错在 EoU 实现而非路线本身（0.75 · active）
-- [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（0.55 · active）
+- [[cascaded-vs-e2e-voice-c04]] GPT-Live-1 触发前提重评估，方向是坐标系更换而非切换 E2E；"切换成本降到配置级"的副作用是控制面归属随之翻转（0.5 · stale）
+- [[cascaded-vs-e2e-voice-c05]] "配置级切换"的另一面是宿主不可拆——Voice Live 会话必须配模型，模型是会话宿主（VAD / STT / TTS / avatar 都挂在模型会话上）；嘴型会话里它一句不生成只当宿主与保险丝；彻底不配模型要换成 Speech 服务的实时 TTS avatar 并自建 VAD / STT，即退回自建级联流水线（0.5 · stale）
+- [[cascaded-vs-e2e-voice-c06]] 本产品落在「混合式」而非「语音到语音」的真正原因是逐字念题必须走 Azure TTS——逐字念题不能押在模型的指令跟随上，靠 `pre_generated` 机制保证；realtime 宿主上文本驱动数字人已验证；此前"realtime 用不了"错在 EoU 实现而非路线本身（0.9 · stale）
+- [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
