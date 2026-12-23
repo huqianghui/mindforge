@@ -2,12 +2,12 @@
   "generated_at": "2026-12-23",
   "stats": {
     "nodes": 205,
-    "links": 914,
+    "links": 912,
     "orphan_links_removed": 0,
     "claims": 1315,
     "claims_multi_about": 360,
     "claim_links": 29,
-    "links_with_evidence": 260,
+    "links_with_evidence": 259,
     "categories": 16
   },
   "nodes": [
@@ -61488,7 +61488,7 @@
       "source": "vision-language-action-model",
       "target": "computer-use",
       "relation_type": "contrasts",
-      "description": "同为\"模型操作世界\"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号",
+      "description": "同为\"模型操作世界\"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号；桌面是没有物理与传感器噪声的具身环境，流式 computer use 与 VLA 同为\"连续感知、连续动作\"，延迟约束差一到两个数量级",
       "evidence": [
         "computer-use-c25"
       ],
@@ -61500,16 +61500,6 @@
       "relation_type": "contrasts",
       "description": "信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果",
       "support": "无依据"
-    },
-    {
-      "source": "vision-language-action-model",
-      "target": "computer-use",
-      "relation_type": "contrasts",
-      "description": "桌面是没有物理与传感器噪声的具身环境：流式 computer use 与 VLA 同为\"连续感知、连续动作\"，延迟约束差一到两个数量级",
-      "evidence": [
-        "computer-use-c25"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "voice-activity-detection",
@@ -61850,14 +61840,7 @@
       "source": "four-layer-architecture-quality-gate",
       "target": "harness-quality-gate",
       "relation_type": "extends",
-      "description": "将五维线性模型深化为四层递进模型",
-      "support": "无依据"
-    },
-    {
-      "source": "four-layer-architecture-quality-gate",
-      "target": "harness-quality-gate",
-      "relation_type": "extends",
-      "description": "从五维线性扩展为四层递进，增加 AI Review 层",
+      "description": "将五维线性模型深化为四层递进模型，增加 AI Review 层",
       "support": "无依据"
     },
     {
