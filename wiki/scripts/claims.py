@@ -517,6 +517,19 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
+    # 同一节点对同一目标只写一行同类型关系（「关联概念」「关联方法」两节合起来算）
+    for slug, p in page_files().items():
+        seen: dict[tuple[str, str], int] = {}
+        sec = None
+        for line in split_audit(p.read_text(encoding="utf-8"))[0].split("\n"):
+            if line.startswith("## "):
+                sec = line[3:].strip()
+            elif sec in ("关联概念", "关联方法") and (m := RE_PAGE_EDGE.match(line)):
+                k = (m.group(2), m.group(1).strip())
+                seen[k] = seen.get(k, 0) + 1
+        for (t, d), n in seen.items():
+            if n > 1:
+                errors.append(f"{slug}：对 {d} 写了 {n} 行 `{t}`，合成一行（描述可以合并）")
     # 方向规则（wiki/_relations.md「约束与校验」）：两端的类整体不限，只禁几种必然写反的组合
     for msg in direction_errors(edges):
         errors.append(msg)

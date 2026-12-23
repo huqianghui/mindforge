@@ -59,9 +59,8 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 
 - [[embodied-ai]] — `part-of` 具身智能五条主线的行动层
 - [[action-chunking]] — `uses` 动作块是 VLA 输出的基本单位（块内并行去噪、块间闭环重规划）
-- [[computer-use]] — `contrasts` 同为"模型操作世界"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号
+- [[computer-use]] — `contrasts` 同为"模型操作世界"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号；桌面是没有物理与传感器噪声的具身环境，流式 computer use 与 VLA 同为"连续感知、连续动作"，延迟约束差一到两个数量级
 - [[world-model]] — `contrasts` 信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果
-- [[computer-use]] — `contrasts` 桌面是没有物理与传感器噪声的具身环境：流式 computer use 与 VLA 同为"连续感知、连续动作"，延迟约束差一到两个数量级
 
 ## 来源日记
 
@@ -69,4 +68,3 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 - [[2026-09-20-周日]] — 分层选型决策
 - [[2026-09-21-周一]] — π 系列（π0/FAST/Hi Robot/π0.5/KI/RTC）两篇成文
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — 印证并加速、云端延迟与 50 Hz 控制的差距、快慢分工仍在
-

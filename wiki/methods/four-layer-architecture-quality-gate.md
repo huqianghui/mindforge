@@ -92,11 +92,10 @@ related_methods:
 
 - [[architecture-testing]] — `implements` 本方法的 Layer 2 实施架构测试
 - [[fitness-functions]] — `implements` 各层的自动化检查即是适应度函数
-- [[harness-quality-gate]] — `extends` 将五维线性模型深化为四层递进模型
+- [[harness-quality-gate]] — `extends` 将五维线性模型深化为四层递进模型，增加 AI Review 层
 
 ## 关联方法
 
-- [[harness-quality-gate]] — `extends` 从五维线性扩展为四层递进，增加 AI Review 层
 
 ## 来源
 
