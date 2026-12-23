@@ -11,6 +11,8 @@ tags: [obsidian, oh-my-claudecode, llm-wiki, knowledge-management, personal-know
 > 2. [PKC 系列 02：个人知识编译器进化](PKC系列02：个人知识编译器进化.md)（系统演进与实践）
 > 3. [PKC 系列 03：Huabu 与知识库的研究工作台](PKC系列03：Huabu与知识库的研究工作台.md)（从发现差距到拿到证据）
 > 4. [PKC 系列 04：用本体的眼光看 Mindforge](PKC系列04：用本体的眼光看Mindforge.md)（它算不算本体，怎么走向企业）
+> 
+> 企业版见 [Enterprise Knowledge Center 系列 01：设计初衷与原则](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列01：设计初衷与原则.md)（写给企业的方法论）
 
 每天写日记、记笔记、读论文，Obsidian vault 里的 `.md` 文件越堆越多。但当你想找"上个月关于 RAG 延迟优化的那个发现"时，要么靠记忆翻日记，要么全局搜索碰运气。知识在增长，但**知识的可用性**却在衰减。
 
