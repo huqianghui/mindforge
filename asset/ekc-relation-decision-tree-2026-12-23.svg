@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1114" width="1240" height="1114" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1202" width="1240" height="1202" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
-<rect width="1240" height="1114" fill="#f7f5f0"/>
+<rect width="1240" height="1202" fill="#f7f5f0"/>
 <text x="60" y="56" font-size="24" font-weight="700" fill="#1e293b">两个节点之间该连哪种边</text>
 <text x="60" y="88" font-size="15" fill="#475569">从上往下问，第一个答“是”的就是它；A 是声明这条边的起点</text>
-<text x="60" y="128" font-size="13" fill="#94a3b8">越具体的判断越靠前：先排除对比、组成、解决这类特征明显的，最后才落到宽泛的“使用”</text>
+<text x="60" y="128" font-size="13" fill="#94a3b8">越具体的判断越靠前：先排除对比、是一种、组成、解决这类特征明显的，最后才落到宽泛的“使用”</text>
 <rect x="60" y="150" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="181" r="14" fill="#1e293b"/><text x="92" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
 <text x="120" y="187" font-size="17" fill="#1e293b">在某个场景下，要在 A 和 B 之间二选一？</text>
@@ -17,94 +17,105 @@
 <text x="120" y="228" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="236" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="267" r="14" fill="#1e293b"/><text x="92" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
-<text x="120" y="273" font-size="17" fill="#1e293b">A 离开 B 的上下文就不能独立存在，或意义有限？</text>
+<text x="120" y="273" font-size="17" fill="#1e293b">“A 是一种 B”读得通，B 的定义对 A 全都成立？</text>
 <line x1="760" y1="267" x2="836" y2="267" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="259" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="236" width="340" height="62" rx="10" fill="#ffffff" stroke="#F39C12" stroke-width="2"/>
-<rect x="840" y="236" width="10" height="62" rx="3" fill="#F39C12"/>
-<text x="868" y="263" font-size="17" font-weight="700" fill="#1e293b">组成<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">part-of</tspan></text>
-<text x="868" y="286" font-size="13" fill="#475569">起点是部分，只在子节点写</text>
+<rect x="840" y="236" width="340" height="62" rx="10" fill="#ffffff" stroke="#E84393" stroke-width="2"/>
+<rect x="840" y="236" width="10" height="62" rx="3" fill="#E84393"/>
+<text x="868" y="263" font-size="17" font-weight="700" fill="#1e293b">是一种<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">is-a</tspan></text>
+<text x="868" y="286" font-size="13" fill="#475569">起点是具体的一方，可以传递</text>
 <line x1="110" y1="298" x2="110" y2="320" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="314" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="322" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="353" r="14" fill="#1e293b"/><text x="92" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
-<text x="120" y="359" font-size="17" fill="#1e293b">B 是一个问题或失效，A 存在就是为了化解它？</text>
+<text x="120" y="359" font-size="17" fill="#1e293b">“B 由 A 等组成”读得通？（组件、层、阶段，子主题，所属决策）</text>
 <line x1="760" y1="353" x2="836" y2="353" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="345" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="322" width="340" height="62" rx="10" fill="#ffffff" stroke="#16A085" stroke-width="2"/>
-<rect x="840" y="322" width="10" height="62" rx="3" fill="#16A085"/>
-<text x="868" y="349" font-size="17" font-weight="700" fill="#1e293b">解决<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">addresses</tspan></text>
-<text x="868" y="372" font-size="13" fill="#475569">起点是方案，指向问题</text>
+<rect x="840" y="322" width="340" height="62" rx="10" fill="#ffffff" stroke="#F39C12" stroke-width="2"/>
+<rect x="840" y="322" width="10" height="62" rx="3" fill="#F39C12"/>
+<text x="868" y="349" font-size="17" font-weight="700" fill="#1e293b">组成<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">part-of</tspan></text>
+<text x="868" y="372" font-size="13" fill="#475569">起点是部分，只在子节点写</text>
 <line x1="110" y1="384" x2="110" y2="406" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="400" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="408" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="439" r="14" fill="#1e293b"/><text x="92" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
-<text x="120" y="445" font-size="17" fill="#1e293b">A 的存在，让 B 不得不排除某些选项？</text>
+<text x="120" y="445" font-size="17" fill="#1e293b">B 是一个问题或失效，A 存在就是为了化解它？</text>
 <line x1="760" y1="439" x2="836" y2="439" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="431" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="408" width="340" height="62" rx="10" fill="#ffffff" stroke="#E67E22" stroke-width="2"/>
-<rect x="840" y="408" width="10" height="62" rx="3" fill="#E67E22"/>
-<text x="868" y="435" font-size="17" font-weight="700" fill="#1e293b">约束<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">constrains</tspan></text>
-<text x="868" y="458" font-size="13" fill="#475569">起点是限制，指向被限制方</text>
+<rect x="840" y="408" width="340" height="62" rx="10" fill="#ffffff" stroke="#16A085" stroke-width="2"/>
+<rect x="840" y="408" width="10" height="62" rx="3" fill="#16A085"/>
+<text x="868" y="435" font-size="17" font-weight="700" fill="#1e293b">解决<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">addresses</tspan></text>
+<text x="868" y="458" font-size="13" fill="#475569">起点是方案，指向问题</text>
 <line x1="110" y1="470" x2="110" y2="492" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="486" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="494" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="525" r="14" fill="#1e293b"/><text x="92" y="530" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
-<text x="120" y="531" font-size="17" fill="#1e293b">B 是 A 的结论或决策直接产出的？</text>
+<text x="120" y="531" font-size="17" fill="#1e293b">A 的存在，让 B 不得不排除某些选项？</text>
 <line x1="760" y1="525" x2="836" y2="525" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="517" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="494" width="340" height="62" rx="10" fill="#ffffff" stroke="#8E44AD" stroke-width="2"/>
-<rect x="840" y="494" width="10" height="62" rx="3" fill="#8E44AD"/>
-<text x="868" y="521" font-size="17" font-weight="700" fill="#1e293b">产出<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">produces</tspan></text>
-<text x="868" y="544" font-size="13" fill="#475569">起点是决策或流程</text>
+<rect x="840" y="494" width="340" height="62" rx="10" fill="#ffffff" stroke="#E67E22" stroke-width="2"/>
+<rect x="840" y="494" width="10" height="62" rx="3" fill="#E67E22"/>
+<text x="868" y="521" font-size="17" font-weight="700" fill="#1e293b">约束<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">constrains</tspan></text>
+<text x="868" y="544" font-size="13" fill="#475569">起点是限制，指向被限制方</text>
 <line x1="110" y1="556" x2="110" y2="578" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="572" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="580" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="611" r="14" fill="#1e293b"/><text x="92" y="616" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">6</text>
-<text x="120" y="617" font-size="17" fill="#1e293b">A 被推翻的话，B 的合理性要重新评估？</text>
+<text x="120" y="617" font-size="17" fill="#1e293b">B 是 A 的结论或决策直接产出的？</text>
 <line x1="760" y1="611" x2="836" y2="611" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="603" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="580" width="340" height="62" rx="10" fill="#ffffff" stroke="#9B59B6" stroke-width="2"/>
-<rect x="840" y="580" width="10" height="62" rx="3" fill="#9B59B6"/>
-<text x="868" y="607" font-size="17" font-weight="700" fill="#1e293b">理论基础<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">grounds</tspan></text>
-<text x="868" y="630" font-size="13" fill="#475569">起点是根基</text>
+<rect x="840" y="580" width="340" height="62" rx="10" fill="#ffffff" stroke="#8E44AD" stroke-width="2"/>
+<rect x="840" y="580" width="10" height="62" rx="3" fill="#8E44AD"/>
+<text x="868" y="607" font-size="17" font-weight="700" fill="#1e293b">产出<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">produces</tspan></text>
+<text x="868" y="630" font-size="13" fill="#475569">起点是决策或流程</text>
 <line x1="110" y1="642" x2="110" y2="664" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="658" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="666" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="697" r="14" fill="#1e293b"/><text x="92" y="702" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">7</text>
-<text x="120" y="703" font-size="17" fill="#1e293b">删掉 A，B 的定义不变，只是失去了“怎么做”？</text>
+<text x="120" y="703" font-size="17" fill="#1e293b">A 被推翻的话，B 的合理性要重新评估？</text>
 <line x1="760" y1="697" x2="836" y2="697" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="689" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="666" width="340" height="62" rx="10" fill="#ffffff" stroke="#E74C3C" stroke-width="2"/>
-<rect x="840" y="666" width="10" height="62" rx="3" fill="#E74C3C"/>
-<text x="868" y="693" font-size="17" font-weight="700" fill="#1e293b">实现<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">implements</tspan></text>
-<text x="868" y="716" font-size="13" fill="#475569">起点是实施的一方</text>
+<rect x="840" y="666" width="340" height="62" rx="10" fill="#ffffff" stroke="#9B59B6" stroke-width="2"/>
+<rect x="840" y="666" width="10" height="62" rx="3" fill="#9B59B6"/>
+<text x="868" y="693" font-size="17" font-weight="700" fill="#1e293b">理论基础<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">grounds</tspan></text>
+<text x="868" y="716" font-size="13" fill="#475569">起点是根基</text>
 <line x1="110" y1="728" x2="110" y2="750" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="744" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="752" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="783" r="14" fill="#1e293b"/><text x="92" y="788" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">8</text>
-<text x="120" y="789" font-size="17" fill="#1e293b">A 包含 B 的核心，又比 B 更细、更广或更深？</text>
+<text x="120" y="789" font-size="17" fill="#1e293b">删掉 A，B 的定义不变，只是失去了“怎么做”？</text>
 <line x1="760" y1="783" x2="836" y2="783" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="775" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="752" width="340" height="62" rx="10" fill="#ffffff" stroke="#3498DB" stroke-width="2"/>
-<rect x="840" y="752" width="10" height="62" rx="3" fill="#3498DB"/>
-<text x="868" y="779" font-size="17" font-weight="700" fill="#1e293b">扩展<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">extends</tspan></text>
-<text x="868" y="802" font-size="13" fill="#475569">起点是派生的一方</text>
+<rect x="840" y="752" width="340" height="62" rx="10" fill="#ffffff" stroke="#E74C3C" stroke-width="2"/>
+<rect x="840" y="752" width="10" height="62" rx="3" fill="#E74C3C"/>
+<text x="868" y="779" font-size="17" font-weight="700" fill="#1e293b">实现<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">implements</tspan></text>
+<text x="868" y="802" font-size="13" fill="#475569">起点是实施的一方</text>
 <line x1="110" y1="814" x2="110" y2="836" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="120" y="830" font-size="13" fill="#64748b">否</text>
 <rect x="60" y="838" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
 <circle cx="92" cy="869" r="14" fill="#1e293b"/><text x="92" y="874" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">9</text>
-<text x="120" y="875" font-size="17" fill="#1e293b">A 要用到 B，B 换成同类东西，A 的核心不变？</text>
+<text x="120" y="875" font-size="17" fill="#1e293b">“A 把 B 延伸到……”读得通，但“A 是一种 B”读不通？</text>
 <line x1="760" y1="869" x2="836" y2="869" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <text x="798" y="861" text-anchor="middle" font-size="13" fill="#64748b">是</text>
-<rect x="840" y="838" width="340" height="62" rx="10" fill="#ffffff" stroke="#2ECC71" stroke-width="2"/>
-<rect x="840" y="838" width="10" height="62" rx="3" fill="#2ECC71"/>
-<text x="868" y="865" font-size="17" font-weight="700" fill="#1e293b">使用<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">uses</tspan></text>
-<text x="868" y="888" font-size="13" fill="#475569">起点是使用方</text>
-<line x1="110" y1="900" x2="110" y2="938" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="120" y="928" font-size="13" fill="#64748b">都不是</text>
-<rect x="60" y="942" width="1120" height="84" rx="10" fill="#fff7ed" stroke="#e67e22" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="84" y="976" font-size="17" font-weight="700" fill="#1e293b">先不连边</text>
-<text x="84" y="1004" font-size="14" fill="#475569">两个节点只是常一起出现，说不清哪种关系，就先不连；确实有关系又没有 Claim 说明它，写成候选，等人批准</text>
-<text x="60" y="1064" font-size="13" fill="#94a3b8">反向的同类型边不写：B 那一侧由图谱自动显示为入边。只有“对比”是对称的。</text>
+<rect x="840" y="838" width="340" height="62" rx="10" fill="#ffffff" stroke="#3498DB" stroke-width="2"/>
+<rect x="840" y="838" width="10" height="62" rx="3" fill="#3498DB"/>
+<text x="868" y="865" font-size="17" font-weight="700" fill="#1e293b">扩展<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">extends</tspan></text>
+<text x="868" y="888" font-size="13" fill="#475569">起点是延伸出去的一方</text>
+<line x1="110" y1="900" x2="110" y2="922" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="120" y="916" font-size="13" fill="#64748b">否</text>
+<rect x="60" y="924" width="700" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<circle cx="92" cy="955" r="14" fill="#1e293b"/><text x="92" y="960" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">10</text>
+<text x="120" y="961" font-size="17" fill="#1e293b">A 要用到 B，B 换成同类东西，A 的核心不变？</text>
+<line x1="760" y1="955" x2="836" y2="955" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="798" y="947" text-anchor="middle" font-size="13" fill="#64748b">是</text>
+<rect x="840" y="924" width="340" height="62" rx="10" fill="#ffffff" stroke="#2ECC71" stroke-width="2"/>
+<rect x="840" y="924" width="10" height="62" rx="3" fill="#2ECC71"/>
+<text x="868" y="951" font-size="17" font-weight="700" fill="#1e293b">使用<tspan dx="10" font-size="14" font-weight="400" fill="#64748b">uses</tspan></text>
+<text x="868" y="974" font-size="13" fill="#475569">起点是使用方</text>
+<line x1="110" y1="986" x2="110" y2="1024" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="120" y="1014" font-size="13" fill="#64748b">都不是</text>
+<rect x="60" y="1028" width="1120" height="84" rx="10" fill="#fff7ed" stroke="#e67e22" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="84" y="1062" font-size="17" font-weight="700" fill="#1e293b">先不连边</text>
+<text x="84" y="1090" font-size="14" fill="#475569">两个节点只是常一起出现，说不清哪种关系，就先不连；确实有关系又没有 Claim 说明它，写成候选，等人批准</text>
+<text x="60" y="1150" font-size="13" fill="#94a3b8">反向的同类型边不写：B 那一侧由图谱自动显示为入边。只有“对比”是对称的。</text>
 </svg>
