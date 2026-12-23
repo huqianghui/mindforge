@@ -190,6 +190,9 @@ def extract_frontmatter_relations(fm: dict) -> list[str]:
     return targets
 
 
+import claim_scoring  # noqa: E402  证据项解析（规则见 wiki/_scoring.md）
+
+
 def claim_record(c: dict) -> dict:
     """Claim 文件 → 图谱里的 claim 字典（字段与旧版逐页解析保持一致，另加 about / relations）。"""
     src = claimstore.RE_WIKILINK.findall(c["fields"].get("来源", ""))
@@ -206,7 +209,15 @@ def claim_record(c: dict) -> dict:
         "confidence": claimstore.confidence_value(c),
         "status": claimstore.status_value(c) or "active",
         "evidence": c["evidence"],
-        "evidence_type": c["fields"].get("证据类型", ""),
+        # 兼容旧字段：evidence_type 原是「证据类型」，2026-12-23 起改名「时效类别」（见 wiki/_scoring.md）
+        "evidence_type": c["fields"].get("时效类别", "") or c["fields"].get("证据类型", ""),
+        "time_class": c["fields"].get("时效类别", ""),
+        "grade": c["fields"].get("等级", ""),
+        "last_verified": date("最近核实"),
+        "evidence_items": [
+            {k: it[k] for k in ("kind", "date", "stance", "source", "note")}
+            for it in claim_scoring.parse_evidence(c["raw"])[0]
+        ],
         "review": c["fields"].get("复核", ""),
         "about_relations": [{"source": a, "relation_type": t, "target": b} for a, t, b in c.get("about_edges", [])],
         "relations": [
@@ -251,6 +262,7 @@ def parse_page(filepath: Path, page_type: str) -> dict:
         "decision_status": fm.get("decision_status"),
         "claims_count": len(claims),
         "avg_confidence": round(sum(confidences) / len(confidences), 2) if confidences else 0.0,
+        "grade_counts": {g: sum(1 for c in claims if c.get("grade") == g) for g in ("已验证", "可用", "待验证")},
         "claims": claims,
         "related_claims": RELATED_CLAIMS.get(page_id, []),
     }
@@ -446,10 +458,17 @@ def main():
     for r in claim_recs:
         for e in r["about_relations"]:
             edge_ev.setdefault((e["source"], e["relation_type"], e["target"]), []).append(r["id"])
+    support = claimstore.edge_support()  # 有依据 / 依据弱 / 无依据（wiki/_relations.md「边的依据」）
+    candidates = claimstore.page_edges_detail()
     for l in all_links:
-        ev = edge_ev.get((l["source"], l["relation_type"], l["target"]))
+        key = (l["source"], l["relation_type"], l["target"])
+        ev = edge_ev.get(key)
         if ev:
             l["evidence"] = sorted(ev)
+        if key in support:
+            l["support"] = support[key]
+        if candidates.get(key):
+            l["candidate"] = True
 
     # Validate links: only keep links whose target exists as a node
     node_ids = {n["id"] for n in all_nodes}
