@@ -39,7 +39,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（0.7 · active）
+- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（0.5 · active）
 
 **说明本页关联的 Claim**
 

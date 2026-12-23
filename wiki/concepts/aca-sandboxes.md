@@ -44,7 +44,7 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[credential-out-of-sandbox-c08]] 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点（0.7 · active）
+- [[credential-out-of-sandbox-c08]] 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点（0.9 · active）
 - [[kata-containers-c05]] AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级（0.7 · active）
 
 **说明本页关联的 Claim**

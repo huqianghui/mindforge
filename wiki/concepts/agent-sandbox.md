@@ -40,29 +40,29 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-sandbox-c01]] 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接（0.8 · active）
-- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.8 · active）
-- [[agent-sandbox-c04]] 出站控制有两处静默失效——CNI 不支持时 NetworkPolicy 被忽略不报错；NetworkPolicy 只认 IP 与端口，放行 443 等于放行任意 HTTPS（0.75 · active）
-- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（0.85 · active）
-- [[agent-sandbox-c06]] 池化环境的归还策略决定会不会串号——多租户只能 Delete；池化 pod 不能按请求定制（0.7 · active）
-- [[agent-sandbox-c07]] 冷启动要拆开量——预热池、镜像预拉取、快照恢复解决的是不同段，"亚秒级"不能与冷拉镜像直接比（0.7 · active）
-- [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（0.65 · active）
-- [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.75 · active）
-- [[agent-sandbox-c10]] 沙箱与外部共享的四类东西处理方式完全不同——凭据不共享、身份绑"活的 Pod + 会话"、文件优先单向带版本复制、控制通道单向（0.7 · active）
-- [[agent-sandbox-c11]] 出站只有一条路时，配置错误的结果是"卡住"而不是"泄露"——代价是排查不直观；先在沙箱里 curl 网关，超时是路径问题，401 / 403 是授权问题（0.8 · active）
-- [[agent-sandbox-c12]] Kata 换的只是 containerd 下面的 shim，但 AKS 的 Kata 节点池是另一种节点镜像——不能在普通池上开启；RuntimeClass 名与 handler 名不同；混跑只能单向（0.8 · active）
-- [[agent-sandbox-c13]] 沙箱底线要逐条验证并配对照组——不加出站策略的 Pod 能从 IMDS 取到节点 kubelet 身份的 Azure token；AKS 不会自动给 Kata 池打污点（0.8 · active）
-- [[agent-sandbox-c15]] 撤销分两层生效、只挡之后的请求——授权层约 1.2 秒开始 403，网络层在 provider 下已无任何批准动作时约 3 秒移出白名单；放行中的请求不打断，做过的事撤不回（0.75 · active）
-- [[agent-sandbox-c16]] 网关路由层的静态 provider 只能做只读——写操作和 Git smart-HTTP 要由懂协议的 provider 服务当执行点，再调同一个授权决策点（0.75 · active）
-- [[agent-sandbox-c17]] 模型请求的授权看请求体里的 model——必须是批准清单里的部署名，别名、已部署未批准的部署、未知模型名一律 403；两种协议共用一份清单（0.75 · active）
-- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（0.7 · active）
-- [[agent-sandbox-c19]] 执行平面里再分三层——隔离、编排、访问；agent-sandbox 与 OpenSandbox 在编排层同类，OpenSandbox 多一层访问层并能架在 agent-sandbox 上，共三种用法（0.8 · active）
-- [[agent-sandbox-c20]] 池化沙箱不套用服务端的隔离运行时配置——Pool 模板漏写 runtimeClassName 就静默跑成 runc，且宽松 toleration 会让它混跑在 Kata 节点上（0.85 · active）
-- [[agent-sandbox-c21]] agent-sandbox 的默认值与领取代价——池里有货 2.7 秒、被领空或 Claim 带 env 就冷启动 23~30 秒；默认网络策略封内网段与 169.254 但连带解析不了集群服务（0.8 · active）
-- [[agent-sandbox-c22]] 暂停语义两种——agent-sandbox 的 Suspended 只留 PVC、OpenSandbox 的快照保留整个 rootfs；预热池补货与暂停恢复抢同一份 Kata 容量（0.8 · active）
-- [[agent-sandbox-c23]] 入站方向也有三道处理加一层网络策略，403、refused to connect、connection timeout 各对应一处——看报错就能定位卡在哪一道（0.75 · active）
-- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（0.6 · active）
-- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（0.7 · active）
+- [[agent-sandbox-c01]] 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接（0.5 · active）
+- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.5 · stale）
+- [[agent-sandbox-c04]] 出站控制有两处静默失效——CNI 不支持时 NetworkPolicy 被忽略不报错；NetworkPolicy 只认 IP 与端口，放行 443 等于放行任意 HTTPS（0.5 · stale）
+- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（0.5 · stale）
+- [[agent-sandbox-c06]] 池化环境的归还策略决定会不会串号——多租户只能 Delete；池化 pod 不能按请求定制（0.5 · stale）
+- [[agent-sandbox-c07]] 冷启动要拆开量——预热池、镜像预拉取、快照恢复解决的是不同段，"亚秒级"不能与冷拉镜像直接比（0.5 · active）
+- [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（0.75 · active）
+- [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.5 · active）
+- [[agent-sandbox-c10]] 沙箱与外部共享的四类东西处理方式完全不同——凭据不共享、身份绑"活的 Pod + 会话"、文件优先单向带版本复制、控制通道单向（0.5 · active）
+- [[agent-sandbox-c11]] 出站只有一条路时，配置错误的结果是"卡住"而不是"泄露"——代价是排查不直观；先在沙箱里 curl 网关，超时是路径问题，401 / 403 是授权问题（0.9 · active）
+- [[agent-sandbox-c12]] Kata 换的只是 containerd 下面的 shim，但 AKS 的 Kata 节点池是另一种节点镜像——不能在普通池上开启；RuntimeClass 名与 handler 名不同；混跑只能单向（0.9 · active）
+- [[agent-sandbox-c13]] 沙箱底线要逐条验证并配对照组——不加出站策略的 Pod 能从 IMDS 取到节点 kubelet 身份的 Azure token；AKS 不会自动给 Kata 池打污点（0.9 · active）
+- [[agent-sandbox-c15]] 撤销分两层生效、只挡之后的请求——授权层约 1.2 秒开始 403，网络层在 provider 下已无任何批准动作时约 3 秒移出白名单；放行中的请求不打断，做过的事撤不回（0.9 · active）
+- [[agent-sandbox-c16]] 网关路由层的静态 provider 只能做只读——写操作和 Git smart-HTTP 要由懂协议的 provider 服务当执行点，再调同一个授权决策点（0.9 · active）
+- [[agent-sandbox-c17]] 模型请求的授权看请求体里的 model——必须是批准清单里的部署名，别名、已部署未批准的部署、未知模型名一律 403；两种协议共用一份清单（0.9 · active）
+- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（0.5 · active）
+- [[agent-sandbox-c19]] 执行平面里再分三层——隔离、编排、访问；agent-sandbox 与 OpenSandbox 在编排层同类，OpenSandbox 多一层访问层并能架在 agent-sandbox 上，共三种用法（0.5 · active）
+- [[agent-sandbox-c20]] 池化沙箱不套用服务端的隔离运行时配置——Pool 模板漏写 runtimeClassName 就静默跑成 runc，且宽松 toleration 会让它混跑在 Kata 节点上（0.9 · active）
+- [[agent-sandbox-c21]] agent-sandbox 的默认值与领取代价——池里有货 2.7 秒、被领空或 Claim 带 env 就冷启动 23~30 秒；默认网络策略封内网段与 169.254 但连带解析不了集群服务（0.9 · active）
+- [[agent-sandbox-c22]] 暂停语义两种——agent-sandbox 的 Suspended 只留 PVC、OpenSandbox 的快照保留整个 rootfs；预热池补货与暂停恢复抢同一份 Kata 容量（0.9 · active）
+- [[agent-sandbox-c23]] 入站方向也有三道处理加一层网络策略，403、refused to connect、connection timeout 各对应一处——看报错就能定位卡在哪一道（0.9 · active）
+- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（0.5 · stale）
+- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（0.5 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 

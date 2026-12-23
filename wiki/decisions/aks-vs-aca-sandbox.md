@@ -71,7 +71,7 @@ related_methods:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.8 · active）
+- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（0.5 · stale）
 
 **说明本页关联的 Claim**
 
