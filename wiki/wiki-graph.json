@@ -1,11 +1,11 @@
 {
   "generated_at": "2026-12-23",
   "stats": {
-    "nodes": 206,
-    "links": 917,
+    "nodes": 207,
+    "links": 920,
     "orphan_links_removed": 0,
-    "claims": 1316,
-    "claims_multi_about": 361,
+    "claims": 1317,
+    "claims_multi_about": 362,
     "claim_links": 29,
     "links_with_evidence": 255,
     "categories": 16
@@ -21884,6 +21884,7 @@
         "enterprise-ontology-c23",
         "enterprise-ontology-c26",
         "enterprise-ontology-c28",
+        "microsoft-iq-c01",
         "ontology-coverage-testing-c03",
         "owl-c08",
         "owl-c09",
@@ -31066,6 +31067,74 @@
       "related_claims": []
     },
     {
+      "id": "microsoft-iq",
+      "type": "concept",
+      "title": "Microsoft IQ",
+      "summary": "Microsoft IQ 是微软给 agent 供上下文的一层，官方的说法是\"enterprise intelligence layer of the Microsoft stack\"。它分四块，各管一类上下文：Work IQ 管人怎么工作（邮件、会议、文档里的协作信号），[[fabric-iq]] 管业务实体与数据（本体加语义模型，绑定 OneLake 里的数据），Foundry IQ 管组织的制度与权威文档（检索与合成），Web IQ 管外部网页上的新信息。一个 agent 可以同时从四块取上下文，按现有权限只给用户能看的部分。\n\n它不是 RAG 的一种：四块里只有 Foundry IQ 偏检索，Fabric IQ 讲的是业务语义，Work IQ 讲的是协作信号。更准确的位置是 [[context-engineering]] 在微软产品里的一个实现——把\"给 agent 看什么\"做成了按来源划分、带权限的现成服务。",
+      "tags": [
+        "wiki",
+        "concept",
+        "azure",
+        "microsoft-iq"
+      ],
+      "aliases": [
+        "Microsoft IQ",
+        "微软 IQ"
+      ],
+      "category": "Azure 与云平台",
+      "method_type": null,
+      "decision_status": null,
+      "claims_count": 1,
+      "avg_confidence": 0.75,
+      "grade_counts": {
+        "已验证": 0,
+        "可用": 1,
+        "待验证": 0
+      },
+      "claims": [
+        {
+          "id": "microsoft-iq-c01",
+          "statement": "Microsoft IQ 是给 agent 供上下文的一层，分四块——Work IQ 管人怎么工作、Fabric IQ 管业务实体与数据、Foundry IQ 管制度与权威文档、Web IQ 管外部信息",
+          "about": [
+            "microsoft-iq",
+            "fabric-iq"
+          ],
+          "source": "qmd与Foundry-IQ的RAG能力对比",
+          "first_seen": "2026-12-23",
+          "last_updated": "2026-12-23",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "官方原文：In Microsoft IQ, Fabric IQ works alongside Work IQ, Foundry IQ, and Web IQ to provide context for a complete view of your organization. Work IQ provides context on how employees work, Foundry IQ provides context on an organization's policies and authoritative documents, Web IQ provides context from the web, and Fabric IQ provides context on business entities and data. 四块里只有 Foundry IQ 偏检索，所以 Microsoft IQ 整体不是一种 RAG，而是 agent 上下文的供给层。",
+          "evidence_type": "产品与服务",
+          "time_class": "产品与服务",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-23",
+          "evidence_items": [
+            {
+              "kind": "官方文档",
+              "date": "2026-12-23",
+              "stance": "支持",
+              "source": "[What is Fabric IQ?](https://learn.microsoft.com/en-us/fabric/iq/overview)",
+              "note": "\"Fabric IQ is part of Microsoft IQ, a set of capabilities that form the enterprise intelligence layer of the Microsoft stack\""
+            }
+          ],
+          "review": "",
+          "about_relations": [
+            {
+              "source": "fabric-iq",
+              "relation_type": "part-of",
+              "target": "microsoft-iq"
+            }
+          ],
+          "relations": []
+        }
+      ],
+      "related_claims": [
+        "rag-architecture-comparison-c02"
+      ]
+    },
+    {
       "id": "model-context-protocol",
       "type": "concept",
       "title": "Model Context Protocol",
@@ -37602,7 +37671,8 @@
           "statement": "Fabric IQ 与 Foundry IQ 互补",
           "about": [
             "rag-architecture-comparison",
-            "fabric-iq"
+            "fabric-iq",
+            "microsoft-iq"
           ],
           "source": "qmd与Foundry-IQ的RAG能力对比",
           "first_seen": "2026-04-13",
@@ -37643,7 +37713,7 @@
             {
               "source": "fabric-iq",
               "relation_type": "part-of",
-              "target": "rag-architecture-comparison"
+              "target": "microsoft-iq"
             }
           ],
           "relations": []
@@ -58481,13 +58551,15 @@
     },
     {
       "source": "fabric-iq",
-      "target": "rag-architecture-comparison",
+      "target": "microsoft-iq",
       "relation_type": "part-of",
-      "description": "\"Fabric IQ 定义含义、Foundry IQ 检索合成\"的企业 RAG 架构里定义含义的那一半",
+      "description": "Microsoft IQ 四块里管业务实体与数据的那一块（\"Fabric IQ provides context on business entities and data\"）",
       "evidence": [
+        "microsoft-iq-c01",
         "rag-architecture-comparison-c02"
       ],
-      "support": "有依据"
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "fabric-iq",
@@ -58519,6 +58591,12 @@
         "fabric-iq-c07"
       ],
       "support": "有依据"
+    },
+    {
+      "source": "fabric-iq",
+      "target": "rag-architecture-comparison",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "feedback-loop",
@@ -59817,6 +59895,22 @@
         "method-agnostic-c06"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "microsoft-iq",
+      "target": "microsoft-ai-ecosystem",
+      "relation_type": "part-of",
+      "description": "微软 AI 生态里给 agent 供上下文的那一层",
+      "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "microsoft-iq",
+      "target": "context-engineering",
+      "relation_type": "implements",
+      "description": "把\"给 agent 看什么\"做成按来源划分、带权限的现成服务",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "model-context-protocol",
@@ -63448,6 +63542,7 @@
       "members": [
         "microsoft-ai-ecosystem",
         "azure-copilot-ecosystem",
+        "microsoft-iq",
         "rag-architecture-comparison",
         "agentic-rag",
         "pike-rag",
