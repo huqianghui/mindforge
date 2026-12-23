@@ -142,7 +142,7 @@ def direction_errors(edges) -> list[str]:
     return errs
 
 
-HIERARCHY_TYPES = ("part-of", "extends")
+HIERARCHY_TYPES = ("is-a", "part-of", "extends")
 
 
 def hierarchy_cycles(edges) -> list[list[str]]:
@@ -520,7 +520,7 @@ def check() -> int:
     # 方向规则（wiki/_relations.md「约束与校验」）：两端的类整体不限，只禁几种必然写反的组合
     for msg in direction_errors(edges):
         errors.append(msg)
-    # 层级不成环：part-of、extends 是层级关系，沿同一类型走不能回到起点（wiki/_relations.md「约束与校验」）
+    # 层级不成环：is-a、part-of、extends 是层级关系，沿同一类型走不能回到起点（wiki/_relations.md「约束与校验」）
     for cyc in hierarchy_cycles(edges):
         typ = cyc[0]
         errors.append(f"层级成环（`{typ}`）：" + " → ".join(cyc[1:]) + "——环上至少有一条边方向写反或类型用错")

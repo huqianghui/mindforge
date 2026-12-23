@@ -16,6 +16,7 @@ export const RELATION_COLORS: Record<string, string> = {
   uses: '#2ECC71',
   produces: '#8E44AD',
   addresses: '#16A085',
+  'is-a': '#E84393',
   untyped: '#95A5A6',
 };
 
@@ -56,6 +57,7 @@ export const RELATION_TYPE_LABELS: Record<string, string> = {
   uses: '使用',
   produces: '产出',
   addresses: '解决',
+  'is-a': '是一种',
   untyped: '未分类',
 };
 
