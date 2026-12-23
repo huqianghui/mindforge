@@ -31,23 +31,23 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[entra-agent-id-c01]] Agent Blueprint 承担四职责——模板、凭据持有者、容器、创建入口（0.8 · active）
-- [[entra-agent-id-c02]] Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户（适用范围：multi-instance 模式）（0.9 · active）
-- [[entra-agent-id-c03]] 完整 Token 流程三阶段——认证走 Blueprint，中间有代表资格检查，资源授权基于 Agent Identity（0.85 · active）
-- [[entra-agent-id-c04]] 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App（0.7 · active）
-- [[entra-agent-id-c05]] Foundry 身份创建时序——当前对象模型下创建 agent 即建专属 blueprint 与身份；共享项目身份只留给旧模型的 agent，发布后 RBAC 不继承（0.8 · active）
-- [[entra-agent-id-c06]] 创建即建专属 blueprint——文档已跟上实测（0.7 · active）
-- [[entra-agent-id-c07]] Blueprint Authentication 属 Entra OAuth 层，与 Azure RBAC 是两套授权体系（0.8 · active）
-- [[entra-agent-id-c08]] agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读（0.55 · active）
-- [[entra-agent-id-c09]] 下游看到的身份有三种——平台身份、OBO 代表用户、Agent ID 每个 agent 各自的身份；真实平台三种同时存在，每个资源声明自己用哪一种（0.8 · active）
-- [[entra-agent-id-c10]] Entra 会给租户里任何应用签发以你的 API 为 audience 的 app-only 令牌——未分配任何角色也照样签发，只校验 aud 的 API 谁都能调，必须同时看 scp 或 roles（0.85 · active）
-- [[entra-agent-id-c11]] OBO 换出的令牌不比用户令牌活得久；用户令牌过期后旧令牌不能再做 OBO，只能靠 OBO 时拿到的 refresh token 续——refresh token 成了控制面里最敏感的数据（0.8 · active）
-- [[entra-agent-id-c12]] Agent ID 两步换令牌在 AKS 上用联合凭据跑通、无 secret；agent identity 代表用户的 OBO 卡在同意（AADSTS65001）——技术链路无障碍，卡的是授权治理（0.7 · active）
-- [[entra-agent-id-c13]] blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本（0.7 · active）
-- [[entra-agent-id-c14]] 微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份（0.6 · active）
-- [[entra-agent-id-c15]] blueprint 按信任边界拆，换版本、加工具都不换；身份、用户委托、业务审批是三层，不能混（0.6 · active）
-- [[entra-agent-id-c16]] Agent 365 SDK 不绑定 Copilot Studio，跑在 AWS、用 LangGraph 写的 agent 也能接——但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则被静默丢弃、请求照样返回 200（0.6 · active）
-- [[entra-agent-id-c17]] 开源有 agent 身份的积木，缺的是"agent 作为目录一等对象"的生命周期治理——能回答这个 agent 是谁、替谁做事，回答不了谁对它负责、何时退役、风险多高（0.6 · active）
+- [[entra-agent-id-c01]] Agent Blueprint 承担四职责——模板、凭据持有者、容器、创建入口（0.75 · active）
+- [[entra-agent-id-c02]] Agent Identity 是无自有凭据的特殊 service principal——FIC-only 认证、始终单租户（适用范围：multi-instance 模式）（0.75 · active）
+- [[entra-agent-id-c03]] 完整 Token 流程三阶段——认证走 Blueprint，中间有代表资格检查，资源授权基于 Agent Identity（0.75 · active）
+- [[entra-agent-id-c04]] 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App（0.5 · active）
+- [[entra-agent-id-c05]] Foundry 身份创建时序——当前对象模型下创建 agent 即建专属 blueprint 与身份；共享项目身份只留给旧模型的 agent，发布后 RBAC 不继承（0.75 · active）
+- [[entra-agent-id-c06]] 创建即建专属 blueprint——文档已跟上实测（0.9 · active）
+- [[entra-agent-id-c07]] Blueprint Authentication 属 Entra OAuth 层，与 Azure RBAC 是两套授权体系（0.75 · active）
+- [[entra-agent-id-c08]] agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读（0.75 · active）
+- [[entra-agent-id-c09]] 下游看到的身份有三种——平台身份、OBO 代表用户、Agent ID 每个 agent 各自的身份；真实平台三种同时存在，每个资源声明自己用哪一种（0.9 · active）
+- [[entra-agent-id-c10]] Entra 会给租户里任何应用签发以你的 API 为 audience 的 app-only 令牌——未分配任何角色也照样签发，只校验 aud 的 API 谁都能调，必须同时看 scp 或 roles（0.9 · active）
+- [[entra-agent-id-c11]] OBO 换出的令牌不比用户令牌活得久；用户令牌过期后旧令牌不能再做 OBO，只能靠 OBO 时拿到的 refresh token 续——refresh token 成了控制面里最敏感的数据（0.9 · active）
+- [[entra-agent-id-c12]] Agent ID 两步换令牌在 AKS 上用联合凭据跑通、无 secret；agent identity 代表用户的 OBO 卡在同意（AADSTS65001）——技术链路无障碍，卡的是授权治理（0.9 · active）
+- [[entra-agent-id-c13]] blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本（0.5 · stale）
+- [[entra-agent-id-c14]] 微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份（0.75 · active）
+- [[entra-agent-id-c15]] blueprint 按信任边界拆，换版本、加工具都不换；身份、用户委托、业务审批是三层，不能混（0.5 · active）
+- [[entra-agent-id-c16]] Agent 365 SDK 不绑定 Copilot Studio，跑在 AWS、用 LangGraph 写的 agent 也能接——但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则被静默丢弃、请求照样返回 200（0.75 · active）
+- [[entra-agent-id-c17]] 开源有 agent 身份的积木，缺的是"agent 作为目录一等对象"的生命周期治理——能回答这个 agent 是谁、替谁做事，回答不了谁对它负责、何时退役、风险多高（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
