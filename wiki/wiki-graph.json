@@ -23,6 +23,12 @@
         "protocol",
         "microservices"
       ],
+      "aliases": [
+        "A2A 协议",
+        "A2A",
+        "Agent2Agent",
+        "Agent 互操作层"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -388,6 +394,12 @@
         "protocol",
         "generative-ui"
       ],
+      "aliases": [
+        "A2UI 协议",
+        "A2UI",
+        "Agent-to-User Interface",
+        "声明式 Generative UI"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -590,6 +602,11 @@
         "azure-container-apps",
         "microvm",
         "egress-policy"
+      ],
+      "aliases": [
+        "Azure Container Apps 沙箱",
+        "Azure Container Apps Sandboxes",
+        "sandbox group"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -876,6 +893,11 @@
         "embodied-ai",
         "vla"
       ],
+      "aliases": [
+        "动作块",
+        "Real-Time Chunking",
+        "RTC"
+      ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
       "decision_status": null,
@@ -1060,6 +1082,11 @@
         "sandbox",
         "checkpoint",
         "scheduling"
+      ],
+      "aliases": [
+        "actor 与执行单元分离",
+        "快照换出调度",
+        "会话暂停与恢复"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -1270,6 +1297,12 @@
         "policy-gradient",
         "ai-theory"
       ],
+      "aliases": [
+        "优势函数",
+        "Advantage Function",
+        "Advantage",
+        "优势"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -1447,6 +1480,10 @@
         "agent",
         "protocol",
         "frontend"
+      ],
+      "aliases": [
+        "AG-UI",
+        "Agent-User Interaction Protocol"
       ],
       "category": "Context 与工具集成",
       "method_type": null,
@@ -1712,6 +1749,11 @@
         "agent-fleet-management",
         "governance"
       ],
+      "aliases": [
+        "Agent 舰队管理",
+        "agent fleet",
+        "跨平台 agent 运营"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -1825,6 +1867,15 @@
         "agent-framework",
         "langgraph",
         "microsoft-agent-framework"
+      ],
+      "aliases": [
+        "Agent 框架",
+        "agent framework",
+        "Microsoft Agent Framework",
+        "LangGraph",
+        "Google ADK",
+        "OpenAI Agents SDK",
+        "Dapr Agents"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -2078,6 +2129,13 @@
         "agent",
         "harness",
         "agent-runtime"
+      ],
+      "aliases": [
+        "Harness",
+        "agentic harness",
+        "Agent = Model + Harness",
+        "编码 harness",
+        "coding harness"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -2551,6 +2609,11 @@
         "agent-platform",
         "agent-framework"
       ],
+      "aliases": [
+        "Agent 基础设施三层",
+        "Framework / Runtime / Platform 三层划分",
+        "Agent Framework vs Agent Runtime vs Agent Platform"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -2701,6 +2764,11 @@
         "rollout",
         "reward",
         "method-agnostic"
+      ],
+      "aliases": [
+        "Agent Lightning",
+        "agent-lightning",
+        "method-agnostic 训练框架"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -3218,6 +3286,10 @@
         "architecture",
         "claude-code"
       ],
+      "aliases": [
+        "Agent Loop",
+        "Agent 循环架构"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -3539,6 +3611,11 @@
         "memory",
         "self-improvement",
         "github-copilot"
+      ],
+      "aliases": [
+        "Agent 记忆的生命周期",
+        "记忆的信任与遗忘",
+        "Copilot Memory 生命周期"
       ],
       "category": "知识管理与工具",
       "method_type": null,
@@ -3890,6 +3967,10 @@
         "paradigm",
         "react"
       ],
+      "aliases": [
+        "Agent 经典范式",
+        "Plan-and-Solve"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -4004,6 +4085,11 @@
         "agent-platform",
         "registry",
         "governance"
+      ],
+      "aliases": [
+        "Agent 平台",
+        "agent platform",
+        "Agent 365"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -4408,6 +4494,11 @@
         "mcp",
         "a2a"
       ],
+      "aliases": [
+        "Agent 协议栈",
+        "agent 协议",
+        "MCP / A2A / AG-UI / A2UI"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -4609,6 +4700,13 @@
         "agentregistry",
         "mcp-registry"
       ],
+      "aliases": [
+        "Agent 注册与发现",
+        "agent 注册中心",
+        "agentregistry",
+        "agent registry",
+        "agent 目录"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -4725,6 +4823,12 @@
         "agent-runtime",
         "kubernetes",
         "aks"
+      ],
+      "aliases": [
+        "Agent 运行时",
+        "agent runtime",
+        "AKS Agent Runtime",
+        "agent 运行环境"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -5131,6 +5235,11 @@
         "sandbox",
         "kubernetes",
         "security"
+      ],
+      "aliases": [
+        "Agent 沙箱",
+        "agent 执行沙箱",
+        "代码执行沙箱"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -6016,6 +6125,10 @@
         "tavily",
         "context7"
       ],
+      "aliases": [
+        "AI Agent 搜索三剑客",
+        "Exa / Tavily / Context7"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -6182,6 +6295,12 @@
         "session",
         "control-plane",
         "harness"
+      ],
+      "aliases": [
+        "Agent 会话控制面",
+        "harness 的 harness",
+        "会话平面",
+        "agent runtime 会话层"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -6731,6 +6850,10 @@
         "autonomy",
         "ai-os"
       ],
+      "aliases": [
+        "agent0",
+        "Agent Zero Framework"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -6925,6 +7048,11 @@
         "rag",
         "azure-ai-search"
       ],
+      "aliases": [
+        "智能体检索增强",
+        "Agentic Retrieval",
+        "AgenticRAG"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -7071,6 +7199,13 @@
         "agent-runtime",
         "gateway",
         "llm-gateway"
+      ],
+      "aliases": [
+        "AI 网关",
+        "LLM 网关",
+        "LLM proxy",
+        "模型网关",
+        "agent 网关"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -7610,6 +7745,11 @@
         "asic",
         "inference"
       ],
+      "aliases": [
+        "ai-inference-asic",
+        "推理芯片",
+        "Jalapeño"
+      ],
       "category": "AI 硬件与推理基础设施",
       "method_type": null,
       "decision_status": null,
@@ -7826,6 +7966,9 @@
         "excalidraw",
         "draw-io"
       ],
+      "aliases": [
+        "AI 原生设计工具"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -7995,6 +8138,9 @@
         "ai-impact",
         "education",
         "skill"
+      ],
+      "aliases": [
+        "AI 对技能形成的影响"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -8433,6 +8579,12 @@
         "communication",
         "llm"
       ],
+      "aliases": [
+        "AI 味",
+        "AI味",
+        "去 AI 味",
+        "Humanizer"
+      ],
       "category": "沟通与表达",
       "method_type": null,
       "decision_status": null,
@@ -8578,6 +8730,12 @@
         "ontology",
         "open-standard",
         "interoperability"
+      ],
+      "aliases": [
+        "Ossie",
+        "Open Semantic Interchange",
+        "OSI（语义交换）",
+        "Ossie 规范"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -8880,6 +9038,11 @@
         "testing",
         "vibe-coding"
       ],
+      "aliases": [
+        "架构测试",
+        "可执行架构约束",
+        "Executable Architecture Constraints"
+      ],
       "category": "工程质量与测试",
       "method_type": null,
       "decision_status": null,
@@ -9033,6 +9196,15 @@
         "apo",
         "beam-search",
         "textual-gradient"
+      ],
+      "aliases": [
+        "Text Space Optimization",
+        "文本空间优化",
+        "APO",
+        "Automatic Prompt Optimization",
+        "自动提示优化",
+        "文本梯度",
+        "Textual Gradient"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -9445,6 +9617,10 @@
         "automation",
         "karpathy"
       ],
+      "aliases": [
+        "AutoResearch",
+        "自动化研究"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -9616,6 +9792,11 @@
         "azure",
         "copilot",
         "mcp"
+      ],
+      "aliases": [
+        "Azure Copilot",
+        "Azure Skills",
+        "Azure MCP Server"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -10152,6 +10333,10 @@
         "sutton",
         "scaling"
       ],
+      "aliases": [
+        "Bitter Lesson",
+        "苦涩的教训"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -10386,6 +10571,11 @@
         "inverse-scaling",
         "scale-aware"
       ],
+      "aliases": [
+        "简洁约束",
+        "Inverse Scaling Reversal",
+        "Scale-Aware Prompt Engineering"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -10564,6 +10754,15 @@
         "speech",
         "realtime"
       ],
+      "aliases": [
+        "级联流水线",
+        "Cascaded Pipeline",
+        "级联管线",
+        "语音级联管线",
+        "Voice Cascaded Pipeline",
+        "语音级联管线架构",
+        "STT → LLM → TTS Pipeline"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -10712,6 +10911,10 @@
         "claude-code",
         "LLM",
         "skill"
+      ],
+      "aliases": [
+        "Caveman",
+        "Caveman Skill"
       ],
       "category": "知识管理与工具",
       "method_type": null,
@@ -10900,6 +11103,11 @@
         "schema",
         "personal-knowledge"
       ],
+      "aliases": [
+        "基于论断的知识模式",
+        "Claim-Based Schema",
+        "Claim Schema"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -11063,6 +11271,10 @@
         "agent",
         "architecture",
         "teammate"
+      ],
+      "aliases": [
+        "Agent/Subagent 架构",
+        "Teammate 架构"
       ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
@@ -11321,6 +11533,10 @@
         "skill",
         "command"
       ],
+      "aliases": [
+        "Claude Code 扩展体系",
+        "Command / Skill / Agent / Plugin"
+      ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
       "decision_status": null,
@@ -11569,6 +11785,10 @@
         "claude-code",
         "memory",
         "persistence"
+      ],
+      "aliases": [
+        "Claude Code 记忆系统",
+        "Claude Code 六层持久化"
       ],
       "category": "知识管理与工具",
       "method_type": null,
@@ -11862,6 +12082,11 @@
         "animation",
         "realtime"
       ],
+      "aliases": [
+        "时钟驱动渲染",
+        "时钟驱动动画",
+        "delta time 驱动"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -12017,6 +12242,9 @@
         "agent",
         "code-reuse",
         "architecture"
+      ],
+      "aliases": [
+        "Agent 时代的代码复用"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -12184,6 +12412,10 @@
         "harness",
         "bundle",
         "computer-use"
+      ],
+      "aliases": [
+        "Codex Desktop 架构",
+        "三元组合公式"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -12381,6 +12613,11 @@
         "concept",
         "communication"
       ],
+      "aliases": [
+        "沟通与表达",
+        "表达",
+        "技术表达"
+      ],
       "category": "沟通与表达",
       "method_type": null,
       "decision_status": null,
@@ -12573,6 +12810,10 @@
         "frontend",
         "avatar",
         "dcc"
+      ],
+      "aliases": [
+        "计算位置光谱",
+        "画面计算发生在哪里"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -12914,6 +13155,11 @@
         "agent",
         "computer-use",
         "browser-use"
+      ],
+      "aliases": [
+        "Browser Use",
+        "桌面控制",
+        "浏览器操作"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -13833,6 +14079,14 @@
         "decision-model",
         "finops"
       ],
+      "aliases": [
+        "calibration",
+        "校准",
+        "RLCD",
+        "Reinforcement Learning for Calibrated Decisions",
+        "可靠性表",
+        "reliability diagram"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -14059,6 +14313,11 @@
         "representation",
         "harness-engineering"
       ],
+      "aliases": [
+        "共轭变换",
+        "Conjugate Transformation",
+        "Conjugate Transform"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -14180,6 +14439,10 @@
         "context",
         "ai-engineering",
         "mcp"
+      ],
+      "aliases": [
+        "Context Engineering",
+        "上下文工程"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -14672,6 +14935,10 @@
         "scaling",
         "agent"
       ],
+      "aliases": [
+        "Context 爆炸",
+        "上下文爆炸"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -14930,6 +15197,11 @@
         "skill-runtime",
         "architecture"
       ],
+      "aliases": [
+        "上下文投影",
+        "Context Projection",
+        "按需投影"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -15052,6 +15324,9 @@
         "mcp",
         "documentation",
         "context"
+      ],
+      "aliases": [
+        "Context7"
       ],
       "category": "Context 与工具集成",
       "method_type": null,
@@ -15189,6 +15464,11 @@
         "self-improving",
         "continual-learning",
         "test-time-adaptation"
+      ],
+      "aliases": [
+        "持续自我改进 AI",
+        "EntiGraph",
+        "SBP"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -15475,6 +15755,10 @@
         "testing",
         "microservices"
       ],
+      "aliases": [
+        "契约测试",
+        "Consumer-Driven Contract Testing"
+      ],
       "category": "工程质量与测试",
       "method_type": null,
       "decision_status": null,
@@ -15580,6 +15864,12 @@
         "copilot-managed-runtime",
         "managed-apps",
         "hosting"
+      ],
+      "aliases": [
+        "Copilot Managed Runtime（M365 企业内 SPA 托管平台）",
+        "Microsoft Copilot Managed Runtime",
+        "Managed Apps",
+        "managed app"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -16037,6 +16327,12 @@
         "power-platform",
         "agent"
       ],
+      "aliases": [
+        "Copilot Studio（微软低代码 agent 构建产品）",
+        "Microsoft Copilot Studio",
+        "Power Virtual Agents",
+        "MCS"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -16451,6 +16747,13 @@
         "agent-evaluation",
         "roi"
       ],
+      "aliases": [
+        "cost per task",
+        "每任务成本",
+        "每成功任务成本",
+        "cost-per-successful-task",
+        "AI FinOps 任务口径"
+      ],
       "category": "AI FinOps 与经济学",
       "method_type": null,
       "decision_status": null,
@@ -16714,6 +17017,12 @@
         "security",
         "egress",
         "credential-injection"
+      ],
+      "aliases": [
+        "凭据不进沙箱",
+        "出口注入凭据",
+        "egress credential injection",
+        "宿主中介沙箱"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -17023,6 +17332,11 @@
         "concept",
         "critical-thinking"
       ],
+      "aliases": [
+        "批判性思考",
+        "深度思考",
+        "思考训练"
+      ],
       "category": "思考与认知",
       "method_type": null,
       "decision_status": null,
@@ -17320,6 +17634,13 @@
         "control-theory",
         "harness-engineering",
         "methodology"
+      ],
+      "aliases": [
+        "Control Theory",
+        "控制论",
+        "控制论五层",
+        "Cybernetics Agent Design",
+        "控制论与 Agent 设计"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -17645,6 +17966,12 @@
         "self-improvement",
         "reward-design"
       ],
+      "aliases": [
+        "data flywheel",
+        "工程数据飞轮",
+        "三层嵌套循环",
+        "飞轮效应"
+      ],
       "category": "AI FinOps 与经济学",
       "method_type": null,
       "decision_status": null,
@@ -17879,6 +18206,11 @@
         "diffusion",
         "generative-methods"
       ],
+      "aliases": [
+        "扩散模型",
+        "flow matching",
+        "流匹配"
+      ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
       "decision_status": null,
@@ -18052,6 +18384,14 @@
         "Megatron",
         "PyTorch"
       ],
+      "aliases": [
+        "分布式训练并行",
+        "模型并行",
+        "FSDP",
+        "Megatron",
+        "Tensor Parallelism",
+        "Pipeline Parallelism"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -18223,6 +18563,11 @@
         "distributed-systems",
         "fault-tolerance"
       ],
+      "aliases": [
+        "持久执行",
+        "断点续跑",
+        "write-ahead side-effect intent"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -18393,6 +18738,9 @@
         "concept",
         "embodied-ai",
         "robotics"
+      ],
+      "aliases": [
+        "具身智能"
       ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
@@ -18647,6 +18995,11 @@
         "voice",
         "turn-taking"
       ],
+      "aliases": [
+        "EOU",
+        "end of utterance detection",
+        "话轮结束检测"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -18843,6 +19196,11 @@
         "fabric-iq",
         "palantir",
         "semantic-layer"
+      ],
+      "aliases": [
+        "企业本体论",
+        "Enterprise Ontology",
+        "Palantir Ontology"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -19848,6 +20206,11 @@
         "agent",
         "security"
       ],
+      "aliases": [
+        "Microsoft Entra Agent ID",
+        "Agent Blueprint",
+        "Agent Identity"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -20502,6 +20865,11 @@
         "architecture",
         "adapter-pattern"
       ],
+      "aliases": [
+        "environment-agnostic",
+        "环境无关",
+        "EnvAdapter 契约"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -20630,6 +20998,12 @@
         "testing",
         "devops",
         "ci-cd"
+      ],
+      "aliases": [
+        "临时环境",
+        "短暂环境",
+        "Environment as a Service",
+        "EaaS"
       ],
       "category": "工程质量与测试",
       "method_type": null,
@@ -20769,6 +21143,12 @@
         "fabric-iq",
         "microsoft-fabric",
         "ontology"
+      ],
+      "aliases": [
+        "Fabric IQ 本体",
+        "Fabric IQ",
+        "Microsoft Fabric IQ",
+        "Fabric IQ Ontology"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -21153,6 +21533,11 @@
         "harness-engineering",
         "knowledge-management"
       ],
+      "aliases": [
+        "反馈闭环",
+        "Feedback Loop",
+        "闭环控制"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -21284,6 +21669,10 @@
         "evolutionary-architecture",
         "testing"
       ],
+      "aliases": [
+        "架构适应度函数",
+        "适应度函数"
+      ],
       "category": "工程质量与测试",
       "method_type": null,
       "decision_status": null,
@@ -21374,6 +21763,11 @@
         "career",
         "ai-native",
         "regulation"
+      ],
+      "aliases": [
+        "FDE",
+        "Forward Deployed Engineer",
+        "前线部署工程师"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -21520,6 +21914,12 @@
         "azure",
         "foundry",
         "agent"
+      ],
+      "aliases": [
+        "Foundry Agent Service（Azure 上的 agent 运行时）",
+        "Azure AI Agent Service",
+        "Azure AI Foundry Agent",
+        "Foundry Agent"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -21836,6 +22236,11 @@
         "animation",
         "programmatic-video"
       ],
+      "aliases": [
+        "帧号驱动渲染",
+        "帧号驱动动画",
+        "frame-based rendering"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -21982,6 +22387,9 @@
         "gsd",
         "superpowers"
       ],
+      "aliases": [
+        "Vibe Coding 框架选型"
+      ],
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
       "decision_status": null,
@@ -22013,6 +22421,11 @@
         "harness-engineering",
         "architecture-pattern",
         "design-principle"
+      ],
+      "aliases": [
+        "生成-评估分离",
+        "Generation-Evaluation Separation",
+        "Planner-Generator-Evaluator"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -22626,6 +23039,12 @@
         "coding-agent",
         "agent-harness"
       ],
+      "aliases": [
+        "GitHub Copilot（GitHub 的 coding agent 平台）",
+        "Copilot CLI",
+        "Copilot app",
+        "Copilot harness"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -22900,6 +23319,13 @@
         "sse",
         "entra"
       ],
+      "aliases": [
+        "Microsoft Entra Global Secure Access",
+        "GSA",
+        "Entra Internet Access",
+        "Entra Private Access",
+        "微软 SSE"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -23113,6 +23539,12 @@
         "interpretability",
         "anthropic",
         "consciousness"
+      ],
+      "aliases": [
+        "J-space",
+        "Global Workspace in Language Models",
+        "Jacobian Lens",
+        "J-lens"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -23350,6 +23782,12 @@
         "multi-agent",
         "orchestration",
         "knowledge-graph"
+      ],
+      "aliases": [
+        "Knowledge Graph",
+        "知识图谱",
+        "Graph Engineering",
+        "图工程"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -23593,6 +24031,11 @@
         "phoneme",
         "voice-agent"
       ],
+      "aliases": [
+        "G2P",
+        "G2P 转换",
+        "字素到音素转换"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -23750,6 +24193,12 @@
         "graphrag",
         "rag",
         "knowledge-graph"
+      ],
+      "aliases": [
+        "图增强检索",
+        "GraphRAG",
+        "LazyGraphRAG",
+        "Graph RAG"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -24352,6 +24801,10 @@
         "ai-engineering",
         "harness",
         "agent"
+      ],
+      "aliases": [
+        "驾驭工程",
+        "Harness Engineering"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -24988,6 +25441,10 @@
         "skill",
         "portability"
       ],
+      "aliases": [
+        "harness-portability-spectrum",
+        "跨 harness 可移植性"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -25293,6 +25750,12 @@
         "harness",
         "quality"
       ],
+      "aliases": [
+        "Harness 质量门禁",
+        "Quality Gate",
+        "Harness Five-Dimension Quality Gate",
+        "Harness 五维质量门禁"
+      ],
       "category": "工程质量与测试",
       "method_type": null,
       "decision_status": null,
@@ -25459,6 +25922,12 @@
         "vscode",
         "security"
       ],
+      "aliases": [
+        "终端沙箱",
+        "Sandboxing for terminal",
+        "agent sandboxing",
+        "harness 自带的沙箱"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -25595,6 +26064,11 @@
         "agent",
         "self-improving",
         "skill-lifecycle"
+      ],
+      "aliases": [
+        "Hermes",
+        "Nous Research Agent",
+        "Skill Curator"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -25843,6 +26317,12 @@
         "cognition",
         "reflection"
       ],
+      "aliases": [
+        "人机协作",
+        "人机共生",
+        "与 AI 相处",
+        "Human-AI Symbiosis"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -26051,6 +26531,13 @@
         "mamba",
         "hybrid-attention"
       ],
+      "aliases": [
+        "Hybrid Attention",
+        "Hybrid 架构",
+        "Hybrid Linear-Attention Architecture",
+        "线性注意力+全注意力混合",
+        "Gated DeltaNet"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -26257,6 +26744,13 @@
         "ice",
         "networking",
         "voice-agent"
+      ],
+      "aliases": [
+        "TURN",
+        "STUN",
+        "ICE NAT 穿透",
+        "ICE / STUN / TURN",
+        "Interactive Connectivity Establishment"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -26602,6 +27096,15 @@
         "llm-serving",
         "gateway-api-inference-extension",
         "kubernetes"
+      ],
+      "aliases": [
+        "推理路由",
+        "推理网关",
+        "Inference Gateway",
+        "Gateway API Inference Extension",
+        "InferencePool",
+        "Endpoint Picker",
+        "EPP"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -26961,6 +27464,10 @@
         "productivity",
         "paradigm-shift"
       ],
+      "aliases": [
+        "智能听写",
+        "Speech Writing"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -27096,6 +27603,12 @@
         "critical-thinking",
         "philosophy",
         "ethics"
+      ],
+      "aliases": [
+        "实然与应然",
+        "休谟问题",
+        "是—应当问题",
+        "Hume's Guillotine"
       ],
       "category": "思考与认知",
       "method_type": null,
@@ -27416,6 +27929,12 @@
         "kubernetes",
         "aks"
       ],
+      "aliases": [
+        "Kata 容器",
+        "Kata",
+        "AKS Pod Sandboxing",
+        "Pod Sandboxing"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -27691,6 +28210,11 @@
         "evaluation",
         "llm-judge",
         "reward-design"
+      ],
+      "aliases": [
+        "LLM Judge",
+        "Evaluator",
+        "评估器"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -28000,6 +28524,14 @@
         "vllm",
         "sglang"
       ],
+      "aliases": [
+        "LLM 推理服务",
+        "推理服务",
+        "Inference Serving",
+        "推理引擎",
+        "vLLM",
+        "SGLang"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -28220,6 +28752,9 @@
         "knowledge-management",
         "rag"
       ],
+      "aliases": [
+        "LLM Wiki"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -28398,6 +28933,10 @@
         "harness-engineering",
         "agentic-engineering",
         "automation"
+      ],
+      "aliases": [
+        "Loop Engineering",
+        "循环工程"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -28867,6 +29406,9 @@
         "cli",
         "tool-integration"
       ],
+      "aliases": [
+        "MCP vs CLI"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -29226,6 +29768,10 @@
         "optimization",
         "agent"
       ],
+      "aliases": [
+        "Meta-Harness",
+        "元驾驭工程"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -29482,6 +30028,11 @@
         "agent-training",
         "architecture"
       ],
+      "aliases": [
+        "方法无关",
+        "换算法只换槽位",
+        "method-agnostic 设计"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -29722,6 +30273,12 @@
         "mcp",
         "protocol"
       ],
+      "aliases": [
+        "MCP",
+        "模型上下文协议",
+        "MCP server",
+        "MCP 协议"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -29959,6 +30516,12 @@
         "harness",
         "model-harness-codesign",
         "product-strategy"
+      ],
+      "aliases": [
+        "第一方绑定",
+        "First-Party Binding",
+        "Model-Harness Codesign",
+        "模型-Harness 协同设计"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -30606,6 +31169,12 @@
         "mcp",
         "coding-agent"
       ],
+      "aliases": [
+        "模型路由",
+        "Model Routing",
+        "任务分级路由",
+        "CodexSaver"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -30927,6 +31496,11 @@
         "agent",
         "harness-engineering"
       ],
+      "aliases": [
+        "负反馈",
+        "Negative Feedback",
+        "反馈控制"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -31101,6 +31675,9 @@
         "ai-agent",
         "tool"
       ],
+      "aliases": [
+        "Notion AI 定位"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -31244,6 +31821,13 @@
         "agentic-rag",
         "ontology",
         "neuro-symbolic"
+      ],
+      "aliases": [
+        "本体辅助 Agentic RAG",
+        "Ontology-based Agentic RAG",
+        "OA-RAG",
+        "依据强度",
+        "Grounding Level"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -31560,6 +32144,12 @@
         "rag",
         "ontology",
         "hypergraph"
+      ],
+      "aliases": [
+        "本体指导检索",
+        "Ontology-Grounded RAG",
+        "OG-RAG",
+        "超图检索"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -31920,6 +32510,10 @@
         "multi-agent",
         "orchestration"
       ],
+      "aliases": [
+        "OMC",
+        "oh-my-claude-code"
+      ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
       "decision_status": null,
@@ -32090,6 +32684,10 @@
         "concept",
         "ai-productivity",
         "architect"
+      ],
+      "aliases": [
+        "一人团队",
+        "One Person Team"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -32351,6 +32949,12 @@
         "reinforcement-learning",
         "harness-engineering",
         "adaptive-control"
+      ],
+      "aliases": [
+        "在线学习",
+        "Online Learning",
+        "自适应控制",
+        "Adaptive Control"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -32682,6 +33286,14 @@
         "llm",
         "benchmark",
         "data-agent"
+      ],
+      "aliases": [
+        "本体学习",
+        "本体构建",
+        "LLM 构建本体",
+        "LLMs4OL",
+        "OntologyBench",
+        "半自动本体构建"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -33050,6 +33662,9 @@
         "philosophy",
         "ontology",
         "metaphysics"
+      ],
+      "aliases": [
+        "本体论（哲学）"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -33428,6 +34043,10 @@
         "architecture",
         "multi-agent"
       ],
+      "aliases": [
+        "OpenClaw",
+        "claw0"
+      ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
       "decision_status": null,
@@ -33641,6 +34260,10 @@
         "specification",
         "agent"
       ],
+      "aliases": [
+        "OpenCLI",
+        "OpenCLI Specification"
+      ],
       "category": "Context 与工具集成",
       "method_type": null,
       "decision_status": null,
@@ -33825,6 +34448,12 @@
         "ontology",
         "description-logic",
         "semantic-web"
+      ],
+      "aliases": [
+        "Web 本体语言",
+        "Web Ontology Language",
+        "OWL 2",
+        "描述逻辑"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -34207,6 +34836,15 @@
         "knowledge-management",
         "obsidian",
         "omc"
+      ],
+      "aliases": [
+        "Knowledge Management",
+        "知识管理",
+        "个人知识编译器",
+        "PKC",
+        "Personal Knowledge Compiler Workflow",
+        "个人知识编译工作流",
+        "PKC Workflow"
       ],
       "category": "知识管理与工具",
       "method_type": null,
@@ -34696,6 +35334,13 @@
         "rag",
         "knowledge-atomizing"
       ],
+      "aliases": [
+        "专业知识增强检索",
+        "PIKE-RAG",
+        "知识原子化",
+        "Knowledge Atomizing",
+        "KAR3"
+      ],
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
@@ -35026,6 +35671,13 @@
         "kv-cache",
         "vllm",
         "sglang"
+      ],
+      "aliases": [
+        "Prompt Cache",
+        "prompt caching",
+        "前缀缓存",
+        "Prefix Caching",
+        "Prefix Cache"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -35601,6 +36253,13 @@
         "presentation",
         "communication"
       ],
+      "aliases": [
+        "演讲与表达",
+        "演讲",
+        "叙述结构",
+        "Flow Structures",
+        "罗马石柱"
+      ],
       "category": "沟通与表达",
       "method_type": null,
       "decision_status": null,
@@ -35793,6 +36452,12 @@
         "reward",
         "evaluation"
       ],
+      "aliases": [
+        "PRM",
+        "Process Reward Model",
+        "过程奖励",
+        "ORM vs PRM"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -35915,6 +36580,10 @@
         "search",
         "qmd",
         "fabric-iq"
+      ],
+      "aliases": [
+        "RAG",
+        "RAG 架构对比"
       ],
       "category": "Azure 与云平台",
       "method_type": null,
@@ -36445,6 +37114,12 @@
         "reasoning",
         "action"
       ],
+      "aliases": [
+        "ReAct 范式",
+        "ReAct Paradigm",
+        "ReAct",
+        "Reason + Act"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -36568,6 +37243,11 @@
         "protocol",
         "realtime",
         "voice-agent"
+      ],
+      "aliases": [
+        "实时通信协议选型",
+        "WebSocket vs WebRTC",
+        "Control Plane vs Data Plane"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -37028,6 +37708,12 @@
         "operations",
         "garbage-collection"
       ],
+      "aliases": [
+        "调和循环",
+        "期望状态调和",
+        "对账器",
+        "reconciler"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -37270,6 +37956,12 @@
         "self-improving",
         "rsi",
         "agent-harness"
+      ],
+      "aliases": [
+        "递归自我改进",
+        "RSI",
+        "Recursive Self-Improvement",
+        "RRSI"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -37627,6 +38319,11 @@
         "reinforcement-learning",
         "machine-learning",
         "agent"
+      ],
+      "aliases": [
+        "强化学习",
+        "Reinforcement Learning",
+        "RL"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -38120,6 +38817,14 @@
         "self-distillation",
         "alignment"
       ],
+      "aliases": [
+        "拒绝采样微调",
+        "Rejection Sampling Fine-tuning",
+        "RAFT",
+        "STaR",
+        "RFT",
+        "ReST"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -38450,6 +39155,12 @@
         "rebac",
         "agent-runtime"
       ],
+      "aliases": [
+        "ReBAC",
+        "关系型授权",
+        "permission-intersection",
+        "三方交集"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -38686,6 +39397,12 @@
         "cybernetics",
         "regulation"
       ],
+      "aliases": [
+        "Requisite Variety",
+        "Ashby 定律",
+        "必要多样性",
+        "Ashby's Law"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -38837,6 +39554,12 @@
         "svg",
         "canvas",
         "frontend"
+      ],
+      "aliases": [
+        "保留模式 vs 立即模式",
+        "保留模式渲染",
+        "立即模式渲染",
+        "SVG vs Canvas"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -39045,6 +39768,12 @@
         "verifier",
         "reward-design"
       ],
+      "aliases": [
+        "可验证奖励强化学习",
+        "RLVR",
+        "验证器驱动的后训练",
+        "Verifier-driven Post-training"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -39229,6 +39958,10 @@
         "cli",
         "rust",
         "ai-agent"
+      ],
+      "aliases": [
+        "RTK",
+        "Rust Token Killer"
       ],
       "category": "知识管理与工具",
       "method_type": null,
@@ -39630,6 +40363,11 @@
         "rubric",
         "reward-design"
       ],
+      "aliases": [
+        "评分细则",
+        "Rubric as Reward",
+        "评分量规"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -39809,6 +40547,11 @@
         "computation",
         "deep-learning"
       ],
+      "aliases": [
+        "缩放定律",
+        "Scaling Laws",
+        "Scaling Law"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -39958,6 +40701,13 @@
         "data-platform",
         "bi",
         "ontology"
+      ],
+      "aliases": [
+        "语义层",
+        "语义模型",
+        "Semantic Model",
+        "指标层",
+        "Metrics Layer"
       ],
       "category": "数据本体论（Ontology）",
       "method_type": null,
@@ -40234,6 +40984,10 @@
         "orchestration",
         "claude-code"
       ],
+      "aliases": [
+        "Skill Creator",
+        "智能编排层"
+      ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
       "decision_status": null,
@@ -40426,6 +41180,11 @@
         "skill",
         "plugin",
         "agent"
+      ],
+      "aliases": [
+        "Skill Hub",
+        "Plugin Hub",
+        "Coding Agent 插件生态"
       ],
       "category": "Claude Code 与扩展生态",
       "method_type": null,
@@ -40639,6 +41398,12 @@
         "google",
         "skill",
         "cognitive-architecture"
+      ],
+      "aliases": [
+        "Skill",
+        "Agent Skill",
+        "Google Five Skill Patterns",
+        "Skill 认知模式"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -40857,6 +41622,10 @@
         "skill",
         "runtime",
         "agent"
+      ],
+      "aliases": [
+        "Skill Runtime",
+        "Skill 运行时"
       ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
@@ -41116,6 +41885,12 @@
         "text-space-optimization",
         "agent-skill",
         "prompt-optimization"
+      ],
+      "aliases": [
+        "SkillOpt",
+        "文本空间优化器",
+        "Text-Space Optimizer",
+        "skill 训练"
       ],
       "category": "LLM 推理与训练",
       "method_type": null,
@@ -41561,6 +42336,11 @@
         "dataflow",
         "framework"
       ],
+      "aliases": [
+        "Slime",
+        "slime",
+        "数据流 RL 框架"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -41704,6 +42484,9 @@
         "embodied-ai",
         "spatial-intelligence",
         "3d"
+      ],
+      "aliases": [
+        "空间智能"
       ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
@@ -41866,6 +42649,10 @@
         "concept",
         "methodology",
         "ai-coding"
+      ],
+      "aliases": [
+        "SDD",
+        "规格驱动开发"
       ],
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
@@ -42069,6 +42856,10 @@
         "tool",
         "ai-coding"
       ],
+      "aliases": [
+        "spec-kit",
+        "GitHub Spec Kit"
+      ],
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
       "decision_status": null,
@@ -42268,6 +43059,9 @@
         "asr",
         "tts",
         "turn-taking"
+      ],
+      "aliases": [
+        "语音技术栈"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -42741,6 +43535,14 @@
         "agent-harness",
         "model-routing"
       ],
+      "aliases": [
+        "System One Model",
+        "typed decision",
+        "决策模型",
+        "Jev",
+        "TypeSafe Jev",
+        "决策原语"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -42932,6 +43734,11 @@
         "terminal",
         "remote"
       ],
+      "aliases": [
+        "终端复用器",
+        "tmux",
+        "cmux"
+      ],
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
@@ -43101,6 +43908,9 @@
         "testing",
         "docker",
         "ci-cd"
+      ],
+      "aliases": [
+        "Testcontainers"
       ],
       "category": "工程质量与测试",
       "method_type": null,
@@ -43355,6 +44165,9 @@
         "gstack",
         "architecture"
       ],
+      "aliases": [
+        "GSD + Superpowers + gstack 三层架构"
+      ],
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
       "decision_status": null,
@@ -43456,6 +44269,11 @@
         "voice-agent",
         "realtime",
         "conversation"
+      ],
+      "aliases": [
+        "话轮转换",
+        "Turn-Taking",
+        "话轮管理"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -43771,6 +44589,12 @@
         "rollout",
         "framework"
       ],
+      "aliases": [
+        "VERL",
+        "verl",
+        "Volcano Engine RL",
+        "HybridFlow"
+      ],
       "category": "LLM 推理与训练",
       "method_type": null,
       "decision_status": null,
@@ -44077,6 +44901,12 @@
         "media-generation",
         "video-generation",
         "microsoft-foundry"
+      ],
+      "aliases": [
+        "视频生成模型",
+        "视频模型",
+        "text-to-video",
+        "Media Generation"
       ],
       "category": "媒体生成（Media Generation）",
       "method_type": null,
@@ -44421,6 +45251,10 @@
         "avatar",
         "tts"
       ],
+      "aliases": [
+        "视觉音素",
+        "口型单位"
+      ],
       "category": "语音与实时交互",
       "method_type": null,
       "decision_status": null,
@@ -44575,6 +45409,10 @@
         "concept",
         "embodied-ai",
         "vla"
+      ],
+      "aliases": [
+        "VLA",
+        "视觉语言动作模型"
       ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
@@ -44879,6 +45717,10 @@
         "speech",
         "voice",
         "vad"
+      ],
+      "aliases": [
+        "VAD",
+        "语音活动检测"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -45222,6 +46064,11 @@
         "agent",
         "realtime",
         "azure"
+      ],
+      "aliases": [
+        "Voice Live Agent",
+        "语音实时 Agent",
+        "Realtime Voice Agent"
       ],
       "category": "语音与实时交互",
       "method_type": null,
@@ -46140,6 +46987,11 @@
         "zero-trust",
         "mtls"
       ],
+      "aliases": [
+        "工作负载身份",
+        "SPIFFE",
+        "SVID"
+      ],
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
@@ -46241,6 +47093,11 @@
         "concept",
         "embodied-ai",
         "world-model"
+      ],
+      "aliases": [
+        "世界模型",
+        "World Foundation Model",
+        "WFM"
       ],
       "category": "具身智能（Embodied AI）",
       "method_type": null,
@@ -46700,6 +47557,9 @@
         "claude-code",
         "github-copilot"
       ],
+      "aliases": [
+        "把 coding agent 装进沙箱、本地只遥控"
+      ],
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
@@ -46836,6 +47696,10 @@
         "workflow",
         "developer-practice"
       ],
+      "aliases": [
+        "AI 工具采纳六步进化",
+        "AI Tool Adoption Ladder"
+      ],
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
@@ -46920,6 +47784,12 @@
         "pipeline",
         "figma",
         "superpowers"
+      ],
+      "aliases": [
+        "AI-Native 五层开发流水线",
+        "AI-Native Development Pipeline",
+        "AI-Native 五层开发 Pipeline",
+        "五层 Pipeline"
       ],
       "category": "",
       "method_type": "pipeline",
@@ -47034,6 +47904,10 @@
         "code-reuse",
         "architecture"
       ],
+      "aliases": [
+        "Agent 时代四层代码复用防线",
+        "Code Reuse Defense in Depth"
+      ],
       "category": "",
       "method_type": "layered-strategy",
       "decision_status": null,
@@ -47107,6 +47981,10 @@
         "harness-engineering",
         "agent",
         "design-tool"
+      ],
+      "aliases": [
+        "控制论 Harness Design Sheet",
+        "Harness Design Sheet"
       ],
       "category": "",
       "method_type": "quality-gate",
@@ -47199,6 +48077,11 @@
         "decision-model",
         "model-routing",
         "computer-use"
+      ],
+      "aliases": [
+        "决策-策略-执行三分",
+        "Typed Decision / Deterministic Policy / Executor",
+        "Typed 判断 · 确定性策略 · 执行"
       ],
       "category": "",
       "method_type": "architecture-pattern",
@@ -47344,6 +48227,10 @@
         "quality",
         "vibe-coding"
       ],
+      "aliases": [
+        "四层架构质量门禁",
+        "Lint → Constraint → Analysis → AI Review"
+      ],
       "category": "",
       "method_type": "layered-strategy",
       "decision_status": null,
@@ -47370,6 +48257,10 @@
         "testing",
         "devops",
         "testcontainers"
+      ],
+      "aliases": [
+        "四层测试环境策略",
+        "Unit → Integration → E2E → Ephemeral"
       ],
       "category": "",
       "method_type": "layered-strategy",
@@ -47432,6 +48323,10 @@
         "gsd",
         "superpowers",
         "workflow"
+      ],
+      "aliases": [
+        "GSD 五步开发工作流",
+        "Get Shit Done Workflow"
       ],
       "category": "",
       "method_type": "workflow",
@@ -47561,6 +48456,10 @@
         "superpowers",
         "framework"
       ],
+      "aliases": [
+        "GSD 项目规模分级与工具选择",
+        "GSD Project Tiering"
+      ],
       "category": "",
       "method_type": "decision-framework",
       "decision_status": null,
@@ -47676,6 +48575,10 @@
         "pkc",
         "human-ai-collaboration",
         "calibration"
+      ],
+      "aliases": [
+        "判断账本",
+        "预测与改判记录"
       ],
       "category": "",
       "method_type": "workflow",
@@ -47798,6 +48701,11 @@
         "coding-agent",
         "data-agent"
       ],
+      "aliases": [
+        "LLM 辅助构建本体",
+        "用 LLM 建本体",
+        "本体起草与核验"
+      ],
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
@@ -47895,6 +48803,10 @@
         "method",
         "ontology",
         "evaluation"
+      ],
+      "aliases": [
+        "本体覆盖测试",
+        "本体分支覆盖"
       ],
       "category": "",
       "method_type": "quality-gate",
@@ -48025,6 +48937,10 @@
         "gateway",
         "architecture"
       ],
+      "aliases": [
+        "OpenClaw Agent 网关五阶段建设",
+        "OpenClaw Agent Gateway Build-out"
+      ],
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
@@ -48082,6 +48998,12 @@
         "multi-agent",
         "orchestration",
         "openclaw"
+      ],
+      "aliases": [
+        "多 Agent 编排模式",
+        "Orchestrator Pattern",
+        "Multi-Agent Orchestration",
+        "sessions_spawn"
       ],
       "category": "",
       "method_type": "architecture-pattern",
@@ -48228,6 +49150,10 @@
         "evaluation",
         "statistics"
       ],
+      "aliases": [
+        "先算账再开跑——三个数判断式",
+        "σ_d / δ_min / δ_remain"
+      ],
       "category": "",
       "method_type": "decision-framework",
       "decision_status": null,
@@ -48339,6 +49265,11 @@
         "method",
         "presentation"
       ],
+      "aliases": [
+        "演讲准备",
+        "演讲准备四问",
+        "PPT 前置讨论"
+      ],
       "category": "",
       "method_type": "workflow",
       "decision_status": null,
@@ -48439,6 +49370,11 @@
         "remotion",
         "hyperframes",
         "codex"
+      ],
+      "aliases": [
+        "程序化视频",
+        "用代码生成视频",
+        "Remotion / HyperFrames 工作流"
       ],
       "category": "",
       "method_type": "workflow",
@@ -48642,6 +49578,10 @@
         "evaluation",
         "decision-framework"
       ],
+      "aliases": [
+        "Prompt 优化成熟度阶梯",
+        "L0 vibe check → L1 LLM-judge → L2 数据闭环"
+      ],
       "category": "",
       "method_type": "decision-framework",
       "decision_status": null,
@@ -48820,6 +49760,10 @@
         "rag",
         "evaluation"
       ],
+      "aliases": [
+        "RAG 分阶段演进",
+        "按失效加部件"
+      ],
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
@@ -48960,6 +49904,11 @@
         "cybernetics",
         "harness-engineering",
         "vibe-coding"
+      ],
+      "aliases": [
+        "Regulation-First 设计",
+        "调节优先设计",
+        "Regulation Design Document"
       ],
       "category": "",
       "method_type": "workflow",
@@ -49109,6 +50058,10 @@
         "reward-design",
         "prompt-optimization",
         "evaluation"
+      ],
+      "aliases": [
+        "Reward 设计三份输入与两本账分家",
+        "Two Ledgers of Reward Design"
       ],
       "category": "",
       "method_type": "workflow",
@@ -49366,6 +50319,10 @@
         "rejection-sampling",
         "azure-gpu"
       ],
+      "aliases": [
+        "SFT 拒绝采样微调实战流程",
+        "Azure GPU VM + unsloth"
+      ],
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
@@ -49498,6 +50455,10 @@
         "wiki",
         "method",
         "critical-thinking"
+      ],
+      "aliases": [
+        "六层思考循环",
+        "深度思考六层"
       ],
       "category": "",
       "method_type": "workflow",
@@ -49693,6 +50654,10 @@
         "LLM",
         "cost-optimization"
       ],
+      "aliases": [
+        "三层 Token 优化策略",
+        "compact / RTK / Caveman"
+      ],
       "category": "",
       "method_type": "layered-strategy",
       "decision_status": null,
@@ -49799,6 +50764,10 @@
         "inference",
         "benchmark",
         "hardware"
+      ],
+      "aliases": [
+        "工作点读数法",
+        "Operating Point Reading"
       ],
       "category": "",
       "method_type": "decision-framework",
@@ -49926,6 +50895,9 @@
         "media-generation",
         "video-generation",
         "evaluation"
+      ],
+      "aliases": [
+        "视频模型的测试方案"
       ],
       "category": "",
       "method_type": "pipeline",
@@ -50157,6 +51129,13 @@
         "networking",
         "performance"
       ],
+      "aliases": [
+        "弱网自适应降级阶梯",
+        "Weak Network Degradation Ladder",
+        "Graceful Degradation for Avatar WebRTC",
+        "Network Grade A-E Baseline",
+        "关画面保声音"
+      ],
       "category": "",
       "method_type": "layered-strategy",
       "decision_status": null,
@@ -50366,6 +51345,9 @@
         "aks",
         "aca-sandboxes"
       ],
+      "aliases": [
+        "AKS 与 ACA 的沙箱选型"
+      ],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -50429,6 +51411,7 @@
         "agent",
         "code-reuse"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -50528,6 +51511,7 @@
         "voice",
         "architecture"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -50851,6 +51835,11 @@
         "agent",
         "harness"
       ],
+      "aliases": [
+        "Copilot Studio harness 选型（Standard / Microsoft Copilot / Customer Conversation）",
+        "Microsoft Copilot harness",
+        "GitHub Copilot harness"
+      ],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -51074,6 +52063,10 @@
         "decision",
         "agent",
         "azure"
+      ],
+      "aliases": [
+        "Hosted Agent",
+        "Prompt Agent"
       ],
       "category": "",
       "method_type": null,
@@ -51568,6 +52561,7 @@
         "vllm",
         "sglang"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -51814,6 +52808,7 @@
         "foundry",
         "github-copilot"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -52085,6 +53080,7 @@
         "prompt-optimization",
         "tool-selection"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -52192,6 +53188,12 @@
         "aks",
         "kubernetes",
         "architecture-decision"
+      ],
+      "aliases": [
+        "常驻实例与会话调度",
+        "常驻 agent 与会话调度",
+        "resident agent vs session agent",
+        "agent runtime 两种形态"
       ],
       "category": "",
       "method_type": null,
@@ -52395,6 +53397,7 @@
         "slime",
         "agent-RL"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -52581,6 +53584,7 @@
         "vibe-coding",
         "framework"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -52680,6 +53684,10 @@
         "video-generation",
         "programmatic-video",
         "world-model"
+      ],
+      "aliases": [
+        "视频的三种生产方式怎么选",
+        "Remotion、Blender 与视频模型的选型"
       ],
       "category": "",
       "method_type": null,
@@ -52831,6 +53839,7 @@
         "voice-live",
         "foundry"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",
@@ -53082,6 +54091,7 @@
         "knowledge-management",
         "rag"
       ],
+      "aliases": [],
       "category": "",
       "method_type": null,
       "decision_status": "active",

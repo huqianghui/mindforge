@@ -193,6 +193,8 @@ def parse_page(filepath: Path, page_type: str) -> dict:
         "title": fm.get("title", page_id),
         "summary": extract_summary(content),
         "tags": fm.get("tags", []) or [],
+        # 别名：问答检索「认节点」用（问题里出现节点的名称或别名，它就是入口）
+        "aliases": [str(a) for a in (fm.get("aliases") or []) if a and "[[" not in str(a)],
         "category": "",  # filled later
         "method_type": fm.get("method_type"),
         "decision_status": fm.get("decision_status"),
