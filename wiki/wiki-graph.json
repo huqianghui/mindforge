@@ -2,12 +2,12 @@
   "generated_at": "2026-12-23",
   "stats": {
     "nodes": 205,
-    "links": 925,
+    "links": 914,
     "orphan_links_removed": 0,
     "claims": 1315,
     "claims_multi_about": 360,
     "claim_links": 29,
-    "links_with_evidence": 244,
+    "links_with_evidence": 243,
     "categories": 16
   },
   "nodes": [
@@ -5983,9 +5983,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-sandbox",
-              "relation_type": "part-of",
-              "target": "agent-in-sandbox-remote-control"
+              "source": "agent-in-sandbox-remote-control",
+              "relation_type": "implements",
+              "target": "agent-sandbox"
             },
             {
               "source": "agent-in-sandbox-remote-control",
@@ -34291,9 +34291,9 @@
               "target": "llm-wiki"
             },
             {
-              "source": "wiki-over-rag-for-personal-knowledge",
+              "source": "llm-wiki",
               "relation_type": "grounds",
-              "target": "llm-wiki"
+              "target": "wiki-over-rag-for-personal-knowledge"
             }
           ],
           "relations": []
@@ -52125,9 +52125,9 @@
           "review": "2026-11-07 待定——依据：本轮未对 DSPy 与 agent-lightning 最新版本能力做一手核查（只检索了 prompt-optimizer），无法下结论",
           "about_relations": [
             {
-              "source": "prompt-optimization-tool-selection",
+              "source": "agent-lightning",
               "relation_type": "constrains",
-              "target": "agent-lightning"
+              "target": "prompt-optimization-tool-selection"
             }
           ],
           "relations": []
@@ -53122,9 +53122,9 @@
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 LLM Wiki/RAG（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [
             {
-              "source": "wiki-over-rag-for-personal-knowledge",
+              "source": "llm-wiki",
               "relation_type": "grounds",
-              "target": "llm-wiki"
+              "target": "wiki-over-rag-for-personal-knowledge"
             }
           ],
           "relations": []
@@ -53590,13 +53590,6 @@
     },
     {
       "source": "agent-harness",
-      "target": "codex-desktop-architecture",
-      "relation_type": "part-of",
-      "description": "具体实现：Codex Desktop 的架构拆解",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-harness",
       "target": "harness-engineering",
       "relation_type": "grounds",
       "description": "harness 的概念基础；怎么把它做好见 harness-engineering",
@@ -53769,6 +53762,16 @@
       "support": "无依据"
     },
     {
+      "source": "agent-lightning",
+      "target": "prompt-optimization-tool-selection",
+      "relation_type": "constrains",
+      "description": "差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选",
+      "evidence": [
+        "prompt-optimization-tool-selection-c01"
+      ],
+      "support": "依据弱"
+    },
+    {
       "source": "agent-loop-architecture",
       "target": "harness-engineering",
       "relation_type": "part-of",
@@ -53787,13 +53790,6 @@
       "target": "claude-code-memory-system",
       "relation_type": "contrasts",
       "description": "前者靠分层与人工提权管理记忆，本页靠核对、投票、过期自动管理",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-memory-lifecycle",
-      "target": "github-copilot",
-      "relation_type": "part-of",
-      "description": "本页机制目前唯一的产品实现样本是 GitHub Copilot 的 Memory 与 Dreaming",
       "support": "无依据"
     },
     {
@@ -54065,28 +54061,11 @@
     },
     {
       "source": "agent-sandbox",
-      "target": "aca-sandboxes",
-      "relation_type": "part-of",
-      "description": "自己掌控的云上沙箱：ACA 的 microVM 与 sandbox group",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-sandbox",
       "target": "harness-terminal-sandbox",
       "relation_type": "contrasts",
       "description": "本机上的策略级终端沙箱，不是 VM",
       "evidence": [
         "agent-sandbox-c24"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "agent-sandbox",
-      "target": "agent-in-sandbox-remote-control",
-      "relation_type": "part-of",
-      "description": "agent 整个住进沙箱的用法",
-      "evidence": [
-        "agent-sandbox-c25"
       ],
       "support": "依据弱"
     },
@@ -54189,6 +54168,13 @@
       "target": "ai-gateway",
       "relation_type": "uses",
       "description": "会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查",
+      "support": "无依据"
+    },
+    {
+      "source": "agent-session-control-plane",
+      "target": "foundry-agent-type-selection",
+      "relation_type": "constrains",
+      "description": "选 AKS 自建就要自己写并长期维护会话控制面，这笔成本约束了选型",
       "support": "无依据"
     },
     {
@@ -54531,13 +54517,6 @@
     },
     {
       "source": "automatic-prompt-optimization",
-      "target": "prompt-optimization-tool-selection",
-      "relation_type": "part-of",
-      "description": "APO 工具选型的决策页",
-      "support": "无依据"
-    },
-    {
-      "source": "automatic-prompt-optimization",
       "target": "agent-lightning",
       "relation_type": "part-of",
       "description": "APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民），三级阶梯第一级",
@@ -54830,6 +54809,13 @@
       "support": "无依据"
     },
     {
+      "source": "claude-code-agent-subagent",
+      "target": "code-reuse-four-layer-defense",
+      "relation_type": "constrains",
+      "description": "Subagent 的上下文隔离加剧了复用困难，四层防线要应对这一点",
+      "support": "无依据"
+    },
+    {
       "source": "claude-code-extension-system",
       "target": "skill-runtime",
       "relation_type": "uses",
@@ -54917,6 +54903,13 @@
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "CLAUDE.md 架构约束是 Harness Engineering 的一部分",
+      "support": "无依据"
+    },
+    {
+      "source": "code-reuse-in-agent-era",
+      "target": "architecture-constraint-over-agent-learning",
+      "relation_type": "grounds",
+      "description": "为这个决策提供问题定义：Agent 时代代码复用为什么难",
       "support": "无依据"
     },
     {
@@ -55537,6 +55530,13 @@
       "support": "无依据"
     },
     {
+      "source": "credential-out-of-sandbox",
+      "target": "resident-vs-session-agent-runtime",
+      "relation_type": "constrains",
+      "description": "令牌不进沙箱是两种运行形态共同的底线",
+      "support": "无依据"
+    },
+    {
       "source": "critical-thinking",
       "target": "communication",
       "relation_type": "contrasts",
@@ -55691,6 +55691,13 @@
       "support": "无依据"
     },
     {
+      "source": "distributed-training-parallelism",
+      "target": "rl-infra-framework-selection",
+      "relation_type": "constrains",
+      "description": "训练后端 FSDP / Megatron 的适用规模直接决定 VERL 与 Slime 的取舍边界",
+      "support": "无依据"
+    },
+    {
       "source": "durable-execution",
       "target": "agent-runtime",
       "relation_type": "part-of",
@@ -55794,13 +55801,6 @@
     },
     {
       "source": "enterprise-ontology",
-      "target": "fabric-iq",
-      "relation_type": "part-of",
-      "description": "实例：Fabric 上数据不动的虚拟语义层（新版边界见该页）",
-      "support": "无依据"
-    },
-    {
-      "source": "enterprise-ontology",
       "target": "graphrag",
       "relation_type": "contrasts",
       "description": "有栏目没内容 vs 有内容没栏目；关系实例的\"从文档抽取\"一类",
@@ -55838,6 +55838,13 @@
       "target": "azure-copilot-ecosystem",
       "relation_type": "part-of",
       "description": "Entra Agent ID 是 Azure Agent 生态的身份治理底座",
+      "support": "无依据"
+    },
+    {
+      "source": "entra-agent-id",
+      "target": "microsoft-ai-pillars-selection",
+      "relation_type": "constrains",
+      "description": "治理面在 Entra Agent ID 与 Agent 365 汇合，三支柱组合方案的身份要按它设计",
       "support": "无依据"
     },
     {
@@ -56136,6 +56143,13 @@
       "support": "无依据"
     },
     {
+      "source": "framework-selection",
+      "target": "spec-driven-vs-methodology-framework",
+      "relation_type": "grounds",
+      "description": "这个框架取舍的概念基础",
+      "support": "无依据"
+    },
+    {
       "source": "generation-evaluation-separation",
       "target": "harness-engineering",
       "relation_type": "grounds",
@@ -56293,13 +56307,6 @@
       "target": "wiki-over-rag-for-personal-knowledge",
       "relation_type": "grounds",
       "description": "图 vs 向量胜负域的独立基准数字为该决策补充\"按问题类型路由\"的支撑",
-      "support": "无依据"
-    },
-    {
-      "source": "graph-engineering",
-      "target": "graphrag",
-      "relation_type": "part-of",
-      "description": "子项：含义③（知识图）在检索里的工程形态，关系无类型是它与本体的分界",
       "support": "无依据"
     },
     {
@@ -56712,6 +56719,13 @@
       "support": "无依据"
     },
     {
+      "source": "hybrid-linear-attention-architecture",
+      "target": "hybrid-inference-framework-selection",
+      "relation_type": "constrains",
+      "description": "循环状态是触发这次推理框架选型的根因，约束了哪些框架能用",
+      "support": "无依据"
+    },
+    {
       "source": "ice-nat-traversal",
       "target": "realtime-protocol-selection",
       "relation_type": "grounds",
@@ -56937,6 +56951,17 @@
       "relation_type": "constrains",
       "description": "\"什么值得进入 wiki 永远是人的判断\"是外循环的硬闸门",
       "support": "无依据"
+    },
+    {
+      "source": "llm-wiki",
+      "target": "wiki-over-rag-for-personal-knowledge",
+      "relation_type": "grounds",
+      "description": "这个决策的理论基础",
+      "evidence": [
+        "personal-knowledge-compiler-c02",
+        "wiki-over-rag-for-personal-knowledge-c03"
+      ],
+      "support": "有依据"
     },
     {
       "source": "loop-engineering",
@@ -57562,13 +57587,6 @@
     },
     {
       "source": "ontology-learning",
-      "target": "llm-ontology-construction",
-      "relation_type": "part-of",
-      "description": "子项：用 LLM 建本体的七步做法（方法页以 `implements` 指向本页）",
-      "support": "无依据"
-    },
-    {
-      "source": "ontology-learning",
       "target": "og-rag",
       "relation_type": "contrasts",
       "description": "本体学习产出本体，OG-RAG 消费本体指导抽取",
@@ -58025,13 +58043,6 @@
     },
     {
       "source": "reinforcement-learning",
-      "target": "rl-infra-framework-selection",
-      "relation_type": "part-of",
-      "description": "RL 基建框架选型的决策页",
-      "support": "无依据"
-    },
-    {
-      "source": "reinforcement-learning",
       "target": "bitter-lesson",
       "relation_type": "grounds",
       "description": "RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）",
@@ -58106,6 +58117,13 @@
         "reinforcement-learning-c10"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "reinforcement-learning",
+      "target": "rl-infra-framework-selection",
+      "relation_type": "grounds",
+      "description": "Agent RL 是系统问题而非算法问题，这是 RL 基建选型的理论根基",
+      "support": "无依据"
     },
     {
       "source": "rejection-sampling-finetuning",
@@ -58226,6 +58244,13 @@
       "target": "agent-session-control-plane",
       "relation_type": "uses",
       "description": "控制器把应用定义、批准对象、资源声明投影成元组；每轮按当前关系重算权限",
+      "support": "无依据"
+    },
+    {
+      "source": "relationship-based-access-control",
+      "target": "resident-vs-session-agent-runtime",
+      "relation_type": "constrains",
+      "description": "要写企业资源时，无论哪种形态出站都要逐请求授权",
       "support": "无依据"
     },
     {
@@ -58865,6 +58890,13 @@
       "support": "依据弱"
     },
     {
+      "source": "turn-taking",
+      "target": "voice-agent-build-approach",
+      "relation_type": "constrains",
+      "description": "选项 C 的工程量主要来自轮次控制",
+      "support": "无依据"
+    },
+    {
       "source": "verl",
       "target": "reinforcement-learning",
       "relation_type": "implements",
@@ -59035,13 +59067,6 @@
     },
     {
       "source": "voice-live-agent",
-      "target": "voice-agent-build-approach",
-      "relation_type": "part-of",
-      "description": "语音 agent 怎么搭的决策页",
-      "support": "无依据"
-    },
-    {
-      "source": "voice-live-agent",
       "target": "viseme",
       "relation_type": "uses",
       "description": "数字人 video 头像的口型驱动信号与时间轴事件协议",
@@ -59066,6 +59091,13 @@
       "target": "foundry-agent-type-selection",
       "relation_type": "grounds",
       "description": "Voice Live 组合方向为 Foundry Agent 类型选型提供依据",
+      "support": "无依据"
+    },
+    {
+      "source": "voice-live-agent",
+      "target": "cascaded-vs-e2e-voice",
+      "relation_type": "grounds",
+      "description": "这个架构选型的上下文概念",
       "support": "无依据"
     },
     {
@@ -59136,6 +59168,7 @@
       "relation_type": "implements",
       "description": "agent 本身也当不可信、整个关进墙里",
       "evidence": [
+        "agent-sandbox-c25",
         "agent-sandbox-c25"
       ],
       "support": "依据弱"
@@ -59214,13 +59247,6 @@
       "target": "harness-engineering",
       "relation_type": "implements",
       "description": "CLAUDE.md 架构约束是 Harness Engineering 的一部分",
-      "support": "无依据"
-    },
-    {
-      "source": "code-reuse-four-layer-defense",
-      "target": "claude-code-agent-subagent",
-      "relation_type": "constrains",
-      "description": "Subagent 上下文隔离加剧了复用困难",
       "support": "无依据"
     },
     {
@@ -59982,13 +60008,6 @@
     },
     {
       "source": "architecture-constraint-over-agent-learning",
-      "target": "code-reuse-in-agent-era",
-      "relation_type": "grounds",
-      "description": "问题定义",
-      "support": "无依据"
-    },
-    {
-      "source": "architecture-constraint-over-agent-learning",
       "target": "harness-engineering",
       "relation_type": "uses",
       "description": "CLAUDE.md 约束是 Harness 的核心",
@@ -59999,13 +60018,6 @@
       "target": "code-reuse-four-layer-defense",
       "relation_type": "produces",
       "description": "此决策的实施方法",
-      "support": "无依据"
-    },
-    {
-      "source": "cascaded-vs-e2e-voice",
-      "target": "voice-live-agent",
-      "relation_type": "grounds",
-      "description": "此决策的上下文概念",
       "support": "无依据"
     },
     {
@@ -60065,13 +60077,6 @@
     },
     {
       "source": "foundry-agent-type-selection",
-      "target": "agent-session-control-plane",
-      "relation_type": "constrains",
-      "description": "选 AKS 自建就意味着要自己写并长期维护会话控制面",
-      "support": "无依据"
-    },
-    {
-      "source": "foundry-agent-type-selection",
       "target": "copilot-studio",
       "relation_type": "contrasts",
       "description": "Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层",
@@ -60110,13 +60115,6 @@
       "support": "无依据"
     },
     {
-      "source": "hybrid-inference-framework-selection",
-      "target": "hybrid-linear-attention-architecture",
-      "relation_type": "constrains",
-      "description": "Hybrid 架构的循环状态是触发本选型的根因，约束了哪些框架能用",
-      "support": "无依据"
-    },
-    {
       "source": "microsoft-ai-pillars-selection",
       "target": "azure-copilot-ecosystem",
       "relation_type": "part-of",
@@ -60148,23 +60146,6 @@
       "description": "选项 D 的产品",
       "evidence": [
         "microsoft-ai-pillars-selection-c06"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "microsoft-ai-pillars-selection",
-      "target": "entra-agent-id",
-      "relation_type": "constrains",
-      "description": "治理面在 Entra Agent ID 与 Agent 365 汇合，组合方案的身份要按它设计",
-      "support": "无依据"
-    },
-    {
-      "source": "prompt-optimization-tool-selection",
-      "target": "agent-lightning",
-      "relation_type": "constrains",
-      "description": "本决策的核心被评估对象——其差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选",
-      "evidence": [
-        "prompt-optimization-tool-selection-c01"
       ],
       "support": "依据弱"
     },
@@ -60249,20 +60230,6 @@
     },
     {
       "source": "resident-vs-session-agent-runtime",
-      "target": "relationship-based-access-control",
-      "relation_type": "constrains",
-      "description": "要写企业资源时，无论哪种形态出站都要逐请求授权",
-      "support": "无依据"
-    },
-    {
-      "source": "resident-vs-session-agent-runtime",
-      "target": "credential-out-of-sandbox",
-      "relation_type": "constrains",
-      "description": "令牌不进沙箱是两种形态共同的底线",
-      "support": "无依据"
-    },
-    {
-      "source": "resident-vs-session-agent-runtime",
       "target": "entra-agent-id",
       "relation_type": "uses",
       "description": "常驻实现的有效权限包含 Agent ID 授权上限，代表用户 OBO 需要管理员同意",
@@ -60297,13 +60264,6 @@
     },
     {
       "source": "rl-infra-framework-selection",
-      "target": "reinforcement-learning",
-      "relation_type": "grounds",
-      "description": "Agent RL=系统问题而非算法问题，是本选型逻辑的理论根基",
-      "support": "无依据"
-    },
-    {
-      "source": "rl-infra-framework-selection",
       "target": "agent-lightning",
       "relation_type": "produces",
       "description": "agent-lightning 架构锁定 VERL，约束了上层可选的 RL 后端",
@@ -60313,24 +60273,10 @@
       "support": "依据弱"
     },
     {
-      "source": "rl-infra-framework-selection",
-      "target": "distributed-training-parallelism",
-      "relation_type": "constrains",
-      "description": "训练后端 FSDP/Megatron 的适用规模直接决定 VERL/Slime 的取舍边界",
-      "support": "无依据"
-    },
-    {
       "source": "spec-driven-vs-methodology-framework",
       "target": "spec-driven-development",
       "relation_type": "part-of",
       "description": "规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选",
-      "support": "无依据"
-    },
-    {
-      "source": "spec-driven-vs-methodology-framework",
-      "target": "framework-selection",
-      "relation_type": "grounds",
-      "description": "此决策的概念基础",
       "support": "无依据"
     },
     {
@@ -60419,13 +60365,6 @@
     },
     {
       "source": "voice-agent-build-approach",
-      "target": "turn-taking",
-      "relation_type": "constrains",
-      "description": "选项 C 的工程量主要来自轮次控制",
-      "support": "无依据"
-    },
-    {
-      "source": "voice-agent-build-approach",
       "target": "cascaded-pipeline",
       "relation_type": "uses",
       "description": "选项 A、B 在架构上都是级联",
@@ -60436,24 +60375,6 @@
       "target": "weak-network-adaptive-degradation",
       "relation_type": "uses",
       "description": "选项 C 才能做弱网时关画面保声音的不对称降级",
-      "support": "无依据"
-    },
-    {
-      "source": "wiki-over-rag-for-personal-knowledge",
-      "target": "llm-wiki",
-      "relation_type": "grounds",
-      "description": "理论基础",
-      "evidence": [
-        "personal-knowledge-compiler-c02",
-        "wiki-over-rag-for-personal-knowledge-c03"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "wiki-over-rag-for-personal-knowledge",
-      "target": "personal-knowledge-compiler",
-      "relation_type": "implements",
-      "description": "实践框架",
       "support": "无依据"
     },
     {
