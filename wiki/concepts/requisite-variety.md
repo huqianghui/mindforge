@@ -29,10 +29,10 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[requisite-variety-c01]] V_Regulator ≥ V_Disturbance——调节器多样性必须匹配扰动多样性（0.8 · active）
-- [[requisite-variety-c02]] 定律决定 FDE 的存在条件——内部 Regulator 有 variety 天花板，外部调节器天然更丰富（0.75 · active）
-- [[requisite-variety-c03]] 只要扰动不停止，调节就不会"完成"——Regulation 是持续过程而非一次性交付（0.75 · active）
-- [[requisite-variety-c04]] 调节器复杂度应匹配模型不确定性——模型变强后外层调节器降复杂度，说服替代强制（0.75 · active）
+- [[requisite-variety-c01]] V_Regulator ≥ V_Disturbance——调节器多样性必须匹配扰动多样性（0.5 · active）
+- [[requisite-variety-c02]] 定律决定 FDE 的存在条件——内部 Regulator 有 variety 天花板，外部调节器天然更丰富（0.5 · active）
+- [[requisite-variety-c03]] 只要扰动不停止，调节就不会"完成"——Regulation 是持续过程而非一次性交付（0.5 · active）
+- [[requisite-variety-c04]] 调节器复杂度应匹配模型不确定性——模型变强后外层调节器降复杂度，说服替代强制（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

@@ -44,7 +44,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（0.7 · active）
+- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（0.5 · active）
 - [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（0.75 · active）
 
 **说明本页关联的 Claim**

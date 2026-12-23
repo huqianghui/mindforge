@@ -32,11 +32,11 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[negative-feedback-c01]] 负反馈是 Agent 的"灵魂"——没有 error function 就没有系统（0.8 · active）
-- [[negative-feedback-c02]] 反馈有三个等级——越结构化越稳定（0.8 · active）
-- [[negative-feedback-c03]] Agent 设计中正面示范优于反面约束（0.7 · active）
-- [[negative-feedback-c04]] 收敛性公式中反馈频率是关键因子（0.8 · active）
-- [[negative-feedback-c05]] 负反馈和 reward 不是"两种反馈形式"——负反馈是纠偏信号、改的是输入、当步生效，reward 是训练信号、改的是参数、影响未来的行为分布（0.7 · active）
+- [[negative-feedback-c01]] 负反馈是 Agent 的"灵魂"——没有 error function 就没有系统（0.5 · active）
+- [[negative-feedback-c02]] 反馈有三个等级——越结构化越稳定（0.5 · active）
+- [[negative-feedback-c03]] Agent 设计中正面示范优于反面约束（0.5 · active）
+- [[negative-feedback-c04]] 收敛性公式中反馈频率是关键因子（0.5 · active）
+- [[negative-feedback-c05]] 负反馈和 reward 不是"两种反馈形式"——负反馈是纠偏信号、改的是输入、当步生效，reward 是训练信号、改的是参数、影响未来的行为分布（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

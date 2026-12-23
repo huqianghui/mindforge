@@ -32,21 +32,21 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[loop-engineering-c01]] Loop Engineering 一词指着内循环与外循环两个不同高度的对象（0.85 · active）
-- [[loop-engineering-c02]] 外循环的最小内核是"自动发现 + workflow + 重复 + 跨轮记忆"，自动发现是分水岭（0.85 · active）
-- [[loop-engineering-c03]] 循环的形状由它的验证信号来源决定，且验证应主动"左移"（0.85 · active）
-- [[loop-engineering-c04]] Loop Engineering 横切了 Harness 的边界——一半是旧（内循环），一半是新（外循环）（0.8 · active）
-- [[loop-engineering-c05]] Ralph Loop 是外循环里"单任务执行"那一格的一种可插拔实现（0.8 · active）
-- [[loop-engineering-c06]] cron job 与 dynamic workflow 是两根正交的轴——WHEN vs HOW（0.8 · active）
-- [[loop-engineering-c07]] Loop Engineering 的核心是 operator→designer 的角色跃迁（0.8 · active）
-- [[loop-engineering-c08]] 外循环已收敛成成熟落地栈，五团队独立得出"瓶颈是基础设施，不是智能"（0.75 · active）
-- [[loop-engineering-c09]] 外循环的安全总纲是"管道自动化，判断留给人"——按 verifier 强弱分级自治（0.8 · active）
-- [[loop-engineering-c10]] 无人值守的外循环要三个互相独立的部件——触发器 ≠ 记忆 ≠ trace（0.8 · active）
-- [[loop-engineering-c11]] 瓶颈是基础设施不是智能——外循环补的是无状态控制器的"身体"（0.8 · active）
-- [[loop-engineering-c12]] 单循环有四个结构性死法，解法全部是拓扑性的——设计单位从单循环升级为循环的网络（0.8 · active）
-- [[loop-engineering-c13]] 拓扑买来复杂度但买不来与现实的接触——循环之图必须有图外的锚点，持久的轴是 ungrounded vs grounded（0.8 · active）
-- [[loop-engineering-c14]] 图不总是更省——单轮通过率低于约 50% 时并行图比顺序循环更贵，该盯的指标是 cost per successful completion（0.75 · active）
-- [[loop-engineering-c15]] 适合做成外循环的工作流有三个特征（0.75 · active）
+- [[loop-engineering-c01]] Loop Engineering 一词指着内循环与外循环两个不同高度的对象（0.5 · active）
+- [[loop-engineering-c02]] 外循环的最小内核是"自动发现 + workflow + 重复 + 跨轮记忆"，自动发现是分水岭（0.5 · active）
+- [[loop-engineering-c03]] 循环的形状由它的验证信号来源决定，且验证应主动"左移"（0.5 · active）
+- [[loop-engineering-c04]] Loop Engineering 横切了 Harness 的边界——一半是旧（内循环），一半是新（外循环）（0.5 · active）
+- [[loop-engineering-c05]] Ralph Loop 是外循环里"单任务执行"那一格的一种可插拔实现（0.5 · active）
+- [[loop-engineering-c06]] cron job 与 dynamic workflow 是两根正交的轴——WHEN vs HOW（0.5 · active）
+- [[loop-engineering-c07]] Loop Engineering 的核心是 operator→designer 的角色跃迁（0.5 · active）
+- [[loop-engineering-c08]] 外循环已收敛成成熟落地栈，五团队独立得出"瓶颈是基础设施，不是智能"（0.5 · active）
+- [[loop-engineering-c09]] 外循环的安全总纲是"管道自动化，判断留给人"——按 verifier 强弱分级自治（0.5 · active）
+- [[loop-engineering-c10]] 无人值守的外循环要三个互相独立的部件——触发器 ≠ 记忆 ≠ trace（0.5 · active）
+- [[loop-engineering-c11]] 瓶颈是基础设施不是智能——外循环补的是无状态控制器的"身体"（0.5 · active）
+- [[loop-engineering-c12]] 单循环有四个结构性死法，解法全部是拓扑性的——设计单位从单循环升级为循环的网络（0.5 · active）
+- [[loop-engineering-c13]] 拓扑买来复杂度但买不来与现实的接触——循环之图必须有图外的锚点，持久的轴是 ungrounded vs grounded（0.5 · active）
+- [[loop-engineering-c14]] 图不总是更省——单轮通过率低于约 50% 时并行图比顺序循环更贵，该盯的指标是 cost per successful completion（0.5 · active）
+- [[loop-engineering-c15]] 适合做成外循环的工作流有三个特征（0.5 · active）
 
 **说明本页关联的 Claim**
 

@@ -31,9 +31,9 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[feedback-loop-c01]] 反馈闭环是区分线性工具链和控制系统的关键（0.9 · active）
-- [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.8 · active）
-- [[feedback-loop-c03]] 知识管理也需要反馈闭环——日记到 wiki 的循环（0.8 · active）
+- [[feedback-loop-c01]] 反馈闭环是区分线性工具链和控制系统的关键（0.5 · active）
+- [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.75 · active）
+- [[feedback-loop-c03]] 知识管理也需要反馈闭环——日记到 wiki 的循环（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
