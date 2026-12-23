@@ -41,7 +41,7 @@ tags: [azure, azure-copilot, azure-mcp-server, azure-skills, github-copilot, cop
 **Azure MCP Server**（`@azure/mcp`，`github.com/microsoft/mcp`）是微软开源（MIT）的 MCP 协议实现，定位是"**Azure 服务的通用 AI 工具后端**"。
 
 **核心能力**：
-- 覆盖 **35+ Azure 服务**，提供 **200+ 结构化工具**
+- 覆盖 **45+ 个 Azure 服务领域**，工具按服务命名空间组织：默认模式下每个服务对应一个工具，`all` 模式下每个操作单独成为一个工具（2.0 发布时为 57 个服务、276 个工具）。数字随版本增长，以 `azmcp tools list` 为准（2026-12 按[官方 README](https://github.com/microsoft/mcp/blob/main/servers/Azure.Mcp.Server/README.md)更新，本文初版写的是 35+ 服务、200+ 工具）
 - 支持读写操作（可通过 `--read-only` 限制为只读）
 - 使用 **Entra ID + Azure RBAC** 认证
 - 兼容所有 MCP 客户端：Claude Code、GitHub Copilot、OpenAI Agents SDK、Semantic Kernel、Cursor、Windsurf 等
@@ -108,7 +108,7 @@ Azure Skills 通过 `/plugin` 命令安装，其核心是一个 `plugin.json` �
 
 安装时，插件**同时完成三件事**：
 1. **注入 SKILL.md 剧本**——22 个领域专家剧本作为系统级指令加载到 Agent 上下文中
-2. **启动 Azure MCP Server**——注册 200+ 结构化工具（查询/读取 Azure 资源）
+2. **启动 Azure MCP Server**——按服务注册结构化工具（查询/读取 Azure 资源）
 3. **启动 Context7 MCP**——提供 Azure 官方文档的实时查询能力
 
 这意味着：**SKILL.md 不是独立的参考文档——它们是"结构化提示注入"（Structured Prompt Injection）**，与 MCP 工具定义同时加载到 Agent 运行时中，形成一个完整的"知识（剧本）+ 工具（MCP）+ 执行力（CLI）"环境。Agent 不需要自己"理解" Azure——Skills 已经把专家知识和工具调用编排好了。
@@ -176,7 +176,7 @@ Azure Skills、Azure MCP Server 和 Azure Copilot Agents 不是竞争关系，�
 │  mcp_azure_mcp_monitor   │  az deployment group create      │
 │  mcp_azure_mcp_applens   │  azd up / terraform apply        │
 │  mcp_azure_mcp_*         │  kubectl（AKS）/ func（Functions）│
-│  200+ 结构化工具           │  Agent 在 Shell 中执行            │
+│  按服务组织的结构化工具     │  Agent 在 Shell 中执行            │
 ├──────────────────────────┴──────────────────────────────────┤
 │              Azure 资源（AKS、VM、Storage、Monitor...）       │
 └─────────────────────────────────────────────────────────────┘
@@ -562,7 +562,7 @@ Azure Skills 的设计逻辑是：**只在值得"付出上下文代价"的地方
 | 组件 | 定位 | 独有价值 | 执行依赖 | 限制 |
 |------|------|---------|---------|------|
 | **Azure Copilot Agents** | Portal 内的专家顾问 | 实时环境感知、一键修复、Support Ticket | 原生控制面 | 仅 Portal UI，无 API/SDK |
-| **Azure MCP Server** | 通用 AI 工具后端（"眼"） | 开放协议、200+ 工具、任何客户端可用 | Entra ID + RBAC | 主要是查询/读取，写操作有限 |
+| **Azure MCP Server** | 通用 AI 工具后端（"眼"） | 开放协议、按服务组织工具、任何客户端可用 | Entra ID + RBAC | 主要是查询/读取，写操作有限 |
 | **Azure Skills** | 专家级工作流剧本（"脑"） | 端到端流程、决策树、错误恢复、强制顺序 | MCP Server + az/azd/terraform CLI | 需要安装多个 CLI 工具 |
 | **CLI 命令** | 直接操作工具（"手"） | 最完整的 Azure 操作能力，写操作首选 | az login 认证 | 需人工或 Agent 编排 |
 
