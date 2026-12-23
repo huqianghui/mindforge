@@ -71,7 +71,7 @@ path_id: "voice-agent"
 
 **答**：不是让单个组件更快，而是让组件重叠执行（streaming + pipelining）：STT 边听边出字、LLM 边收边生成、TTS 边收边合成。
 
-**出处**：[[voice-cascaded-pipeline]]
+**出处**：[[cascaded-pipeline]]
 
 ### Q4 · 场景
 

@@ -8,7 +8,7 @@ tags:
 
 ### Claim: 低延迟关键在于组件重叠执行
 - **ID**：voice-cascaded-pipeline-c01
-- **关于**：[[voice-cascaded-pipeline]]、[[voice-live-agent]]
+- **关于**：[[cascaded-pipeline]]、[[voice-live-agent]]
 - **来源**：[[Voice-Live系列01：Agent实现架构]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-13
@@ -29,3 +29,4 @@ tags:
 
 - 2026-12-23 11:28｜迁移（第 2 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0b0aae88
 - 2026-12-23 11:42｜Claude Code（合并重复）｜关于 voice-cascaded-pipeline→voice-cascaded-pipeline、voice-liv…；引文改写｜不变｜同一论断重复建了多条，按 extractor 规则并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 e2b8d8eb
+- 2026-12-23 14:43｜人工（用户裁决，Claude Code 执行）｜关于 voice-cascaded-pipeline、voice-live-agent→cascaded-pipeline、voice-live-agent｜不变｜同义词合并：节点 voice-cascaded-pipeline 并入 cascaded-pipeline，「关于」改指保留的节点｜校验 6b70ee89

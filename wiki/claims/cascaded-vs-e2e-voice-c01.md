@@ -8,7 +8,7 @@ tags:
 
 ### Claim: 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优
 - **ID**：cascaded-vs-e2e-voice-c01
-- **关于**：[[cascaded-vs-e2e-voice]]、[[voice-live-agent]]、[[voice-cascaded-pipeline]]
+- **关于**：[[cascaded-vs-e2e-voice]]、[[voice-live-agent]]、[[cascaded-pipeline]]
 - **来源**：[[2026-04-06-企业级实时语音Agent]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -37,3 +37,4 @@ tags:
 
 - 2026-12-23 11:28｜迁移（第 2 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.6→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 7394ee8f
 - 2026-12-23 11:42｜Claude Code（合并重复）｜关于 cascaded-vs-e2e-voice→cascaded-vs-e2e-voice、voice-live-…；新增证据 官方文档/支持、官方文档/支持、官方文档/支持；引文改写｜不变｜同一论断重复建了多条，按 extractor 规则并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 d7a8ff60
+- 2026-12-23 14:43｜人工（用户裁决，Claude Code 执行）｜关于 cascaded-vs-e2e-voice、voice-live-agent、…→cascaded-vs-e2e-voice、voice-live-agent、…｜不变｜同义词合并：节点 voice-cascaded-pipeline 并入 cascaded-pipeline，「关于」改指保留的节点｜校验 73879748

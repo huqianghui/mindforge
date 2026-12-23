@@ -1,0 +1,14 @@
+# 同义词候选的裁决：列在这里的一对节点已判定"不是同义词"，synonyms.py 不再列出。
+# 格式：slug-a slug-b | 理由（日期）。合并了的对子不记在这里，记在 retired-pages.txt。
+a2a-protocol a2ui-protocol | 两个协议：Agent 之间互操作 vs Agent 生成界面（2026-12-23）
+a2ui-protocol ag-ui-protocol | 两个协议：生成式界面描述 vs Agent 与前端的事件流（2026-12-23）
+agent-framework agent-zero | 泛指的 Agent 框架 vs 一个具体框架（2026-12-23）
+agent-lightning method-agnostic | 具体训练框架 vs 它所体现的设计原则（2026-12-23）
+agent-runtime agent-session-control-plane | 运行时整体 vs 其中的会话控制面（2026-12-23）
+agent-runtime resident-vs-session-agent-runtime | 概念 vs 关于运行时形态的决策（2026-12-23）
+agent-sandbox harness-terminal-sandbox | VM 级隔离 vs 本机策略级终端沙箱，两边已用 contrasts 说明（2026-12-23）
+automatic-prompt-optimization skillopt | 方法族 vs 其中一个 skill 优化器（2026-12-23）
+harness-engineering meta-harness | 工程方法 vs 自动优化 harness 的上层方法（2026-12-23）
+hermes-agent skill-creator-orchestration | 名字里的 Skill Curator 与 Skill Creator 只是字面相近（2026-12-23）
+llm-ontology-construction ontology-learning | 概念 + 方法，方法 implements 概念（2026-12-23）
+llm-wiki personal-knowledge-compiler-workflow | 知识管理范式 vs 个人实践的工作流（2026-12-23）

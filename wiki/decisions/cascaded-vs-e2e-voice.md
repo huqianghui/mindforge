@@ -11,8 +11,8 @@ decision_status: "active"
 related_concepts:
   - "[[voice-live-agent]]"
   - "[[speech-technology-stack]]"
-related_methods:
-  - "[[voice-cascaded-pipeline]]"
+  - "[[cascaded-pipeline]]"
+related_methods: []
 ---
 
 # 级联管线 vs 端到端：Voice Agent 架构选择
@@ -51,7 +51,7 @@ related_methods:
 ## 影响范围
 
 - **受影响的概念**：[[voice-live-agent]]、[[speech-technology-stack]]、[[voice-activity-detection]]
-- **受影响的方法**：[[voice-cascaded-pipeline]] 的整体架构基于此决策
+- **受影响的概念**：[[cascaded-pipeline]] 的整体架构基于此决策
 
 ## 验证状态
 
@@ -86,7 +86,7 @@ related_methods:
 
 ## 关联方法
 
-- [[voice-cascaded-pipeline]] — `produces` 基于此决策的实施方法
+- [[cascaded-pipeline]] — `produces` 基于此决策选定的级联架构
 
 ## 来源
 
@@ -96,3 +96,7 @@ related_methods:
 - [[Voice-Live系列09：脚本朗读的机制化]] — 第四节"不走 LLM 了为什么建连还必须配模型"：宿主 / 保险丝 / 换产品的代价
 - [[Voice-Live系列14：模型接入的三条路径]] — 原生 / BYOM / Agent 三条接入路径，region 清单与 BYOM 的扣合实测
 - [[Voice-Live系列15：realtime模型与数字人]] — realtime 与数字人：混合式文本驱动已验证、逐字念题不依赖指令跟随、EoU 实现决定可达性
+
+## 修改记录
+
+- 2026-12-23 14:44｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-vs-e2e-voice `produces` cascaded-pipeline；去掉关系 cascaded-vs-e2e-voice `produces` voice-cascaded-pipeline｜—｜同义词合并：voice-cascaded-pipeline 并入 cascaded-pipeline，关联改指保留的节点｜校验 73ad700c

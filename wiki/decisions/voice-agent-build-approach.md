@@ -14,8 +14,8 @@ related_concepts:
   - "[[foundry-agent-service]]"
   - "[[copilot-studio]]"
   - "[[turn-taking]]"
+  - "[[cascaded-pipeline]]"
 related_methods:
-  - "[[voice-cascaded-pipeline]]"
   - "[[weak-network-adaptive-degradation]]"
 ---
 
@@ -73,7 +73,7 @@ related_methods:
 ## 影响范围
 
 - **受影响的概念**：[[voice-live-agent]]、[[turn-taking]]、[[foundry-agent-service]]、[[copilot-studio]]
-- **受影响的方法**：[[voice-cascaded-pipeline]]、[[weak-network-adaptive-degradation]]
+- **受影响的概念与方法**：[[cascaded-pipeline]]、[[weak-network-adaptive-degradation]]
 
 ## 验证状态
 
@@ -106,7 +106,7 @@ related_methods:
 
 ## 关联方法
 
-- [[voice-cascaded-pipeline]] — `uses` 选项 A、B 在架构上都是级联
+- [[cascaded-pipeline]] — `uses` 选项 A、B 在架构上都是级联
 - [[weak-network-adaptive-degradation]] — `uses` 选项 C 才能做弱网时关画面保声音的不对称降级
 
 ## 来源
@@ -114,3 +114,7 @@ related_methods:
 - [[Foundry-Agent与Copilot-Studio的选型]] — 第 6.3、6.4、6.6 节与前期决策清单第 4、6 题
 - [[Voice-Live系列14：模型接入的三条路径]] — 三条接入路径、一个产品里两种模式并存
 - [[Voice-Live系列05：两类数字人头像]] — 数字人渲染来自 Azure Speech avatar
+
+## 修改记录
+
+- 2026-12-23 14:44｜人工（用户裁决，Claude Code 执行）｜新增关系 voice-agent-build-approach `uses` cascaded-pipeline；去掉关系 voice-agent-build-approach `uses` voice-cascaded-pipeline｜—｜同义词合并：voice-cascaded-pipeline 并入 cascaded-pipeline，关联改指保留的节点｜校验 0f854700

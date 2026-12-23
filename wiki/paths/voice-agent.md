@@ -38,7 +38,7 @@ signals:
 
 ## 第 2 站 · 架构：级联与端到端
 
-- **读**：[[cascaded-pipeline]]、[[voice-live-agent]]（前 6 条 Claim）、[[cascaded-vs-e2e-voice]]、[[voice-cascaded-pipeline]]；[[cascaded-vs-e2e-voice]]（Claim「语音 agent 的瓶颈已经从听清转到该不该动」）
+- **读**：[[cascaded-pipeline]]、[[voice-live-agent]]（前 6 条 Claim）、[[cascaded-vs-e2e-voice]]；[[cascaded-vs-e2e-voice]]（Claim「语音 agent 的瓶颈已经从听清转到该不该动」）
 - **前置**：第 1 站
 - **用时**：约 1.5 小时
 - **⚠️ stale**：[[voice-live-agent]] 2/28（其余读物全部 active，读时以各 Claim 的复核行为准）

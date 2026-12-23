@@ -1,0 +1,2 @@
+# 合并或退役的节点：slug 永不复用。格式：slug<TAB>并入的节点<TAB>日期<TAB>理由
+voice-cascaded-pipeline	cascaded-pipeline	2026-12-23	同义词合并：与 cascaded-pipeline 讲同一个语音级联管线架构（用户裁决）

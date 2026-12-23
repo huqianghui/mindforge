@@ -355,7 +355,6 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 ### Architecture Pattern（架构模式）
 
-- [[voice-cascaded-pipeline]] — 语音级联管线架构
 - [[orchestrator-pattern-multi-agent]] — Orchestrator Pattern：多 Agent 编排模式（OpenClaw sessions_spawn）
 - [[decision-policy-executor-split]] — 决策-策略-执行三分：typed 判断（System One 模型）/ 确定性策略（阈值·兜底·绑定·锁·验收）/ 执行（LLM 或执行器），两个 Jev 实践归口
 

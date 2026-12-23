@@ -56,6 +56,7 @@ WIKI = Path(__file__).resolve().parent.parent
 ROOT = WIKI.parent
 CLAIM_DIR = WIKI / "claims"
 RETIRED_FILE = WIKI / "scripts" / "retired-claim-ids.txt"
+RETIRED_PAGES_FILE = WIKI / "scripts" / "retired-pages.txt"
 PAGE_DIRS = ["concepts", "methods", "decisions"]
 
 RELATION_TYPES = {"支持": "supports", "反驳": "contradicts", "限定": "qualifies", "取代": "supersedes"}
@@ -351,6 +352,25 @@ def retired_ids() -> set[str]:
             if l.strip() and not l.startswith("#")}
 
 
+def retired_pages() -> dict[str, str]:
+    """合并或退役的节点：slug → 并入的节点（规则见 wiki/_relations.md「约束与校验」）。"""
+    if not RETIRED_PAGES_FILE.exists():
+        return {}
+    out = {}
+    for l in RETIRED_PAGES_FILE.read_text(encoding="utf-8").splitlines():
+        if l.strip() and not l.startswith("#"):
+            parts = l.split("\t")
+            out[parts[0].strip()] = parts[1].strip() if len(parts) > 1 else ""
+    return out
+
+
+def pages_in_head() -> set[str]:
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "--name-only", "HEAD",
+                          "wiki/concepts/", "wiki/methods/", "wiki/decisions/"],
+                         capture_output=True, text=True, check=False).stdout
+    return {Path(l).stem for l in out.splitlines() if l.endswith(".md") and not Path(l).name.startswith("_")}
+
+
 def ids_in_head() -> set[str]:
     found: set[str] = set()
     try:
@@ -505,6 +525,25 @@ def check() -> int:
         for r in c["relations"]:
             if r["target"] in retired:
                 errors.append(f"{c['file'].name}：关系指向已删除的 Claim {r['target']}（改指它并入的那条）")
+    # 节点不能悄悄消失：HEAD 里有、现在没有的节点要登记在 retired-pages.txt（连同并入的节点），
+    # 并入的那个节点要有人工记录；登记过的 slug 不能再有文件，也不能再被链接成关联
+    gone_pages = retired_pages()
+    current_pages = set(page_files())
+    for slug in sorted(pages_in_head() - current_pages - set(gone_pages)):
+        errors.append(f"节点 {slug} 被删除，但没有登记在 retired-pages.txt（格式：slug<TAB>并入的节点<TAB>日期<TAB>理由）")
+    for slug, into in sorted(gone_pages.items()):
+        if slug in current_pages:
+            errors.append(f"节点 {slug}：已登记退役，却仍有文件")
+        if into and into not in current_pages:
+            errors.append(f"节点 {slug}：并入的节点 {into} 不存在")
+    for (src, typ, tgt) in sorted(edges):
+        if tgt in gone_pages:
+            errors.append(f"{src} 的关联指向已退役的节点 {tgt}（改指 {gone_pages[tgt] or '别的节点'}）")
+    # 同义词：同一个名字（slug、标题、别名归一化后）落在两个节点上，先警告，由负责人裁决合并或改名
+    import synonyms
+    for c in synonyms.candidates():
+        if c["kind"] == "同名":
+            warns.append(f"同名：{c['a']} 与 {c['b']} 都叫「{c['why']}」——合并、挪走别名，或在 synonym-decisions.txt 记为不是同义词（python3 wiki/scripts/synonyms.py）")
     removed = sorted(ids_in_head() - set(by_id) - retired)
     if removed:
         warns.append(f"{len(removed)} 个 ID 在 HEAD 中存在、现在找不到了（Claim 退役应改状态为 outdated，不删除）："
