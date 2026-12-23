@@ -35,18 +35,18 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rag-architecture-comparison-c01]] qmd 与 Foundry IQ 定位不同（0.8 · active）
-- [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（0.8 · active）
-- [[rag-architecture-comparison-c03]] 知识图谱是个人与企业 RAG 的关键差距（0.6 · active）
-- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.4 · active）
-- [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（0.65 · active）
-- [[rag-architecture-comparison-c06]] 消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（0.65 · active）
-- [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（0.55 · active）
-- [[rag-architecture-comparison-c08]] RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量（0.7 · active）
-- [[rag-architecture-comparison-c09]] RAG、微调、长上下文分工不同——RAG 注入事实（可追溯、改文档即生效），微调改行为（风格、格式、术语用法、做题套路），长上下文适合文档少、一次性的任务；三者常叠加（0.7 · active）
-- [[rag-architecture-comparison-c10]] 基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）（0.65 · active）
-- [[rag-architecture-comparison-c11]] 七种常见架构都是"基础 RAG 加一个部件"；重排不改索引、性价比最高，Hybrid（向量 + BM25 + RRF，再加语义排序）是基线调优里收益最稳的一步（0.6 · active）
-- [[rag-architecture-comparison-c12]] 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由（0.6 · active）
+- [[rag-architecture-comparison-c01]] qmd 与 Foundry IQ 定位不同（0.75 · active）
+- [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（0.75 · active）
+- [[rag-architecture-comparison-c03]] 知识图谱是个人与企业 RAG 的关键差距（0.5 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.5 · active）
+- [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（0.75 · active）
+- [[rag-architecture-comparison-c06]] 消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（0.75 · active）
+- [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（0.5 · stale）
+- [[rag-architecture-comparison-c08]] RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量（0.5 · active）
+- [[rag-architecture-comparison-c09]] RAG、微调、长上下文分工不同——RAG 注入事实（可追溯、改文档即生效），微调改行为（风格、格式、术语用法、做题套路），长上下文适合文档少、一次性的任务；三者常叠加（0.5 · active）
+- [[rag-architecture-comparison-c10]] 基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）（0.5 · active）
+- [[rag-architecture-comparison-c11]] 七种常见架构都是"基础 RAG 加一个部件"；重排不改索引、性价比最高，Hybrid（向量 + BM25 + RRF，再加语义排序）是基线调优里收益最稳的一步（0.5 · active）
+- [[rag-architecture-comparison-c12]] 按知识加工、索引、查询、生成四个环节定位，Agentic RAG 只改查询，GraphRAG 与 PIKE-RAG 都重做知识加工但写进去的不同——写进去什么决定能回答什么，所以三者叠加：离线把知识侧产物写成检索字段，在线按问题类型路由（0.5 · active）
 - [[rag-architecture-comparison-c13]] OG-RAG 是改知识加工的第四种做法——结构由人用本体事先定好、实例交给 LLM 按结构填，检索时整组召回；它和 GraphRAG、PIKE-RAG 出自微软不同团队，前后差几个月，后两者都拿 GraphRAG 做基线却互不引用，是对 GraphRAG 专业领域短板的两种独立回应（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
