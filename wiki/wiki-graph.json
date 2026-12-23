@@ -4,9 +4,9 @@
     "nodes": 209,
     "links": 934,
     "orphan_links_removed": 0,
-    "claims": 1314,
+    "claims": 1315,
     "claims_multi_about": 363,
-    "claim_links": 28,
+    "claim_links": 29,
     "links_with_evidence": 245,
     "categories": 16
   },
@@ -6086,8 +6086,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 3,
-      "avg_confidence": 0.5,
+      "claims_count": 4,
+      "avg_confidence": 0.6,
       "claims": [
         {
           "id": "claim-based-schema-c01",
@@ -6133,12 +6133,36 @@
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-17",
           "confidence": 0.5,
-          "status": "conflicting",
-          "evidence": "3+ 独立来源支持 → 置信度 +0.1；有实验/实践验证 → 置信度 0.7+；来源间矛盾 → 标记 conflicting 待人工裁决。",
+          "status": "outdated",
+          "evidence": "3+ 独立来源支持 → 置信度 +0.1；有实验/实践验证 → 置信度 0.7+；来源间矛盾 → 标记 conflicting 待人工裁决。 2026-12-23 退役：被新规则取代（见取代关系所在的 Claim）——分数不再按来源次数加减，改为由证据项计算三档等级。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
+        },
+        {
+          "id": "claim-based-schema-c04",
+          "statement": "置信度由证据项计算——LLM 只记证据，脚本按规则算出待验证 / 可用 / 已验证三档，置信度由等级派生",
+          "about": [
+            "claim-based-schema"
+          ],
+          "source": "_scoring",
+          "first_seen": "2026-12-23",
+          "last_updated": "2026-12-23",
+          "confidence": 0.9,
+          "status": "active",
+          "evidence": "每条 Claim 记结构化证据项（类型、日期、立场、出处、说明），等级按顺序判定：有未处理的反对证据为待验证并置 conflicting；有支持的本人实测或实践为已验证；有支持的一手出处或两个以上独立来源为可用；其余为待验证。置信度由等级派生（0.5 / 0.75 / 0.9），只为兼容旧界面。时效按类别单独管，stale 只表示该复核，不改等级。复核、实践、人工审定只追加或标记证据，不直接改分。规则全文见 [[_scoring]]。",
+          "evidence_type": "",
+          "review": "",
+          "about_relations": [],
+          "relations": [
+            {
+              "type": "supersedes",
+              "label": "取代",
+              "target": "claim-based-schema-c03",
+              "description": "旧规则按来源次数和验证情况加减分，校准显示分数在 0.7 以上没有区分度，改为由证据项计算"
+            }
+          ]
         }
       ],
       "related_claims": []
@@ -36426,6 +36450,13 @@
       "relation_type": "supports",
       "label": "支持",
       "description": "\"region 可用性才是真分水岭\"获机制化解释与实测扣合"
+    },
+    {
+      "source": "claim-based-schema-c04",
+      "target": "claim-based-schema-c03",
+      "relation_type": "supersedes",
+      "label": "取代",
+      "description": "旧规则按来源次数和验证情况加减分，校准显示分数在 0.7 以上没有区分度，改为由证据项计算"
     },
     {
       "source": "code-reuse-in-agent-era-c04",
