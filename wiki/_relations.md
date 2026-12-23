@@ -32,7 +32,7 @@ tags:
 | `addresses` | 解决 | A 解决/缓解 B 这个问题 | B 是一个问题或失效，A 存在就是为了化解它 | 方案 | 无 |
 | `belongs-to` | 归属 | 决策 A 是在概念 B 的范围里做的一个选择 | A 是决策，"这是在 B 里做的一个选择"读得通 | 决策 | 无 |
 
-**逻辑性质**是推理机能用的那一面，只取三个值：`可传递`（A→B、B→C 则 A→C，对应 `owl:TransitiveProperty`）、`对称`（A→B 则 B→A，对应 `owl:SymmetricProperty`）、`无`。正式的本体文件 [ontology.ttl](ontology.ttl) 由 `wiki/scripts/ontology.py` 按本表生成，`claims.py` 校验时会拦下三种情况：本表里有关系没写逻辑性质或写了别的值；节点里用了本表没有的关系类型；`ontology.ttl` 与本表不一致（改了表要重新生成）。新增关系类型时必须同时写明逻辑性质。
+**逻辑性质**是推理机能用的那一面，只取三个值：`可传递`（A→B、B→C 则 A→C，对应 `owl:TransitiveProperty`）、`对称`（A→B 则 B→A，对应 `owl:SymmetricProperty`）、`无`。正式的本体文件 [ontology.ttl](ontology.ttl) 与校验形状 [shapes.ttl](shapes.ttl) 由 `wiki/scripts/ontology.py` 按本表生成，`claims.py` 校验时会拦下三种情况：本表里有关系没写逻辑性质或写了别的值；节点里用了本表没有的关系类型；`ontology.ttl` 与本表不一致（改了表要重新生成）。新增关系类型时必须同时写明逻辑性质。
 
 几处取值的理由：`extends` 记为 `无`——A 把 B 往前推了一步，不等于 A 也把 B 的上层推了一步，按可传递推出的扩展链大多读不通；`part-of` 记为 `可传递`，但只在同一种用法内成立（组件的组件仍是组件），组件与子主题混着传递会推出错的边（子主题是分类上的归入，隔几级就没有意义），推理时要注意；`belongs-to` 记为 `无`——"AKS 与 ACA 沙箱选型归属 agent-sandbox"，推不出它归属 agent-runtime；`contrasts` 记为 `对称`，所以两侧都写也不算镜像边。
 
@@ -266,7 +266,7 @@ A 是针对问题 B 的解决方案或缓解手段。方向是**方案 → 问�
   - A `implements` B 的同时又写了 B `part-of` A：抽象不是它的实现的一部分，`part-of` 是写反了的重复，删掉。
 
   2026-12-23 首次开启时修正了 25 条：删 11 条重复或写反的边，反向 14 条。多数源自本文件旧版里 `grounds`、`constrains` 两个写反方向的示例，示例已改正。
-- **关系类型与本体文件**：「关系类型一览」每一行都要写明逻辑性质（可传递 / 对称 / 无）；节点里只能用表里的类型；`wiki/ontology.ttl` 由 `wiki/scripts/ontology.py` 按表生成，与表不一致、或导出图谱的类型清单（`wiki/scripts/export-graph.py`）漏了某种类型，`check` 都报错。
+- **关系类型与本体文件**：「关系类型一览」每一行都要写明逻辑性质（可传递 / 对称 / 无）；节点里只能用表里的类型；`wiki/ontology.ttl`（OWL 本体，给推理机用）与 `wiki/shapes.ttl`（SHACL 形状，给校验引擎用）由 `wiki/scripts/ontology.py` 按本表、`claims.py` 的层级与方向规则、`claim_scoring.py` 的枚举生成，与规则不一致、或导出图谱的类型清单（`wiki/scripts/export-graph.py`）漏了某种类型，`check` 都报错。用标准引擎跑全库 SHACL 校验与 OWL 2 RL 推理用 `wiki/scripts/rdf_check.py`（依赖见 `requirements-rdf.txt`，`--selftest` 每类错误埋一处确认形状能报出来）；它依赖第三方库，不进提交钩子。
 
 ---
 

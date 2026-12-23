@@ -1,0 +1,120 @@
+# 由 wiki/scripts/ontology.py 生成，勿手改。形状 = 目标（管哪些节点）+ 约束（它们必须满足什么）
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix mf: <https://huqianghui.github.io/mindforge/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- 节点
+mf:NodeShape a sh:NodeShape ;
+    sh:targetClass mf:Concept , mf:Method , mf:Decision ;
+    sh:property [ sh:path mf:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "节点要有且只有一个标题" ] .
+
+# ---- 边：端点存在、不写镜像、层级不成环、方向禁令（来自 claims.py 的同名规则）
+mf:EdgeShape a sh:NodeShape ;
+    sh:targetSubjectsOf mf:implements , mf:grounds , mf:isA , mf:extends , mf:constrains , mf:contrasts , mf:partOf , mf:uses , mf:produces , mf:addresses , mf:belongsTo ;
+    sh:sparql [
+        sh:message "关系指向不存在的节点" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this ?p ?value .
+              FILTER ( ?p IN (mf:implements, mf:grounds, mf:isA, mf:extends, mf:constrains, mf:contrasts, mf:partOf, mf:uses, mf:produces, mf:addresses, mf:belongsTo) )
+              FILTER NOT EXISTS { ?value a ?t . FILTER ( ?t IN (mf:Concept, mf:Method, mf:Decision) ) }
+            }
+            """ ] ;
+    sh:sparql [
+        sh:message "镜像边：同一种有向关系在两端各写了一次" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this ?p ?value . ?value ?p $this .
+              FILTER ( ?p IN (mf:implements, mf:grounds, mf:isA, mf:extends, mf:constrains, mf:partOf, mf:uses, mf:produces, mf:addresses, mf:belongsTo) ) FILTER ( STR($this) < STR(?value) )
+            }
+            """ ] ;
+    sh:sparql [
+        sh:message "层级成环：is-a 绕回了自己" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this WHERE { $this mf:isA+ $this . }
+            """ ] ;
+    sh:sparql [
+        sh:message "层级成环：part-of 绕回了自己" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this WHERE { $this mf:partOf+ $this . }
+            """ ] ;
+    sh:sparql [
+        sh:message "层级成环：extends 绕回了自己" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this WHERE { $this mf:extends+ $this . }
+            """ ] ;
+    sh:sparql [
+        sh:message "方向写反：决策不做 grounds、constrains、implements 的起点" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this a mf:Decision ; ?p ?value . FILTER ( ?p IN (mf:grounds, mf:constrains, mf:implements) )
+            }
+            """ ] ;
+    sh:sparql [
+        sh:message "类型用错：决策不做组成的两端，改用归属（belongs-to）" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this mf:partOf ?value . { $this a mf:Decision } UNION { ?value a mf:Decision }
+            }
+            """ ] ;
+    sh:sparql [
+        sh:message "类型用错：归属只用于决策指向它所属的概念或方法" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this mf:belongsTo ?value . { FILTER NOT EXISTS { $this a mf:Decision } } UNION { ?value a mf:Decision }
+            }
+            """ ] .
+
+# ---- Claim：枚举来自 claim_scoring.py，置信度由等级派生
+mf:ClaimShape a sh:NodeShape ;
+    sh:targetClass mf:Claim ;
+    sh:property [ sh:path mf:statement ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Claim 要有且只有一句论断" ] ;
+    sh:property [ sh:path mf:about ; sh:minCount 1 ; sh:message "「关于」至少一个节点" ] ;
+    # 不写 sh:class mf:Node：about 的 range 是 Node，开了 RDFS 推理后任何值都会被推成 Node，这条检查会永远通过
+    sh:property [ sh:path mf:about ; sh:or ( [ sh:class mf:Concept ] [ sh:class mf:Method ] [ sh:class mf:Decision ] ) ; sh:message "「关于」指向不存在的节点" ] ;
+    sh:property [ sh:path mf:grade ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "待验证" "可用" "已验证" ) ; sh:message "等级不在三档里" ] ;
+    sh:property [ sh:path mf:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "active" "stale" "conflicting" "outdated" ) ; sh:message "状态不在枚举里" ] ;
+    sh:property [ sh:path mf:timeClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "产品与服务" "实测经验" "理论与方法" ) ; sh:message "时效类别不在枚举里" ] ;
+    sh:property [ sh:path mf:hasEvidence ; sh:minCount 1 ; sh:message "没有证据项" ] ;
+    sh:sparql [
+        sh:message "置信度与等级不一致" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this WHERE { $this mf:grade ?g ; mf:confidence ?c . FILTER ( (?g = "待验证" && ?c != 0.5) || (?g = "可用" && ?c != 0.75) || (?g = "已验证" && ?c != 0.9) ) }
+            """ ] ;
+    sh:sparql [
+        sh:message "「关于关系」指向不存在的边" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE { $this mf:aboutEdge ?value . FILTER NOT EXISTS { ?value mf:edgeSource ?s } }
+            """ ] ;
+    sh:sparql [
+        sh:message "「关于关系」的两端必须都在「关于」里" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE {
+              $this mf:aboutEdge ?value . { ?value mf:edgeSource ?n } UNION { ?value mf:edgeTarget ?n }
+              FILTER NOT EXISTS { $this mf:about ?n }
+            }
+            """ ] ;
+    sh:sparql [
+        sh:message "被取代的 Claim 状态应为 outdated" ;
+        sh:select """
+            PREFIX mf: <https://huqianghui.github.io/mindforge/ontology#>
+            SELECT $this ?value WHERE { $this mf:supersedes ?value . FILTER NOT EXISTS { ?value mf:status "outdated" } }
+            """ ] .
+
+# ---- 证据项
+mf:EvidenceShape a sh:NodeShape ;
+    sh:targetClass mf:EvidenceItem ;
+    sh:property [ sh:path mf:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "官方文档" "规范" "实验论文" "著作" "本人实测" "实践" "人工审定" "第三方文章" "立场文章" "推断" ) ; sh:message "证据类型不在枚举里" ] ;
+    sh:property [ sh:path mf:stance ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "反对" "支持" "旁证" "限定" ) ; sh:message "立场不在枚举里" ] ;
+    sh:property [ sh:path mf:date ; sh:datatype xsd:date ; sh:message "日期不是 YYYY-MM-DD" ] .

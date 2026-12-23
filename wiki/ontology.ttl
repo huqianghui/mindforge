@@ -1,19 +1,23 @@
-# 由 wiki/scripts/ontology.py 按 wiki/_relations.md 生成，勿手改
+# 由 wiki/scripts/ontology.py 按 wiki/_relations.md 与 wiki/_scoring.md 生成，勿手改
 @prefix mf: <https://huqianghui.github.io/mindforge/ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 mf: a owl:Ontology ;
-    rdfs:label "Mindforge 知识本体（结构层）"@zh ;
-    rdfs:comment "三类节点与它们之间的关系类型；Claim 与证据项的字段见 wiki/_scoring.md"@zh .
+    rdfs:label "Mindforge 知识本体"@zh ;
+    rdfs:comment "结构层（三类节点与关系类型）与论断层（Claim、证据项）；校验规则见同目录 shapes.ttl"@zh .
 
+# ---- 结构层：类
 mf:Node a owl:Class ; rdfs:label "节点"@zh .
 mf:Concept a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "概念"@zh .
 mf:Method a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "方法"@zh .
 mf:Decision a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "决策"@zh .
 mf:Concept owl:disjointWith mf:Method , mf:Decision .
 mf:Method owl:disjointWith mf:Decision .
+mf:title a owl:DatatypeProperty ; rdfs:label "标题"@zh ; rdfs:domain mf:Node .
+mf:alias a owl:DatatypeProperty ; rdfs:label "别名"@zh ; rdfs:domain mf:Node .
 
+# ---- 结构层：关系（逻辑性质来自 _relations.md 的逻辑性质列）
 mf:relatedTo a owl:ObjectProperty ; rdfs:label "关联"@zh ; rdfs:domain mf:Node ; rdfs:range mf:Node .
 
 mf:implements a owl:ObjectProperty ;
@@ -81,3 +85,37 @@ mf:belongsTo a owl:ObjectProperty ;
     rdfs:comment "含义：决策 A 是在概念 B 的范围里做的一个选择。判断标准：A 是决策，\"这是在 B 里做的一个选择\"读得通。逻辑性质：无"@zh ;
     rdfs:subPropertyOf mf:relatedTo ;
     rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+# ---- 边：三元组本身没有身份，要挂 Claim 就把边做成对象
+mf:Edge a owl:Class ; rdfs:label "边"@zh .
+mf:edgeSource a owl:ObjectProperty ; rdfs:domain mf:Edge ; rdfs:range mf:Node .
+mf:edgeTarget a owl:ObjectProperty ; rdfs:domain mf:Edge ; rdfs:range mf:Node .
+mf:relType a owl:DatatypeProperty ; rdfs:domain mf:Edge .
+mf:description a owl:DatatypeProperty ; rdfs:domain mf:Edge .
+mf:candidate a owl:DatatypeProperty ; rdfs:domain mf:Edge .
+mf:support a owl:DatatypeProperty ; rdfs:label "依据"@zh ; rdfs:domain mf:Edge .
+mf:reviewed a owl:DatatypeProperty ; rdfs:label "审过"@zh ; rdfs:domain mf:Edge .
+
+# ---- 论断层：Claim 与证据项（字段规则见 wiki/_scoring.md）
+mf:Claim a owl:Class ; rdfs:label "论断"@zh .
+mf:EvidenceItem a owl:Class ; rdfs:label "证据项"@zh .
+mf:about a owl:ObjectProperty ; rdfs:label "关于"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Node .
+mf:aboutEdge a owl:ObjectProperty ; rdfs:label "关于关系"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Edge .
+mf:hasEvidence a owl:ObjectProperty ; rdfs:label "证据"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:EvidenceItem .
+mf:supports a owl:ObjectProperty ; rdfs:label "支持"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Claim .
+mf:contradicts a owl:ObjectProperty ; rdfs:label "反驳"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Claim .
+mf:qualifies a owl:ObjectProperty ; rdfs:label "限定"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Claim .
+mf:supersedes a owl:ObjectProperty ; rdfs:label "取代"@zh ; rdfs:domain mf:Claim ; rdfs:range mf:Claim .
+mf:statement a owl:DatatypeProperty ; rdfs:label "论断原文"@zh ; rdfs:domain mf:Claim .
+mf:grade a owl:DatatypeProperty ; rdfs:label "等级"@zh ; rdfs:domain mf:Claim .
+mf:confidence a owl:DatatypeProperty ; rdfs:label "置信度"@zh ; rdfs:domain mf:Claim .
+mf:status a owl:DatatypeProperty ; rdfs:label "状态"@zh ; rdfs:domain mf:Claim .
+mf:timeClass a owl:DatatypeProperty ; rdfs:label "时效类别"@zh ; rdfs:domain mf:Claim .
+mf:firstSeen a owl:DatatypeProperty ; rdfs:label "首次出现"@zh ; rdfs:domain mf:Claim .
+mf:lastVerified a owl:DatatypeProperty ; rdfs:label "最近核实"@zh ; rdfs:domain mf:Claim .
+mf:sourceText a owl:DatatypeProperty ; rdfs:label "来源"@zh ; rdfs:domain mf:Claim .
+mf:kind a owl:DatatypeProperty ; rdfs:label "证据类型"@zh ; rdfs:domain mf:EvidenceItem .
+mf:stance a owl:DatatypeProperty ; rdfs:label "立场"@zh ; rdfs:domain mf:EvidenceItem .
+mf:date a owl:DatatypeProperty ; rdfs:label "日期"@zh ; rdfs:domain mf:EvidenceItem .
+mf:origin a owl:DatatypeProperty ; rdfs:label "出处"@zh ; rdfs:domain mf:EvidenceItem .
+mf:note a owl:DatatypeProperty ; rdfs:label "说明"@zh ; rdfs:domain mf:EvidenceItem .

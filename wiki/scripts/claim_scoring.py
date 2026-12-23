@@ -29,6 +29,7 @@ KIND_TIER = {
 STANCES = {"支持", "限定", "反对", "旁证"}
 CLASSES = {"产品与服务": 60, "实测经验": 120, "理论与方法": None}  # 复核周期（天），None=不按日期过期
 GRADES = {"待验证": 0.5, "可用": 0.75, "已验证": 0.9}
+STATUSES = ("active", "stale", "conflicting", "outdated")  # 生命周期状态（wiki/_scoring.md）
 DOWNGRADE_MARKS = ("仅摘要", "待确认")
 SAMPLE_MARK = re.compile(r"n\s*=\s*\d|步骤：")
 
