@@ -85,7 +85,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（0.75 · active）
 - [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（0.75 · active）
 - [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（0.5 · active）
-- [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.65 · active）
+- [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.75 · active）
 - [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（0.5 · stale）
 - [[github-copilot-c03]] 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品（0.75 · active）
 - [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（0.5 · active）

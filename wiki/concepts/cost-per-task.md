@@ -48,8 +48,8 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[confidence-calibration-c04]] 企业落地是两层校准加一层业务策略——模型层校准（RLCD）不能替代应用层校准；阈值从可靠性表反推并带上错误成本（0.7 · active）
-- [[generation-evaluation-separation-c13]] FinOps 域实例：ROI 站在接收方算——"成功"由接收方判定不由生成方；评估门控独立于优化目标是内圈 RSI 的刹车；决策层可用不生成文本的模型来做（0.75 · active）
+- [[confidence-calibration-c04]] 企业落地是两层校准加一层业务策略——模型层校准（RLCD）不能替代应用层校准；阈值从可靠性表反推并带上错误成本（0.5 · active）
+- [[generation-evaluation-separation-c13]] FinOps 域实例：ROI 站在接收方算——"成功"由接收方判定不由生成方；评估门控独立于优化目标是内圈 RSI 的刹车；决策层可用不生成文本的模型来做（0.5 · active）
 - [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（0.5 · active）
 - [[hybrid-inference-framework-selection-c04]] 六层降本归因拆分——架构定长期价格下限、推理系统定可售吞吐、限时折扣定短期市场价；选型口径应升级为"每成功任务成本"（0.75 · active）
 - [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（0.5 · stale）

@@ -30,11 +30,11 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[method-agnostic-c01]] method-agnostic 的定义是「换方法只换槽位，agent 与 reward 不改」（0.9 · active）
+- [[method-agnostic-c01]] method-agnostic 的定义是「换方法只换槽位，agent 与 reward 不改」（0.5 · active）
 - [[method-agnostic-c02]] 接缝是 adapter——同一份 trace，不同算法用不同消费方式（0.x 版本）（0.75 · active）
-- [[method-agnostic-c03]] store（控制平面）是 method-agnostic 能成立的物理基础（0.x 设计）（0.7 · active）
+- [[method-agnostic-c03]] store（控制平面）是 method-agnostic 能成立的物理基础（0.x 设计）（0.75 · active）
 - [[method-agnostic-c04]] 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同（0.85 · active）
-- [[method-agnostic-c05]] 「让算法替换成为配置问题」是同一原则在 infra 层的表达（0.8 · active）
+- [[method-agnostic-c05]] 「让算法替换成为配置问题」是同一原则在 infra 层的表达（0.5 · active）
 - [[method-agnostic-c06]] environment-agnostic 是 method-agnostic 的环境侧孪生（0.8 · active）
 
 **说明本页关联的 Claim**

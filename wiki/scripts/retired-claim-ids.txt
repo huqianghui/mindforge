@@ -23,3 +23,7 @@ verl-c03	agent-lightning-c09	2026-12-23
 rejection-sampling-finetuning-c03	sft-rejection-sampling-hands-on-c03	2026-12-23
 ai-inference-asic-c02	throughput-latency-operating-point-c01	2026-12-23
 cybernetics-agent-design-c02	conjugate-transformation-c01	2026-12-23
+prompt-optimization-tool-selection-c02	automatic-prompt-optimization-c04	2026-12-23
+prompt-optimization-tool-selection-c04	prompt-optimization-maturity-ladder-c02	2026-12-23
+prompt-optimization-maturity-ladder-c03	automatic-prompt-optimization-c08	2026-12-23
+decision-policy-executor-split-c04	model-routing-c05	2026-12-23

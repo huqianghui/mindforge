@@ -85,22 +85,19 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[prompt-optimization-maturity-ladder-c01]] 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"（0.75 · active）
-- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（0.75 · active）
-- [[prompt-optimization-maturity-ladder-c03]] 迁移两前提——可量化 reward + 数据过阈值（<10 留 L1 / 30-50 可试 / 100+ 稳定）（0.75 · active）
+- [[prompt-optimization-maturity-ladder-c01]] 分层依据是评估信号的成熟度，不是改写算法——核心差异在"回路由谁闭合"（0.5 · active）
+- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（0.5 · active）
 - [[prompt-optimization-maturity-ladder-c04]] prompt-optimizer 是 L1 典型实现——meta-prompt 模板驱动单次改写，模板分语言不分模型（0.75 · active）
-- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
+- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.75 · active）
-- [[prompt-optimization-tool-selection-c04]] 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品（0.75 · active）
+- [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.5 · active）
 
 **说明本页关联的 Claim**
 
 - [[data-flywheel]] `uses` 本页：[[prompt-optimization-maturity-ladder-c05]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c08]]
-- [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c04]]
 - [[rlvr]] `constrains` 本页：[[prompt-optimization-maturity-ladder-c05]]
 <!-- CLAIMS:END -->
 

@@ -95,11 +95,14 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[decision-policy-executor-split-c01]] 规则做筛子、typed 判断在筛后的合法候选里选——硬约束留给规则，语义判断交给模型，不是二选一（0.75 · active）
-- [[decision-policy-executor-split-c02]] 与轻量 LLM 路由器的八维区别——封闭选项构造上不越界、confidence 是训练目标、单次前向亚秒、输入极低输出免费；代价是无理由、无推理、数据出租户（0.7 · active）
-- [[decision-policy-executor-split-c03]] 把"任务需求"与"型号选择"拆成两个问题是设计里最重要的一步——不确定不再等于最强兜底（0.75 · active）
-- [[decision-policy-executor-split-c04]] 路由粒度是任务不是 input——升降级不对称，Jev 回答的是"当前情况是否值得打破绑定"而非"这条消息属哪一档"（0.75 · active）
-- [[decision-policy-executor-split-c05]] 事后询问只会更慢，接管循环才是提速来源；单变量受控对照下判断延迟约为 LLM 的 1/8（0.75 · active）
+- [[decision-policy-executor-split-c01]] 规则做筛子、typed 判断在筛后的合法候选里选——硬约束留给规则，语义判断交给模型，不是二选一（0.5 · active）
+- [[decision-policy-executor-split-c02]] 与轻量 LLM 路由器的八维区别——封闭选项构造上不越界、confidence 是训练目标、单次前向亚秒、输入极低输出免费；代价是无理由、无推理、数据出租户（0.5 · active）
+- [[decision-policy-executor-split-c03]] 把"任务需求"与"型号选择"拆成两个问题是设计里最重要的一步——不确定不再等于最强兜底（0.5 · active）
+- [[decision-policy-executor-split-c05]] 事后询问只会更慢，接管循环才是提速来源；单变量受控对照下判断延迟约为 LLM 的 1/8（0.9 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

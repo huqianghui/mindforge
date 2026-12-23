@@ -50,7 +50,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.8 · stale）
+- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.5 · stale）
 - [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.5 · stale）
 
 **说明本页关联的 Claim**

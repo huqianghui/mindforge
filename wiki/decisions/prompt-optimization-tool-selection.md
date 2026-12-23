@@ -62,16 +62,18 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.8 · stale）
-- [[prompt-optimization-tool-selection-c02]] 先解决 reward + 噪声 + 数据量，框架只是引擎不是方向盘（0.85 · active）
-- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.8 · active）
-- [[prompt-optimization-tool-selection-c04]] 选型前先判成熟度层级——L1 手动工具与 L2 数据闭环工具是上下游而非竞品（0.75 · active）
+- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.5 · stale）
+- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.5 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（0.5 · active）
+- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（0.5 · active）
 
 **说明本页关联的 Claim**
 
 - 本页 `constrains` [[agent-lightning]]：[[prompt-optimization-tool-selection-c01]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[prompt-optimization-tool-selection-c03]]
-- 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-tool-selection-c04]]
 - 本页 `uses` [[skillopt]]：[[prompt-optimization-tool-selection-c03]]
 <!-- CLAIMS:END -->
 

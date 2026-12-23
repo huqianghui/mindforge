@@ -26,11 +26,11 @@ AutoResearch（Karpathy 提出）不是"AI 做研究"，而是在受控搜索空
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[autoresearch-c01]] AutoResearch 是受控搜索空间中的自动化爬坡（0.8 · active）
-- [[autoresearch-c02]] Ralph Loop 与 AutoResearch 的核心区别是选择机制（0.8 · active）
-- [[autoresearch-c03]] AutoResearch vs AutoML 的区别在搜索空间动态性（0.7 · active）
-- [[autoresearch-c04]] 五约束设计模式是最可复用的模式（0.7 · active）
-- [[autoresearch-c05]] AutoResearch 结构映射到 Agent Runtime（0.6 · active）
+- [[autoresearch-c01]] AutoResearch 是受控搜索空间中的自动化爬坡（0.5 · active）
+- [[autoresearch-c02]] Ralph Loop 与 AutoResearch 的核心区别是选择机制（0.5 · active）
+- [[autoresearch-c03]] AutoResearch vs AutoML 的区别在搜索空间动态性（0.5 · active）
+- [[autoresearch-c04]] 五约束设计模式是最可复用的模式（0.5 · active）
+- [[autoresearch-c05]] AutoResearch 结构映射到 Agent Runtime（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

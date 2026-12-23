@@ -48,9 +48,9 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[automatic-prompt-optimization-c06]] APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件（0.7 · active）
-- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.8 · active）
-- [[recursive-self-improvement-c03]] APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查（0.65 · active）
+- [[automatic-prompt-optimization-c06]] APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件（0.5 · active）
+- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.5 · active）
+- [[recursive-self-improvement-c03]] APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查（0.5 · active）
 
 **说明本页关联的 Claim**
 

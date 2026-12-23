@@ -34,7 +34,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（0.65 · active）
+- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（0.5 · active）
 - [[reinforcement-learning-c03]] Bitter Lesson 不是 RL 论文而是 AI 方法论论文（0.75 · active）
 - [[scaling-laws-c01]] Scaling Laws 是 Bitter Lesson 的定量化证明（0.75 · active）
 

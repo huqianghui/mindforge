@@ -39,18 +39,18 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[automatic-prompt-optimization-c01]] APO ≠ beam search——是「文本梯度 + beam search」的完整方法（0.9 · active）
-- [[automatic-prompt-optimization-c02]] 文本梯度 = Critic 写、Editor 改，因 prompt 离散不可微而借 LLM 模拟方向信号（0.85 · active）
-- [[automatic-prompt-optimization-c03]] APO 选 beam search 的首要理由是评估成本，不是它最优（0.85 · active）
-- [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（0.85 · active）
-- [[automatic-prompt-optimization-c05]] APO 的 critic/editor 元提示词全部用 POML 写成——表示层与优化层正交互补（0.85 · stale）
-- [[automatic-prompt-optimization-c06]] APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件（0.7 · active）
-- [[automatic-prompt-optimization-c07]] 评估信号消费强度沿 APO→SFT→RL 阶梯逐级升高——前置评估投资越发不可省略（0.7 · active）
-- [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.75 · active）
-- [[automatic-prompt-optimization-c09]] 语感类主观评估的降噪三件套——pairwise 差分、BARS 锚定样例、受控改写实验（0.7 · active）
-- [[automatic-prompt-optimization-c10]] reward=None 不是打分失败而是候选模板渲染崩了，危险片段的源头是 gradient model 的批评——输出端和输入端都要堵，加渲染护栏后坏候选几乎零成本（0.75 · active）
-- [[automatic-prompt-optimization-c11]] 小数据集上被选出来的"历史最优分"系统性偏高——对带噪声的分数取最大值会把正向噪声选进来；提升幅度小于同一 prompt 重测的摆幅时，不能算赢（0.75 · active）
-- [[automatic-prompt-optimization-c12]] 文本梯度会把 prompt 越改越详细，但详细不等于更好——批评的方向要对齐 grader 的评判口径，否则过度工程化反而掉分（0.7 · active）
+- [[automatic-prompt-optimization-c01]] APO ≠ beam search——是「文本梯度 + beam search」的完整方法（0.5 · active）
+- [[automatic-prompt-optimization-c02]] 文本梯度 = Critic 写、Editor 改，因 prompt 离散不可微而借 LLM 模拟方向信号（0.5 · active）
+- [[automatic-prompt-optimization-c03]] APO 选 beam search 的首要理由是评估成本，不是它最优（0.5 · active）
+- [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（0.5 · active）
+- [[automatic-prompt-optimization-c05]] APO 的 critic/editor 元提示词全部用 POML 写成——表示层与优化层正交互补（0.5 · stale）
+- [[automatic-prompt-optimization-c06]] APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件（0.5 · active）
+- [[automatic-prompt-optimization-c07]] 评估信号消费强度沿 APO→SFT→RL 阶梯逐级升高——前置评估投资越发不可省略（0.5 · active）
+- [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（0.5 · active）
+- [[automatic-prompt-optimization-c09]] 语感类主观评估的降噪三件套——pairwise 差分、BARS 锚定样例、受控改写实验（0.5 · active）
+- [[automatic-prompt-optimization-c10]] reward=None 不是打分失败而是候选模板渲染崩了，危险片段的源头是 gradient model 的批评——输出端和输入端都要堵，加渲染护栏后坏候选几乎零成本（0.9 · stale）
+- [[automatic-prompt-optimization-c11]] 小数据集上被选出来的"历史最优分"系统性偏高——对带噪声的分数取最大值会把正向噪声选进来；提升幅度小于同一 prompt 重测的摆幅时，不能算赢（0.5 · active）
+- [[automatic-prompt-optimization-c12]] 文本梯度会把 prompt 越改越详细，但详细不等于更好——批评的方向要对齐 grader 的评判口径，否则过度工程化反而掉分（0.9 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -58,8 +58,8 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.75 · active）
 - [[agent-lightning-c11]] dsh session log（单一事实源 + trajectory 视图）是真实工作负载轨迹采集的候选前端——APO→SFT→RL 阶梯最缺的一环（0.75 · active）
 - [[method-agnostic-c04]] 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同（0.85 · active）
-- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.8 · active）
-- [[recursive-self-improvement-c03]] APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查（0.65 · active）
+- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.5 · active）
+- [[recursive-self-improvement-c03]] APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查（0.5 · active）
 - [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.5 · active）
 - [[skillopt-c06]] APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式（0.9 · active）
 - [[skillopt-c07]] 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02（0.9 · active）

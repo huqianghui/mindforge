@@ -35,18 +35,18 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[data-flywheel-c01]] 数据飞轮与 RSI 不是并列概念而是同一循环的两个视角，用三个维度拉开——人在不在环里、积累的是什么、时间常数（0.7 · active）
-- [[data-flywheel-c02]] 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代（0.65 · active）
-- [[data-flywheel-c03]] 反直觉接口——可验证 reward 最充足的恰是"Too bad to be useful"栏；飞轮路线是先让人在右栏当验证器，成功率越过阈值后任务迁栏（0.7 · active）
-- [[data-flywheel-c04]] 安全阀——评估门控独立于优化目标；两本账分家；先把 reward 做稳再让轮子转快（0.75 · active）
-- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（0.65 · active）
-- [[data-flywheel-c06]] 证明"越用越准"要固定查询、只让知识状态变——冻结一批查询按时间回放到不同阶段的知识库，学习曲线才能干净归因；模型基准与学习曲线基准分开，并同时堵住时间泄漏与"查询自己进库"两种泄漏（0.65 · active）
+- [[data-flywheel-c01]] 数据飞轮与 RSI 不是并列概念而是同一循环的两个视角，用三个维度拉开——人在不在环里、积累的是什么、时间常数（0.5 · active）
+- [[data-flywheel-c02]] 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代（0.5 · active）
+- [[data-flywheel-c03]] 反直觉接口——可验证 reward 最充足的恰是"Too bad to be useful"栏；飞轮路线是先让人在右栏当验证器，成功率越过阈值后任务迁栏（0.5 · active）
+- [[data-flywheel-c04]] 安全阀——评估门控独立于优化目标；两本账分家；先把 reward 做稳再让轮子转快（0.5 · active）
+- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（0.5 · active）
+- [[data-flywheel-c06]] 证明"越用越准"要固定查询、只让知识状态变——冻结一批查询按时间回放到不同阶段的知识库，学习曲线才能干净归因；模型基准与学习曲线基准分开，并同时堵住时间泄漏与"查询自己进库"两种泄漏（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[confidence-calibration-c05]] 验证 → 校准 → 后训练顺序不能反；bad-case 挖掘而非全量塞数据；企业自己的"决策 + 结果"标签可构造比前沿共识更好的 RLCD 信号（0.65 · active）
-- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.65 · active）
-- [[recursive-self-improvement-c08]] RSI = Recursive Self-Improvement（用改进后的能力再改进自己），不是 recurrent 也不指"递归超级智能"；它是数据飞轮去掉人之后的样子，进内圈的判据是"写得出验证器"（0.7 · active）
+- [[confidence-calibration-c05]] 验证 → 校准 → 后训练顺序不能反；bad-case 挖掘而非全量塞数据；企业自己的"决策 + 结果"标签可构造比前沿共识更好的 RLCD 信号（0.5 · active）
+- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.5 · active）
+- [[recursive-self-improvement-c08]] RSI = Recursive Self-Improvement（用改进后的能力再改进自己），不是 recurrent 也不指"递归超级智能"；它是数据飞轮去掉人之后的样子，进内圈的判据是"写得出验证器"（0.5 · active）
 
 **说明本页关联的 Claim**
 
