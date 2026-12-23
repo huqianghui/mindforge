@@ -13,7 +13,17 @@ tags:
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04
-- **置信度**：0.8
+- **最近核实**：无
+- **等级**：待验证
+- **置信度**：0.5
 - **状态**：active
+- **时效类别**：理论与方法
+- **证据**：
+  - 推断｜2026-11-02｜支持｜[[Agent基础设施系列01：三层划分与自建路线]]
+  - 推断｜2026-11-02｜支持｜[[Agent基础设施系列04：Framework层与三层串联]]
 
 > Foundry Hosted Agent 是"framework 自选、runtime 托管"：任意框架写的 agent 打成容器，平台负责镜像版本、agent 身份、会话存储、每会话一个 VM 级沙箱。Agent 365 是 Platform 层（统一注册表 + Entra Agent ID + Defender / Purview），它不运行 agent。所以跑在自己 AKS 上的 agent 照样能申请 Entra Agent ID、登记进 Agent 365。客户要的"自主可控"多数指 Runtime 这一层，而不是自己再造一个 Platform；三条路（Hosted Agent / 自建 runtime / API 型 agent 就是普通服务）可在同一企业并存，身份与台账统一收在 Entra 与 Agent 365。
+
+## 修改记录
+
+- 2026-12-23 12:14｜迁移（第 7 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 65fc9a8e

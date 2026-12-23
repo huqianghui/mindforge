@@ -56,16 +56,16 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 - [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（0.75 · active）
 - [[agent-framework-c04]] 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness（0.5 · stale）
-- [[agent-infra-three-layers-c02]] 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管（0.7 · active）
+- [[agent-infra-three-layers-c02]] 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管（0.5 · active）
 - [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（0.75 · active）
 - [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（0.5 · active）
 - [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（0.5 · stale）
 - [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（0.5 · active）
-- [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（0.75 · active）
-- [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（0.7 · active）
-- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（0.75 · active）
-- [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.75 · active）
-- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（0.6 · active）
+- [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（0.5 · active）
+- [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（0.5 · active）
+- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（0.5 · stale）
+- [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.5 · stale）
+- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（0.5 · stale）
 - [[agent-zero-c03]] Agent Zero 的核心问题是 Harness 太弱——自由 ≠ 稳定（0.8 · active）
 - [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
 - [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.75 · active）

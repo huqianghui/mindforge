@@ -32,11 +32,11 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[kata-containers-c01]] AKS Pod Sandboxing 是两层开关——节点池的 workload-runtime 只让节点具备能力，Pod 写了 runtimeClassName 才进 VM；漏写不报错，照样以 runc 跑起来（0.8 · active）
-- [[kata-containers-c02]] Pod VM 只提供计算隔离——控制面、存储与数据路径、cluster-admin 都在墙外；hostPath 会削弱隔离，特权 Pod 只拿到 guest root，Defender for Containers 不评估 Kata Pod（0.8 · active）
-- [[kata-containers-c03]] v2 运行时（预览）把宿主开销从 600Mi 降到 32Mi、换 Rust 实现、可从暂停的模板 VM 克隆新沙箱；但模板模式下每台 VM 固定 2GiB、2 vCPU，不管 limit 写多少（0.8 · active）
-- [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（0.8 · active）
-- [[kata-containers-c05]] AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级（0.7 · active）
+- [[kata-containers-c01]] AKS Pod Sandboxing 是两层开关——节点池的 workload-runtime 只让节点具备能力，Pod 写了 runtimeClassName 才进 VM；漏写不报错，照样以 runc 跑起来（0.75 · active）
+- [[kata-containers-c02]] Pod VM 只提供计算隔离——控制面、存储与数据路径、cluster-admin 都在墙外；hostPath 会削弱隔离，特权 Pod 只拿到 guest root，Defender for Containers 不评估 Kata Pod（0.75 · active）
+- [[kata-containers-c03]] v2 运行时（预览）把宿主开销从 600Mi 降到 32Mi、换 Rust 实现、可从暂停的模板 VM 克隆新沙箱；但模板模式下每台 VM 固定 2GiB、2 vCPU，不管 limit 写多少（0.75 · active）
+- [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（0.75 · active）
+- [[kata-containers-c05]] AKS 上的 Kata 用 Cloud Hypervisor 作 VMM——和 ACA Sandboxes 快照元数据里的 vmmType 是同一个，两边的墙同一量级（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

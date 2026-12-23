@@ -30,9 +30,9 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-fleet-management-c01]] Platform 管造和跑、治理止于自己托管的 agent；fleet management 管跨平台的运营——分界是能不能看到别家平台建的 agent、以及是否站在请求路径上（0.6 · active）
+- [[agent-fleet-management-c01]] Platform 管造和跑、治理止于自己托管的 agent；fleet management 管跨平台的运营——分界是能不能看到别家平台建的 agent、以及是否站在请求路径上（0.5 · active）
 - [[agent-fleet-management-c02]] 选 fleet 方案时做一次"换模型演练"——业务 agent 的一次改全部只对经过网关的流量成立，自带登录的 coding agent 要靠统一启动入口注入指令（0.5 · active）
-- [[agent-fleet-management-c03]] 自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界——选身份只信运行时自己的键、token broker 与不可信代码隔离、按 agent 授权由运行时做（0.6 · active）
+- [[agent-fleet-management-c03]] 自建 agent fleet 时，选身份的代码、token broker 和 blueprint 数量都是安全边界——选身份只信运行时自己的键、token broker 与不可信代码隔离、按 agent 授权由运行时做（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -34,7 +34,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（0.7 · active）
+- [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（0.5 · active）
 - [[four-layer-test-environment-strategy-c01]] Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure（0.8 · active）
 
 **说明本页关联的 Claim**

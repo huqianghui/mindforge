@@ -12,8 +12,18 @@ tags:
 - **来源**：[[AKS-Agent-Runtime系列05：会话生命周期与回收]]、[[AKS-Agent-Runtime系列06：会话管理与高可用]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-29
-- **置信度**：0.75
-- **状态**：active
-- **证据类型**：实现阅读 + 实测
+- **最近核实**：无
+- **等级**：待验证
+- **置信度**：0.5
+- **状态**：stale
+- **时效类别**：产品与服务
+- **证据**：
+  - 推断｜2026-11-15｜支持｜[[AKS-Agent-Runtime系列05：会话生命周期与回收]]
+  - 推断｜2026-11-15｜支持｜[[AKS-Agent-Runtime系列06：会话管理与高可用]]
+  - 推断｜2026-11-15｜支持｜[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 
 > 按出处拆：Kubernetes 提供 Pod、Job、标签（会话 ID 与应用 UID 是对账依据）、`Recreate`、`terminationGracePeriod` 与 containerd 提交 rootfs；AKS / Azure 提供 Kata 节点池、ACR（清理无 tag manifest 的保留策略要 Premium）、Workload Identity、Service Bus、PostgreSQL；社区提供 OpenSandbox 的 TTL、暂停恢复、commit Job、预热池与 SQLite。参考实现自己写了会话 API 与收件箱、状态机加副作用意图、执行器与启动围栏、Ephemeral / Durable 策略、checkpoint 编排、整轮重发还是等原快照的判断、每 15 秒的维护循环；安全沙箱实现只做到沙箱归属。PoC 补了从外往里的对账器与多副本执行器。会话层按六层看是接入、消息、应用、数据、元数据与配置、沙箱与基础设施，前五层都要自己设计。系列 10 的八层自建技术栈也是同一结论：越往上现成组件越只是底座，③ 会话控制面与 ⑥ 授权模型最重，因为只有它们要认识会话、终端用户和资源上的动作。
+
+## 修改记录
+
+- 2026-12-23 12:14｜迁移（第 7 批）｜证据类型 实现阅读 + 实测→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 2c1c0810

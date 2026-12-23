@@ -58,7 +58,7 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-infra-three-layers-c01]] Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突（0.8 · active）
+- [[agent-infra-three-layers-c01]] Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突（0.5 · active）
 
 **说明本页关联的 Claim**
 
