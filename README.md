@@ -5,6 +5,12 @@
 
 This vault captures reading notes, technical deep-dives, and reflections from an architect's perspective. Topics span AI-native development workflows, context engineering, ontology-driven data platforms, and DevOps practices.
 
+## 知识怎样循环维护 / How Knowledge Stays Current
+
+<img width="1400" alt="Mindforge 知识维护循环：素材与提取接入写入关口，脚本按证据算等级，使用中发现的问题经复核、实践回写、冲突检测和人工审定带回新证据；底部是每周运行节奏" src="asset/mindforge-knowledge-loop-2026-12-23.svg" />
+
+wiki 里的每条结论（Claim）都挂着一组证据项。LLM 负责把证据记下来；等级（待验证 / 可用 / 已验证）由脚本每次按证据重新计算；改变结论含义的修订、新增的关系和打分规则的调整，都由人来决定。所有写入只走 `wiki/scripts/claims.py` 这一个关口，每次改动都留修改记录。规则见 [wiki/_scoring.md](wiki/_scoring.md) 和 [wiki/_relations.md](wiki/_relations.md)。
+
 ## 在线浏览 / Browse Online
 
 The whole knowledge base is published as a website: [huqianghui.github.io/mindforge/wiki](https://huqianghui.github.io/mindforge/wiki/). Nothing to install — it has six pages: 知识图谱, 文章导航, 洞察, 建议, 统计 and 演进. Click any screenshot or title below to open it.
@@ -16,7 +22,7 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 |------|------|
 | 文章与笔记 | 331（Notes 217 / paper 24 / book 9 / product 6 / Azure 75） |
 | 日记 | 217 |
-| Wiki 页面 | 164 concepts + 31 methods + 14 decisions |
+| Wiki 节点 | 164 concepts + 31 methods + 14 decisions |
 | Claims（带证据的论断） | 1315 |
 | 知识图谱 | 209 节点 / 934 关系 / 9 种关系类型 |
 
@@ -27,7 +33,7 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 
 <a href="https://huqianghui.github.io/mindforge/wiki/#/graph"><img width="1640" alt="Mindforge Wiki 知识图谱：社区聚类、类型化关系与编译流水线" src="asset/wiki-knowledge-graph-2026-10-10.svg" /></a>
 
-**[View Live Graph](https://huqianghui.github.io/mindforge/wiki/#/graph)** — Interactive force-directed visualization of the personal knowledge wiki, covering concepts, methods, decisions, and their typed relations. Click any node to inspect its claims, confidence scores, and connections. Filter by node type, relation type, or search by keyword.
+**[View Live Graph](https://huqianghui.github.io/mindforge/wiki/#/graph)** — Interactive force-directed visualization of the personal knowledge wiki, covering concepts, methods, decisions, and their typed relations. Click any node to inspect its claims, their evidence-based grades, and connections (each relation marked by how well it is supported). Filter by node type, relation type, or search by keyword.
 
 **3D 星空视图（默认）** — 图谱页默认以 3D 星空方式展示，样式参考 Obsidian 插件 [Galaxy View](https://github.com/longwind1984/galaxy-view)：深空背景、节点发光、布局压成盘面，空闲时缓慢自转。拖动旋转、滚轮缩放；点击或搜索一个节点，镜头会飞过去，只保留它和直接相邻的节点与关系，关系线上有沿方向流动的光点。关系线仍按九种关系类型上色，右侧面板照常列出 Claim。工具栏的「星空 / 平面」可以切回原来的 2D 视图，浏览器会记住选择。
 
@@ -76,7 +82,7 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 
 - **文章与笔记**（`Notes/` `Azure/` `paper/` `book/` `product/`）—— 长文与阅读笔记
 - **日记**（`daily-work-item/`）—— 每日工作流水
-- **LLM Wiki**（`wiki/`）—— 从日记与文章中编译出的结构化知识：概念 / 方法 / 决策 + 带证据和置信度的 Claims
+- **LLM Wiki**（`wiki/`）—— 从日记与文章中编译出的结构化知识：概念 / 方法 / 决策 + 带证据项和等级的 Claims
 
 ### 1. 语义搜索（qmd）
 

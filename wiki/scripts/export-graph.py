@@ -317,7 +317,7 @@ def update_readme_stats(nodes: list[dict], stats: dict) -> None:
         "|------|------|\n"
         f"| 文章与笔记 | {article_total}（{breakdown}） |\n"
         f"| 日记 | {journals} |\n"
-        f"| Wiki 页面 | {concepts} concepts + {methods} methods + {decisions} decisions |\n"
+        f"| Wiki 节点 | {concepts} concepts + {methods} methods + {decisions} decisions |\n"
         f"| Claims（带证据的论断） | {stats['claims']} |\n"
         f"| 知识图谱 | {stats['nodes']} 节点 / {stats['links']} 关系 / {len(VALID_RELATION_TYPES)} 种关系类型 |\n"
         "\n"

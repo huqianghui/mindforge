@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.10"/></filter>
+<marker id="ar-6c7a89" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6c7a89"/></marker>
+<marker id="ar-4f6d7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4f6d7a"/></marker>
+<marker id="ar-3d5a80" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d5a80"/></marker>
+<marker id="ar-2a9d8f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker>
+<marker id="ar-d08c2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d08c2b"/></marker>
+<marker id="ar-7b5ea7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b5ea7"/></marker>
+<marker id="ar-8d6e63" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8d6e63"/></marker>
+</defs>
+<rect width="1400" height="1180" fill="#faf7f0"/>
+<text x="40" y="58" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="28" fill="#2b2d33" font-weight="700" text-anchor="start">Mindforge 的知识怎样循环维护</text>
+<text x="40" y="90" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15" fill="#5b6070" font-weight="400" text-anchor="start">一条结论从写进来，到被用、被复核、被改，走的都是同一个关口；等级每次由脚本按证据重算，规则见 wiki/_scoring.md</text>
+<circle cx="1088" cy="52" r="10" fill="#d1495b"/>
+<text x="1088" y="57" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="1106" y="57" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15" fill="#d1495b" font-weight="700" text-anchor="start">= 人做决定的地方</text>
+<rect x="30" y="130" width="270" height="176" rx="14" fill="#fff" stroke="#6c7a89" stroke-width="2" filter="url(#sh)"/>
+<path d="M30 144 a14 14 0 0 1 14 -14 h242 a14 14 0 0 1 14 14 v32 h-270 z" fill="#6c7a89"/>
+<text x="46" y="161" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">①  素材</text>
+<circle cx="51" cy="197" r="2.6" fill="#6c7a89"/>
+<text x="62" y="202" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">文章、论文、书、日记</text>
+<circle cx="51" cy="221" r="2.6" fill="#6c7a89"/>
+<text x="62" y="226" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">每天 22:07 收割新文章</text>
+<text x="62" y="250" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#2b2d33" font-weight="400" text-anchor="start">/loop-harvest</text>
+<circle cx="51" cy="269" r="2.6" fill="#6c7a89"/>
+<text x="62" y="274" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">私人日志不进 wiki</text>
+<rect x="30" y="346" width="270" height="276" rx="14" fill="#fff" stroke="#4f6d7a" stroke-width="2" filter="url(#sh)"/>
+<path d="M30 360 a14 14 0 0 1 14 -14 h242 a14 14 0 0 1 14 14 v32 h-270 z" fill="#4f6d7a"/>
+<text x="46" y="377" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">②  提取</text>
+<text x="62" y="418" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#2b2d33" font-weight="400" text-anchor="start">/extract-knowledge</text>
+<circle cx="51" cy="437" r="2.6" fill="#4f6d7a"/>
+<text x="62" y="442" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">拆成一条条 Claim，</text>
+<text x="62" y="466" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">挂到概念 / 方法 / 决策节点</text>
+<circle cx="51" cy="485" r="2.6" fill="#4f6d7a"/>
+<text x="62" y="490" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">LLM 只记证据，不打分；</text>
+<text x="62" y="514" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">每条证据一行：</text>
+<text x="62" y="538" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#2b2d33" font-weight="400" text-anchor="start">类型｜日期｜立场｜出处｜说明</text>
+<circle cx="51" cy="557" r="2.6" fill="#4f6d7a"/>
+<text x="62" y="562" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">类型：一手、亲历、二手、推断</text>
+<circle cx="52" cy="589" r="10" fill="#d1495b"/>
+<text x="52" y="594" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="70" y="594" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">新建节点由人批准</text>
+<rect x="340" y="346" width="290" height="318" rx="14" fill="#fff" stroke="#3d5a80" stroke-width="2" filter="url(#sh)"/>
+<path d="M340 360 a14 14 0 0 1 14 -14 h262 a14 14 0 0 1 14 14 v32 h-290 z" fill="#3d5a80"/>
+<text x="356" y="377" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">③  写入关口</text>
+<text x="616" y="376" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#fff" font-weight="400" text-anchor="end">claims.py</text>
+<circle cx="361" cy="413" r="2.6" fill="#3d5a80"/>
+<text x="372" y="418" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">只能经 edit / page-edit /</text>
+<text x="372" y="442" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">assign 写入</text>
+<circle cx="361" cy="461" r="2.6" fill="#3d5a80"/>
+<text x="372" y="466" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">Hook 拦下直接改 Claim</text>
+<text x="372" y="490" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">和关系行的操作</text>
+<circle cx="361" cy="509" r="2.6" fill="#3d5a80"/>
+<text x="372" y="514" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">每次改动追加一行修改记录：</text>
+<text x="372" y="538" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">时间、操作者、等级变化、理由</text>
+<circle cx="361" cy="557" r="2.6" fill="#3d5a80"/>
+<text x="372" y="562" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">提交前自动对账 + 校验，</text>
+<text x="372" y="586" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">不通过就拦下这次提交</text>
+<circle cx="362" cy="613" r="10" fill="#d1495b"/>
+<text x="362" y="618" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="380" y="618" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">新边要有 Claim 依据</text>
+<text x="372" y="642" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">或人工批准，否则只算候选</text>
+<rect x="580" y="130" width="520" height="236" rx="14" fill="#fff" stroke="#2a9d8f" stroke-width="2" filter="url(#sh)"/>
+<path d="M580 144 a14 14 0 0 1 14 -14 h492 a14 14 0 0 1 14 14 v32 h-520 z" fill="#2a9d8f"/>
+<text x="596" y="161" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">④  计算：脚本算等级</text>
+<text x="1086" y="160" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#fff" font-weight="400" text-anchor="end">claim_scoring.py</text>
+<text x="612" y="202" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">有反对的证据</text>
+<text x="1084" y="202" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2a9d8f" font-weight="700" text-anchor="end">待验证 + conflicting</text>
+<text x="612" y="226" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">亲历支持（本人实测、实践、人工审定）</text>
+<text x="1084" y="226" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2a9d8f" font-weight="700" text-anchor="end">已验证</text>
+<text x="612" y="250" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">一手来源支持，或两家以上独立来源</text>
+<text x="1084" y="250" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2a9d8f" font-weight="700" text-anchor="end">可用</text>
+<text x="612" y="274" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">只有二手、推断，或只读了摘要</text>
+<text x="1084" y="274" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2a9d8f" font-weight="700" text-anchor="end">待验证</text>
+<circle cx="601" cy="301" r="2.6" fill="#2a9d8f"/>
+<text x="612" y="306" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">时效：产品与服务 60 天、实测经验 120 天，超期转 stale；</text>
+<text x="612" y="330" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">理论与方法不按日期过期。置信度由等级派生，不单独打</text>
+<rect x="1130" y="130" width="240" height="236" rx="14" fill="#fff" stroke="#8d6e63" stroke-width="2" filter="url(#sh)"/>
+<path d="M1130 144 a14 14 0 0 1 14 -14 h212 a14 14 0 0 1 14 14 v32 h-240 z" fill="#8d6e63"/>
+<text x="1146" y="161" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">  每月校准</text>
+<text x="1356" y="160" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#fff" font-weight="400" text-anchor="end">calibrate</text>
+<circle cx="1151" cy="197" r="2.6" fill="#8d6e63"/>
+<text x="1162" y="202" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">回看每一档的 Claim</text>
+<text x="1162" y="226" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">后来被改、被降的比例</text>
+<circle cx="1151" cy="245" r="2.6" fill="#8d6e63"/>
+<text x="1162" y="250" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">高等级常被推翻，</text>
+<text x="1162" y="274" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">说明门槛定低了</text>
+<circle cx="1152" cy="301" r="10" fill="#d1495b"/>
+<text x="1152" y="306" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="1170" y="306" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">改不改规则由人定</text>
+<rect x="1080" y="420" width="290" height="286" rx="14" fill="#fff" stroke="#d08c2b" stroke-width="2" filter="url(#sh)"/>
+<path d="M1080 434 a14 14 0 0 1 14 -14 h262 a14 14 0 0 1 14 14 v32 h-290 z" fill="#d08c2b"/>
+<text x="1096" y="451" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">⑤  使用</text>
+<circle cx="1101" cy="487" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="492" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">问答（/wiki-query），</text>
+<text x="1112" y="516" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">可按等级、状态筛</text>
+<circle cx="1101" cy="535" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="540" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">方案助手：待验证、stale 的</text>
+<text x="1112" y="564" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">依据单列「用之前先核实」</text>
+<circle cx="1101" cy="583" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="588" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">学习路径与题库</text>
+<circle cx="1101" cy="607" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="612" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">周报，网站的洞察与建议</text>
+<circle cx="1101" cy="631" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="636" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">边按依据显示：有依据 /</text>
+<text x="1112" y="660" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">依据弱 / 无依据</text>
+<rect x="600" y="760" width="480" height="230" rx="14" fill="#fff" stroke="#7b5ea7" stroke-width="2" filter="url(#sh)"/>
+<path d="M600 774 a14 14 0 0 1 14 -14 h452 a14 14 0 0 1 14 14 v32 h-480 z" fill="#7b5ea7"/>
+<text x="616" y="791" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">⑥  反馈：带回新证据</text>
+<circle cx="621" cy="827" r="2.6" fill="#7b5ea7"/>
+<text x="632" y="832" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">周日 19:23 复核 stale（/loop-revalidate）：</text>
+<text x="632" y="856" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">确认、细节修订、待定自动写回</text>
+<circle cx="622" cy="875" r="10" fill="#d1495b"/>
+<text x="622" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="640" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">含义修订、降级、退役由人裁决</text>
+<circle cx="621" cy="899" r="2.6" fill="#7b5ea7"/>
+<text x="632" y="904" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">方案实践回写（/solution-backfill）</text>
+<circle cx="621" cy="923" r="2.6" fill="#7b5ea7"/>
+<text x="632" y="928" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">冲突检测（/detect-conflict）</text>
+<circle cx="622" cy="947" r="10" fill="#d1495b"/>
+<text x="622" y="952" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="640" y="952" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">人工审定：写明依据，算亲历</text>
+<circle cx="855" cy="545" r="128" fill="#fff" stroke="#d9d2c3" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="855" y="511" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#4f6d7a" font-weight="700" text-anchor="middle">LLM 只记证据</text>
+<text x="855" y="551" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#2a9d8f" font-weight="700" text-anchor="middle">脚本算等级</text>
+<text x="855" y="591" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#d1495b" font-weight="700" text-anchor="middle">人裁决含义</text>
+<path d="M165 306 L165 340" fill="none" stroke="#6c7a89" stroke-width="3" marker-end="url(#ar-6c7a89)"/>
+<path d="M300 484 L334 484" fill="none" stroke="#4f6d7a" stroke-width="3" marker-end="url(#ar-4f6d7a)"/>
+<path d="M500 346 C 500 270, 530 250, 574 250" fill="none" stroke="#3d5a80" stroke-width="3" marker-end="url(#ar-3d5a80)"/>
+<text x="486" y="300" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="end">写入后重算</text>
+<path d="M1100 300 C 1180 330, 1225 360, 1225 414" fill="none" stroke="#2a9d8f" stroke-width="3" marker-end="url(#ar-2a9d8f)"/>
+<text x="1150" y="398" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2a9d8f" font-weight="700" text-anchor="end">等级 · 状态 · 边依据</text>
+<path d="M1225 706 C 1225 800, 1160 860, 1086 870" fill="none" stroke="#d08c2b" stroke-width="3" marker-end="url(#ar-d08c2b)"/>
+<text x="1236" y="760" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d08c2b" font-weight="700" text-anchor="start">用的时候发现问题</text>
+<path d="M600 880 C 520 880, 485 790, 485 670" fill="none" stroke="#7b5ea7" stroke-width="3" marker-end="url(#ar-7b5ea7)"/>
+<text x="590" y="940" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7b5ea7" font-weight="700" text-anchor="end">新证据走同一个关口</text>
+<path d="M1100 175 L1124 175" fill="none" stroke="#8d6e63" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar-8d6e63)"/>
+<path d="M1130 330 L1106 330" fill="none" stroke="#8d6e63" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar-8d6e63)"/>
+<text x="40" y="1024" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" fill="#2b2d33" font-weight="700" text-anchor="start">运行节奏（cron 定时，也可手动跑同名命令）</text>
+<rect x="40" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="52" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周一</text>
+<rect x="50" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="58" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="230" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="242" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周二</text>
+<rect x="240" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="248" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="420" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="432" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周三</text>
+<rect x="430" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="438" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="610" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="622" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周四</text>
+<rect x="620" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="628" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="800" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="812" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周五</text>
+<rect x="810" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="818" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="990" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="1002" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周六</text>
+<rect x="1000" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="1008" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="1180" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="1192" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周日</text>
+<rect x="1190" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="1198" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<text x="1002" y="1122" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="start">21:09 图谱保鲜</text>
+<text x="1002" y="1144" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#3d5a80" font-weight="400" text-anchor="start">/loop-hygiene</text>
+<text x="1192" y="1122" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7b5ea7" font-weight="700" text-anchor="start">19:23 复核  20:13 周报</text>
+<text x="1192" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#8d6e63" font-weight="700" text-anchor="start">每月第一期附校准</text>
+<text x="52" y="1128" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="start">另外：每次提交都对账 + 校验</text>
+</svg>
