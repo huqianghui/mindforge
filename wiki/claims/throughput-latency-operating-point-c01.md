@@ -9,6 +9,7 @@ tags:
 ### Claim: 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数
 - **ID**：throughput-latency-operating-point-c01
 - **关于**：[[throughput-latency-operating-point]]、[[ai-inference-asic]]
+- **关于关系**：[[throughput-latency-operating-point]] `grounds` [[ai-inference-asic]]
 - **来源**：[[OpenAI-Jalapeño推理芯片解读]]
 - **首次出现**：2026-08-26
 - **最近更新**：2026-09-04
@@ -29,3 +30,4 @@ tags:
 
 - 2026-12-23 12:04｜迁移（第 6 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ca06b23d
 - 2026-12-23 12:04｜Claude Code（合并重复）｜关于 [[throughput-latency-operating-point]]→[[throughput-latency-operating-point]]、…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 6868e954
+- 2026-12-23 13:02｜Claude Code（合并修复）｜关于关系 （无）→[[throughput-latency-operating-point]] …｜不变｜合并重复时漏并被删条目的「关于关系」，从 git 历史取回补上｜校验 7dbdd789

@@ -77,7 +77,11 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[four-layer-architecture-quality-gate-c01]] ArchUnit 只覆盖 Layer 2 的一部分，完整架构质量需要四层协作（0.7 · active）
+（本页暂无以它为主页面的 Claim）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[architecture-testing-c03]] 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

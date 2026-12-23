@@ -44,6 +44,7 @@ related:
 **说明本页关联的 Claim**
 
 - 本页 `grounds` [[cybernetics-harness-design-sheet]]：[[cybernetics-harness-design-sheet-c02]]
+- 本页 `part-of` [[cybernetics-agent-design]]：[[conjugate-transformation-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

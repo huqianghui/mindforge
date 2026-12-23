@@ -24,11 +24,11 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[spec-kit-c01]] 十命令四阶段——SDD 方法论被编译成命令序列（0.8 · active）
-- [[spec-kit-c02]] checklist 是"Unit tests for English"（0.9 · active）
-- [[spec-kit-c03]] Constitution 是 Workflow 层项目记忆，与 System Prompt 层是层级错配关系（0.8 · active）
-- [[spec-kit-c04]] Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session（0.7 · stale）
-- [[spec-kit-c05]] Scope 粒度——一个 User Value 一个 Spec，Task 约等于可独立提 PR 单元（0.8 · active）
+- [[spec-kit-c01]] 十命令四阶段——SDD 方法论被编译成命令序列（0.75 · active）
+- [[spec-kit-c02]] checklist 是"Unit tests for English"（0.75 · active）
+- [[spec-kit-c03]] Constitution 是 Workflow 层项目记忆，与 System Prompt 层是层级错配关系（0.75 · active）
+- [[spec-kit-c04]] Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session（0.5 · stale）
+- [[spec-kit-c05]] Scope 粒度——一个 User Value 一个 Spec，Task 约等于可独立提 PR 单元（0.5 · active）
 
 **说明本页关联的 Claim**
 

@@ -66,8 +66,8 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[spec-driven-vs-methodology-framework-c01]] 规范驱动与方法论框架互补不可互替（0.8 · active）
-- [[spec-driven-vs-methodology-framework-c02]] GSD/SpecKit/OpenSpec 只能三选一（0.7 · stale）
+- [[spec-driven-vs-methodology-framework-c01]] 规范驱动与方法论框架互补不可互替（0.5 · active）
+- [[spec-driven-vs-methodology-framework-c02]] GSD/SpecKit/OpenSpec 只能三选一（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

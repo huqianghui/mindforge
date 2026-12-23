@@ -164,6 +164,7 @@ def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
     kc = C.parse_claim_text(body)
     lines = body.split("\n")
     about = list(kc["about"])
+    edges = list(kc["about_edges"])
     srcs = re.findall(r"\[\[[^\]]+\]\]", kc["fields"].get("来源", ""))
     kitems, _ = cs.parse_evidence(body)
     have = {(x["kind"], x["date"], x["stance"], x["source"]) for x in kitems}
@@ -171,6 +172,7 @@ def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
     for dd in dels:
         dc = C.parse_claim_text(C.split_audit((C.CLAIM_DIR / f"{dd}.md").read_text(encoding="utf-8"))[0])
         about += [a for a in dc["about"] if a not in about]
+        edges += [e for e in dc["about_edges"] if e not in edges]
         srcs += [s for s in re.findall(r"\[\[[^\]]+\]\]", dc["fields"].get("来源", "")) if s not in srcs]
         for x in cs.parse_evidence(dc["raw"])[0]:
             k = (x["kind"], x["date"], x["stance"], x["source"])
@@ -183,6 +185,13 @@ def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
                 lines[i] = f"- **{name}**：{val}"
                 return
     setf("关于", "、".join(f"[[{a}]]" for a in about))
+    if edges:
+        val = "；".join(f"[[{a}]] `{t}` [[{b}]]" for a, t, b in edges)
+        if "关于关系" in kc["fields"]:
+            setf("关于关系", val)
+        else:
+            ai = next(i for i, l in enumerate(lines) if l.startswith("- **关于**："))
+            lines.insert(ai + 1, f"- **关于关系**：{val}")
     setf("来源", "、".join(srcs))
     if "证据" in kc["fields"]:
         ei = next(i for i, l in enumerate(lines) if l.startswith("- **证据**："))

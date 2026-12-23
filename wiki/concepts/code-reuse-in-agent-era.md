@@ -23,10 +23,13 @@ Coding Agent 存在结构性复用缺陷：每次会话倾向从头实现功能�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[code-reuse-in-agent-era-c01]] Coding Agent 有结构性代码复用缺陷（0.8 · active）
-- [[code-reuse-in-agent-era-c02]] 现有框架均未直接解决代码复用（0.7 · outdated）
-- [[code-reuse-in-agent-era-c03]] 四层防线是代码复用的真正解法（0.8 · active）
-- [[code-reuse-in-agent-era-c04]] gstack 已在规划流程里内置复用检查——写新代码前先走"复用阶梯"，方案模板必须列出复用了哪些现有代码与模式（0.7 · active）
+- [[code-reuse-in-agent-era-c01]] Coding Agent 有结构性代码复用缺陷（0.5 · active）
+- [[code-reuse-in-agent-era-c02]] 现有框架均未直接解决代码复用（0.5 · outdated）
+- [[code-reuse-in-agent-era-c04]] gstack 已在规划流程里内置复用检查——写新代码前先走"复用阶梯"，方案模板必须列出复用了哪些现有代码与模式（0.75 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -79,6 +79,10 @@ related:
 - [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.5 · active）
 - [[throughput-latency-operating-point-c02]] 内核级读数 ≠ 端到端读数；"相对自己"的提升 ≠ 可横比的优势——第 2 次实践把方法从硬件对比扩展到架构降本归因（0.5 · active）
 - [[throughput-latency-operating-point-c03]] 度量口径即立场——per-kW vs per-chip、峰时 vs 谷时，读任何厂商数字前先确认分母（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[ai-inference-asic]]：[[throughput-latency-operating-point-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

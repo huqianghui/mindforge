@@ -55,6 +55,7 @@ related:
 
 **说明本页关联的 Claim**
 
+- [[conjugate-transformation]] `part-of` 本页：[[conjugate-transformation-c01]]
 - 本页 `grounds` [[agent-harness]]：[[cybernetics-agent-design-c08]]、[[cybernetics-agent-design-c10]]
 - 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c10]]
 - [[online-learning]] `part-of` 本页：[[cybernetics-agent-design-c10]]

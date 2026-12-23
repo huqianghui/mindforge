@@ -89,6 +89,10 @@ related_methods:
 
 - [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（0.5 · active）
 - [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `grounds` [[llm-wiki]]：[[personal-knowledge-compiler-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

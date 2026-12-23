@@ -57,9 +57,12 @@ Coding Agent 每次会话倾向从头实现功能而非复用已有代码，因�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[architecture-constraint-over-agent-learning-c01]] 四层防线是代码复用的真正解法（0.8 · active）
-- [[architecture-constraint-over-agent-learning-c02]] 语音轮次域实例——"不要主动追问"从提示词约束变为结构性不可能（by construction 而非 by instruction）（0.85 · active）
-- [[architecture-constraint-over-agent-learning-c03]] 语音脚本朗读域实例——读题三代路径从 prompt 约束（隐式 assistant item / 显式 verbatim instructions）到机制约束（`pre_generated` 文本不进模型）；换模型后 prompt 约束漂移实证 by instruction 的脆弱；配套"能用机制绝不用 prompt"原则表与协议级开关（0.85 · active）
+- [[architecture-constraint-over-agent-learning-c02]] 语音轮次域实例——"不要主动追问"从提示词约束变为结构性不可能（by construction 而非 by instruction）（0.5 · active）
+- [[architecture-constraint-over-agent-learning-c03]] 语音脚本朗读域实例——读题三代路径从 prompt 约束（隐式 assistant item / 显式 verbatim instructions）到机制约束（`pre_generated` 文本不进模型）；换模型后 prompt 约束漂移实证 by instruction 的脆弱；配套"能用机制绝不用 prompt"原则表与协议级开关（0.9 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

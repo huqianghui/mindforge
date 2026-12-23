@@ -27,3 +27,11 @@ prompt-optimization-tool-selection-c02	automatic-prompt-optimization-c04	2026-12
 prompt-optimization-tool-selection-c04	prompt-optimization-maturity-ladder-c02	2026-12-23
 prompt-optimization-maturity-ladder-c03	automatic-prompt-optimization-c08	2026-12-23
 decision-policy-executor-split-c04	model-routing-c05	2026-12-23
+architecture-constraint-over-agent-learning-c01	code-reuse-four-layer-defense-c01	2026-12-23
+code-reuse-in-agent-era-c03	code-reuse-four-layer-defense-c01	2026-12-23
+code-reuse-four-layer-defense-c02	code-reuse-in-agent-era-c02	2026-12-23
+ai-native-pipeline-c02	ai-native-five-layer-pipeline-c01	2026-12-23
+ai-native-pipeline-c03	ai-native-five-layer-pipeline-c02	2026-12-23
+four-layer-architecture-quality-gate-c01	architecture-testing-c03	2026-12-23
+cost-per-task-c05	azure-copilot-ecosystem-c09	2026-12-23
+generation-evaluation-separation-c13	cost-per-task-c03	2026-12-23

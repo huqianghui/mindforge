@@ -36,7 +36,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[regulation-first-design-c03]] Agent 在某方面反复出错时，先问 harness 里有没有一个调节器专门对付这类扰动——没有就加一个，有但不够就增加它的多样性（0.7 · active）
+- [[regulation-first-design-c03]] Agent 在某方面反复出错时，先问 harness 里有没有一个调节器专门对付这类扰动——没有就加一个，有但不够就增加它的多样性（0.5 · active）
 
 **说明本页关联的 Claim**
 

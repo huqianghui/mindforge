@@ -9,6 +9,7 @@ tags:
 ### Claim: L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒
 - **ID**：prompt-optimization-maturity-ladder-c02
 - **关于**：[[prompt-optimization-maturity-ladder]]、[[prompt-optimization-tool-selection]]
+- **关于关系**：[[prompt-optimization-tool-selection]] `uses` [[prompt-optimization-maturity-ladder]]
 - **来源**：[[Prompt优化系列02：成熟度阶梯]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-08-04
@@ -29,3 +30,4 @@ tags:
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0c774df7
 - 2026-12-23 12:58｜Claude Code（合并重复）｜关于 [[prompt-optimization-maturity-ladder]]→[[prompt-optimization-maturity-ladder]]…；引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 b9b72174
+- 2026-12-23 13:02｜Claude Code（合并修复）｜关于关系 （无）→[[prompt-optimization-tool-selection]] …｜不变｜合并重复时漏并被删条目的「关于关系」，从 git 历史取回补上｜校验 aca984f3

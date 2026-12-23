@@ -26,8 +26,8 @@ Fitness Functions（架构适应度函数）是 Neal Ford 等人在《Building E
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[fitness-functions-c01]] 适应度函数是将架构关注点转化为可自动执行检查的思维方式（0.7 · active）
-- [[fitness-functions-c02]] ArchUnitTS 明确定位为 TypeScript 适应度函数框架（0.8 · active）
+- [[fitness-functions-c01]] 适应度函数是将架构关注点转化为可自动执行检查的思维方式（0.5 · active）
+- [[fitness-functions-c02]] ArchUnitTS 明确定位为 TypeScript 适应度函数框架（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

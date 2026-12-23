@@ -47,9 +47,9 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 
 **也关于本页的 Claim**（主页面在别处）
 
+- [[cost-per-task-c03]] ROI 必须站在接收方算——"成功"的判定归接收方，验收口径与优化口径分开（0.5 · stale）
 - [[data-flywheel-c01]] 数据飞轮与 RSI 不是并列概念而是同一循环的两个视角，用三个维度拉开——人在不在环里、积累的是什么、时间常数（0.5 · active）
 - [[data-flywheel-c02]] 三层嵌套循环——外圈经济飞轮 / 中圈工程数据飞轮 / 内圈 RSI；关系是供给不是替代（0.5 · active）
-- [[generation-evaluation-separation-c13]] FinOps 域实例：ROI 站在接收方算——"成功"由接收方判定不由生成方；评估门控独立于优化目标是内圈 RSI 的刹车；决策层可用不生成文本的模型来做（0.5 · active）
 - [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.5 · active）
 - [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（0.5 · active）
 - [[skillopt-c08]] SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay（0.5 · active）
@@ -58,7 +58,7 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 **说明本页关联的 Claim**
 
 - [[data-flywheel]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
-- 本页 `constrains` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c13]]
+- 本页 `constrains` [[generation-evaluation-separation]]：[[cost-per-task-c03]]
 - 本页 `contrasts` [[data-flywheel]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[recursive-self-improvement-c03]]
 - 本页 `uses` [[skillopt]]：[[recursive-self-improvement-c03]]、[[skillopt-c09]]

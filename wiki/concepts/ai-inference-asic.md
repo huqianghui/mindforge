@@ -39,6 +39,10 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 **也关于本页的 Claim**（主页面在别处）
 
 - [[throughput-latency-operating-point-c01]] 同一对硬件可以同时给出 1.9× 与 104× 两套不矛盾的数字——它们是吞吐—延迟曲线上不同工作点的读数（0.5 · active）
+
+**说明本页关联的 Claim**
+
+- [[throughput-latency-operating-point]] `grounds` 本页：[[throughput-latency-operating-point-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
