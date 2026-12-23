@@ -29,19 +29,19 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[context-engineering-c01]] LLM 性能限制通常是上下文问题而非模型缺陷（0.8 · active）
-- [[context-engineering-c02]] Context Engineering 是 Prompt Engineering 的正式演进（0.8 · active）
-- [[context-engineering-c03]] Context window 应被视为 LLM 的"RAM"（0.8 · active）
-- [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.8 · active）
-- [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.7 · active）
-- [[context-engineering-c06]] AI 的可持续竞争优势来自上下文环境而非模型本身（0.8 · active）
-- [[context-engineering-c07]] 把上下文当一条供应链来看——取料、加工、库存、即时检索、最后装配五段，任何一段出问题都会传到输出，最后一段的提示模板补不了前面的过期数据或错误检索（0.6 · active）
-- [[context-engineering-c08]] 上下文压缩是否有损，取决于任务状态存在哪里——进度已经落在外部环境里的任务几乎无损，状态只在上下文里的任务越压越差，而且压缩不只会漏信息，还会改写信息（0.65 · active）
-- [[context-engineering-c09]] 压缩照做、另存一份只追加的完整日志、需要细节时 grep 回来——比纯摘要和观察遮蔽准确得多，token 开销多数情况下接近（0.6 · active）
-- [[context-engineering-c10]] Claude Code 的上下文按固定顺序组装，长任务里压缩几乎必然发生——要长期有效的信息写进文件，不要只留在对话里（0.7 · active）
-- [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（0.6 · active）
-- [[context-engineering-c12]] 空间本身也可以是上下文——Huabu 把节点的位置、大小、分组（Frame）和连线一起交给 Agent，Agent Node 放进哪个 Frame 就从那里出发理解任务，不用再写"请参考以下材料"（0.7 · active）
-- [[context-engineering-c13]] 让工作跨会话延续的单位有四种，按"靠什么组织工作"区分——ChatGPT project 围绕一组对话，Codex 的 local project 围绕本地目录，Copilot app 的 Projects 围绕一个持续推进的目标并负责调度，Huabu 的 Space 围绕一个问题、管资料之间的关系（0.65 · active）
+- [[context-engineering-c01]] LLM 性能限制通常是上下文问题而非模型缺陷（0.5 · active）
+- [[context-engineering-c02]] Context Engineering 是 Prompt Engineering 的正式演进（0.5 · active）
+- [[context-engineering-c03]] Context window 应被视为 LLM 的"RAM"（0.5 · active）
+- [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.5 · active）
+- [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.75 · active）
+- [[context-engineering-c06]] AI 的可持续竞争优势来自上下文环境而非模型本身（0.5 · active）
+- [[context-engineering-c07]] 把上下文当一条供应链来看——取料、加工、库存、即时检索、最后装配五段，任何一段出问题都会传到输出，最后一段的提示模板补不了前面的过期数据或错误检索（0.5 · active）
+- [[context-engineering-c08]] 上下文压缩是否有损，取决于任务状态存在哪里——进度已经落在外部环境里的任务几乎无损，状态只在上下文里的任务越压越差，而且压缩不只会漏信息，还会改写信息（0.75 · active）
+- [[context-engineering-c09]] 压缩照做、另存一份只追加的完整日志、需要细节时 grep 回来——比纯摘要和观察遮蔽准确得多，token 开销多数情况下接近（0.5 · active）
+- [[context-engineering-c10]] Claude Code 的上下文按固定顺序组装，长任务里压缩几乎必然发生——要长期有效的信息写进文件，不要只留在对话里（0.5 · active）
+- [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（0.5 · active）
+- [[context-engineering-c12]] 空间本身也可以是上下文——Huabu 把节点的位置、大小、分组（Frame）和连线一起交给 Agent，Agent Node 放进哪个 Frame 就从那里出发理解任务，不用再写"请参考以下材料"（0.75 · active）
+- [[context-engineering-c13]] 让工作跨会话延续的单位有四种，按"靠什么组织工作"区分——ChatGPT project 围绕一组对话，Codex 的 local project 围绕本地目录，Copilot app 的 Projects 围绕一个持续推进的目标并负责调度，Huabu 的 Space 围绕一个问题、管资料之间的关系（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

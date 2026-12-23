@@ -32,15 +32,15 @@ Agent 跨会话记忆不只是"存下来、下次读"，而是一条带信任与
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-memory-lifecycle-c01]] 记忆的信任来自"使用前核对 + 投票"，遗忘来自过期——只有 upvote 续期，单纯被检索不续期（0.8 · active）
+- [[agent-memory-lifecycle-c01]] 记忆的信任来自"使用前核对 + 投票"，遗忘来自过期——只有 upvote 续期，单纯被检索不续期（0.75 · active）
 - [[agent-memory-lifecycle-c02]] 记忆按"对谁成立"分类而不是按"谁说的"——仓库事实团队共享、个人偏好跟人走，两者的 citations 指向不同（0.75 · active）
 - [[agent-memory-lifecycle-c03]] 写入过滤分两层——系统强制拦截凭据与模型控制 token，其余敏感内容只靠模型自觉（0.75 · active）
-- [[agent-memory-lifecycle-c04]] 子 agent 只读记忆是记忆库的单写者约束——写与投票收归协调者，防局部视角污染（0.65 · active）
-- [[agent-memory-lifecycle-c05]] 会话中的在线强化与会话外的离线整理是两个回路——离线整理改上下文不改权重，关掉不等于回滚（0.7 · active）
-- [[agent-memory-lifecycle-c06]] 记忆方案的取舍在"团队共享 + 自动遗忘"与"可见 + 可回滚"之间——后端记忆不可 diff，文件记忆没有自动过期（0.65 · active）
+- [[agent-memory-lifecycle-c04]] 子 agent 只读记忆是记忆库的单写者约束——写与投票收归协调者，防局部视角污染（0.75 · active）
+- [[agent-memory-lifecycle-c05]] 会话中的在线强化与会话外的离线整理是两个回路——离线整理改上下文不改权重，关掉不等于回滚（0.75 · active）
+- [[agent-memory-lifecycle-c06]] 记忆方案的取舍在"团队共享 + 自动遗忘"与"可见 + 可回滚"之间——后端记忆不可 diff，文件记忆没有自动过期（0.5 · stale）
 - [[agent-memory-lifecycle-c07]] 离线整理的回滚是不对称的——记忆与 review 指引直接改、只有 instructions / skills 走 PR；关掉不撤销已做的改动（0.75 · active）
-- [[agent-memory-lifecycle-c08]] 后台自我整理的范围和成本由上游的记忆范围决定——组织开 Dreaming 即覆盖 Repository access 圈定的全部仓库，按运行次数计费、空跑也算（0.7 · active）
-- [[agent-memory-lifecycle-c09]] 记忆不授予任何权限——跨任务的结论不能当作"上次已经批准过"，可变事实使用前用当前有权限的工具重新核对；从失败中学习要过固定检查、agent 自评不算数（0.75 · active）
+- [[agent-memory-lifecycle-c08]] 后台自我整理的范围和成本由上游的记忆范围决定——组织开 Dreaming 即覆盖 Repository access 圈定的全部仓库，按运行次数计费、空跑也算（0.75 · active）
+- [[agent-memory-lifecycle-c09]] 记忆不授予任何权限——跨任务的结论不能当作"上次已经批准过"，可变事实使用前用当前有权限的工具重新核对；从失败中学习要过固定检查、agent 自评不算数（0.5 · stale）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -71,7 +71,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.75 · active）
 - [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（0.9 · active）
 - [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（0.5 · active）
-- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.8 · active）
+- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.5 · active）
 - [[copilot-studio-c06]] 浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制（0.9 · active）
 - [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）（0.75 · active）
 - [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（0.75 · active）

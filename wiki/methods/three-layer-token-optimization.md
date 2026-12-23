@@ -77,8 +77,8 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[three-layer-token-optimization-c01]] 三层优化覆盖 token 消耗全链路——官方宣称联合节省约 78%，独立实测显著更低（0.4 · active）
-- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.4 · active）
+- [[three-layer-token-optimization-c01]] 三层优化覆盖 token 消耗全链路——官方宣称联合节省约 78%，独立实测显著更低（0.5 · active）
+- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

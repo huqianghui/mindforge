@@ -29,9 +29,9 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.9 · active）
-- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.8 · active）
-- [[context-projection-c03]] 文档式加载 vs 能力式加载是范式分界线（0.8 · active）
+- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.5 · active）
+- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.5 · active）
+- [[context-projection-c03]] 文档式加载 vs 能力式加载是范式分界线（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

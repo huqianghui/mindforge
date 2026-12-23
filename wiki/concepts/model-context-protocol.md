@@ -55,9 +55,9 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（0.7 · active）
 - [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（0.6 · active）
 - [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（0.75 · active）
-- [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.8 · active）
-- [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.7 · active）
-- [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（0.6 · active）
+- [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.5 · active）
+- [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.75 · active）
+- [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（0.5 · active）
 - [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.5 · active）
 - [[mcp-vs-cli-c01]] MCP 曾有严重的 context 膨胀问题，tool search 延迟加载已大幅缓解（0.75 · active）
 - [[mcp-vs-cli-c04]] MCP 与 CLI 应共存互补（0.75 · active）
