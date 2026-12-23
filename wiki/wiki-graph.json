@@ -2,7 +2,7 @@
   "generated_at": "2026-12-23",
   "stats": {
     "nodes": 209,
-    "links": 934,
+    "links": 935,
     "orphan_links_removed": 0,
     "claims": 1315,
     "claims_multi_about": 363,
@@ -55900,6 +55900,12 @@
       "support": "依据弱"
     },
     {
+      "source": "end-of-turn-detection",
+      "target": "speech-technology-stack",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
       "source": "enterprise-ontology",
       "target": "ontology-philosophy",
       "relation_type": "implements",
@@ -58818,13 +58824,6 @@
     },
     {
       "source": "speech-technology-stack",
-      "target": "end-of-turn-detection",
-      "relation_type": "part-of",
-      "description": "判停精度环节：静音阈值→文本语义→音频原生三代方法",
-      "support": "无依据"
-    },
-    {
-      "source": "speech-technology-stack",
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "语音技术栈服务于 Voice Live Agent",
@@ -58846,6 +58845,12 @@
       "relation_type": "uses",
       "description": "语音技术栈的传输层依赖协议选型",
       "support": "无依据"
+    },
+    {
+      "source": "speech-technology-stack",
+      "target": "end-of-turn-detection",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "system-one-model",
