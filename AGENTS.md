@@ -42,7 +42,7 @@ ARTICLES.md               # Article navigation index (single source of truth for
 
 ## Key Rules
 
-**Formatting details** (daily note structure, task syntax, link conventions) → see `.Codex/agents/obsidian-agent.md`
+**Formatting details** (daily note structure, task syntax, link conventions) → see `.claude/agents/obsidian-agent.md`
 
 Core rules that apply everywhere:
 - **Links**: 分场景——**进 git 的文章**（`Notes/` `Azure/` `paper/` `book/` `product/`、README、ARTICLES.md）内部链接**必须**用相对路径 markdown 链接（空格编码 `%20`，如 `[标题](../../wiki/concepts/xxx.md)`），**禁止** `[[wikilink]]`（GitHub 不渲染）；`[[wikilinks]]` 仅用于不进 git 的内容（日记、personal-journal、inbox）和 `wiki/`（知识图谱脚本依赖 `[[]]` 语法解析关系，勿转换）。External links 用 `[content-title](url)`，链接文本必须用内容标题而非平台名。
@@ -55,12 +55,12 @@ Core rules that apply everywhere:
 
 | Agent | File | Role |
 |-------|------|------|
-| `obsidian-agent` | `.Codex/agents/obsidian-agent.md` | Vault 操作主力：日记管理、任务追踪、笔记创建、wiki 页面 I/O |
-| `knowledge-extractor` | `.Codex/agents/knowledge-extractor.md` | 知识提取：从日记/文章中识别概念/方法/决策、提取 Claims |
-| `knowledge-maintainer` | `.Codex/agents/knowledge-maintainer.md` | 知识维护：更新置信度、标记 stale、生成摘要、刷新关联 |
-| `conflict-detector` | `.Codex/agents/conflict-detector.md` | 冲突检测：扫描 Claims 发现矛盾（只读） |
-| `editor-agent` | `.Codex/agents/editor-agent.md` | 文章编辑：质量润色、结构优化、格式统一 |
-| `cultivation-master` | `.Codex/agents/cultivation-master.md` | 修行陪伴导师：性命双修指导、打卡分析、经典导读、个人日记管理 |
+| `obsidian-agent` | `.claude/agents/obsidian-agent.md` | Vault 操作主力：日记管理、任务追踪、笔记创建、wiki 页面 I/O |
+| `knowledge-extractor` | `.claude/agents/knowledge-extractor.md` | 知识提取：从日记/文章中识别概念/方法/决策、提取 Claims |
+| `knowledge-maintainer` | `.claude/agents/knowledge-maintainer.md` | 知识维护：更新置信度、标记 stale、生成摘要、刷新关联 |
+| `conflict-detector` | `.claude/agents/conflict-detector.md` | 冲突检测：扫描 Claims 发现矛盾（只读） |
+| `editor-agent` | `.claude/agents/editor-agent.md` | 文章编辑：质量润色、结构优化、格式统一 |
+| `cultivation-master` | `.claude/agents/cultivation-master.md` | 修行陪伴导师：性命双修指导、打卡分析、经典导读、个人日记管理 |
 
 **路由规则**：
 - 日记/任务/笔记操作 → `obsidian-agent`（via `/obsidian` 或 `/daily`）
@@ -95,7 +95,7 @@ Core rules that apply everywhere:
 
 **Tavily MCP** is the default web search tool. Use `tavily_search`, `tavily_extract`, `tavily_crawl`, `tavily_map`, `tavily_research` instead of `WebSearch`. `WebFetch` can still be used for specific known URLs.
 
-- **URL 路由**：认证网站（chatgpt.com、docs.google.com、mp.weixin.qq.com 等）**必须直接用 Playwright**，禁止先试 WebFetch/tavily。详见 `.Codex/rules/url-routing.md`
+- **URL 路由**：认证网站（chatgpt.com、docs.google.com、mp.weixin.qq.com 等）**必须直接用 Playwright**，禁止先试 WebFetch/tavily。详见 `.claude/rules/url-routing.md`
 
 **qmd** is a local hybrid search engine (BM25 + vector + LLM reranking). Collection `mindforge` indexes all `.md` files.
 - Search: `qmd query "search term"` or `qmd search "keyword" -c mindforge`
@@ -141,7 +141,7 @@ When adding new knowledge to the vault:
 6. **Diagrams** — 按内容类型选工具：**流程/pipeline/时间线/阶段进度类必须用动态 SVG**（不要只写文字流程或 ASCII 箭头链）——SVG 原生 `animateMotion` 粒子 + CSS `@keyframes` 流动光带/呼吸脉冲，状态分层配色（已完成=青绿 `#2dd4bf` 流动、当前=琥珀 `#fbbf24` 脉冲、规划=灰暗 `#334155` 虚线），Obsidian/GitHub 均可渲染，参考样例 `asset/jalapeno-chip-pipeline-2026-08-26.svg` 与 `asset/jalapeno-timeline-2026-08-26.svg`；架构图/关系图 default to Excalidraw skill。所有图放入根 `asset/`，命名 `主题-YYYY-MM-DD.ext`，embed using `![alt](../asset/filename.ext)`
 7. **个性化记忆优先于默认行为** — 当 Memory 中的用户反馈与你的默认行为模式冲突时，**Memory 中的反馈优先**。具体执行：在做任何有多种方式的操作前（URL 访问、文件创建、格式选择等），先回忆 Memory 中是否有该场景的用户反馈，有则遵守，无则使用默认策略。
 
-- **记忆提权**：Memory 中的行为规则（"必须/禁止"）应提权到 AGENTS.md 或 Rules；背景知识留在 Memory。详见 `.Codex/rules/memory-promotion.md`，使用 `/memory-review` 定期审查。
+- **记忆提权**：Memory 中的行为规则（"必须/禁止"）应提权到 AGENTS.md 或 Rules；背景知识留在 Memory。详见 `.claude/rules/memory-promotion.md`，使用 `/memory-review` 定期审查。
 
 
 <!-- OMC:START -->
