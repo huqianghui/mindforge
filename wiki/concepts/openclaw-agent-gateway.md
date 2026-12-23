@@ -31,7 +31,6 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[openclaw-agent-gateway-c01]] Agent 本质上是一个循环，不是单次推理（0.5 · active）
-- [[openclaw-agent-gateway-c02]] 生产 Agent 网关需要五个递进阶段（0.5 · active）
 - [[openclaw-agent-gateway-c03]] Channel、Peer、Session 是三个常混淆的不同概念（0.75 · active）
 - [[openclaw-agent-gateway-c04]] OpenClaw 多 Agent 协作采用 Orchestrator Pattern，Gateway 不参与编排（0.75 · active）
 - [[openclaw-agent-gateway-c05]] 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）（0.75 · active）
@@ -40,6 +39,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 **也关于本页的 Claim**（主页面在别处）
 
 - [[hermes-agent-c05]] Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比（0.8 · stale）
+- [[openclaw-five-stage-gateway-c02]] 生产 Agent 网关需要五个递进阶段（0.5 · active）
 - [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（0.8 · stale）
 - [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（0.8 · active）
 

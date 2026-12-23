@@ -78,8 +78,11 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[openclaw-five-stage-gateway-c01]] Agent 本质上是一个循环，不是单次推理（0.5 · active）
 - [[openclaw-five-stage-gateway-c02]] 生产 Agent 网关需要五个递进阶段（0.5 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[openclaw-agent-gateway-c01]] Agent 本质上是一个循环，不是单次推理（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

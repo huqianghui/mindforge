@@ -5,3 +5,9 @@ aks-vs-aca-sandbox-c02	agent-sandbox-c02	2026-12-21
 feedback-loop-c04	reconciliation-loop-c01	2026-12-21
 reward-design-three-inputs-c05	llm-as-a-judge-c04	2026-12-21
 negative-feedback-c06	six-layer-thinking-loop-c01	2026-12-21
+voice-live-agent-c02	voice-cascaded-pipeline-c01	2026-12-23
+voice-live-agent-c04	cascaded-vs-e2e-voice-c01	2026-12-23
+voice-cascaded-pipeline-c02	cascaded-vs-e2e-voice-c01	2026-12-23
+speech-technology-stack-c02	voice-activity-detection-c02	2026-12-23
+openclaw-five-stage-gateway-c01	openclaw-agent-gateway-c01	2026-12-23
+openclaw-agent-gateway-c02	openclaw-five-stage-gateway-c02	2026-12-23

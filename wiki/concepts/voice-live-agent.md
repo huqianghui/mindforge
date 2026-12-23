@@ -31,9 +31,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.5 · active）
-- [[voice-live-agent-c02]] 低延迟关键在于组件重叠执行（0.5 · active）
 - [[voice-live-agent-c03]] 语音不是"界面层"那么简单（0.5 · active）
-- [[voice-live-agent-c04]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
 - [[voice-live-agent-c05]] Voice Agent 的真正难点在 Agent 而非语音（0.5 · active）
 - [[voice-live-agent-c06]] Azure Voice Live 是托管语音层——可挂 Realtime S2S、级联、混合式、BYOM 或 Agent（0.75 · active）
 - [[voice-live-agent-c07]] Voice Live API 采用 WebSocket + WebRTC 双通道架构（0.75 · active）
@@ -58,6 +56,11 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 - [[voice-live-agent-c26]] 客户端防限流最容易犯三类错——本地账本窗口比服务端窄、账本只活在内存里跨不过刷新、把限流当成永久失败；限流应解析 Retry after 等满再试一次（0.5 · stale）
 - [[voice-live-agent-c27]] 数字人配额是按生产形态定的，不是按开发形态——正常一次会话只花 1 次新建额度，开发时反复重开一分钟就能凑满；生产上真正的上限是同时在场 5 人，批量进场要排队（0.9 · active）
 - [[voice-live-agent-c28]] 服务端看不到的限制只能自己量，但测量工具本身也要校准——用"等待结束的时刻"反推窗口会把 60 秒报成 69 秒，一个会报错数字的工具比没有工具更糟（0.9 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
+- [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（0.5 · active）
 
 **说明本页关联的 Claim**
 

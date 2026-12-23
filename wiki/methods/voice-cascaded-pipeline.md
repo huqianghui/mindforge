@@ -68,8 +68,11 @@ related_methods: []
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（0.5 · active）
-- [[voice-cascaded-pipeline-c02]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
 - [[voice-cascaded-pipeline-c03]] Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机（0.5 · stale）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录
