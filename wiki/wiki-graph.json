@@ -2,7 +2,7 @@
   "generated_at": "2026-12-23",
   "stats": {
     "nodes": 209,
-    "links": 935,
+    "links": 934,
     "orphan_links_removed": 0,
     "claims": 1315,
     "claims_multi_about": 363,
@@ -58845,12 +58845,6 @@
       "relation_type": "uses",
       "description": "语音技术栈的传输层依赖协议选型",
       "support": "无依据"
-    },
-    {
-      "source": "speech-technology-stack",
-      "target": "end-of-turn-detection",
-      "relation_type": "untyped",
-      "description": ""
     },
     {
       "source": "system-one-model",

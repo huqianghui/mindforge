@@ -378,6 +378,18 @@ def main():
         if l["relation_type"] != "untyped"
         or frozenset((l["source"], l["target"])) not in typed_pairs
     ]
+    # Untyped edges carry no direction: when two pages list each other in `related`,
+    # keep a single edge for the pair instead of one per side.
+    seen_untyped: set[frozenset] = set()
+    deduped = []
+    for l in all_links:
+        if l["relation_type"] == "untyped":
+            pair = frozenset((l["source"], l["target"]))
+            if pair in seen_untyped:
+                continue
+            seen_untyped.add(pair)
+        deduped.append(l)
+    all_links = deduped
 
     # Parse categories and assign to nodes
     categories = parse_categories(INDEX_FILE)
