@@ -46,11 +46,12 @@ RELATION_COLORS = {
     "constrains": "#E67E22", "contrasts": "#1ABC9C", "part-of": "#F39C12",
     "uses": "#2ECC71", "produces": "#B07CD8", "addresses": "#16A085",
     "is-a": "#E84393",
+    "belongs-to": "#34495E",
 }
 RELATION_LABELS = {
     "implements": "实现", "grounds": "基础", "extends": "扩展", "constrains": "约束",
     "contrasts": "对比", "part-of": "部分", "uses": "使用", "produces": "产出",
-    "addresses": "解决", "is-a": "是一种",
+    "addresses": "解决", "is-a": "是一种", "belongs-to": "归属",
 }
 FONT = "PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
 EASE, LINEAR = "0.45 0 0.25 1", "0 0 1 1"

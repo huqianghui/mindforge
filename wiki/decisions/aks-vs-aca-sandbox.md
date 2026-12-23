@@ -75,7 +75,7 @@ related_methods:
 
 **说明本页关联的 Claim**
 
-- 本页 `part-of` [[agent-sandbox]]：[[aks-vs-aca-sandbox-c01]]
+- 本页 `belongs-to` [[agent-sandbox]]：[[aks-vs-aca-sandbox-c01]]
 - 本页 `uses` [[kata-containers]]：[[agent-sandbox-c02]]
 <!-- CLAIMS:END -->
 
@@ -85,7 +85,7 @@ related_methods:
 
 ## 关联概念
 
-- [[agent-sandbox]] — `part-of` 执行平面隔离层的选型
+- [[agent-sandbox]] — `belongs-to` 执行平面隔离层的选型
 - [[kata-containers]] — `uses` 选项 A 的隔离原语
 - [[aca-sandboxes]] — `uses` 选项 B
 
@@ -102,3 +102,4 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 aks-vs-aca-sandbox `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ba8a3954
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 aks-vs-aca-sandbox `belongs-to` agent-sandbox；去掉关系 aks-vs-aca-sandbox `part-of` agent-sandbox｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 9c17d91a

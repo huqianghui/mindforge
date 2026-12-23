@@ -34,7 +34,7 @@ JOURNAL_DIR = "daily-work-item"
 
 VALID_RELATION_TYPES = {
     "implements", "grounds", "extends", "constrains",
-    "contrasts", "part-of", "uses", "produces", "addresses", "is-a",
+    "contrasts", "part-of", "uses", "produces", "addresses", "is-a", "belongs-to",
 }
 
 # --- Regex patterns ---

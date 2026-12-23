@@ -60,7 +60,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 **说明本页关联的 Claim**
 
 - [[cost-per-task]] `uses` 本页：[[llm-serving-c04]]
-- [[hybrid-inference-framework-selection]] `part-of` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
+- [[hybrid-inference-framework-selection]] `belongs-to` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 - 本页 `grounds` [[cost-per-task]]：[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 

@@ -28,7 +28,7 @@ CLAIM_TEXT = _claimstore.claims_text_by_page()
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLE_DIRS = ["Notes", "Azure", "paper", "book", "product"]
 WIKI_DIRS = ["wiki/concepts", "wiki/methods", "wiki/decisions"]
-HIER_RELS = ("is-a", "part-of", "implements", "extends")  # is-a 2026-12-23 起是第十种关系，也是层级关系
+HIER_RELS = ("is-a", "part-of", "belongs-to", "implements", "extends")  # is-a 2026-12-23 起是第十种关系，也是层级关系
 UNVERIFIED = re.compile(r"未实测|未做|没有做|设计推论|单一实现|单环境|未验证|待验证|尚未实测|未横向实测")
 TENSION = re.compile(r"两种说法|一处说|说法不一")
 # 太泛的 tag 不算概念候选

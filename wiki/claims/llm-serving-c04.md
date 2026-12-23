@@ -9,7 +9,7 @@ tags:
 ### Claim: 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本
 - **ID**：llm-serving-c04
 - **关于**：[[llm-serving]]、[[hybrid-inference-framework-selection]]、[[cost-per-task]]
-- **关于关系**：[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]；[[llm-serving]] `grounds` [[cost-per-task]]；[[cost-per-task]] `uses` [[llm-serving]]
+- **关于关系**：[[hybrid-inference-framework-selection]] `belongs-to` [[llm-serving]]；[[llm-serving]] `grounds` [[cost-per-task]]；[[cost-per-task]] `uses` [[llm-serving]]
 - **来源**：[[SGLang与vLLM的基因之争]]、[[线性注意力时代的推理架构系列03：vLLM与SGLang]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:04｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e12a3d3b
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜关于关系 hybrid-inference-framework-selection `p…→hybrid-inference-framework-selection `b…｜不变｜关于关系随边改为 belongs-to｜校验 7b9344f8

@@ -107,7 +107,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 ## 关联概念
 
-- [[agent-platform]] — `part-of` 在 Foundry 这个托管 agent platform 上的类型选择
+- [[agent-platform]] — `belongs-to` 在 Foundry 这个托管 agent platform 上的类型选择
 - [[copilot-studio]] — `contrasts` Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层
 - [[copilot-studio-harness-selection]] — `contrasts` 同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线
 - [[a2a-protocol]] — `uses` Workflow Agent 退役后，跨 agent 编排下沉到 Hosted Agent 内的 harness，agent 之间经 A2A 互调
@@ -129,3 +129,4 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 foundry-agent-type-selection `constrains` agent-session-control-plane｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 9a44a37d
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 foundry-agent-type-selection `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9a44a37d
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 foundry-agent-type-selection `belongs-to` agent-platform；去掉关系 foundry-agent-type-selection `part-of` agent-platform｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 48cb485f

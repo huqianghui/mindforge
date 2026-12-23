@@ -147,7 +147,7 @@ related_methods: []
 
 ## 关联概念
 
-- [[agent-runtime]] — `part-of` 自建 agent runtime 的形态选择
+- [[agent-runtime]] — `belongs-to` 自建 agent runtime 的形态选择
 - [[agent-session-control-plane]] — `uses` 选项 A 的会话平面全部机制
 - [[actor-snapshot-scheduling]] — `uses` 会话调度靠快照换出执行单元，常驻实例不需要这一层
 - [[agent-sandbox]] — `uses` 两种形态共用的 Kata 隔离与沙箱底线
@@ -173,3 +173,4 @@ related_methods: []
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 resident-vs-session-agent-runtime `constrains` credential-out-of-sandbox；去掉关系 resident-vs-session-agent-runtime `constrains` relationship-based-access-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 629ee4ff
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 resident-vs-session-agent-runtime `extends` foundry-agent-type-selection；批准关系 resident-vs-session-agent-runtime `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 629ee4ff
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 resident-vs-session-agent-runtime `belongs-to` agent-runtime；去掉关系 resident-vs-session-agent-runtime `part-of` agent-runtime｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 ac4ec9f3

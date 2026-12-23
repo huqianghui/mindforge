@@ -77,7 +77,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
 - [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]、[[agent-sandbox-c25]]
 - 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
-- [[aks-vs-aca-sandbox]] `part-of` 本页：[[aks-vs-aca-sandbox-c01]]
+- [[aks-vs-aca-sandbox]] `belongs-to` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
 - [[kata-containers]] `part-of` 本页：[[agent-sandbox-c01]]

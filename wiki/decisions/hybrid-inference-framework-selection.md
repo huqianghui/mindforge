@@ -78,7 +78,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[cost-per-task]] `grounds` 本页：[[hybrid-inference-framework-selection-c04]]
-- 本页 `part-of` [[llm-serving]]：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
+- 本页 `belongs-to` [[llm-serving]]：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -89,7 +89,7 @@ related:
 
 ## 关联概念
 
-- [[llm-serving]] — `part-of` 推理服务里单机引擎的选型
+- [[llm-serving]] — `belongs-to` 推理服务里单机引擎的选型
 - [[prefix-caching]] — `addresses` 本决策是 prefix caching 在 Hybrid 模型上失效后的框架应对方案
 
 ## 来源
@@ -102,3 +102,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 hybrid-inference-framework-selection `constrains` hybrid-linear-attention-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 81458d8c
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 hybrid-inference-framework-selection `belongs-to` llm-serving；去掉关系 hybrid-inference-framework-selection `part-of` llm-serving｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 397423a3

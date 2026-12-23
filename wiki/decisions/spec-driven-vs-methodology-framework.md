@@ -77,7 +77,7 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 
 ## 关联概念
 
-- [[spec-driven-development]] — `part-of` 规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选
+- [[spec-driven-development]] — `belongs-to` 规范驱动开发相关的框架取舍：方法论框架与规范驱动工具怎么选
 - [[three-layer-plugin-architecture]] — `produces` 决策产物：GSD + Superpowers + gstack 三层架构
 
 ## 关联方法
@@ -95,3 +95,4 @@ Vibe Coding 生态中存在多个框架（GSD、SpecKit、OpenSpec、Superpowers
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 spec-driven-vs-methodology-framework `grounds` framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d9c217e4
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 spec-driven-vs-methodology-framework `part-of` spec-driven-development｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d9c217e4
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 spec-driven-vs-methodology-framework `belongs-to` spec-driven-development；去掉关系 spec-driven-vs-methodology-framework `part-of` spec-driven-development｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 8132b5e7

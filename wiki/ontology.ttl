@@ -54,7 +54,7 @@ mf:contrasts a owl:ObjectProperty , owl:SymmetricProperty ;
 
 mf:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:label "组成"@zh , "part-of"@en ;
-    rdfs:comment "含义：A 是 B 的一个组件、层、阶段或子系统；子主题归入上层主题或领域根；决策归入它所属的概念。判断标准：\"B 由 A 等组成\"读得通；A 拿到别处也能用，不影响它是 B 的一部分。逻辑性质：可传递"@zh ;
+    rdfs:comment "含义：A 是 B 的一个组件、层、阶段或子系统；子主题归入上层主题或领域根。判断标准：\"B 由 A 等组成\"读得通；A 拿到别处也能用，不影响它是 B 的一部分。逻辑性质：可传递"@zh ;
     rdfs:subPropertyOf mf:relatedTo ;
     rdfs:domain mf:Node ; rdfs:range mf:Node .
 
@@ -73,5 +73,11 @@ mf:produces a owl:ObjectProperty ;
 mf:addresses a owl:ObjectProperty ;
     rdfs:label "解决"@zh , "addresses"@en ;
     rdfs:comment "含义：A 解决/缓解 B 这个问题。判断标准：B 是一个问题或失效，A 存在就是为了化解它。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:belongsTo a owl:ObjectProperty ;
+    rdfs:label "归属"@zh , "belongs-to"@en ;
+    rdfs:comment "含义：决策 A 是在概念 B 的范围里做的一个选择。判断标准：A 是决策，\"这是在 B 里做的一个选择\"读得通。逻辑性质：无"@zh ;
     rdfs:subPropertyOf mf:relatedTo ;
     rdfs:domain mf:Node ; rdfs:range mf:Node .

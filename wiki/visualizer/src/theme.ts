@@ -17,6 +17,7 @@ export const RELATION_COLORS: Record<string, string> = {
   produces: '#8E44AD',
   addresses: '#16A085',
   'is-a': '#E84393',
+  'belongs-to': '#34495E',
   untyped: '#95A5A6',
 };
 
@@ -58,6 +59,7 @@ export const RELATION_TYPE_LABELS: Record<string, string> = {
   produces: '产出',
   addresses: '解决',
   'is-a': '是一种',
+  'belongs-to': '归属',
   untyped: '未分类',
 };
 

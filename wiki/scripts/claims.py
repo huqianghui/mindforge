@@ -127,7 +127,7 @@ DECISION_NOT_SOURCE = ("grounds", "constrains", "implements")
 
 
 def direction_errors(edges) -> list[str]:
-    """必然写反的方向：决策做 grounds / constrains / implements 的源头；part-of 指向决策；
+    """必然写反的方向：决策做 grounds / constrains / implements 的源头；决策出现在 part-of 两端（应改用 belongs-to）；belongs-to 起点不是决策；
     A implements B 的同时 B part-of A（实现不是抽象的整体，part-of 是写反了的重复）。"""
     kinds = {slug: page_type(p) for slug, p in page_files().items()}
     errs = []
@@ -135,8 +135,11 @@ def direction_errors(edges) -> list[str]:
     for (s, t, d) in sorted(es):
         if kinds.get(s) == "decision" and t in DECISION_NOT_SOURCE:
             errs.append(f"方向写反：决策 {s} `{t}` {d}——{t} 应由 {d} 指向决策，写在 {d} 一侧")
-        if t == "part-of" and kinds.get(d) == "decision" and kinds.get(s) != "decision":
-            errs.append(f"方向写反：{s} `part-of` 决策 {d}——决策归属于概念，应写成 {d} `part-of` {s}")
+        if t == "part-of" and "decision" in (kinds.get(s), kinds.get(d)):
+            dec, other = (s, d) if kinds.get(s) == "decision" else (d, s)
+            errs.append(f"类型用错：{s} `part-of` {d}——决策不做组成的两端，决策归属于概念写成 {dec} `belongs-to` {other}")
+        if t == "belongs-to" and (kinds.get(s) != "decision" or kinds.get(d) == "decision"):
+            errs.append(f"类型用错：{s} `belongs-to` {d}——归属只用于决策指向它所属的概念或方法")
         if t == "implements" and (d, "part-of", s) in es:
             errs.append(f"重复且写反：{s} `implements` {d}，同时 {d} `part-of` {s}——删掉 {d} 里的 part-of 行")
     return errs

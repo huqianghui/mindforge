@@ -9,7 +9,7 @@ tags:
 ### Claim: 框架按部署规模选型——llama.cpp/SGLang/vLLM 三档
 - **ID**：hybrid-inference-framework-selection-c01
 - **关于**：[[hybrid-inference-framework-selection]]、[[llm-serving]]
-- **关于关系**：[[hybrid-inference-framework-selection]] `part-of` [[llm-serving]]
+- **关于关系**：[[hybrid-inference-framework-selection]] `belongs-to` [[llm-serving]]
 - **来源**：[[2026-06-22-周一]]
 - **首次出现**：2026-06-22
 - **最近更新**：2026-11-07
@@ -34,3 +34,4 @@ tags:
 
 - 2026-12-23 12:04｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持、第三方文章/支持、第三方文章/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8c7a2038
 - 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 08688b36
+- 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜关于关系 hybrid-inference-framework-selection `p…→hybrid-inference-framework-selection `b…｜不变｜关于关系随边改为 belongs-to｜校验 7d2b1fea

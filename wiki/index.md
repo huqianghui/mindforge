@@ -72,9 +72,9 @@ tags:
 
 wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] — \`relation-type\` 描述`
 
-完整定义见 [[_relations]]（10 种类型 + 判断标准 + 示例 + 扩展指南）。
+完整定义见 [[_relations]]（11 种类型 + 判断标准 + 示例 + 扩展指南）。
 
-速查：`implements` / `grounds` / `extends` / `constrains` / `contrasts` / `part-of` / `uses` / `produces` / `addresses` / `is-a`
+速查：`implements` / `grounds` / `extends` / `constrains` / `contrasts` / `part-of` / `uses` / `produces` / `addresses` / `is-a` / `belongs-to`
 
 ## 概念索引
 
