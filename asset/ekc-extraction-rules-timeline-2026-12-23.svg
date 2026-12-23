@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1202" width="1360" height="1202" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="1360" height="1202" fill="#fcfcfa"/>
+<text x="60" y="58" font-size="26" font-weight="700" fill="#111827">抽取规则是怎么一条条长出来的（2026）</text>
+<text x="60" y="92" font-size="16" fill="#4b5563">每条规则上面一行是规则，下面两行是逼出它的那个错误</text>
+<rect x="60" y="112" width="22" height="16" rx="3" fill="#eff4ff" stroke="#2563eb" stroke-width="2"/>
+<text x="92" y="126" font-size="14" fill="#374151">节点的规则</text>
+<rect x="210" y="112" width="22" height="16" rx="3" fill="#e9f8f3" stroke="#0f9d7a" stroke-width="2"/>
+<text x="242" y="126" font-size="14" fill="#374151">关系的规则</text>
+<line x1="680" y1="160" x2="680" y2="1113.0" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>
+<line x1="640" y1="229.0" x2="680" y2="229.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="229.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="702" y="235.0" text-anchor="start" font-size="16" font-weight="700" fill="#2563eb">04-13</text>
+<rect x="80" y="170" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="102" y="206" font-size="18" font-weight="700" fill="#111827">三类节点 + 八种关系</text>
+<text x="102" y="238" font-size="15" fill="#4b5563">一种格式装不下是什么、怎么做、为什么；</text>
+<text x="102" y="264" font-size="15" fill="#4b5563">关联描述各写各的，没法用程序查</text>
+<line x1="720" y1="325.0" x2="680" y2="325.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="325.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="658" y="331.0" text-anchor="end" font-size="16" font-weight="700" fill="#2563eb">04-17</text>
+<rect x="720" y="266" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="742" y="302" font-size="18" font-weight="700" fill="#111827">原子概念要同时满足三条</text>
+<text x="742" y="334" font-size="15" fill="#4b5563">只抽复合概念，负反馈、ReAct 这类</text>
+<text x="742" y="360" font-size="15" fill="#4b5563">基础概念没有自己的节点</text>
+<line x1="640" y1="421.0" x2="680" y2="421.0" stroke="#0f9d7a" stroke-width="2"/>
+<circle cx="680" cy="421.0" r="9" fill="#ffffff" stroke="#0f9d7a" stroke-width="3"/>
+<text x="702" y="427.0" text-anchor="start" font-size="16" font-weight="700" fill="#0f9d7a">07-01</text>
+<rect x="80" y="362" width="560" height="118" rx="12" fill="#e9f8f3" stroke="#0f9d7a" stroke-width="1.6"/>
+<text x="102" y="398" font-size="18" font-weight="700" fill="#111827">有向边只在起点声明；加第九种“解决”</text>
+<text x="102" y="430" font-size="15" fill="#4b5563">两边各写一条，图里出现矛盾的边；</text>
+<text x="102" y="456" font-size="15" fill="#4b5563">“解决”借用“约束”，方向正好相反</text>
+<line x1="720" y1="517.0" x2="680" y2="517.0" stroke="#0f9d7a" stroke-width="2"/>
+<circle cx="680" cy="517.0" r="9" fill="#ffffff" stroke="#0f9d7a" stroke-width="3"/>
+<text x="658" y="523.0" text-anchor="end" font-size="16" font-weight="700" fill="#0f9d7a">09-06</text>
+<rect x="720" y="458" width="560" height="118" rx="12" fill="#e9f8f3" stroke="#0f9d7a" stroke-width="1.6"/>
+<text x="742" y="494" font-size="18" font-weight="700" fill="#111827">方向看语义，不看节点类型</text>
+<text x="742" y="526" font-size="15" fill="#4b5563">“典型方向”按字面理解，</text>
+<text x="742" y="552" font-size="15" fill="#4b5563">和大多数边的实际用法对不上</text>
+<line x1="640" y1="613.0" x2="680" y2="613.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="613.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="702" y="619.0" text-anchor="start" font-size="16" font-weight="700" fill="#2563eb">10-02</text>
+<rect x="80" y="554" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="102" y="590" font-size="18" font-weight="700" fill="#111827">英文 title，中文名放别名第一项</text>
+<text x="102" y="622" font-size="15" fill="#4b5563">纯中文标题，按英文检索不到</text>
+<line x1="720" y1="709.0" x2="680" y2="709.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="709.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="658" y="715.0" text-anchor="end" font-size="16" font-weight="700" fill="#2563eb">11-07</text>
+<rect x="720" y="650" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="742" y="686" font-size="18" font-weight="700" fill="#111827">三支柱产品各自建节点</text>
+<text x="742" y="718" font-size="15" fill="#4b5563">按“产品名不建节点”的先例，</text>
+<text x="742" y="744" font-size="15" fill="#4b5563">漏掉了 GitHub Copilot</text>
+<line x1="640" y1="805.0" x2="680" y2="805.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="805.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="702" y="811.0" text-anchor="start" font-size="16" font-weight="700" fill="#2563eb">11-16</text>
+<rect x="80" y="746" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="102" y="782" font-size="18" font-weight="700" fill="#111827">上层概念必须建节点</text>
+<text x="102" y="814" font-size="15" fill="#4b5563">以“撑不起来”为由不建，</text>
+<text x="102" y="840" font-size="15" fill="#4b5563">图里看不出层级</text>
+<line x1="720" y1="901.0" x2="680" y2="901.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="680" cy="901.0" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<text x="658" y="907.0" text-anchor="end" font-size="16" font-weight="700" fill="#2563eb">11-24</text>
+<rect x="720" y="842" width="560" height="118" rx="12" fill="#eff4ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="742" y="878" font-size="18" font-weight="700" fill="#111827">书、论文、文章用同一把尺子</text>
+<text x="742" y="910" font-size="15" fill="#4b5563">一本读书笔记被判为“非技术”，</text>
+<text x="742" y="936" font-size="15" fill="#4b5563">没有进库</text>
+<line x1="640" y1="997.0" x2="680" y2="997.0" stroke="#0f9d7a" stroke-width="2"/>
+<circle cx="680" cy="997.0" r="9" fill="#ffffff" stroke="#0f9d7a" stroke-width="3"/>
+<text x="702" y="1003.0" text-anchor="start" font-size="16" font-weight="700" fill="#0f9d7a">12-21</text>
+<rect x="80" y="938" width="560" height="118" rx="12" fill="#e9f8f3" stroke="#0f9d7a" stroke-width="1.6"/>
+<text x="102" y="974" font-size="18" font-weight="700" fill="#111827">层级只在子节点一侧写；校验镜像边</text>
+<text x="102" y="1006" font-size="15" fill="#4b5563">“上层节点补反向”和方向规则冲突，</text>
+<text x="102" y="1032" font-size="15" fill="#4b5563">镜像边又长了回来</text>
+<line x1="720" y1="1093.0" x2="680" y2="1093.0" stroke="#0f9d7a" stroke-width="2"/>
+<circle cx="680" cy="1093.0" r="9" fill="#ffffff" stroke="#0f9d7a" stroke-width="3"/>
+<text x="658" y="1099.0" text-anchor="end" font-size="16" font-weight="700" fill="#0f9d7a">12-23</text>
+<rect x="720" y="1034" width="560" height="118" rx="12" fill="#e9f8f3" stroke="#0f9d7a" stroke-width="1.6"/>
+<text x="742" y="1070" font-size="18" font-weight="700" fill="#111827">新边要有 Claim 支撑或人批准</text>
+<text x="742" y="1102" font-size="15" fill="#4b5563">每种关系都写了判断标准，</text>
+<text x="742" y="1128" font-size="15" fill="#4b5563">但没有东西检查边有没有依据</text>
+</svg>
