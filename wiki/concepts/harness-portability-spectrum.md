@@ -30,14 +30,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.8 · active）
-- [[harness-portability-spectrum-c02]] skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证（0.9 · active）
-- [[harness-portability-spectrum-c03]] 可移植性有两个维度——文本可发现性 ≠ runtime 可执行性（0.75 · active）
-- [[harness-portability-spectrum-c04]] 纯文本资产的维护成本低一个量级——收敛到 skill 后测试从"跑代码"变成"eval campaign"（0.75 · active）
-- [[harness-portability-spectrum-c05]] "搬家工具"成为产品类目——切换成本真实存在但正在被工程化消解，可流动的只有可移植层（0.75 · stale）
-- [[harness-portability-spectrum-c06]] harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime（0.7 · active）
-- [[harness-portability-spectrum-c07]] 一个控制面托管多种编码 CLI 时，模型协议差异可以压到网关一层——Claude Code 的 Messages 经网关转成 Responses 调 GPT 模型实测可用，同一修 bug 任务与原生 Codex 看不出差别（0.8 · active）
-- [[harness-portability-spectrum-c08]] harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机（0.8 · active）
+- [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.5 · active）
+- [[harness-portability-spectrum-c02]] skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证（0.75 · active）
+- [[harness-portability-spectrum-c03]] 可移植性有两个维度——文本可发现性 ≠ runtime 可执行性（0.5 · active）
+- [[harness-portability-spectrum-c04]] 纯文本资产的维护成本低一个量级——收敛到 skill 后测试从"跑代码"变成"eval campaign"（0.5 · active）
+- [[harness-portability-spectrum-c05]] "搬家工具"成为产品类目——切换成本真实存在但正在被工程化消解，可流动的只有可移植层（0.5 · stale）
+- [[harness-portability-spectrum-c06]] harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime（0.5 · active）
+- [[harness-portability-spectrum-c07]] 一个控制面托管多种编码 CLI 时，模型协议差异可以压到网关一层——Claude Code 的 Messages 经网关转成 Responses 调 GPT 模型实测可用，同一修 bug 任务与原生 Codex 看不出差别（0.9 · active）
+- [[harness-portability-spectrum-c08]] harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机（0.9 · active）
 
 **说明本页关联的 Claim**
 

@@ -33,21 +33,21 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[model-harness-codesign-c01]] Agent = Model + Harness——模型是引擎，harness 是整辆车（0.9 · active）
-- [[model-harness-codesign-c02]] 多模型适配成本是 per-model prompt × tool × 会话管理的笛卡尔积——"The harness is the product"（0.9 · active）
-- [[model-harness-codesign-c03]] 第一方绑定的结构性优势在训练时对齐——接口层差异可推理时适配，能力层差异不能（0.8 · active）
-- [[model-harness-codesign-c04]] ChatGPT Work 发布印证第一方 harness 泛化路线——Codex 从开发者工具变成通用工作 harness（0.85 · active）
-- [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.8 · active）
-- [[model-harness-codesign-c06]] 垂直一体化与水平生态将长期共存——多模型路线的生态位是选择权、路由红利与评测护城河（0.75 · active）
-- [[model-harness-codesign-c07]] 多 agent 编排的路线对垒是"显式图 vs 隐式图"——图的运维才是护城河，历史经验站在显式一边（0.9 · active）
-- [[model-harness-codesign-c08]] co-design 下沉到硅层——模型+软件栈+芯片同司联合优化；服务端工具全家桶是第一方绑定的隐性福利（0.8 · stale）
-- [[model-harness-codesign-c09]] 搜索挂载点决定覆盖面——挂推理 API 随模型走、挂应用入口只随入口走；能力归属跟请求落点走、不跟产品形态走（0.8 · active）
-- [[model-harness-codesign-c10]] 多模型阵营内部按"可分解程度"再分层——插件化/自改源码/SDK 分层/协议标准化四种"可拆"实现（0.7 · active）
-- [[model-harness-codesign-c11]] Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层（0.8 · active）
-- [[model-harness-codesign-c12]] 工具调用形态是一条 Direct → CodeMode → CodeModeOnly 光谱——能力做成「更多的工具」vs 做成「一种语言」（0.8 · active）
-- [[model-harness-codesign-c13]] 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截（0.7 · active）
+- [[model-harness-codesign-c01]] Agent = Model + Harness——模型是引擎，harness 是整辆车（0.75 · active）
+- [[model-harness-codesign-c02]] 多模型适配成本是 per-model prompt × tool × 会话管理的笛卡尔积——"The harness is the product"（0.75 · active）
+- [[model-harness-codesign-c03]] 第一方绑定的结构性优势在训练时对齐——接口层差异可推理时适配，能力层差异不能（0.5 · active）
+- [[model-harness-codesign-c04]] ChatGPT Work 发布印证第一方 harness 泛化路线——Codex 从开发者工具变成通用工作 harness（0.75 · active）
+- [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.5 · active）
+- [[model-harness-codesign-c06]] 垂直一体化与水平生态将长期共存——多模型路线的生态位是选择权、路由红利与评测护城河（0.5 · active）
+- [[model-harness-codesign-c07]] 多 agent 编排的路线对垒是"显式图 vs 隐式图"——图的运维才是护城河，历史经验站在显式一边（0.75 · active）
+- [[model-harness-codesign-c08]] co-design 下沉到硅层——模型+软件栈+芯片同司联合优化；服务端工具全家桶是第一方绑定的隐性福利（0.5 · stale）
+- [[model-harness-codesign-c09]] 搜索挂载点决定覆盖面——挂推理 API 随模型走、挂应用入口只随入口走；能力归属跟请求落点走、不跟产品形态走（0.75 · active）
+- [[model-harness-codesign-c10]] 多模型阵营内部按"可分解程度"再分层——插件化/自改源码/SDK 分层/协议标准化四种"可拆"实现（0.75 · active）
+- [[model-harness-codesign-c11]] Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层（0.75 · active）
+- [[model-harness-codesign-c12]] 工具调用形态是一条 Direct → CodeMode → CodeModeOnly 光谱——能力做成「更多的工具」vs 做成「一种语言」（0.75 · active）
+- [[model-harness-codesign-c13]] 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截（0.75 · active）
 - [[model-harness-codesign-c14]] 会被后训练吃掉的推理端循环，是验证器便宜、公开、厂商也拿得到的那部分（编译、单测、渲染比对、物理仿真）；留下来的是验证器在自己手里的部分——业务口径、客户数据、专家判断、私有评估集（0.5 · active）
-- [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.4 · active）
+- [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.5 · active）
 
 **说明本页关联的 Claim**
 

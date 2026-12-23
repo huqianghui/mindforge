@@ -58,14 +58,14 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（0.8 · active）
 - [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（0.7 · active）
 - [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（0.6 · active）
-- [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.8 · active）
+- [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（0.5 · active）
 - [[mcp-vs-cli-c01]] MCP 曾有严重的 context 膨胀问题，tool search 延迟加载已大幅缓解（0.75 · active）
 - [[mcp-vs-cli-c04]] MCP 与 CLI 应共存互补（0.75 · active）
 - [[mcp-vs-cli-c05]] Azure Skills 是 MCP/CLI 共存互补的最佳实战案例（0.75 · active）
 - [[mcp-vs-cli-c06]] WebMCP 把工具集成的选型从 MCP/CLI 二元扩展为三层——自家页面场景的最优解（0.75 · active）
 - [[mcp-vs-cli-c07]] MCP 的非典型用法——同一产品内部 CLI↔native helper 的解耦协议（0.9 · active）
 - [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（0.9 · active）
-- [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.8 · active）
+- [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（0.5 · active）
 - [[model-routing-c03]] 模型路由的价值是 Pattern 而非具体 repo——MCP 让它平台无关（0.8 · active）
 - [[notion-as-ai-layer-c03]] Notion 已提供官方托管 MCP——MCP 从关键变量变成现实接口（0.5 · active）
 - [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）

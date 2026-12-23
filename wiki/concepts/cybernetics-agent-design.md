@@ -51,7 +51,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.85 · active）
+- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.5 · active）
 
 **说明本页关联的 Claim**
 

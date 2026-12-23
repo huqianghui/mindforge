@@ -37,30 +37,30 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（0.85 · active）
-- [[harness-engineering-c02]] 三家公司独立演化出同一套 Harness 设计范式（0.85 · active）
-- [[harness-engineering-c03]] Agent 的两种典型失败模式是系统设计问题而非模型能力问题（0.8 · active）
-- [[harness-engineering-c04]] 级联失败是 Harness Engineering 出现的核心驱动力（0.85 · active）
-- [[harness-engineering-c05]] OpenAI 的 Harness Engineering 五大支柱（0.8 · active）
-- [[harness-engineering-c06]] Agent 的智能来自 model，可靠性来自 harness（0.85 · active）
-- [[harness-engineering-c07]] "Agent = Model, Not Framework" 是一个工程立场（0.7 · active）
-- [[harness-engineering-c08]] Meta-Harness 论文给出了更精确的 Harness 定义——聚焦信息管道（0.8 · active）
-- [[harness-engineering-c09]] Harness 优化可被自动化为搜索问题（0.8 · active）
-- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.85 · active）
-- [[harness-engineering-c11]] Claude Code 的 98.4% 代码是运行基础设施，决策逻辑只占约 1.6%（0.8 · active）
-- [[harness-engineering-c12]] 多模型 harness 必须自建三层评测体系——离线 benchmark → PR 门禁 → 生产 A/B（0.9 · active）
-- [[harness-engineering-c13]] Agent 行为回归是传统 CI 测不出的新回归类别——今天的门禁靠作者自我申报触发（0.85 · active）
-- [[harness-engineering-c14]] InkOS 在 AI 小说创作领域独立发现了 Harness Engineering 的核心范式——跨领域验证（0.8 · active）
-- [[harness-engineering-c15]] AI Agent 创作存在三种范式——纯多 Agent / Agent+微调 / Harness 驱动（0.7 · active）
-- [[harness-engineering-c16]] V-Model 双轨把"凡可确定性计算的绝不交给 LLM"应用到合规领域（0.7 · active）
-- [[harness-engineering-c17]] 选 harness 就是选行为语义——Copilot Studio 三 harness 并存；扩展机制"离模型越近越可移植"（0.75 · active）
-- [[harness-engineering-c18]] 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端（0.9 · active）
-- [[harness-engineering-c19]] Agentic Engineering 是学科，Harness Engineering 是其中"怎么控制 agent"的技术方法；harness 不是 agent、prompt 或 workflow，而是持续回答五个问题的系统（0.65 · active）
-- [[harness-engineering-c20]] 人和 agent 的分工按 Delegate → Review → Own 三档划——可行性分析、脚手架、测试、文档委派出去，架构对齐与安全合规人来审，优先级、新抽象和生产签核人来拥有；开发流程各阶段按这三档配模型和工具（0.6 · active）
+- [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（0.5 · active）
+- [[harness-engineering-c02]] 三家公司独立演化出同一套 Harness 设计范式（0.5 · active）
+- [[harness-engineering-c03]] Agent 的两种典型失败模式是系统设计问题而非模型能力问题（0.5 · active）
+- [[harness-engineering-c04]] 级联失败是 Harness Engineering 出现的核心驱动力（0.5 · active）
+- [[harness-engineering-c05]] OpenAI 的 Harness Engineering 五大支柱（0.75 · active）
+- [[harness-engineering-c06]] Agent 的智能来自 model，可靠性来自 harness（0.5 · active）
+- [[harness-engineering-c07]] "Agent = Model, Not Framework" 是一个工程立场（0.5 · active）
+- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.5 · active）
+- [[harness-engineering-c11]] Claude Code 的 98.4% 代码是运行基础设施，决策逻辑只占约 1.6%（0.5 · active）
+- [[harness-engineering-c12]] 多模型 harness 必须自建三层评测体系——离线 benchmark → PR 门禁 → 生产 A/B（0.75 · active）
+- [[harness-engineering-c13]] Agent 行为回归是传统 CI 测不出的新回归类别——今天的门禁靠作者自我申报触发（0.5 · active）
+- [[harness-engineering-c14]] InkOS 在 AI 小说创作领域独立发现了 Harness Engineering 的核心范式——跨领域验证（0.5 · active）
+- [[harness-engineering-c15]] AI Agent 创作存在三种范式——纯多 Agent / Agent+微调 / Harness 驱动（0.75 · active）
+- [[harness-engineering-c16]] V-Model 双轨把"凡可确定性计算的绝不交给 LLM"应用到合规领域（0.5 · active）
+- [[harness-engineering-c17]] 选 harness 就是选行为语义——Copilot Studio 三 harness 并存；扩展机制"离模型越近越可移植"（0.5 · active）
+- [[harness-engineering-c18]] 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端（0.75 · active）
+- [[harness-engineering-c19]] Agentic Engineering 是学科，Harness Engineering 是其中"怎么控制 agent"的技术方法；harness 不是 agent、prompt 或 workflow，而是持续回答五个问题的系统（0.5 · active）
+- [[harness-engineering-c20]] 人和 agent 的分工按 Delegate → Review → Own 三档划——可行性分析、脚手架、测试、文档委派出去，架构对齐与安全合规人来审，优先级、新抽象和生产签核人来拥有；开发流程各阶段按这三档配模型和工具（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
+- [[meta-harness-c01]] Meta-Harness 给出了比业界主流更精确的 Harness 定义（0.75 · active）
+- [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（0.75 · active）
 
 **说明本页关联的 Claim**
 

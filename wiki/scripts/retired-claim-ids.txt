@@ -11,3 +11,7 @@ voice-cascaded-pipeline-c02	cascaded-vs-e2e-voice-c01	2026-12-23
 speech-technology-stack-c02	voice-activity-detection-c02	2026-12-23
 openclaw-five-stage-gateway-c01	openclaw-agent-gateway-c01	2026-12-23
 openclaw-agent-gateway-c02	openclaw-five-stage-gateway-c02	2026-12-23
+harness-five-dimension-quality-gate-c01	harness-quality-gate-c01	2026-12-23
+harness-five-dimension-quality-gate-c02	harness-quality-gate-c02	2026-12-23
+harness-engineering-c08	meta-harness-c01	2026-12-23
+harness-engineering-c09	meta-harness-c04	2026-12-23

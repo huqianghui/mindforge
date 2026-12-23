@@ -90,6 +90,48 @@ def propose(c: dict) -> dict:
     return dict(id=c["id"], title=c["statement"], cls=cls, old_type=et, old_conf=f.get("置信度", ""), items=items, flags=flags)
 
 
+SRC_DIRS = ("Notes", "Azure", "paper", "book", "product", "daily-work-item")
+_SRC_CACHE: dict[str, Path | None] = {}
+
+
+def find_source(name: str) -> Path | None:
+    if name not in _SRC_CACHE:
+        hit = None
+        for d in SRC_DIRS:
+            hits = list((C.ROOT / d).rglob(f"{name}.md"))
+            if hits:
+                hit = hits[0]
+                break
+        _SRC_CACHE[name] = hit
+    return _SRC_CACHE[name]
+
+
+def bigrams(t: str) -> set[str]:
+    t = t.lower()
+    out = set(re.findall(r"[a-z0-9][a-z0-9.+#-]{2,}", t))
+    for run in re.findall(r"[\u4e00-\u9fff]+", t):
+        out |= {run[i:i + 2] for i in range(len(run) - 1)}
+    return out
+
+
+def candidates(c: dict, k: int = 1) -> list[dict]:
+    """来源文章里与这条 Claim 最相关的 k 段：段落摘要、段内链接、实测数字。"""
+    q = bigrams(c["statement"] + " " + c["evidence"][:400])
+    out = []
+    for name in re.findall(r"\[\[([^\]|#]+)", c["fields"].get("来源", "")):
+        f = find_source(name.strip())
+        if not f:
+            out.append(dict(source=name, missing=True))
+            continue
+        text = f.read_text(encoding="utf-8")
+        paras = [x for x in re.split(r"\n\s*\n", text) if len(x) > 40 and not x.startswith("---")]
+        scored = sorted(((len(q & bigrams(x)) / (len(q) ** 0.5 + 1), x) for x in paras), reverse=True)[:k]
+        for sc, x in scored:
+            out.append(dict(source=name, score=round(sc, 2), text=re.sub(r"\s+", " ", x)[:220],
+                            links=RE_MDLINK.findall(x), nums=re.findall(r"n\s*=\s*\d+|\d[\d,]*\s*(?:次|轮|组|个会话|session)", x)[:4]))
+    return out
+
+
 def render(p: dict, raw: str) -> str:
     """把初稿写成草稿文本：去掉「证据类型」，在「状态」后插入「时效类别」和「证据」。"""
     body = C.split_audit(raw)[0]
@@ -106,6 +148,58 @@ def grade_of(p: dict) -> str:
     return f"{r['grade']}/{r['status']}" + ("（错：" + "；".join(r["errors"]) + "）" if r["errors"] else "")
 
 
+def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
+    from datetime import date as _d
+    date = date or _d.today().isoformat()
+    kp = C.CLAIM_DIR / f"{keep}.md"
+    body, _ = C.split_audit(kp.read_text(encoding="utf-8"))
+    kc = C.parse_claim_text(body)
+    lines = body.split("\n")
+    about = list(kc["about"])
+    srcs = re.findall(r"\[\[[^\]]+\]\]", kc["fields"].get("来源", ""))
+    kitems, _ = cs.parse_evidence(body)
+    have = {(x["kind"], x["date"], x["stance"], x["source"]) for x in kitems}
+    new_items = []
+    for dd in dels:
+        dc = C.parse_claim_text(C.split_audit((C.CLAIM_DIR / f"{dd}.md").read_text(encoding="utf-8"))[0])
+        about += [a for a in dc["about"] if a not in about]
+        srcs += [s for s in re.findall(r"\[\[[^\]]+\]\]", dc["fields"].get("来源", "")) if s not in srcs]
+        for x in cs.parse_evidence(dc["raw"])[0]:
+            k = (x["kind"], x["date"], x["stance"], x["source"])
+            if k not in have:
+                have.add(k); new_items.append(x)
+
+    def setf(name, val):
+        for i, l in enumerate(lines):
+            if l.startswith(f"- **{name}**："):
+                lines[i] = f"- **{name}**：{val}"
+                return
+    setf("关于", "、".join(f"[[{a}]]" for a in about))
+    setf("来源", "、".join(srcs))
+    if "证据" in kc["fields"]:
+        ei = next(i for i, l in enumerate(lines) if l.startswith("- **证据**："))
+        j = ei + 1
+        while j < len(lines) and lines[j].startswith("  - "):
+            j += 1
+        for x in new_items:
+            seg = [x["kind"], x["date"], x["stance"], x["source"]] + ([x["note"]] if x["note"] else [])
+            lines.insert(j, "  - " + "｜".join(seg)); j += 1
+    lines += ["", f"> {date} 合并重复 Claim：{'、'.join(dels)} 并入本条（同一论断），来源、证据与「关于」已合并。"]
+    ok, msg = C.write_claim(keep, "\n".join(lines), "Claude Code（合并重复）",
+                            "同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt")
+    if not ok:
+        return ok, msg
+    rf = C.WIKI / "scripts" / "retired-claim-ids.txt"
+    retired = rf.read_text(encoding="utf-8")
+    for dd in dels:
+        (C.CLAIM_DIR / f"{dd}.md").unlink()
+        if dd not in retired:
+            retired += ("" if retired.endswith("\n") else "\n") + f"{dd}\t{keep}\t{date}\n"
+    rf.write_text(retired, encoding="utf-8")
+    C.write_index()
+    return True, msg
+
+
 def main() -> int:
     cmd = sys.argv[1]
     out = Path(sys.argv[2])
@@ -120,6 +214,30 @@ def main() -> int:
             its = " ".join(f"{i['kind'][:2]}{'(' + cs.publisher(i['source']) + ')' if cs.publisher(i['source']) not in (None, '本人') else ''}{'' if i['stance'] == '支持' else '/' + i['stance']}{'[' + i['note'][:8] + ']' if i['note'] else ''}" for i in p["items"])
             print(f"{c['id']}｜{p['old_conf'][:4]}｜{p['cls'] or '?'}｜{grade_of(p)}｜{its}｜{','.join(p['flags'])}｜{c['statement'][:34]}")
         return 0
+    if cmd == "context":
+        # 打印一批初稿的来源段落候选，供逐条审阅
+        for j in sorted(out.glob("*.json")):
+            p = json.loads(j.read_text(encoding="utf-8"))
+            if sys.argv[3:] and not any(p["id"].startswith(x) for x in sys.argv[3:]):
+                continue
+            c = next(x for x in C.load_claims() if x["id"] == p["id"])
+            print(f"## {p['id']}｜{p['old_type'] or '无类别'}｜{c['statement'][:70]}")
+            for cand in candidates(c):
+                if cand.get("missing"):
+                    print(f"  ! 来源找不到：{cand['source']}")
+                    continue
+                print(f"  · [{cand['score']}] {cand['text']}")
+                for t, u in cand["links"][:4]:
+                    print(f"      ↳ {t[:40]} {u}")
+                if cand["nums"]:
+                    print(f"      # {' / '.join(cand['nums'])}")
+        return 0
+    if cmd == "merge":
+        # merge <保留 ID> <被并入 ID>...：同一论断的重复 Claim 并入保留条目（来源、证据、「关于」合并），被删 ID 记入 retired-claim-ids.txt
+        keep, dels = sys.argv[2], sys.argv[3:]
+        ok, msg = merge(keep, dels)
+        print(msg)
+        return 0 if ok else 1
     if cmd == "apply":
         actor, reason = sys.argv[3], sys.argv[4]
         ok_n = 0

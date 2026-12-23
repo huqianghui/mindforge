@@ -82,8 +82,8 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[cybernetics-harness-design-sheet-c01]] 不建模可能性空间，不要写 Agent（0.8 · active）
-- [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（0.8 · active）
+- [[cybernetics-harness-design-sheet-c01]] 不建模可能性空间，不要写 Agent（0.5 · active）
+- [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（0.5 · active）
 
 **说明本页关联的 Claim**
 

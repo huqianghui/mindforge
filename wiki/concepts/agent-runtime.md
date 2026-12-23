@@ -74,7 +74,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-harness-c03]] Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层（0.75 · active）
+- [[agent-harness-c03]] Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层（0.5 · active）
 - [[agent-platform-c02]] 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写（0.5 · stale）
 - [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（0.5 · stale）
 - [[autoresearch-c05]] AutoResearch 结构映射到 Agent Runtime（0.6 · active）

@@ -35,18 +35,17 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[meta-harness-c01]] Meta-Harness 给出了比业界主流更精确的 Harness 定义（0.8 · active）
-- [[meta-harness-c02]] 实际存在两层 Harness——Platform Harness 和 User Harness（0.8 · active）
-- [[meta-harness-c03]] 完整执行 trace 是不可替代的诊断信号（0.9 · active）
-- [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（0.8 · active）
-- [[meta-harness-c05]] Meta-Harness 落地存在三种路径（0.8 · active）
-- [[meta-harness-c06]] 全量评测体制溶解"哪些改动敏感"的判断题——门禁从守护 harness 变为驱动 harness（0.8 · active）
+- [[meta-harness-c01]] Meta-Harness 给出了比业界主流更精确的 Harness 定义（0.75 · active）
+- [[meta-harness-c02]] 实际存在两层 Harness——Platform Harness 和 User Harness（0.75 · active）
+- [[meta-harness-c03]] 完整执行 trace 是不可替代的诊断信号（0.75 · active）
+- [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（0.75 · active）
+- [[meta-harness-c05]] Meta-Harness 落地存在三种路径（0.75 · active）
+- [[meta-harness-c06]] 全量评测体制溶解"哪些改动敏感"的判断题——门禁从守护 harness 变为驱动 harness（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.8 · active）
 - [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.65 · active）
-- [[harness-engineering-c08]] Meta-Harness 论文给出了更精确的 Harness 定义——聚焦信息管道（0.8 · active）
 
 **说明本页关联的 Claim**
 
