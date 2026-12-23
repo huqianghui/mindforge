@@ -39,7 +39,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.8 · active）
+- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.5 · active）
 
 **说明本页关联的 Claim**
 

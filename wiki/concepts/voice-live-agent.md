@@ -30,34 +30,34 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.8 · active）
-- [[voice-live-agent-c02]] 低延迟关键在于组件重叠执行（0.8 · active）
-- [[voice-live-agent-c03]] 语音不是"界面层"那么简单（0.7 · active）
-- [[voice-live-agent-c04]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.55 · active）
-- [[voice-live-agent-c05]] Voice Agent 的真正难点在 Agent 而非语音（0.8 · active）
-- [[voice-live-agent-c06]] Azure Voice Live 是托管语音层——可挂 Realtime S2S、级联、混合式、BYOM 或 Agent（0.6 · active）
-- [[voice-live-agent-c07]] Voice Live API 采用 WebSocket + WebRTC 双通道架构（0.8 · active）
-- [[voice-live-agent-c08]] 要获得数字人最佳体验才需要 WebRTC——WebSocket-only 并非必然被淘汰（0.7 · active）
-- [[voice-live-agent-c09]] Voice Live 独立成服务，Agent 是可选挂载的大脑之一（0.8 · active）
-- [[voice-live-agent-c10]] Voice Live 挂 Agent 是会话级绑定 + 服务端编排，不是 function call（0.9 · active）
-- [[voice-live-agent-c11]] 选型是一条光谱，延迟瓶颈在模型和工具而非 Voice Live 这层壳（0.7 · active）
-- [[voice-live-agent-c12]] 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器（0.85 · active）
-- [[voice-live-agent-c13]] 四种语音要求各有专属控制面——提示词表达表演意图、语音接口生成声音、声音自带的时间数据驱动嘴型（0.8 · stale）
-- [[voice-live-agent-c14]] 延迟工程的治本/治体感二分——技术等待与感知等待分离；对话面端到端每轮 ≈5.6s、外部网关占 70%（0.8 · stale）
-- [[voice-live-agent-c15]] S2S 与混合式的真开关是 voice 配置字段而非模型选择——"架构决策降级为配置项"在输出侧再次上演（0.75 · active）
-- [[voice-live-agent-c16]] 两类数字人头像=两条合成路线——video 素材回放 + viseme 神经渲染嘴部，photo 单图 + VASA-1 逐帧生成整头；session 构造必须按头像类型分支（0.85 · active）
-- [[voice-live-agent-c17]] session 字段三层归属与开轮/生成两关分离——Agent 模式下 create_response 从调节器退化为总闸（0.8 · active）
-- [[voice-live-agent-c18]] Agent 的价值=交给它的内容决定权；重复回应=开轮关卡放行次数，与提示词无关——转写指纹排查法与 response.created 验证标准（0.85 · active）
-- [[voice-live-agent-c19]] 脚本朗读的机制化——`pre_generated_assistant_message` 让 response 不调模型，读题从 prompt 约束变机制约束；模型是会话宿主与保险丝而非脑子；字与声是两层，旋钮不等于生效（0.85 · active）
-- [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（0.85 · active）
-- [[voice-live-agent-c21]] Voice Live 的一组不一致是三条产品线的拼接缝——输入默认 24 kHz 是 Realtime 协议继承而非语音工程选择，WS 不收 Opus、WebRTC 模式不带 avatar 同一根源；对照 OpenAI Realtime 浏览器走 WebRTC Opus 弱网天然好，本方案更吃网络正因为数字人（0.75 · active）
-- [[voice-live-agent-c22]] 数字人走 Speech 的 avatar 配额而非 Voice Live 那张表，受两条独立限制——同时活跃 5（容量语言，关闭即释放）+ 每滚动 60 秒新建 3（限流语言，关闭不退还、窗口锚定创建时刻）；配额体系里没有可申请的 avatar 对象，Azure 侧观测不到被拒（0.8 · active）
-- [[voice-live-agent-c23]] 给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile 且架构上是级联；"not supported in this region" 与 "Bring Your Own Model" 是两扇门而非矛盾（0.8 · active）
-- [[voice-live-agent-c24]] 一个「模型」字段承载两种互不兼容的语义是 region 报错的根因——judge、打分、agent 底层模型都吃自有 deployment，唯独 Voice Live 原生 `model=` 不吃；修法是拆成「推理模型」与「语音会话模型」，而 realtime 能产文本却只走自己的 WS 协议，给拆分补上实测依据（0.75 · active）
-- [[voice-live-agent-c25]] 数字人 WebRTC 建连失败的降级与 ICE 断开后的恢复都必须新建会话——`session.avatar.connect` 在 ICE 从未连通时再发同样被拒，"WebRTC connection is in connected state" 的意思是"本会话已 connect 过"而不是"ICE 连上了"；降级目标是新会话改 `output_protocol: websocket`（0.8 · active）
-- [[voice-live-agent-c26]] 客户端防限流最容易犯三类错——本地账本窗口比服务端窄、账本只活在内存里跨不过刷新、把限流当成永久失败；限流应解析 Retry after 等满再试一次（0.75 · active）
-- [[voice-live-agent-c27]] 数字人配额是按生产形态定的，不是按开发形态——正常一次会话只花 1 次新建额度，开发时反复重开一分钟就能凑满；生产上真正的上限是同时在场 5 人，批量进场要排队（0.75 · active）
-- [[voice-live-agent-c28]] 服务端看不到的限制只能自己量，但测量工具本身也要校准——用"等待结束的时刻"反推窗口会把 60 秒报成 69 秒，一个会报错数字的工具比没有工具更糟（0.7 · active）
+- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.5 · active）
+- [[voice-live-agent-c02]] 低延迟关键在于组件重叠执行（0.5 · active）
+- [[voice-live-agent-c03]] 语音不是"界面层"那么简单（0.5 · active）
+- [[voice-live-agent-c04]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（0.75 · active）
+- [[voice-live-agent-c05]] Voice Agent 的真正难点在 Agent 而非语音（0.5 · active）
+- [[voice-live-agent-c06]] Azure Voice Live 是托管语音层——可挂 Realtime S2S、级联、混合式、BYOM 或 Agent（0.75 · active）
+- [[voice-live-agent-c07]] Voice Live API 采用 WebSocket + WebRTC 双通道架构（0.75 · active）
+- [[voice-live-agent-c08]] 要获得数字人最佳体验才需要 WebRTC——WebSocket-only 并非必然被淘汰（0.9 · active）
+- [[voice-live-agent-c09]] Voice Live 独立成服务，Agent 是可选挂载的大脑之一（0.75 · active）
+- [[voice-live-agent-c10]] Voice Live 挂 Agent 是会话级绑定 + 服务端编排，不是 function call（0.75 · active）
+- [[voice-live-agent-c11]] 选型是一条光谱，延迟瓶颈在模型和工具而非 Voice Live 这层壳（0.5 · active）
+- [[voice-live-agent-c12]] 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器（0.5 · stale）
+- [[voice-live-agent-c13]] 四种语音要求各有专属控制面——提示词表达表演意图、语音接口生成声音、声音自带的时间数据驱动嘴型（0.75 · stale）
+- [[voice-live-agent-c14]] 延迟工程的治本/治体感二分——技术等待与感知等待分离；对话面端到端每轮 ≈5.6s、外部网关占 70%（0.9 · active）
+- [[voice-live-agent-c15]] S2S 与混合式的真开关是 voice 配置字段而非模型选择——"架构决策降级为配置项"在输出侧再次上演（0.9 · stale）
+- [[voice-live-agent-c16]] 两类数字人头像=两条合成路线——video 素材回放 + viseme 神经渲染嘴部，photo 单图 + VASA-1 逐帧生成整头；session 构造必须按头像类型分支（0.5 · stale）
+- [[voice-live-agent-c17]] session 字段三层归属与开轮/生成两关分离——Agent 模式下 create_response 从调节器退化为总闸（0.9 · stale）
+- [[voice-live-agent-c18]] Agent 的价值=交给它的内容决定权；重复回应=开轮关卡放行次数，与提示词无关——转写指纹排查法与 response.created 验证标准（0.9 · stale）
+- [[voice-live-agent-c19]] 脚本朗读的机制化——`pre_generated_assistant_message` 让 response 不调模型，读题从 prompt 约束变机制约束；模型是会话宿主与保险丝而非脑子；字与声是两层，旋钮不等于生效（0.9 · stale）
+- [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（0.9 · active）
+- [[voice-live-agent-c21]] Voice Live 的一组不一致是三条产品线的拼接缝——输入默认 24 kHz 是 Realtime 协议继承而非语音工程选择，WS 不收 Opus、WebRTC 模式不带 avatar 同一根源；对照 OpenAI Realtime 浏览器走 WebRTC Opus 弱网天然好，本方案更吃网络正因为数字人（0.5 · stale）
+- [[voice-live-agent-c22]] 数字人走 Speech 的 avatar 配额而非 Voice Live 那张表，受两条独立限制——同时活跃 5（容量语言，关闭即释放）+ 每滚动 60 秒新建 3（限流语言，关闭不退还、窗口锚定创建时刻）；配额体系里没有可申请的 avatar 对象，Azure 侧观测不到被拒（0.9 · active）
+- [[voice-live-agent-c23]] 给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile 且架构上是级联；"not supported in this region" 与 "Bring Your Own Model" 是两扇门而非矛盾（0.9 · stale）
+- [[voice-live-agent-c24]] 一个「模型」字段承载两种互不兼容的语义是 region 报错的根因——judge、打分、agent 底层模型都吃自有 deployment，唯独 Voice Live 原生 `model=` 不吃；修法是拆成「推理模型」与「语音会话模型」，而 realtime 能产文本却只走自己的 WS 协议，给拆分补上实测依据（0.9 · stale）
+- [[voice-live-agent-c25]] 数字人 WebRTC 建连失败的降级与 ICE 断开后的恢复都必须新建会话——`session.avatar.connect` 在 ICE 从未连通时再发同样被拒，"WebRTC connection is in connected state" 的意思是"本会话已 connect 过"而不是"ICE 连上了"；降级目标是新会话改 `output_protocol: websocket`（0.9 · active）
+- [[voice-live-agent-c26]] 客户端防限流最容易犯三类错——本地账本窗口比服务端窄、账本只活在内存里跨不过刷新、把限流当成永久失败；限流应解析 Retry after 等满再试一次（0.5 · stale）
+- [[voice-live-agent-c27]] 数字人配额是按生产形态定的，不是按开发形态——正常一次会话只花 1 次新建额度，开发时反复重开一分钟就能凑满；生产上真正的上限是同时在场 5 人，批量进场要排队（0.9 · active）
+- [[voice-live-agent-c28]] 服务端看不到的限制只能自己量，但测量工具本身也要校准——用"等待结束的时刻"反推窗口会把 60 秒报成 69 秒，一个会报错数字的工具比没有工具更糟（0.9 · active）
 
 **说明本页关联的 Claim**
 
