@@ -48,6 +48,14 @@ def propose(c: dict) -> dict:
     raw = C.split_audit(c["raw"])[0]
     f = c["fields"]
     first = f.get("首次出现", "")[:10]
+    if not re.match(r"\d{4}-\d{2}-\d{2}$", first):
+        # 「首次出现」不完整：用来源文章的 created 日期（论断第一次出现在材料里的时间），不用 wiki 入库日
+        for name in re.findall(r"\[\[([^\]|#]+)", f.get("来源", "")):
+            sf = find_source(name.strip())
+            m = re.search(r'^created:\s*"?(\d{4}-\d{2}-\d{2})', sf.read_text(encoding="utf-8"), re.M) if sf else None
+            if m:
+                first = m.group(1)
+                break
     review = f.get("复核", "")
     rdate = review[:10] if re.match(r"\d{4}-\d{2}-\d{2}", review) else first
     items, seen, flags = [], set(), []
