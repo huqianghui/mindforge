@@ -9,6 +9,8 @@ const manifest = JSON.parse(readFileSync(new URL('./public/content/manifest.json
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // 本机维护界面：/api 转给 wiki/scripts/maintain-server.py（只在 npm run dev 时生效，构建出的网站没有这个入口）
+  server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.MAINTAIN_PORT ?? '8765') } },
   base: '/mindforge/wiki/',
   define: {
     __CONTENT_VERSION__: JSON.stringify(String(manifest.generatedAt ?? '')),

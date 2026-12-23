@@ -17,6 +17,9 @@ const InsightsPage = lazy(() => import('./insights/InsightsPage'));
 const GapsPage = lazy(() => import('./gaps/GapsPage'));
 const SuggestionsPage = lazy(() => import('./suggestions/SuggestionsPage'));
 const StatsPage = lazy(() => import('./stats/StatsPage'));
+// 维护界面只在本机开发服务器里出现，写入经过 wiki/scripts/maintain-server.py
+const LOCAL = import.meta.env.DEV;
+const MaintainPage = LOCAL ? lazy(() => import('./maintain/MaintainPage')) : () => null;
 
 type Route =
   | { view: 'graph' }
@@ -25,6 +28,7 @@ type Route =
   | { view: 'suggestions' }
   | { view: 'stats' }
   | { view: 'timeline' }
+  | { view: 'maintain' }
   | { view: 'doc'; path: string; anchor?: string };
 
 // hash 路由：GitHub Pages 没有路径回退规则，hash 不依赖服务端
@@ -35,6 +39,7 @@ function parseHash(hash: string): Route {
   if (hash.startsWith('#/suggestions')) return { view: 'suggestions' };
   if (hash.startsWith('#/stats')) return { view: 'stats' };
   if (hash.startsWith('#/timeline')) return { view: 'timeline' };
+  if (LOCAL && hash.startsWith('#/maintain')) return { view: 'maintain' };
   const m = hash.match(/^#\/doc\/([^?]+)(?:\?a=(.*))?$/);
   if (m) return { view: 'doc', path: decodeURIComponent(m[1]), anchor: m[2] ? decodeURIComponent(m[2]) : undefined };
   return { view: 'doc', path: HOME_DOC };
@@ -63,6 +68,7 @@ export default function App() {
             <Tab value="suggestions" label="建议" component="a" href="#/suggestions" />
             <Tab value="stats" label="统计" component="a" href="#/stats" />
             <Tab value="timeline" label="演进" component="a" href="#/timeline" />
+            {LOCAL && <Tab value="maintain" label="维护" component="a" href="#/maintain" />}
           </Tabs>
         </Box>
         {route.view === 'graph' && <GraphPage />}
@@ -89,6 +95,11 @@ export default function App() {
         {route.view === 'timeline' && (
           <Suspense fallback={null}>
             <TimelinePage />
+          </Suspense>
+        )}
+        {route.view === 'maintain' && (
+          <Suspense fallback={null}>
+            <MaintainPage />
           </Suspense>
         )}
         {route.view === 'doc' && <DocsPage path={route.path} anchor={route.anchor} />}
