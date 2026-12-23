@@ -8,7 +8,7 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 # Foundry Agent 与 Copilot Studio 的选型
 
 > [!IMPORTANT]
-> 资料截至 2026-10-27。Copilot Studio 的新界面、GitHub Copilot harness 的多数渠道、real-time voice 的数字消息渠道仍是 Preview；下一个大的发布窗口是 2026-11-17 的 Ignite。文中的事实都标了出处，"判断"类的内容单独标出。
+> 资料截至 2026-10-27。Copilot Studio 的新界面、GitHub Copilot harness 的多数渠道、real-time voice 的数字消息渠道仍是 Preview；下一个大的发布窗口是 2026-11-17 的 Ignite。文中的事实都标了出处，"判断"类的内容单独标出。初版写的"managed app 要同步调用 agent 只能用 Standard harness"，后来实测四种 harness 都调不到，结论先行、第五节和第八节第 9 题已按实测改正，细节见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
 
 这篇是三个系列的交汇点，各自的细节分别在 [Copilot Studio 系列](Copilot-Studio/Copilot-Studio系列01：产品全景与环境.md)、[Foundry Agent 三种形态对比与选型](Foundary-Agent/Foundry-Agent三种形态对比与选型.md) 和 [Voice Live 系列](VoiceLive/Voice-Live系列00：导读.md) 里。主角是 Foundry Agent 和 Copilot Studio 这两个 agent 平台；Voice Live 不是第三个平台，而是语音需求出现时两边都要面对的那一层，所以放在一起讲。这里只回答一个问题：一个需求进来，该落在哪一个上，哪些选择其实没得选。
 
@@ -18,7 +18,7 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 - **第一刀按用户入口分。** 员工在 M365 Copilot / Teams 里用 → 先看 Copilot Studio；打电话进来 → Copilot Studio 语音或 Voice Live；网页、App、数字人 → 语音与形象走 Azure Speech（Voice Live 或实时 avatar API），大脑仍可以是任意一边；自有产品的后端、外部客户 → Foundry。
 - **语音 agent 有三种构建方式**：Foundry 语音 agent（Prompt Agent 打开 Voice mode）、Hosted Agent + Voice Live、直接调 Voice Live API。真实项目多数要逐轮控制，最终落在直接调 API。
 - **第二刀看大脑要不要自己控制。** 不需要 → Copilot Studio 的 harness 或 Foundry Prompt Agent；需要自定义 planner、长期记忆、非微软模型 → Foundry Hosted Agent。
-- **硬约束集中在三处接缝上**：Copilot Studio 只有 Standard harness 能被 app 程序化调用、能做语音；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人的渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。
+- **硬约束集中在三处接缝上**：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent，语音和 Direct Line 等渠道只在 Standard harness 上；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人的渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。
 - **2026 年的方向是汇合**：Foundry 先把运行时做到 GA（Hosted Agent 已于 7–8 月 GA），Copilot Studio 在 Q4 开始借用 Foundry 的模型与 agent，治理面汇到 Entra Agent ID 和 Agent 365。选型越来越像"分层组合"，而不是平台站队。
 
 ---
@@ -102,7 +102,7 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 
 | 约束 | 违反时的后果 | 出处 |
 |---|---|---|
-| managed app 要**同步调用** Copilot Studio agent，只能用 Standard harness（`ExecuteCopilotAsyncV2`） | 调 GitHub Copilot harness agent 只拿到空或占位回复，官方确认是已知限制 | [CS 03](Copilot-Studio/Copilot-Studio系列03：四种Harness对比与选型.md) |
+| 浏览器里的 managed app **同步调不到**任何 harness 的 Copilot Studio agent | Standard 的 Connector 动作 `ExecuteCopilotAsyncV2` 要回调地址、草稿 agent 被 CORS 拦下；Work IQ 收下 `agentId` 但不生效；GitHub Copilot harness 在 Connector、协议、应用三层都被堵住。要程序化调用只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用 agent | [CMR 10](Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) |
 | Copilot Studio 的语音能力（basic / real-time）**只在 Standard harness** 上 | GitHub Copilot harness 的 agent 无法接电话渠道 | Copilot Studio voice 文档 |
 | harness **创建后不能互转**，新建默认是 GitHub Copilot harness | 选错只能重建；要 Standard 得从 New agent 下拉菜单的 "Other ways to build" 里选 | [CS 03](Copilot-Studio/Copilot-Studio系列03：四种Harness对比与选型.md) |
 | GitHub Copilot harness 暂不支持 SharePoint、Direct Line、WhatsApp、联络中心等渠道 | 这些渠道只能用 Standard | GitHub Copilot harness 渠道文档 |
@@ -228,7 +228,7 @@ Voice Live 自己就是一个构建入口——官方培训架构图把它画成
 | 6. 要不要数字人？ | 要 → Azure Speech avatar，主路是 Voice Live；只是给已有 Copilot Studio agent 加一张脸 → 自建前端（6.6） |
 | 7. 有没有数据驻留、私网要求？ | 严格驻留 → 核对 gpt-realtime 处理地域，优先 Voice Live 的 datazone / regional 模型；私网 → Foundry 发布到 M365 要走 REST |
 | 8. 用户是内部还是外部、是否匿名？ | 外部或匿名 → 不能用 managed app；Copilot Studio 用 Standard 的网页 / Direct Line 渠道，或 Foundry 自建前端 |
-| 9. 是否要被其他应用程序化调用？ | 从 managed app 调 → 只能 Copilot Studio Standard；从自有后端调 → Foundry 的 Responses / Invocations |
+| 9. 是否要被其他应用程序化调用？ | 从 managed app 调 → 哪种 harness 都同步调不到，经 workflow 异步中转；从自有后端调 → Copilot Studio Standard 走 Direct Line，或 Foundry 的 Responses / Invocations |
 | 10. 计费偏好？ | 可接受按 Credits 包年包量 → Copilot Studio；要按量、可拆到项目成本 → Foundry 与 Voice Live 的 Azure 计费 |
 
 > [!TIP]
