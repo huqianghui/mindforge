@@ -37,6 +37,9 @@ topics:
   agent-runtime:
     label: Agent runtime 与沙箱基础设施
     line: agent
+  computer-use:
+    label: Computer Use 与桌面 agent
+    line: agent
   agent-authorization:
     label: Agent 委托、身份与授权
     line: agent
