@@ -41,9 +41,9 @@
   <text x="400" y="568" class="b">方案经验、最佳实践、</text>
   <text x="400" y="590" class="b">技术判断这类知识型内容</text>
   <!-- flag -->
-  <path d="M560,380 L560,316" stroke="#292524" stroke-width="2"/>
-  <path d="M560,316 L624,316 L612,332 L624,348 L560,348 z" fill="#292524"/>
-  <text x="490" y="306" font-size="14" font-weight="700" class="t">Mindforge 现在在这里</text>
+  <path d="M880,290 L880,226" stroke="#292524" stroke-width="2"/>
+  <path d="M880,226 L944,226 L932,242 L944,258 L880,258 z" fill="#292524"/>
+  <text x="810" y="216" font-size="14" font-weight="700" class="t">Mindforge 现在在这里</text>
 
   <!-- step 3 -->
   <rect x="700" y="290" width="300" height="370" rx="6" fill="#fbbf24"/>
