@@ -84,9 +84,9 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[judgment-ledger-c01]] 判断账本用三个数衡量人的判断——预测命中率看直觉靠不靠得住，首查命中率看知不知道先查哪里（最接近架构能力），下场比例看哪类问题还不能交给文档和 Agent（0.5 · active）
-- [[judgment-ledger-c02]] 账本要防自我安慰，靠三条规矩——预测必须在看结果之前写下，样本少只看方向，隔一段时间换场景再考一次（0.5 · active）
-- [[judgment-ledger-c03]] 账本记的是"我怎么判断"，不进 wiki 的 Claim——Claim 记世界是什么样，两者分开存、分开回看（0.5 · active）
+- [[judgment-ledger-c01]] 判断账本用三个数衡量人的判断——预测命中率看直觉靠不靠得住，首查命中率看知不知道先查哪里（最接近架构能力），下场比例看哪类问题还不能交给文档和 Agent（待验证 · active）
+- [[judgment-ledger-c02]] 账本要防自我安慰，靠三条规矩——预测必须在看结果之前写下，样本少只看方向，隔一段时间换场景再考一次（待验证 · active）
+- [[judgment-ledger-c03]] 账本记的是"我怎么判断"，不进 wiki 的 Claim——Claim 记世界是什么样，两者分开存、分开回看（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

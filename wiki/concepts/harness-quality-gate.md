@@ -26,10 +26,10 @@ Harness 工程质量门禁体系是通过 pre-commit hook + Harness CI pipeline 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[harness-quality-gate-c01]] 质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试（0.5 · active）
-- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（0.75 · active）
-- [[harness-quality-gate-c03]] 架构质量门禁应扩展为四层体系——从 Lint 到 AI Review（0.5 · active）
-- [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（0.5 · active）
+- [[harness-quality-gate-c01]] 质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试（待验证 · active）
+- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（可用 · active）
+- [[harness-quality-gate-c03]] 架构质量门禁应扩展为四层体系——从 Lint 到 AI Review（待验证 · active）
+- [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（待验证 · active）
 
 **说明本页关联的 Claim**
 

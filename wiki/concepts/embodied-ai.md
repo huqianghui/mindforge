@@ -29,17 +29,17 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[embodied-ai-c01]] 具身智能的大部分工程问题在软件 Agent 里都有同构版本，差异全部指向"物理世界不可回滚、连续、有噪声、代价高"这一个根源（0.5 · active）
-- [[embodied-ai-c02]] 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体（0.5 · active）
-- [[embodied-ai-c03]] 数据策略本身就是技术路线——遥操作/仿真合成/人类视频转化三条数据来源与 LLM 的"人工标注/合成数据/网络爬取"三角同构，必须组合使用（0.5 · active）
-- [[embodied-ai-c04]] 物理世界的落地形态普遍是 bounded autonomy，与软件 Agent 权限模型（read-only → approval → auto-accept）完全同构；L4 自动驾驶的"知道自己不知道"是其工程化极致（0.5 · active）
-- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.5 · active）
-- [[embodied-ai-c06]] 开放权重 ≠ 随便用——许可条款是具身仿真训练的硬门槛（0.5 · active）
-- [[embodied-ai-c07]] 机器人形态越"无聊"越赚钱，形态选择本质上是数据策略选择——边界清楚的 AGV、机械臂、扫地机已规模商用，人形关注最高但离商用最远；换一种形态，最贵的数据资产基本作废（0.5 · active）
+- [[embodied-ai-c01]] 具身智能的大部分工程问题在软件 Agent 里都有同构版本，差异全部指向"物理世界不可回滚、连续、有噪声、代价高"这一个根源（待验证 · active）
+- [[embodied-ai-c02]] 空间智能是具身智能的认知底座，具身智能是空间智能最重要的落地载体（待验证 · active）
+- [[embodied-ai-c03]] 数据策略本身就是技术路线——遥操作/仿真合成/人类视频转化三条数据来源与 LLM 的"人工标注/合成数据/网络爬取"三角同构，必须组合使用（待验证 · active）
+- [[embodied-ai-c04]] 物理世界的落地形态普遍是 bounded autonomy，与软件 Agent 权限模型（read-only → approval → auto-accept）完全同构；L4 自动驾驶的"知道自己不知道"是其工程化极致（待验证 · active）
+- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（待验证 · active）
+- [[embodied-ai-c06]] 开放权重 ≠ 随便用——许可条款是具身仿真训练的硬门槛（待验证 · active）
+- [[embodied-ai-c07]] 机器人形态越"无聊"越赚钱，形态选择本质上是数据策略选择——边界清楚的 AGV、机械臂、扫地机已规模商用，人形关注最高但离商用最远；换一种形态，最贵的数据资产基本作废（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[world-model-c07]] 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补（0.5 · active）
+- [[world-model-c07]] 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补（待验证 · active）
 
 **说明本页关联的 Claim**
 

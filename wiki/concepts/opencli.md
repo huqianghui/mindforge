@@ -25,10 +25,10 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[opencli-c01]] OpenCLI 是 CLI 的 OpenAPI（0.75 · active）
-- [[opencli-c02]] OpenCLI 解决 Agent 调用 CLI 的标准化缺失（0.75 · active）
-- [[opencli-c03]] OpenCLI 分离描述与执行（0.75 · active）
-- [[opencli-c04]] Agent-Reach 与 OpenCLI 在不同层面解决问题（0.75 · active）
+- [[opencli-c01]] OpenCLI 是 CLI 的 OpenAPI（可用 · active）
+- [[opencli-c02]] OpenCLI 解决 Agent 调用 CLI 的标准化缺失（可用 · active）
+- [[opencli-c03]] OpenCLI 分离描述与执行（可用 · active）
+- [[opencli-c04]] Agent-Reach 与 OpenCLI 在不同层面解决问题（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

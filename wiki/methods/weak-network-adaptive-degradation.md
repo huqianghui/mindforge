@@ -104,16 +104,16 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[weak-network-adaptive-degradation-c01]] Azure 数字人发送端已做 REMB 码率自适应，应用不重复实现；客户端没有带宽杠杆——SDP `b=AS` 被忽略、会话中 `session.update` 改码率被静默忽略，唯一杠杆是建会话时的 `session.avatar.video.bitrate`（0.9 · active）
-- [[weak-network-adaptive-degradation-c02]] 自适应救不了 1080p——抖动缓冲预算（369 ms）小于 RTT（609 ms）时 NACK 重传永远迟到，P 帧依赖让整个 GOP 报废，0 fps 却仍吃约 1 Mbps；起作用的单位是每帧 RTP 包数而非像素或带宽；`freezeCount` 为 0 是假象（0.9 · active）
-- [[weak-network-adaptive-degradation-c03]] 胖视频饿死同车音频——3% 丢包下 1080p 死前原始补偿率 31%，关掉视频轨后 2.5%、RTT 876→534 ms，对照组两轮复现；关画面买的是带宽与可解码性而不是每轮延迟；纯音频不等于不死（0.9 · active）
-- [[weak-network-adaptive-degradation-c04]] 两条 Azure 硬约束决定降级必须不对称——`session.avatar.connect` 每会话只接受一次（中途不可重协商，开关画面都要重建会话约 5 秒）、avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；另有同时活跃最多 5 个的并发上限）；关画面立即、开画面冷却 60 秒且失败门槛翻倍（0.9 · active）
-- [[weak-network-adaptive-degradation-c05]] 触发信号——主触发免阈值（字节涨帧不涨），音频补偿率不做全局阈值（健康基线随数字人差一个数量级），次触发关闭、未来形状是与"视频在吃带宽"的合取且等真实案例；两个都差先关画面（0.5 · stale）
-- [[weak-network-adaptive-degradation-c06]] 麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则无画无声，兜底只能放弃 avatar（0.9 · active）
+- [[weak-network-adaptive-degradation-c01]] Azure 数字人发送端已做 REMB 码率自适应，应用不重复实现；客户端没有带宽杠杆——SDP `b=AS` 被忽略、会话中 `session.update` 改码率被静默忽略，唯一杠杆是建会话时的 `session.avatar.video.bitrate`（已验证 · active）
+- [[weak-network-adaptive-degradation-c02]] 自适应救不了 1080p——抖动缓冲预算（369 ms）小于 RTT（609 ms）时 NACK 重传永远迟到，P 帧依赖让整个 GOP 报废，0 fps 却仍吃约 1 Mbps；起作用的单位是每帧 RTP 包数而非像素或带宽；`freezeCount` 为 0 是假象（已验证 · active）
+- [[weak-network-adaptive-degradation-c03]] 胖视频饿死同车音频——3% 丢包下 1080p 死前原始补偿率 31%，关掉视频轨后 2.5%、RTT 876→534 ms，对照组两轮复现；关画面买的是带宽与可解码性而不是每轮延迟；纯音频不等于不死（已验证 · active）
+- [[weak-network-adaptive-degradation-c04]] 两条 Azure 硬约束决定降级必须不对称——`session.avatar.connect` 每会话只接受一次（中途不可重协商，开关画面都要重建会话约 5 秒）、avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；另有同时活跃最多 5 个的并发上限）；关画面立即、开画面冷却 60 秒且失败门槛翻倍（已验证 · active）
+- [[weak-network-adaptive-degradation-c05]] 触发信号——主触发免阈值（字节涨帧不涨），音频补偿率不做全局阈值（健康基线随数字人差一个数量级），次触发关闭、未来形状是与"视频在吃带宽"的合取且等真实案例；两个都差先关画面（待验证 · stale）
+- [[weak-network-adaptive-degradation-c06]] 麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则无画无声，兜底只能放弃 avatar（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（0.9 · active）
+- [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（已验证 · active）
 
 **说明本页关联的 Claim**
 

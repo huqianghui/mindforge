@@ -31,14 +31,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[feedback-loop-c01]] 反馈闭环是区分线性工具链和控制系统的关键（0.5 · active）
-- [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（0.75 · active）
-- [[feedback-loop-c03]] 知识管理也需要反馈闭环——日记到 wiki 的循环（0.5 · active）
+- [[feedback-loop-c01]] 反馈闭环是区分线性工具链和控制系统的关键（待验证 · active）
+- [[feedback-loop-c02]] Meta-Harness 的四步闭环是自动化 Harness 优化的核心（可用 · active）
+- [[feedback-loop-c03]] 知识管理也需要反馈闭环——日记到 wiki 的循环（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（0.5 · stale）
-- [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（0.5 · active）
+- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（待验证 · stale）
+- [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（待验证 · active）
 
 **说明本页关联的 Claim**
 

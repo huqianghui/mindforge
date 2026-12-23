@@ -30,9 +30,9 @@ Scaling Laws 与 Bitter Lesson 的关系：后者是定性方法论（"计算终
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[scaling-laws-c01]] Scaling Laws 是 Bitter Lesson 的定量化证明（0.75 · active）
-- [[scaling-laws-c02]] 训练数据需求呈幂律增长（0.75 · active）
-- [[scaling-laws-c03]] 数据规模-多样性 scaling 在具身域三种数据形态上成立——人类视频预训练、跨平台机器人数据、天然带 action 的驾驶数据（0.5 · active）
+- [[scaling-laws-c01]] Scaling Laws 是 Bitter Lesson 的定量化证明（可用 · active）
+- [[scaling-laws-c02]] 训练数据需求呈幂律增长（可用 · active）
+- [[scaling-laws-c03]] 数据规模-多样性 scaling 在具身域三种数据形态上成立——人类视频预训练、跨平台机器人数据、天然带 action 的驾驶数据（待验证 · active）
 
 **说明本页关联的 Claim**
 

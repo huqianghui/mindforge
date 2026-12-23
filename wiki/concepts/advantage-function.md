@@ -33,10 +33,10 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[advantage-function-c01]] advantage = 减掉状态基线后的「相对好坏」，与 reward/return 的绝对性相区分（0.75 · active）
-- [[advantage-function-c02]] 减基线的意义是 variance reduction——抵消「状态本身有多容易」这个公共偏置（0.75 · active）
-- [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（0.75 · active）
-- [[advantage-function-c04]] 同一个 advantage 语言，多种实现空间——进梯度 vs 进 logits（0.75 · active）
+- [[advantage-function-c01]] advantage = 减掉状态基线后的「相对好坏」，与 reward/return 的绝对性相区分（可用 · active）
+- [[advantage-function-c02]] 减基线的意义是 variance reduction——抵消「状态本身有多容易」这个公共偏置（可用 · active）
+- [[advantage-function-c03]] 用不用 advantage 是 Harness 与 RL 的分水岭——reward 用法光谱（可用 · active）
+- [[advantage-function-c04]] 同一个 advantage 语言，多种实现空间——进梯度 vs 进 logits（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

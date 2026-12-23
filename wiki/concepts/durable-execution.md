@@ -31,14 +31,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[durable-execution-c01]] 持久执行是 Runtime 的独立一维——每步状态写外部存储、崩溃后断点重放；framework checkpoint 只解决能存能读，故障检测、自动重放、多副本调度要 runtime 提供（0.5 · active）
-- [[durable-execution-c02]] 结果不确定时按副作用分流——执行中被杀整轮重发（编码 harness 重跑即可能重复副作用），checkpoint 中被杀则等原快照完成、不重发（0.5 · active）
-- [[durable-execution-c03]] 高可用最后比的是故障时少重做，不只是接管快——编码 harness 一轮重做是让模型从头再来，checkpoint 勤一点重做范围就小（0.5 · active）
-- [[durable-execution-c04]] 启动时的"围栏"只在单主时安全——多副本下要改成按 lease 判断，只接管 lease 已过期的会话（0.5 · stale）
+- [[durable-execution-c01]] 持久执行是 Runtime 的独立一维——每步状态写外部存储、崩溃后断点重放；framework checkpoint 只解决能存能读，故障检测、自动重放、多副本调度要 runtime 提供（待验证 · active）
+- [[durable-execution-c02]] 结果不确定时按副作用分流——执行中被杀整轮重发（编码 harness 重跑即可能重复副作用），checkpoint 中被杀则等原快照完成、不重发（待验证 · active）
+- [[durable-execution-c03]] 高可用最后比的是故障时少重做，不只是接管快——编码 harness 一轮重做是让模型从头再来，checkpoint 勤一点重做范围就小（待验证 · active）
+- [[durable-execution-c04]] 启动时的"围栏"只在单主时安全——多副本下要改成按 lease 判断，只接管 lease 已过期的会话（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-runtime-c01]] Runtime 内部有四个子层——隔离原语、沙箱编排、持久执行、调度与生命周期，各自不互相替代（0.5 · active）
+- [[agent-runtime-c01]] Runtime 内部有四个子层——隔离原语、沙箱编排、持久执行、调度与生命周期，各自不互相替代（待验证 · active）
 
 **说明本页关联的 Claim**
 

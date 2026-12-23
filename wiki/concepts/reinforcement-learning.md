@@ -39,22 +39,22 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[reinforcement-learning-c01]] RL 的核心贡献是 Search + Learning 的统一（0.75 · active）
-- [[reinforcement-learning-c02]] RL Agent 与 LLM Agent 是"同一个词，两种实体"（0.75 · active）
-- [[reinforcement-learning-c03]] Bitter Lesson 不是 RL 论文而是 AI 方法论论文（0.75 · active）
-- [[reinforcement-learning-c04]] LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替（0.5 · active）
-- [[reinforcement-learning-c05]] Rollout 与 Epoch 是两个维度——数据采集 vs 优化，不是层级关系（0.5 · active）
-- [[reinforcement-learning-c06]] Agent 时代 RL 是分布式系统问题而非算法问题——单轮→多步轨迹的分水岭（0.5 · active）
-- [[reinforcement-learning-c07]] 广义策略迭代（GPI）是 RL 的中轴——策略评估 + 策略改进交替迭代（0.75 · active）
-- [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（0.75 · active）
-- [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（0.5 · active）
-- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（0.5 · active）
-- [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（0.5 · active）
-- [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（0.5 · active）
+- [[reinforcement-learning-c01]] RL 的核心贡献是 Search + Learning 的统一（可用 · active）
+- [[reinforcement-learning-c02]] RL Agent 与 LLM Agent 是"同一个词，两种实体"（可用 · active）
+- [[reinforcement-learning-c03]] Bitter Lesson 不是 RL 论文而是 AI 方法论论文（可用 · active）
+- [[reinforcement-learning-c04]] LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替（待验证 · active）
+- [[reinforcement-learning-c05]] Rollout 与 Epoch 是两个维度——数据采集 vs 优化，不是层级关系（待验证 · active）
+- [[reinforcement-learning-c06]] Agent 时代 RL 是分布式系统问题而非算法问题——单轮→多步轨迹的分水岭（待验证 · active）
+- [[reinforcement-learning-c07]] 广义策略迭代（GPI）是 RL 的中轴——策略评估 + 策略改进交替迭代（可用 · active）
+- [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（可用 · active）
+- [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（待验证 · active）
+- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（待验证 · active）
+- [[reinforcement-learning-c11]] exploration 的三个搜索空间与"采样太贵→离线复用"母题——Dream-RSI 是 off-policy evaluation 的退化特例（待验证 · active）
+- [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[online-learning-c05]] 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生（0.75 · active）
+- [[online-learning-c05]] 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生（可用 · active）
 
 **说明本页关联的 Claim**
 

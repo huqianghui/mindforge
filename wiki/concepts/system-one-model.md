@@ -37,18 +37,18 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[system-one-model-c01]] 准确的说法不是"把 decoding 并行化"，而是输出原语从 token 换成 typed decision——由此几个性质是构造上成立的（0.5 · active）
-- [[system-one-model-c02]] 与 reasoning 模型八维对照——关系是组合而非替代，confidence 阈值是交接点（0.5 · active）
-- [[system-one-model-c03]] 为什么不是"LLM 换一个分类头"——四件事：运行时答案空间、原生并行多问题、校准拿不到、去自回归即去测试时算力（0.5 · active）
-- [[system-one-model-c04]] 企业今天就能搭简版验证"决策层单独拆出来"是否成立——LLM 约束单步解码读选项 logit + 自有标签 temperature scaling，固定任务可直接微调 encoder（0.5 · active）
-- [[system-one-model-c05]] 实践位置——UI 动作判断与模型/effort 路由；Jev 只判断不执行、不看图、不授权，确定性代码守边界（0.5 · active）
+- [[system-one-model-c01]] 准确的说法不是"把 decoding 并行化"，而是输出原语从 token 换成 typed decision——由此几个性质是构造上成立的（待验证 · active）
+- [[system-one-model-c02]] 与 reasoning 模型八维对照——关系是组合而非替代，confidence 阈值是交接点（待验证 · active）
+- [[system-one-model-c03]] 为什么不是"LLM 换一个分类头"——四件事：运行时答案空间、原生并行多问题、校准拿不到、去自回归即去测试时算力（待验证 · active）
+- [[system-one-model-c04]] 企业今天就能搭简版验证"决策层单独拆出来"是否成立——LLM 约束单步解码读选项 logit + 自有标签 temperature scaling，固定任务可直接微调 encoder（待验证 · active）
+- [[system-one-model-c05]] 实践位置——UI 动作判断与模型/effort 路由；Jev 只判断不执行、不看图、不授权，确定性代码守边界（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[confidence-calibration-c02]] RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差（0.5 · active）
-- [[cost-per-task-c06]] 实践对照——Jev 判断层压低的是第一项与时间，成功率与错误成本那一项要靠验收器、置信度门控与人工确认守住（0.5 · stale）
-- [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（0.5 · active）
-- [[model-routing-c06]] 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一（0.5 · active）
+- [[confidence-calibration-c02]] RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差（待验证 · active）
+- [[cost-per-task-c06]] 实践对照——Jev 判断层压低的是第一项与时间，成功率与错误成本那一项要靠验收器、置信度门控与人工确认守住（待验证 · stale）
+- [[model-routing-c05]] 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"（待验证 · active）
+- [[model-routing-c06]] 路由判断层三选一：规则匹配做筛子、轻量 LLM 可推理可解释、typed 决策模型给校准过的分布——三者可叠不是二选一（待验证 · active）
 
 **说明本页关联的 Claim**
 

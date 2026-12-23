@@ -38,20 +38,20 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[cybernetics-agent-design-c01]] Agent 与控制系统是结构同构，不是类比（0.5 · active）
-- [[cybernetics-agent-design-c03]] 控制能力公式——Agent 失败 ≠ 模型不行（0.5 · active）
-- [[cybernetics-agent-design-c04]] 控制论五层是正交维度，不是串行层级（0.5 · active）
-- [[cybernetics-agent-design-c05]] L5 Runtime 是控制论框架的映射缺位——状态观测器（0.5 · active）
-- [[cybernetics-agent-design-c06]] 三套框架互补——搭系统用六层，调系统用三层，设计决策回控制论（0.5 · active）
-- [[cybernetics-agent-design-c07]] bounded autonomy 与 ODD 安全退出是调节器框架的物理域实例；MPC receding horizon 是"规划一长段、执行一小段"的控制论正形（0.5 · active）
-- [[cybernetics-agent-design-c08]] Cybernetics 与 Kubernetes 同出"舵手"，Harness 出自"马具"——前者讲调节一个可观测的系统，后者讲利用一股不完全可控的力量；所以 harness 是柔性控制，要多层防线叠加（0.5 · active）
-- [[cybernetics-agent-design-c09]] 先分清 Regulation 与 Optimization——优化回答"怎样最好"，调节回答"偏了怎么办"；做 agent 先问 Governance（边界），再问 Regulation（维持什么），然后才是 Control 与 Orchestration（0.5 · active）
-- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（0.5 · active）
+- [[cybernetics-agent-design-c01]] Agent 与控制系统是结构同构，不是类比（待验证 · active）
+- [[cybernetics-agent-design-c03]] 控制能力公式——Agent 失败 ≠ 模型不行（待验证 · active）
+- [[cybernetics-agent-design-c04]] 控制论五层是正交维度，不是串行层级（待验证 · active）
+- [[cybernetics-agent-design-c05]] L5 Runtime 是控制论框架的映射缺位——状态观测器（待验证 · active）
+- [[cybernetics-agent-design-c06]] 三套框架互补——搭系统用六层，调系统用三层，设计决策回控制论（待验证 · active）
+- [[cybernetics-agent-design-c07]] bounded autonomy 与 ODD 安全退出是调节器框架的物理域实例；MPC receding horizon 是"规划一长段、执行一小段"的控制论正形（待验证 · active）
+- [[cybernetics-agent-design-c08]] Cybernetics 与 Kubernetes 同出"舵手"，Harness 出自"马具"——前者讲调节一个可观测的系统，后者讲利用一股不完全可控的力量；所以 harness 是柔性控制，要多层防线叠加（待验证 · active）
+- [[cybernetics-agent-design-c09]] 先分清 Regulation 与 Optimization——优化回答"怎样最好"，调节回答"偏了怎么办"；做 agent 先问 Governance（边界），再问 Regulation（维持什么），然后才是 Control 与 Orchestration（待验证 · active）
+- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[conjugate-transformation-c01]] Agent 失败的首要原因是表示错误而非推理错误（0.5 · active）
-- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（0.5 · active）
+- [[conjugate-transformation-c01]] Agent 失败的首要原因是表示错误而非推理错误（待验证 · active）
+- [[harness-engineering-c10]] 控制论是 Harness Engineering 的理论根基——三层控制模型（待验证 · active）
 
 **说明本页关联的 Claim**
 

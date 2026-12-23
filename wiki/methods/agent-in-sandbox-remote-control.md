@@ -83,13 +83,13 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-in-sandbox-remote-control-c01]] agent 住进沙箱后，同一个修 bug 任务端到端约 35 秒，本地 agent 驱动沙箱要 2~4 分钟——差距主要来自每一步的 aca 往返，不是模型（0.9 · active）
-- [[agent-in-sandbox-remote-control-c02]] 两种遥控器的凭据位置不同——脚本模式可以做到沙箱里只有假 token；Agents window 模式下沙箱磁盘上存着隧道登录的 GitHub token（0.9 · active）
-- [[agent-in-sandbox-remote-control-c03]] 交互模式下沙箱不能挂起——要关自动挂起，长期按运行状态计费；脚本模式用完即挂起（0.9 · active）
+- [[agent-in-sandbox-remote-control-c01]] agent 住进沙箱后，同一个修 bug 任务端到端约 35 秒，本地 agent 驱动沙箱要 2~4 分钟——差距主要来自每一步的 aca 往返，不是模型（已验证 · active）
+- [[agent-in-sandbox-remote-control-c02]] 两种遥控器的凭据位置不同——脚本模式可以做到沙箱里只有假 token；Agents window 模式下沙箱磁盘上存着隧道登录的 GitHub token（已验证 · active）
+- [[agent-in-sandbox-remote-control-c03]] 交互模式下沙箱不能挂起——要关自动挂起，长期按运行状态计费；脚本模式用完即挂起（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（0.5 · stale）
+- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（待验证 · stale）
 
 **说明本页关联的 Claim**
 

@@ -25,21 +25,21 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-loop-architecture-c01]] Agent Loop 核心只需 30 行 Python（0.75 · active）
-- [[agent-loop-architecture-c02]] Tool Dispatch 模式——添加新工具只需往 dispatch map 加一行（0.75 · active）
-- [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（0.75 · active）
-- [[agent-loop-architecture-c04]] learn-claude-code 的 12 session 分三梯队（0.75 · active）
-- [[agent-loop-architecture-c05]] action loop 是 agent loop 在 GUI 操作域的实例化——观察对象换成屏幕状态、动作换成 UI 事件（0.75 · active）
-- [[agent-loop-architecture-c06]] agent loop 的物理域实例化——分层多频率控制回路：三档频率来自时间尺度分离，五个本质分野（0.5 · active）
-- [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（0.5 · active）
-- [[agent-loop-architecture-c08]] 一个请求不是一次模型调用而是一段多轮运行——继续的原因有三种：要调工具、输出被截断要恢复、上下文超限要压缩；工具层分路由表和控制面两层（0.5 · active）
+- [[agent-loop-architecture-c01]] Agent Loop 核心只需 30 行 Python（可用 · active）
+- [[agent-loop-architecture-c02]] Tool Dispatch 模式——添加新工具只需往 dispatch map 加一行（可用 · active）
+- [[agent-loop-architecture-c03]] TodoWrite 是 harness "行为纠偏"能力的首次展现（可用 · active）
+- [[agent-loop-architecture-c04]] learn-claude-code 的 12 session 分三梯队（可用 · active）
+- [[agent-loop-architecture-c05]] action loop 是 agent loop 在 GUI 操作域的实例化——观察对象换成屏幕状态、动作换成 UI 事件（可用 · active）
+- [[agent-loop-architecture-c06]] agent loop 的物理域实例化——分层多频率控制回路：三档频率来自时间尺度分离，五个本质分野（待验证 · active）
+- [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（待验证 · active）
+- [[agent-loop-architecture-c08]] 一个请求不是一次模型调用而是一段多轮运行——继续的原因有三种：要调工具、输出被截断要恢复、上下文超限要压缩；工具层分路由表和控制面两层（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（0.75 · active）
-- [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（0.75 · active）
-- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（0.75 · active）
-- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.5 · active）
+- [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（可用 · active）
+- [[claude-code-agent-subagent-c04]] Teammate 是具有名字、收件箱和独立 Agent Loop 的长期协作者（可用 · active）
+- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（可用 · active）
+- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（待验证 · active）
 
 **说明本页关联的 Claim**
 

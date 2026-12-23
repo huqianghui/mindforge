@@ -24,22 +24,22 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ontology-philosophy-c01]] 哲学三个递归层次映射"灵魂三问"（0.5 · active）
-- [[ontology-philosophy-c02]] Aristotle 的 Substance 层级预示了计算机的 instance vs class（0.5 · active）
-- [[ontology-philosophy-c03]] Parmenides 将"Being"本身作为哲学探究的核心对象（0.5 · active）
-- [[ontology-philosophy-c04]] 中国哲学倾向整体非二元思维（0.5 · active）
-- [[ontology-philosophy-c05]] 计算机本体论是把"关于一切存在的追问"收窄成"关于某个领域知识的形式化规范"——Gruber 的定义四个词各有哲学对应（0.5 · active）
-- [[ontology-philosophy-c06]] 五组哲学范畴对应五种建模元素——共相到类、性质与偶性到属性、第一实体到实例、本质定义到约束、范畴关系到关系；没有关系，类只是孤立的标签（0.5 · active）
-- [[ontology-philosophy-c07]] 设计本体时要带着四条哲学教训——不要把模型当成现实（康德），分类依赖视角（海德格尔），定义要严格（亚里士多德），抽象有价值也有局限（柏拉图）（0.5 · active）
-- [[ontology-philosophy-c08]] 本体论向外问"世界作为整体是什么"，存在主义向内问"我作为一个人的存在意味着什么"——后者是前者在人的主体性上的演变与反叛（0.5 · active）
-- [[ontology-philosophy-c09]] 纯存在和纯虚无单独都无法定义，只有在相互转化的"变易"里意义才浮现——这也暴露了非此即彼的二元思维的局限（0.5 · active）
-- [[ontology-philosophy-c10]] "存在先于本质"对人成立，对人造物反过来，对自然物则要以人为标尺；去掉造物主假设后，"预先设定的本质"只能由人的意识来设定（0.5 · active）
-- [[ontology-philosophy-c11]] 西方本体论的当代转折是从"认识存在者"回到"领会存在"——传统哲学遗忘了存在，近代理性主义把人变成了上帝，转折的方案是回到生存与存在的显现（0.5 · active）
-- [[ontology-philosophy-c12]] 旧的意义体系崩塌之后，存在主义给出的安身立命顺序是——接受世界无意义、自我创造意义、经过骆驼到狮子到婴儿的进阶、把自由当作绝对责任、像西西弗斯一样反抗（0.5 · active）
+- [[ontology-philosophy-c01]] 哲学三个递归层次映射"灵魂三问"（待验证 · active）
+- [[ontology-philosophy-c02]] Aristotle 的 Substance 层级预示了计算机的 instance vs class（待验证 · active）
+- [[ontology-philosophy-c03]] Parmenides 将"Being"本身作为哲学探究的核心对象（待验证 · active）
+- [[ontology-philosophy-c04]] 中国哲学倾向整体非二元思维（待验证 · active）
+- [[ontology-philosophy-c05]] 计算机本体论是把"关于一切存在的追问"收窄成"关于某个领域知识的形式化规范"——Gruber 的定义四个词各有哲学对应（待验证 · active）
+- [[ontology-philosophy-c06]] 五组哲学范畴对应五种建模元素——共相到类、性质与偶性到属性、第一实体到实例、本质定义到约束、范畴关系到关系；没有关系，类只是孤立的标签（待验证 · active）
+- [[ontology-philosophy-c07]] 设计本体时要带着四条哲学教训——不要把模型当成现实（康德），分类依赖视角（海德格尔），定义要严格（亚里士多德），抽象有价值也有局限（柏拉图）（待验证 · active）
+- [[ontology-philosophy-c08]] 本体论向外问"世界作为整体是什么"，存在主义向内问"我作为一个人的存在意味着什么"——后者是前者在人的主体性上的演变与反叛（待验证 · active）
+- [[ontology-philosophy-c09]] 纯存在和纯虚无单独都无法定义，只有在相互转化的"变易"里意义才浮现——这也暴露了非此即彼的二元思维的局限（待验证 · active）
+- [[ontology-philosophy-c10]] "存在先于本质"对人成立，对人造物反过来，对自然物则要以人为标尺；去掉造物主假设后，"预先设定的本质"只能由人的意识来设定（待验证 · active）
+- [[ontology-philosophy-c11]] 西方本体论的当代转折是从"认识存在者"回到"领会存在"——传统哲学遗忘了存在，近代理性主义把人变成了上帝，转折的方案是回到生存与存在的显现（待验证 · active）
+- [[ontology-philosophy-c12]] 旧的意义体系崩塌之后，存在主义给出的安身立命顺序是——接受世界无意义、自我创造意义、经过骆驼到狮子到婴儿的进阶、把自由当作绝对责任、像西西弗斯一样反抗（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（0.5 · stale）
+- [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（待验证 · stale）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

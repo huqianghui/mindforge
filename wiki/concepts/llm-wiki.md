@@ -10,8 +10,6 @@ tags:
   - rag
 aliases:
   - "LLM Wiki"
-  - "Personal Knowledge Compiler"
-  - "PKC"
 related:
   - "[[azure-copilot-ecosystem]]"
   - "[[loop-engineering]]"
@@ -29,16 +27,16 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（0.5 · active）
-- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（0.5 · active）
-- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（0.5 · active）
-- [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（0.5 · active）
+- [[llm-wiki-c02]] OmniRAG 路由根据查询类型自动选择最优检索路径（待验证 · active）
+- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（待验证 · active）
+- [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（待验证 · active）
+- [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
-- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（0.5 · active）
-- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.5 · active）
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（可用 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由（待验证 · active）
+- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
 
 **说明本页关联的 Claim**
 

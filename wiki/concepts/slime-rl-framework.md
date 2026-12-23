@@ -33,14 +33,14 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[slime-rl-framework-c01]] 核心哲学是训练与采样彻底解耦、用 Data Buffer 连成数据流闭环（0.75 · active）
-- [[slime-rl-framework-c02]] 技术选型 = Megatron（训练）+ SGLang（推理）+ Ray（轻量调度）（0.75 · active）
-- [[slime-rl-framework-c03]] 适合 MoE/超大模型与高吞吐 Agent RL，不适合已在 HF/vLLM 体系或需多 backend 的团队（0.75 · active）
+- [[slime-rl-framework-c01]] 核心哲学是训练与采样彻底解耦、用 Data Buffer 连成数据流闭环（可用 · active）
+- [[slime-rl-framework-c02]] 技术选型 = Megatron（训练）+ SGLang（推理）+ Ray（轻量调度）（可用 · active）
+- [[slime-rl-framework-c03]] 适合 MoE/超大模型与高吞吐 Agent RL，不适合已在 HF/vLLM 体系或需多 backend 的团队（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-lightning-c10]] 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近（0.75 · active）
-- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.75 · active）
+- [[agent-lightning-c10]] 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近（可用 · active）
+- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（可用 · active）
 
 **说明本页关联的 Claim**
 

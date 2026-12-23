@@ -85,10 +85,10 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[regulation-first-design-c01]] 代码质量不是被调节量而是调节器——把手段当目标，是工程里最常见的调节失败（0.5 · active）
-- [[regulation-first-design-c02]] 很多"多智能体架构"本质上是多层调节层级——需求澄清和 UI 设计两层定义目标，架构、实现、运行时三层只是保护目标（0.5 · active）
-- [[regulation-first-design-c03]] Agent 在某方面反复出错时，先问 harness 里有没有一个调节器专门对付这类扰动——没有就加一个，有但不够就增加它的多样性（0.5 · active）
-- [[regulation-first-design-c04]] 长期项目里不只在调节代码，也在调节调节机制本身——Spec、测试策略、CLAUDE.md、架构约束都要随项目迭代，这是二阶调节（0.5 · active）
+- [[regulation-first-design-c01]] 代码质量不是被调节量而是调节器——把手段当目标，是工程里最常见的调节失败（待验证 · active）
+- [[regulation-first-design-c02]] 很多"多智能体架构"本质上是多层调节层级——需求澄清和 UI 设计两层定义目标，架构、实现、运行时三层只是保护目标（待验证 · active）
+- [[regulation-first-design-c03]] Agent 在某方面反复出错时，先问 harness 里有没有一个调节器专门对付这类扰动——没有就加一个，有但不够就增加它的多样性（待验证 · active）
+- [[regulation-first-design-c04]] 长期项目里不只在调节代码，也在调节调节机制本身——Spec、测试策略、CLAUDE.md、架构约束都要随项目迭代，这是二阶调节（待验证 · active）
 
 **说明本页关联的 Claim**
 

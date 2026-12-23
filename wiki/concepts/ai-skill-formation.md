@@ -30,18 +30,18 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ai-skill-formation-c01]] AI 辅助编程降低约 17% 的技能形成（0.75 · active）
-- [[ai-skill-formation-c02]] AI 对不同复杂度工作的影响截然不同（0.75 · active）
-- [[ai-skill-formation-c03]] Vibe Coding 超越了论文实验设定（0.5 · active）
-- [[ai-skill-formation-c04]] 论文的六种 AI 使用模式不是六种人，而是同一个工作流里不同阶段的选择——问题不是"你是哪种人"，而是"什么时候用什么模式"（0.5 · active）
-- [[ai-skill-formation-c05]] 当 agent 能写全部代码时，论文保留的三个评估维度要重新定义——概念理解用来写 Spec，代码阅读改成设计验证体系，调试改成诊断 Prompt 与 Spec 的偏差（0.5 · active）
-- [[ai-skill-formation-c06]] 监督扩展的护栏可以分层工程化，人只守最后一层——但新人、新领域、安全关键系统、商业建议四种情况下论文的警告仍然直接成立（0.5 · active）
-- [[ai-skill-formation-c07]] Trio 实验说明的是新能力没长出来，不是已有能力在退化——它测的是学一个陌生库后的短期掌握，调试题差距最大；长期会怎样、能否迁移到架构判断，这项实验没有测（0.75 · active）
-- [[ai-skill-formation-c08]] AI 时代需要一间"健脑房"——像健身房把劳动里长肌肉的刺激单独拿出来练，健脑房练的是"先自己做判断、再被结果纠正"那一下，而不是回去从零手写代码（0.5 · active）
-- [[ai-skill-formation-c09]] 能力分"脚力"和"核心力量"——记 API、写样板、排版、搬运资料、心算可以放手；专注、先想后看、定义问题、估算、表达、品味和对自己判断的觉察必须自己保持，因为驾驭 AI 本身就靠它们（0.5 · active）
-- [[ai-skill-formation-c10]] 先自己做一遍再看 AI 讲解，学到的最多——1200 人的预注册实验里，LLM 讲解比只看正确答案学得更多，先尝试后看讲解的那组收益最大，先看讲解再做的也有收益但小一些（0.75 · active）
-- [[ai-skill-formation-c11]] 让 AI 当教练、不当代练——"举重的是谁，肌肉就长在谁身上"；训练按先举再看、逐步加量、能计量、有乐趣四条设计（0.5 · active）
-- [[ai-skill-formation-c12]] 被 AI 超越的领域，人不一定退场，也可能被带着往前走——AlphaGo 之后职业棋手的着法质量显著提高，没人下过的新着法变多，且新着法与高质量相关联（0.5 · active）
+- [[ai-skill-formation-c01]] AI 辅助编程降低约 17% 的技能形成（可用 · active）
+- [[ai-skill-formation-c02]] AI 对不同复杂度工作的影响截然不同（可用 · active）
+- [[ai-skill-formation-c03]] Vibe Coding 超越了论文实验设定（待验证 · active）
+- [[ai-skill-formation-c04]] 论文的六种 AI 使用模式不是六种人，而是同一个工作流里不同阶段的选择——问题不是"你是哪种人"，而是"什么时候用什么模式"（待验证 · active）
+- [[ai-skill-formation-c05]] 当 agent 能写全部代码时，论文保留的三个评估维度要重新定义——概念理解用来写 Spec，代码阅读改成设计验证体系，调试改成诊断 Prompt 与 Spec 的偏差（待验证 · active）
+- [[ai-skill-formation-c06]] 监督扩展的护栏可以分层工程化，人只守最后一层——但新人、新领域、安全关键系统、商业建议四种情况下论文的警告仍然直接成立（待验证 · active）
+- [[ai-skill-formation-c07]] Trio 实验说明的是新能力没长出来，不是已有能力在退化——它测的是学一个陌生库后的短期掌握，调试题差距最大；长期会怎样、能否迁移到架构判断，这项实验没有测（可用 · active）
+- [[ai-skill-formation-c08]] AI 时代需要一间"健脑房"——像健身房把劳动里长肌肉的刺激单独拿出来练，健脑房练的是"先自己做判断、再被结果纠正"那一下，而不是回去从零手写代码（待验证 · active）
+- [[ai-skill-formation-c09]] 能力分"脚力"和"核心力量"——记 API、写样板、排版、搬运资料、心算可以放手；专注、先想后看、定义问题、估算、表达、品味和对自己判断的觉察必须自己保持，因为驾驭 AI 本身就靠它们（待验证 · active）
+- [[ai-skill-formation-c10]] 先自己做一遍再看 AI 讲解，学到的最多——1200 人的预注册实验里，LLM 讲解比只看正确答案学得更多，先尝试后看讲解的那组收益最大，先看讲解再做的也有收益但小一些（可用 · active）
+- [[ai-skill-formation-c11]] 让 AI 当教练、不当代练——"举重的是谁，肌肉就长在谁身上"；训练按先举再看、逐步加量、能计量、有乐趣四条设计（待验证 · active）
+- [[ai-skill-formation-c12]] 被 AI 超越的领域，人不一定退场，也可能被带着往前走——AlphaGo 之后职业棋手的着法质量显著提高，没人下过的新着法变多，且新着法与高质量相关联（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -28,22 +28,22 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[voice-activity-detection-c01]] OpenAI 提供两种 VAD 模式——Server VAD（静音检测）和 Semantic VAD（语义分类器）（0.75 · active）
-- [[voice-activity-detection-c02]] 基础能量 VAD 无法区分思考停顿和说完了（0.5 · active）
-- [[voice-activity-detection-c03]] Silero VAD 实现轻量级高效 VAD（0.75 · active）
-- [[voice-activity-detection-c04]] 深度学习 VAD 分化为三条路径——Personal VAD / CNN+Attention / NAS-VAD（0.5 · active）
-- [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（0.75 · stale）
-- [[voice-activity-detection-c06]] 完整 Voice Agent 打断需要 6 个必要组件协同（0.5 · active）
-- [[voice-activity-detection-c07]] VAD 与关键词唤醒（KWS）是互补不可替代的两种技术（0.5 · active）
-- [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（0.75 · stale）
+- [[voice-activity-detection-c01]] OpenAI 提供两种 VAD 模式——Server VAD（静音检测）和 Semantic VAD（语义分类器）（可用 · active）
+- [[voice-activity-detection-c02]] 基础能量 VAD 无法区分思考停顿和说完了（待验证 · active）
+- [[voice-activity-detection-c03]] Silero VAD 实现轻量级高效 VAD（可用 · active）
+- [[voice-activity-detection-c04]] 深度学习 VAD 分化为三条路径——Personal VAD / CNN+Attention / NAS-VAD（待验证 · active）
+- [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（可用 · stale）
+- [[voice-activity-detection-c06]] 完整 Voice Agent 打断需要 6 个必要组件协同（待验证 · active）
+- [[voice-activity-detection-c07]] VAD 与关键词唤醒（KWS）是互补不可替代的两种技术（待验证 · active）
+- [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（可用 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[end-of-turn-detection-c02]] azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项（0.5 · stale）
-- [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（0.75 · active）
-- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.75 · active）
-- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.75 · stale）
-- [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（0.9 · active）
+- [[end-of-turn-detection-c02]] azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项（待验证 · stale）
+- [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（可用 · active）
+- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（可用 · active）
+- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）
+- [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（已验证 · active）
 
 **说明本页关联的 Claim**
 

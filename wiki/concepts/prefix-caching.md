@@ -33,24 +33,24 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[prefix-caching-c01]] prefix caching 成立的两条隐含假设（0.5 · active）
-- [[prefix-caching-c02]] 线性注意力的循环状态破坏 prefix caching 的三条假设（0.75 · active）
-- [[prefix-caching-c03]] Hybrid 难点在同时管两套异构缓存，对齐策略牺牲短请求命中（0.5 · active）
-- [[prefix-caching-c04]] 多模态"图像在前"是独立叠加的命中率杀手（0.5 · stale）
-- [[prefix-caching-c05]] speculative decoding 与 prefix caching 在 Hybrid 上争用同一套状态存档能力（0.75 · active）
-- [[prefix-caching-c06]] 缓存经济学首次有跨厂商价格实证——缓存命中价是独立竞争维度，prompt 结构越稳定越占优（0.75 · active）
-- [[prefix-caching-c07]] GPT-5.6 把 prompt caching 变为一等机制——控制权/计费/报告三换轨，128N 是报告取整口径而非放置规则（0.9 · active）
-- [[prefix-caching-c08]] 写入计费经济学——三类费率互斥非附加费、写入是增量 delta、explicit-only 免掉永不复用尾部的写入费（0.9 · active）
-- [[prefix-caching-c09]] 单机缓存+智能路由是规模化服务的工程选择——命中本质是概率事件，15 RPM 是溢出经验阈值非硬限（0.75 · active）
-- [[prefix-caching-c10]] 隐式断点的结构敏感性与 API 层分叉——"共享前缀≠缓存前缀"的多模态实测复刻，API 是缓存能力差异的独立变量（0.9 · active）
-- [[prefix-caching-c11]] 推理基建判据跨域成立——VLA 的 prefill/decode 类比与视频 token 自回归的 KV cache 继承（0.5 · active）
-- [[prefix-caching-c12]] 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来（0.5 · stale）
-- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（0.5 · stale）
+- [[prefix-caching-c01]] prefix caching 成立的两条隐含假设（待验证 · active）
+- [[prefix-caching-c02]] 线性注意力的循环状态破坏 prefix caching 的三条假设（可用 · active）
+- [[prefix-caching-c03]] Hybrid 难点在同时管两套异构缓存，对齐策略牺牲短请求命中（待验证 · active）
+- [[prefix-caching-c04]] 多模态"图像在前"是独立叠加的命中率杀手（待验证 · stale）
+- [[prefix-caching-c05]] speculative decoding 与 prefix caching 在 Hybrid 上争用同一套状态存档能力（可用 · active）
+- [[prefix-caching-c06]] 缓存经济学首次有跨厂商价格实证——缓存命中价是独立竞争维度，prompt 结构越稳定越占优（可用 · active）
+- [[prefix-caching-c07]] GPT-5.6 把 prompt caching 变为一等机制——控制权/计费/报告三换轨，128N 是报告取整口径而非放置规则（已验证 · active）
+- [[prefix-caching-c08]] 写入计费经济学——三类费率互斥非附加费、写入是增量 delta、explicit-only 免掉永不复用尾部的写入费（已验证 · active）
+- [[prefix-caching-c09]] 单机缓存+智能路由是规模化服务的工程选择——命中本质是概率事件，15 RPM 是溢出经验阈值非硬限（可用 · active）
+- [[prefix-caching-c10]] 隐式断点的结构敏感性与 API 层分叉——"共享前缀≠缓存前缀"的多模态实测复刻，API 是缓存能力差异的独立变量（已验证 · active）
+- [[prefix-caching-c11]] 推理基建判据跨域成立——VLA 的 prefill/decode 类比与视频 token 自回归的 KV cache 继承（待验证 · active）
+- [[prefix-caching-c12]] 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来（待验证 · stale）
+- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[hybrid-linear-attention-architecture-c04]] Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug（0.5 · active）
-- [[model-routing-c07]] 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档（0.5 · active）
+- [[hybrid-linear-attention-architecture-c04]] Qwen3.5 短前缀缓存命中近零是架构迁移的副作用，不是 bug（待验证 · active）
+- [[model-routing-c07]] 模型和推理强度要放进同一个联合选择——换 effort 能保留前缀缓存、比换模型便宜；分两次问会拼出不合法的组合；用户意图靠显式策略头传递，不能从 effort 值猜；价格未知时禁止按成本降档（待验证 · active）
 
 **说明本页关联的 Claim**
 

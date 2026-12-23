@@ -33,13 +33,13 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[react-paradigm-c01]] ReAct 对应人类"试错迭代"认知模式（0.5 · active）
-- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（0.5 · active）
-- [[react-paradigm-c03]] ReAct 的 Skill 组合可由 Google 五种 Pattern 解构（0.5 · active）
+- [[react-paradigm-c01]] ReAct 对应人类"试错迭代"认知模式（待验证 · active）
+- [[react-paradigm-c02]] ReAct 是 Agent Loop 的最小完备形式（待验证 · active）
+- [[react-paradigm-c03]] ReAct 的 Skill 组合可由 Google 五种 Pattern 解构（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[oa-rag-c02]] 架构是三段 Agent 加一个本体服务——先不查、自己想一遍；ReAct 循环每步写一条 DESCRIBE / ASK / SELECT（每题最多 10 次）；最后丢掉报错和空结果、用证据摘要作答并列出引用与依据强度。服务做四件事：推论预先物化、概念卡片、名称对齐、查不到时的兜底检索（0.75 · active）
+- [[oa-rag-c02]] 架构是三段 Agent 加一个本体服务——先不查、自己想一遍；ReAct 循环每步写一条 DESCRIBE / ASK / SELECT（每题最多 10 次）；最后丢掉报错和空结果、用证据摘要作答并列出引用与依据强度。服务做四件事：推论预先物化、概念卡片、名称对齐、查不到时的兜底检索（可用 · active）
 
 **说明本页关联的 Claim**
 

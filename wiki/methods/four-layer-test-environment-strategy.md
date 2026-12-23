@@ -78,7 +78,7 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[four-layer-test-environment-strategy-c01]] Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure（0.5 · active）
+- [[four-layer-test-environment-strategy-c01]] Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure（待验证 · active）
 
 **说明本页关联的 Claim**
 

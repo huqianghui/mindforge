@@ -29,14 +29,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[clock-driven-rendering-c01]] 时钟驱动以"已经过去多少真实时间"为公共参照——主流网页动画库与 3D 渲染循环的默认时间源（0.5 · active）
-- [[clock-driven-rendering-c02]] 时钟驱动是实时场景的正确解——设备帧率不统一、没有"总帧数"、必须与真实世界同步三条理由（0.5 · active）
-- [[clock-driven-rendering-c03]] 时钟驱动在离线导出时失效——单帧生成耗时远大于帧时长，导致动画提前完成、速度随画面复杂度波动、结果不可复现且无法拆分并行（0.9 · active）
-- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（0.9 · active）
+- [[clock-driven-rendering-c01]] 时钟驱动以"已经过去多少真实时间"为公共参照——主流网页动画库与 3D 渲染循环的默认时间源（待验证 · active）
+- [[clock-driven-rendering-c02]] 时钟驱动是实时场景的正确解——设备帧率不统一、没有"总帧数"、必须与真实世界同步三条理由（待验证 · active）
+- [[clock-driven-rendering-c03]] 时钟驱动在离线导出时失效——单帧生成耗时远大于帧时长，导致动画提前完成、速度随画面复杂度波动、结果不可复现且无法拆分并行（已验证 · active）
+- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.5 · active）
+- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（待验证 · active）
 
 **说明本页关联的 Claim**
 

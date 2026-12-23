@@ -28,16 +28,16 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[context-explosion-c01]] GSD 采用全量上下文拼接模式（0.75 · active）
-- [[context-explosion-c02]] 2026-04 版 GSD 在 L3+ 项目中面临 context 爆炸、更像 checklist pipeline 而非 skill system；迁到 GSD Core 后这条只剩主协调会话的上下文增长（0.5 · active）
-- [[context-explosion-c03]] Superpowers 的核心错位是"用文本分解解决计算分解问题"——大功能里不只 subagent，主协调会话的上下文也会爆（0.5 · active）
-- [[context-explosion-c04]] OpenSpec Delta 模式只是改变了爆炸时间分布（0.5 · active）
-- [[context-explosion-c05]] 所有框架共享错误假设 context = state（0.5 · stale）
-- [[context-explosion-c06]] CoT 软回溯是推理模型烧 token 与"陷在错误框架出不来"的机制根源（0.5 · stale）
+- [[context-explosion-c01]] GSD 采用全量上下文拼接模式（可用 · active）
+- [[context-explosion-c02]] 2026-04 版 GSD 在 L3+ 项目中面临 context 爆炸、更像 checklist pipeline 而非 skill system；迁到 GSD Core 后这条只剩主协调会话的上下文增长（待验证 · active）
+- [[context-explosion-c03]] Superpowers 的核心错位是"用文本分解解决计算分解问题"——大功能里不只 subagent，主协调会话的上下文也会爆（待验证 · active）
+- [[context-explosion-c04]] OpenSpec Delta 模式只是改变了爆炸时间分布（待验证 · active）
+- [[context-explosion-c05]] 所有框架共享错误假设 context = state（待验证 · stale）
+- [[context-explosion-c06]] CoT 软回溯是推理模型烧 token 与"陷在错误框架出不来"的机制根源（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.5 · active）
+- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（待验证 · active）
 
 **说明本页关联的 Claim**
 

@@ -26,8 +26,8 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[contract-testing-c01]] 契约测试与集成测试互补——前者验证接口一致性，后者验证真实协作（0.5 · active）
-- [[contract-testing-c02]] PactFlow AI 能从 OpenAPI spec 自动生成契约测试（0.75 · active）
+- [[contract-testing-c01]] 契约测试与集成测试互补——前者验证接口一致性，后者验证真实协作（待验证 · active）
+- [[contract-testing-c02]] PactFlow AI 能从 OpenAPI spec 自动生成契约测试（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

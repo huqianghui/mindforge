@@ -33,13 +33,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[cascaded-pipeline-c01]] 级联流水线是实时交互系统的本质结构（0.5 · active）
-- [[cascaded-pipeline-c02]] 判断模块化的标准——能否单独替换（0.5 · active）
+- [[cascaded-pipeline-c01]] 级联流水线是实时交互系统的本质结构（待验证 · active）
+- [[cascaded-pipeline-c02]] 判断模块化的标准——能否单独替换（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[harness-engineering-c04]] 级联失败是 Harness Engineering 出现的核心驱动力（0.5 · active）
-- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（0.5 · active）
+- [[harness-engineering-c04]] 级联失败是 Harness Engineering 出现的核心驱动力（待验证 · active）
+- [[voice-live-agent-c01]] 两种主流架构——级联管线与端到端（待验证 · active）
 
 **说明本页关联的 Claim**
 

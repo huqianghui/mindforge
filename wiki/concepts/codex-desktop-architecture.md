@@ -37,10 +37,10 @@ Codex Desktop（现顶着 ChatGPT.app 的名字，bundle identifier 仍是 `com.
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[codex-desktop-architecture-c01]] Codex Desktop 是三元组合的 runtime distribution——三版本号互相独立，排查一律问包内二进制（0.9 · active）
-- [[codex-desktop-architecture-c02]] 第三方 provider 接入是"逐层可撬性"问题——目录层可替换、工具层不可补、治理层必须显式覆盖，评估要按层给答案（0.9 · active）
-- [[codex-desktop-architecture-c03]] gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐（0.75 · active）
-- [[codex-desktop-architecture-c04]] provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单"选中即回退"的根因（0.9 · active）
+- [[codex-desktop-architecture-c01]] Codex Desktop 是三元组合的 runtime distribution——三版本号互相独立，排查一律问包内二进制（已验证 · active）
+- [[codex-desktop-architecture-c02]] 第三方 provider 接入是"逐层可撬性"问题——目录层可替换、工具层不可补、治理层必须显式覆盖，评估要按层给答案（已验证 · active）
+- [[codex-desktop-architecture-c03]] gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐（可用 · active）
+- [[codex-desktop-architecture-c04]] provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单"选中即回退"的根因（已验证 · active）
 
 **说明本页关联的 Claim**
 

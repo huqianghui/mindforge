@@ -32,16 +32,16 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[negative-feedback-c01]] 负反馈是 Agent 的"灵魂"——没有 error function 就没有系统（0.5 · active）
-- [[negative-feedback-c02]] 反馈有三个等级——越结构化越稳定（0.5 · active）
-- [[negative-feedback-c03]] Agent 设计中正面示范优于反面约束（0.5 · active）
-- [[negative-feedback-c04]] 收敛性公式中反馈频率是关键因子（0.5 · active）
-- [[negative-feedback-c05]] 负反馈和 reward 不是"两种反馈形式"——负反馈是纠偏信号、改的是输入、当步生效，reward 是训练信号、改的是参数、影响未来的行为分布（0.5 · active）
+- [[negative-feedback-c01]] 负反馈是 Agent 的"灵魂"——没有 error function 就没有系统（待验证 · active）
+- [[negative-feedback-c02]] 反馈有三个等级——越结构化越稳定（待验证 · active）
+- [[negative-feedback-c03]] Agent 设计中正面示范优于反面约束（待验证 · active）
+- [[negative-feedback-c04]] 收敛性公式中反馈频率是关键因子（待验证 · active）
+- [[negative-feedback-c05]] 负反馈和 reward 不是"两种反馈形式"——负反馈是纠偏信号、改的是输入、当步生效，reward 是训练信号、改的是参数、影响未来的行为分布（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（0.5 · stale）
-- [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（0.5 · active）
+- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（待验证 · stale）
+- [[six-layer-thinking-loop-c01]] 六层是为练习方便整合出来的，不是公认量表；L6 回到 L1 就是负反馈结构——判断和现实之间的偏差拿回来修正下一轮判断（待验证 · active）
 
 **说明本页关联的 Claim**
 

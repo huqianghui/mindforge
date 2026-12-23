@@ -42,27 +42,27 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-session-control-plane-c01]] 调用的单位是会话、结果是流式产出且先在沙箱外落库、回收归会话层而不是沙箱 TTL——这是 agent 调用与普通 API 调用的三处根本差别（0.5 · active）
-- [[agent-session-control-plane-c02]] 一轮对话的四条规矩——创建会话带幂等键、消息落盘后才 ACK 且同会话一次一轮、每轮按当前声明重新授权、先写"新状态 + 副作用意图"再由 runner 执行（0.5 · active）
-- [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（0.5 · active）
-- [[agent-session-control-plane-c04]] 控制通道只有一个方向——只有控制面持有沙箱生命周期 API 身份，沙箱只产出数据；需要另一个隔离环境只能走 agent 调 agent，由控制面代分配、只允许一跳、子会话不继承父权限（0.5 · active）
-- [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（0.5 · active）
-- [[agent-session-control-plane-c06]] 会话分 Ephemeral 与 Durable 两种——Ephemeral 靠沙箱 TTL 兜底防泄漏但到期后静默换空白沙箱；Durable 每轮 checkpoint、空闲暂停、保留期到才删，空闲阈值不宜短于几分钟（0.5 · active）
-- [[agent-session-control-plane-c07]] 多副本控制面要分开管两件事——谁收消息交给会话队列，谁能写结果交给数据库 lease + fencing token；队列挡不住卡住又醒来的旧主接着写（0.5 · stale）
-- [[agent-session-control-plane-c08]] 拿到会话锁却发现 lease 被占时不能 abandon——每次 abandon 消耗投递次数，lease 过期前消息就进死信、会话卡死；写入被拒要按原因分流（0.9 · active）
-- [[agent-session-control-plane-c09]] fencing 挡住的是写入、挡不住执行——token 要一路带到真正产生副作用的出站网关，校验"Pod 绑定的是不是当前 token"（0.5 · stale）
-- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（0.5 · stale）
-- [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（0.5 · stale）
-- [[agent-session-control-plane-c12]] 会话的数据模型全部要自己设计——会话绑定、消息与轮次、带序号的更新流、状态机与副作用三态、回收墓碑、渠道映射；消息层可以建在状态库里，也可以交给外部会话队列（0.5 · stale）
-- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（0.5 · stale）
-- [[agent-session-control-plane-c14]] 要让每个副作用追溯到哪一轮，会话层得每轮生成一个 ID，带进模型请求元数据和出站请求头，两个网关都记下来——常驻实现的五类日志没有共同的会话或轮次 ID（0.5 · stale）
-- [[agent-session-control-plane-c15]] 会话这一层没有任何现成组件提供——Kubernetes、AKS、社区项目都只到沙箱为止；双向对账、多副本单写者、快照仓库保留清理、整轮重发时的副作用语义目前没人提供（0.5 · stale）
+- [[agent-session-control-plane-c01]] 调用的单位是会话、结果是流式产出且先在沙箱外落库、回收归会话层而不是沙箱 TTL——这是 agent 调用与普通 API 调用的三处根本差别（待验证 · active）
+- [[agent-session-control-plane-c02]] 一轮对话的四条规矩——创建会话带幂等键、消息落盘后才 ACK 且同会话一次一轮、每轮按当前声明重新授权、先写"新状态 + 副作用意图"再由 runner 执行（待验证 · active）
+- [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（待验证 · active）
+- [[agent-session-control-plane-c04]] 控制通道只有一个方向——只有控制面持有沙箱生命周期 API 身份，沙箱只产出数据；需要另一个隔离环境只能走 agent 调 agent，由控制面代分配、只允许一跳、子会话不继承父权限（待验证 · active）
+- [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（待验证 · active）
+- [[agent-session-control-plane-c06]] 会话分 Ephemeral 与 Durable 两种——Ephemeral 靠沙箱 TTL 兜底防泄漏但到期后静默换空白沙箱；Durable 每轮 checkpoint、空闲暂停、保留期到才删，空闲阈值不宜短于几分钟（待验证 · active）
+- [[agent-session-control-plane-c07]] 多副本控制面要分开管两件事——谁收消息交给会话队列，谁能写结果交给数据库 lease + fencing token；队列挡不住卡住又醒来的旧主接着写（待验证 · stale）
+- [[agent-session-control-plane-c08]] 拿到会话锁却发现 lease 被占时不能 abandon——每次 abandon 消耗投递次数，lease 过期前消息就进死信、会话卡死；写入被拒要按原因分流（已验证 · active）
+- [[agent-session-control-plane-c09]] fencing 挡住的是写入、挡不住执行——token 要一路带到真正产生副作用的出站网关，校验"Pod 绑定的是不是当前 token"（待验证 · stale）
+- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（待验证 · stale）
+- [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（待验证 · stale）
+- [[agent-session-control-plane-c12]] 会话的数据模型全部要自己设计——会话绑定、消息与轮次、带序号的更新流、状态机与副作用三态、回收墓碑、渠道映射；消息层可以建在状态库里，也可以交给外部会话队列（待验证 · stale）
+- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（待验证 · stale）
+- [[agent-session-control-plane-c14]] 要让每个副作用追溯到哪一轮，会话层得每轮生成一个 ID，带进模型请求元数据和出站请求头，两个网关都记下来——常驻实现的五类日志没有共同的会话或轮次 ID（待验证 · stale）
+- [[agent-session-control-plane-c15]] 会话这一层没有任何现成组件提供——Kubernetes、AKS、社区项目都只到沙箱为止；双向对账、多副本单写者、快照仓库保留清理、整轮重发时的副作用语义目前没人提供（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-runtime-c02]] Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上（0.5 · active）
-- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（0.5 · stale）
-- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（0.5 · stale）
+- [[agent-runtime-c02]] Runtime 内部再按三个平面拆——执行、会话、治理，外加横切的定义与发现；AKS 原生只覆盖执行与部分治理，会话平面一格都填不上（待验证 · active）
+- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（待验证 · stale）
+- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（待验证 · stale）
 
 **说明本页关联的 Claim**
 

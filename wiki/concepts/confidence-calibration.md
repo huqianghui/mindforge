@@ -34,16 +34,16 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[confidence-calibration-c01]] 校准是相对参照物的统计性质——proper scoring rule 在群体上让"报告真实概率"成为唯一最优，单条样本上不存在"自信"（0.5 · active）
-- [[confidence-calibration-c02]] RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差（0.5 · active）
-- [[confidence-calibration-c03]] probability 与 confidence 是两个量——分布可以很尖但 confidence 很低；后者让"不知道自己不知道却继续执行"第一次有可读信号（0.5 · active）
-- [[confidence-calibration-c04]] 企业落地是两层校准加一层业务策略——模型层校准（RLCD）不能替代应用层校准；阈值从可靠性表反推并带上错误成本（0.5 · active）
-- [[confidence-calibration-c05]] 验证 → 校准 → 后训练顺序不能反；bad-case 挖掘而非全量塞数据；企业自己的"决策 + 结果"标签可构造比前沿共识更好的 RLCD 信号（0.5 · active）
-- [[confidence-calibration-c06]] 校准把 FinOps 人工验证项从"复核 100%"降到"复核被标记部分加抽检"——是成功率之外评估环节应追踪的第二个模型侧指标（0.5 · active）
+- [[confidence-calibration-c01]] 校准是相对参照物的统计性质——proper scoring rule 在群体上让"报告真实概率"成为唯一最优，单条样本上不存在"自信"（待验证 · active）
+- [[confidence-calibration-c02]] RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差（待验证 · active）
+- [[confidence-calibration-c03]] probability 与 confidence 是两个量——分布可以很尖但 confidence 很低；后者让"不知道自己不知道却继续执行"第一次有可读信号（待验证 · active）
+- [[confidence-calibration-c04]] 企业落地是两层校准加一层业务策略——模型层校准（RLCD）不能替代应用层校准；阈值从可靠性表反推并带上错误成本（待验证 · active）
+- [[confidence-calibration-c05]] 验证 → 校准 → 后训练顺序不能反；bad-case 挖掘而非全量塞数据；企业自己的"决策 + 结果"标签可构造比前沿共识更好的 RLCD 信号（待验证 · active）
+- [[confidence-calibration-c06]] 校准把 FinOps 人工验证项从"复核 100%"降到"复核被标记部分加抽检"——是成功率之外评估环节应追踪的第二个模型侧指标（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（0.5 · active）
+- [[harness-quality-gate-c04]] 质量门禁延伸到运行时决策门控——"该不该执行"从布尔开关变成带校准 confidence 的阈值策略，策略函数至少三个输入：校准后概率、错误成本、人工复核成本（待验证 · active）
 
 **说明本页关联的 Claim**
 

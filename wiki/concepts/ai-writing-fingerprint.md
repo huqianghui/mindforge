@@ -28,14 +28,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[ai-writing-fingerprint-c01]] AI 味是一组可辨识的语言指纹，分内容、语言、风格、交流四类；中文有自己的一套信号，检测器对中文的准确率也更低（0.5 · active）
-- [[ai-writing-fingerprint-c02]] AI 味有四个来源——条件概率偏好最常见的表达、RLHF 把语态收敛成"完美学生"、系统提示把输出锚定在结构化格式、保守采样挑走了低概率但精彩的表达（0.5 · active）
-- [[ai-writing-fingerprint-c03]] 去 AI 味分四层做——提示层注入人格与禁用词、后处理按"检测 → 改写 → 审计"三遍扫、agent 层把写作与去痕和评审分开、模型层改训练数据与采样；最有效的做法仍是让 AI 搭脚手架、核心表达自己写（0.5 · active）
-- [[ai-writing-fingerprint-c04]] 检测与反检测会一直对抗下去，判断标准会从"文本像不像人写的"转向"写作过程像不像人做的"；最终的区分不在文本，而在真诚与责任归属（0.5 · active）
+- [[ai-writing-fingerprint-c01]] AI 味是一组可辨识的语言指纹，分内容、语言、风格、交流四类；中文有自己的一套信号，检测器对中文的准确率也更低（待验证 · active）
+- [[ai-writing-fingerprint-c02]] AI 味有四个来源——条件概率偏好最常见的表达、RLHF 把语态收敛成"完美学生"、系统提示把输出锚定在结构化格式、保守采样挑走了低概率但精彩的表达（待验证 · active）
+- [[ai-writing-fingerprint-c03]] 去 AI 味分四层做——提示层注入人格与禁用词、后处理按"检测 → 改写 → 审计"三遍扫、agent 层把写作与去痕和评审分开、模型层改训练数据与采样；最有效的做法仍是让 AI 搭脚手架、核心表达自己写（待验证 · active）
+- [[ai-writing-fingerprint-c04]] 检测与反检测会一直对抗下去，判断标准会从"文本像不像人写的"转向"写作过程像不像人做的"；最终的区分不在文本，而在真诚与责任归属（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[generation-evaluation-separation-c03]] 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例（0.5 · active）
+- [[generation-evaluation-separation-c03]] 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例（待验证 · active）
 
 **说明本页关联的 Claim**
 

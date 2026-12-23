@@ -29,11 +29,11 @@ Rubric（评分细则）是评估体系中"评什么、怎么给分"的结构化
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rubric-c01]] Rubric 词源 ruber→rubrica→红字标题→评分细则——"红字"隐喻权威规则，读音 /ˈruː.brɪk/（0.5 · active）
-- [[rubric-c02]] Rubric ⊃ Criteria——维度+等级+锚点描述的完整体系，价值在把打分变成可执行可重复的操作（0.5 · active）
-- [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（0.5 · active）
-- [[rubric-c04]] Rubric as Reward 呈三阶段趋势线——从评估报表到进入训练循环再到 rubric 本身被优化（0.5 · active）
-- [[rubric-c05]] Rubric 进训练循环带来 reward hacking 新形态——四类防御只提高 hack 难度，不消除（Goodhart）（0.5 · active）
+- [[rubric-c01]] Rubric 词源 ruber→rubrica→红字标题→评分细则——"红字"隐喻权威规则，读音 /ˈruː.brɪk/（待验证 · active）
+- [[rubric-c02]] Rubric ⊃ Criteria——维度+等级+锚点描述的完整体系，价值在把打分变成可执行可重复的操作（待验证 · active）
+- [[rubric-c03]] Rubric 是 judge 的配置而非 judge 本身——换 rubric 即得到不同评估器（待验证 · active）
+- [[rubric-c04]] Rubric as Reward 呈三阶段趋势线——从评估报表到进入训练循环再到 rubric 本身被优化（待验证 · active）
+- [[rubric-c05]] Rubric 进训练循环带来 reward hacking 新形态——四类防御只提高 hack 难度，不消除（Goodhart）（待验证 · active）
 
 **说明本页关联的 Claim**
 

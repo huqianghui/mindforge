@@ -81,8 +81,8 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（0.75 · active）
-- [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（0.75 · active）
+- [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（可用 · active）
+- [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

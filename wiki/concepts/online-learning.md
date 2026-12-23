@@ -33,19 +33,19 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[online-learning-c01]] 在线学习是双回路混合系统，不能归为 Harness（0.5 · active）
-- [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（0.5 · active）
-- [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（0.5 · active）
-- [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（0.5 · active）
-- [[online-learning-c05]] 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生（0.75 · active）
-- [[online-learning-c06]] 更细的判据是「学到的知识存在哪」——存储位面（0.75 · active）
-- [[online-learning-c07]] LifeSkill「理论在线、工程离线」——真在线学习的部署形态是异步/延迟（0.75 · active）
-- [[online-learning-c08]] 真机遥操作纠正的持续学习对应 RLHF，但反馈信号来自物理世界、采集成本差量级（0.5 · active）
+- [[online-learning-c01]] 在线学习是双回路混合系统，不能归为 Harness（待验证 · active）
+- [[online-learning-c02]] 区分 Harness 与学习的硬标准——有没有改模型参数（待验证 · active）
+- [[online-learning-c03]] 行业选择 Harness-First，因为在线学习有三个致命问题（待验证 · active）
+- [[online-learning-c04]] 真正前沿的问题是用 Harness 模拟 learning（待验证 · active）
+- [[online-learning-c05]] 「改没改参数」硬标准只判「结果存哪」，不否认 RL 计算在发生（可用 · active）
+- [[online-learning-c06]] 更细的判据是「学到的知识存在哪」——存储位面（可用 · active）
+- [[online-learning-c07]] LifeSkill「理论在线、工程离线」——真在线学习的部署形态是异步/延迟（可用 · active）
+- [[online-learning-c08]] 真机遥操作纠正的持续学习对应 RLHF，但反馈信号来自物理世界、采集成本差量级（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（0.5 · active）
-- [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（0.75 · active）
+- [[cybernetics-agent-design-c10]] 判断一个机制属于控制还是学习看四条——改不改参数、时间尺度、有没有稳定性保证、目标是当前任务还是模型本身；落到工程上的优先级是 Harness-First，离线训练次之，在线学习和 RL 最后（待验证 · active）
+- [[reinforcement-learning-c08]] 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开（可用 · active）
 
 **说明本页关联的 Claim**
 

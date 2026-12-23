@@ -285,9 +285,8 @@ def build_index(claims: list[dict]) -> dict[str, list[str]]:
         return (m.group(1), int(m.group(2))) if m else (c["id"], 0)
 
     def line(c):
-        conf = c["fields"].get("置信度", "")
-        conf = re.match(r"\s*([0-9.]+)", conf).group(1) if re.match(r"\s*([0-9.]+)", conf) else conf
-        return f"- [[{c['id']}]] {c['statement']}（{conf} · {status_value(c)}）"
+        grade = c["fields"].get("等级", "").strip() or "待验证"
+        return f"- [[{c['id']}]] {c['statement']}（{grade} · {status_value(c)}）"
 
     for slug in pages:
         own = sorted(by_page.get(slug, []), key=key)

@@ -32,37 +32,37 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[computer-use-c01]] 广义 Computer Use ⊃ Browser Use——操作 UI 层而非 API 层；Chrome integration 是接入方式而非中间层，狭义"原生桌面 Computer Use"与 Browser Use 是并列执行路径（0.5 · active）
-- [[computer-use-c02]] 包含关系之外的正交维度——产品栏目、操作能力、接入方式、观察方式分开理解，产品设置里的归类不等于技术层级；headless/headed 与 Profile 也是两个独立维度（0.5 · active）
-- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（0.75 · active）
-- [[computer-use-c04]] 语义操作优先、坐标操作兜底——Codex 与 Orca 两个独立实现同构收敛（0.5 · active）
-- [[computer-use-c05]] Skill 是说明书、Runtime 才是手脚——CLI/App 共享 Skill 发现机制但执行 runtime 不对等（0.9 · active）
-- [[computer-use-c06]] 执行位置决定能力归属——Computer Use / Browser Use / Web Search 三例同构，能力越贴近本地状态补位越只能在客户端（0.9 · active）
-- [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（0.75 · active）
-- [[computer-use-c08]] 判定工具执行位置的五条指纹需多条交叉——弹本地权限恰证执行器在本地；管道决定能力下限、模型性格决定实际走几级梯（0.9 · active）
-- [[computer-use-c09]] UI 层天然残缺、数据层天然完整——DOM 虚拟化是页面性质而非工具缺陷（0.9 · active）
-- [[computer-use-c10]] 产品化路线是"可审计智能 RPA"——模型提议、策略放行、执行器落地三权分立（0.5 · active）
-- [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（0.9 · active）
-- [[computer-use-c12]] Computer Use 的分发链——分发态在 App bundle、运行态 reconcile 到用户目录；feature flag ≠ payload、签名/权限/进程树疑似紧耦合（推测）（0.9 · active）
-- [[computer-use-c13]] DCC 域实证——Computer Use 适合做"眼睛"不适合做"手"，批量制作交给应用 API（0.9 · active）
-- [[computer-use-c14]] structured output 的收益模型在物理控制域翻转——格式合法性收益不成立、物理合法性才是诉求；FAST 修正：离散可行但代价在推理侧；同一权衡三次跨尺度重现（0.5 · active）
-- [[computer-use-c15]] 单变量受控对照：同一执行器只换判断模型，DOM 型网页任务判断延迟约为 LLM 的 1/8、任务耗时 −58~66%、公开价费用 −90~96%、成功率同为 4/4——但探索轮曾因三处口径不一致得出相反结论（0.9 · active）
-- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（0.5 · stale）
-- [[computer-use-c17]] 三条执行路径没有固定的速度与 token 排名——总耗时常由模型判断与循环轮次主导，token 由观察策略而非接入方式决定；"Chrome 扩展更省"、"Computer Use 最费"都不能预设（0.9 · active）
-- [[computer-use-c18]] 账号身份与 model provider 要分开配置——Chrome Browser Use 访问远程网址前有一次以 ChatGPT 身份发起的站点预检，纯 API key / custom provider 模式下会在页面加载前失败；登录 ChatGPT 账号（Free 档即可）并保留 Azure OpenAI provider 后实测恢复（0.9 · active）
-- [[computer-use-c19]] 给 CLI agent 接外部 Computer Use 后端，是引入一个有系统权限的执行器——信任边界落在后端 runtime 而不是 agent 本体；元素索引是短生命周期句柄，每次界面变化后要重新取状态（0.5 · stale）
-- [[computer-use-c20]] 桌面操作的"动作成功"不等于"效果达成"——能读回值的写入才算已验证，合成键盘输入只报未验证；Tree 管语义、截图管视觉，坐标是窗口局部坐标且要按截图缩放换算（0.9 · active）
-- [[computer-use-c21]] 给 agent 操作网页后台，"桌面客户端 + 浏览器扩展"是常见分工——客户端做长驻的大脑，扩展做手和眼、复用用户已登录的会话、操作对用户可见（0.5 · active）
-- [[computer-use-c22]] 从轮询到流式：同一个模型，换掉"截图、思考、动作、再截图"的循环，反应时间快 17~26 倍、OSWorld 2.1 每任务从约 11 分钟降到约 2 分钟，准确率相近——速度来自取消轮次等待，不来自模型变强（0.75 · active）
-- [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（0.5 · active）
-- [[computer-use-c24]] 连续流没有停顿点，按轮检查的安全机制要重做成两级同步监控——快探针加推理复核，跑在动作发生之前；新系统召回率在多数类别持平或更高，第一级生物风险探针是唯一明显低于旧系统的一项（0.75 · active）
-- [[computer-use-c25]] "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的（0.5 · active）
+- [[computer-use-c01]] 广义 Computer Use ⊃ Browser Use——操作 UI 层而非 API 层；Chrome integration 是接入方式而非中间层，狭义"原生桌面 Computer Use"与 Browser Use 是并列执行路径（待验证 · active）
+- [[computer-use-c02]] 包含关系之外的正交维度——产品栏目、操作能力、接入方式、观察方式分开理解，产品设置里的归类不等于技术层级；headless/headed 与 Profile 也是两个独立维度（待验证 · active）
+- [[computer-use-c03]] action loop 是 agent loop 在 GUI 操作域的实例化——协议层/翻译层/执行层分离，官方只给协议不给执行器（可用 · active）
+- [[computer-use-c04]] 语义操作优先、坐标操作兜底——Codex 与 Orca 两个独立实现同构收敛（待验证 · active）
+- [[computer-use-c05]] Skill 是说明书、Runtime 才是手脚——CLI/App 共享 Skill 发现机制但执行 runtime 不对等（已验证 · active）
+- [[computer-use-c06]] 执行位置决定能力归属——Computer Use / Browser Use / Web Search 三例同构，能力越贴近本地状态补位越只能在客户端（已验证 · active）
+- [[computer-use-c07]] 服务端工具断供要分两层判断——端点层有无执行器 × harness 层肯不肯发声明，断供点越上游可补位层越少（可用 · active）
+- [[computer-use-c08]] 判定工具执行位置的五条指纹需多条交叉——弹本地权限恰证执行器在本地；管道决定能力下限、模型性格决定实际走几级梯（已验证 · active）
+- [[computer-use-c09]] UI 层天然残缺、数据层天然完整——DOM 虚拟化是页面性质而非工具缺陷（已验证 · active）
+- [[computer-use-c10]] 产品化路线是"可审计智能 RPA"——模型提议、策略放行、执行器落地三权分立（待验证 · active）
+- [[computer-use-c11]] 断供框架的第三层是治理层——harness 的隐藏模型调用跟 provider 走，接第三方要盘点全部模型调用而非只主模型（已验证 · active）
+- [[computer-use-c12]] Computer Use 的分发链——分发态在 App bundle、运行态 reconcile 到用户目录；feature flag ≠ payload、签名/权限/进程树疑似紧耦合（推测）（已验证 · active）
+- [[computer-use-c13]] DCC 域实证——Computer Use 适合做"眼睛"不适合做"手"，批量制作交给应用 API（已验证 · active）
+- [[computer-use-c14]] structured output 的收益模型在物理控制域翻转——格式合法性收益不成立、物理合法性才是诉求；FAST 修正：离散可行但代价在推理侧；同一权衡三次跨尺度重现（待验证 · active）
+- [[computer-use-c15]] 单变量受控对照：同一执行器只换判断模型，DOM 型网页任务判断延迟约为 LLM 的 1/8、任务耗时 −58~66%、公开价费用 −90~96%、成功率同为 4/4——但探索轮曾因三处口径不一致得出相反结论（已验证 · active）
+- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（待验证 · stale）
+- [[computer-use-c17]] 三条执行路径没有固定的速度与 token 排名——总耗时常由模型判断与循环轮次主导，token 由观察策略而非接入方式决定；"Chrome 扩展更省"、"Computer Use 最费"都不能预设（已验证 · active）
+- [[computer-use-c18]] 账号身份与 model provider 要分开配置——Chrome Browser Use 访问远程网址前有一次以 ChatGPT 身份发起的站点预检，纯 API key / custom provider 模式下会在页面加载前失败；登录 ChatGPT 账号（Free 档即可）并保留 Azure OpenAI provider 后实测恢复（已验证 · active）
+- [[computer-use-c19]] 给 CLI agent 接外部 Computer Use 后端，是引入一个有系统权限的执行器——信任边界落在后端 runtime 而不是 agent 本体；元素索引是短生命周期句柄，每次界面变化后要重新取状态（待验证 · stale）
+- [[computer-use-c20]] 桌面操作的"动作成功"不等于"效果达成"——能读回值的写入才算已验证，合成键盘输入只报未验证；Tree 管语义、截图管视觉，坐标是窗口局部坐标且要按截图缩放换算（已验证 · active）
+- [[computer-use-c21]] 给 agent 操作网页后台，"桌面客户端 + 浏览器扩展"是常见分工——客户端做长驻的大脑，扩展做手和眼、复用用户已登录的会话、操作对用户可见（待验证 · active）
+- [[computer-use-c22]] 从轮询到流式：同一个模型，换掉"截图、思考、动作、再截图"的循环，反应时间快 17~26 倍、OSWorld 2.1 每任务从约 11 分钟降到约 2 分钟，准确率相近——速度来自取消轮次等待，不来自模型变强（可用 · active）
+- [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（待验证 · active）
+- [[computer-use-c24]] 连续流没有停顿点，按轮检查的安全机制要重做成两级同步监控——快探针加推理复核，跑在动作发生之前；新系统召回率在多数类别持平或更高，第一级生物风险探针是唯一明显低于旧系统的一项（可用 · active）
+- [[computer-use-c25]] "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[codex-desktop-architecture-c03]] gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐（0.75 · active）
-- [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（0.5 · active）
-- [[turn-taking-c09]] 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构（0.5 · active）
+- [[codex-desktop-architecture-c03]] gpt-6-astra 条目显示 Computer Use 是最强模型档的发力方向——治理与运行时围绕最新模型配齐（可用 · active）
+- [[model-harness-codesign-c15]] 流式 computer use 让模型变得不可插拔——截图式 harness 换哪家模型都能跑，流式形态要原生吃视频流、吐动作 token 的模型；在开源流式模型出现前，多模型 harness 路线跟不上（待验证 · active）
+- [[turn-taking-c09]] 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构（待验证 · active）
 
 **说明本页关联的 Claim**
 

@@ -31,26 +31,26 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[world-model-c01]] 世界模型是角色不是架构——四条实现路线用不同语言描述世界（像素/特征/几何/方程），架构与生成机制只是路线内部的工程选择（0.5 · active）
-- [[world-model-c02]] 判别世界模型看三要素——Representation、action-conditioned Prediction、Planning；与 RL 共享 MDP 词汇表但学的函数不同（π(a|s) vs P(s'|s,a)）（0.5 · active）
-- [[world-model-c03]] 与策略/评估器/时间序列预测的三条分界线——条件里有没有目标、状态含后果不含评判、条件里有没有"我"（0.5 · active）
-- [[world-model-c04]] 与 LLM 的分野不在生成机制而在要回答的问题——动作条件化、空间持久记忆、连续高维模态、被规划器高频调用的中间件角色（0.5 · active）
-- [[world-model-c05]] 像素路线与潜空间路线是用途分工不是优劣——像素的产品是"可看的世界"（合成数据/仿真/Sim2Real），潜空间的产品是"可规划的状态"（0.75 · active）
-- [[world-model-c06]] 显式路线的一致性由表示本身保证，latent 路线的空间一致性是统计能力且无 metric 精度承诺（0.5 · active）
-- [[world-model-c07]] 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补（0.5 · active）
-- [[world-model-c08]] "学出来的动力学模型"之外还有第五种最朴素的沙箱——精确回放已实现的搜索历史（world-model-free dreaming）（0.5 · active）
-- [[world-model-c09]] Moravec 悖论说明 LLM 缺的是"动作之后世界怎么变"——进化时间、数据形态、反馈方式三层原因，世界模型补的正是这一块（0.5 · active）
-- [[world-model-c10]] 看路线分三层——范式层所有路线一致、表现层分歧在用什么表示世界、用途层决定路线选得对不对；选路线先问"我需要它输出什么"（0.5 · active）
-- [[world-model-c11]] 物理世界的幻觉更贵且不会自己暴露——能否进决策回路看真实闭环里的预测误差，评估器与验证器必须与世界模型分开（0.5 · active）
-- [[world-model-c12]] 视频的三种生产方式对应世界模型的三条表示路线——Remotion 把世界写在代码里（方程路线，常常连方程都省掉）、Blender 放在真实存在的 3D 场景里（显式 3D 路线）、视频模型放在权重里（像素路线）；三条路线正在靠拢（0.5 · active）
-- [[world-model-c13]] 文生、图生视频模型没有动作输入，只能回答"接下来大概会是什么样"，回答不了"如果我这么做世界会怎样"——按三要素标准是像素路线里的生成器，还不是世界模型；Genie 3 接收操作、实时生成下一秒画面，才跨进了世界模型（0.5 · active）
+- [[world-model-c01]] 世界模型是角色不是架构——四条实现路线用不同语言描述世界（像素/特征/几何/方程），架构与生成机制只是路线内部的工程选择（待验证 · active）
+- [[world-model-c02]] 判别世界模型看三要素——Representation、action-conditioned Prediction、Planning；与 RL 共享 MDP 词汇表但学的函数不同（π(a|s) vs P(s'|s,a)）（待验证 · active）
+- [[world-model-c03]] 与策略/评估器/时间序列预测的三条分界线——条件里有没有目标、状态含后果不含评判、条件里有没有"我"（待验证 · active）
+- [[world-model-c04]] 与 LLM 的分野不在生成机制而在要回答的问题——动作条件化、空间持久记忆、连续高维模态、被规划器高频调用的中间件角色（待验证 · active）
+- [[world-model-c05]] 像素路线与潜空间路线是用途分工不是优劣——像素的产品是"可看的世界"（合成数据/仿真/Sim2Real），潜空间的产品是"可规划的状态"（可用 · active）
+- [[world-model-c06]] 显式路线的一致性由表示本身保证，latent 路线的空间一致性是统计能力且无 metric 精度承诺（待验证 · active）
+- [[world-model-c07]] 自动驾驶与具身智能两条产业线在世界模型层交汇——L2→L4 数据飞轮的裂缝必须靠 World Model + Simulation + RL 补（待验证 · active）
+- [[world-model-c08]] "学出来的动力学模型"之外还有第五种最朴素的沙箱——精确回放已实现的搜索历史（world-model-free dreaming）（待验证 · active）
+- [[world-model-c09]] Moravec 悖论说明 LLM 缺的是"动作之后世界怎么变"——进化时间、数据形态、反馈方式三层原因，世界模型补的正是这一块（待验证 · active）
+- [[world-model-c10]] 看路线分三层——范式层所有路线一致、表现层分歧在用什么表示世界、用途层决定路线选得对不对；选路线先问"我需要它输出什么"（待验证 · active）
+- [[world-model-c11]] 物理世界的幻觉更贵且不会自己暴露——能否进决策回路看真实闭环里的预测误差，评估器与验证器必须与世界模型分开（待验证 · active）
+- [[world-model-c12]] 视频的三种生产方式对应世界模型的三条表示路线——Remotion 把世界写在代码里（方程路线，常常连方程都省掉）、Blender 放在真实存在的 3D 场景里（显式 3D 路线）、视频模型放在权重里（像素路线）；三条路线正在靠拢（待验证 · active）
+- [[world-model-c13]] 文生、图生视频模型没有动作输入，只能回答"接下来大概会是什么样"，回答不了"如果我这么做世界会怎样"——按三要素标准是像素路线里的生成器，还不是世界模型；Genie 3 接收操作、实时生成下一秒画面，才跨进了世界模型（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（0.5 · active）
-- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（0.5 · active）
-- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（0.5 · active）
-- [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（0.5 · active）
+- [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（待验证 · active）
+- [[embodied-ai-c05]] 入场点由能力级别决定而非模型新旧——Level 0 传统方案 → L1 模仿学习（ACT，几十条 demo）→ L2 VLA → L3 世界模型，升级触发条件是任务泛化需求与数据量（待验证 · active）
+- [[reinforcement-learning-c10]] 世界模型概念在 RL 中成型——model-based/model-free 之分、交叉的三档深度、L2→L4 数据飞轮裂缝（待验证 · active）
+- [[spatial-intelligence-c01]] 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈（待验证 · active）
 
 **说明本页关联的 Claim**
 

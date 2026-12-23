@@ -25,10 +25,10 @@ related: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[terminal-multiplexer-for-ai-c01]] tmux 解耦终端会话与窗口（0.5 · active）
-- [[terminal-multiplexer-for-ai-c02]] Orca 遥控执行模型——手机是遥控器，执行永远在电脑（0.75 · active）
-- [[terminal-multiplexer-for-ai-c03]] cmux 是 GUI 终端而非纯终端（0.75 · active）
-- [[terminal-multiplexer-for-ai-c04]] cmux 的 CLI 与 Unix socket 同为可编程接口（0.75 · active）
+- [[terminal-multiplexer-for-ai-c01]] tmux 解耦终端会话与窗口（待验证 · active）
+- [[terminal-multiplexer-for-ai-c02]] Orca 遥控执行模型——手机是遥控器，执行永远在电脑（可用 · active）
+- [[terminal-multiplexer-for-ai-c03]] cmux 是 GUI 终端而非纯终端（可用 · active）
+- [[terminal-multiplexer-for-ai-c04]] cmux 的 CLI 与 Unix socket 同为可编程接口（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

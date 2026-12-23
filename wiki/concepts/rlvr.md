@@ -36,19 +36,19 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rlvr-c01]] RLVR 的前提是"解题难、判题易"的不对称——reward 来自程序化验证器，不需要 learned reward model；覆盖面因此等于"写得出验证器的任务"（0.5 · active）
-- [[rlvr-c02]] 验证器的边界就是能力的边界——CG 建模、PCB、编程、机器人对训练者是同一件事：各有确定、可量化、能自动跑的验证环境；验证器量化不了的，模型就不在那上面变强（0.5 · active）
-- [[rlvr-c03]] 目标本身就能当监督信号——CodingDINO 不需要标准答案代码，reward 只看执行是否成功与渲染是否像目标；硬规则是失败一律 0 分（0.5 · active）
-- [[rlvr-c04]] 仿真器就是验证器、工作流就是训练任务——OpenAI 把流体、结构、机器人的仿真优化做成训练任务，未见任务上内部模型给更多推理时间后 0.26→0.52，Astra 停在 0.21~0.25（0.75 · active）
+- [[rlvr-c01]] RLVR 的前提是"解题难、判题易"的不对称——reward 来自程序化验证器，不需要 learned reward model；覆盖面因此等于"写得出验证器的任务"（待验证 · active）
+- [[rlvr-c02]] 验证器的边界就是能力的边界——CG 建模、PCB、编程、机器人对训练者是同一件事：各有确定、可量化、能自动跑的验证环境；验证器量化不了的，模型就不在那上面变强（待验证 · active）
+- [[rlvr-c03]] 目标本身就能当监督信号——CodingDINO 不需要标准答案代码，reward 只看执行是否成功与渲染是否像目标；硬规则是失败一律 0 分（待验证 · active）
+- [[rlvr-c04]] 仿真器就是验证器、工作流就是训练任务——OpenAI 把流体、结构、机器人的仿真优化做成训练任务，未见任务上内部模型给更多推理时间后 0.26→0.52，Astra 停在 0.21~0.25（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[process-reward-model-c03]] RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏（0.5 · active）
-- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（0.5 · active）
-- [[reinforcement-learning-c04]] LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替（0.5 · active）
-- [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（0.5 · active）
-- [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（0.5 · active）
-- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（0.5 · active）
+- [[process-reward-model-c03]] RLVR 信号在真实业务里延迟且稀疏（税务结论几个月后才回来、只在终点给分），PRM 与规则校验、抽样人工复核是三种近端代理——决定哪些右栏任务能靠飞轮迁栏（待验证 · active）
+- [[prompt-optimization-maturity-ladder-c05]] 阶梯是数据飞轮中圈的优化环节：L0→L2 每上一级人的参与从"人改人看"退到"人定评估集、算法闭合回路"；L1 用 RLHF 式主观分、L2 才可能接 RLVR 式客观分；L2→RSI 的迁移阈值尚未知（待验证 · active）
+- [[reinforcement-learning-c04]] LLM RL 的四种形态——PPO/GRPO/RLHF/RLVR，最终都收敛到 rollout↔training 交替（待验证 · active）
+- [[reinforcement-learning-c09]] GRPO/RLVR 数据流不变量——一条样本两个消费方，prompt 进 rollout、ground truth 只活在 reward 函数（待验证 · active）
+- [[reinforcement-learning-c12]] RLHF 与 RLVR 的区别恰是 AI"好用/不好用"两栏的区别——左栏是 RLHF 训练目标的投影（we optimized for assistance），右栏靠 RLVR 把人工验证换成程序验证；RLCD 是第三条训练目标（待验证 · active）
+- [[reward-design-three-inputs-c07]] FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理（待验证 · active）
 
 **说明本页关联的 Claim**
 

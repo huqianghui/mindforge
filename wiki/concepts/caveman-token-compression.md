@@ -32,15 +32,15 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[caveman-token-compression-c01]] Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens（0.75 · active）
-- [[caveman-token-compression-c02]] Caveman 六档压缩级别覆盖从温和到极致的场景（0.75 · active）
-- [[caveman-token-compression-c03]] Auto-Clarity 安全阀在高风险场景自动恢复详细输出（0.75 · active）
-- [[caveman-token-compression-c04]] Caveman 通过三重防线解决长对话中的风格回退问题（0.5 · stale）
+- [[caveman-token-compression-c01]] Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens（可用 · active）
+- [[caveman-token-compression-c02]] Caveman 六档压缩级别覆盖从温和到极致的场景（可用 · active）
+- [[caveman-token-compression-c03]] Auto-Clarity 安全阀在高风险场景自动恢复详细输出（可用 · active）
+- [[caveman-token-compression-c04]] Caveman 通过三重防线解决长对话中的风格回退问题（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（0.75 · active）
-- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.75 · active）
+- [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（可用 · active）
+- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（可用 · active）
 
 **说明本页关联的 Claim**
 

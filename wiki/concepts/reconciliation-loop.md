@@ -35,13 +35,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（0.5 · stale）
-- [[reconciliation-loop-c02]] 回收要两个方向——会话层从状态库往外只能清有记录的，状态库没有记录的沙箱与删记录后的快照镜像都会泄漏；补一个从外往里的对账器两者合起来才完整（0.9 · active）
-- [[reconciliation-loop-c03]] 对账删除要刻意保守——只认归属标签齐全的资源、安全期长于"操作超时"、删前按 ID 重读、旧 tag 只摘不删 manifest、先跑几天报告模式再开删除（0.5 · active）
-- [[reconciliation-loop-c04]] 快照仓库是回收里增长最快又最没人看的部分——每次 checkpoint 或暂停多一个 tag，要单独定每会话保留几个、会话删除连仓库删、配 untagged manifest 保留策略（0.9 · active）
-- [[reconciliation-loop-c05]] controller 的周期复查也是调和——Agent CRD controller 每 20 秒按 tag 重新解析 skills 包 digest，tag 被挪动时 Pinned 只在 status 告警、Track 生成新 revision（0.5 · active）
-- [[reconciliation-loop-c06]] 完整部署是一次调和——期望状态是 chart 里的版本号，手工换上去的镜像和规则只活到下一次完整部署（0.9 · active）
-- [[reconciliation-loop-c07]] 不是所有输入都在调和范围里——operator 只在启动时读的配置，改了也不会生效，要靠重启触发重新生成（0.9 · active）
+- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（待验证 · stale）
+- [[reconciliation-loop-c02]] 回收要两个方向——会话层从状态库往外只能清有记录的，状态库没有记录的沙箱与删记录后的快照镜像都会泄漏；补一个从外往里的对账器两者合起来才完整（已验证 · active）
+- [[reconciliation-loop-c03]] 对账删除要刻意保守——只认归属标签齐全的资源、安全期长于"操作超时"、删前按 ID 重读、旧 tag 只摘不删 manifest、先跑几天报告模式再开删除（待验证 · active）
+- [[reconciliation-loop-c04]] 快照仓库是回收里增长最快又最没人看的部分——每次 checkpoint 或暂停多一个 tag，要单独定每会话保留几个、会话删除连仓库删、配 untagged manifest 保留策略（已验证 · active）
+- [[reconciliation-loop-c05]] controller 的周期复查也是调和——Agent CRD controller 每 20 秒按 tag 重新解析 skills 包 digest，tag 被挪动时 Pinned 只在 status 告警、Track 生成新 revision（待验证 · active）
+- [[reconciliation-loop-c06]] 完整部署是一次调和——期望状态是 chart 里的版本号，手工换上去的镜像和规则只活到下一次完整部署（已验证 · active）
+- [[reconciliation-loop-c07]] 不是所有输入都在调和范围里——operator 只在启动时读的配置，改了也不会生效，要靠重启触发重新生成（已验证 · active）
 
 **说明本页关联的 Claim**
 

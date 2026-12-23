@@ -75,9 +75,9 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[pre-run-three-number-accounting-c01]] 配对比较的全部价值是把任务难度这个最大噪声源从比较中剔除——σ_d 显著小于 σ（0.5 · active）
-- [[pre-run-three-number-accounting-c02]] 小于 δ_min 的真实提升在门控眼里与噪声无法区分——accept/reject 退化成抛硬币（0.5 · active）
-- [[pre-run-three-number-accounting-c03]] 三个数全部从已有 eval 产物免费算出——"先算账再开跑"是几分钟算术换百万 token（0.5 · active）
+- [[pre-run-three-number-accounting-c01]] 配对比较的全部价值是把任务难度这个最大噪声源从比较中剔除——σ_d 显著小于 σ（待验证 · active）
+- [[pre-run-three-number-accounting-c02]] 小于 δ_min 的真实提升在门控眼里与噪声无法区分——accept/reject 退化成抛硬币（待验证 · active）
+- [[pre-run-three-number-accounting-c03]] 三个数全部从已有 eval 产物免费算出——"先算账再开跑"是几分钟算术换百万 token（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

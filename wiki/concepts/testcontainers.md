@@ -25,17 +25,17 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[testcontainers-c01]] Testcontainers 用真实容器替代 mock 是集成测试的更好方案（0.5 · stale）
-- [[testcontainers-c02]] Java 版 Testcontainers 最成熟，JUnit 4/5 原生集成（0.75 · active）
-- [[testcontainers-c03]] 在 Harness CI 中可通过 Docker-in-Docker 或 Testcontainers Cloud 运行（0.75 · active）
-- [[testcontainers-c04]] docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同（0.5 · stale）
-- [[testcontainers-c05]] Testcontainers 已被 Docker 收购（AtomicJar），支持约 10 种语言，成为容器化集成测试事实标准（0.75 · active）
-- [[testcontainers-c06]] 推荐测试分层：Unit(mock) → Integration(Testcontainers) → E2E(Playwright+TC)（0.5 · stale）
+- [[testcontainers-c01]] Testcontainers 用真实容器替代 mock 是集成测试的更好方案（待验证 · stale）
+- [[testcontainers-c02]] Java 版 Testcontainers 最成熟，JUnit 4/5 原生集成（可用 · active）
+- [[testcontainers-c03]] 在 Harness CI 中可通过 Docker-in-Docker 或 Testcontainers Cloud 运行（可用 · active）
+- [[testcontainers-c04]] docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同（待验证 · stale）
+- [[testcontainers-c05]] Testcontainers 已被 Docker 收购（AtomicJar），支持约 10 种语言，成为容器化集成测试事实标准（可用 · active）
+- [[testcontainers-c06]] 推荐测试分层：Unit(mock) → Integration(Testcontainers) → E2E(Playwright+TC)（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（0.5 · active）
-- [[four-layer-test-environment-strategy-c01]] Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure（0.5 · active）
+- [[ephemeral-environment-c01]] 测试环境隔离有三个粒度层级——Testcontainers < docker-compose < Ephemeral Environment（待验证 · active）
+- [[four-layer-test-environment-strategy-c01]] Testcontainers 的核心价值不是"更方便启动 Docker"，而是让每个测试拥有自己的 infrastructure（待验证 · active）
 
 **说明本页关联的 Claim**
 

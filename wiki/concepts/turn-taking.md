@@ -32,20 +32,20 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[turn-taking-c01]] Turn-Taking 不等于端点检测（0.5 · active）
-- [[turn-taking-c02]] 半双工范式下 Turn-Taking 是语音 Agent 的核心难题（0.5 · active）
-- [[turn-taking-c03]] 端到端架构将 Turn-Taking 内化为模型能力（0.5 · active）
-- [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（0.9 · active）
-- [[turn-taking-c05]] 全双工/半双工的两层判定——半双工卡在模型/对话层的轮次状态机，而非传输层（0.5 · stale）
-- [[turn-taking-c06]] "端点之后"还有三个应用层判断——"该不该 response"拆成四问；两段式提交把判断延迟藏进用户自己的停顿里（0.5 · stale）
-- [[turn-taking-c07]] "轮"有三种要分开——生成轮次（response）、对话历史里的 assistant 轮、语音轮（`turn_detection` 的 turn）；脚本朗读的 `pre_generated` 算前两种不算第三种；历史完整恰是模型漂移的原因，切回自由轮次要显式声明阶段切换（0.5 · stale）
-- [[turn-taking-c08]] 打断（barge-in）在「音频走 WebSocket PCM」下行上服务端无可截断对象——Azure 在不到 1 秒内灌完整段音频并立刻 `completed`，`interrupt_response` / `auto_truncate` 空转，截断只能由客户端播放队列决定（0.9 · stale）
-- [[turn-taking-c09]] 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构（0.5 · active）
+- [[turn-taking-c01]] Turn-Taking 不等于端点检测（待验证 · active）
+- [[turn-taking-c02]] 半双工范式下 Turn-Taking 是语音 Agent 的核心难题（待验证 · active）
+- [[turn-taking-c03]] 端到端架构将 Turn-Taking 内化为模型能力（待验证 · active）
+- [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（已验证 · active）
+- [[turn-taking-c05]] 全双工/半双工的两层判定——半双工卡在模型/对话层的轮次状态机，而非传输层（待验证 · stale）
+- [[turn-taking-c06]] "端点之后"还有三个应用层判断——"该不该 response"拆成四问；两段式提交把判断延迟藏进用户自己的停顿里（待验证 · stale）
+- [[turn-taking-c07]] "轮"有三种要分开——生成轮次（response）、对话历史里的 assistant 轮、语音轮（`turn_detection` 的 turn）；脚本朗读的 `pre_generated` 算前两种不算第三种；历史完整恰是模型漂移的原因，切回自由轮次要显式声明阶段切换（待验证 · stale）
+- [[turn-taking-c08]] 打断（barge-in）在「音频走 WebSocket PCM」下行上服务端无可截断对象——Azure 在不到 1 秒内灌完整段音频并立刻 `completed`，`interrupt_response` / `auto_truncate` 空转，截断只能由客户端播放队列决定（已验证 · stale）
+- [[turn-taking-c09]] 截图式 computer use 是半双工在 GUI 域的翻版——"截图、思考、动作、再截图"就是轮次状态机；流式之后轮次判断内化进模型，用户一动鼠标就接管则意味着客户端有一条独立于模型的仲裁逻辑，与语音 barge-in 同构（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（0.75 · active）
-- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（0.75 · stale）
+- [[speech-technology-stack-c06]] Semantic VAD 本质是 Turn-Taking Policy 的接口壳而非独立 VAD 模块（可用 · active）
+- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）
 
 **说明本页关联的 Claim**
 

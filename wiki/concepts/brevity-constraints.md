@@ -31,10 +31,10 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[brevity-constraints-c01]] 简洁约束可逆转大小模型的性能排序（0.75 · active）
-- [[brevity-constraints-c02]] 简洁约束仅适用于 ~7.7% 的 inverse scaling 问题（0.75 · active）
-- [[brevity-constraints-c03]] 简洁约束与 Reasoning Model 范式存在根本矛盾（0.5 · active）
-- [[brevity-constraints-c04]] RADAR（IRT-based Router）为 Problem-Aware Routing 提供可落地方案（0.75 · active）
+- [[brevity-constraints-c01]] 简洁约束可逆转大小模型的性能排序（可用 · active）
+- [[brevity-constraints-c02]] 简洁约束仅适用于 ~7.7% 的 inverse scaling 问题（可用 · active）
+- [[brevity-constraints-c03]] 简洁约束与 Reasoning Model 范式存在根本矛盾（待验证 · active）
+- [[brevity-constraints-c04]] RADAR（IRT-based Router）为 Problem-Aware Routing 提供可落地方案（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

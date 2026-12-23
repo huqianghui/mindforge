@@ -28,15 +28,15 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[frame-driven-rendering-c01]] 实时渲染与离线渲染对"正确"的定义不同，决定了各自的时间源——实时要时长正确用时钟，离线要每帧正确用帧号（0.5 · active）
-- [[frame-driven-rendering-c02]] 任意帧可独立计算推出两项工程性质——帧段并行渲染与确定性输出（0.5 · active）
-- [[frame-driven-rendering-c03]] 时钟驱动的库可以被收编为帧号驱动——前提是库内部本就是"给定时间点算画面"，两条收编范式是原生帧号 API 与暂停时钟后按帧 seek（0.9 · active）
-- [[frame-driven-rendering-c04]] 帧号驱动的约束会外溢到交互、真实时间 API 与异步资源三处——交互状态不能直接导出，按真实时间播放的 API 要改成逐帧算状态，异步资源要显式阻塞导出截图（0.5 · active）
+- [[frame-driven-rendering-c01]] 实时渲染与离线渲染对"正确"的定义不同，决定了各自的时间源——实时要时长正确用时钟，离线要每帧正确用帧号（待验证 · active）
+- [[frame-driven-rendering-c02]] 任意帧可独立计算推出两项工程性质——帧段并行渲染与确定性输出（待验证 · active）
+- [[frame-driven-rendering-c03]] 时钟驱动的库可以被收编为帧号驱动——前提是库内部本就是"给定时间点算画面"，两条收编范式是原生帧号 API 与暂停时钟后按帧 seek（已验证 · active）
+- [[frame-driven-rendering-c04]] 帧号驱动的约束会外溢到交互、真实时间 API 与异步资源三处——交互状态不能直接导出，按真实时间播放的 API 要改成逐帧算状态，异步资源要显式阻塞导出截图（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（0.9 · active）
-- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（0.5 · active）
+- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（已验证 · active）
+- [[compute-locus-spectrum-c09]] 程序化视频为光谱补"离线逐帧端"——同在本地 JS/GPU 涂像素，实时播放与离线导出的区别是时间源而非计算位置；渲染位置要与图形技术、操作入口分开判断（待验证 · active）
 
 **说明本页关联的 Claim**
 

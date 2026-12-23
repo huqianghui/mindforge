@@ -72,11 +72,11 @@ Coding Agent 存在结构性代码复用缺陷：每次会话倾向从头实现�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（0.75 · active）
+- [[code-reuse-four-layer-defense-c01]] 四层防线是代码复用的真正解法（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[code-reuse-in-agent-era-c02]] 现有框架均未直接解决代码复用（0.5 · outdated）
+- [[code-reuse-in-agent-era-c02]] 现有框架均未直接解决代码复用（待验证 · outdated）
 <!-- CLAIMS:END -->
 
 ## 实践记录

@@ -24,13 +24,13 @@ Intelligent Dictation（智能听写）是语音输入领域的第三代范式�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[intelligent-dictation-c01]] 语音输入存在六层价值模型（L1-L6）（0.5 · active）
-- [[intelligent-dictation-c03]] 底层 ASR 已"够用"，差异化在 L2-L6 上层（0.75 · active）
-- [[intelligent-dictation-c04]] App-aware tone switching 是智能听写的关键创新（0.75 · active）
+- [[intelligent-dictation-c01]] 语音输入存在六层价值模型（L1-L6）（待验证 · active）
+- [[intelligent-dictation-c03]] 底层 ASR 已"够用"，差异化在 L2-L6 上层（可用 · active）
+- [[intelligent-dictation-c04]] App-aware tone switching 是智能听写的关键创新（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（0.5 · active）
+- [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（待验证 · active）
 
 **说明本页关联的 Claim**
 

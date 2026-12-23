@@ -30,22 +30,22 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（0.5 · active）
-- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
-- [[personal-knowledge-compiler-c03]] 知识碎片化问题及解法（0.5 · active）
-- [[personal-knowledge-compiler-c04]] PKC 四层知识模型——Concept/Method/Decision/Typed Relations（0.5 · active）
-- [[personal-knowledge-compiler-c05]] 五项高维度改进构成 PKC 持续演进机制（0.5 · active）
-- [[personal-knowledge-compiler-c06]] 知识图谱可视化让 PKC 从文本走向交互式图谱（0.5 · active）
-- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（0.5 · active）
-- [[personal-knowledge-compiler-c08]] PKC 站在全球空白的 gap 中——typed edges + 时间演替都在做，缺的是类型化边 linter 与 typed vs untyped 检索 eval（0.5 · active）
-- [[personal-knowledge-compiler-c09]] 获取前端与编译后端分离——Codex 管拿回来、Claude Code 管知识化，交接走落盘协议（0.5 · active）
-- [[personal-knowledge-compiler-c10]] Spatial Memory 的数据库式消费与"编译一次、持续查询"同构——知识编译原则的空间域实例（0.5 · active）
-- [[personal-knowledge-compiler-c11]] PKC 的风险是让 AI 替我消化——要防三件事：确认偏差（批准了却讲不出来）、只记录不应用、先问 AI 再思考；对策是无参考解释测试、记录知识在哪里被用过、先写下自己的判断再让 AI 补盲区（0.5 · active）
-- [[personal-knowledge-compiler-c12]] wiki 图谱的边全部来自自己写过的东西，只能反映"已经想到的联系"——这是编译式知识库的结构性局限，补法是让外部文献共现提示候选边、由自己定关系类型（0.5 · active）
+- [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（待验证 · active）
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（可用 · active）
+- [[personal-knowledge-compiler-c03]] 知识碎片化问题及解法（待验证 · active）
+- [[personal-knowledge-compiler-c04]] PKC 四层知识模型——Concept/Method/Decision/Typed Relations（待验证 · active）
+- [[personal-knowledge-compiler-c05]] 五项高维度改进构成 PKC 持续演进机制（待验证 · active）
+- [[personal-knowledge-compiler-c06]] 知识图谱可视化让 PKC 从文本走向交互式图谱（待验证 · active）
+- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（待验证 · active）
+- [[personal-knowledge-compiler-c08]] PKC 站在全球空白的 gap 中——typed edges + 时间演替都在做，缺的是类型化边 linter 与 typed vs untyped 检索 eval（待验证 · active）
+- [[personal-knowledge-compiler-c09]] 获取前端与编译后端分离——Codex 管拿回来、Claude Code 管知识化，交接走落盘协议（待验证 · active）
+- [[personal-knowledge-compiler-c10]] Spatial Memory 的数据库式消费与"编译一次、持续查询"同构——知识编译原则的空间域实例（待验证 · active）
+- [[personal-knowledge-compiler-c11]] PKC 的风险是让 AI 替我消化——要防三件事：确认偏差（批准了却讲不出来）、只记录不应用、先问 AI 再思考；对策是无参考解释测试、记录知识在哪里被用过、先写下自己的判断再让 AI 补盲区（待验证 · active）
+- [[personal-knowledge-compiler-c12]] wiki 图谱的边全部来自自己写过的东西，只能反映"已经想到的联系"——这是编译式知识库的结构性局限，补法是让外部文献共现提示候选边、由自己定关系类型（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[context-engineering-c07]] 把上下文当一条供应链来看——取料、加工、库存、即时检索、最后装配五段，任何一段出问题都会传到输出，最后一段的提示模板补不了前面的过期数据或错误检索（0.5 · active）
+- [[context-engineering-c07]] 把上下文当一条供应链来看——取料、加工、库存、即时检索、最后装配五段，任何一段出问题都会传到输出，最后一段的提示模板补不了前面的过期数据或错误检索（待验证 · active）
 
 **说明本页关联的 Claim**
 

@@ -27,13 +27,13 @@ Skill Runtime 是解决 Context 爆炸问题的范式方案：从 document-centr
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[skill-runtime-c01]] 行业缺失的方案是 Skill Runtime 模式（0.5 · active）
-- [[skill-runtime-c02]] Skill Runtime 的 context 是声明式的（0.5 · active）
-- [[skill-runtime-c03]] 评估 Agent system 能否 scale 的 5 个自检问题（0.5 · active）
-- [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
-- [[skill-runtime-c05]] Agent Skills 规范只定义包格式不定义执行环境——scripts 层是 skill 可移植性的隐藏断层（0.75 · active）
-- [[skill-runtime-c06]] 托管 runtime 下 skill 脚本的四条实操策略——最小公分母、降级路径、重依赖走 MCP、探针实测（0.5 · active）
-- [[skill-runtime-c07]] 纯 skill 意味着约束力从 L1 降到 L2/L3——硬门禁场景仍需 hook 兜底（0.5 · active）
+- [[skill-runtime-c01]] 行业缺失的方案是 Skill Runtime 模式（待验证 · active）
+- [[skill-runtime-c02]] Skill Runtime 的 context 是声明式的（待验证 · active）
+- [[skill-runtime-c03]] 评估 Agent system 能否 scale 的 5 个自检问题（待验证 · active）
+- [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（可用 · active）
+- [[skill-runtime-c05]] Agent Skills 规范只定义包格式不定义执行环境——scripts 层是 skill 可移植性的隐藏断层（可用 · active）
+- [[skill-runtime-c06]] 托管 runtime 下 skill 脚本的四条实操策略——最小公分母、降级路径、重依赖走 MCP、探针实测（待验证 · active）
+- [[skill-runtime-c07]] 纯 skill 意味着约束力从 L1 降到 L2/L3——硬门禁场景仍需 hook 兜底（待验证 · active）
 
 **说明本页关联的 Claim**
 

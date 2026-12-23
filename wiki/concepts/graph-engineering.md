@@ -33,12 +33,12 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[graph-engineering-c01]] graph engineering 一词裂成三个互相竞争的含义，只有"知识图"含义有十年研究与独立基准背书（0.75 · active）
-- [[graph-engineering-c02]] 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级（0.5 · stale）
-- [[graph-engineering-c03]] 何时上图的判据——3+ 个独立验证步骤 + 复杂条件路由；治理五要点以可观测性为不可妥协项（0.5 · active）
-- [[graph-engineering-c04]] 成本红线与失败模式的量化边界（归口详见 loop-engineering / wiki-over-rag 两页）（0.5 · active）
-- [[graph-engineering-c05]] "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层（0.5 · active）
-- [[graph-engineering-c06]] 外部文献共现只能产出"候选边"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是"值得看一眼"，不能当证据直接进图（0.5 · active）
+- [[graph-engineering-c01]] graph engineering 一词裂成三个互相竞争的含义，只有"知识图"含义有十年研究与独立基准背书（可用 · active）
+- [[graph-engineering-c02]] 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级（待验证 · stale）
+- [[graph-engineering-c03]] 何时上图的判据——3+ 个独立验证步骤 + 复杂条件路由；治理五要点以可观测性为不可妥协项（待验证 · active）
+- [[graph-engineering-c04]] 成本红线与失败模式的量化边界（归口详见 loop-engineering / wiki-over-rag 两页）（待验证 · active）
+- [[graph-engineering-c05]] "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层（待验证 · active）
+- [[graph-engineering-c06]] 外部文献共现只能产出"候选边"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是"值得看一眼"，不能当证据直接进图（待验证 · active）
 
 **说明本页关联的 Claim**
 

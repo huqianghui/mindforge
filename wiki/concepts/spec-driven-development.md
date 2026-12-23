@@ -26,17 +26,17 @@ Spec-Driven Development（规格驱动开发）是 AI 时代的开发方法论�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[spec-driven-development-c01]] SDD 的核心是 Power Inversion——代码服务于规格（0.5 · active）
-- [[spec-driven-development-c02]] 模板即约束——SDD 用七种模板手法把方法论编译进 AI 工作流（0.5 · active）
-- [[spec-driven-development-c03]] Constitution 是项目级不可变原则，Test-First 不可协商（0.5 · active）
-- [[spec-driven-development-c04]] V-Model 双轨——每层规格配对测试规格，用确定性脚本验证追溯（0.5 · active）
-- [[spec-driven-development-c05]] SDD 的角色分工是"AI 起草，人类拍板，脚本验证，Git 记账"（0.5 · active）
-- [[spec-driven-development-c06]] 行业采用呈三层模型（0.5 · active）
+- [[spec-driven-development-c01]] SDD 的核心是 Power Inversion——代码服务于规格（待验证 · active）
+- [[spec-driven-development-c02]] 模板即约束——SDD 用七种模板手法把方法论编译进 AI 工作流（待验证 · active）
+- [[spec-driven-development-c03]] Constitution 是项目级不可变原则，Test-First 不可协商（待验证 · active）
+- [[spec-driven-development-c04]] V-Model 双轨——每层规格配对测试规格，用确定性脚本验证追溯（待验证 · active）
+- [[spec-driven-development-c05]] SDD 的角色分工是"AI 起草，人类拍板，脚本验证，Git 记账"（待验证 · active）
+- [[spec-driven-development-c06]] 行业采用呈三层模型（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[generation-evaluation-separation-c04]] SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例（0.5 · active）
-- [[spec-kit-c01]] 十命令四阶段——SDD 方法论被编译成命令序列（0.75 · active）
+- [[generation-evaluation-separation-c04]] SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例（待验证 · active）
+- [[spec-kit-c01]] 十命令四阶段——SDD 方法论被编译成命令序列（可用 · active）
 
 **说明本页关联的 Claim**
 

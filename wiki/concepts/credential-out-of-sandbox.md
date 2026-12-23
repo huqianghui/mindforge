@@ -37,19 +37,19 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[credential-out-of-sandbox-c01]] 四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介（0.5 · active）
-- [[credential-out-of-sandbox-c02]] 网关认证书不认请求头——身份只从 mTLS 连接取，沙箱带来的认证头与身份头一律剥掉；授权请求体由网关填写，动作由命中的路由决定而不是 agent 声称要做什么（0.9 · active）
-- [[credential-out-of-sandbox-c03]] 凭据在授权通过之后的最后一跳才出现——凭据代理只被放行的请求调用、只看到 host 头看不到请求内容、每请求一次不缓存；按资源换短期凭据就放在这里（0.5 · stale）
-- [[credential-out-of-sandbox-c04]] 令牌只在控制面与网关之间流转、沙箱里一张都没有——凭据代理按"证书 → Pod → 会话 → owner"链向令牌服务取该会话对下游的令牌，下游身份可以是平台、用户（OBO）或 agent 自己（0.5 · stale）
-- [[credential-out-of-sandbox-c05]] 拆到沙箱外不自动更安全——loop 在外、沙箱当工具时，loop 读的沙箱输出同样可能被注入，若 loop 手握长期凭据就成了 confused deputy；对策是 loop 调外部资源也走同一网关与按会话授权（0.5 · active）
-- [[credential-out-of-sandbox-c06]] 出口限制要有兜底——请求级的出站策略漏带一次就等于没有；沙箱命名空间要有一条封 169.254.0.0/16 的兜底策略，或在节点上限制元数据访问（0.9 · active）
-- [[credential-out-of-sandbox-c07]] 沙箱里的 agent 默认连委托连接的存储都碰不到——broker 只在"不在沙箱"或"开了沙箱委托连接集成"时被授权，报错看起来像配置坏了（0.9 · active）
-- [[credential-out-of-sandbox-c08]] 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点（0.9 · active）
+- [[credential-out-of-sandbox-c01]] 四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介（待验证 · active）
+- [[credential-out-of-sandbox-c02]] 网关认证书不认请求头——身份只从 mTLS 连接取，沙箱带来的认证头与身份头一律剥掉；授权请求体由网关填写，动作由命中的路由决定而不是 agent 声称要做什么（已验证 · active）
+- [[credential-out-of-sandbox-c03]] 凭据在授权通过之后的最后一跳才出现——凭据代理只被放行的请求调用、只看到 host 头看不到请求内容、每请求一次不缓存；按资源换短期凭据就放在这里（待验证 · stale）
+- [[credential-out-of-sandbox-c04]] 令牌只在控制面与网关之间流转、沙箱里一张都没有——凭据代理按"证书 → Pod → 会话 → owner"链向令牌服务取该会话对下游的令牌，下游身份可以是平台、用户（OBO）或 agent 自己（待验证 · stale）
+- [[credential-out-of-sandbox-c05]] 拆到沙箱外不自动更安全——loop 在外、沙箱当工具时，loop 读的沙箱输出同样可能被注入，若 loop 手握长期凭据就成了 confused deputy；对策是 loop 调外部资源也走同一网关与按会话授权（待验证 · active）
+- [[credential-out-of-sandbox-c06]] 出口限制要有兜底——请求级的出站策略漏带一次就等于没有；沙箱命名空间要有一条封 169.254.0.0/16 的兜底策略，或在节点上限制元数据访问（已验证 · active）
+- [[credential-out-of-sandbox-c07]] 沙箱里的 agent 默认连委托连接的存储都碰不到——broker 只在"不在沙箱"或"开了沙箱委托连接集成"时被授权，报错看起来像配置坏了（已验证 · active）
+- [[credential-out-of-sandbox-c08]] 托管沙箱也能做到"key 不进沙箱"——ACA 把模型 token 存进 sandbox group 的 secret，由出站代理对模型端点 Transform 改写 Authorization，沙箱里只配假 token；而经 Dev Tunnel 接 VS Code 的交互模式做不到这一点（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[actor-snapshot-scheduling-c04]] 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住（0.9 · active）
-- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（0.5 · stale）
+- [[actor-snapshot-scheduling-c04]] 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住（已验证 · active）
+- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（待验证 · stale）
 
 **说明本页关联的 Claim**
 

@@ -29,13 +29,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（0.5 · active）
-- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（0.5 · active）
-- [[context-projection-c03]] 文档式加载 vs 能力式加载是范式分界线（0.5 · active）
+- [[context-projection-c01]] Context 不等于 State——这是所有 Context 爆炸的根因（待验证 · active）
+- [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（待验证 · active）
+- [[context-projection-c03]] 文档式加载 vs 能力式加载是范式分界线（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（0.75 · active）
+- [[skill-runtime-c04]] SEP-2640 把 skill 标准化为 MCP Resource——progressive disclosure 三步正是 context projection 的协议化（可用 · active）
 
 **说明本页关联的 Claim**
 

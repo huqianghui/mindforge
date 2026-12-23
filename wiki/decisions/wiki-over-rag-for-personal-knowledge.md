@@ -63,13 +63,13 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（0.5 · active）
-- [[wiki-over-rag-for-personal-knowledge-c04]] 独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图（0.75 · stale）
+- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
+- [[wiki-over-rag-for-personal-knowledge-c04]] 独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图（可用 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（0.5 · active）
-- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（0.75 · active）
+- [[personal-knowledge-compiler-c01]] 日记存在写入与消费的结构错配（待验证 · active）
+- [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（可用 · active）
 
 **说明本页关联的 Claim**
 

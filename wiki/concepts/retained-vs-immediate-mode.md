@@ -31,11 +31,11 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[retained-vs-immediate-mode-c01]] 保留模式记住图形、立即模式只记住像素——由此推出动画、交互、规模、清晰度、可携带性五项差别（0.5 · active）
-- [[retained-vs-immediate-mode-c02]] 选择顺序看画面跟着什么变——只跟状态变用 CSS / SVG，跟实时数据每帧变才上 Canvas，元素极多或 3D 再上 WebGL（0.5 · active）
-- [[retained-vs-immediate-mode-c03]] 立即模式在数字人里的用法是"读画面"而不是"画画面"——连接层指标看不出帧里是什么，只能读像素（0.5 · active）
-- [[retained-vs-immediate-mode-c04]] 保留模式对 AI 友好、立即模式对 AI 不友好——SVG 是 AI 能读能改、能 diff 的文本，Canvas 在 DOM 里只是空标签（0.5 · active）
-- [[retained-vs-immediate-mode-c05]] 不能跑 JS 的环境只剩保留模式的声明式动画——GitHub README 与 PPT 的两种处理（0.5 · active）
+- [[retained-vs-immediate-mode-c01]] 保留模式记住图形、立即模式只记住像素——由此推出动画、交互、规模、清晰度、可携带性五项差别（待验证 · active）
+- [[retained-vs-immediate-mode-c02]] 选择顺序看画面跟着什么变——只跟状态变用 CSS / SVG，跟实时数据每帧变才上 Canvas，元素极多或 3D 再上 WebGL（待验证 · active）
+- [[retained-vs-immediate-mode-c03]] 立即模式在数字人里的用法是"读画面"而不是"画画面"——连接层指标看不出帧里是什么，只能读像素（待验证 · active）
+- [[retained-vs-immediate-mode-c04]] 保留模式对 AI 友好、立即模式对 AI 不友好——SVG 是 AI 能读能改、能 diff 的文本，Canvas 在 DOM 里只是空标签（待验证 · active）
+- [[retained-vs-immediate-mode-c05]] 不能跑 JS 的环境只剩保留模式的声明式动画——GitHub README 与 PPT 的两种处理（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

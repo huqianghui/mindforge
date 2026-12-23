@@ -62,13 +62,13 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.5 · stale）
-- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.5 · active）
+- [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（待验证 · stale）
+- [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（0.5 · active）
-- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（0.5 · active）
+- [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（待验证 · active）
+- [[prompt-optimization-maturity-ladder-c02]] L1 与 L2 是流水线上下游而非竞品——bad case 从 L1 就开始攒（待验证 · active）
 
 **说明本页关联的 Claim**
 

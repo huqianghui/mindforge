@@ -29,14 +29,14 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[architecture-testing-c01]] ArchUnit 不是测试框架，而是借用 JUnit 运行环境的静态分析规则引擎（0.5 · active）
-- [[architecture-testing-c02]] Vibe Coding 时代架构腐蚀加速，架构约束从可选变为刚需（0.5 · active）
-- [[architecture-testing-c03]] 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review（0.5 · active）
-- [[architecture-testing-c04]] Baseline MCP Server 是专为 Vibe Coding 时代设计的架构门禁（0.75 · active）
+- [[architecture-testing-c01]] ArchUnit 不是测试框架，而是借用 JUnit 运行环境的静态分析规则引擎（待验证 · active）
+- [[architecture-testing-c02]] Vibe Coding 时代架构腐蚀加速，架构约束从可选变为刚需（待验证 · active）
+- [[architecture-testing-c03]] 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review（待验证 · active）
+- [[architecture-testing-c04]] Baseline MCP Server 是专为 Vibe Coding 时代设计的架构门禁（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（0.75 · active）
+- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

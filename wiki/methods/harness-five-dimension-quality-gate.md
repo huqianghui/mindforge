@@ -99,8 +99,8 @@ related_methods:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[harness-quality-gate-c01]] 质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试（0.5 · active）
-- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（0.75 · active）
+- [[harness-quality-gate-c01]] 质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试（待验证 · active）
+- [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

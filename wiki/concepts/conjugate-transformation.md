@@ -33,13 +33,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[conjugate-transformation-c01]] Agent 失败的首要原因是表示错误而非推理错误（0.5 · active）
-- [[conjugate-transformation-c02]] 四种常见变换类型对应不同任务需求（0.5 · active）
-- [[conjugate-transformation-c03]] 共轭变换是正交设计维度而非单一层级（0.5 · active）
+- [[conjugate-transformation-c01]] Agent 失败的首要原因是表示错误而非推理错误（待验证 · active）
+- [[conjugate-transformation-c02]] 四种常见变换类型对应不同任务需求（待验证 · active）
+- [[conjugate-transformation-c03]] 共轭变换是正交设计维度而非单一层级（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（0.5 · active）
+- [[cybernetics-harness-design-sheet-c02]] 先设计 L（共轭变换），再写 prompt（待验证 · active）
 
 **说明本页关联的 Claim**
 

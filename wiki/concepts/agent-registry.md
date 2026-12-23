@@ -13,6 +13,8 @@ aliases:
   - "Agent 注册与发现"
   - "agent 注册中心"
   - "agentregistry"
+  - "agent registry"
+  - "agent 目录"
 related:
   - "[[agent-platform]]"
   - "[[ai-gateway]]"
@@ -30,13 +32,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-registry-c01]] agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署（0.5 · stale）
-- [[agent-registry-c02]] 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面（0.9 · active）
-- [[agent-registry-c03]] 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock（0.9 · active）
+- [[agent-registry-c01]] agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署（待验证 · stale）
+- [[agent-registry-c02]] 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面（已验证 · active）
+- [[agent-registry-c03]] 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（0.5 · stale）
+- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（待验证 · stale）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

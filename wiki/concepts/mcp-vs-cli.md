@@ -29,14 +29,14 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[mcp-vs-cli-c01]] MCP 曾有严重的 context 膨胀问题，tool search 延迟加载已大幅缓解（0.75 · active）
-- [[mcp-vs-cli-c02]] CLI 方式 token 效率极高（0.75 · active）
-- [[mcp-vs-cli-c03]] 社区出现"回归 CLI"趋势（0.5 · active）
-- [[mcp-vs-cli-c04]] MCP 与 CLI 应共存互补（0.75 · active）
-- [[mcp-vs-cli-c05]] Azure Skills 是 MCP/CLI 共存互补的最佳实战案例（0.75 · active）
-- [[mcp-vs-cli-c06]] WebMCP 把工具集成的选型从 MCP/CLI 二元扩展为三层——自家页面场景的最优解（0.75 · active）
-- [[mcp-vs-cli-c07]] MCP 的非典型用法——同一产品内部 CLI↔native helper 的解耦协议（0.9 · active）
-- [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（0.9 · active）
+- [[mcp-vs-cli-c01]] MCP 曾有严重的 context 膨胀问题，tool search 延迟加载已大幅缓解（可用 · active）
+- [[mcp-vs-cli-c02]] CLI 方式 token 效率极高（可用 · active）
+- [[mcp-vs-cli-c03]] 社区出现"回归 CLI"趋势（待验证 · active）
+- [[mcp-vs-cli-c04]] MCP 与 CLI 应共存互补（可用 · active）
+- [[mcp-vs-cli-c05]] Azure Skills 是 MCP/CLI 共存互补的最佳实战案例（可用 · active）
+- [[mcp-vs-cli-c06]] WebMCP 把工具集成的选型从 MCP/CLI 二元扩展为三层——自家页面场景的最优解（可用 · active）
+- [[mcp-vs-cli-c07]] MCP 的非典型用法——同一产品内部 CLI↔native helper 的解耦协议（已验证 · active）
+- [[mcp-vs-cli-c08]] MCP 不贡献效率只贡献连接——效率来自它背后的应用 API；运行方式与分发方式是两个层面（已验证 · active）
 
 **说明本页关联的 Claim**
 

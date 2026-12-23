@@ -29,20 +29,20 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rtk-token-compression-c01]] RTK 通过 CLI 代理实现透明 token 压缩（0.75 · active）
-- [[rtk-token-compression-c02]] RTK 的策略引擎基于 TOML 配置实现可扩展压缩（0.75 · stale）
-- [[rtk-token-compression-c03]] RTK 代表 Agent 工具链中"中间件"范式（0.5 · stale）
-- [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（0.75 · active）
-- [[rtk-token-compression-c05]] RTK 四大过滤策略实现确定性压缩（0.75 · active）
-- [[rtk-token-compression-c06]] 插在 agent 与工具之间的中间件，失败时必须退化成透传——RTK 三层回退：元命令报错、TOML 过滤器匹配、无匹配则无缓冲原样透传，退出码完整保留，"rtk 任意命令"永远是安全前缀（0.75 · stale）
-- [[rtk-token-compression-c07]] 通用过滤器有天花板，个性化优化要从真实会话历史里找——RTK 读 Claude Code 的 session 记录，按 discover → optimize → verify → gain 闭环生成、验证、度量过滤器（0.5 · stale）
-- [[rtk-token-compression-c08]] CLI 输出是为人设计的，对 LLM 大部分是噪声——按命令写专用过滤器比通用压缩有效，测试类输出只在失败时展开，因为通过的用例对下一步决策没有边际信息（0.5 · stale）
-- [[rtk-token-compression-c09]] "为 LLM 设计输出"是新的基础设施需求——代理层是命令行工具原生支持之前的过渡方案；这一层对启动延迟和体积要求苛刻，更适合系统语言；优化之前先要能度量（0.5 · stale）
-- [[rtk-token-compression-c10]] 过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器（0.5 · stale）
+- [[rtk-token-compression-c01]] RTK 通过 CLI 代理实现透明 token 压缩（可用 · active）
+- [[rtk-token-compression-c02]] RTK 的策略引擎基于 TOML 配置实现可扩展压缩（可用 · stale）
+- [[rtk-token-compression-c03]] RTK 代表 Agent 工具链中"中间件"范式（待验证 · stale）
+- [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（可用 · active）
+- [[rtk-token-compression-c05]] RTK 四大过滤策略实现确定性压缩（可用 · active）
+- [[rtk-token-compression-c06]] 插在 agent 与工具之间的中间件，失败时必须退化成透传——RTK 三层回退：元命令报错、TOML 过滤器匹配、无匹配则无缓冲原样透传，退出码完整保留，"rtk 任意命令"永远是安全前缀（可用 · stale）
+- [[rtk-token-compression-c07]] 通用过滤器有天花板，个性化优化要从真实会话历史里找——RTK 读 Claude Code 的 session 记录，按 discover → optimize → verify → gain 闭环生成、验证、度量过滤器（待验证 · stale）
+- [[rtk-token-compression-c08]] CLI 输出是为人设计的，对 LLM 大部分是噪声——按命令写专用过滤器比通用压缩有效，测试类输出只在失败时展开，因为通过的用例对下一步决策没有边际信息（待验证 · stale）
+- [[rtk-token-compression-c09]] "为 LLM 设计输出"是新的基础设施需求——代理层是命令行工具原生支持之前的过渡方案；这一层对启动延迟和体积要求苛刻，更适合系统语言；优化之前先要能度量（待验证 · stale）
+- [[rtk-token-compression-c10]] 过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（0.75 · active）
+- [[three-layer-token-optimization-c02]] Bash 命令密集的会话里 RTK 的绝对节省量大于 Caveman（可用 · active）
 
 **说明本页关联的 Claim**
 

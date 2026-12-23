@@ -99,8 +99,8 @@ OntologyBench 造金标准的过程本身就是这套做法的一次完整演示
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[llm-ontology-construction-c01]] 金标准本身可以用"LLM 起草 + 高风险项人审 + 可执行核验"三步造出来——人只审 2,105 / 12,902 条，其中 34.3% 被修改或驳回；最初草稿与最终金标准的客观分已是 0.998，但人审改掉的恰恰是单位、哨兵值、基数、粒度这类高风险错误（0.75 · active）
-- [[llm-ontology-construction-c02]] 本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）（0.75 · active）
+- [[llm-ontology-construction-c01]] 金标准本身可以用"LLM 起草 + 高风险项人审 + 可执行核验"三步造出来——人只审 2,105 / 12,902 条，其中 34.3% 被修改或驳回；最初草稿与最终金标准的客观分已是 0.998，但人审改掉的恰恰是单位、哨兵值、基数、粒度这类高风险错误（可用 · active）
+- [[llm-ontology-construction-c02]] 本体好坏要看它让同一个 Agent 答得准多少，并单独看有没有把 Agent 带偏——这是 OntologyBench 的评测设计，NVIDIA Auto Ontology 的 README 也持同一立场（名字里的 Auto 只管初稿，业务逻辑要专家修改和认证）（可用 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

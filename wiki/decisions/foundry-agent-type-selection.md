@@ -72,18 +72,18 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[foundry-agent-type-selection-c01]] 选型主线唯一——是否需要自己控制 Agent Runtime（0.5 · active）
-- [[foundry-agent-type-selection-c02]] 治理分层——身份层同源，分水岭在内容层：Prompt Agent 默认带内容防护，Hosted 要显式配置（0.75 · active）
-- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的组合方向相反（0.75 · active）
-- [[foundry-agent-type-selection-c04]] Hosted Agent 有一组不可忽视的硬约束（0.75 · active）
-- [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（0.75 · active）
-- [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（0.75 · active）
-- [[foundry-agent-type-selection-c07]] Workflow Agent 定于 2026-12-01 退役、已移出官方类型，官方类型收窄为 Prompt/Hosted 二元，编排责任下沉到 Hosted 内 harness + A2A + Skills（0.75 · stale）
-- [[foundry-agent-type-selection-c08]] Hosted Agent 运行时经济学——Session/Conversation 双 ID 生命周期脱节、per-session 计费无摊薄、冷启动无 benchmark（0.75 · active）
-- [[foundry-agent-type-selection-c09]] 反向判据：何时不该挂 Agent——"应用开轮 + 现成文本逐字读"下 Agent 价值为零且 Agent 模式是负资产（0.5 · stale）
-- [[foundry-agent-type-selection-c10]] Hosted Agent 已经是"framework 自选、runtime 托管"——客户说"不想只有 Hosted Agent"，本质是想把 runtime 这一半也换成自己的（0.75 · active）
-- [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（0.5 · active）
-- [[foundry-agent-type-selection-c12]] 在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份（0.5 · active）
+- [[foundry-agent-type-selection-c01]] 选型主线唯一——是否需要自己控制 Agent Runtime（待验证 · active）
+- [[foundry-agent-type-selection-c02]] 治理分层——身份层同源，分水岭在内容层：Prompt Agent 默认带内容防护，Hosted 要显式配置（可用 · active）
+- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的组合方向相反（可用 · active）
+- [[foundry-agent-type-selection-c04]] Hosted Agent 有一组不可忽视的硬约束（可用 · active）
+- [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（可用 · active）
+- [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（可用 · active）
+- [[foundry-agent-type-selection-c07]] Workflow Agent 定于 2026-12-01 退役、已移出官方类型，官方类型收窄为 Prompt/Hosted 二元，编排责任下沉到 Hosted 内 harness + A2A + Skills（可用 · stale）
+- [[foundry-agent-type-selection-c08]] Hosted Agent 运行时经济学——Session/Conversation 双 ID 生命周期脱节、per-session 计费无摊薄、冷启动无 benchmark（可用 · active）
+- [[foundry-agent-type-selection-c09]] 反向判据：何时不该挂 Agent——"应用开轮 + 现成文本逐字读"下 Agent 价值为零且 Agent 模式是负资产（待验证 · stale）
+- [[foundry-agent-type-selection-c10]] Hosted Agent 已经是"framework 自选、runtime 托管"——客户说"不想只有 Hosted Agent"，本质是想把 runtime 这一半也换成自己的（可用 · active）
+- [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（待验证 · active）
+- [[foundry-agent-type-selection-c12]] 在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份（待验证 · active）
 
 **说明本页关联的 Claim**
 

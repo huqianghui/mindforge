@@ -25,18 +25,18 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[bitter-lesson-c01]] 通用计算方法最终胜过手工领域知识（0.75 · active）
-- [[bitter-lesson-c02]] "苦涩"是心理层面的（0.75 · active）
-- [[bitter-lesson-c03]] Sutton 不是在推广 RL（0.75 · active）
-- [[bitter-lesson-c04]] 存在四阶段循环（0.75 · active）
-- [[bitter-lesson-c05]] 职业版 Bitter Lesson——操作性知识被模型能力吞噬，问题定义/约束设计/跨域迁移存活（0.5 · active）
-- [[bitter-lesson-c06]] 金字塔 algorithms < compute < data < doing the right task 把 Bitter Lesson 再推一层——连方法都不是关键，关键是选对要解的任务；FLAN lesson 与"Bitterest lesson"是两个例证（0.5 · active）
+- [[bitter-lesson-c01]] 通用计算方法最终胜过手工领域知识（可用 · active）
+- [[bitter-lesson-c02]] "苦涩"是心理层面的（可用 · active）
+- [[bitter-lesson-c03]] Sutton 不是在推广 RL（可用 · active）
+- [[bitter-lesson-c04]] 存在四阶段循环（可用 · active）
+- [[bitter-lesson-c05]] 职业版 Bitter Lesson——操作性知识被模型能力吞噬，问题定义/约束设计/跨域迁移存活（待验证 · active）
+- [[bitter-lesson-c06]] 金字塔 algorithms < compute < data < doing the right task 把 Bitter Lesson 再推一层——连方法都不是关键，关键是选对要解的任务；FLAN lesson 与"Bitterest lesson"是两个例证（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（0.5 · active）
-- [[reinforcement-learning-c03]] Bitter Lesson 不是 RL 论文而是 AI 方法论论文（0.75 · active）
-- [[scaling-laws-c01]] Scaling Laws 是 Bitter Lesson 的定量化证明（0.75 · active）
+- [[data-flywheel-c05]] 金字塔底层——三层循环都压在"做对的任务"上；中圈资产按可能被清零折旧，评估集与验收标准最抗归零（待验证 · active）
+- [[reinforcement-learning-c03]] Bitter Lesson 不是 RL 论文而是 AI 方法论论文（可用 · active）
+- [[scaling-laws-c01]] Scaling Laws 是 Bitter Lesson 的定量化证明（可用 · active）
 
 **说明本页关联的 Claim**
 

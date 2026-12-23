@@ -30,13 +30,13 @@ Claude Code 拥有一套完整的六层记忆与持久化体系——从硬性�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[claude-code-memory-system-c01]] Claude Code 记忆体系分为六层，每层职责不同（0.75 · active）
-- [[claude-code-memory-system-c02]] Auto Memory 是 Claude Code 最独特的跨 Session 记忆机制（0.75 · active）
-- [[claude-code-memory-system-c03]] CLAUDE.md 最佳实践——精简行为规则 + 引用详细文档（0.75 · active）
-- [[claude-code-memory-system-c04]] Subagent Memory 为 Agent 提供独立的跨 Session 记忆空间（0.75 · active）
-- [[claude-code-memory-system-c05]] 两家从不同方向得出同一分层——会过时、可被核对的事实放记忆，必须遵守的规则放进 git 里的指令文件；Dreaming 仓库定制是把"记忆提权"自动化（0.5 · active）
-- [[claude-code-memory-system-c06]] 压缩之后不是所有指令都还在——根目录 CLAUDE.md、用户级 CLAUDE.md、MEMORY.md 索引与无 paths 的 rules 从磁盘重新注入；子目录 CLAUDE.md、带 paths 的 rules、skill 描述列表会丢，必须长期生效的规则不能放在后者（0.75 · stale）
-- [[claude-code-memory-system-c07]] Memory 加载进上下文也不等于会被遵守——系统给 CLAUDE.md 的 framing 是"必须照做、覆盖默认行为"，给 Memory 的是"可能相关也可能不相关"；行为规则放 Memory 会输给模型的默认策略，所以行为规则要提权到 CLAUDE.md，Memory 只放背景知识（0.9 · stale）
+- [[claude-code-memory-system-c01]] Claude Code 记忆体系分为六层，每层职责不同（可用 · active）
+- [[claude-code-memory-system-c02]] Auto Memory 是 Claude Code 最独特的跨 Session 记忆机制（可用 · active）
+- [[claude-code-memory-system-c03]] CLAUDE.md 最佳实践——精简行为规则 + 引用详细文档（可用 · active）
+- [[claude-code-memory-system-c04]] Subagent Memory 为 Agent 提供独立的跨 Session 记忆空间（可用 · active）
+- [[claude-code-memory-system-c05]] 两家从不同方向得出同一分层——会过时、可被核对的事实放记忆，必须遵守的规则放进 git 里的指令文件；Dreaming 仓库定制是把"记忆提权"自动化（待验证 · active）
+- [[claude-code-memory-system-c06]] 压缩之后不是所有指令都还在——根目录 CLAUDE.md、用户级 CLAUDE.md、MEMORY.md 索引与无 paths 的 rules 从磁盘重新注入；子目录 CLAUDE.md、带 paths 的 rules、skill 描述列表会丢，必须长期生效的规则不能放在后者（可用 · stale）
+- [[claude-code-memory-system-c07]] Memory 加载进上下文也不等于会被遵守——系统给 CLAUDE.md 的 framing 是"必须照做、覆盖默认行为"，给 Memory 的是"可能相关也可能不相关"；行为规则放 Memory 会输给模型的默认策略，所以行为规则要提权到 CLAUDE.md，Memory 只放背景知识（已验证 · stale）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -32,26 +32,26 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[generation-evaluation-separation-c01]] 三家公司独立演化出同一个分离原则（0.75 · active）
-- [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（0.75 · active）
-- [[generation-evaluation-separation-c03]] 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例（0.5 · active）
-- [[generation-evaluation-separation-c04]] SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例（0.5 · active）
-- [[generation-evaluation-separation-c05]] rubric 时代的 reward hacking 防御与分离原则同构——训练循环域实例（0.5 · active）
-- [[generation-evaluation-separation-c06]] Orca 人机异步分工——编写权给 Agent、手机保留指挥+审阅+提交，是评估环节的移动化实例（0.75 · active）
-- [[generation-evaluation-separation-c07]] 内容工程师是人肉评估侧编译器——"你就是 reward model"（0.5 · active）
-- [[generation-evaluation-separation-c08]] 验证报告的两条陈述纪律——"有能力执行"与"本次确实执行"分开陈述、每个数字绑定它的测量对象（0.5 · active）
-- [[generation-evaluation-separation-c09]] 缓存 benchmark 测量纪律——只认 usage、失败不算 miss、缺失不补 0、"机制预期 vs 真异常"两层剥离（缓存域续证）（0.9 · active）
-- [[generation-evaluation-separation-c10]] 延迟排查的分解测量方法学——确定性常数与随机变量分开对账；测量口径受架构限制时构造对照组（延迟域续证）（0.9 · active）
-- [[generation-evaluation-separation-c11]] 验证陈述纪律家族的表征域/合成数据域/自我改进域三实例——潜空间验证五步法（探针要弱）、生成与判官分立、"改了之后敢不敢信"（0.5 · active）
-- [[generation-evaluation-separation-c12]] judge 与 speaker 分离的第四域实例——语音轮次：判断与说出在同一 response 内则无人能否决（0.5 · active）
-- [[generation-evaluation-separation-c14]] 语音轮次域续证——judged 模式把 LLM 放在后端出结构化 verdict（允许集合由代码给、有序检查再结论、不给 rubric），speaker 是 `pre_generated` TTS，否决权在校验代码；"受约束生成档模型说什么就播什么"的短板因此消失（0.5 · active）
-- [[generation-evaluation-separation-c15]] 测量工具的可观测性纪律（弱网域续证）——六轮里五轮无效全在测试工具而非被测逻辑；转向点是让工具报告它测到了什么而不只是通过或失败；限速范围要与生产拓扑一致；实测锚点与推导区间分开标；"有没有声音"用瞬时量不用累积计数器（0.9 · active）
-- [[generation-evaluation-separation-c16]] agent 路由域实例——"调用成功、格式正确、参数回显"都不能证明某个 agent 接手了；要用只有它才会产生的指纹、问裸问题、设两组对照，且测试题要先确认不在被测方的资料里（0.5 · active）
-- [[generation-evaluation-separation-c17]] 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪（0.5 · stale）
+- [[generation-evaluation-separation-c01]] 三家公司独立演化出同一个分离原则（可用 · active）
+- [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（可用 · active）
+- [[generation-evaluation-separation-c03]] 写作去AI味的 Humanizer multi-pass 是分离原则在文本生成域的实例（待验证 · active）
+- [[generation-evaluation-separation-c04]] SDD 的"AI 起草，人类拍板，脚本验证"是分离原则在合规/规格验证域的实例（待验证 · active）
+- [[generation-evaluation-separation-c05]] rubric 时代的 reward hacking 防御与分离原则同构——训练循环域实例（待验证 · active）
+- [[generation-evaluation-separation-c06]] Orca 人机异步分工——编写权给 Agent、手机保留指挥+审阅+提交，是评估环节的移动化实例（可用 · active）
+- [[generation-evaluation-separation-c07]] 内容工程师是人肉评估侧编译器——"你就是 reward model"（待验证 · active）
+- [[generation-evaluation-separation-c08]] 验证报告的两条陈述纪律——"有能力执行"与"本次确实执行"分开陈述、每个数字绑定它的测量对象（待验证 · active）
+- [[generation-evaluation-separation-c09]] 缓存 benchmark 测量纪律——只认 usage、失败不算 miss、缺失不补 0、"机制预期 vs 真异常"两层剥离（缓存域续证）（已验证 · active）
+- [[generation-evaluation-separation-c10]] 延迟排查的分解测量方法学——确定性常数与随机变量分开对账；测量口径受架构限制时构造对照组（延迟域续证）（已验证 · active）
+- [[generation-evaluation-separation-c11]] 验证陈述纪律家族的表征域/合成数据域/自我改进域三实例——潜空间验证五步法（探针要弱）、生成与判官分立、"改了之后敢不敢信"（待验证 · active）
+- [[generation-evaluation-separation-c12]] judge 与 speaker 分离的第四域实例——语音轮次：判断与说出在同一 response 内则无人能否决（待验证 · active）
+- [[generation-evaluation-separation-c14]] 语音轮次域续证——judged 模式把 LLM 放在后端出结构化 verdict（允许集合由代码给、有序检查再结论、不给 rubric），speaker 是 `pre_generated` TTS，否决权在校验代码；"受约束生成档模型说什么就播什么"的短板因此消失（待验证 · active）
+- [[generation-evaluation-separation-c15]] 测量工具的可观测性纪律（弱网域续证）——六轮里五轮无效全在测试工具而非被测逻辑；转向点是让工具报告它测到了什么而不只是通过或失败；限速范围要与生产拓扑一致；实测锚点与推导区间分开标；"有没有声音"用瞬时量不用累积计数器（已验证 · active）
+- [[generation-evaluation-separation-c16]] agent 路由域实例——"调用成功、格式正确、参数回显"都不能证明某个 agent 接手了；要用只有它才会产生的指纹、问裸问题、设两组对照，且测试题要先确认不在被测方的资料里（待验证 · active）
+- [[generation-evaluation-separation-c17]] 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪（待验证 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cost-per-task-c03]] ROI 必须站在接收方算——"成功"的判定归接收方，验收口径与优化口径分开（0.5 · stale）
+- [[cost-per-task-c03]] ROI 必须站在接收方算——"成功"的判定归接收方，验收口径与优化口径分开（待验证 · stale）
 
 **说明本页关联的 Claim**
 

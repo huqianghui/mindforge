@@ -32,14 +32,14 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（0.75 · active）
-- [[actor-snapshot-scheduling-c02]] 快照范围决定恢复后剩什么——OpenSandbox 用 BatchSandbox 时 rootfs 快照保留整个容器文件系统（含 `/tmp` 与 harness 原生会话文件），不保留内存与进程；换成 agent-sandbox 作 workload provider，暂停只剩 PVC（0.9 · active）
-- [[actor-snapshot-scheduling-c03]] 快照耗时决定空闲阈值的下限——每轮结束 checkpoint 与暂停各 commit 一次、各约 30~40 秒，恢复约 10 秒；阈值短于 checkpoint 时暂停只能排队（0.9 · active）
-- [[actor-snapshot-scheduling-c04]] 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住（0.9 · active）
+- [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（可用 · active）
+- [[actor-snapshot-scheduling-c02]] 快照范围决定恢复后剩什么——OpenSandbox 用 BatchSandbox 时 rootfs 快照保留整个容器文件系统（含 `/tmp` 与 harness 原生会话文件），不保留内存与进程；换成 agent-sandbox 作 workload provider，暂停只剩 PVC（已验证 · active）
+- [[actor-snapshot-scheduling-c03]] 快照耗时决定空闲阈值的下限——每轮结束 checkpoint 与暂停各 commit 一次、各约 30~40 秒，恢复约 10 秒；阈值短于 checkpoint 时暂停只能排队（已验证 · active）
+- [[actor-snapshot-scheduling-c04]] 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（0.5 · active）
+- [[agent-sandbox-c18]] actor 与执行单元分离——pod 仍是执行单元，但不再是 agent 的部署、身份、生命周期单元（待验证 · active）
 
 **说明本页关联的 Claim**
 
