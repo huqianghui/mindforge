@@ -360,6 +360,7 @@
 - [Enterprise Knowledge Center 系列 02：节点与关系的定义](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列02：节点与关系的定义.md)
 - [Enterprise Knowledge Center 系列 03：Claim 的定义](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列03：Claim的定义.md)
 - [Enterprise Knowledge Center 系列 04：打分与演进](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列04：打分与演进.md)
+- [Enterprise Knowledge Center 系列 05：使用与维护](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列05：使用与维护.md)
 
 ### Notes/Ontology
 

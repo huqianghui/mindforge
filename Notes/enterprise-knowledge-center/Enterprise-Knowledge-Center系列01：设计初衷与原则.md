@@ -19,6 +19,7 @@ tags:
 > 2. [Enterprise Knowledge Center 系列 02：节点与关系的定义](Enterprise-Knowledge-Center系列02：节点与关系的定义.md)（什么值得成为节点、能连哪些边、边凭什么成立）
 > 3. [Enterprise Knowledge Center 系列 03：Claim 的定义](Enterprise-Knowledge-Center系列03：Claim的定义.md)（一条 Claim 由什么组成、证据怎么记、什么句子才算）
 > 4. [Enterprise Knowledge Center 系列 04：打分与演进](Enterprise-Knowledge-Center系列04：打分与演进.md)（等级怎么算、什么时候过期、怎么随证据变化）
+> 5. [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)（别人怎么用、划不划算、日常怎么维护）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
