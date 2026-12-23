@@ -56,7 +56,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.85 · active）
+- [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.75 · active）
 
 **说明本页关联的 Claim**
 

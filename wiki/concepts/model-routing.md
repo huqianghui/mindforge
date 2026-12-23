@@ -46,7 +46,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[codex-desktop-architecture-c04]] provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单"选中即回退"的根因（0.75 · active）
+- [[codex-desktop-architecture-c04]] provider 层是可撬的第三个接入操作面——目录别名 + 本机回环网关可在 Codex 不知情的情况下做透明模型路由；项目级 config 覆盖全局是菜单"选中即回退"的根因（0.9 · active）
 - [[prefix-caching-c12]] 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来（0.5 · stale）
 
 **说明本页关联的 Claim**

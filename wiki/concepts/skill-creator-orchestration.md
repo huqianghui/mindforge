@@ -26,11 +26,11 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[skill-creator-orchestration-c01]] 融合 Skill 的正确架构是编排层而非合并层（0.8 · active）
-- [[skill-creator-orchestration-c02]] Explore Agent 自动分析比人手动对比更全面（0.7 · active）
-- [[skill-creator-orchestration-c03]] Skill 跨平台兼容性是事实标准（0.6 · active）
-- [[skill-creator-orchestration-c04]] PPT 生成 skill 从单一编排层演进成按规模调度的 sub-agent 架构——小于 5 页编排器自己做完，5~10 页把逐页构建和评审修复交给 sub-agent，10 页以上编排器只做协调、构建并行；风格先锁进一份契约，评审独立且最多两轮（0.6 · active）
-- [[skill-creator-orchestration-c05]] 多格式产出时，中间格式按每一页的内容选，不强行匹配最终格式，再由合并步骤统一；所有中间产物写到磁盘，组装前可以随时检查和改（0.6 · active）
+- [[skill-creator-orchestration-c01]] 融合 Skill 的正确架构是编排层而非合并层（0.75 · active）
+- [[skill-creator-orchestration-c02]] Explore Agent 自动分析比人手动对比更全面（0.5 · active）
+- [[skill-creator-orchestration-c03]] Skill 跨平台兼容性是事实标准（0.75 · active）
+- [[skill-creator-orchestration-c04]] PPT 生成 skill 从单一编排层演进成按规模调度的 sub-agent 架构——小于 5 页编排器自己做完，5~10 页把逐页构建和评审修复交给 sub-agent，10 页以上编排器只做协调、构建并行；风格先锁进一份契约，评审独立且最多两轮（0.5 · active）
+- [[skill-creator-orchestration-c05]] 多格式产出时，中间格式按每一页的内容选，不强行匹配最终格式，再由合并步骤统一；所有中间产物写到磁盘，组装前可以随时检查和改（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -26,10 +26,10 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[oh-my-claude-code-c01]] OMC 的核心命题是多 Agent 真正并行协作（0.7 · active）
-- [[oh-my-claude-code-c02]] Domain 车道是 OMC 最独特的设计（0.6 · stale）
-- [[oh-my-claude-code-c03]] OMC Autopilot 与 Superpowers 的核心体验差异（0.7 · active）
-- [[oh-my-claude-code-c04]] Autopilot 运行时动态决策四大能力（0.6 · active）
+- [[oh-my-claude-code-c01]] OMC 的核心命题是多 Agent 真正并行协作（0.75 · active）
+- [[oh-my-claude-code-c02]] Domain 车道是 OMC 最独特的设计（0.5 · stale）
+- [[oh-my-claude-code-c03]] OMC Autopilot 与 Superpowers 的核心体验差异（0.75 · active）
+- [[oh-my-claude-code-c04]] Autopilot 运行时动态决策四大能力（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

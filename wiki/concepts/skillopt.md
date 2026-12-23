@@ -34,17 +34,17 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[skillopt-c01]] SkillOpt 把 SGD 四大机件搬进文本空间——有界 LR / 拒绝记忆 / 慢权重 / meta-learning（0.9 · active）
-- [[skillopt-c02]] 快慢两层循环 + 三个 split——step 级接受门用 D_sel，epoch 末诊断用 D_tr（0.9 · active）
-- [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.85 · active）
-- [[skillopt-c04]] 代码骨架 = environment-agnostic 的六阶段主循环，接新任务只写 EnvAdapter（0.9 · active）
-- [[skillopt-c05]] 冒烟配置只验证"管路通"不验证"效果"——sel 太小时真帮到也显示打平被拒（0.85 · active）
-- [[skillopt-c06]] APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式（0.85 · active）
-- [[skillopt-c07]] 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02（0.85 · active）
-- [[skillopt-c08]] SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay（0.6 · active）
-- [[skillopt-c09]] best_skill.md 是 RSI"积累能力本身"这类资产的具体形态；bad-case 挖掘循环同构于 Jev 企业侧校准回流——优化对象从 skill 文本换成决策模型 + confidence + workflow 策略（0.65 · active）
-- [[skillopt-c10]] 三种记忆在代码里落点不同——拒绝编辑缓冲只活在变量里、每个 epoch 清空，慢更新字段写进 skill 文档本身，meta skill 存在优化器侧的独立文件；force-accept 模式下慢更新只改当前 skill，不一定进最终成品（0.7 · active）
-- [[skillopt-c11]] 优化模型与目标模型是两条独立的后端通道——目标模型每条 rollout 都调、高频且便宜，优化模型每步只调几次但推理重，决定编辑质量；所以优化模型的档位要不低于目标模型（0.65 · active）
+- [[skillopt-c01]] SkillOpt 把 SGD 四大机件搬进文本空间——有界 LR / 拒绝记忆 / 慢权重 / meta-learning（0.75 · active）
+- [[skillopt-c02]] 快慢两层循环 + 三个 split——step 级接受门用 D_sel，epoch 末诊断用 D_tr（0.75 · active）
+- [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.75 · active）
+- [[skillopt-c04]] 代码骨架 = environment-agnostic 的六阶段主循环，接新任务只写 EnvAdapter（0.75 · active）
+- [[skillopt-c05]] 冒烟配置只验证"管路通"不验证"效果"——sel 太小时真帮到也显示打平被拒（0.9 · active）
+- [[skillopt-c06]] APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式（0.9 · active）
+- [[skillopt-c07]] 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02（0.9 · active）
+- [[skillopt-c08]] SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay（0.5 · active）
+- [[skillopt-c09]] best_skill.md 是 RSI"积累能力本身"这类资产的具体形态；bad-case 挖掘循环同构于 Jev 企业侧校准回流——优化对象从 skill 文本换成决策模型 + confidence + workflow 策略（0.5 · active）
+- [[skillopt-c10]] 三种记忆在代码里落点不同——拒绝编辑缓冲只活在变量里、每个 epoch 清空，慢更新字段写进 skill 文档本身，meta skill 存在优化器侧的独立文件；force-accept 模式下慢更新只改当前 skill，不一定进最终成品（0.75 · active）
+- [[skillopt-c11]] 优化模型与目标模型是两条独立的后端通道——目标模型每条 rollout 都调、高频且便宜，优化模型每步只调几次但推理重，决定编辑质量；所以优化模型的档位要不低于目标模型（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

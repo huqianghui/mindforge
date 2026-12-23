@@ -25,12 +25,12 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（0.8 · active）
-- [[claude-code-extension-system-c02]] Plugin 是 Coding Agent 从"工具"走向"平台"的关键拐点（0.7 · active）
-- [[claude-code-extension-system-c03]] Plugin 是分发单元不是运行时单元（0.8 · active）
-- [[claude-code-extension-system-c04]] 扩展机制经历三次演进（0.7 · active）
-- [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.7 · active）
-- [[claude-code-extension-system-c06]] 不是每个角色都需要独立的 agent 定义——prompt 每次动态生成的角色用通用 agent 加模板，prompt 固定的角色才写成专用 agent 文件（0.65 · active）
+- [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（0.75 · active）
+- [[claude-code-extension-system-c02]] Plugin 是 Coding Agent 从"工具"走向"平台"的关键拐点（0.75 · active）
+- [[claude-code-extension-system-c03]] Plugin 是分发单元不是运行时单元（0.75 · active）
+- [[claude-code-extension-system-c04]] 扩展机制经历三次演进（0.75 · active）
+- [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.5 · active）
+- [[claude-code-extension-system-c06]] 不是每个角色都需要独立的 agent 定义——prompt 每次动态生成的角色用通用 agent 加模板，prompt 固定的角色才写成专用 agent 文件（0.5 · active）
 
 **说明本页关联的 Claim**
 

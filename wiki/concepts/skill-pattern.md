@@ -31,19 +31,19 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[skill-pattern-c01]] Skill 与 Tool 本质不同（0.8 · active）
-- [[skill-pattern-c02]] 五种 Skill Patterns 构成分层控制模型（0.7 · active）
-- [[skill-pattern-c03]] Skill Pattern 和 Agent Pattern 是两个正交系统（0.8 · active）
-- [[skill-pattern-c04]] Inversion 模式是需求分析和架构设计阶段的关键模式（0.7 · active）
-- [[skill-pattern-c05]] Skill 的核心价值是让模型"看到正确信息"（0.7 · active）
-- [[skill-pattern-c06]] SKILL.md 是被 agent 当指令读的文本，恶意指令可以藏在里面；只靠规则扫描或只靠 LLM 判断都会大量误报，要加上执行期的行为证据（0.6 · active）
+- [[skill-pattern-c01]] Skill 与 Tool 本质不同（0.5 · active）
+- [[skill-pattern-c02]] 五种 Skill Patterns 构成分层控制模型（0.5 · active）
+- [[skill-pattern-c03]] Skill Pattern 和 Agent Pattern 是两个正交系统（0.5 · active）
+- [[skill-pattern-c04]] Inversion 模式是需求分析和架构设计阶段的关键模式（0.5 · active）
+- [[skill-pattern-c05]] Skill 的核心价值是让模型"看到正确信息"（0.5 · active）
+- [[skill-pattern-c06]] SKILL.md 是被 agent 当指令读的文本，恶意指令可以藏在里面；只靠规则扫描或只靠 LLM 判断都会大量误报，要加上执行期的行为证据（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[agent-zero-c05]] SKILL.md 已成跨平台开放标准，正在催生 agent-native package ecosystem（0.5 · active）
 - [[azure-copilot-ecosystem-c08]] Foundry Agents 侧 Skill 加载三路径均未文档化打通——toolbox 不可变版本 + 显式 publish 是治理特征（0.75 · outdated）
-- [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（0.8 · active）
-- [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.7 · active）
+- [[claude-code-extension-system-c01]] 自定义 Command 已并入 Skill——扩展体系是 Skill 加 Agent，Plugin 负责打包分发（0.75 · active）
+- [[claude-code-extension-system-c05]] 入口和执行分开：Command（现为 Skill）做入口，Agent 做隔离执行——把长规范塞进入口会占满主会话上下文、不能限工具、也不能被别处复用（0.5 · active）
 - [[computer-use-c05]] Skill 是说明书、Runtime 才是手脚——CLI/App 共享 Skill 发现机制但执行 runtime 不对等（0.7 · active）
 - [[continual-self-improving-ai-c06]] skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」（0.8 · active）
 - [[foundry-agent-service-c05]] Foundry 的 skill 是文本而不是可执行代码，能不能用 skill、怎么装进上下文取决于 harness 归谁——换上 Copilot harness 的 Prompt Agent 才能直接挂 skill（0.75 · active）
