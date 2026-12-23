@@ -10040,12 +10040,12 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 11,
-      "avg_confidence": 0.68,
+      "claims_count": 8,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
         "可用": 8,
-        "待验证": 3
+        "待验证": 0
       },
       "claims": [
         {
@@ -10402,187 +10402,11 @@
           "review": "2026-11-07 退役——依据：[Use skills with Microsoft Foundry agents (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills)、[What is Toolbox in Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview)",
           "about_relations": [],
           "relations": []
-        },
-        {
-          "id": "azure-copilot-ecosystem-c09",
-          "statement": "Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是\"借 C 端 agent 形态提升企业渗透\"",
-          "about": [
-            "azure-copilot-ecosystem",
-            "cost-per-task"
-          ],
-          "source": "FinOps系列01：从token价格到任务花费",
-          "first_seen": "2026-09-26",
-          "last_updated": "2026-09-28",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "2026-06-16 Copilot Cowork GA 转按量：M365 Copilot 席位 $30/用户/月不变覆盖 Chat 与应用内辅助；Cowork 任务执行在席位之上按 Copilot Credit 计量，每任务 credit 由模型使用/上下文检索/工具调用/运行时长四项决定，轻中重三档参考区间，管理员可设支出策略；GitHub Copilot 同年按量（理由：有用户一周跑几百个任务，固定席位价无法承受 agent 反复调用）；第三档 Autopilot 报道称与 Code 一同按量，待核实。两层意义：供给方定价确认了阶段分界（人是否逐条在环）；Credits 计量的是任务消耗的算力，失败与重试同样计费——客户从 Cowork 起为\"尝试\"付钱而非为\"完成\"付钱，成功任务数要使用方自己补，使用方 FinOps 由此从可选变必需（[[cost-per-task]]）。分发策略：新版 Copilot 应用把 Chat/Cowork/Search/Library/Agents 收进一个入口，形态上是消费级 agent 产品（聊天起手、单一入口、习惯养成），用 Office 企业用户基础先在 Copilot 层建习惯再向 Autopilot 延伸——C 端天然落左栏（RLHF 舒适区），B 端价值在右栏，所以这条策略解决采用不解决价值证明，ROI 责任推到 Cowork/Autopilot 档。三类使用洞见（GitHub Copilot / Copilot Studio / AI Foundry）都只给公式第一项，Cowork Credits 是唯一原生 task 粒度数据源。背景数字\"Office 商业账户 4.5 亿 / Copilot 付费渗透 <7%\"为二手数据未核实。（Computerworld 报道核订） 2026-12-23 合并重复 Claim：cost-per-task-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源（computerworld.com）",
-          "last_verified": "2026-09-26",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-09-26",
-              "stance": "支持",
-              "source": "[[FinOps系列01：从token价格到任务花费]]",
-              "note": ""
-            },
-            {
-              "kind": "第三方文章",
-              "date": "2026-09-26",
-              "stance": "支持",
-              "source": "[Microsoft launches Copilot Cowork with usage-based pricing](https://www.computerworld.com/article/4186190/microsoft-launches-copilot-cowork-with-usage-based-pricing.html)",
-              "note": "只支撑定价分档"
-            }
-          ],
-          "review": "",
-          "about_relations": [
-            {
-              "source": "cost-per-task",
-              "relation_type": "grounds",
-              "target": "azure-copilot-ecosystem"
-            }
-          ],
-          "relations": []
-        },
-        {
-          "id": "azure-copilot-ecosystem-c10",
-          "statement": "生态里补上了\"低代码构建\"与\"应用托管\"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或\"人直接用 agent\"衔接",
-          "about": [
-            "azure-copilot-ecosystem",
-            "copilot-studio",
-            "copilot-managed-runtime",
-            "microsoft-ai-ecosystem"
-          ],
-          "source": "Copilot-Studio系列01：产品全景与环境",
-          "first_seen": "2026-10-26",
-          "last_updated": "2026-10-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "两层的细节分别归口 [[copilot-studio]] 与 [[copilot-managed-runtime]]，harness 选型归口 [[copilot-studio-harness-selection]]。与本页既有的 Azure Copilot Agents / Skills / MCP 不同，这两层的地基是 Power Platform（环境、Dataverse、Connector、DLP），治理横跨 M365 与 Power Platform 两个 admin center；与 Foundry Agent Service 不在同一层（SaaS 构建产品 vs Azure agent 运行时）。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-10-26",
-              "stance": "支持",
-              "source": "[[Copilot-Studio系列01：产品全景与环境]]",
-              "note": ""
-            },
-            {
-              "kind": "推断",
-              "date": "2026-10-26",
-              "stance": "支持",
-              "source": "[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]",
-              "note": ""
-            },
-            {
-              "kind": "推断",
-              "date": "2026-10-26",
-              "stance": "支持",
-              "source": "[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]",
-              "note": ""
-            },
-            {
-              "kind": "推断",
-              "date": "2026-10-26",
-              "stance": "支持",
-              "source": "[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]",
-              "note": ""
-            }
-          ],
-          "review": "",
-          "about_relations": [
-            {
-              "source": "copilot-studio",
-              "relation_type": "part-of",
-              "target": "microsoft-ai-ecosystem"
-            },
-            {
-              "source": "copilot-managed-runtime",
-              "relation_type": "part-of",
-              "target": "microsoft-ai-ecosystem"
-            }
-          ],
-          "relations": []
-        },
-        {
-          "id": "azure-copilot-ecosystem-c11",
-          "statement": "微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队",
-          "about": [
-            "azure-copilot-ecosystem",
-            "github-copilot",
-            "copilot-studio",
-            "foundry-agent-service",
-            "microsoft-ai-ecosystem"
-          ],
-          "source": "Foundry-Agent与Copilot-Studio的选型",
-          "first_seen": "2026-11-07",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "三者的构建者、计费和治理各不相同：[[github-copilot]] 面向开发者，入口是 IDE / CLI / app / github.com，底座是 GitHub Enterprise 的策略与度量，按席位加 AI credits；[[copilot-studio]] 面向业务制作者与 fusion team，地基是 Power Platform 环境、Dataverse、Connector、DLP，按 Copilot Credits；[[foundry-agent-service]] 面向专业开发者，地基是 Azure 订阅、RBAC、私网，按量计费。把它们连起来的有两样：同一套 Copilot harness（GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness），以及治理面的 Entra Agent ID 与 Agent 365。大企业里三者常同时存在、分属不同团队，选型的重点是接缝处走哪条官方支持的路。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-11-07",
-              "stance": "支持",
-              "source": "[[Foundry-Agent与Copilot-Studio的选型]]",
-              "note": ""
-            },
-            {
-              "kind": "推断",
-              "date": "2026-11-07",
-              "stance": "支持",
-              "source": "[[GitHub-Copilot系列01：产品全景与竞争格局]]",
-              "note": ""
-            },
-            {
-              "kind": "推断",
-              "date": "2026-11-07",
-              "stance": "支持",
-              "source": "[[Copilot-Studio系列03：四种Harness对比与选型]]",
-              "note": ""
-            }
-          ],
-          "review": "",
-          "about_relations": [
-            {
-              "source": "foundry-agent-service",
-              "relation_type": "uses",
-              "target": "github-copilot"
-            },
-            {
-              "source": "github-copilot",
-              "relation_type": "part-of",
-              "target": "microsoft-ai-ecosystem"
-            },
-            {
-              "source": "copilot-studio",
-              "relation_type": "part-of",
-              "target": "microsoft-ai-ecosystem"
-            },
-            {
-              "source": "foundry-agent-service",
-              "relation_type": "part-of",
-              "target": "microsoft-ai-ecosystem"
-            }
-          ],
-          "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "azure-copilot-ecosystem-c09"
+      ]
     },
     {
       "id": "bitter-lesson",
@@ -31053,18 +30877,193 @@
       "category": "Azure 与云平台",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 0,
-      "avg_confidence": 0.0,
+      "claims_count": 3,
+      "avg_confidence": 0.5,
       "grade_counts": {
         "已验证": 0,
         "可用": 0,
-        "待验证": 0
+        "待验证": 3
       },
-      "claims": [],
-      "related_claims": [
-        "azure-copilot-ecosystem-c10",
-        "azure-copilot-ecosystem-c11"
-      ]
+      "claims": [
+        {
+          "id": "azure-copilot-ecosystem-c09",
+          "statement": "Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是\"借 C 端 agent 形态提升企业渗透\"",
+          "about": [
+            "microsoft-ai-ecosystem",
+            "azure-copilot-ecosystem",
+            "cost-per-task"
+          ],
+          "source": "FinOps系列01：从token价格到任务花费",
+          "first_seen": "2026-09-26",
+          "last_updated": "2026-09-28",
+          "confidence": 0.5,
+          "status": "stale",
+          "evidence": "2026-06-16 Copilot Cowork GA 转按量：M365 Copilot 席位 $30/用户/月不变覆盖 Chat 与应用内辅助；Cowork 任务执行在席位之上按 Copilot Credit 计量，每任务 credit 由模型使用/上下文检索/工具调用/运行时长四项决定，轻中重三档参考区间，管理员可设支出策略；GitHub Copilot 同年按量（理由：有用户一周跑几百个任务，固定席位价无法承受 agent 反复调用）；第三档 Autopilot 报道称与 Code 一同按量，待核实。两层意义：供给方定价确认了阶段分界（人是否逐条在环）；Credits 计量的是任务消耗的算力，失败与重试同样计费——客户从 Cowork 起为\"尝试\"付钱而非为\"完成\"付钱，成功任务数要使用方自己补，使用方 FinOps 由此从可选变必需（[[cost-per-task]]）。分发策略：新版 Copilot 应用把 Chat/Cowork/Search/Library/Agents 收进一个入口，形态上是消费级 agent 产品（聊天起手、单一入口、习惯养成），用 Office 企业用户基础先在 Copilot 层建习惯再向 Autopilot 延伸——C 端天然落左栏（RLHF 舒适区），B 端价值在右栏，所以这条策略解决采用不解决价值证明，ROI 责任推到 Cowork/Autopilot 档。三类使用洞见（GitHub Copilot / Copilot Studio / AI Foundry）都只给公式第一项，Cowork Credits 是唯一原生 task 粒度数据源。背景数字\"Office 商业账户 4.5 亿 / Copilot 付费渗透 <7%\"为二手数据未核实。（Computerworld 报道核订） 2026-12-23 合并重复 Claim：cost-per-task-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
+          "evidence_type": "产品与服务",
+          "time_class": "产品与服务",
+          "grade": "待验证",
+          "grade_why": "只有推断或单一来源（computerworld.com）",
+          "last_verified": "2026-09-26",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-09-26",
+              "stance": "支持",
+              "source": "[[FinOps系列01：从token价格到任务花费]]",
+              "note": ""
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-09-26",
+              "stance": "支持",
+              "source": "[Microsoft launches Copilot Cowork with usage-based pricing](https://www.computerworld.com/article/4186190/microsoft-launches-copilot-cowork-with-usage-based-pricing.html)",
+              "note": "只支撑定价分档"
+            }
+          ],
+          "review": "",
+          "about_relations": [
+            {
+              "source": "cost-per-task",
+              "relation_type": "grounds",
+              "target": "azure-copilot-ecosystem"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "id": "azure-copilot-ecosystem-c10",
+          "statement": "生态里补上了\"低代码构建\"与\"应用托管\"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或\"人直接用 agent\"衔接",
+          "about": [
+            "microsoft-ai-ecosystem",
+            "copilot-studio",
+            "copilot-managed-runtime"
+          ],
+          "source": "Copilot-Studio系列01：产品全景与环境",
+          "first_seen": "2026-10-26",
+          "last_updated": "2026-10-29",
+          "confidence": 0.5,
+          "status": "stale",
+          "evidence": "两层的细节分别归口 [[copilot-studio]] 与 [[copilot-managed-runtime]]，harness 选型归口 [[copilot-studio-harness-selection]]。与本页既有的 Azure Copilot Agents / Skills / MCP 不同，这两层的地基是 Power Platform（环境、Dataverse、Connector、DLP），治理横跨 M365 与 Power Platform 两个 admin center；与 Foundry Agent Service 不在同一层（SaaS 构建产品 vs Azure agent 运行时）。",
+          "evidence_type": "产品与服务",
+          "time_class": "产品与服务",
+          "grade": "待验证",
+          "grade_why": "只有推断或单一来源",
+          "last_verified": "",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-10-26",
+              "stance": "支持",
+              "source": "[[Copilot-Studio系列01：产品全景与环境]]",
+              "note": ""
+            },
+            {
+              "kind": "推断",
+              "date": "2026-10-26",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]",
+              "note": ""
+            },
+            {
+              "kind": "推断",
+              "date": "2026-10-26",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]",
+              "note": ""
+            },
+            {
+              "kind": "推断",
+              "date": "2026-10-26",
+              "stance": "支持",
+              "source": "[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]",
+              "note": ""
+            }
+          ],
+          "review": "",
+          "about_relations": [
+            {
+              "source": "copilot-studio",
+              "relation_type": "part-of",
+              "target": "microsoft-ai-ecosystem"
+            },
+            {
+              "source": "copilot-managed-runtime",
+              "relation_type": "part-of",
+              "target": "microsoft-ai-ecosystem"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "id": "azure-copilot-ecosystem-c11",
+          "statement": "微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队",
+          "about": [
+            "microsoft-ai-ecosystem",
+            "github-copilot",
+            "copilot-studio",
+            "foundry-agent-service"
+          ],
+          "source": "Foundry-Agent与Copilot-Studio的选型",
+          "first_seen": "2026-11-07",
+          "last_updated": "2026-11-07",
+          "confidence": 0.5,
+          "status": "stale",
+          "evidence": "三者的构建者、计费和治理各不相同：[[github-copilot]] 面向开发者，入口是 IDE / CLI / app / github.com，底座是 GitHub Enterprise 的策略与度量，按席位加 AI credits；[[copilot-studio]] 面向业务制作者与 fusion team，地基是 Power Platform 环境、Dataverse、Connector、DLP，按 Copilot Credits；[[foundry-agent-service]] 面向专业开发者，地基是 Azure 订阅、RBAC、私网，按量计费。把它们连起来的有两样：同一套 Copilot harness（GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness），以及治理面的 Entra Agent ID 与 Agent 365。大企业里三者常同时存在、分属不同团队，选型的重点是接缝处走哪条官方支持的路。",
+          "evidence_type": "产品与服务",
+          "time_class": "产品与服务",
+          "grade": "待验证",
+          "grade_why": "只有推断或单一来源",
+          "last_verified": "",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-11-07",
+              "stance": "支持",
+              "source": "[[Foundry-Agent与Copilot-Studio的选型]]",
+              "note": ""
+            },
+            {
+              "kind": "推断",
+              "date": "2026-11-07",
+              "stance": "支持",
+              "source": "[[GitHub-Copilot系列01：产品全景与竞争格局]]",
+              "note": ""
+            },
+            {
+              "kind": "推断",
+              "date": "2026-11-07",
+              "stance": "支持",
+              "source": "[[Copilot-Studio系列03：四种Harness对比与选型]]",
+              "note": ""
+            }
+          ],
+          "review": "",
+          "about_relations": [
+            {
+              "source": "foundry-agent-service",
+              "relation_type": "uses",
+              "target": "github-copilot"
+            },
+            {
+              "source": "github-copilot",
+              "relation_type": "part-of",
+              "target": "microsoft-ai-ecosystem"
+            },
+            {
+              "source": "copilot-studio",
+              "relation_type": "part-of",
+              "target": "microsoft-ai-ecosystem"
+            },
+            {
+              "source": "foundry-agent-service",
+              "relation_type": "part-of",
+              "target": "microsoft-ai-ecosystem"
+            }
+          ],
+          "relations": []
+        }
+      ],
+      "related_claims": []
     },
     {
       "id": "model-context-protocol",
