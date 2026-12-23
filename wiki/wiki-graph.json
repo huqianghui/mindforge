@@ -1,13 +1,13 @@
 {
   "generated_at": "2026-12-23",
   "stats": {
-    "nodes": 208,
-    "links": 932,
+    "nodes": 205,
+    "links": 925,
     "orphan_links_removed": 0,
     "claims": 1315,
-    "claims_multi_about": 363,
+    "claims_multi_about": 360,
     "claim_links": 29,
-    "links_with_evidence": 245,
+    "links_with_evidence": 244,
     "categories": 16
   },
   "nodes": [
@@ -7983,65 +7983,6 @@
         }
       ],
       "related_claims": []
-    },
-    {
-      "id": "ai-native-pipeline",
-      "type": "concept",
-      "title": "AI-Native Development Pipeline",
-      "summary": "AI-Native 五层开发 Pipeline 不是工具的串联而是思维模式的转换。核心流程：Design AI（Figma，回答\"长什么样\"）→ Spec AI（Superpowers Brainstorm，回答\"做什么为什么做\"）→ Coding AI（OpenSpec Spec-Delta，回答\"这次改什么\"）→ Testing AI → Review AI。从 Figma 直接让 AI 写代码效果差的根因是设计稿只有\"像素级信息\"而缺少\"需求级信息\"。",
-      "tags": [
-        "wiki",
-        "concept",
-        "ai-native",
-        "pipeline",
-        "figma",
-        "superpowers"
-      ],
-      "category": "Vibe Coding 框架与工作流",
-      "method_type": null,
-      "decision_status": null,
-      "claims_count": 1,
-      "avg_confidence": 0.5,
-      "grade_counts": {
-        "已验证": 0,
-        "可用": 0,
-        "待验证": 1
-      },
-      "claims": [
-        {
-          "id": "ai-native-pipeline-c01",
-          "statement": "从 Figma 直接让 AI 写代码效果差",
-          "about": [
-            "ai-native-pipeline"
-          ],
-          "source": "Vibe-Coding系列03：AI-Native开发实践",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "根因：AI 拿到的是\"像素级信息\"，缺的是\"需求级信息\"——设计稿本身不包含足够信息让 AI 写出好代码。",
-          "evidence_type": "理论与方法",
-          "time_class": "理论与方法",
-          "grade": "待验证",
-          "last_verified": "2026-11-07",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-04-13",
-              "stance": "支持",
-              "source": "[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]",
-              "note": ""
-            }
-          ],
-          "review": "2026-11-07 确认——依据：作者实践结论，库内相关方法页 wiki/methods/ai-native-five-layer-pipeline.md 无矛盾；之后无新实测修订",
-          "about_relations": [],
-          "relations": []
-        }
-      ],
-      "related_claims": [
-        "ai-native-five-layer-pipeline-c01",
-        "ai-native-five-layer-pipeline-c02"
-      ]
     },
     {
       "id": "ai-skill-formation",
@@ -25367,8 +25308,7 @@
           "id": "harness-quality-gate-c01",
           "statement": "质量门禁应覆盖 5 个递进维度——代码格式、架构验证、代码检查、CI 编译、性能测试",
           "about": [
-            "harness-quality-gate",
-            "harness-five-dimension-quality-gate"
+            "harness-quality-gate"
           ],
           "source": "2026-04-11-周六",
           "first_seen": "2026-04-11",
@@ -25398,8 +25338,7 @@
           "statement": "ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代",
           "about": [
             "harness-quality-gate",
-            "architecture-testing",
-            "harness-five-dimension-quality-gate"
+            "architecture-testing"
           ],
           "source": "2026-04-11-周六",
           "first_seen": "2026-04-11",
@@ -34272,12 +34211,12 @@
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 12,
-      "avg_confidence": 0.52,
+      "claims_count": 14,
+      "avg_confidence": 0.55,
       "grade_counts": {
-        "已验证": 0,
+        "已验证": 1,
         "可用": 1,
-        "待验证": 11
+        "待验证": 12
       },
       "claims": [
         {
@@ -34285,7 +34224,6 @@
           "statement": "日记存在写入与消费的结构错配",
           "about": [
             "personal-knowledge-compiler",
-            "personal-knowledge-compiler-workflow",
             "wiki-over-rag-for-personal-knowledge"
           ],
           "source": "PKC系列01：从日记到知识库",
@@ -34317,7 +34255,6 @@
           "about": [
             "personal-knowledge-compiler",
             "llm-wiki",
-            "personal-knowledge-compiler-workflow",
             "wiki-over-rag-for-personal-knowledge"
           ],
           "source": "PKC系列01：从日记到知识库",
@@ -34351,11 +34288,6 @@
             {
               "source": "personal-knowledge-compiler",
               "relation_type": "implements",
-              "target": "llm-wiki"
-            },
-            {
-              "source": "personal-knowledge-compiler-workflow",
-              "relation_type": "grounds",
               "target": "llm-wiki"
             },
             {
@@ -34672,6 +34604,78 @@
             }
           ],
           "review": "2026-12-06 漂移复核——来源文章 12-03 只补了 Galaxy View 截图与对比表一列，结论不变",
+          "about_relations": [],
+          "relations": []
+        },
+        {
+          "id": "personal-knowledge-compiler-workflow-c03",
+          "statement": "wiki 管住了\"知道什么\"，\"正在查什么\"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路",
+          "about": [
+            "personal-knowledge-compiler"
+          ],
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.9,
+          "status": "active",
+          "evidence": "简单问题（一个事实、一份 README、一次核对）走\"发现差距 → 更新 Claim\"已经走通，如 12-07 差距报告指出 GraphRAG 仓库进入维护模式，12-09 对照 README 复核写进复核记录。证据分三种（文档写了什么、实验观察到什么、方案里能承诺什么）、要跨几天、会分出几个方向的问题，研究过程需要单独的地方：wiki 的图谱是全局的、位置不表达意思，研究画布围绕一个问题、位置有意思但没有置信度、用完就散，一个负责发现和沉淀，一个负责中间的研究。简报字段：差距主题和原 Claim、要回答的问题、证据（来源、版本或日期、支持 / 限制 / 反例）、候选结论、适用条件、仍待验证；预测与改判两栏单独存（[[judgment-ledger]]）。2026-12-11 试跑时，Codex 桌面端读 Huabu 的 Space 目录后按五项写出了研究简报（见实践记录）。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "已验证",
+          "last_verified": "2026-12-11",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-12-11",
+              "stance": "支持",
+              "source": "[[PKC系列03：Huabu与知识库的研究工作台]]",
+              "note": ""
+            },
+            {
+              "kind": "实践",
+              "date": "2026-12-11",
+              "stance": "支持",
+              "source": "[[personal-knowledge-compiler-workflow]]",
+              "note": "失效：出处节点 personal-knowledge-compiler-workflow 已并入 personal-knowledge-compiler，见下一条（原说明：实践记录 2026-12-11：Huabu 研究现场与桌面端 agent 的文件往返）"
+            },
+            {
+              "kind": "实践",
+              "date": "2026-12-11",
+              "stance": "支持",
+              "source": "[[personal-knowledge-compiler]]",
+              "note": "实践记录 2026-12-11：Huabu 研究现场与桌面端 agent 的文件往返"
+            }
+          ],
+          "review": "",
+          "about_relations": [],
+          "relations": []
+        },
+        {
+          "id": "personal-knowledge-compiler-workflow-c04",
+          "statement": "研究现场借三点——从差距切出一小块图开工（上下文边界清楚胜过多）、证据和结论并排并标出\"支持 / 限制适用范围 / 仍待验证\"、Agent 查到的东西回到对应位置而不是堆在对话末尾",
+          "about": [
+            "personal-knowledge-compiler"
+          ],
+          "source": "PKC系列03：Huabu与知识库的研究工作台",
+          "first_seen": "2026-12-11",
+          "last_updated": "2026-12-13",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "选一个待验证的 Claim，带上相关的 wiki 节点、原始来源和反例，再给一个明确的问题（\"这条结论适用于哪个版本和配置？\"）：全图负责发现关联，小范围材料负责让一次核查有边界，这和 Huabu 让 Agent 从所在 Frame 出发理解任务是一个道理（空间上下文见 [[context-engineering]]）。复核时直接看证据和判断之间的连线，几天后接着做也不用从头回忆。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "待验证",
+          "last_verified": "",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-12-11",
+              "stance": "支持",
+              "source": "[[PKC系列03：Huabu与知识库的研究工作台]]",
+              "note": ""
+            }
+          ],
+          "review": "",
           "about_relations": [],
           "relations": []
         }
@@ -46920,20 +46924,19 @@
       "category": "",
       "method_type": "pipeline",
       "decision_status": null,
-      "claims_count": 2,
+      "claims_count": 3,
       "avg_confidence": 0.5,
       "grade_counts": {
         "已验证": 0,
         "可用": 0,
-        "待验证": 2
+        "待验证": 3
       },
       "claims": [
         {
           "id": "ai-native-five-layer-pipeline-c01",
           "statement": "五层 Pipeline 是思维模式的转换",
           "about": [
-            "ai-native-five-layer-pipeline",
-            "ai-native-pipeline"
+            "ai-native-five-layer-pipeline"
           ],
           "source": "Vibe-Coding系列03：AI-Native开发实践",
           "first_seen": "2026-04-13",
@@ -46962,8 +46965,7 @@
           "id": "ai-native-five-layer-pipeline-c02",
           "statement": "每阶段输出的 context 类型完全不同",
           "about": [
-            "ai-native-five-layer-pipeline",
-            "ai-native-pipeline"
+            "ai-native-five-layer-pipeline"
           ],
           "source": "Vibe-Coding系列03：AI-Native开发实践",
           "first_seen": "2026-04-13",
@@ -46985,6 +46987,35 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 五层 Pipeline（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
+          "about_relations": [],
+          "relations": []
+        },
+        {
+          "id": "ai-native-pipeline-c01",
+          "statement": "从 Figma 直接让 AI 写代码效果差",
+          "about": [
+            "ai-native-five-layer-pipeline"
+          ],
+          "source": "Vibe-Coding系列03：AI-Native开发实践",
+          "first_seen": "2026-04-13",
+          "last_updated": "2026-11-07",
+          "confidence": 0.5,
+          "status": "active",
+          "evidence": "根因：AI 拿到的是\"像素级信息\"，缺的是\"需求级信息\"——设计稿本身不包含足够信息让 AI 写出好代码。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "待验证",
+          "last_verified": "2026-11-07",
+          "evidence_items": [
+            {
+              "kind": "推断",
+              "date": "2026-04-13",
+              "stance": "支持",
+              "source": "[[Vibe-Coding系列03：AI-Native开发实践|Vibe Coding系列03]]",
+              "note": ""
+            }
+          ],
+          "review": "2026-11-07 确认——依据：作者实践结论，库内相关方法页 wiki/methods/ai-native-five-layer-pipeline.md 无矛盾；之后无新实测修订",
           "about_relations": [],
           "relations": []
         }
@@ -47635,35 +47666,6 @@
       "related_claims": []
     },
     {
-      "id": "harness-five-dimension-quality-gate",
-      "type": "method",
-      "title": "Harness Five-Dimension Quality Gate",
-      "summary": "通过 pre-commit hook + Harness CI pipeline 构建全链路质量保障方案。五个维度按严格递进顺序排列，每一层过滤特定类型的问题，越往后越重（成本越高、反馈越慢）。核心原则：**尽早拦截、逐层加重**——格式问题在本地 pre-commit 就拦截，不要浪费 CI 资源。",
-      "tags": [
-        "wiki",
-        "method",
-        "devops",
-        "ci-cd",
-        "harness",
-        "quality"
-      ],
-      "category": "",
-      "method_type": "quality-gate",
-      "decision_status": null,
-      "claims_count": 0,
-      "avg_confidence": 0.0,
-      "grade_counts": {
-        "已验证": 0,
-        "可用": 0,
-        "待验证": 0
-      },
-      "claims": [],
-      "related_claims": [
-        "harness-quality-gate-c01",
-        "harness-quality-gate-c02"
-      ]
-    },
-    {
       "id": "judgment-ledger",
       "type": "method",
       "title": "Judgment Ledger",
@@ -47762,7 +47764,7 @@
           "last_updated": "2026-12-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "混在一起会让 Claim 带上个人的犹豫和误判，也让账本没法按问题类型汇总。研究简报里预测和改判两栏单独存，其余字段交给知识编译流程改 Claim（[[personal-knowledge-compiler-workflow]]）。",
+          "evidence": "混在一起会让 Claim 带上个人的犹豫和误判，也让账本没法按问题类型汇总。研究简报里预测和改判两栏单独存，其余字段交给知识编译流程改 Claim（[[personal-knowledge-compiler]]）。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
           "grade": "待验证",
@@ -48212,100 +48214,6 @@
       "related_claims": [
         "openclaw-agent-gateway-c04",
         "openclaw-agent-gateway-c05"
-      ]
-    },
-    {
-      "id": "personal-knowledge-compiler-workflow",
-      "type": "method",
-      "title": "Personal Knowledge Compiler Workflow",
-      "summary": "个人知识编译工作流（PKC Workflow）将日记/笔记/文章通过 LLM 编译为结构化知识库。核心问题是**日记按时间线写但按主题消费**——线性增长没有网络效应，大多笔记\"写后即沉\"。工作流的核心是让 LLM 充当知识维护者（像 Wikipedia 编辑），定期从日记中提取概念和论断，编译为可复用的 wiki 概念页。",
-      "tags": [
-        "wiki",
-        "method",
-        "knowledge-management",
-        "obsidian",
-        "llm-wiki"
-      ],
-      "category": "",
-      "method_type": "workflow",
-      "decision_status": null,
-      "claims_count": 2,
-      "avg_confidence": 0.7,
-      "grade_counts": {
-        "已验证": 1,
-        "可用": 0,
-        "待验证": 1
-      },
-      "claims": [
-        {
-          "id": "personal-knowledge-compiler-workflow-c03",
-          "statement": "wiki 管住了\"知道什么\"，\"正在查什么\"没有地方放——研究现场不进 wiki，研究结果用一份可审阅的 Markdown 简报回到 Claim 流程：Agent 提议，我决定，写入只走一条路",
-          "about": [
-            "personal-knowledge-compiler-workflow"
-          ],
-          "source": "PKC系列03：Huabu与知识库的研究工作台",
-          "first_seen": "2026-12-11",
-          "last_updated": "2026-12-13",
-          "confidence": 0.9,
-          "status": "active",
-          "evidence": "简单问题（一个事实、一份 README、一次核对）走\"发现差距 → 更新 Claim\"已经走通，如 12-07 差距报告指出 GraphRAG 仓库进入维护模式，12-09 对照 README 复核写进复核记录。证据分三种（文档写了什么、实验观察到什么、方案里能承诺什么）、要跨几天、会分出几个方向的问题，研究过程需要单独的地方：wiki 的图谱是全局的、位置不表达意思，研究画布围绕一个问题、位置有意思但没有置信度、用完就散，一个负责发现和沉淀，一个负责中间的研究。简报字段：差距主题和原 Claim、要回答的问题、证据（来源、版本或日期、支持 / 限制 / 反例）、候选结论、适用条件、仍待验证；预测与改判两栏单独存（[[judgment-ledger]]）。2026-12-11 试跑时，Codex 桌面端读 Huabu 的 Space 目录后按五项写出了研究简报（见实践记录）。",
-          "evidence_type": "实测经验",
-          "time_class": "实测经验",
-          "grade": "已验证",
-          "last_verified": "2026-12-11",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-12-11",
-              "stance": "支持",
-              "source": "[[PKC系列03：Huabu与知识库的研究工作台]]",
-              "note": ""
-            },
-            {
-              "kind": "实践",
-              "date": "2026-12-11",
-              "stance": "支持",
-              "source": "[[personal-knowledge-compiler-workflow]]",
-              "note": "实践记录 2026-12-11：Huabu 研究现场与桌面端 agent 的文件往返"
-            }
-          ],
-          "review": "",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "personal-knowledge-compiler-workflow-c04",
-          "statement": "研究现场借三点——从差距切出一小块图开工（上下文边界清楚胜过多）、证据和结论并排并标出\"支持 / 限制适用范围 / 仍待验证\"、Agent 查到的东西回到对应位置而不是堆在对话末尾",
-          "about": [
-            "personal-knowledge-compiler-workflow"
-          ],
-          "source": "PKC系列03：Huabu与知识库的研究工作台",
-          "first_seen": "2026-12-11",
-          "last_updated": "2026-12-13",
-          "confidence": 0.5,
-          "status": "active",
-          "evidence": "选一个待验证的 Claim，带上相关的 wiki 节点、原始来源和反例，再给一个明确的问题（\"这条结论适用于哪个版本和配置？\"）：全图负责发现关联，小范围材料负责让一次核查有边界，这和 Huabu 让 Agent 从所在 Frame 出发理解任务是一个道理（空间上下文见 [[context-engineering]]）。复核时直接看证据和判断之间的连线，几天后接着做也不用从头回忆。",
-          "evidence_type": "理论与方法",
-          "time_class": "理论与方法",
-          "grade": "待验证",
-          "last_verified": "",
-          "evidence_items": [
-            {
-              "kind": "推断",
-              "date": "2026-12-11",
-              "stance": "支持",
-              "source": "[[PKC系列03：Huabu与知识库的研究工作台]]",
-              "note": ""
-            }
-          ],
-          "review": "",
-          "about_relations": [],
-          "relations": []
-        }
-      ],
-      "related_claims": [
-        "personal-knowledge-compiler-c01",
-        "personal-knowledge-compiler-c02"
       ]
     },
     {
@@ -54479,7 +54387,7 @@
     },
     {
       "source": "ai-native-design-tools",
-      "target": "ai-native-pipeline",
+      "target": "ai-native-five-layer-pipeline",
       "relation_type": "part-of",
       "description": "设计工具是 AI-Native Pipeline 的第一层",
       "support": "无依据"
@@ -54494,20 +54402,6 @@
         "ai-native-design-tools-c04"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "ai-native-pipeline",
-      "target": "framework-selection",
-      "relation_type": "uses",
-      "description": "Pipeline 各阶段对应不同框架",
-      "support": "无依据"
-    },
-    {
-      "source": "ai-native-pipeline",
-      "target": "harness-engineering",
-      "relation_type": "implements",
-      "description": "Pipeline 是 Harness Engineering 的具体工作流实现",
-      "support": "无依据"
     },
     {
       "source": "ai-skill-formation",
@@ -56644,6 +56538,27 @@
       "support": "无依据"
     },
     {
+      "source": "harness-quality-gate",
+      "target": "testcontainers",
+      "relation_type": "uses",
+      "description": "Step 4 集成测试的核心工具",
+      "support": "无依据"
+    },
+    {
+      "source": "harness-quality-gate",
+      "target": "ai-native-five-layer-pipeline",
+      "relation_type": "part-of",
+      "description": "Pipeline Step 4/5 的质量保障",
+      "support": "无依据"
+    },
+    {
+      "source": "harness-quality-gate",
+      "target": "cybernetics-harness-design-sheet",
+      "relation_type": "contrasts",
+      "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查",
+      "support": "无依据"
+    },
+    {
       "source": "harness-terminal-sandbox",
       "target": "agent-harness",
       "relation_type": "part-of",
@@ -57795,6 +57710,13 @@
       "target": "spatial-intelligence",
       "relation_type": "contrasts",
       "description": "Spatial Memory 的\"数据库式消费\"与 PKC\"编译一次持续查询\"是同一原则在空间域与知识域的两个实例",
+      "support": "无依据"
+    },
+    {
+      "source": "personal-knowledge-compiler",
+      "target": "context-engineering",
+      "relation_type": "uses",
+      "description": "研究现场按一小块图给 Agent 上下文，边界清楚胜过多",
       "support": "无依据"
     },
     {
@@ -59247,7 +59169,7 @@
     },
     {
       "source": "ai-adoption-six-step-evolution",
-      "target": "ai-native-pipeline",
+      "target": "ai-native-five-layer-pipeline",
       "relation_type": "extends",
       "description": "扩展了 AI-Native 开发流水线的采纳视角",
       "support": "无依据"
@@ -59257,13 +59179,6 @@
       "target": "gsd-five-step-workflow",
       "relation_type": "contrasts",
       "description": "GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变",
-      "support": "无依据"
-    },
-    {
-      "source": "ai-native-five-layer-pipeline",
-      "target": "ai-native-pipeline",
-      "relation_type": "implements",
-      "description": "此方法的概念定义页",
       "support": "无依据"
     },
     {
@@ -59317,7 +59232,7 @@
     },
     {
       "source": "cybernetics-harness-design-sheet",
-      "target": "harness-five-dimension-quality-gate",
+      "target": "harness-quality-gate",
       "relation_type": "contrasts",
       "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查",
       "support": "无依据"
@@ -59387,7 +59302,7 @@
     },
     {
       "source": "decision-policy-executor-split",
-      "target": "harness-five-dimension-quality-gate",
+      "target": "harness-quality-gate",
       "relation_type": "extends",
       "description": "质量门禁从代码/架构维度延伸到运行时决策：门控信号从布尔开关变成带 confidence 的阈值策略",
       "support": "无依据"
@@ -59415,7 +59330,7 @@
     },
     {
       "source": "four-layer-architecture-quality-gate",
-      "target": "harness-five-dimension-quality-gate",
+      "target": "harness-quality-gate",
       "relation_type": "extends",
       "description": "从五维线性扩展为四层递进，增加 AI Review 层",
       "support": "无依据"
@@ -59446,7 +59361,7 @@
     },
     {
       "source": "four-layer-test-environment-strategy",
-      "target": "harness-five-dimension-quality-gate",
+      "target": "harness-quality-gate",
       "relation_type": "extends",
       "description": "将质量门禁的测试维度从 Testcontainers 扩展为四层环境策略",
       "support": "无依据"
@@ -59515,43 +59430,8 @@
       "support": "无依据"
     },
     {
-      "source": "harness-five-dimension-quality-gate",
-      "target": "harness-quality-gate",
-      "relation_type": "implements",
-      "description": "此方法的概念定义页",
-      "support": "无依据"
-    },
-    {
-      "source": "harness-five-dimension-quality-gate",
-      "target": "testcontainers",
-      "relation_type": "uses",
-      "description": "Step 4 集成测试的核心工具",
-      "support": "无依据"
-    },
-    {
-      "source": "harness-five-dimension-quality-gate",
-      "target": "harness-engineering",
-      "relation_type": "implements",
-      "description": "质量门禁是 Harness Engineering 工具链的一部分",
-      "support": "无依据"
-    },
-    {
-      "source": "harness-five-dimension-quality-gate",
-      "target": "ai-native-five-layer-pipeline",
-      "relation_type": "part-of",
-      "description": "Pipeline Step 4/5 的质量保障",
-      "support": "无依据"
-    },
-    {
-      "source": "harness-five-dimension-quality-gate",
-      "target": "cybernetics-harness-design-sheet",
-      "relation_type": "contrasts",
-      "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查",
-      "support": "无依据"
-    },
-    {
       "source": "judgment-ledger",
-      "target": "personal-knowledge-compiler-workflow",
+      "target": "personal-knowledge-compiler",
       "relation_type": "part-of",
       "description": "研究阶段的一部分：预测与改判两栏随研究简报单独保存",
       "support": "无依据"
@@ -59688,30 +59568,6 @@
       "target": "openclaw-five-stage-gateway",
       "relation_type": "extends",
       "description": "五阶段网关的\"自主层\"为 Orchestrator Pattern 提供基础",
-      "support": "无依据"
-    },
-    {
-      "source": "personal-knowledge-compiler-workflow",
-      "target": "personal-knowledge-compiler",
-      "relation_type": "implements",
-      "description": "此方法的概念定义页",
-      "support": "无依据"
-    },
-    {
-      "source": "personal-knowledge-compiler-workflow",
-      "target": "llm-wiki",
-      "relation_type": "grounds",
-      "description": "LLM Wiki 是此工作流的理论基础",
-      "evidence": [
-        "personal-knowledge-compiler-c02"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "personal-knowledge-compiler-workflow",
-      "target": "context-engineering",
-      "relation_type": "uses",
-      "description": "研究现场按一小块图给 Agent 上下文，边界清楚胜过多",
       "support": "无依据"
     },
     {
@@ -60609,7 +60465,7 @@
     },
     {
       "source": "wiki-over-rag-for-personal-knowledge",
-      "target": "personal-knowledge-compiler-workflow",
+      "target": "personal-knowledge-compiler",
       "relation_type": "produces",
       "description": "基于此决策的工作流",
       "support": "无依据"
@@ -60926,7 +60782,6 @@
       "id": "vibe-coding",
       "name": "Vibe Coding 框架与工作流",
       "members": [
-        "ai-native-pipeline",
         "framework-selection",
         "three-layer-plugin-architecture",
         "spec-driven-development",
