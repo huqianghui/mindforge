@@ -30409,9 +30409,9 @@
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [
             {
-              "source": "agent-harness",
+              "source": "meta-harness",
               "relation_type": "extends",
-              "target": "meta-harness"
+              "target": "agent-harness"
             }
           ],
           "relations": []
@@ -30529,9 +30529,9 @@
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [
             {
-              "source": "agent-harness",
+              "source": "meta-harness",
               "relation_type": "extends",
-              "target": "meta-harness"
+              "target": "agent-harness"
             },
             {
               "source": "meta-harness",
@@ -56122,17 +56122,6 @@
     },
     {
       "source": "agent-harness",
-      "target": "meta-harness",
-      "relation_type": "extends",
-      "description": "harness 优化被自动化为搜索问题",
-      "evidence": [
-        "meta-harness-c01",
-        "meta-harness-c04"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "agent-harness",
       "target": "agent-infra-three-layers",
       "relation_type": "contrasts",
       "description": "harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程",
@@ -59785,6 +59774,18 @@
       "relation_type": "contrasts",
       "description": "同称\"harness 之外的一层\"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层",
       "support": "无依据"
+    },
+    {
+      "source": "meta-harness",
+      "target": "agent-harness",
+      "relation_type": "extends",
+      "description": "把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象",
+      "evidence": [
+        "meta-harness-c01",
+        "meta-harness-c04"
+      ],
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "method-agnostic",
