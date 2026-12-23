@@ -18,6 +18,7 @@ related:
   - "[[ontology-coverage-testing]]"
   - "[[graphrag]]"
   - "[[rag-architecture-comparison]]"
+  - "[[microsoft-iq]]"
   - "[[apache-ossie]]"
   - "[[semantic-layer]]"
   - "[[owl]]"
@@ -55,6 +56,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（待验证 · active）
 - [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（待验证 · active）
 - [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（待验证 · stale）
+- [[microsoft-iq-c01]] Microsoft IQ 是给 agent 供上下文的一层，分四块——Work IQ 管人怎么工作、Fabric IQ 管业务实体与数据、Foundry IQ 管制度与权威文档、Web IQ 管外部信息（可用 · active）
 - [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（待验证 · stale）
 - [[owl-c08]] 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验（已验证 · active）
 - [[owl-c09]] OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）（可用 · active）
@@ -67,7 +69,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - 本页 `contrasts` [[owl]]：[[fabric-iq-c07]]
 - 本页 `contrasts` [[semantic-layer]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 - 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
-- 本页 `part-of` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c02]]
+- 本页 `part-of` [[microsoft-iq]]：[[microsoft-iq-c01]]、[[rag-architecture-comparison-c02]]
 - 本页 `uses` [[apache-ossie]]：[[fabric-iq-c07]]
 - [[ontology-coverage-testing]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
 - [[semantic-layer]] `contrasts` 本页：[[fabric-iq-c08]]、[[semantic-layer-c06]]
@@ -84,7 +86,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[enterprise-ontology]] — `implements` 企业本体在数据平台上的实例：数据不动的虚拟语义层
 - [[ontology-coverage-testing]] — `contrasts` 平台兜住了统一语义与透明，覆盖测试的六项做法里大半要自己补
 - [[graphrag]] — `contrasts` 本体这一侧有栏目没内容；GraphRAG 的抽取若要受约束，栏目从这里来
-- [[rag-architecture-comparison]] — `part-of` "Fabric IQ 定义含义、Foundry IQ 检索合成"的企业 RAG 架构里定义含义的那一半
+- [[microsoft-iq]] — `part-of` Microsoft IQ 四块里管业务实体与数据的那一块（"Fabric IQ provides context on business entities and data"）
 - [[apache-ossie]] — `uses` 语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集；Microsoft 转换器把 Power BI 语义模型与 Ossie 0.3.0.dev0 双向互转
 - [[semantic-layer]] — `contrasts` Power BI 语义模型管口径（DAX 度量），本体管实体与关系；从语义模型生成本体时度量变指标、公式仍归源模型
 - [[owl]] — `contrasts` Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份
@@ -98,3 +100,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[2026-12-03-周四]] — Ontology 系列 01~03 成文
 - [[Ontology系列04：语义模型、本体、映射和图]] — 单值键与 junction table 限制、分摊做实体、图先物化、从语义模型生成本体的边界、语义视图
 - [[2026-12-15-周二]] — Ontology 系列 04 成文
+
+## 修改记录
+
+- 2026-12-23 22:26｜人工（用户裁决，Claude Code 执行）｜新增关系 fabric-iq `part-of` microsoft-iq；去掉关系 fabric-iq `part-of` rag-architecture-comparison｜—｜用户裁决：Fabric IQ 是 Microsoft IQ（agent 上下文层）的一部分，不是 RAG 的组成部分；官方 Fabric IQ 概览页原文为依据｜校验 deff809d

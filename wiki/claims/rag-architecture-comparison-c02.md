@@ -8,8 +8,8 @@ tags:
 
 ### Claim: Fabric IQ 与 Foundry IQ 互补
 - **ID**：rag-architecture-comparison-c02
-- **关于**：[[rag-architecture-comparison]]、[[fabric-iq]]
-- **关于关系**：[[fabric-iq]] `part-of` [[rag-architecture-comparison]]
+- **关于**：[[rag-architecture-comparison]]、[[fabric-iq]]、[[microsoft-iq]]
+- **关于关系**：[[fabric-iq]] `part-of` [[microsoft-iq]]
 - **来源**：[[qmd与Foundry-IQ的RAG能力对比]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -29,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 4df04294
+- 2026-12-23 22:26｜人工（用户裁决，Claude Code 执行）｜关于 rag-architecture-comparison、fabric-iq→rag-architecture-comparison、fabric-iq、m…；关于关系 fabric-iq `part-of` rag-architecture-co…→fabric-iq `part-of` microsoft-iq｜不变｜关于关系随边改为 fabric-iq part-of microsoft-iq（用户裁决：Fabric IQ 不是 RAG 的组成部分）｜校验 a8c5a516

@@ -231,6 +231,7 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 
 - [[microsoft-ai-ecosystem]] — 微软 AI 生态领域根节点：三个支柱（GitHub Copilot、Copilot Studio、Foundry Agent Service）与共用底座（Entra Agent ID、Managed Runtime）的归口
 - [[azure-copilot-ecosystem]] — Azure 自带的 Copilot 一层：Azure Copilot Agents、Azure Skills、Azure MCP Server
+- [[microsoft-iq]] — Microsoft IQ：给 agent 供上下文的一层，Work IQ / Fabric IQ / Foundry IQ / Web IQ 四块
 - [[rag-architecture-comparison]] — RAG 根页：三个边界与三个前提、七种架构都是基础 RAG 加一个部件、四环节定位三种方案并叠加；个人级 qmd vs 企业级 Foundry IQ
 - [[agentic-rag]] — Agentic RAG：Router 与 Multi-Agent 两种结构，AI Search agentic retrieval 是托管形态，只改查询环、知识没变
 - [[pike-rag]] — PIKE-RAG：四种缺失对应四种离线手段、原子问题消融、还不是知识图谱、知识感知分解、失败可从中间产物诊断（开源仓库已归档）
