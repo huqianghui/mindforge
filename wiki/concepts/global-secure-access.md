@@ -33,12 +33,12 @@ Global Secure Access（GSA）是微软的 SSE（Security Service Edge）方案�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[global-secure-access-c01]] GSA 的 Internet Access 本质是以 TCP 为中心的 Web 网关——UDP 支持不完整，实时媒体按设计就不该经过 SSE 隧道（0.8 · active）
-- [[global-secure-access-c02]] UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看"是否一个本地 UDP 端口对多个对端"（0.7 · active）
-- [[global-secure-access-c03]] Private Access 在 macOS 上以 `/etc/resolver` 文件实现 DNS 接管——通道断开而规则未撤时，命中后缀的域名全部解析超时，只刷 DNS 缓存清不掉（0.7 · active）
-- [[global-secure-access-c04]] 只截 `privatelink.*` 后缀不够，必须从父域名开始截——代价是同一后缀下的公网资源也被一并截获（0.75 · active）
-- [[global-secure-access-c05]] 经 Private 通道访问公网 Azure OpenAI 每个新连接多约 1.1~1.3 秒、大头在 TLS——`--resolve` 指 IP 也绕不开，因为 Private Access 还按 IP 段截获（0.65 · active）
-- [[global-secure-access-c06]] 开着 GSA 时 SSH 到 Azure VM 连上即被 reset；给云上构建机下发命令改走管理面的 run-command，构建机不开任何入站端口（0.5 · active）
+- [[global-secure-access-c01]] GSA 的 Internet Access 本质是以 TCP 为中心的 Web 网关——UDP 支持不完整，实时媒体按设计就不该经过 SSE 隧道（0.5 · stale）
+- [[global-secure-access-c02]] UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看"是否一个本地 UDP 端口对多个对端"（0.5 · stale）
+- [[global-secure-access-c03]] Private Access 在 macOS 上以 `/etc/resolver` 文件实现 DNS 接管——通道断开而规则未撤时，命中后缀的域名全部解析超时，只刷 DNS 缓存清不掉（0.9 · active）
+- [[global-secure-access-c04]] 只截 `privatelink.*` 后缀不够，必须从父域名开始截——代价是同一后缀下的公网资源也被一并截获（0.5 · stale）
+- [[global-secure-access-c05]] 经 Private 通道访问公网 Azure OpenAI 每个新连接多约 1.1~1.3 秒、大头在 TLS——`--resolve` 指 IP 也绕不开，因为 Private Access 还按 IP 段截获（0.9 · active）
+- [[global-secure-access-c06]] 开着 GSA 时 SSH 到 Azure VM 连上即被 reset；给云上构建机下发命令改走管理面的 run-command，构建机不开任何入站端口（0.9 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

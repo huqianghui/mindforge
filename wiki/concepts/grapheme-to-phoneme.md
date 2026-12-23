@@ -32,10 +32,10 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[grapheme-to-phoneme-c01]] G2P 有三种实现方式，工程最常用 Hybrid 方案（0.7 · active）
-- [[grapheme-to-phoneme-c02]] Lexicon 是 G2P 的 Override 层而非普通词典（0.8 · active）
-- [[grapheme-to-phoneme-c03]] Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML（0.7 · active）
-- [[grapheme-to-phoneme-c04]] G2P 控制能力决定 Voice Agent "做大之后会不会崩"（0.7 · active）
+- [[grapheme-to-phoneme-c01]] G2P 有三种实现方式，工程最常用 Hybrid 方案（0.5 · active）
+- [[grapheme-to-phoneme-c02]] Lexicon 是 G2P 的 Override 层而非普通词典（0.75 · active）
+- [[grapheme-to-phoneme-c03]] Realtime 场景应构建 Pronunciation Control Layer 而非依赖 SSML（0.5 · active）
+- [[grapheme-to-phoneme-c04]] G2P 控制能力决定 Voice Agent "做大之后会不会崩"（0.75 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

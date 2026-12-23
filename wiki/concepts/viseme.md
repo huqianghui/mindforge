@@ -29,10 +29,10 @@ viseme 是语音驱动动画领域的基础单位，跨 TTS、数字人、3D 动
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[viseme-c01]] viseme 序列比音素序列更接近渲染层——这是口型输出协议选 viseme 时间轴而非音素序列的原因（0.8 · active）
-- [[viseme-c02]] viseme 是离散的驱动信号，渲染输出是连续的——"查表贴图"是误解，实际是协同发音条件下的神经渲染（0.75 · active）
-- [[viseme-c03]] "viseme 是数字人准入闸门"约束的是"谁来出声"，不约束"头怎么动"（0.75 · active）
-- [[viseme-c04]] viseme 时间轴是云端计算与本地渲染两个位面的耦合接口，客户端自渲染要守六条同步规则（0.6 · active）
+- [[viseme-c01]] viseme 序列比音素序列更接近渲染层——这是口型输出协议选 viseme 时间轴而非音素序列的原因（0.5 · active）
+- [[viseme-c02]] viseme 是离散的驱动信号，渲染输出是连续的——"查表贴图"是误解，实际是协同发音条件下的神经渲染（0.5 · active）
+- [[viseme-c03]] "viseme 是数字人准入闸门"约束的是"谁来出声"，不约束"头怎么动"（0.5 · active）
+- [[viseme-c04]] viseme 时间轴是云端计算与本地渲染两个位面的耦合接口，客户端自渲染要守六条同步规则（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

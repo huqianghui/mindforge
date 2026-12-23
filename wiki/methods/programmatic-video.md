@@ -103,12 +103,12 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[programmatic-video-c01]] Remotion 与 HyperFrames 的差异在编写方式、动画库接入与嵌入播放器，不在渲染原理——前者让开发者写帧号，后者让 adapter 收编常规写法（0.75 · active）
-- [[programmatic-video-c02]] "交互式视频"要先拆成参数化与实时交互两类——视频文件本身不能响应输入，实时交互本质是"以视频形态呈现的网页"，靠嵌入式播放器实现（0.75 · active）
-- [[programmatic-video-c03]] PPT 是在时间轴上配置动画，程序化视频是用代码定义画面随帧号变化的规律——由此得到数据驱动、参数化复用、AI 可生成、可版本管理四项优势（0.7 · active）
-- [[programmatic-video-c04]] 渲染要分三个维度看——图形技术、渲染位置、输出方式；WebGL/WebGPU 不等于客户端渲染，在浏览器界面里点渲染也不等于客户端渲染（0.8 · active）
-- [[programmatic-video-c05]] 写动画前先判断变化来自物体运动、相机运动还是场景切换——空间关系错了，动画再流畅也破坏叙事（0.6 · active）
-- [[programmatic-video-c06]] Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License（0.8 · active）
+- [[programmatic-video-c01]] Remotion 与 HyperFrames 的差异在编写方式、动画库接入与嵌入播放器，不在渲染原理——前者让开发者写帧号，后者让 adapter 收编常规写法（0.5 · active）
+- [[programmatic-video-c02]] "交互式视频"要先拆成参数化与实时交互两类——视频文件本身不能响应输入，实时交互本质是"以视频形态呈现的网页"，靠嵌入式播放器实现（0.5 · active）
+- [[programmatic-video-c03]] PPT 是在时间轴上配置动画，程序化视频是用代码定义画面随帧号变化的规律——由此得到数据驱动、参数化复用、AI 可生成、可版本管理四项优势（0.5 · active）
+- [[programmatic-video-c04]] 渲染要分三个维度看——图形技术、渲染位置、输出方式；WebGL/WebGPU 不等于客户端渲染，在浏览器界面里点渲染也不等于客户端渲染（0.5 · active）
+- [[programmatic-video-c05]] 写动画前先判断变化来自物体运动、相机运动还是场景切换——空间关系错了，动画再流畅也破坏叙事（0.5 · active）
+- [[programmatic-video-c06]] Remotion 不是 MIT 许可——个人与 3 人以内公司免费商用，4 人以上组织需 Company License（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

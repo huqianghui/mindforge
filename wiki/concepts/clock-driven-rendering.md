@@ -29,10 +29,10 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[clock-driven-rendering-c01]] 时钟驱动以"已经过去多少真实时间"为公共参照——主流网页动画库与 3D 渲染循环的默认时间源（0.8 · active）
-- [[clock-driven-rendering-c02]] 时钟驱动是实时场景的正确解——设备帧率不统一、没有"总帧数"、必须与真实世界同步三条理由（0.75 · active）
-- [[clock-driven-rendering-c03]] 时钟驱动在离线导出时失效——单帧生成耗时远大于帧时长，导致动画提前完成、速度随画面复杂度波动、结果不可复现且无法拆分并行（0.8 · active）
-- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（0.7 · active）
+- [[clock-driven-rendering-c01]] 时钟驱动以"已经过去多少真实时间"为公共参照——主流网页动画库与 3D 渲染循环的默认时间源（0.5 · active）
+- [[clock-driven-rendering-c02]] 时钟驱动是实时场景的正确解——设备帧率不统一、没有"总帧数"、必须与真实世界同步三条理由（0.5 · active）
+- [[clock-driven-rendering-c03]] 时钟驱动在离线导出时失效——单帧生成耗时远大于帧时长，导致动画提前完成、速度随画面复杂度波动、结果不可复现且无法拆分并行（0.9 · active）
+- [[clock-driven-rendering-c04]] 时钟驱动的动态 SVG 可以改造成逐帧渲染——暂停 SMIL 与 CSS 动画、按帧设定时间后截图，解决录屏掉帧、首尾手剪与循环接缝（0.9 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

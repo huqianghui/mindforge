@@ -68,10 +68,10 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[video-production-route-selection-c01]] 选生产方式先看画面主体——线条、文字、数据、地图用 Remotion；结构、机械、多机位用 3D；真人、表情、自然、氛围用视频模型，并且还要在自己的素材上验长相（0.7 · active）
-- [[video-production-route-selection-c02]] 写实人物在 3D 里的瓶颈是资产不是像素——底模里没有的结构，提高分辨率也生成不出来（0.6 · active）
-- [[video-production-route-selection-c03]] 三条路线的工程差别——改一处的方式、出片成本与时延、能留下什么、主要的坑各不相同（0.7 · active）
-- [[video-production-route-selection-c04]] 混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型（0.6 · active）
+- [[video-production-route-selection-c01]] 选生产方式先看画面主体——线条、文字、数据、地图用 Remotion；结构、机械、多机位用 3D；真人、表情、自然、氛围用视频模型，并且还要在自己的素材上验长相（0.5 · active）
+- [[video-production-route-selection-c02]] 写实人物在 3D 里的瓶颈是资产不是像素——底模里没有的结构，提高分辨率也生成不出来（0.5 · active）
+- [[video-production-route-selection-c03]] 三条路线的工程差别——改一处的方式、出片成本与时延、能留下什么、主要的坑各不相同（0.5 · active）
+- [[video-production-route-selection-c04]] 混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型（0.5 · active）
 
 **说明本页关联的 Claim**
 

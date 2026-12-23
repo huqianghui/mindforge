@@ -58,13 +58,12 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[cascaded-pipeline-c03]] 级联失败是 Harness Engineering 出现的核心驱动力（0.8 · active）
 - [[meta-harness-c01]] Meta-Harness 给出了比业界主流更精确的 Harness 定义（0.75 · active）
 - [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（0.75 · active）
 
 **说明本页关联的 Claim**
 
-- [[cascaded-pipeline]] `grounds` 本页：[[cascaded-pipeline-c03]]
+- [[cascaded-pipeline]] `grounds` 本页：[[harness-engineering-c04]]
 - [[context-engineering]] `part-of` 本页：[[harness-engineering-c01]]
 - [[cybernetics-agent-design]] `grounds` 本页：[[harness-engineering-c10]]
 <!-- CLAIMS:END -->

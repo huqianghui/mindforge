@@ -35,3 +35,5 @@ ai-native-pipeline-c03	ai-native-five-layer-pipeline-c02	2026-12-23
 four-layer-architecture-quality-gate-c01	architecture-testing-c03	2026-12-23
 cost-per-task-c05	azure-copilot-ecosystem-c09	2026-12-23
 generation-evaluation-separation-c13	cost-per-task-c03	2026-12-23
+cascaded-pipeline-c03	harness-engineering-c04	2026-12-23
+intelligent-dictation-c02	speech-technology-stack-c07	2026-12-23
