@@ -30,18 +30,18 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[end-of-turn-detection-c01]] 文本语义 EOU 有天花板但没有退役——音频原生是新增不是替换（0.8 · active）
-- [[end-of-turn-detection-c02]] azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项（0.8 · active）
-- [[end-of-turn-detection-c03]] EOU 只决定"何时触发判停"，不决定"是否放行开轮"——挡得住句中想词，挡不住完整句后想下一要点，也挡不住客户端补发（0.75 · active）
-- [[end-of-turn-detection-c04]] 配置与验证细节——嵌在 turn_detection 内、字段名随版本变过、生效核验看 session.updated 回显与误判完成率（0.85 · active）
-- [[end-of-turn-detection-c05]] Azure EoU 有两种实现、可达性不同——文本型（`semantic_detection_v1_multilingual`）工作在识别文本上、需要 Voice Live 自己的识别器、只在级联可用；音频型（`smart_end_of_turn_detection`）工作在输入音频流上、所有管线可用，是严格超集；分段行为实测等价，`timeout_ms` 调到 1000 判定延迟即持平（0.7 · active）
+- [[end-of-turn-detection-c01]] 文本语义 EOU 有天花板但没有退役——音频原生是新增不是替换（0.5 · active）
+- [[end-of-turn-detection-c02]] azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项（0.5 · stale）
+- [[end-of-turn-detection-c03]] EOU 只决定"何时触发判停"，不决定"是否放行开轮"——挡得住句中想词，挡不住完整句后想下一要点，也挡不住客户端补发（0.5 · active）
+- [[end-of-turn-detection-c04]] 配置与验证细节——嵌在 turn_detection 内、字段名随版本变过、生效核验看 session.updated 回显与误判完成率（0.75 · stale）
+- [[end-of-turn-detection-c05]] Azure EoU 有两种实现、可达性不同——文本型（`semantic_detection_v1_multilingual`）工作在识别文本上、需要 Voice Live 自己的识别器、只在级联可用；音频型（`smart_end_of_turn_detection`）工作在输入音频流上、所有管线可用，是严格超集；分段行为实测等价，`timeout_ms` 调到 1000 判定延迟即持平（0.9 · stale）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（0.5 · active）
 - [[llm-as-a-judge-c06]] judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官（0.75 · active）
-- [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（0.8 · active）
-- [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（0.8 · active）
+- [[voice-activity-detection-c05]] OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）（0.75 · stale）
+- [[voice-activity-detection-c08]] 同名"semantic VAD"两家语义不同——Azure azure_semantic_vad 管起止检测的噪音鲁棒性，EOU 另配；打断是编排层策略开关，与判停/开轮正交（0.75 · stale）
 
 **说明本页关联的 Claim**
 

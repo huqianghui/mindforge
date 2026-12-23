@@ -84,11 +84,11 @@ related_methods:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[voice-agent-build-approach-c01]] 语音 agent 的构建方式按"每一轮由谁控制"排成梯度——Foundry 语音 agent、Hosted + Voice Live、直接调 Voice Live API，控制力递增、托管程度递减（0.75 · active）
-- [[voice-agent-build-approach-c02]] 真实客户项目大多落在直接调 Voice Live API——"要不要逐轮控制"是最容易被低估的选型问题（0.7 · active）
-- [[voice-agent-build-approach-c03]] 一个产品里多种构建方式并存是常态——自由对话的会话挂 agent，脚本化、强控制的会话只挂模型（0.7 · active）
-- [[voice-agent-build-approach-c04]] 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS（0.7 · active）
-- [[voice-agent-build-approach-c05]] Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验（0.7 · active）
+- [[voice-agent-build-approach-c01]] 语音 agent 的构建方式按"每一轮由谁控制"排成梯度——Foundry 语音 agent、Hosted + Voice Live、直接调 Voice Live API，控制力递增、托管程度递减（0.5 · stale）
+- [[voice-agent-build-approach-c02]] 真实客户项目大多落在直接调 Voice Live API——"要不要逐轮控制"是最容易被低估的选型问题（0.5 · stale）
+- [[voice-agent-build-approach-c03]] 一个产品里多种构建方式并存是常态——自由对话的会话挂 agent，脚本化、强控制的会话只挂模型（0.5 · stale）
+- [[voice-agent-build-approach-c04]] 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS（0.5 · stale）
+- [[voice-agent-build-approach-c05]] Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验（0.5 · stale）
 - [[voice-agent-build-approach-c06]] Hosted Agent 做语音有明确上限——帧 1 MB、单连接约 30 分钟、沙箱 2 vCPU / 4 GiB，要按重连协议设计（0.75 · active）
 
 **说明本页关联的 Claim**

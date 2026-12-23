@@ -43,7 +43,7 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[realtime-protocol-selection-c09]] WebRTC 与 WebSocket 建连成本的差异本质是"对等"与"客户端-服务器"——WebRTC 在拓扑已退化为客户端-服务器时仍付 ICE 固定开销；TURN over TCP/443 是协议能力但 Azure 默认不下发 TCP 候选，"防火墙严格限 UDP → 只用 WebSocket"的选型条件获实测续证（0.85 · active）
+- [[realtime-protocol-selection-c09]] WebRTC 与 WebSocket 建连成本的差异本质是"对等"与"客户端-服务器"——WebRTC 在拓扑已退化为客户端-服务器时仍付 ICE 固定开销；TURN over TCP/443 是协议能力但 Azure 默认不下发 TCP 候选，"防火墙严格限 UDP → 只用 WebSocket"的选型条件获实测续证（0.75 · stale）
 
 **说明本页关联的 Claim**
 

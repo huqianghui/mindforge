@@ -27,18 +27,18 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[realtime-protocol-selection-c01]] WebSocket 是控制总线，WebRTC 是实时传输通道（0.9 · active）
-- [[realtime-protocol-selection-c02]] SDP 是"协商格式"而非通信协议，WebSocket 是其传输渠道（0.9 · active）
-- [[realtime-protocol-selection-c03]] 双通道架构中两条路径职责严格解耦（0.8 · active）
-- [[realtime-protocol-selection-c04]] WebSocket 传音频有五个结构性缺陷（0.8 · active）
-- [[realtime-protocol-selection-c05]] 协议选型决策框架——场景驱动而非技术偏好（0.8 · active）
-- [[realtime-protocol-selection-c06]] 渐进式架构升级是通用设计原则（0.7 · active）
-- [[realtime-protocol-selection-c07]] ICE 门控快路径——等待目标从"全量集"收窄到"够用集"：对服务端行为有确定性知识时，等待条件可以收窄（兜底保留）（0.8 · active）
-- [[realtime-protocol-selection-c08]] 媒体面/控制面的术语精确化与双通道的代价面——uplink 音频 WebRTC 化后后端收缩为"纯控制面"；音频播放路径分叉导致服务端 AEC 参考失配（0.75 · active）
-- [[realtime-protocol-selection-c09]] WebRTC 与 WebSocket 建连成本的差异本质是"对等"与"客户端-服务器"——WebRTC 在拓扑已退化为客户端-服务器时仍付 ICE 固定开销；TURN over TCP/443 是协议能力但 Azure 默认不下发 TCP 候选，"防火墙严格限 UDP → 只用 WebSocket"的选型条件获实测续证（0.85 · active）
-- [[realtime-protocol-selection-c10]] RTP / RTCP 与 UDP 的分工及弱网失效链——UDP 决定包怎么送到，RTP 决定包里是什么、何时播、丢了怎么知道；"丢了就丢了"是抖动缓冲 + FEC + 按需 NACK 而非放任；抖动缓冲 < RTT 时 NACK 迟到→GOP 报废，码率自适应调带宽不调包数；音视频同车则胖视频饿死音频；WebSocket 传 PCM 无 RTP 头，抖动直接变延迟累积（0.85 · active）
-- [[realtime-protocol-selection-c11]] WebRTC 与 WebSocket 的差别远不止 UDP 换 TCP——丢包、编码、抖动缓冲、拥塞控制、发送节奏、媒体经不经过后端全都不同；最大的取舍是媒体直连后后端只剩签发 token 与信令，可观测性也随之不对称（0.75 · active）
-- [[realtime-protocol-selection-c12]] 数字人也可以只走 WebSocket——avatar `output_protocol: websocket` 把音视频合成一路分片 MP4 经 `response.video.delta` 下发、整条链路无 ICE；"UDP 不可用 → 只用 WS"从"放弃数字人"变为"数字人改 WS 下发"，代价是 TCP 队头阻塞、约多 30% 流量、前端改 MSE（0.75 · active）
+- [[realtime-protocol-selection-c01]] WebSocket 是控制总线，WebRTC 是实时传输通道（0.75 · active）
+- [[realtime-protocol-selection-c02]] SDP 是"协商格式"而非通信协议，WebSocket 是其传输渠道（0.75 · active）
+- [[realtime-protocol-selection-c03]] 双通道架构中两条路径职责严格解耦（0.5 · active）
+- [[realtime-protocol-selection-c04]] WebSocket 传音频有五个结构性缺陷（0.5 · active）
+- [[realtime-protocol-selection-c05]] 协议选型决策框架——场景驱动而非技术偏好（0.5 · active）
+- [[realtime-protocol-selection-c06]] 渐进式架构升级是通用设计原则（0.5 · active）
+- [[realtime-protocol-selection-c07]] ICE 门控快路径——等待目标从"全量集"收窄到"够用集"：对服务端行为有确定性知识时，等待条件可以收窄（兜底保留）（0.9 · active）
+- [[realtime-protocol-selection-c08]] 媒体面/控制面的术语精确化与双通道的代价面——uplink 音频 WebRTC 化后后端收缩为"纯控制面"；音频播放路径分叉导致服务端 AEC 参考失配（0.5 · stale）
+- [[realtime-protocol-selection-c09]] WebRTC 与 WebSocket 建连成本的差异本质是"对等"与"客户端-服务器"——WebRTC 在拓扑已退化为客户端-服务器时仍付 ICE 固定开销；TURN over TCP/443 是协议能力但 Azure 默认不下发 TCP 候选，"防火墙严格限 UDP → 只用 WebSocket"的选型条件获实测续证（0.75 · stale）
+- [[realtime-protocol-selection-c10]] RTP / RTCP 与 UDP 的分工及弱网失效链——UDP 决定包怎么送到，RTP 决定包里是什么、何时播、丢了怎么知道；"丢了就丢了"是抖动缓冲 + FEC + 按需 NACK 而非放任；抖动缓冲 < RTT 时 NACK 迟到→GOP 报废，码率自适应调带宽不调包数；音视频同车则胖视频饿死音频；WebSocket 传 PCM 无 RTP 头，抖动直接变延迟累积（0.9 · stale）
+- [[realtime-protocol-selection-c11]] WebRTC 与 WebSocket 的差别远不止 UDP 换 TCP——丢包、编码、抖动缓冲、拥塞控制、发送节奏、媒体经不经过后端全都不同；最大的取舍是媒体直连后后端只剩签发 token 与信令，可观测性也随之不对称（0.5 · active）
+- [[realtime-protocol-selection-c12]] 数字人也可以只走 WebSocket——avatar `output_protocol: websocket` 把音视频合成一路分片 MP4 经 `response.video.delta` 下发、整条链路无 ICE；"UDP 不可用 → 只用 WS"从"放弃数字人"变为"数字人改 WS 下发"，代价是 TCP 队头阻塞、约多 30% 流量、前端改 MSE（0.9 · stale）
 
 **说明本页关联的 Claim**
 
