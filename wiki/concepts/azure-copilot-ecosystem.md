@@ -28,7 +28,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[azure-copilot-ecosystem-c01]] Azure Copilot Agents 的对话交互只在 Portal，通用调用 API/SDK 未见文档——Observability Agent 可经 ARM / Bicep 部署是例外（0.75 · active）
 - [[azure-copilot-ecosystem-c02]] Azure 编程化 Agentic 路径 = Azure Skills + Azure MCP Server + CLI（0.75 · active）
-- [[azure-copilot-ecosystem-c03]] Azure MCP Server 覆盖 40+ 服务、59 个工具（按服务命名空间合并）（0.5 · active）
+- [[azure-copilot-ecosystem-c03]] Azure MCP Server 按服务命名空间组织工具——默认每个服务一个工具，工具总数随模式和版本变化，以 azmcp tools list 为准（0.75 · active）
 - [[azure-copilot-ecosystem-c04]] AI Shell (aish) 已归档，az copilot 命令不存在（0.75 · active）
 - [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（0.75 · active）
 - [[azure-copilot-ecosystem-c06]] Azure Skills 预编排工具路由而非让 Agent 自行选择（0.75 · active）
