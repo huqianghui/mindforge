@@ -126,7 +126,13 @@ for r in rows.values():
 print("levels", dict(lv))
 print("待验证 total", sum(r["low"] for r in rows.values()))
 print("single-source pages", sum(1 for r in rows.values() if r["sources"] <= 1), "zero-source", sum(1 for r in rows.values() if r["sources"] == 0))
-print("orphans (0 rels)", [s for s, r in rows.items() if r["rels"] == 0])
+# 孤立页：进出两个方向都没有边（层级边只在子节点一侧写，根节点只有进来的边，不算孤立）
+_linked = set()
+for _s, _v in pages.items():
+    for _x, _ in REL.findall(section(_v["text"], "关联概念")) + REL.findall(section(_v["text"], "关联方法")):
+        _linked |= {_s, _x}
+print("orphans (no edges either way)", [s for s in rows if s not in _linked])
+print("outgoing-only 0 rels (roots etc.)", [s for s, r in rows.items() if r["rels"] == 0 and s in _linked])
 
 cats = defaultdict(list)
 for s, r in rows.items():

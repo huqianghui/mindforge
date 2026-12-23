@@ -3,7 +3,7 @@
 
 按四个角度组织：完备性（5 覆盖）、准确性（6 漂移、4 张力）、缺失性（1 名词、2 层级、3 验证）、引导性（7 路径）。
   1. 名词缺口：进 git 的文章里反复出现的 tag，wiki 里没有对应页（slug / title / alias 都不匹配）
-  2. 层级缺口：没有任何 part-of / implements / extends 关联的页——平铺挂着、找不到上层概念
+  2. 层级缺口：没有任何 is-a / part-of / implements / extends 关联的页——平铺挂着、找不到上层概念
   3. 验证缺口：标着"未实测 / 设计推论 / 单一实现"或等级为待验证的 active Claim——下一批实验清单（等级由 claims.py 按证据算，见 wiki/_scoring.md）
   4. 张力缺口：Claim 正文自己写着"两种说法 / 一处说"的地方
   5. 覆盖缺口：进 git 的文章没有被任何 wiki 页引用——写了但没编译进知识库（coverage-exempt.txt 里的手册、附录除外）
@@ -28,7 +28,7 @@ CLAIM_TEXT = _claimstore.claims_text_by_page()
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLE_DIRS = ["Notes", "Azure", "paper", "book", "product"]
 WIKI_DIRS = ["wiki/concepts", "wiki/methods", "wiki/decisions"]
-HIER_RELS = ("part-of", "implements", "extends")
+HIER_RELS = ("is-a", "part-of", "implements", "extends")  # is-a 2026-12-23 起是第十种关系，也是层级关系
 UNVERIFIED = re.compile(r"未实测|未做|没有做|设计推论|单一实现|单环境|未验证|待验证|尚未实测|未横向实测")
 TENSION = re.compile(r"两种说法|一处说|说法不一")
 # 太泛的 tag 不算概念候选
@@ -263,7 +263,7 @@ def main():
         print()
     if "2" in secs:
         rows = flat_pages(pages)
-        print(f"## 2. 层级缺口（无 part-of / implements / extends 关联）：{len(rows)} / {len(pages)}\n")
+        print(f"## 2. 层级缺口（无 is-a / part-of / implements / extends 关联）：{len(rows)} / {len(pages)}\n")
         for slug, n in rows:
             print(f"- [[{slug}]] — 共 {n} 条关联")
         print()
