@@ -76,10 +76,10 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（0.85 · active）
-- [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.8 · active）
-- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
-- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
+- [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（0.5 · active）
+- [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.75 · active）
+- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.75 · active）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.5 · stale）
 
 **说明本页关联的 Claim**
 

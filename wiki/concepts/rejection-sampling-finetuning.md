@@ -43,19 +43,19 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[rejection-sampling-finetuning-c01]] 不是"喂标准答案"，是"用 reward 造标签"——target 是评分键不是模仿 label（0.9 · active）
-- [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.9 · active）
-- [[rejection-sampling-finetuning-c03]] demo 实际按阈值过滤（`reward > 0`），"零阈值切比例"的生产坑推断被实跑日志推翻（0.8 · active）
-- [[rejection-sampling-finetuning-c04]] 答对了为什么还训练——把 pass@k 压成 pass@1，把搜索成本内化进权重（0.8 · active）
-- [[rejection-sampling-finetuning-c05]] 自蒸馏 vs 强→弱蒸馏——区别只在 runner 配哪个模型跑 rollout（0.8 · active）
-- [[rejection-sampling-finetuning-c06]] RAFT = RL 的数据哲学 + SFT 的更新机制，reward 只"检票"不进梯度（0.9 · active）
-- [[rejection-sampling-finetuning-c07]] demo 把 RAFT 退化成 K=1 greedy 二值 reward 非累积版，丢了"K 大→收敛快"红利（0.8 · active）
-- [[rejection-sampling-finetuning-c08]] 对已后训练的强模型仍适用，但受自蒸馏天花板约束（pass@k）（0.8 · active）
-- [[rejection-sampling-finetuning-c09]] 专家示范轨迹当 SFT 数据——犹豫、否决、改写过程本身是标签，且只留"过程和结果都好"的轨迹（0.7 · active）
-- [[rejection-sampling-finetuning-c10]] "把搜索成本内化进权重"在多轮 agent 上有了量化实证——CodingDINO 同一份权重推理时不看渲染、只生成一次，平均保留多轮版 85.4% 的质量；仍需多轮的是会动的元素与要精确对齐的轮廓（0.8 · active）
+- [[rejection-sampling-finetuning-c01]] 不是"喂标准答案"，是"用 reward 造标签"——target 是评分键不是模仿 label（0.5 · active）
+- [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.5 · active）
+- [[rejection-sampling-finetuning-c04]] 答对了为什么还训练——把 pass@k 压成 pass@1，把搜索成本内化进权重（0.5 · active）
+- [[rejection-sampling-finetuning-c05]] 自蒸馏 vs 强→弱蒸馏——区别只在 runner 配哪个模型跑 rollout（0.5 · active）
+- [[rejection-sampling-finetuning-c06]] RAFT = RL 的数据哲学 + SFT 的更新机制，reward 只"检票"不进梯度（0.75 · active）
+- [[rejection-sampling-finetuning-c07]] demo 把 RAFT 退化成 K=1 greedy 二值 reward 非累积版，丢了"K 大→收敛快"红利（0.75 · active）
+- [[rejection-sampling-finetuning-c08]] 对已后训练的强模型仍适用，但受自蒸馏天花板约束（pass@k）（0.5 · active）
+- [[rejection-sampling-finetuning-c09]] 专家示范轨迹当 SFT 数据——犹豫、否决、改写过程本身是标签，且只留"过程和结果都好"的轨迹（0.5 · active）
+- [[rejection-sampling-finetuning-c10]] "把搜索成本内化进权重"在多轮 agent 上有了量化实证——CodingDINO 同一份权重推理时不看渲染、只生成一次，平均保留多轮版 85.4% 的质量；仍需多轮的是会动的元素与要精确对齐的轮廓（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
+- [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（0.75 · active）
 - [[skillopt-c03]] 分数当"筛子"不当"梯度"——这才是 SkillOpt 与 RL 的真正分野（0.75 · active）
 
 **说明本页关联的 Claim**

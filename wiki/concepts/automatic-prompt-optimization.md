@@ -54,13 +54,13 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-lightning-c05]] 三级优化阶梯 APO → SFT → RL，SFT 是微调权重最便宜稳的入口（0.85 · active）
-- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.6 · active）
-- [[agent-lightning-c11]] dsh session log（单一事实源 + trajectory 视图）是真实工作负载轨迹采集的候选前端——APO→SFT→RL 阶梯最缺的一环（0.5 · active）
+- [[agent-lightning-c05]] 三级优化阶梯 APO → SFT → RL，SFT 是微调权重最便宜稳的入口（0.5 · active）
+- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.75 · active）
+- [[agent-lightning-c11]] dsh session log（单一事实源 + trajectory 视图）是真实工作负载轨迹采集的候选前端——APO→SFT→RL 阶梯最缺的一环（0.75 · active）
 - [[method-agnostic-c04]] 三级阶梯（APO→SFT→RL）共享同一份 reward，只是消费方式不同（0.85 · active）
 - [[prompt-optimization-tool-selection-c03]] APO vs SkillOpt 场景选型有六行决策表——含"都不跑"判据 δ_remain ≤ δ_min（0.8 · active）
 - [[recursive-self-improvement-c03]] APO、SkillOpt、RRSI 主体大多落在 L3——改进机制由人设计，方法名带 self-improvement 不能代替"运行时是否持久修改了改进机制"的检查（0.65 · active）
-- [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.9 · active）
+- [[rejection-sampling-finetuning-c02]] "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费（0.5 · active）
 - [[skillopt-c06]] APO 摆动 vs SkillOpt 稳定源自三层机制叠加——门控只是最后一道闸，且门控不消灭噪声只换其表现形式（0.9 · active）
 - [[skillopt-c07]] 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02（0.9 · active）
 

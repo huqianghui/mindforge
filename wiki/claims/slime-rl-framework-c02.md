@@ -12,9 +12,19 @@ tags:
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-11-07
-- **置信度**：0.9
+- **最近核实**：2026-11-07
+- **等级**：可用
+- **置信度**：0.75
 - **状态**：active
-- **证据类型**：产品与服务
+- **时效类别**：产品与服务
+- **证据**：
+  - 第三方文章｜2026-11-07｜支持｜[hermes-agent.nousresearch.com/docs/user-guide/skil](https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-slime)
+  - 官方文档｜2026-11-07｜支持｜[github.com/THUDM/slime](https://github.com/THUDM/slime)｜官方仓库
+  - 推断｜2026-06-29｜支持｜[[Slime与VERL架构对比]]
 - **复核**：2026-11-07 确认——依据：依据：THUDM/slime README：Megatron 参数直通、SGLang 参数加 --sglang- 前缀；Hermes 技能页列 ray 依赖 https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-slime ；https://github.com/THUDM/slime
 
 > Slime 的组件选型相当 opinionated（强约束）：训练后端只用 Megatron（支持 TP/PP/EP/MoE，超大模型能力强）；rollout 后端只选 SGLang 一个（看重高吞吐、continuous batching、prefix caching、routing）——这与 VERL 支持 vLLM/SGLang 多 backend 形成鲜明对比，是关键差异点；调度仅用 Ray 的 actor + placement group 做轻量粘合，而非重型中心调度系统。本质是**强制 server-based rollout 架构**——既是简洁来源，也是约束来源。
+
+## 修改记录
+
+- 2026-12-23 12:01｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 第三方文章/支持、官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0e05638d

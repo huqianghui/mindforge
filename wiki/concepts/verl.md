@@ -34,28 +34,27 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[verl-c01]] VERL = Volcano Engine RL，ByteDance Seed Team 发起、HybridFlow 的开源实现（0.9 · active）
-- [[verl-c02]] 三大核心特征——HybridFlow 控制器、training/rollout 解耦、Ray 集群调度（0.9 · active）
-- [[verl-c03]] agent-lightning 对 VERL 是架构锁定，而非简单依赖（0.9 · active）
-- [[verl-c04]] 最大瓶颈在 rollout 而非训练，理想态是 rollout/training overlap（0.8 · active）
-- [[verl-c05]] SFT 与 RL 是两个独立入口，RL 冷启动靠配置 `model.path` 而非自动 SFT（0.85 · active）
+- [[verl-c01]] VERL = Volcano Engine RL，ByteDance Seed Team 发起、HybridFlow 的开源实现（0.75 · active）
+- [[verl-c02]] 三大核心特征——HybridFlow 控制器、training/rollout 解耦、Ray 集群调度（0.75 · active）
+- [[verl-c04]] 最大瓶颈在 rollout 而非训练，理想态是 rollout/training overlap（0.75 · active）
+- [[verl-c05]] SFT 与 RL 是两个独立入口，RL 冷启动靠配置 `model.path` 而非自动 SFT（0.75 · active）
 - [[verl-c06]] verl 0.8.0 删除 `verl.workers.fsdp_workers`，agentlightning 0.3.1 须锁 verl ≤0.7.0——`uv sync --frozen` 保证"按锁装"不保证"能跑通"（0.9 · active）
-- [[verl-c07]] 训练期有两条独立 LLM 通路——debug 走外部 `OPENAI_BASE_URL`、训练走 store 注入的内部 vLLM（0.8 · active）
-- [[verl-c08]] verl 与 ms-swift/LLaMA-Factory 是"改权重"的两个量级——同名 GRPO 不同赛道，按训练规模选型（0.8 · active）
+- [[verl-c07]] 训练期有两条独立 LLM 通路——debug 走外部 `OPENAI_BASE_URL`、训练走 store 注入的内部 vLLM（0.9 · active）
+- [[verl-c08]] verl 与 ms-swift/LLaMA-Factory 是"改权重"的两个量级——同名 GRPO 不同赛道，按训练规模选型（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.6 · active）
-- [[agent-lightning-c09]] 对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题（0.9 · active）
+- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.75 · active）
+- [[agent-lightning-c09]] 对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题（0.75 · active）
 - [[agent-lightning-c10]] 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近（0.75 · active）
-- [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（0.85 · active）
-- [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.8 · active）
-- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.85 · active）
-- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
+- [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（0.5 · active）
+- [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（0.75 · active）
+- [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（0.75 · active）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.5 · stale）
 
 **说明本页关联的 Claim**
 
-- [[agent-lightning]] `uses` 本页：[[agent-lightning-c06]]、[[agent-lightning-c09]]、[[verl-c03]]
+- [[agent-lightning]] `uses` 本页：[[agent-lightning-c06]]、[[agent-lightning-c09]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c02]]
 <!-- CLAIMS:END -->
 

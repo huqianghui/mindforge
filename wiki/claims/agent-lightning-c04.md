@@ -12,12 +12,21 @@ tags:
 - **来源**：[[Agent-Lightning系列02：框架全景]]
 - **首次出现**：2026-06-25
 - **最近更新**：2026-11-07
-- **置信度**：0.65
+- **最近核实**：2026-11-07
+- **等级**：可用
+- **置信度**：0.75
 - **状态**：active
-- **证据类型**：产品与服务
+- **时效类别**：产品与服务
+- **证据**：
+  - 官方文档｜2026-11-07｜支持｜[github.com/microsoft/agent-lightning（v1.0](https://github.com/microsoft/agent-lightning（v1.0)｜官方仓库
+  - 推断｜2026-06-25｜支持｜[[Agent-Lightning系列02：框架全景]]
 - **复核**：2026-11-07 降级——依据：依据：v1.0 README 架构三件中不再列 Store：https://github.com/microsoft/agent-lightning（v1.0 README 架构：Trainer 跑 verl+vLLM / API Gateway / Rollout Controller）
 
 > **现行结论（2026-11-07 降级）**：限定为 0.2~0.3 的 LightningStore 设计；v1.0 以 Trainer/Gateway/Controller 重构
 >
 > 以下为原记录：
 > store 自称 "persistent control-plane that coordinates training rollouts"——存队列、attempt、状态机、spans、resources，是 runner（生产者）↔ algorithm（消费者）的中枢。生产选型：负载是「高频小记录读写 + 队列状态机 + 嵌套 JSON spans」，Azure 上用 Cosmos DB for MongoDB API 最省事（协议兼容、0 代码复用现成 mongo 实现）；已有 PostgreSQL 则 pg+JSONB 自己实现接口；MySQL 不推荐（JSON 支持弱）。
+
+## 修改记录
+
+- 2026-12-23 12:01｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.65→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 95dfd22d

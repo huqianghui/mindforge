@@ -97,9 +97,9 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（0.85 · active）
-- [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（0.85 · active）
-- [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（0.8 · stale）
+- [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（0.9 · active）
+- [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（0.9 · stale）
+- [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（0.75 · active）
 <!-- CLAIMS:END -->
 
 ## 实践记录

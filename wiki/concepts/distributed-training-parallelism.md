@@ -35,11 +35,11 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[distributed-training-parallelism-c01]] FSDP 切的是"存储"，TP/PP 切的是"计算"——这是数据并行与模型并行的分野（0.85 · active）
-- [[distributed-training-parallelism-c02]] FSDP 逐层 all-gather + 释放，故"拼回全参数"也不 OOM（0.85 · active）
-- [[distributed-training-parallelism-c03]] FSDP 多卡是"提效的副本"，TP/PP 多卡是"否则算不了的协作"（0.8 · active）
-- [[distributed-training-parallelism-c04]] FSDP 是 PyTorch 官方内置，Megatron 是外部项目；适用规模接力而非优劣（0.85 · active）
-- [[distributed-training-parallelism-c05]] 同名 TP/PP 在推理与训练是两回事——推理只 forward，训练带 backward+梯度+optimizer（0.85 · active）
+- [[distributed-training-parallelism-c01]] FSDP 切的是"存储"，TP/PP 切的是"计算"——这是数据并行与模型并行的分野（0.5 · active）
+- [[distributed-training-parallelism-c02]] FSDP 逐层 all-gather + 释放，故"拼回全参数"也不 OOM（0.5 · active）
+- [[distributed-training-parallelism-c03]] FSDP 多卡是"提效的副本"，TP/PP 多卡是"否则算不了的协作"（0.5 · active）
+- [[distributed-training-parallelism-c04]] FSDP 是 PyTorch 官方内置，Megatron 是外部项目；适用规模接力而非优劣（0.5 · active）
+- [[distributed-training-parallelism-c05]] 同名 TP/PP 在推理与训练是两回事——推理只 forward，训练带 backward+梯度+optimizer（0.5 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

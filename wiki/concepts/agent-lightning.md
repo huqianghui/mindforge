@@ -35,29 +35,28 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-lightning-c01]] 框架是一条 9 模块数据流脊柱 + 控制反转（0.3.1 源码；v1.0 简化为 Trainer / API Gateway / Rollout Controller）（0.85 · active）
-- [[agent-lightning-c02]] method-agnostic 的接缝是 adapter——换算法不动 agent（0.x 架构）（0.6 · active）
-- [[agent-lightning-c03]] @rollout 包函数不包实例；prompt 必须抽成注入资源（0.9 · active）
-- [[agent-lightning-c04]] store 是训练的控制平面，不只是 trace 存储（0.2~0.3 的 LightningStore 设计）（0.65 · active）
-- [[agent-lightning-c05]] 三级优化阶梯 APO → SFT → RL，SFT 是微调权重最便宜稳的入口（0.85 · active）
-- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.6 · active）
-- [[agent-lightning-c07]] store 居中解耦——算法与执行靠 5 个 store 动作做生产者消费者（0.9 · active）
-- [[agent-lightning-c08]] 算法本质 = LLM 调用 + sorted，"多 agent 协作"是虚拟角色（0.8 · active）
-- [[agent-lightning-c09]] 对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题（0.9 · active）
+- [[agent-lightning-c01]] 框架是一条 9 模块数据流脊柱 + 控制反转（0.3.1 源码；v1.0 简化为 Trainer / API Gateway / Rollout Controller）（0.75 · active）
+- [[agent-lightning-c02]] method-agnostic 的接缝是 adapter——换算法不动 agent（0.x 架构）（0.75 · active）
+- [[agent-lightning-c03]] @rollout 包函数不包实例；prompt 必须抽成注入资源（0.75 · active）
+- [[agent-lightning-c04]] store 是训练的控制平面，不只是 trace 存储（0.2~0.3 的 LightningStore 设计）（0.75 · active）
+- [[agent-lightning-c05]] 三级优化阶梯 APO → SFT → RL，SFT 是微调权重最便宜稳的入口（0.5 · active）
+- [[agent-lightning-c06]] 0.3.1 内置算法只有 APO + VERL，SFT 走自定义算法扩展点（0.75 · active）
+- [[agent-lightning-c07]] store 居中解耦——算法与执行靠 5 个 store 动作做生产者消费者（0.75 · active）
+- [[agent-lightning-c08]] 算法本质 = LLM 调用 + sorted，"多 agent 协作"是虚拟角色（0.75 · active）
+- [[agent-lightning-c09]] 对 VERL 是架构锁定而非简单依赖——Agent RL 是系统问题（0.75 · active）
 - [[agent-lightning-c10]] 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近（0.75 · active）
-- [[agent-lightning-c11]] dsh session log（单一事实源 + trajectory 视图）是真实工作负载轨迹采集的候选前端——APO→SFT→RL 阶梯最缺的一环（0.5 · active）
-- [[agent-lightning-c12]] 用户写的是"什么算好"的静态零件，框架拥有的是把它们变成可迭代优化循环的算法与基础设施；一次性调 prompt 手写两百行就够，要换优化方法或上规模才值得用（0.7 · active）
+- [[agent-lightning-c11]] dsh session log（单一事实源 + trajectory 视图）是真实工作负载轨迹采集的候选前端——APO→SFT→RL 阶梯最缺的一环（0.75 · active）
+- [[agent-lightning-c12]] 用户写的是"什么算好"的静态零件，框架拥有的是把它们变成可迭代优化循环的算法与基础设施；一次性调 prompt 手写两百行就够，要换优化方法或上规模才值得用（0.5 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy，不推荐 agent-lightning（0.8 · stale）
-- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.3 · active）
-- [[verl-c03]] agent-lightning 对 VERL 是架构锁定，而非简单依赖（0.9 · active）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（0.5 · stale）
 
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[slime-rl-framework]]：[[agent-lightning-c10]]
-- 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]、[[verl-c03]]
+- 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]
 - [[automatic-prompt-optimization]] `part-of` 本页：[[agent-lightning-c05]]、[[agent-lightning-c06]]
 - [[prompt-optimization-tool-selection]] `constrains` 本页：[[prompt-optimization-tool-selection-c01]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c04]]

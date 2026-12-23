@@ -192,6 +192,8 @@ def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
         for x in new_items:
             seg = [x["kind"], x["date"], x["stance"], x["source"]] + ([x["note"]] if x["note"] else [])
             lines.insert(j, "  - " + "｜".join(seg)); j += 1
+    rel = re.compile(r"^- \*\*(支持|反驳|限定|取代)\*\*：\[\[(" + "|".join(map(re.escape, dels)) + r")\]\]")
+    lines = [l for l in lines if not rel.match(l)]  # 保留条目指向被并入条目的关系：合并后无意义
     lines += ["", f"> {date} 合并重复 Claim：{'、'.join(dels)} 并入本条（同一论断），来源、证据与「关于」已合并。"]
     ok, msg = C.write_claim(keep, "\n".join(lines), "Claude Code（合并重复）",
                             "同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt")
@@ -204,6 +206,16 @@ def merge(keep: str, dels: list[str], date: str = "") -> tuple[bool, str]:
         if dd not in retired:
             retired += ("" if retired.endswith("\n") else "\n") + f"{dd}\t{keep}\t{date}\n"
     rf.write_text(retired, encoding="utf-8")
+    # 其他 Claim 里指向被删条目的关系，改指保留条目
+    for c in C.load_claims():
+        if c["id"] == keep:
+            continue
+        b, _ = C.split_audit(c["raw"])
+        nb = b
+        for dd in dels:
+            nb = re.sub(rf"(^- \*\*(?:支持|反驳|限定|取代)\*\*：\[\[){re.escape(dd)}(\]\])", rf"\g<1>{keep}\2", nb, flags=re.M)
+        if nb != b:
+            C.write_claim(c["id"], nb, "Claude Code（合并重复）", f"关系目标 {'、'.join(dels)} 已并入 {keep}，改指保留条目")
     C.write_index()
     return True, msg
 
