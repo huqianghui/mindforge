@@ -435,7 +435,201 @@ def check() -> int:
     return 0
 
 
+# ---------------------------------------------------------------- write（唯一写入口，规则见 wiki/_scoring.md）
+#
+# 页面、Agent、循环、迁移都经这里改 Claim：读旧版 → 应用改动 → 重算派生字段 → 校验 → 追加「修改记录」。
+# 修改记录每行六段：时间｜操作者｜改动｜等级变化｜理由｜校验 <正文哈希>；只追加，草稿里带的修改记录一律丢弃，保留文件原有的。
+# 校验码是写入那一刻正文（不含修改记录）的哈希，对账时用它判断之后有没有人绕过接口直接改过文件。
+
+AUDIT_HEADING = "## 修改记录"
+
+
+def split_audit(text: str) -> tuple[str, list[str]]:
+    """把 Claim 文本拆成 (正文, 修改记录行)。"""
+    i = text.find("\n" + AUDIT_HEADING)
+    if i == -1:
+        return text.rstrip("\n"), []
+    body, audit = text[:i], text[i + 1 + len(AUDIT_HEADING):]
+    return body.rstrip("\n"), [l for l in audit.split("\n") if l.startswith("- ")]
+
+
+def body_hash(body: str) -> str:
+    import hashlib
+    return hashlib.sha1(body.strip().encode("utf-8")).hexdigest()[:8]
+
+
+def last_hash(audit: list[str]) -> str | None:
+    m = re.search(r"｜校验 ([0-9a-f]{8})\s*$", audit[-1]) if audit else None
+    return m.group(1) if m else None
+
+
+def _short(v: str, n: int = 40) -> str:
+    v = v.replace("｜", "/").strip()
+    return v if len(v) <= n else v[: n - 1] + "…"
+
+
+def describe_change(old: str, new: str) -> str:
+    """改了什么：字段新旧值、证据增减、论断与引文是否改写。派生字段单独在等级变化里写。"""
+    import claim_scoring as cs
+    a, b = parse_claim_text(old), parse_claim_text(new)
+    parts = []
+    if a["statement"] != b["statement"]:
+        parts.append(f"论断 {_short(a['statement'])}→{_short(b['statement'])}")
+    skip = set(cs.DERIVED) | {"证据", "ID"}
+    for k in dict.fromkeys(list(a["fields"]) + list(b["fields"])):
+        if k in skip:
+            continue
+        va, vb = a["fields"].get(k), b["fields"].get(k)
+        if va != vb:
+            parts.append(f"{k} {_short(va) if va is not None else '（无）'}→{_short(vb) if vb is not None else '（删）'}")
+    ra = {(r["type"], r["target"]) for r in a["relations"]}
+    rb = {(r["type"], r["target"]) for r in b["relations"]}
+    for t, g in sorted(rb - ra):
+        parts.append(f"新增关系 {t} {g}")
+    for t, g in sorted(ra - rb):
+        parts.append(f"去掉关系 {t} {g}")
+    ea, _ = cs.parse_evidence(old)
+    eb, _ = cs.parse_evidence(new)
+    key = lambda it: (it["kind"], it["date"], it["stance"], it["source"])
+    ka = {key(it): it for it in ea}
+    kb = {key(it): it for it in eb}
+    added = [it for k, it in kb.items() if k not in ka]
+    if added:
+        parts.append("新增证据 " + "、".join(f"{it['kind']}/{it['stance']}" for it in added))
+    for k, it in kb.items():
+        if k in ka and ka[k]["note"] != it["note"]:
+            parts.append(f"证据说明改动 {it['kind']} {it['date']}" + ("（标失效）" if it["note"].startswith("失效") else ""))
+    removed = [k for k in ka if k not in kb]
+    if removed:
+        parts.append(f"删除证据 {len(removed)} 项")
+    if a["evidence"] != b["evidence"]:
+        parts.append("引文改写")
+    return "；".join(parts)
+
+
+def write_claim(cid: str, draft: str, actor: str, reason: str, now: str | None = None,
+                base: str | None = None) -> tuple[bool, str]:
+    """把草稿写成 Claim 的新版本。返回 (是否写入, 说明)。证据项只许追加或标失效，删除会被拒绝。"""
+    import claim_scoring as cs
+    from datetime import datetime
+    path = CLAIM_DIR / f"{cid}.md"
+    if not path.exists():
+        return False, f"{cid} 不存在（新 Claim 走 assign）"
+    if not actor.strip() or not reason.strip():
+        return False, "操作者和理由都必须填写"
+    # base：比较基准（对账时用 git 上一版）；默认是文件当前内容
+    old_full = base if base is not None else path.read_text(encoding="utf-8")
+    old_body, audit = split_audit(old_full)
+    new_body, _ = split_audit(draft)
+    if parse_claim_text(new_body)["id"] != cid:
+        return False, "草稿里的 ID 与目标不一致，ID 不可修改"
+    migrated = "证据" in parse_claim_text(new_body)["fields"]
+    if migrated:  # 还没迁移的 Claim 只记审计，不打分
+        new_body, r = cs.apply_derived(new_body)
+        if r["errors"]:
+            return False, "校验未通过：" + "；".join(r["errors"])
+    ea, _ = cs.parse_evidence(old_body)
+    eb, _ = cs.parse_evidence(new_body)
+    kb = {(it["kind"], it["date"], it["stance"], it["source"]) for it in eb}
+    if any((it["kind"], it["date"], it["stance"], it["source"]) not in kb for it in ea):
+        return False, "证据项只能追加或在说明里标「失效：原因」，不能删除"
+    change = describe_change(old_body, new_body)
+    fa, fb = parse_claim_text(old_body)["fields"], parse_claim_text(new_body)["fields"]
+    grade_change = "；".join(
+        f"{k} {fa.get(k, '（无）')}→{fb.get(k)}" for k in ("等级", "置信度", "状态") if fa.get(k) != fb.get(k)
+    ) or "不变"
+    if not change and grade_change == "不变":
+        return False, "没有改动"
+    stamp = now or datetime.now().strftime("%Y-%m-%d %H:%M")
+    audit.append(f"- {stamp}｜{_short(actor, 30)}｜{change or '只重算派生字段'}｜{grade_change}｜{reason.replace('｜', '/').strip()}｜校验 {body_hash(new_body)}")
+    path.write_text(new_body + f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit) + "\n", encoding="utf-8")
+    return True, f"{cid}：{change or '重算'}｜{grade_change}"
+
+
+def reconcile(write: bool) -> int:
+    """找出绕过写入接口、直接编辑过的 Claim，按差异补一行审计并重算派生字段。
+    判断依据：有修改记录的，看正文哈希是否等于最后一行记录的校验码；还没有修改记录的，看是否与 git HEAD 不同。
+    挂在 pre-commit 上运行，保证人在 Obsidian 里直接改文件也留下记录。"""
+    n = 0
+    for p in sorted(CLAIM_DIR.glob("*.md")):
+        if p.name.startswith("_"):
+            continue
+        cur = p.read_text(encoding="utf-8")
+        body, audit = split_audit(cur)
+        h = last_hash(audit)
+        rel = p.relative_to(ROOT).as_posix()
+        head = subprocess.run(["git", "show", f"HEAD:{rel}"], capture_output=True, text=True, cwd=ROOT)
+        if h is not None:
+            if h == body_hash(body):
+                continue
+        elif head.returncode != 0 or head.stdout == cur:
+            continue  # 新文件走 assign；或者没改过
+        n += 1
+        if not write:
+            print(f"{p.stem}：直接编辑，缺修改记录")
+            continue
+        # 比较基准：git 上一版的正文 + 当前已有的修改记录（不丢掉上次提交之后经接口记下的条目）
+        head_body = split_audit(head.stdout)[0] if head.returncode == 0 else body
+        base = head_body + (f"\n\n{AUDIT_HEADING}\n\n" + "\n".join(audit) if audit else "")
+        ok, msg = write_claim(p.stem, body, "人工（直接编辑）", "未填写理由（直接编辑文件，由对账补记；改动相对上次提交）", base=base)
+        print(("补记 " if ok else "失败 ") + msg)
+    print(f"直接编辑待补记 {n} 条" + ("（已处理）" if write else ""))
+    return 0
+
+
+def history(cid: str) -> list[dict]:
+    """某条 Claim 的修改记录，供页面展示。"""
+    _, audit = split_audit((CLAIM_DIR / f"{cid}.md").read_text(encoding="utf-8"))
+    keys = ("time", "actor", "change", "grade_change", "reason", "hash")
+    out = []
+    for l in audit:
+        parts = [p.strip() for p in l[2:].split("｜")]
+        if len(parts) > 6:  # 理由里不会有全角竖线（写入时已替换），多出的段并回改动
+            parts = parts[:2] + ["｜".join(parts[2:-3])] + parts[-3:]
+        rec = dict(zip(keys, parts))
+        rec["hash"] = rec.get("hash", "").removeprefix("校验 ")
+        out.append(rec)
+    return out
+
+
+def score_all(write: bool, actor: str = "claims.py score", reason: str = "按 wiki/_scoring.md 重算派生字段") -> int:
+    """已迁移（有「证据」字段）的 Claim：报告或写回派生字段与文件不一致的条目。"""
+    import claim_scoring as cs
+    n_mig = n_diff = 0
+    for c in load_claims():
+        if "证据" not in c["fields"]:
+            continue
+        n_mig += 1
+        body, _ = split_audit(c["raw"])
+        new, r = cs.apply_derived(body)
+        if new != body:
+            n_diff += 1
+            if write:
+                ok, msg = write_claim(c["id"], c["raw"], actor, reason)
+                print(("写回 " if ok else "失败 ") + msg)
+            else:
+                print(f"{c['id']}：派生字段与计算结果不一致（{r['grade']} / {r['status']}）")
+    print(f"已迁移 {n_mig} 条，其中派生字段需更新 {n_diff} 条" + ("（已写回）" if write else ""))
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "edit":
+        # claims.py edit <ID> <草稿文件> --actor 谁 --reason 为什么
+        import argparse
+        ap = argparse.ArgumentParser(prog="claims.py edit")
+        ap.add_argument("cmd"); ap.add_argument("cid"); ap.add_argument("draft")
+        ap.add_argument("--actor", required=True); ap.add_argument("--reason", required=True)
+        a = ap.parse_args()
+        ok, msg = write_claim(a.cid, Path(a.draft).read_text(encoding="utf-8"), a.actor, a.reason)
+        print(msg)
+        if ok:
+            write_index()
+        sys.exit(0 if ok else 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "reconcile":
+        sys.exit(reconcile("--write" in sys.argv))
+    if len(sys.argv) > 1 and sys.argv[1] == "score":
+        sys.exit(score_all("--write" in sys.argv))
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
         sys.exit(check())
