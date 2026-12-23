@@ -64,7 +64,6 @@ related:
 ## 关联概念
 
 - [[viseme]] — `produces` Speech Out/TTS 环节输出 viseme 时间轴驱动下游口型渲染
-- [[end-of-turn-detection]] — `part-of` 判停精度环节：静音阈值→文本语义→音频原生三代方法
 
 - [[voice-live-agent]] — `part-of` 语音技术栈服务于 Voice Live Agent
 - [[intelligent-dictation]] — `produces` 语音技术栈 L1 之上的产品层演进
@@ -81,3 +80,7 @@ related:
 - [[Voice-Live系列12：数字人弱网表现]] — §四 Opus 与 PCM、48 kHz 时钟标签、上行为机器下行为人、立体声 130 kbps
 - [[Voice-Live系列09：脚本朗读的机制化]] — 第六节 `session.voice` 参数表与两个限制、旋钮未接入陷阱、`voice.type` 允许清单
 - [[Voice-Live系列16：传输层概念对齐]] — §七 Opus 三种模式、与 PCM16 带宽差、WS 接口格式限制与第一段 Opus 方案
+
+## 修改记录
+
+- 2026-12-23 14:28｜人工（用户裁决，Claude Code 执行）｜去掉关系 speech-technology-stack `part-of` end-of-turn-detection｜—｜删除方向写反的 part-of：本意是判停属于技术栈，判停已经由 turn-taking 归入技术栈；这条边使 part-of 成环（speech-technology-stack → end-of-turn-detection → turn-taking → speech-technology-stack）｜校验 2dca7372

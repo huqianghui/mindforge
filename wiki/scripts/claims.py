@@ -121,6 +121,39 @@ def page_edges_detail() -> dict[tuple[str, str, str], bool]:
     return out
 
 
+HIERARCHY_TYPES = ("part-of", "extends")
+
+
+def hierarchy_cycles(edges) -> list[list[str]]:
+    """层级关系里的环，每个环返回 [类型, a, b, …, a]；同一个环只报一次。"""
+    out: list[list[str]] = []
+    for typ in HIERARCHY_TYPES:
+        g: dict[str, list[str]] = {}
+        for s, t, d in edges:
+            if t == typ:
+                g.setdefault(s, []).append(d)
+        state: dict[str, int] = {}  # 1 = 在当前路径上，2 = 已走完
+        seen: set[frozenset] = set()
+
+        def walk(u: str, path: list[str]) -> None:
+            state[u] = 1
+            for v in sorted(g.get(u, [])):
+                if state.get(v) == 1:
+                    cyc = path[path.index(v):] + [v]
+                    key = frozenset(cyc)
+                    if key not in seen:
+                        seen.add(key)
+                        out.append([typ] + cyc)
+                elif v not in state:
+                    walk(v, path + [v])
+            state[u] = 2
+
+        for u in sorted(g):
+            if u not in state:
+                walk(u, [u])
+    return out
+
+
 def page_type(path: Path) -> str:
     return {"concepts": "concept", "methods": "method", "decisions": "decision"}[path.parent.name]
 
@@ -442,6 +475,10 @@ def check() -> int:
     for (src, typ, tgt) in sorted(edges):
         if typ != "contrasts" and (tgt, typ, src) in edges and src < tgt:
             errors.append(f"镜像边：{src} 与 {tgt} 互写 `{typ}`，只保留语义上的 source 一侧（见 wiki/_relations.md）")
+    # 层级不成环：part-of、extends 是层级关系，沿同一类型走不能回到起点（wiki/_relations.md「约束与校验」）
+    for cyc in hierarchy_cycles(edges):
+        typ = cyc[0]
+        errors.append(f"层级成环（`{typ}`）：" + " → ".join(cyc[1:]) + "——环上至少有一条边方向写反或类型用错")
     # 证据项与派生字段（wiki/_scoring.md）：等级、置信度必须等于按证据算出的值；状态随时间变化，不一致只警告
     import claim_scoring as cs
     for c in claims:
