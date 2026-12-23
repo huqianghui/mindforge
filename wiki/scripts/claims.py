@@ -530,6 +530,16 @@ def check() -> int:
         for (t, d), n in seen.items():
             if n > 1:
                 errors.append(f"{slug}：对 {d} 写了 {n} 行 `{t}`，合成一行（描述可以合并）")
+    # 关系类型与本体文件（wiki/_relations.md「关系类型一览」的逻辑性质列 → wiki/ontology.ttl）：
+    # 表里每种关系都要写明逻辑性质；节点里不得用表外的类型；ontology.ttl 必须与表一致；导出图谱的类型清单要覆盖全表
+    import ontology as _onto
+    for msg in _onto.errors({t for (_s, t, _d) in edges}):
+        errors.append(msg)
+    _rows, _ = _onto.read_table()
+    _eg = (WIKI / "scripts" / "export-graph.py").read_text(encoding="utf-8")
+    for r in _rows:
+        if f'"{r["type"]}"' not in _eg:
+            errors.append(f"wiki/scripts/export-graph.py 的关系类型清单里没有 `{r['type']}`，图谱会丢掉这类边")
     # 方向规则（wiki/_relations.md「约束与校验」）：两端的类整体不限，只禁几种必然写反的组合
     for msg in direction_errors(edges):
         errors.append(msg)

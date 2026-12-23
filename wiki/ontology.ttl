@@ -1,0 +1,77 @@
+# 由 wiki/scripts/ontology.py 按 wiki/_relations.md 生成，勿手改
+@prefix mf: <https://huqianghui.github.io/mindforge/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+mf: a owl:Ontology ;
+    rdfs:label "Mindforge 知识本体（结构层）"@zh ;
+    rdfs:comment "三类节点与它们之间的关系类型；Claim 与证据项的字段见 wiki/_scoring.md"@zh .
+
+mf:Node a owl:Class ; rdfs:label "节点"@zh .
+mf:Concept a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "概念"@zh .
+mf:Method a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "方法"@zh .
+mf:Decision a owl:Class ; rdfs:subClassOf mf:Node ; rdfs:label "决策"@zh .
+mf:Concept owl:disjointWith mf:Method , mf:Decision .
+mf:Method owl:disjointWith mf:Decision .
+
+mf:relatedTo a owl:ObjectProperty ; rdfs:label "关联"@zh ; rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:implements a owl:ObjectProperty ;
+    rdfs:label "实现"@zh , "implements"@en ;
+    rdfs:comment "含义：A 是 B 的具体实施。判断标准：删掉 A，B 的定义不变，只是失去了\"怎么做\"。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:grounds a owl:ObjectProperty ;
+    rdfs:label "理论基础"@zh , "grounds"@en ;
+    rdfs:comment "含义：A 为 B 提供理论支撑。判断标准：A 被推翻的话，B 的合理性要重新评估。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:isA a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "是一种"@zh , "is-a"@en ;
+    rdfs:comment "含义：A 是 B 的一种：从抽象到具体、从类型到实例。判断标准：\"A 是一种 B\"读得通，B 的定义对 A 全都成立，A 多了限定条件。逻辑性质：可传递"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:extends a owl:ObjectProperty ;
+    rdfs:label "扩展"@zh , "extends"@en ;
+    rdfs:comment "含义：A 把 B 往新方向推了一步：新维度、新领域或新阶段。判断标准：\"A 把 B 延伸到……\"读得通，但\"A 是一种 B\"读不通。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:constrains a owl:ObjectProperty ;
+    rdfs:label "约束"@zh , "constrains"@en ;
+    rdfs:comment "含义：A 限制了 B 的选择空间。判断标准：A 的存在让 B 不得不排除某些选项。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:contrasts a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "对比"@zh , "contrasts"@en ;
+    rdfs:comment "含义：A 和 B 是替代方案或对立概念。判断标准：某个场景下要在 A 和 B 之间二选一。逻辑性质：对称"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "组成"@zh , "part-of"@en ;
+    rdfs:comment "含义：A 是 B 的一个组件、层、阶段或子系统；子主题归入上层主题或领域根；决策归入它所属的概念。判断标准：\"B 由 A 等组成\"读得通；A 拿到别处也能用，不影响它是 B 的一部分。逻辑性质：可传递"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:uses a owl:ObjectProperty ;
+    rdfs:label "使用"@zh , "uses"@en ;
+    rdfs:comment "含义：A 依赖或使用 B 作为工具/组件。判断标准：A 要用到 B，B 换成同类东西，A 的核心不变。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:produces a owl:ObjectProperty ;
+    rdfs:label "产出"@zh , "produces"@en ;
+    rdfs:comment "含义：A 的结论/决策产出了 B。判断标准：B 是 A 的结论或决策直接产出的。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
+
+mf:addresses a owl:ObjectProperty ;
+    rdfs:label "解决"@zh , "addresses"@en ;
+    rdfs:comment "含义：A 解决/缓解 B 这个问题。判断标准：B 是一个问题或失效，A 存在就是为了化解它。逻辑性质：无"@zh ;
+    rdfs:subPropertyOf mf:relatedTo ;
+    rdfs:domain mf:Node ; rdfs:range mf:Node .
