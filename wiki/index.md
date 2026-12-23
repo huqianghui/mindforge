@@ -31,7 +31,7 @@ tags:
 
 **学习路径**（`wiki/paths/`）：把网状的图谱排成有先后顺序的路径，每站标出要读的页、前置站点和「算会」标准，也是自测题库的出题来源。
 
-- [[microsoft-three-pillars]] — 微软 AI 三支柱：GitHub Copilot、Copilot Studio、Foundry Agent Service，11 站，59 题，约 12~15 小时
+- [[microsoft-three-pillars]] — 微软 AI 三支柱：GitHub Copilot、Copilot Studio、Foundry Agent Service，11 站，63 题，约 13~16 小时（2026-12-23 刷新：归口改到 microsoft-ai-ecosystem，补身份实例模式与七层边界）
 - [[voice-agent]] — 语音 Agent 与实时交互：技术栈 → 级联与端到端 → VAD / EOU → turn-taking → Speech Out → 传输 → ICE → 数字人工程 → 大脑接入 → 企业网络，10 站 + 前沿站，45 题，约 14~18 小时
 - [[harness-agent-architecture]] — Harness 工程与 Agent 架构：agent loop → context → harness → 控制论 → 扩展机制 → 协议 → 多 agent → 模型与 harness → 基础设施 → 外循环，10 站 + 前沿站，49 题，约 16~20 小时
 - [[rl-post-training]] — 强化学习与后训练：Bitter Lesson → advantage 与四种形态 → 学习与 harness 分界 → reward → APO/SFT/RL 阶梯 → SFT → agent-lightning → VERL/Slime → 实跑，9 站 + 前沿站，38 题，约 16~20 小时

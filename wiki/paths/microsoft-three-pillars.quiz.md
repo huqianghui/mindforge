@@ -1,7 +1,7 @@
 ---
 title: "题库：微软 AI 三支柱"
 created: "2026-11-07"
-updated: "2026-11-24"
+updated: "2026-12-23"
 tags:
   - wiki
   - path
@@ -29,7 +29,7 @@ path_id: "microsoft-three-pillars"
 
 **答**：GitHub Copilot 面向开发者，按席位加 AI credits，底座是 GitHub Enterprise 的策略与度量；Copilot Studio 面向业务制作者和 fusion team，按 Copilot Credits，地基是 Power Platform 的环境、Dataverse、Connector、DLP；Foundry 面向专业开发者，按 Azure 用量计费，地基是 Azure 订阅、RBAC、私网。
 
-**出处**：[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
+**出处**：[[microsoft-ai-ecosystem]]、[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
 
 ### Q3 · 解释
 
@@ -37,7 +37,7 @@ path_id: "microsoft-three-pillars"
 
 **答**：一是同一套 Copilot harness——GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness；二是治理面的 Entra Agent ID 与 Agent 365。
 
-**出处**：[[azure-copilot-ecosystem]]
+**出处**：[[microsoft-ai-ecosystem]]、[[azure-copilot-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
 
 ### Q4 · 场景
 
@@ -63,7 +63,7 @@ path_id: "microsoft-three-pillars"
 
 **答**：framework 是造 harness 的工具包（dev-time），harness 是跑起来的 agent loop 本身（run-time），runtime 是承载 harness 进程的设施（隔离、沙箱、持久执行、调度），platform 是身份、网关、登记这类控制面。
 
-**出处**：[[harness-engineering]]、[[agent-infra-three-layers]]
+**出处**：[[agent-harness]]（Claim「Agent framework 是 dev-time 概念，harness 是 run-time 实体」）、[[agent-infra-three-layers]]
 
 ### Q2 · 辨析
 
@@ -103,7 +103,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：blueprint 和 agent identity 是什么关系？凭据在哪？
 
-**答**：1:N——一个 blueprint 是一类 agent 的模板，产生多个 agent identity。凭据（FIC、证书、secret）都在 blueprint 上，agent identity 自己没有凭据，只能经 blueprint 签发的 FIC 认证。
+**答**：1:N——一个 blueprint 是一类 agent 的模板，产生多个 agent identity。凭据（FIC、证书、secret）都在 blueprint 上，agent identity 自己没有凭据，只能经 blueprint 签发的 FIC 认证。这是 multi-instance 模式的说法；single-instance 模式不派生子身份，直接用共享的 client ID。
 
 **出处**：[[entra-agent-id]]
 
@@ -138,6 +138,22 @@ path_id: "microsoft-three-pillars"
 **答**：不对。blueprint 认证属于 Entra 的 OAuth 层，Azure RBAC 是另一套授权体系，agent identity 作为 service principal 另行分配 RBAC 角色。
 
 **出处**：[[entra-agent-id]]
+
+### Q6 · 辨析
+
+**问**：审计时发现 Copilot Studio 里 50 个 agent 只对应一个 blueprint，而 Foundry 里 50 个 agent 对应 50 个 blueprint，同事说"Copilot Studio 配错了"。对吗？
+
+**答**：不对。微软自己的产品用法本来就不同：Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint。所以"Agent ID"在不同产品里对应的对象粒度不一样，比较或审计前要先看是哪个 blueprint、几个实例。
+
+**出处**：[[entra-agent-id]]（Claim「微软自己的产品用法不同」）、[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]
+
+### Q7 · 场景
+
+**问**：客户在 AWS 上用 LangGraph 写了 agent，想接 Agent 365 做台账与观测，接上 SDK 后观测里一直没有数据，也没有报错。先查什么？
+
+**答**：先查许可：Agent 365 SDK 不绑定 Copilot Studio，别家云、别的框架都能接，但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则数据被静默丢弃、请求不报错。
+
+**出处**：[[entra-agent-id]]（Claim「Agent 365 SDK 不绑定 Copilot Studio」）
 
 ## 第 4 站 · 支柱一：GitHub Copilot
 
@@ -363,7 +379,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：Prompt Agent 和 Hosted Agent 的根本区别是什么？Workflow Agent 去哪了？
 
-**答**：运行时归谁：Prompt Agent 是 Foundry 替你运行（你只声明 instructions、tools、model、knowledge），Hosted Agent 是你用任意框架写、打成容器、Foundry 托管。Workflow Agent 已移出官方类型、定于 2026-12-01 退役，编排下沉到 Agent Framework 代码、harness 原语和 A2A。
+**答**：运行时归谁：Prompt Agent 是 Foundry 替你运行（你只声明 instructions、tools、model、knowledge），Hosted Agent 是你用任意框架写、打成容器、Foundry 托管。Workflow Agent 已移出官方类型，官方公告 2026-12-01 退役（退役后的状态没有再核对），编排下沉到 Agent Framework 代码、harness 原语和 A2A。
 
 **出处**：[[foundry-agent-service]]
 
@@ -471,9 +487,9 @@ path_id: "microsoft-three-pillars"
 
 **问**：三支柱之间的硬约束集中在哪几处接缝？
 
-**答**：Copilot Studio 只有 Standard harness 能被 app 程序化调用、能做语音；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。
+**答**：三处：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent（2026-10 实测四种都是否，只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。注意选型文章「必须遵循的硬约束」一节还写着"managed app 同步调用只能用 Standard"，已被后来的实测推翻。
 
-**出处**：[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
+**出处**：[[copilot-studio-harness-selection]]（Claim「能否被应用同步调用对所有 harness 都是否」）、[[copilot-studio]]（Claim「浏览器里的 managed app 同步调不到任何 harness 的 agent」）、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
 
 ### Q4 · 辨析
 
@@ -507,3 +523,18 @@ path_id: "microsoft-three-pillars"
 
 **出处**：[[microsoft-ai-pillars-selection]]（Claim「和客户第一次沟通先问三个问题」）
 
+### Q10 · 辨析
+
+**问**："客户在 GCP 上也有 agent，接进 Agent 365 后，微软栈就能像管 Azure 上的 agent 一样管它们。"对吗？
+
+**答**：不对。微软栈能拼齐完整方案的七层（Framework / Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规），但边界在 Azure 之外：第三方平台的 agent 只能只读同步进 Agent 365，代码级的身份与观测要接 Agent 365 SDK；托管运行时只在 Azure 上，策略也只在流量经过微软组件时才生效。混合方案让 Entra 与 Agent 365 做唯一台账和身份源，他云的数据路径另用自己的网关。
+
+**出处**：[[agent-platform]]（Claim「一个完整的 agent 方案要七层」）、[[Agent基础设施系列05：完整Agent方案的三条路线]]
+
+### Q11 · 辨析
+
+**问**："已经上了 AI Gateway，agent 的出站流量就都管住了。"对吗？
+
+**答**：不对。"网关"有两种定义：AI Gateway 是消费入口，只管改调了它端点的模型和工具流量；Agent Grid 是网络边界，在沙箱外截获已登记成员的全部流量，agent 调 agent 和直连外网也在里面。没改调 AI Gateway 端点的流量，它看不到。
+
+**出处**：[[ai-gateway]]（Claim「网关有两种定义——消费入口与网络边界」）、[[Agent基础设施系列06：Fleet-Management与Agent-Platform的区别]]
