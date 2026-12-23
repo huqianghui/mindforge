@@ -357,6 +357,9 @@ def assign() -> int:
         c2["id"] = new
         body_start = next(i for i, l in enumerate(lines) if RE_HEADING.match(l))
         text = render_claim_file(c2, lines[body_start:])
+        if "证据" in c2["fields"]:  # 新 Claim 按证据算等级、置信度、状态（wiki/_scoring.md），抽取方不写这三项
+            import claim_scoring as cs
+            text, _r = cs.apply_derived(text)
         (CLAIM_DIR / f"{new}.md").write_text(text, encoding="utf-8")
         c["file"].unlink()
         print(f"分配 {new} ← {c['file'].name}")
