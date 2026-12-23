@@ -327,7 +327,7 @@ export default function InsightsPage() {
                     const src = docByTitle.get(norm(c.source));
                     return (
                       <Box key={c.id} sx={{ py: 1.25, borderBottom: 1, borderColor: 'divider' }}>
-                        <Typography variant="body2" sx={{ lineHeight: 1.6 }}>{c.statement}</Typography>
+                        <Link href={docHash(`wiki/claims/${c.claimId}.md`)} variant="body2" underline="hover" color="inherit" title={`${c.claimId}：打开这条 Claim`} sx={{ lineHeight: 1.6, display: 'block' }}>{c.statement}</Link>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.75, flexWrap: 'wrap' }}>
                           <Chip size="small" label={c.grade} sx={{ height: 18, fontSize: 11, color: '#fff', bgcolor: GRADE_COLORS[c.grade] }} />
                           <Chip size="small" label={c.status} sx={{ height: 18, fontSize: 11, bgcolor: STATUS_COLORS[c.status] ?? ACTIVE }} />

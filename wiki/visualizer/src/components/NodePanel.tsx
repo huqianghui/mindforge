@@ -156,9 +156,9 @@ export default function NodePanel({ node, allLinks, onClose, onNavigate }: NodeP
         </Typography>
         {node.claims.map((claim, i) => (
           <Box key={i} sx={{ mb: 1.5 }}>
-            <Typography variant="body2" sx={{ fontWeight: 500, mb: 0.3 }}>
+            <Link href={docHash(`wiki/claims/${claim.id}.md`)} variant="body2" underline="hover" color="inherit" title={`${claim.id}：打开这条 Claim（证据项与修改记录）`} sx={{ fontWeight: 500, mb: 0.3, display: 'block' }}>
               {claim.statement}
-            </Typography>
+            </Link>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Chip
                 label={claim.grade || '待验证'}
