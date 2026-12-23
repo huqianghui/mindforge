@@ -49,7 +49,7 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 
 **说明本页关联的 Claim**
 
-- [[agent-harness]] `extends` 本页：[[meta-harness-c01]]、[[meta-harness-c04]]
+- 本页 `extends` [[agent-harness]]：[[meta-harness-c01]]、[[meta-harness-c04]]
 - 本页 `extends` [[harness-engineering]]：[[meta-harness-c04]]
 - 本页 `implements` [[feedback-loop]]：[[feedback-loop-c02]]
 - 本页 `implements` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c02]]
@@ -74,6 +74,7 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[generation-evaluation-separation]] — `implements` proposer 生成候选 harness、在评估任务上实际运行打分，评估不来自 proposer 自评
 - [[model-harness-codesign]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness
 - [[agent-session-control-plane]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层
+- [[agent-harness]] — `extends` 把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象
 
 ## 来源日记
 
@@ -84,3 +85,4 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 meta-harness `implements` context-engineering；去掉关系 meta-harness `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 72cdc4fe
+- 2026-12-23 22:12｜人工（用户裁决，Claude Code 执行）｜新增关系 meta-harness `extends` agent-harness｜—｜方向写反：按边上的说明（harness 优化被自动化为搜索问题），是 meta-harness 把 agent harness 延伸到自动搜索，不是反过来（2026-12-23 本体实验第二轮发现，用户裁决）｜校验 446ec246
