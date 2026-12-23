@@ -79,10 +79,10 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）（0.8 · active）
-- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（0.7 · active）
-- [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）（0.8 · active）
-- [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（0.65 · active）
+- [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——2026-10 时新建 agent 默认是 GitHub Copilot harness（现称 Microsoft Copilot harness）（0.75 · active）
+- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（0.75 · active）
+- [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）（0.9 · active）
+- [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（0.5 · active）
 
 **说明本页关联的 Claim**
 
