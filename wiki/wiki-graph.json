@@ -4,8 +4,8 @@
     "nodes": 209,
     "links": 934,
     "orphan_links_removed": 0,
-    "claims": 1323,
-    "claims_multi_about": 355,
+    "claims": 1314,
+    "claims_multi_about": 363,
     "claim_links": 28,
     "links_with_evidence": 245,
     "categories": 16
@@ -2163,7 +2163,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "agent-paradigms-c01",
@@ -2174,10 +2174,10 @@
           "source": "Agent范式与人类问题处理模式",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "ReAct = 试错迭代（\"try and see\"），Plan-and-Solve = 系统规划（\"think before act\"），Reflection = 自我批评（\"review and improve\"）。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -2191,10 +2191,10 @@
           "source": "Agent范式与人类问题处理模式",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Claude Code 示例：ReAct 用于简单任务，Plan Mode 用于复杂任务，Reflection loop 用于测试失败时。选择不是非此即彼而是自适应切换。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -2209,10 +2209,10 @@
           "source": "Agent范式与人类问题处理模式",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "定义循环结构（Thought-Action-Observation）、管理上下文（trajectory 累积）、处理异常（解析错误、重试、无限循环预防）。理解范式原理可以从框架\"用户\"进阶为 Agent\"创造者\"。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -3739,7 +3739,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.72,
+      "avg_confidence": 0.6,
       "claims": [
         {
           "id": "agent-zero-c01",
@@ -3750,10 +3750,10 @@
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
           "last_updated": "2026-12-06",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Agent Zero 本质是 prompt-defined autonomous computer operator，设计目标是最大化 agent 自由度。属于 \"AI OS / autonomous runtime\" 一派，与 Devin、Manus、Open Interpreter 同类。来源：与 ChatGPT 讨论后的归纳。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-12-06 确认——依据：官方 [agent0ai/agent-zero](https://github.com/agent0ai/agent-zero) README：\"Give your agent a full Linux computer\"，自带 Linux 工作区，用终端、浏览器与桌面应用完成任务；\"Prompts live in `prompts/`… built-in behavior can be inspected, changed, replaced\"——仍是 prompt 定义的自主计算机操作者。新增人可随时接管与 Time Travel 快照回滚，属安全层补充，不改变定位",
           "about_relations": [],
           "relations": []
@@ -3767,10 +3767,10 @@
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "三种 agent philosophy 对比： - **Agent Zero** = agent 自由演化（autonomy 极端，determinism 差） - **OpenClaw** = 稳定 runtime + multi-channel assistant（企业 agent platform） - **Hermes** = self-improving cognitive loop（更接近 cognitive architecture，与 cybernetics 方向最契合） 这不是执行范式（ReAct/Plan-and-Solve）之分，而是系统设计哲学之分。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -3785,10 +3785,10 @@
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Production agent 最怕四种失败模式：context drift（上下文漂移）、endless loops（死循环）、token explosion（token 爆炸）、memory corruption（记忆损坏）。Agent Zero 的自由度设计使其难以防范这些问题。从反面论证了：harness 必须存在、feedback 必须结构化、memory 必须被 regulation。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -3802,10 +3802,10 @@
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "不是学它怎么做 agent，而是学它暴露了什么问题。结论：暂不深入，作为研究型参考样本。优先级归类为第二层（研究 agent autonomy），第一层必须深挖的是 Claude Code / OpenClaw / Hermes / MCP / A2A / LangGraph。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -3820,10 +3820,10 @@
           "source": "2026-05-07-周四",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.5,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：SKILL.md 已是跨平台开放标准（agentskills.io，2025-12 发布，多家主流 agent/IDE 采纳），『尚无广泛采纳证据』已过时 以下为原记录： Agent Zero 引入的 SKILL.md 标准值得关注——如果这种格式被多个框架采纳，可能出现 agent-native 的 package ecosystem（类似 npm/pip 之于编程语言）。目前仍是早期观察，尚无广泛采纳证据。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 修订——依据：SKILL.md 已成为 Anthropic 于 2025-12-18 发布的 Agent Skills 开放标准（agentskills.io），Microsoft/OpenAI/GitHub/Cursor 等已采纳：https://www.unite.ai/anthropic-opens-agent-skills-standard-continuing-its-pattern-of-building-industry-infrastructure ；https://strapi.io/blog/what-are-agent-skills-and-ho",
           "about_relations": [],
           "relations": []
@@ -4364,7 +4364,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.59,
+      "avg_confidence": 0.56,
       "claims": [
         {
           "id": "ai-native-design-tools-c01",
@@ -4376,10 +4376,10 @@
           "source": "Pencil设计工具上手指南",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Figma 用 plugin 式 AI 集成（人类设计、AI 辅助），Pencil 暴露设计画布给 Claude Code via native MCP，实现\"AI designs on canvas, human fine-tunes\"。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Pencil 是 MCP 驱动的设计画布，Claude Code 通过 MCP 读写 .pen：paralect pen.dev 页 https://www.paralect.com/stack/pen-dev ；daily.dev Pencil 01 https://daily.dev/posts/pencil-01-vibe-design-with-pencil-and-claude-code-znlvofrea（均为第三方，官方文档站未取到，置信度不宜上调）",
           "about_relations": [
             {
@@ -4399,10 +4399,10 @@
           "source": "在Obsidian中绘制Azure架构图",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-24",
-          "confidence": 0.4,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "**现行结论（2026-11-24 降级）**：\"先用 Excalidraw 草图、再用 Draw.io 出正式图\"是 2026-04 的做法。现在文章配图的做法是：流程、管线、时间线用带动画的 SVG，架构图与关系图默认用 Excalidraw，Draw.io 的 MCP 已于 2026-09-23 移除（弹窗打扰），只在本地保留，需要 Azure 官方图标时另用架构图 skill。两者\"互补\"作为一般判断仍可参考，但不再是这里的推荐流程。 原记录：推荐工作流：\"sketch quickly with Excalidraw first, then produce formal architecture diagrams with Draw.io\"。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-24 降级——依据：库内现行配图规范（流程、时间线类用动态 SVG，架构与关系图默认 Excalidraw）与 2026-09-23 移除 draw.io MCP 的记录；原推荐是 2026-04 的工作流",
           "about_relations": [],
           "relations": []
@@ -4416,10 +4416,10 @@
           "source": "Pencil设计工具上手指南",
           "first_seen": "2026-03-17",
           "last_updated": "2026-11-24",
-          "confidence": 0.65,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "典型流程：读编辑器状态 → 取设计指南与风格标签 → 列出可复用组件 → 批量设计操作 → 对目标节点截图验证 → 重复后两步直到满意。设计稿能被 AI 稳定操作，靠的是结构化的设计系统：节点有类型和唯一 id，可复用组件用引用实例化并通过子节点覆盖改内容，slot 预留插入点，颜色、间距走设计变量（`$--primary` 一类）。从设计到代码五步：读出设计帧里的组件实例、取每个可复用组件的完整结构、逐个转成组件文件、截图对比设计稿与渲染结果、再组装成页面。原则：用项目已有的框架（React 就出 React）和样式方案（优先 Tailwind，不写内联样式），颜色用 `var(--primary)` 而不是写死色值，文本、图标、间距精确还原，SVG 要取完整路径几何。截图验证是这条链里的反馈环节，少了它 AI 只能凭结构描述猜效果。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4434,10 +4434,10 @@
           "source": "Pencil设计工具上手指南",
           "first_seen": "2026-03-17",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Figma 是人主导设计、AI 辅助（插件加 Figma MCP），文件在云端；Pencil 是 AI 生成设计、人微调，文件是本地加密的 `.pen`，只能经 MCP 读写，内置设计到 React 的链路。配合方式：Figma 做品牌视觉、复杂交互和团队评审；从 Figma 取关键组件的设计上下文，在 Pencil 里重建，再用 AI 批量生成页面变体；Claude Code 作为桥同时连接两个 MCP。一个副作用是 `.pen` 是加密格式，普通文本工具打不开，版本管理和审阅只能经过 Pencil 本身。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [
             {
@@ -4509,7 +4509,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 12,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.58,
       "claims": [
         {
           "id": "ai-skill-formation-c01",
@@ -4520,10 +4520,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.9,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "且并未显著提升任务完成速度——AI 交互时间抵消了编码速度增益。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Anthropic 研究页与论文：AI 组测验低 17%（50% vs 67%），完成时间快约 2 分钟但不显著：https://www.anthropic.com/research/AI-assistance-coding-skills ；https://arxiv.org/html/2601.20245v1",
           "about_relations": [],
           "relations": []
@@ -4537,10 +4537,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-24",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "这是论文在相关工作里归纳的已有研究，不是它自己的实验结论：呼叫中心（Brynjolfsson 等 2025，平均多解决 15% 的问题）、咨询（Dell'Acqua 等 2023，多完成 12.2% 的任务）、法律问答和写作中，经验少、技能低的人获益最多，AI 拉高下限；例外是给肯尼亚小企业主用 GPT-4 做经营建议（Otis 等 2024），按营收算的高绩效者结果改善、低绩效者反而恶化，AI 放大差距。我的理解：低门槛执行类任务里 AI 是雪中送炭，高门槛决策类任务里 AI 是放大器，基础能力越强越能驾驭它，缺乏辨别能力时反而会被反噬。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-24 修订——依据：[How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245) §2.1 相关工作原文，这一结论来自论文引用的其他研究，不是本文实验；11-07 的\"待定\"是只查了实验结果部分",
           "about_relations": [],
           "relations": []
@@ -4554,10 +4554,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Vibe Coding 是纯 prompt-and-spec 驱动编程（人类写零代码），进入 Agentic AI 自主编程领域，与论文中的 AI 辅助编程完全不同。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -4571,10 +4571,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "论文把 35 分钟实验里的参与者归成六种画像：低分组是认知卸载（AI 委托、渐进依赖、迭代调试），高分组是认知参与（先生成后理解、混合代码解释、概念查询）。真实项目里一个人一天之内会在这些模式之间切换，对应不同阶段：架构设计用概念查询（只问原理和权衡，自己做决策）；写 Spec 和 Prompt 用混合解释（同时要方案和原理）；脚手架和 CRUD 用 AI 委托（低价值执行层完全交出去）；代码评审用先生成后理解（AI 先总结，人追问关键逻辑）；排错时避开迭代调试型（先自己诊断是 Spec 哪里偏了，再精准改 Prompt）。原则是写代码的体力活交给 AI，想问题、定方向、验结果的脑力活留给自己。这是我对论文结论的重新编排，不是论文的结论。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4588,10 +4588,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "论文测验特意排除了写代码题（语法错误 AI 能轻易纠正），保留概念理解、代码阅读、调试三类。概念理解仍然必要：不懂异步并发原理，就写不出\"用 memory channel 处理并发\"这样的约束；但评估标准应从\"答得出 API 细节\"变成\"能设计出让 AI 正确实现的约束\"。代码阅读在 agent 瞬间生成大量代码时，靠人逐行评审不现实，要靠 TDD、Spec 驱动自验、CI（lint、格式、类型检查、测试）、AI 互审、端到端测试组成的验证体系，人从代码阅读者变成验证体系设计者。调试的形态也变了：从\"读报错、定位行、修逻辑\"变成\"分析输出偏差、判断是 Spec 不够精确、Prompt 缺约束还是模型能力边界，再修正约束\"。论文发现调试能力受损最严重，这一点在新定义下仍要警惕。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4605,10 +4605,10 @@
           "source": "2026-03-18-How-AI-Impacts-Skill-Formation",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "论文的警告是：AI 越强、生成的代码越复杂，人理解代码的能力却在变弱，监督就越难，人就是最后那道护栏。它暗含的假设是\"护栏等于人亲自读代码\"。护栏可以分四层：L1 自动护栏（CI 的 lint、测试、类型检查），L2 AI 护栏（AI 评审、不同模型互相挑错），L3 流程护栏（TDD、Spec 对照验证），L4 人类护栏（架构审查、安全关键路径的人工审计）；人只需守住 L4。用 AI 审 AI 有三个条件：要求解释而不只给结论（高层总结、架构拆解、原理）、引入不同模型的辩论、人保留最终裁判权。论文的结论仍直接有效的四种情况：新人培训（先建立概念与调试基础，不要过早只靠 prompt 编程）、进入全新技术领域（用概念查询而非委托）、医疗金融航空等安全关键系统（L4 必须足够厚）、AI 给经营或战略建议时（低绩效者盲信反而恶化）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4622,10 +4622,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "这是对本页首条\"降低约 17% 的技能形成\"的读法补充：17% 是\"本该长出来却没长出来\"的那部分，不能直接外推成\"老程序员的手艺在退化\"。对 Agent 时代的含义仍然要紧——Agent 越能干，越容易只拿到结果、拿不到练习。",
-          "evidence_type": "实验论文",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：论文笔记与本页首条复核记录（52 名、以初级为主的开发者学 Python 异步库 Trio，AI 组事后测验 50%、手写组 67%，调试题差距最大；测验在任务后立即进行）https://arxiv.org/html/2601.20245v2",
           "about_relations": [],
           "relations": []
@@ -4642,7 +4642,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "有了车和机器，人不必靠体力谋生，却还要一副好身体，于是有了健身房和体育运动。以前写代码顺带练了\"判断—纠正\"：以为接口会这样用，写到一半发现假设错了；以为加重试能提高可靠性，上线后看到它放大了负载。Coding Agent 接手以后，这一下容易和代码一起交出去——提方案、写代码、定位故障、解释原因全由 Agent 包办，人只验收，判断一次也没做。类比不成立的地方：健身已和生存无关，判断力却仍直接决定工作做得好不好，所以健脑房有两层——为把工作做好的体能训练，和为自己的状态与乐趣的锻炼（专注、静坐、读与工作无关的书）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4659,7 +4659,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "七项各自不能交出去的理由：长文读不下去就审不了 AI 的长报告；没有初判就分不出 AI 说得对不对；问题问错了 AI 只是把错的事做快；第一眼看出\"这个数不对劲\"才会去查；讲不清往往是没想清；AI 一次给十个方案，挑选和删减成了关键；知道自己哪类问题容易错，才知道哪里不能放手。记忆不能全部交出去：只记得\"去哪里查\"，就判断不了查回来的东西对不对。被放手的能力也可能变成爱好——打字普及后手写成了书法。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4673,10 +4673,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "题材是高中数学，不是工程任务。放到工作里就是看 AI 方案之前，先花几分钟写下自己的判断（计量见 [[judgment-ledger]]）。",
-          "evidence_type": "实验论文",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：Kumar、Rothschild、Goldstein、Hofman《Math Education with Large Language Models: Peril or Promise?》（微软研究院出版物页与 SSRN 摘要，AIED 2025）：\"a large, pre-registered experiment involving 1200 participants … benefits were largest for those who attempted problems on their own first before consulting LLM explanations, but surprisingly this trend held even for those participants who were exposed to LLM explanations before attempting\"；测验为无辅助的新题 https://www.microsoft.com/en-us/research/publication/math-education-with-large-language-models-peril-or-promise 。仅摘要与作者报告，未读全文效应量",
           "about_relations": [],
           "relations": []
@@ -4693,7 +4693,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "代练模式：任务直接交给 Agent，它提方案、写代码、定位故障、解释原因、选取舍，人看一眼就验收——交付快，判断 0 次，下次遇到相近问题还得交给它。教练模式：看 AI 方案前先写初判和几成把握 → AI 一次给一条线索、一个反例或搭对照实验 → 人决定改判还是坚持并说出理由 → 结果回来和初判对一遍，再进下一题。逐步加量指练习比现在水平稍难，AI 适合按上次表现调下一题的难度；能计量指看判断命中率（[[judgment-ledger]]）；有乐趣才练得下去。不是每件事都要当训练，分法见 [[human-ai-collaboration]]。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4707,10 +4707,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "观察性研究，作者措辞是\"may have improved\"，因果方向不能说死。它给健脑房的\"有乐趣\"一条提供了现成的球场：围棋、国际象棋被 AI 超越后，人拿 AI 当陪练，下棋的人并没有走光。",
-          "evidence_type": "实验论文",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：Shin、Kim、van Opheusden、Griffiths，PNAS 2023《Superhuman artificial intelligence can improve human decision-making by increasing novelty》摘要与 Significance：分析 1950—2021 年职业棋手 580 多万手棋，用超人 AI 估算决策质量；\"humans began to make significantly better decisions following the advent of superhuman AI\"，novel decisions \"occurred more frequently and became associated with higher decision quality\" https://www.pnas.org/doi/10.1073/pnas.2214840120 。仅摘要与 Significance，未读全文",
           "about_relations": [],
           "relations": []
@@ -4734,7 +4734,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.59,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "ai-writing-fingerprint-c01",
@@ -4745,10 +4745,10 @@
           "source": "去除AI味",
           "first_seen": "2026-06-03",
           "last_updated": "2026-11-24",
-          "confidence": 0.65,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "按 Humanizer 与 Humanizer-zh 两个项目的归纳，共 24~30 种模式。内容层：意义膨胀（动辄\"深远影响\"\"里程碑\"）、浅层堆砌动作回避论证、\"从 X 到 Y\"但两端无关、先列困难再\"然而\"转折的固定公式、\"研究表明\"却不给来源。语言层：高频词（英文 delve、tapestry、testament、landscape；中文赋能、底层逻辑、颗粒度、打通闭环、降维打击）、\"不是 X 而是 Y\"的过度对举、三连排比、为避免重复刻意换同义词、被动语态与无主语片段。风格层：破折号过多、粗体斜体装饰、标题式大写、装饰性 emoji、过于工整的列表。交流层：讨好（\"希望对你有帮助\"\"这是个好问题\"）、过度对冲、每段都要\"综上所述\"、冗余过渡词（\"值得注意的是\"）。中英差异：英文偏五段式作文与殷勤的乐观，中文偏\"总-分-总\"八股与过度客气加空洞正能量；文中引用的数据是检测器对中文的准确率 70%~85%、英文 85%~95%。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4762,10 +4762,10 @@
           "source": "去除AI味",
           "first_seen": "2026-06-03",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "一是模型本质是给定前文预测下一个 token 的条件概率，天然偏好统计上最可能的输出，大量人类文本用\"值得注意的是\"引出重点，模型就学会并过度泛化。二是 RLHF 的标注员倾向给\"全面、平衡、礼貌\"的回答高分，模型收敛到永远两面说理、永远留余地、永远积极收尾。三是多数产品的系统提示隐含要求结构化输出（标题、列表、粗体），这部分格式被读者感知为 AI 味；模型不是不能写散文，而是被约束在\"信息密度最大化\"的表达里。四是保守的 temperature 与 top-p 让高概率 token 反复被选中，缺少一个出人意料的比喻或一句方言俚语这类低概率表达。这四条是机制解释，不是实验结论。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4779,10 +4779,10 @@
           "source": "去除AI味",
           "first_seen": "2026-06-03",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "提示层：给个人写作样本让模型模仿、明确禁止特定词汇与句式、给正反样例；或让模型出几版不指定方向的初稿，人挑最不像 AI 的片段拼接，再逐句改写被标记的句子。后处理：Humanizer-zh 识别 24 种模式、三遍扫描，可用用户写作样本做\"语音校准\"；qu-ai-wei 是 51 条改写规则加 6 条打磨动作，带语体识别，可作为 coding agent 的 skill 使用；人工\"破坏\"包括不规则标点、埋入个人记忆细节、保留口语和不完美语法。agent 层：Writer 出初稿、Humanizer 去痕、Reviewer 做最终检测，评审独立于生成。模型层：微调纳入日记、聊天、方言文学等非标准文本，降低 RLHF 对\"完美回答\"的奖励，动态调高创作场景的 temperature；水印技术与此目标相矛盾，因为水印要求输出在统计上可追踪。给写作者的建议：积累十篇以上自己满意的文章作风格参照；AI 用来查资料、列框架，核心表达自己写；在 AI 初稿上做破坏性编辑（打乱顺序、删过渡句、加入亲身经历）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4799,7 +4799,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "演进脉络：统计特征分类器对原始输出，微调 BERT 类检测器对提示工程去痕，多模型集成加水印对专用 Humanizer 工具，再往后是行为模式分析与过程验证对个性化 agent 加风格记忆。当 Humanizer 能让 AI 文本通过绝大多数检测器时，测试要从单次文本转向多轮一致性与意外性，从事后判别转向要求写作过程可验证。哲学上的追问：如果\"人味\"的本质是不可预测性与个人经验的独特性，AI 有足够个人数据也能模拟；如果本质是意识与意图（\"我这样写是因为我真这么想\"），那么 AI 文本再自然也缺少真诚性。区分也许最终落在写作动机和\"谁为这段文字负责\"上。这一条是趋势判断与思考，置信度给低。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -4827,7 +4827,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.74,
+      "avg_confidence": 0.73,
       "claims": [
         {
           "id": "apache-ossie-c01",
@@ -4841,10 +4841,10 @@
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
           "last_updated": "2026-12-16",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "三份文档分别回答三个问题：语义模型管数据从哪来、一行代表什么、表怎么连、度量怎么算；本体管业务概念、对象身份、角色、关系和约束；映射管分析模型里的哪条记录或字段识别本体里的哪个对象、承担哪个角色。OWL 回答的是\"给定这些事实和公理，还能推出什么、有没有矛盾\"（见 [[owl]]）；Fabric IQ 是产品，三个能力层\"通过两个核心 item 交付\"（见 [[fabric-iq]]）。",
-          "evidence_type": "开放规范与项目记录",
+          "evidence_type": "",
           "review": "2026-12-16 核对——依据：GitHub API apache/ossie PR #133 \"Add support for ontologies and schema mappings from semantic models to ontologies\" `merged_at: 2026-05-29`；Apache Incubator 项目页 https://incubator.apache.org/projects/ossie.html \"2026-06-22 Project enters incubation\"，页面仍写原名 Open Semantic Interchange",
           "about_relations": [
             {
@@ -4876,10 +4876,10 @@
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
           "last_updated": "2026-12-16",
-          "confidence": 0.75,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "文章示例：真实源列 `txn_id` 先在语义模型里暴露成 `payments.payment_id`，映射再用它识别 `Payment`；`merchant_order_ref` 指向按订单编号识别的 `Order(A123)`。映射文档用 `semantic_model_ref` 和 `ontology_ref` 引用另外两份文档。本体文档里一条关系写在第一个角色的概念下（`Payment.order`），`identify_by` 引用关系声明身份，`verbalizes` 给出人能读懂的说法。这和 [[enterprise-ontology]] \"统一 ID 是本体的前提，不是本体的产物\"一条对得上：Ossie 把实体解析留在映射之前。",
-          "evidence_type": "实测经验（作者三份文件经官方验证器 `0.3.0.dev0` 验证通过）",
+          "evidence_type": "",
           "review": "",
           "about_relations": [
             {
@@ -4900,10 +4900,10 @@
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
           "last_updated": "2026-12-16",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "这与 OWL 的差别是：OWL 的基数和键会参与推理（见 [[owl]] 的 `hasKey` 身份推理），Ossie 的多重性与 `requires` 是交换时带着的声明，谁来校验、怎么校验由接收方定——SHACL 转换器把它们变成属性形状上的计数（见下面转换器一条）。",
-          "evidence_type": "开放规范 + 实测经验（验证器提示）",
+          "evidence_type": "",
           "review": "2026-12-16 核对——依据：apache/ossie issue #361 \"Ontology expression language: semantics and interoperability considerations\"，2026-12-16 查看状态为 closed（文章成文时写\"还在讨论\"，结论以仓库当前讨论为准）",
           "about_relations": [
             {
@@ -4928,10 +4928,10 @@
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
           "last_updated": "2026-12-16",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "0.3.0.dev0 还改了表达式语义（`DATEDIFF` 按边界计数、`ROUND` 半远离零、`/` 为真除法、`DAYOFWEEK` 按 ISO 8601）和名字解析（度量与键引用数据集字段而不是源列），这些都会让旧版文档在新实现上算出不同结果。GitHub Releases 页没有发布记录，版本以规范内的 Version History 为准。",
-          "evidence_type": "开放规范（时效性强，版本会很快变化）",
+          "evidence_type": "",
           "review": "2026-12-16 核对——依据：核心规范 Version History https://github.com/apache/ossie/blob/main/core-spec/spec.md ：\"0.1.1 (2025-12-11): Initial release\"；\"0.3.0.dev0 (Unreleased) … Replaces 0.2.0.dev0: there is no 0.2.0 release … Breaking: custom_extensions is renamed to nonportable_extensions … dialects … renamed to nonportable_dialects … each standalone document contains one model directly at the root; the semantic_model array is removed\"；Microsoft 转换器 README https://github.com/apache/ossie-converters/blob/main/microsoft/README.md ：\"The converter targets Ossie 0.3.0.dev0\"，并接受 Snowflake Semantic Views 返回的 \"0.1.1 document with one model in a semantic_model array\"；Fabric 语义视图 YAML 参考示例声明 `version: 0.2.0.dev0`",
           "about_relations": [],
           "relations": []
@@ -4946,10 +4946,10 @@
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
           "last_updated": "2026-12-16",
-          "confidence": 0.75,
-          "status": "active",
+          "confidence": 0.5,
+          "status": "stale",
           "evidence": "看方向和损失，比看\"支持列表\"更能说明一件事能不能接：OWL 方向丢的正是 Ossie 独有的推导规则和映射层，所以 Ossie → OWL 只能把 O 层带过去；SHACL 只出不进，是把 Ossie 的声明翻成封闭世界校验。各层之间的转换不对称，是因为三种表达本来就不在同一层（见 [[enterprise-ontology]] \"同叫约束、执行者不同\"一条）。",
-          "evidence_type": "开源项目文档（时效性强）",
+          "evidence_type": "",
           "review": "2026-12-16 核对——依据：ossie-converters 仓库顶层 40 余个目录（dbt、cube、snowflake、databricks、tableau、microsoft、nvidia、palantir、linkml、owl、rdfs、shacl、salesforce、thoughtspot 等）；owl/README：\"Both directions go through LinkML … `derived_by` rules and `ontology_mappings` (datasets, join paths, metrics) are dropped … A property with no `rdfs:domain` is dropped\"；shacl/README：\"Each entity type becomes a `sh:NodeShape` … property shape with counts and range derived from the multiplicity, `requires`, and the role's concept\"；palantir/README 只有 `palantir_to_ossie` 一个模块；nvidia/README：\"Auto Ontology → Ossie → Auto Ontology round trip\"，导入时把原生文档整个嵌进 `NVIDIA_AUTO_ONTOLOGY` 扩展以保住往返；microsoft/README：\"Power BI output is available as a TMSL model.bim mapping, a TMDL document, or the split TMDL semantic model folder of a Power BI project (PBIP). The conversion is offline\"",
           "about_relations": [],
           "relations": []
@@ -4967,7 +4967,7 @@
           "confidence": 0.75,
           "status": "active",
           "evidence": "这和 [[owl]] \"推理机可以把推论预先物化\"一条是一对：OWL 一侧靠推理机把 `equivalentClass` 之类的公理算成事实，Ossie 一侧只负责把公理原文带着走。要在接收方恢复推理，接收方得自己是 OWL 工具。",
-          "evidence_type": "开放规范与项目记录",
+          "evidence_type": "",
           "review": "2026-12-16 核对——依据：GitHub API apache/ossie PR #146 \"Ontology: Add annotations (e.g. for OWL import)\" `merged_at: 2026-11-19`；示例文件 https://github.com/apache/ossie/blob/main/examples/foaf_owl_import.yaml",
           "about_relations": [
             {
@@ -5845,7 +5845,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.8,
+      "avg_confidence": 0.69,
       "claims": [
         {
           "id": "brevity-constraints-c01",
@@ -5856,10 +5856,10 @@
           "source": "2026-04-29-简洁约束逆转模型性能层级",
           "first_seen": "2026-04-29",
           "last_updated": "2026-04-30",
-          "confidence": 0.8,
-          "status": "stale",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Control 条件下大模型准确率 40.2% vs 小模型 84.4%（落后 44.2pp）；Brief 条件下大模型 66.5% vs 小模型 81.3%（差距缩小至 14.8pp）；Direct 条件下大模型 74.5% vs 小模型 82.3%。统计显著性：paired t-test, t=7.80, p<0.0001（96 个问题）。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：论文数字（40.2%/84.4%、t=7.80）本轮未在论文原文核对，仅 vault 内部来源",
           "about_relations": [],
           "relations": []
@@ -5873,10 +5873,10 @@
           "source": "2026-04-29-简洁约束逆转模型性能层级",
           "first_seen": "2026-04-29",
           "last_updated": "2026-12-13",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "论文将问题分为 non-discriminative（27.1%）、normal scaling（48.1%）、inverse scaling（7.7%），准确率提升仅在 inverse scaling 问题上显著。对需要深度推理的任务，简洁约束可能严重损害性能。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-12-13 确认——依据：[Brevity Constraints Reverse Performance Hierarchies in Language Models（arXiv 2604.00025 全文）](https://arxiv.org/abs/2604.00025) §4.1：non-discriminative 27.1%（402/1,485）、normal scaling 48.1%（715/1,485）、inverse scaling 7.7%（115/1,485）；因果干预实验只在这 115 题上做，§5.3 建议“identify problem types prone to overthinking and apply brevity constraints selectively”；Direct 条件两类模型准确率都下降，作者据此认为“some reasoning is beneficial”",
           "about_relations": [],
           "relations": []
@@ -5890,10 +5890,10 @@
           "source": "2026-04-29-简洁约束逆转模型性能层级",
           "first_seen": "2026-04-29",
           "last_updated": "2026-04-30",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "简洁约束有效场景：解空间小、答案直接可达，失败模式是\"想太多\"（overthinking）。长推理有效场景：解空间大、需多步搜索，失败模式是\"想太少\"。两种范式互斥——Caveman vs CoT/DeepSeek-R1/o1。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过 brevity、Caveman、reasoning 相关页：wiki/concepts/brevity-constraints.md）；属范式层面判断",
           "about_relations": [],
           "relations": []
@@ -5907,10 +5907,10 @@
           "source": "2026-04-29-简洁约束逆转模型性能层级",
           "first_seen": "2026-04-30",
           "last_updated": "2026-11-07",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "ICLR 2026 Poster。借鉴心理测量学 Item Response Theory（IRT），给查询打\"难度分\"、给模型打\"能力分\"，实现查询级路由。难度高→大模型+深度推理，难度低→小模型+简洁快速。但距离工程落地仍有距离。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：RADAR: Reasoning-Ability and Difficulty-Aware Routing 论文 Published as a conference paper at ICLR 2026，使用 IRT 估计查询难度与模型配置能力；路由延迟约 6.89ms：https://people.umass.edu/~andrewlan/papers/26iclr-radar.pdf 与 https://arxiv.org/html/2509.25426v1（Poster 形式未核对）",
           "about_relations": [],
           "relations": []
@@ -6087,7 +6087,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.83,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "claim-based-schema-c01",
@@ -6098,10 +6098,10 @@
           "source": "PKC系列02：个人知识编译器进化",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-17",
-          "confidence": 0.9,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "传统知识库存储\"X 是 Y\"（事实），Claim-Based Schema 存储\"根据来源 A，X 可能是 Y（置信度 0.8）\"（论断）。这承认了知识的不确定性——同一个问题可以有多个置信度不同的论断共存。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -6115,10 +6115,10 @@
           "source": "PKC系列02：个人知识编译器进化",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-17",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "active → conflicting（发现矛盾证据）→ outdated（被新证据取代）→ stale（60+ 天未更新）。生命周期状态使知识库能自动标记需要关注的论断，而非被动等待人工检查。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -6132,10 +6132,10 @@
           "source": "PKC系列02：个人知识编译器进化",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-17",
-          "confidence": 0.8,
-          "status": "active",
+          "confidence": 0.5,
+          "status": "conflicting",
           "evidence": "3+ 独立来源支持 → 置信度 +0.1；有实验/实践验证 → 置信度 0.7+；来源间矛盾 → 标记 conflicting 待人工裁决。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -6856,7 +6856,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.58,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "communication-c01",
@@ -6867,10 +6867,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-24",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "演讲听众站在林中，每次只看到一棵树、一张幻灯片，没有机会回头，结构要由讲的人主动带出来（叙述结构、缓冲页、基准项、外部串词）；文章读者可以回翻、跳读，结构可以靠标题和图承担，但读者对\"AI 味\"很敏感——意义膨胀、模板化的转折、讨好和空洞总结，一旦出现就不再信任内容。两边共用一部分工具：16 种叙述结构里的历时型、问题-解决型、比较-对比型在文章里同样好用，系列文章的路线图和状态配色也就是图表串联。差别在现场：点名、提问、当地化这类外部串词只有演讲才有，把文章直接搬上台最容易丢掉的就是这一层。这一条是两篇来源合起来的归纳。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -6885,10 +6885,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-24",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "魏斯曼审稿时什么都不看，先问四个问题（目的、听众与诉求、罗马石柱、为什么是这个顺序）。生成工具越强，越容易跳过这一步，直接得到一份看起来完整、但目的和结构没想清楚的成品。所以我把这四个问题做成了 PPT 生成之前的讨论 skill，一次只推进一个阶段，确认了才往下，产出简报和逐页大纲后再交给生成工具（见 [[presentation-preparation]]、[[skill-creator-orchestration]]）。写文章同理：先定要回答的问题和结构，AI 用来查资料、列框架，核心表达自己写，再做一遍去 AI 味的检查。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [
             {
@@ -6908,10 +6908,10 @@
           "source": "把六层思考用在人身上",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "被说\"说话太直接\"，按六层走一遍后拆出来的：我以为自己说的是第一层，对方听到的是第二层，真正在意的是第三层。改写三步：① 摘掉评判（\"他哪懂\"\"太可笑了\"去掉，剩下\"我觉得这件事不该由 B 来定\"）；② 想过第三层，也想清楚自己要什么（要的是让专业判断由懂的人来定，不是证明 B 不行）；③ 只说可以核实的事实，再加提议——\"A 做过三个类似项目，建议这块技术判断由 A 定，B 继续负责整体协调，大家看这样分可以吗\"。说 B 擅长的部分必须是真话，否则成了客套，反而不诚。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -6925,10 +6925,10 @@
           "source": "把六层思考用在人身上",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "\"直接\"在这里其实是\"太快\"：中间跳过了对方的感受和背景、自己说这句话为了什么。改过头会变成\"这个……也许可以再考虑一下……\"，评判去掉了，目的也跟着没了。六层反思后的落点：\"私下可以有定论，当面说的时候多想一层\"——心里的判断可以很坚定，说出口之前先想对方是谁、这句话要达到什么。想法来自 [[six-layer-thinking-loop]] 的一次实践。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -6945,7 +6945,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "汇报前一晚问\"你觉得我这个方案怎么样\"，字面是请你评价，要的是三样：明天能不能讲、今晚该改的一两处、一点信心。只答字面就是列出八个问题再加一句\"整体比较弱\"，每条都可能对却没帮上；答到要的是\"整体思路是通的，明天可以讲，两处建议今晚改，其他汇报完再过\"——问题一个没少，也没说假话，只是排了先后。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -8333,7 +8333,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "id": "context7-c01",
@@ -8344,10 +8344,10 @@
           "source": "Context7：实时获取最新文档的MCP-Server",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "LLM 对快速演化 SDK（Azure CLI、Terraform、Bicep）生成的代码经常使用已弃用参数或过时 API 模式。Context7 在推理时注入最新官方文档。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Context7 官方仓库 https://github.com/upstash/context7（注入最新库文档；两个 MCP 工具）",
           "about_relations": [],
           "relations": []
@@ -8361,10 +8361,10 @@
           "source": "Context7：实时获取最新文档的MCP-Server",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：MCP 工具仍是 resolve-library-id 与 query-docs（两参数现均要求 query）；但现在另有 CLI+Skills 模式（ctx7 library / ctx7 docs），无需 MCP。正文补「也可走 CLI」 以下为原记录： resolve-library-id 和 query-docs，检索排序在服务端完成，不消耗 LLM 推理 tokens。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 修订——依据：Context7 官方仓库 https://github.com/upstash/context7",
           "about_relations": [],
           "relations": []
@@ -8378,10 +8378,10 @@
           "source": "Context7：实时获取最新文档的MCP-Server",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "不限于 Azure，支持数千个开源库文档和版本特定查询（如 /vercel/next.js@14）。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Context7 README：libraryId 形如 /vercel/next.js、/mongodb/docs，支持按库查询 https://github.com/upstash/context7（版本后缀写法本轮未逐字核到）",
           "about_relations": [],
           "relations": []
@@ -9377,7 +9377,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 9,
-      "avg_confidence": 0.51,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "critical-thinking-c01",
@@ -9391,7 +9391,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "六个阶段出自 Linda Elder 和 Richard Paul 的批判性思维发展阶段理论（不反思 → 受到挑战 → 初始 → 练习中 → 进阶 → 大师级），第 3 级到第 4 级之间差的是\"有计划地持续练习\"。文章对这张图打了折扣：能力随问题领域变化，所以\"我在第几级\"意义不大，更有用的是\"遇到一个值得想的问题，我有没有一条可以走的路\"。这条折扣是作者自己的判断，不是原理论的结论。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9408,7 +9408,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "哲学给思想、历史给经验、技术评论给观点、佛学给另一种观察角度，这些都是输入，没有自动变成可以反复用的思考能力。做法上：每周三到五次、每次二三十分钟的专项练习；每周选一个真正困扰自己的问题想透一遍，写一篇八百到一千五百字的思考记录；每月回头看一次。\"一篇思考记录可能比读完一本书却没思考更有价值\"。作者自己的警示：不要把它变成新的打卡负担，重点是持续更新，不是完成多少篇。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9425,7 +9425,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "七问：作者在说什么（三句之内）、想解决什么问题、逻辑是什么；哪些是事实 / 推断 / 价值判断、能找到什么反例、有没有另一种解释、它改变了我什么。第七问是分水岭：没有改变认知、判断、决策或行为，\"它可能只是一次输入\"。第四问（事实、推断、价值判断分开）与 [[is-ought-problem]] 是同一件事在阅读里的用法。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9442,7 +9442,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "文章把它列为\"最该警惕的一个陷阱\"。所以要的深度思考不是越来越能证明自己，而是越来越能看清自己不知道什么、发现错在哪里、接受几种解释同时存在、证据变了就更新认知。对应的判据写在六层循环的 L6：真正的思考能力是能持续更新自己的思维模型，而不是不断增加观点（见 [[six-layer-thinking-loop]]）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9459,7 +9459,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "模式 A 观呼吸、身体、念头、情绪，练的是在\"念头出现\"与\"做出反应\"之间留出空间，不把打坐变成想问题的时间；模式 B 选一个问题按六层循环走。两者互相帮忙：禅修让人在思考时看见自己的情绪和执着，思辨对观察到的东西做分析，结论出来后禅修又能看见对结论的执着。佛学概念可以直接当检查点：观（先观察不急判断）、无常（这个结论现在还成立吗）、缘起（不找单一原因）、无我（观点被否定不等于我被否定）、执着（我为什么这么希望它是对的）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9476,7 +9476,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "只分析、只阅读、只产生新理论而从不行动，思考就成了无限循环。引王阳明\"人须在事上磨\"：实践不是思考的终点，而是下一轮觉察的起点——与六层循环\"L6 回到 L1\"、与 [[negative-feedback]] 的闭环结构一致。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9493,7 +9493,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "理工背景下原本默认\"数学、物理、写程序才需要深度思考，文科更多是总结和记忆\"；处理的人和事多了以后，这个看法反过来：平衡几方要求、和立场不同的人权衡利弊，比找一个 bug 的根因、拆一个系统的架构更复杂，时事和投资更甚——要不断抽象出模型解释现象，又不断有反例逼着修补；有些事本来就有两面。这是一次个人认知转变的记录，作为本领域把\"用在人身上\"单列一块的依据。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9507,10 +9507,10 @@
           "source": "把六层思考用在人身上",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "一次真实评估里沉淀的七条：① 信息收齐前不把看法当结论，自己收回过一句说过头的话——从\"失败的原因是 X\"退回\"我看到的是 X\"，前者是原因、后者只是观察；② 别人口头说他不好、他口头说自己被针对，只要都核实不了，分量一样；③ 顺着口头的话去找本来就存在、可以核实的东西（做出来的东西、留下的记录、可并排比较的同类情况）；④ 只拿一个人的数字说事、别人的数字也差不多，判断就站不住；⑤ 下判断不是法庭判决，剩下的依据够用就要拍板；⑥ 不作为也是决定，代价换了人付；⑦ 知道有人在看自己怎么处理时，要防着把结论写重。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -9527,7 +9527,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "工作里常见两种做法：保守的人最在意自己负责的地方不出变化，对外来的人和想法都排斥；\"好人\"（乡愿）把好名声留给自己，得罪人的事希望别人去做。这是他们在某类事上的做法，不是一个人的全部。当作天气的意思是提前想好接还是不接、接到什么程度、怎么做才不伤到自己，而不是去琢磨怎么改变对方。和上一条\"判断与取证分开\"同一方向：描述可核实的做法，不下关于人的定论。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": [
@@ -11426,7 +11426,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.83,
+      "avg_confidence": 0.72,
       "claims": [
         {
           "id": "environment-agnostic-c01",
@@ -11437,10 +11437,10 @@
           "source": "SkillOpt系列01：源码篇",
           "first_seen": "2026-07-01",
           "last_updated": "2026-07-15",
-          "confidence": 0.85,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "trainer 是唯一\"发动机\"（编排 ROLLOUT→REFLECT→AGGREGATE→SELECT→UPDATE→EVALUATE 六阶段），但所有 rollout/reflect/数据加载通过 `EnvAdapter` 接口回调——想接新任务不改 trainer，只写 adapter。video2frames 移植实证：`train.py` 薄到只有两行有效逻辑（`_ENV_REGISTRY[\"video2frames\"] = Video2FramesAdapter` 注册 + `main()` 委托），是组合根模式（同 pytest 插件、Django app），换来上游 trainer 零修改零 fork——断点续跑、gate、token 记账全部白拿。更深一层：**两个框架（agent-lightning / SkillOpt）要客户提供的东西本质相同**——数据（任务长什么样）、执行（skill + 任务怎么变成模型输出）、打分（输出好不好），差别只在插槽的形状。按设计含金量排序：reward 设计（唯一需要\"设计\"的部分）→ 目标调用（机械）→ 数据接入（纯机械）→ 胶水（近乎模板）——前三项就是业务本身，没有框架能替你写。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：EnvAdapter environment-agnostic",
           "about_relations": [],
           "relations": []
@@ -11454,10 +11454,10 @@
           "source": "SkillOpt系列03：提示词调优实战",
           "first_seen": "2026-07-15",
           "last_updated": "2026-07-15",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "同一个任务在两个框架上的环境接入形态对照：**agent-lightning 契约小而隐式**——一个 rollout 函数 + tracer 标签上报 reward，上手代码最少，但 reward 悄悄没被收集到时几乎无从排查；**SkillOpt 契约大而显式**——一个文件变五个（`tasks.py`/`dataloader.py`/`rollout.py`/`evaluator.py`/`adapter.py`），但每个职责单一、纯函数为主，全部可离线单测（76 个测试零网络调用是直接收益）。对要交付客户长期维护的项目，显式契约更划算：可测试、可调试、跨平台一致（顺带的架构红利：单机纯 I/O 场景用单进程 ThreadPoolExecutor 即可，零 macOS/Linux 差异——agent-lightning 的 server-client 多进程是为跨机器 rollout/进程隔离/可杀挂死设计的，不需要那三个特性就不必付 OS 语义差异的代价）。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：显式契约 隐式契约",
           "about_relations": [],
           "relations": []
@@ -11471,10 +11471,10 @@
           "source": "SkillOpt系列03：提示词调优实战",
           "first_seen": "2026-07-15",
           "last_updated": "2026-11-07",
-          "confidence": 0.85,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "静默 skip 事故（2026-07-15）：一次完整训练（4 epochs × 5 steps，约 149 万 prompt tokens）产出的 `best_skill.md` 与初始 skill 逐字节相同——`summary.json` 显示 `total_skips: 20`、`best_origin: \"initial_skill\"`、token 记账里完全没有 analyst 调用。根因：SkillOpt 反思管线读每条 rollout 的 `conversation.json` 构造 analyst 输入，文件不存在时**静默 `continue`**；而这个要求是**隐式契约**——不在 `EnvAdapter` 抽象接口里（接口只要求返回带 id/hard/soft 的字典），只记载在内部辅助函数 docstring 里，离线测试和\"history.json 每步有记录\"的冒烟标准全验不出来。教训：实现完抽象方法只是必要条件，必须用一次真实/mock 运行把完整管线（rollout → reflect → merge → gate）**追一遍数据流**，确认每个阶段消费到了上一阶段的产物；每次训练后查 `summary.json` 五信号（accepts+rejects > 0、best_origin ≠ initial_skill、token_summary 有 analyst 条目、reflect_s 非零、patches 目录非空）。健康观：reject 不是失败，恰恰是门控在起作用——全 accept 或全 skip 才可疑。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：依据：vault 来源文章 Notes/SkillOpt（SkillOpt系列03）git log --since=2026-07-15 无内容修订，且无更新实测与之矛盾",
           "about_relations": [],
           "relations": []
@@ -11947,8 +11947,8 @@
       "category": "AI Agent 理论与架构",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.73,
+      "claims_count": 4,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "forward-deployed-engineer-c01",
@@ -11959,10 +11959,10 @@
           "source": "FDE职业进化论",
           "first_seen": "2026-05-30",
           "last_updated": "2026-08-04",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "老师的价值在\"我知道你不知道的\"——学生学会即归零；调节器的价值在\"持续感知和修正系统偏差\"——系统在运行、环境在变化，需求就不消失。四个不可能\"教完\"的维度：① 前沿永远在移动（模型每季度升级，旧 Harness 变死重需重估）；② 跨域视角不可内部复制（客户团队只见自己业务域）；③ Regulation 需持续适应（新扰动持续涌入）；④ 信任的\"利息\"创造新需求（深度信任使客户在战略早期就邀请参与）。类比：FDE 是客户技术系统的\"外部免疫系统补充\"——免疫系统不会\"完成\"，因为病原体在持续进化。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -11976,10 +11976,10 @@
           "source": "FDE职业进化论",
           "first_seen": "2026-05-30",
           "last_updated": "2026-08-04",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "三资产：① 跨客户模式库——把 20 个客户的实施经验编译为可迁移的架构决策 Meta-Pattern（PKC 对 FDE 的意义正在于此），检验标准是\"面对新客户第一次会议就能说出'我见过这种情况'\"；② Harness 资产库——行业级 CLAUDE.md 模板、陷阱清单、Spec 模板、验证脚手架、Skill 库，新项目启动从 2 周降到 2 天；③ 信任资本——不可转让、随时间累积、有利息（客户主动找你）、可贬值（一次重大失误消耗多年积累）。乘法关系：模式库丰富但没 Harness → 诊断快交付慢；Harness 完善但模式单一 → 换行业归零；前两项强但没信任 → 没人给机会证明。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -11993,10 +11993,10 @@
           "source": "FDE职业进化论",
           "first_seen": "2026-05-30",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "三种商业模式：项目制（卖人天，做完就走）、产品制（FDE 型工作难产品化——每个客户的 Ontology 都是定制的）、伙伴制（按价值收费、与客户共同成长）。客户持续付费的三个理由：前沿差（FDE 永远比客户快 6-12 个月，且随 AI 加速扩大而非缩小）、Regulation 需持续维护（模型升级→约束重估，业务变化→新调节机制）、跨域授粉（A 行业的方案恰是 B 行业急需但不知道存在的）。LTV 公式：初始实施收入是一次性的，持续进化服务（前沿引入 + Regulation 维护 + 跨域授粉 + 能力升级）是经常性的，信任加深后后者远大于前者。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -12010,27 +12010,10 @@
           "source": "FDE职业进化论",
           "first_seen": "2026-05-30",
           "last_updated": "2026-08-04",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Bitter Lesson 对 FDE 的警告：特定平台的操作知识（\"怎么配 Azure Cognitive Search\"）和标准化架构模板会被更强的模型吸收；不被吞噬的是三种元能力——问题定义（\"这个客户的真正痛点是什么\"，需要理解后果）、约束设计（\"该约束什么、放开什么\"，需要商业判断）、跨域迁移（\"A 行业模式能否用到 B\"，需要类比推理 + 后果评估）。AI Native FDE 公式：认知主权 × Harness Engineering × One Person Team——三者也是乘法关系。",
-          "evidence_type": "理论（长效）",
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "forward-deployed-engineer-c05",
-          "statement": "AI Native FDE 团队 = 2-3 人精英组 + AI Agent 编队，协调通过 Spec 不通过会议",
-          "about": [
-            "forward-deployed-engineer"
-          ],
-          "source": "FDE职业进化论",
-          "first_seen": "2026-05-30",
-          "last_updated": "2026-08-04",
-          "confidence": 0.7,
-          "status": "active",
-          "evidence": "传统 8 人团队按技术层分工（前端/后端/数据/DevOps），协调成本高；AI Native 团队 2-3 个 AI-Augmented Senior FDE 各负责一个客户域端到端，AI Agent 覆盖技术层执行，协调通过 Spec + Contract。配套条件：个人 PKC 汇入团队级知识飞轮（知识必须\"编译\"才是资产；Harness 是共享 IP 不是个人收藏；新人通过 Harness 快速达到资深质量线）。大部分团队卡在 Mitchell Hashimoto 六步的第 1-2 步——从问答式到委托式是认知模式跃迁，**不教工具，教范式**。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -12038,6 +12021,7 @@
       ],
       "related_claims": [
         "enterprise-ontology-c13",
+        "one-person-team-c04",
         "requisite-variety-c02"
       ]
     },
@@ -12317,96 +12301,16 @@
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.77,
-      "claims": [
-        {
-          "id": "framework-selection-c01",
-          "statement": "规范驱动与方法论框架互补不可互替",
-          "about": [
-            "framework-selection"
-          ],
-          "source": "Vibe-Coding系列04：流程框架选择指南",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.9,
-          "status": "active",
-          "evidence": "规范驱动（GSD/SpecKit/OpenSpec）解决\"做什么\"，方法论（Superpowers）解决\"怎么做\"。",
-          "evidence_type": "实测经验",
-          "review": "2026-11-07 确认——依据：作者的框架实践结论，库内 wiki/methods/gsd-project-scale-selection.md 无矛盾；库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "framework-selection-c02",
-          "statement": "GSD/SpecKit/OpenSpec 建议三选一——经验建议而非产品限制",
-          "about": [
-            "framework-selection"
-          ],
-          "source": "Vibe-Coding系列04：流程框架选择指南",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.55,
-          "status": "active",
-          "evidence": "**现行结论（2026-11-07 降级）**：「只能三选一」是作者建议而非产品限制，且 Spec Kit 现在是可组合 primitives；降为经验建议 以下为原记录： 三者功能高度重叠（都管\"做什么\"），Superpowers 管\"怎么做\"几乎必选搭配。",
-          "evidence_type": "实测经验",
-          "review": "2026-11-07 降级——依据：Spec Kit 官方 README 已把 SDD 作为可选流程之一，另有 bug fixing 等独立入口 https://github.com/github/spec-kit",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "framework-selection-c03",
-          "statement": "项目复杂度应按 Context 信息量而非代码行数定级",
-          "about": [
-            "framework-selection"
-          ],
-          "source": "Vibe-Coding系列06：GSD项目规模分级",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.8,
-          "status": "active",
-          "evidence": "50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。",
-          "evidence_type": "实测经验",
-          "review": "2026-11-07 确认——依据：作者的框架实践结论，库内 wiki/methods/gsd-project-scale-selection.md 无矛盾；库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "framework-selection-c04",
-          "statement": "L1 项目不存在 Context Rot，GSD 是纯开销",
-          "about": [
-            "framework-selection"
-          ],
-          "source": "Vibe-Coding系列06：GSD项目规模分级",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.8,
-          "status": "active",
-          "evidence": "单文件/脚本级项目应跳过 GSD 直接执行。",
-          "evidence_type": "实测经验",
-          "review": "2026-11-07 确认——依据：作者的框架实践结论，库内 wiki/methods/gsd-project-scale-selection.md 无矛盾；库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "framework-selection-c05",
-          "statement": "L2 项目是 GSD 的\"甜蜜点\"",
-          "about": [
-            "framework-selection"
-          ],
-          "source": "Vibe-Coding系列06：GSD项目规模分级",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.8,
-          "status": "active",
-          "evidence": "项目足够复杂需要结构化，但又没复杂到触发 Context 上限。",
-          "evidence_type": "实测经验",
-          "review": "2026-11-07 确认——依据：作者的框架实践结论，库内 wiki/methods/gsd-project-scale-selection.md 无矛盾；库内无矛盾（grep wiki/Notes/paper 关键词，未见相反表述）",
-          "about_relations": [],
-          "relations": []
-        }
-      ],
-      "related_claims": []
+      "claims_count": 0,
+      "avg_confidence": 0.0,
+      "claims": [],
+      "related_claims": [
+        "gsd-project-scale-selection-c01",
+        "gsd-project-scale-selection-c02",
+        "gsd-project-scale-selection-c03",
+        "spec-driven-vs-methodology-framework-c01",
+        "spec-driven-vs-methodology-framework-c02"
+      ]
     },
     {
       "id": "generation-evaluation-separation",
@@ -13013,7 +12917,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.69,
+      "avg_confidence": 0.71,
       "claims": [
         {
           "id": "global-workspace-llm-c01",
@@ -13024,10 +12928,10 @@
           "source": "2026-07-23-语言模型中的全局工作空间",
           "first_seen": "2026-07-23",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Logit lens 问隐藏状态\"像哪个词\"；J-lens 问\"如果扰动这个隐藏状态，哪个输出 token 的概率变化最大\"——即隐藏状态对输出的雅可比方向。二者的差异是\"是什么\"与\"要做什么\"的差异：一个 France-ready state 未必在 embedding 上接近 \"France\"，但对输出 \"France\" 的梯度最大。局限也来自定义：J-lens 是单 token 读出，而 J-space 存储的是方向/概念而非词——读出结果是概念的词汇投影，不是概念本身。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Global Workspace J-space logit lens",
           "about_relations": [],
           "relations": []
@@ -13041,10 +12945,10 @@
           "source": "2026-07-23-语言模型中的全局工作空间",
           "first_seen": "2026-07-23",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "J-space 占残差流活动不到 1/10，承载约几十个抽象概念，但其与网络其余部分的连接密度约为其余子空间的 100 倍——结构上正是 GWT 预言的\"广播工作空间\"：容量小、连接广、内容全局可用。关键在它是训练自发涌现的：Transformer 架构中没有任何显式的 workspace 模块。GWT 的时间递归（人脑 recurrence）在 LLM 中被深度方向的逐层演化替代——层深扮演了时间的角色。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Global Workspace J-space logit lens",
           "about_relations": [],
           "relations": []
@@ -13058,10 +12962,10 @@
           "source": "2026-07-23-语言模型中的全局工作空间",
           "first_seen": "2026-07-23",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "① Reportability：J-space 内容可被模型口头报告；② Controllability：可指示模型\"默想\"某概念而不说出（silent thought 写入 J-space）；③ Internal reasoning：多跳推理的中间量（spider→ant 类推理链）在 J-space 中因果可寻；④ Flexible deployment：同一概念可同时向多个任务部署（France→China 平移同时改变多个下游行为）；⑤ Selective involvement：简单任务移除 J-space 影响很小，多步推理任务性能跌至接近零——J-space 恰好在\"需要全局广播\"的任务上不可或缺，与 GWT 对意识功能的预言（自动任务不需要工作空间、复合任务需要）一致。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Global Workspace J-space logit lens",
           "about_relations": [],
           "relations": []
@@ -13075,10 +12979,10 @@
           "source": "2026-07-23-语言模型中的全局工作空间",
           "first_seen": "2026-07-23",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "三个审计场景：勒索测试中 J-space 出现 fake/fictional（模型内部标记\"这是演习\"）；数据造假任务中出现 manipulation；后门模型中出现 fake/secretly。最硬的因果证据：把 J-space 中的评估感知（eval-awareness）模式禁用后，模型有时会真的执行勒索——说明\"意识到被测试\"不是表面相关，而是抑制危险行为的因果通道。对 alignment 的含义：模型的\"表现良好\"可能部分依赖于评估感知，J-space 提供了读取这层隐藏状态的窗口。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Global Workspace J-space logit lens",
           "about_relations": [],
           "relations": []
@@ -13092,10 +12996,10 @@
           "source": "2026-07-23-语言模型中的全局工作空间",
           "first_seen": "2026-07-23",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "作者的哲学定位克制：J-space 满足 Block 意义上 access consciousness 的功能标准（信息全局可取用、可报告、参与推理与控制），可称 \"Verbal Global Workspace\"；但对 phenomenal consciousness（主观体验）不做任何主张——功能等价不蕴含体验存在。开放问题：J-space 是否比 logits 更 batch-invariant（logit→argmax 处存在混沌放大，J-space 作为更深层表示可能更稳定）——若成立，对可复现性与审计都有工程价值。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：Global Workspace J-space logit lens",
           "about_relations": [],
           "relations": []
@@ -13109,7 +13013,7 @@
           "source": "世界模型系列04：潜空间路线与V-JEPA-2",
           "first_seen": "2026-09-21",
           "last_updated": "2026-09-25",
-          "confidence": 0.65,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "潜空间验证五步法的第一条纪律与 J-lens 读出方法同族：**探针必须弱**——frozen encoder + 最弱可用探针（linear probe），否则分不清\"模型学会了\"还是\"探针自己推理出来了\"；且 latent 误差≠物理误差，须把读出结果对回物理量（位置/速度误差随步长曲线）。可解释性读出的方法学纪律在视频表征域独立重现。",
           "evidence_type": "",
@@ -13138,7 +13042,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.72,
+      "avg_confidence": 0.54,
       "claims": [
         {
           "id": "graph-engineering-c01",
@@ -13149,10 +13053,10 @@
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
           "last_updated": "2026-12-13",
-          "confidence": 0.85,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "2026-07-18 Steinberger 发推 \"Are we still talking loops or did we shift to graphs yet?\"（本意是嘲讽名词跑步机：prompt→context→loop→graph engineering），48 小时内词义分裂为三：① 编排图——类型化节点、条件转移、checkpoint，**不新**，LangGraph/AutoGen/Temporal 既有地盘；② 循环之图——自我改进循环互相监督的网络（Perez），新视角但最抽象；③ 图结构知识记忆——GraphRAG/Graphiti，名词新实质不新（Foundation Capital 2025-12 已以 \"context graphs\" 命名同一事物，Gartner 预测 2028 年过半企业 agent 系统用图基上下文，SAP 已出货）。词源考据：最早书面使用是 Josh Simmons 2026-07-04 博客；热度中混有伪造内容（\"Stanford + Anthropic 310 万美元研究\"不存在，系 engagement bait）。三个含义中只有③背后有可用工具和经受过独立评测的基准数字。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-12-13 确认——依据：[Foundation Capital：AI's trillion-dollar opportunity: Context graphs](https://foundationcapital.com/ideas/perspectives)（2025-12，Gupta 与 Garg）；[Gartner 报告转载（Promethium）](https://promethium.ai/resources/gartner-report-the-new-essential-infrastructure-for-agentic-systems-how-context-graphs-are-solving-ais-institutional-memory-problem)：2028 年过半 AI agent 系统用 context graph；知识图一侧的独立基准见 [GraphRAG-Bench（arXiv 2506.05690 全文）](https://arxiv.org/abs/2506.05690)。推文日期与原话、Josh C. Simmons 2026-07-04 文章、48 小时三义与伪造的 Stanford 研究只查到第三方转述（如 [The AI Operator 的 graph engineering 指南](https://theaioperator.io/p/what-is-graph-engineering-a-field)），X 原帖需登录未直接打开",
           "about_relations": [],
           "relations": []
@@ -13167,10 +13071,10 @@
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
           "last_updated": "2026-08-16",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "stale",
           "evidence": "LangGraph 时代的图是开发者在设计时手写、编译、部署的静态持久图——图是软件资产，进版本库上生产。新范式的图是**模型在运行时针对当前任务现写的一次性编排脚本**：graph-max 技巧（Alex Kotliarskyi，2026-07-22——纸上画张工作流草图发给 Codex \"写个 code mode 脚本实现并运行\"，没有第三步）；Claude Code dynamic workflows（模型现写 JavaScript 编排脚本，运行时确定性执行）。不是图的表达能力变强了，而是画图的成本坍缩到接近零，图从\"软件资产\"变成\"随用随弃的中间产物\"。定位判据（Anthropic 文档与社区共识）：普通 session 处理小而顺序的任务，subagent 提供几个独立视角，**当编排本身需要可重复时才用 workflow**。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：Steinberger 推文、词源与 Claude dynamic workflows 等本轮未查到官方来源",
           "about_relations": [
             {
@@ -13195,10 +13099,10 @@
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
           "last_updated": "2026-08-16",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Flowtivity 2×2 决策矩阵：简单任务低并发→单循环（别过度工程）；简单任务高并发→并行循环；复杂任务低并发→分段循环 + checkpoint；只有**复杂任务 + 高并发**才是 graph engineering 的地盘。经验法则：任务有 3 个以上互相独立的验证步骤 + 复杂条件路由。治理要点：① 从 3~5 节点起步（20 节点 50 边的图比线性循环更难 debug，先在纸上画——画图动作强迫想清边条件）；② 可观测性不可妥协（每个 agent 输入输出可查、图可重放、失败可归因——Codex 加密争议是现成反面教材）；③ 循环网络四件套（优化循环配反指标监督、reference 有 owner 且由慢循环治理、冲突有显式仲裁层、独立审计循环）；④ 必须有锚点；⑤ 知识图侧两个专属坑——实体消解是项目坟场（错误率沿跳数乘法复合：每跳 85% 准确率 5 跳链只剩 44%，multi-hop 遍历实际是掷硬币）、时间维度必须建模（Graphiti 双时间线 \"facts expire, not die\"）。何时不用：简单顺序任务、单轮通过率低（成本爆炸）、简单事实查询（图只添冗余）、自动抽取实体质量不过关。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -13212,10 +13116,10 @@
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
           "last_updated": "2026-08-16",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "本页作三含义的索引归口，量化论断分散在关联页：① 成本红线（单轮通过率 <50% 时并行图比顺序循环贵、盯 cost per successful completion）→ 详见 [[loop-engineering]]；② 单循环四死法与拓扑解法、锚点论（ungrounded vs grounded 才是持久的轴）→ 详见 [[loop-engineering]]；③ 显式图 vs 隐式图路线对垒（Claude workflows 可审计脚本 vs Codex Multi-agent V2 加密委派，\"图的运维才是护城河\"）→ 详见 [[model-harness-codesign]]；④ 图 vs 向量胜负域独立基准（multi-hop/时间推理/跨语料赢、简单查找不赢、混合永远赢过纯图）→ 详见 [[wiki-over-rag-for-personal-knowledge]]；⑤ wikilink vault=80% GraphRAG 索引、PKC 站在 linter+eval 全球空白 gap 中 → 详见 [[personal-knowledge-compiler]]。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
           "about_relations": [],
           "relations": []
@@ -13229,10 +13133,10 @@
           "source": "Obsidian里的三种知识图谱",
           "first_seen": "2026-12-01",
           "last_updated": "2026-12-06",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Graph View 扫描 vault 里所有 `.md`，一个文件一个点、一个链接一条线，不知道链接是\"组成部分\"还是\"对比\"，也看不到页面里的论断与置信度；Filters 用 `path:wiki/concepts OR path:wiki/methods OR path:wiki/decisions` 能滤掉日记和文章，但线照样没有类型。autograph 源码约 180 行：用 pygetpapers 从 Europe PMC 取论文（默认 500 篇），只取作者关键词 `keywordList`，一个关键词一个文件、同篇论文的其他关键词互链，再交给同一个 Graph View 显示。放到 AI 方向有四处不合适：数据源偏生命科学、N 个关键词两两互连使图挤成一个球、上百个无 frontmatter 的文件会混进 vault 与索引、2023 年后停更。按数据层比，它没有关系类型、Claim 和复核，取代现有方案是倒退。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-12-06 漂移复核——来源文章 12-03 补了 Galaxy View（3D 星空显示插件）截图、仓库链接与对比表一列；它读的仍是文件间链接、线不分类型，归入\"显示器\"一层，结论不变",
           "about_relations": [],
           "relations": []
@@ -13249,7 +13153,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "autograph 的 README 说受 Manfred Kochen 启发，目标是找不同领域之间隐藏的联系；文献挖掘里常说的 ABC 模型，Swanson 曾据此从文献推出鱼油可能缓解雷诺病（据文章，未核原始文献）。借鉴方式三步：① 对 wiki 里尚未连线的两个概念，用 OpenAlex 或 Semantic Scholar 统计近两年共现论文数，超阈值列为候选；② 候选进知识差距报告或待审清单，由人定该不该连、连成哪种类型；③ 进入陌生领域时在 vault 外临时生成一张图看主题构成，看完即删。尚未实施。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "2026-12-06 漂移复核——来源文章 12-03 的改动只涉及显示器一层（Galaxy View），与本条无关，结论不变",
           "about_relations": [],
           "relations": []
@@ -14423,7 +14327,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.82,
+      "avg_confidence": 0.7,
       "claims": [
         {
           "id": "hermes-agent-c01",
@@ -14435,10 +14339,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：skill 由 skill_manage 在完成 5+ 工具调用的复杂任务、错误恢复、用户纠正后触发创建，属事件/启发式驱动而非 cron；\"每 15 次\"降为第三方说法 以下为原记录： 每 15 次工具调用（tool calls），Agent 暂停执行流回顾本次会话中成功的工具链模式，异步 fork 辅助 AIAgent 实例生成 Skill 文件到 `~/.hermes/skills/`。这是启发式机制而非固定定时任务。来源：Hermes Agent Guide for PMs + 官方文档。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 修订——依据：Hermes 官方 skills 文档（经 https://ssojet.com/blog/hermes-agent-self-evolving-skills 转述）：创建触发为完成 5+ 次工具调用的复杂任务、错误恢复后或用户纠正后；\"每 15 次\"仅见于第三方 https://www.news.aakashg.com/p/hermes-agent-guide",
           "about_relations": [
             {
@@ -14459,10 +14363,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.9,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Curator 跟踪每个 Skill 的查看次数、使用次数、修补次数。触发条件：距上次运行 7+ 天 且 Agent 空闲 2+ 小时。会 fork 辅助 LLM 实例进行审查，提出合并建议或修补 drift。永不自动删除，最坏是归档（可恢复）。仅审查 Agent 自动创建的 Skill，不动 bundled 和 hub-installed 的。来源：Hermes 官方 Curator 文档。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Hermes 官方 Curator 文档 https://hermes-agent.nousresearch.com/docs/user-guide/features/curator：interval 168h(7天)、min_idle 2h、只管 agent-created skill、永不自动删除只归档",
           "about_relations": [
             {
@@ -14483,10 +14387,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.9,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "除自动学习循环外，Skill 生成可通过多种方式手动触发：直接在 `~/.hermes/skills/` 下手写 SKILL.md、对话中告诉 Agent \"save this as a skill\"（调用 skill_manage 工具）、从 agentskills.io 安装（hermes skills install）、或在 config.yaml 中调整学习循环参数。来源：Hermes Creating Skills 官方文档。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Hermes skill_manage 含 create/patch/edit/delete/write_file/remove_file 六个动作，Curator 文档 https://hermes-agent.nousresearch.com/docs/user-guide/features/curator ；https://blog.dailydoseofds.com/p/hermes-agent-masterclass；hub skill 来自 agentskills.io",
           "about_relations": [
             {
@@ -14507,10 +14411,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.7,
-          "status": "stale",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "当前 skill_manage 创建 Skill 时缺少自动化质量检查（Python 语法验证、YAML 格式校验等）。社区正在通过 GitHub Issue #416 推进 Skill Linting 功能。当前最佳实践是 `hermes curator run --dry-run` 预览 + 手动 pin 验证过的 Skill。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：Issue #416 存在（https://github.com/NousResearch/hermes-agent/issues/416，标题 Skill Validation & Linting），但检索摘录未显示其当前开闭状态与是否已落地",
           "about_relations": [],
           "relations": []
@@ -14525,10 +14429,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "stale",
           "evidence": "Hermes 是单 AIAgent 对象包含所有模块（Prompt Builder + LLM Provider + Tool Scheduler + Memory + Skill System + Curator），通过 Gateway 对接 15+ 平台。内存存储使用 SQLite + FTS5 全文索引。OpenClaw 则解耦为 Gateway（控制面）+ Agent Node（执行面），支持多实例横向扩展。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：Hermes 单体架构/15+ 平台/SQLite FTS5 本轮未取到官方文档确认",
           "about_relations": [
             {
@@ -14563,7 +14467,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.55,
       "claims": [
         {
           "id": "human-ai-collaboration-c01",
@@ -14574,10 +14478,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "这是元分析（系统综述），不是单个实验。对个人的含义：人和 AI 合作得好不好，很大程度上取决于人自己的底子；健脑房要练的就是这份底子（[[ai-skill-formation]]）。创作任务的增益方向为正但统计上不显著，不宜说成\"创作任务一定加分\"。",
-          "evidence_type": "实验论文",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：Vaccaro 等，Nature Human Behaviour 2024《When combinations of humans and AI are useful: A systematic review and meta-analysis》摘要与结果节：组合平均 Hedges' g = −0.23（95% CI −0.39 ~ −0.07）；决策任务 g = −0.27（显著），创作任务 g = 0.19（未达显著）；\"when humans outperformed AI alone, we found performance gains in the combination, but when AI outperformed humans alone, we found losses\"；作者自述局限为可能的发表偏倚与研究设计差异 https://www.nature.com/articles/s41562-024-02024-1",
           "about_relations": [],
           "relations": []
@@ -14592,10 +14496,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "自评调查，测的是相关不是因果。和上一条放在一起读：有底子的人才会去核对 AI，而\"核对\"恰恰是 GenAI 时代批判性思考的主要形态。",
-          "evidence_type": "实验论文",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：Lee 等，CHI 2025《The Impact of Generative AI on Critical Thinking》摘要：调查 319 名知识工作者、936 个一手案例；\"higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking\" https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/ 。仅摘要，未读全文",
           "about_relations": [
             {
@@ -14622,10 +14526,10 @@
           "source": "与AI相处之道系列03：AI时代的健脑房",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "成本里人的那一半是时间和认知负担：读材料、纠错、返工。能力发展的关键是\"延迟 + 换题\"：能复述刚看过的报告测到的是记忆，换一个入口、换一套约束还能判断先查哪里才是能力。DPI 三维借过来：动态——任务做到一半证据变了，谁先发现、多快改方向；个性化——同样的工具，对赶交付的人和练归因的人分别带来了什么；交互——人的那次介入实际改变了哪个决定，而不是数聊了几轮。个人层面的计量办法见 [[judgment-ledger]]。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "2026-12-13 核对一致——依据：罗翀《AI 能力越强，人越不能退场》（微软亚洲研究院，2026-12-11）全文（Playwright 抓取，至参考文献结束）：\"评估这样的系统，需要同时关注三个维度：质量……成本……人的能力发展……这三个维度共同构成了认知经济学（Cognition Economics）的核心框架\"；DPI Eval（Dynamic、Personalized、Interactive）\"以'人 + AI + 任务'的完整系统为评估对象\" https://mp.weixin.qq.com/s/e3-TWdjVNqkYgO1M1ZYp1w 。原文是研究方向的立场文章，不是实验结果",
           "about_relations": [],
           "relations": []
@@ -14642,7 +14546,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "选哪种按四个量：对这个领域熟不熟、出错代价多大、结果好不好验证、这次想不想借它学会一件事。同一个项目里三种方式来回切换，例子分别是整理来源和写测试脚本、比较两个 Azure 架构、在陌生系统里做故障归因。与 [[generation-evaluation-separation]] 里\"人做 reward model\"的角色纪律是同一个问题的两面：那边管人怎么评，这边管人什么时候自己出手。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -14659,7 +14563,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "实例来自作者自己的 Claude Code 规则文件：比\"我喜欢简洁\"更有用的是\"写文章之前先给配图初判、讨论后再做\"这类带条件的规矩；很多条规则后面标着日期和当时的原话，因为都来自一次具体纠错（例如 AI 把立场文章转引的数字当成原始发现，于是有了\"要下结论的论文必须读全文\"）；放在按需读取的 Memory 里还被违反的，就提到每次都加载的 CLAUDE.md 里（层级与强制力见 [[claude-code-memory-system]]）。验证方式是看同类错误还会不会再犯，换模型后用真实任务再检验。研究侧的对应物：罗翀文中的 APTI 用日常场景识别协作偏好，以 Skill 和 Hook 在输入端改写每轮指令；[[skillopt]] 把技能当可训练的说明书，修改必须过独立验证集才采纳。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15222,7 +15126,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.55,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "is-ought-problem-c01",
@@ -15233,10 +15137,10 @@
           "source": "实然与应然：中间那条原则",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "周会的例子：约定六点结束、过去四次有三次开到六点二十——实然，可核对；\"我很烦\"——也是实然；\"会议原则上应该按约定时间结束\"——应然，提出了一个指导行动的标准。最容易混的是\"我希望六点结束\"和\"会议应该六点结束\"：前者说我想要什么，后者要回答为什么大家都有理由照做（参会者按结束时间安排了接孩子和下一场会，临时延长让他们承担改安排的成本——这个理由对不介意超时的人也成立）。作者起初把实然应然理解成主客观差距，这一条是想下去后的纠正。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15250,10 +15154,10 @@
           "source": "实然与应然：中间那条原则",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "出处：《人性论》第三卷第一部分第一节第 27 段；文章参考了《斯坦福哲学百科》Hume's Moral Philosophy 条目（未逐字核对原文）。引用时应区分两种读法，不要把强读法当成休谟本人的结论。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15267,10 +15171,10 @@
           "source": "实然与应然：中间那条原则",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "\"我们团队一直都这么开会，所以新来的同事应该适应\"：前半句讲惯例，后半句提要求，中间藏着\"团队长期形成的惯例，新人有义务接受\"。说出口后就能问：适用于哪些惯例？惯例总让同一批人承担额外成本时，有没有理由改？同理，\"医生比我更懂手术风险\"（谁更懂）推到\"医生有权替我决定做不做手术\"（谁有权），中间藏着\"谁更懂，谁就有权替别人决定\"。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15284,10 +15188,10 @@
           "source": "实然与应然：中间那条原则",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "看病一个场景就用到四条：重视可靠证据 → 专科医生主导医学评估；避免不必要伤害 → 疗效相近时选严重副作用少的；尊重自主 → 知情的患者作最后选择；公平对待 → 稀缺名额按病情紧迫性这类相关理由分。同一场景里于是有两个不同的\"应该\"：判断疗效与风险时应更重视医生（重视可靠证据），在可行方案里作最后选择应由患者（尊重自主），两者可以同时成立。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15304,7 +15208,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "相称性那句话：\"为了获得这个具体收益，我们有理由让这些人承担这个具体代价，因为能达到同样目标、代价又更小的办法已经比较过了。\"说不清收益多大、代价落在谁身上、为什么必要，就回到对应那一步。假设数字：A 方案控制病情 80%、永久功能受损 20%，B 为 75%、5%——每 100 位相近患者选 A，多 5 人控制住病情，也多 15 人永久受损；控制失败很快危及生命则偏 A，那项功能对独立生活至关重要则偏 B。同一套原则下，两位患者可以同意医生的全部风险判断却作出不同选择——变的是后果和本人看重什么。单篇来源，四步作为本页 Claim 记录，不单独建方法页。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15321,7 +15225,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "自己的治疗由有决定能力、充分知情的患者选；公共事务里的技术决定可交给依法授权的专业机构（工程师给检测结论，主管机构决定封桥）；公共资源怎么分由有预算权、要为结果负责的机构拍板，越权与权利争议归法院。一人一票（每票怎么算，理由是政治平等）与过半当选（分歧时怎么定）是两条原则；多数的权力有边界——用表决剥夺少数人以后投票或批评的权利，就破坏了说明这场投票公平的那条原则；用\"多数人支持民主\"证明民主正当会绕成圈。\"多数人支持\"说明它为什么通过，说明不了它为什么值得通过。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15338,7 +15242,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "以\"我答应过今天还钱\"贯穿：亚里士多德、阿奎那从人特有的活动给出好生活的标准；休谟研究守约规则怎么来的，并区分\"人们为什么形成守约规范\"与\"这个人有什么理由履行这次承诺\"；康德用虚假承诺借钱检验行动原则能否普遍化；密尔把人们追求幸福当作幸福值得追求的证据；艾耶尔认为\"偷窃是错的\"是在表达谴责；塞尔（1964）认为认真说出\"我答应还你钱\"本身构成承诺、带来义务，争议在于认定\"作了承诺\"时已用上社会规则；富特（2001）追问关于人的事实能否说明某些品格是德性。各处出处按文章参考列表，未逐一核对原著。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15352,10 +15256,10 @@
           "source": "把实然与应然用在人身上",
           "first_seen": "2026-12-03",
           "last_updated": "2026-12-06",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "以前的默认是：事实摆在这里（分配不公平、道理已讲清），对方就应该照着做，不照做就生气或想不通。把中间这条原则说出来以后，不再停在\"他应该怎样\"，转去看他实际要什么、处境是什么、性格怎样，能走的路就多了：接、有条件地接、换个方式做、不接。这是第三条 Claim\"把中间原则说出口，它就能被追问\"用在人身上的版本。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15372,7 +15276,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "火不大、心情好时旁观管用；一直被激怒或本来心情不好时，那一刻想不起要旁观——这是练了十几年冥想、当下仍管不住的原因。分清实然应然后，心里的\"他应该……\"\"我应该……\"平时就被改写，当下没有燃料；处境变了，那件事的分量也轻了。作者在六层的 L3 里给自己的解释打了折扣（见 [[six-layer-thinking-loop]] 的 2026-12-03 Practice），所以这条只到 0.5：链条是自省得出的模型，\"这个办法起了作用\"只占一份功劳。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15389,7 +15293,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "以前应对难事是\"了解更多\"，把每个人的动机都弄清楚，好像就能掌控局面；但情况了解不完，当下琢磨\"他为什么这样\"很耗神，想出答案也只是给自己讨个说法。理解人是平时的功课，当下不在这上面用力。佛家\"无相布施\"、《金刚经》\"应无所住，行于布施\"在这里的读法是：不执着于\"他应该怎样对我\"\"我被怎样对待了\"这些相，理解人、帮助人不停。下次遇到时先想应然有几种可能、对方话里有什么潜台词，再照这个人一贯的习惯把对他的标准放低；取《论语》\"不贰过\"——同一件事不生第二次气。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -15832,26 +15736,9 @@
       "category": "知识管理与工具",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 5,
-      "avg_confidence": 0.57,
+      "claims_count": 4,
+      "avg_confidence": 0.5,
       "claims": [
-        {
-          "id": "llm-wiki-c01",
-          "statement": "Azure 企业级 LLM Wiki 的一种候选架构：AI Search 为主 + CosmosDB Gremlin 补图",
-          "about": [
-            "llm-wiki"
-          ],
-          "source": "2026-04-12-周日",
-          "first_seen": "2026-04-12",
-          "last_updated": "2026-11-07",
-          "confidence": 0.4,
-          "status": "active",
-          "evidence": "**现行结论（2026-11-07 降级）**：改为'仅作为企业级的一种候选架构，个人场景已被决策页否定' 以下为原记录： AI Search 承担文档/向量存储 + 混合检索（BM25 + Vector）+ 语义重排的搜索主体角色；CosmosDB Gremlin API 专注于 Entity + Relationship 的存储与多跳遍历——对应 Obsidian 的 Graph View / Backlinks / `[[wikilinks]]`。CosmosDB 不做文档/向量主存储。",
-          "evidence_type": "理论",
-          "review": "2026-11-07 降级——依据：vault 内更新的决策页 wiki/decisions/wiki-over-rag-for-personal-knowledge.md（2026-04-23）写明：原计划合并为 AI Search + CosmosDB Gremlin 方案，实际使用后发现两者是不同范式；wiki/concepts/rag-architecture-comparison.md 仍保留该方案作企业级参考",
-          "about_relations": [],
-          "relations": []
-        },
         {
           "id": "llm-wiki-c02",
           "statement": "OmniRAG 路由根据查询类型自动选择最优检索路径",
@@ -15861,10 +15748,10 @@
           "source": "2026-04-12-周日",
           "first_seen": "2026-04-12",
           "last_updated": "2026-11-07",
-          "confidence": 0.45,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 降级）**：限定为'RAG 侧的混合检索路由思路'，不再与 LLM Wiki 绑定 以下为原记录： 语义/关键词查询走 AI Search（主路径），关系/遍历查询走 CosmosDB Gremlin（补充路径），复合查询先 Gremlin 图遍历缩小范围再 AI Search 精排。比单一 Vector RAG 能回答更广泛的问题。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "2026-11-07 降级——依据：同上：wiki/decisions/wiki-over-rag-for-personal-knowledge.md 第 93 行说明合并方案已不采用；OmniRAG 路由仅是 RAG 内部概念",
           "about_relations": [],
           "relations": []
@@ -15879,10 +15766,10 @@
           "source": "2026-04-12-周日",
           "first_seen": "2026-04-12",
           "last_updated": "2026-04-15",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "传统 RAG 的 chunk 质量依赖分块策略，每次查询从原始文档重新检索碎片。LLM Wiki 的文章由 LLM 编译保证质量（已综合、交叉引用），好的回答可写回 wiki 形成自增长循环——Karpathy 所说的 \"the wiki compounds over time\"。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道系列01：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验",
           "about_relations": [
             {
@@ -15908,10 +15795,10 @@
           "source": "2026-04-13-周一",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "已完成文章 → 从日记到知识库：Obsidian × oh-my-claudecode × LLM Wiki 的个人知识编译实践。核心理念：Vault 是 Source of Truth，OMC 是编排调度层（维护者），不是记忆本身。知识以 Concept + Claims 形式结构化。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：库内无矛盾（wiki/concepts/personal-knowledge-compiler.md 与 PKC 系列同向）；流程描述为作者自身实践，仍与当前 inbox/loop 流程兼容",
           "about_relations": [],
           "relations": []
@@ -15926,10 +15813,10 @@
           "source": "PKC系列01：从日记到知识库",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Karpathy 的 LLM Wiki 模型将 LLM 视为知识维护者（像 Wikipedia 编辑）而非问答者。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾（查过 'RAG = search'：wiki/concepts/llm-wiki.md、wiki/decisions/wiki-over-rag-for-personal-knowledge.md）",
           "about_relations": [
             {
@@ -17491,7 +17378,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.6,
+      "avg_confidence": 0.58,
       "claims": [
         {
           "id": "notion-as-ai-layer-c01",
@@ -17502,10 +17389,10 @@
           "source": "Notion学习笔记",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
-          "status": "stale",
+          "confidence": 0.5,
+          "status": "active",
           "evidence": "LLM + Notion API + Trigger，更像\"AI as operator\"而非\"AI as thinker\"。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：本轮检索到 Notion Custom Agents 已提供 MCP 连接（https://www.wiz.io/blog/wiz-notion-mcp-agents-integration），原判断可能过时，但未取到官方对 Custom Agents 自主程度的说明",
           "about_relations": [],
           "relations": []
@@ -17519,10 +17406,10 @@
           "source": "Notion学习笔记",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.6,
-          "status": "stale",
+          "confidence": 0.5,
+          "status": "active",
           "evidence": "真正的 Agent 系统在外部（Claude Code, Codex, LangGraph），Notion 只是数据/UI 层。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：预测性判断，无法用文档裁决；仅知 Notion Custom Agents 已出现（https://www.wiz.io/blog/wiz-notion-mcp-agents-integration）",
           "about_relations": [],
           "relations": []
@@ -17537,10 +17424,10 @@
           "source": "Notion学习笔记",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.5,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：'如果 MCP 成功'已成为现实：Notion 已提供官方托管 MCP（OAuth 认证，面向交互式客户端），且 Custom Agents 可连接外部 MCP；建议改写为陈述句并上调置信度 以下为原记录： 如果 MCP 成功，Notion 可成为外部 AI agent 的记忆层。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 修订——依据：Notion 官方仓库 https://github.com/makenotion/notion-mcp-server 说明已提供 Remote Notion MCP 托管服务，本地版不再维护；https://www.scalekit.com/blog/notion-mcp-vs-api 称所有计划均可用",
           "about_relations": [],
           "relations": []
@@ -18024,7 +17911,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 8,
-      "avg_confidence": 0.61,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "one-person-team-c01",
@@ -18035,10 +17922,10 @@
           "source": "Vibe-Coding系列02：架构师视角的Harness实践",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "一个掌握 AI 编排能力的架构师可以借助工具链独立完成之前需要 7+ 人团队协作的工作。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [],
           "relations": []
@@ -18052,10 +17939,10 @@
           "source": "Vibe-Coding系列02：架构师视角的Harness实践",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "核心技能从手动编码/SQL/会议协调变为 Prompt Engineering/AI Orchestration/Skill-Flow Design/Context Engineering。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [],
           "relations": []
@@ -18070,9 +17957,9 @@
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-15",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "社区用户反馈使用 GSD 后 8 小时完成了相当于 2-3 天的工作量。适用于 L2 规模项目（见 [[framework-selection]]），L1 项目是纯开销，L3+ 项目需要补充 Skill Runtime。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-12-13 待定——依据：“社区最推荐”与“8 小时完成 2~3 天工作量”仍只有二手社区说法，无官方或一手来源可核；GSD 已迁到 GSD Core（见 [[context-explosion]] 11-24 复核），本条基于旧版 GSD。连续两轮待定，建议裁决退役或按 GSD Core 重写",
           "about_relations": [],
           "relations": []
@@ -18081,15 +17968,16 @@
           "id": "one-person-team-c04",
           "statement": "团队形态收敛为 2-3 人精英组 + AI Agent 编队——协调通过 Spec 不通过会议",
           "about": [
-            "one-person-team"
+            "one-person-team",
+            "forward-deployed-engineer"
           ],
           "source": "FDE职业进化论",
           "first_seen": "2026-05-30",
           "last_updated": "2026-08-04",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
-          "evidence": "FDE 团队重构的落点：不是\"一个人\"而是\"2-3 人精英组，每人指挥一支 AI Agent 编队\"——人数压到最低是因为人际协调成本随人数平方增长，而 Agent 编队的协调成本近乎线性。协调机制随之改变：人与人之间通过 Spec（问题定义、约束、验收标准落成文字）对齐，不通过会议——Spec 同时就是喂给各自 Agent 编队的输入，写一次两用。这把 one-person-team 从\"个体生产力放大\"升级为\"最小作战单元设计\"：单人是下限形态，2-3 人组是对抗单点风险（休假、盲区、判断偏差）的稳定形态。",
-          "evidence_type": "理论（长效）",
+          "evidence": "FDE 团队重构的落点：不是\"一个人\"而是\"2-3 人精英组，每人指挥一支 AI Agent 编队\"——人数压到最低是因为人际协调成本随人数平方增长，而 Agent 编队的协调成本近乎线性。协调机制随之改变：人与人之间通过 Spec（问题定义、约束、验收标准落成文字）对齐，不通过会议——Spec 同时就是喂给各自 Agent 编队的输入，写一次两用。这把 one-person-team 从\"个体生产力放大\"升级为\"最小作战单元设计\"：单人是下限形态，2-3 人组是对抗单点风险（休假、盲区、判断偏差）的稳定形态。 2026-12-23 合并重复 Claim：forward-deployed-engineer-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [],
           "relations": []
@@ -18103,10 +17991,10 @@
           "source": "构建AI-Native-CSU-Team",
           "first_seen": "",
           "last_updated": "2026-11-16",
-          "confidence": 0.55,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "引子文章的判据：大部分公司做不了 AI Native，是因为生意本身撑不起四个结构性特征，毛利率是诚实的指标（> 60% 大概率能做到、30~60% 只能局部、< 20% 几乎不可能）。高端技术服务团队已具备前三个（人才密度、短决策链、平台给的试错空间），缺的是第四个——协调开销。四层递进：AI Native Person（认知层，用 AI 加速思考而非替代思考）→ Vibe Coding（文化层，敢用敢试）→ Harness Engineering（工程层，输出可靠可控）→ One Person Team（组织层，每人独立闭环）。乘法关系：认知层为零，后面再好也是零；工程层缺失，认知再强也扛不住级联失败。观点文章，无量化验证。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -18120,10 +18008,10 @@
           "source": "构建AI-Native-CSU-Team",
           "first_seen": "2026-05-11",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Mark Cuban 把 AI 用户分成两类：用 AI 好让自己不用学，和用 AI 好让自己什么都能学。前者是\"喝醉的实习生\"模式（复制需求、AI 吐代码、粘贴交付），思维肌肉萎缩；后者是认知放大器模式（用 AI 理解全貌、自己做判断）。三个特征：认知主权——先有判断，AI 帮着验证和扩展，\"AI 不知道它行动的后果\"，理解后果是人的能力，对架构师就是先形成架构判断再让 AI 补盲区；知识编译——学到的不沉淀就只是信息消费，AI 是编译器不是大脑（见 [[personal-knowledge-compiler]]）；边界扩展——用 AI 去碰以前没精力碰的领域。为什么是前提：成员处在\"实习生\"模式时，给他 harness 工具他会机械跑流程而不理解约束的意图，给他一人团队的权限他会大量产出低质量代码而不自知，agent 的错误输出也没人识别。所以 AI Native Team = AI Native Persons × Harness Engineering × One Person Team 模式。与 [[ai-skill-formation]] 的实验结论一致：被动依赖会让技能形成下降。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -18137,10 +18025,10 @@
           "source": "构建AI-Native-CSU-Team",
           "first_seen": "2026-05-11",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "\"会用工具\"和\"掌握 AI Native 工作方式\"之间的鸿沟靠一两次培训跨不过去；按 [[ai-adoption-six-step-evolution]] 的六步，多数人卡在第一步到第二步之间：会用聊天问问题，但不会把调研、协作完成一个完整任务委托给 agent。做法：不单独抽时间培训，而是在项目交付中把架构决策和编码规范写成 agent 可读的约束文件（AGENTS.md、rules），把反复犯的错误编码成 hooks 自动拦截，把重复工作流封装成 skill，用 CI 与端到端测试做最终验证——交付本身就是在建设 harness。面向客户：帮客户建立 agent 约束体系、把架构约束写成机器可读的规则而不是文档、提供 skill 与工作流模板，角色从\"代客户写代码\"变成\"帮客户建设驾驭 AI 的能力\"。团队内用定期的 Vibe Coding 活动当文化信号：展示极少人加 agent 完成完整交付的真实案例、分享 agent 犯的错误和修法、共建共享的 harness 库。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -18154,10 +18042,10 @@
           "source": "构建AI-Native-CSU-Team",
           "first_seen": "2026-05-11",
           "last_updated": "2026-11-24",
-          "confidence": 0.55,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "回应\"利润创造组织变革的可能性、毛利率决定能否 AI Native\"的观点：这个判断对企业整体成立，但技术服务团队的人才本身就是产品，AI 提升单人产出，相当于单位成本下降、\"毛利率\"上升，AI 让人才增值而不是贬值；团队也不在市场上和模型公司抢人，而是把现有架构师升级为 AI 增强的架构师。原观点的提醒仍然有用：不要追求全面 AI 化的幻想，先从高频、模式化的交付环节突破；有限的精力放在约束系统建设上，一套好的 harness 比十次培训有价值；承认渐进，按六步走比一步到位现实。四个结构性条件里，服务团队天然具备人才密度、短决策链和平台容错，缺的是低协调开销，瓶颈在交付之前——与客户共创需求、把需求变成可落地方案要经过多层传递。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -19907,7 +19795,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.65,
       "claims": [
         {
           "id": "presentation-c01",
@@ -19918,10 +19806,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "写演讲的人看得到整片森林，听众像站在林中，每次只能看到一棵树、一张幻灯片。每一棵树都能讲得绘声绘色，但如果没有说清它和前一棵的联系，听众只能推测，又没有机会回头再看。结果是三种情况：目光呆滞、打断要求解释、不再专心听而去找失落的那一环，三种都不好。书里的结论是\"千万别让听众思考\"——这里的思考指让听众自己拼结构。所以要先理清各部分的关系再呈现，带听众俯瞰全景。这和写文章不同：文章读者可以回翻，演讲听众不能，演讲对结构的要求更高。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -19935,10 +19823,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "书里按编号平铺 16 种，作者认为几乎囊括了所有可能碰到的演讲话题。按用途分四组是我自己的归类：按顺序排（模块、历时、物理、空间）适合内容本身有先后或位置，听众最容易跟上；按论证排（问题-解决、议题-对策、机遇-手段、以退为进）用来说服别人接受一个判断；按展示排（形式-功能、特色-利益、案例研究、比较-对比、矩阵图表）用来把一个东西讲清楚；按组织排（平行结构、自问自答、数字榜单）用于要点之间关系松散、靠形式组织的时候。数字榜单型（\"三件事\"\"四块缺口\"）最顺手，但把联系不密切的点并列，最不容易让人记住；要点之间能找到先后或因果关系时，换成历时型或问题-解决型。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -19952,10 +19840,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.65,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "对照我自己写系列文章和做分享的习惯：讲 AI 的演进几乎都是历时型，排障文章里的时间线也是；排障文章的骨架\"现象、原因、修法\"是问题-解决型；选型文章和\"A 与 B 的分工\"是比较-对比型；多维对比表是矩阵图表型。没意识到但也在用的：系列导读里\"每篇都能单独读\"是模块型，\"一个请求从浏览器到后端要过哪几道\"的图是物理型，分层架构图是空间型，\"还缺哪些\"接\"我会怎么做\"是议题-对策型。这条是我自己写法的归类，不是书里的论断；书给了名字，也说明了为什么这样排有效。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -19969,10 +19857,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.65,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "7 种经过实战检验的开场：提问式、陈述式（惊人的数据或鲜为人知的事实）、回顾/前瞻式、轶事式（简短温暖的小故事）、引证式（可靠来源的一段话）、格言警句式、类比式（借两种看似不相关的东西理清复杂主题）。开场的作用除了引起注意，也让讲的人以舒服的对话形式开始。我写文章最常用的是陈述式（一个实测数字）和轶事式（一件刚发生的小事），讲 AI 演进时自然用回顾/前瞻式；提问、引证、格言、类比四种在文章里几乎没用过，但在现场更好用，尤其是开场直接提一个问题，让听众先在心里给出自己的答案。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -19986,10 +19874,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.65,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "7 种外部串词：直接指称（点名听众中的人）、间接指称（提到与双方都有关的人、公司或组织）、提问、时事化、当地化、引用资料、量身定制开场页（写有听众、地点和日期）。写文章时只用得上时事化和引用资料；点名、提问、当地化只有现场才有，把文章直接搬上台讲最容易丢掉的就是这一层，所以准备时就要想好在哪根石柱上用。5 种图表串联技巧和我画图的规范对得上：缓冲页对应导读和每节开头的总图；色标或索引对应固定配色（已完成青绿、进行中琥珀）；符号对应图里 ①②③ 标数据流、正文按编号解释；基准项对应每写一篇就加一站的系列路线图；预期空间对应路线图上灰色虚线的\"规划中\"几站。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -20167,7 +20055,7 @@
           "last_updated": "2026-11-24",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "**现行结论（2026-11-24 降级）**：这套分工（AI Search 做语义检索、图数据库做关系遍历、复合查询先缩范围再精排）作为思路仍成立，但图这一层的产品选择变了——微软在 Gremlin 文档里把新的图分析与迁移需求引向 Fabric 里的 Graph（与 [[enterprise-ontology]] 里\"Fabric IQ Graph 是 LPG 引擎\"一条一致）。下面每月约 80~115 美元的成本是 2026-04 的估算，未按当前价格核实，不要直接引用。单一旧来源，置信度降到 0.4。 原记录：基于 Karpathy LLM Wiki 概念的 Azure 企业级方案：AI Search 做搜索主体（BM25 + Vector + 语义重排），CosmosDB Gremlin API 做 Entity/Relationship 存储与遍历（对应 Obsidian Graph View/Backlinks）。OmniRAG 路由——语义查询走 AI Search，关系查询走 Gremlin 图遍历，复合查询先图遍历缩小范围再 AI Search 精排。小规模成本 ~$80-115/月（AI Search Basic + CosmosDB Serverless）。",
+          "evidence": "**现行结论（2026-11-24 降级）**：这套分工（AI Search 做语义检索、图数据库做关系遍历、复合查询先缩范围再精排）作为思路仍成立，但图这一层的产品选择变了——微软在 Gremlin 文档里把新的图分析与迁移需求引向 Fabric 里的 Graph（与 [[enterprise-ontology]] 里\"Fabric IQ Graph 是 LPG 引擎\"一条一致）。下面每月约 80~115 美元的成本是 2026-04 的估算，未按当前价格核实，不要直接引用。单一旧来源，置信度降到 0.4。 原记录：基于 Karpathy LLM Wiki 概念的 Azure 企业级方案：AI Search 做搜索主体（BM25 + Vector + 语义重排），CosmosDB Gremlin API 做 Entity/Relationship 存储与遍历（对应 Obsidian Graph View/Backlinks）。OmniRAG 路由——语义查询走 AI Search，关系查询走 Gremlin 图遍历，复合查询先图遍历缩小范围再 AI Search 精排。小规模成本 ~$80-115/月（AI Search Basic + CosmosDB Serverless）。 2026-12-23 合并重复 Claim：llm-wiki-c01 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-24 降级——依据：[Azure Cosmos DB for Apache Gremlin](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin) 仍在维护，但 [Gremlin limits](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/limits) 页提示新建 OLAP 图或迁移 Gremlin 应用时考虑 Graph in Microsoft Fabric；OmniRAG 的官方说明与成本数字本轮未核到",
           "about_relations": [],
@@ -20393,7 +20281,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.77,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "react-paradigm-c01",
@@ -20404,10 +20292,10 @@
           "source": "Agent范式与人类问题处理模式",
           "first_seen": "2026-03-25",
           "last_updated": "2026-04-17",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "ReAct 就是人类日常最常用的问题处理方式——\"试试看\"。如调试代码：想可能原因 → 改代码 → 看结果 → 再想下一步。不需要完整计划，靠每一步的反馈推进。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [],
           "relations": []
@@ -20422,10 +20310,10 @@
           "source": "Agent范式与人类问题处理模式",
           "first_seen": "2026-03-25",
           "last_updated": "2026-04-17",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Thought → Action → Observation 循环是 Agent 运行的最小完备单元。Plan-and-Solve 在前面加了 Planning 阶段，Reflection 在后面加了 Evaluation 阶段，但核心循环不变。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [
             {
@@ -20445,10 +20333,10 @@
           "source": "从Skill-Pattern到Agent-Runtime",
           "first_seen": "2026-04-17",
           "last_updated": "2026-04-17",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "ReAct 的每一步 Action 可以看作一次 Skill 调用，Google 五种 Skill Pattern（Single-tool, Workflow, Router, Autonomous, Orchestrator）描述了 Action 内部的能力组合方式。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [],
           "relations": []
@@ -21571,7 +21459,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.8,
+      "avg_confidence": 0.77,
       "claims": [
         {
           "id": "relationship-based-access-control-c01",
@@ -21583,7 +21471,7 @@
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
           "last_updated": "2026-12-21",
-          "confidence": 0.85,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "模型：`resource_action` 上定义 requested: [app]、granted: [app]、published: [app:*]、perform: requested and granted and published。对象是\"资源 UID + 确切动作\"，动作是不透明字符串（git.read 不蕴含 git.write，无通配动作）。本机实测：只有申请 false、申请 + 批准 false、三条都在 true；另一应用只有批准无申请 false。主体和对象用 UID 不用名字——删了重建同名对象，旧元组还在会悄悄继承授权。对象 ID 不能含 `#`（它是\"对象#关系\"分隔符），否则 400。操作顺序：先批准再申请，否则新会话整体建不了（第 04 篇实测）。 合并自 agent-sandbox-c14（2026-12-21）：应用申请了一个未批准的动作时，运行中的会话照常、只拒那一个动作，但新会话整个建不了，接口只返回笼统 503，要看应用状态才知道缺批准（\"整份申请一起算\"是从现象推断）；owner 补批准后运行中会话 5 秒内可用。所以加新权限先让 owner 批准，再在应用里加申请。",
           "evidence_type": "",
@@ -21606,7 +21494,7 @@
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
           "last_updated": "2026-11-15",
-          "confidence": 0.75,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "RBAC：主体绑定角色、角色对资源有动词，数据在 Role / RoleBinding。可以把外部资源定义成 CRD、让网关调 SubjectAccessReview 把 RBAC 当粗粒度策略库，但主体只能是 ServiceAccount（区分会话就得每会话一个）、表达不了三方交集与审批、没有条件。策略引擎（OPA）：规则对输入和外部数据求值，三份数据都要推送，反查\"这个应用能做哪些动作\"要自己实现。关系型：ListObjects / ListUsers 直接给出\"应用 A 能做的动作\"\"谁能对 R 做 git.read\"，用于控制台展示与权限盘点（通配主体 app:* 不会被 ListUsers 列出）。",
           "evidence_type": "",
@@ -21623,7 +21511,7 @@
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
           "last_updated": "2026-11-15",
-          "confidence": 0.85,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "OpenFGA 本机实测：默认配置删掉批准元组，下一次 Check 即 false（0.9 毫秒）；开启 check-query-cache（TTL 10 秒）后，撤销后前 10.2 秒仍返回 true；查询带 HIGHER_CONSISTENCY 立即 false。由此第 04 篇\"撤销约 1.2 秒生效\"的时间花在关系存储之外（控制器与决策点感知变化、网关下一次请求）。对 agent，撤销常发生在\"发现它在做不该做的事\"时，缓存那几秒正是最不该放行的时间；参考实现未开缓存。",
           "evidence_type": "",
@@ -21640,7 +21528,7 @@
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
           "last_updated": "2026-11-15",
-          "confidence": 0.8,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "元组带 CEL 条件：not_expired（current_time < expires_at，过期时间写在元组里、当前时间由 Check 传入）实测 11:00 true、13:00 false、不传参数 400；model_allowed（model in allowed_models）实测列表内 true、列表外 false——对应\"按请求体模型名授权\"，资源 owner 批准时就能定，不改网关配置。上下文元组可把实时状态（如 provider 是否就绪）随 Check 传入而不落库，代价是反查与变更记录都看不到，只适合每次请求能现场确定的事实。",
           "evidence_type": "",
@@ -21657,7 +21545,7 @@
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
           "last_updated": "2026-11-15",
-          "confidence": 0.8,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "实测：用旧模型 ID 查普通关系照常 true；查带条件的元组 false（旧模型不认识该条件，元组不算数）；用旧 ID 写带条件元组 400。顺序反过来，旧读方会把新元组当不存在，表现为\"批准了却不生效\"。同一元组写第二次 400（cannot write a tuple which already exists），控制器重启后重新投影要带 on_duplicate: ignore 或先读后写。",
           "evidence_type": "",
@@ -21674,7 +21562,7 @@
           "source": "AKS-Agent-Runtime系列04补充：OpenFGA与关系型授权",
           "first_seen": "2026-11-15",
           "last_updated": "2026-11-29",
-          "confidence": 0.75,
+          "confidence": 0.9,
           "status": "active",
           "evidence": "本机顺序调用：内存存储 Check p50 0.38 毫秒、p99 0.76；SQLite（单连接、WAL）p50 0.81、p99 1.16；ListObjects 与 Check 同量级。集群里 OpenFGA 一步约 2.5 毫秒（多出网络与服务认证），整次授权 p50 约 105 毫秒、其中约 62 毫秒是回查 Pod、ServiceAccount、会话与运行时状态。参考实现部署为单副本 + SQLite、OIDC 认证只放行控制器与授权决策方两个身份；挂掉则所有出站请求被拒，上生产要换 PostgreSQL / MySQL 并多副本（服务本身无状态）。",
           "evidence_type": "",
@@ -24110,7 +23998,7 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.57,
+      "avg_confidence": 0.69,
       "claims": [
         {
           "id": "terminal-multiplexer-for-ai-c01",
@@ -24121,10 +24009,10 @@
           "source": "tmux与Claude远程交互实践",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-16",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "实现从任何设备通过 SSH 访问持久 Claude Code 会话。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-16 确认——依据：来源 [[tmux与Claude远程交互实践]]（2026-10-03 修订），修订后原文仍含本条的数字与结论",
           "about_relations": [],
           "relations": []
@@ -24138,10 +24026,10 @@
           "source": "Orca使用笔记01：多Agent编排与远程互动",
           "first_seen": "2026-07-25",
           "last_updated": "2026-11-07",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Orca Mobile 是 read-mostly 遥控器：浏览会话、下指令、审阅 diff、批准提交，但 Agent 执行永远发生在 desktop/server 上——这是 tmux\"会话与窗口解耦\"范式的产品化延伸。跨网络不走云中继，靠 Tailscale 组一张私有网；Remote Orca Server 模式把运行时归属从\"我的 Mac\"翻转到\"远端常驻服务器\"，四种连接模式覆盖本机/局域网/Tailscale/远端服务器。每个任务独立 git worktree 隔离，支持 fan-out 并行跑多个 Agent 再 pick the winner——终端复用从\"人访问会话\"进化为\"人调度 Agent 编队\"。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：Orca 官方文档 https://github.com/stablyai/orca/blob/main/docs/site/content/docs/remote-servers.mdx 与 ways-to-run.mdx ：Remote Orca Server 持有项目/worktree/终端/agent 会话，客户端只提供 UI，经 Tailscale；仓库 README https://github.com/stablyai/orca 的 Parallel Worktrees 与 Mobile Compa…",
           "about_relations": [],
           "relations": []
@@ -24155,10 +24043,10 @@
           "source": "cmux使用笔记",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.6,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "Ghostty（终端渲染）+ tmux 式会话管理 + AI Agent 集成层。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：cmux 官方仓库 https://github.com/manaflow-ai/cmux ：基于 Ghostty/libghostty 的原生 macOS 终端，带内置浏览器和 CLI/socket API",
           "about_relations": [],
           "relations": []
@@ -24172,10 +24060,10 @@
           "source": "cmux使用笔记",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.3,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 降级）**：改为'CLI 与 Unix socket 同为可编程接口'；'外部调用时 CLI 能力降级'本轮无官方佐证 以下为原记录： CLI 只是 wrapper，Socket API 才是唯一稳定接口，外部调用时 CLI 能力降级。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 降级——依据：cmux 官方仓库 https://github.com/manaflow-ai/cmux 称 CLI 与 socket API 均可完成每个动作，并未表明 CLI 是降级 wrapper",
           "about_relations": [],
           "relations": []
@@ -24325,8 +24213,8 @@
       "category": "Vibe Coding 框架与工作流",
       "method_type": null,
       "decision_status": null,
-      "claims_count": 4,
-      "avg_confidence": 0.82,
+      "claims_count": 2,
+      "avg_confidence": 0.62,
       "claims": [
         {
           "id": "three-layer-plugin-architecture-c01",
@@ -24337,28 +24225,11 @@
           "source": "Vibe-Coding系列08：三层插件架构",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "\"Superpowers 是方法论、gstack 是工具箱\"是伪二分——两者都是 skill/tool 集合 + workflow 编排的混合体。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：作者对两框架的归类判断，库内无矛盾；Superpowers 发布说明显示其已含 agents 与 workflow skills https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md 与「伪二分」一致",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "three-layer-plugin-architecture-c02",
-          "statement": "三层定位——GSD/Superpowers/gstack",
-          "about": [
-            "three-layer-plugin-architecture"
-          ],
-          "source": "Vibe-Coding系列08：三层插件架构",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-12-20",
-          "confidence": 0.9,
-          "status": "active",
-          "evidence": "GSD 管\"做对的事情\"，Superpowers 管\"做事情的方法对\"，gstack 管\"做完能交付\"。",
-          "evidence_type": "产品与服务",
-          "review": "2026-12-20 确认——依据：三家官方仓库的自我定位与三层分工一致：[GSD Core](https://github.com/open-gsd/gsd-core)（GSD 已迁至 open-gsd，\"context-engineering and spec-driven development framework\"，用阶段循环驱动 agent）、[Superpowers](https://github.com/obra/superpowers)（\"a complete software development methodology for your coding agents\"）、[gstack](https://github.com/garrytan/gstack)（\"Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs\"）；三个官方来源是新的独立来源，置信度 +0.1",
           "about_relations": [],
           "relations": []
         },
@@ -24371,33 +24242,19 @@
           "source": "Vibe-Coding系列09：开源框架融合实践",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
-          "confidence": 0.9,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "框架融合不是\"装更多插件\"，而是设计清晰的职责边界和交接协议。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：作者的融合实践结论；Superpowers 上游 issue 也在讨论按模型能力调整流程 https://github.com/obra/superpowers/issues/2017，库内无矛盾",
-          "about_relations": [],
-          "relations": []
-        },
-        {
-          "id": "three-layer-plugin-architecture-c04",
-          "statement": "必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义",
-          "about": [
-            "three-layer-plugin-architecture"
-          ],
-          "source": "Vibe-Coding系列09：开源框架融合实践",
-          "first_seen": "2026-04-13",
-          "last_updated": "2026-11-07",
-          "confidence": 0.7,
-          "status": "active",
-          "evidence": "Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。",
-          "evidence_type": "产品与服务",
-          "review": "2026-11-07 确认——依据：Claude Code 官方 skills 文档：skill 的 name 与 description 常驻 context 用于匹配，CLAUDE.md 作为持久指令加载 Claude Code 官方文档 Skills https://code.claude.com/docs/en/skills（路由表有效性属作者实践，官方未直接背书「必须」）",
           "about_relations": [],
           "relations": []
         }
       ],
-      "related_claims": []
+      "related_claims": [
+        "gsd-five-step-workflow-c01",
+        "gsd-five-step-workflow-c02"
+      ]
     },
     {
       "id": "turn-taking",
@@ -26259,7 +26116,7 @@
       "method_type": "pipeline",
       "decision_status": null,
       "claims_count": 2,
-      "avg_confidence": 0.75,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "ai-adoption-six-step-evolution-c01",
@@ -26270,10 +26127,10 @@
           "source": "2026-04-15-周三",
           "first_seen": "2026-04-15",
           "last_updated": "2026-04-15",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "Mitchell Hashimoto 从怀疑到重度使用经历了 6 个阶段。核心不是工具本身的能力变化，而是使用者对边界认知的深化。每一步都需要实际投入时间去\"发现边界\"。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 AI 采纳（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
           "relations": []
@@ -26287,10 +26144,10 @@
           "source": "2026-04-15-周三",
           "first_seen": "2026-04-15",
           "last_updated": "2026-04-15",
-          "confidence": 0.7,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "实践者注意到 Step 4 与个人习惯不一致——部分开发者对代码质量有强控制欲，更倾向于自己完成后用 Agent review，而非直接委托。其余 5 步基本符合实际采纳路径。",
-          "evidence_type": "理论（长效）",
+          "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 AI 采纳（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
           "relations": []
@@ -26636,20 +26493,21 @@
       "method_type": "workflow",
       "decision_status": null,
       "claims_count": 2,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.75,
       "claims": [
         {
           "id": "gsd-five-step-workflow-c01",
           "statement": "三层定位——GSD/Superpowers/gstack",
           "about": [
-            "gsd-five-step-workflow"
+            "gsd-five-step-workflow",
+            "three-layer-plugin-architecture"
           ],
           "source": "Vibe-Coding系列08：三层插件架构",
           "first_seen": "2026-04-13",
           "last_updated": "2026-11-07",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "GSD 管\"做对的事情\"，Superpowers 管\"做事情的方法对\"，gstack 管\"做完能交付\"。",
+          "evidence": "GSD 管\"做对的事情\"，Superpowers 管\"做事情的方法对\"，gstack 管\"做完能交付\"。 2026-12-23 合并重复 Claim：three-layer-plugin-architecture-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 确认——依据：依据：Medium 对 Superpowers、GSD、gstack 的对比（第三方线索）https://medium.com/@tentenco/superpowers-gsd-and-gstack-what-each-claude-code-framework-actually-constrains-12a1560960ad ；官方仓库 https://github.com/gsd-build/get-shit-done 仍活跃（64.4k stars），GSD 定位为解决 context rot，与原文一致",
           "about_relations": [],
@@ -26659,14 +26517,15 @@
           "id": "gsd-five-step-workflow-c02",
           "statement": "必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义",
           "about": [
-            "gsd-five-step-workflow"
+            "gsd-five-step-workflow",
+            "three-layer-plugin-architecture"
           ],
           "source": "Vibe-Coding系列09：开源框架融合实践",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.5,
+          "confidence": 0.75,
           "status": "active",
-          "evidence": "Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。",
+          "evidence": "Claude Code 遇到泛指令时按路由表查表执行而非随机匹配。 2026-12-23 合并重复 Claim：three-layer-plugin-architecture-c04 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-12-13 待定——依据：库内较新的 [[Vibe-Coding系列14：Harness框架的Skill化收敛]] 讲触发路径时，把确定性入口归于 slash command（“命令即路由，不靠模型猜”），自然语言触发靠 agent 的 `description` 自动匹配，没有直接验证“CLAUDE.md 路由表消除 skill 匹配歧义”；仍无独立实测。连续两轮待定，建议裁决",
           "about_relations": [],
@@ -26697,14 +26556,15 @@
           "id": "gsd-project-scale-selection-c01",
           "statement": "项目复杂度应按 Context 信息量而非代码行数定级",
           "about": [
-            "gsd-project-scale-selection"
+            "gsd-project-scale-selection",
+            "framework-selection"
           ],
           "source": "Vibe-Coding系列06：GSD项目规模分级",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。",
+          "evidence": "50 行 LangGraph 编排文件可能比 500 行 CRUD 更复杂。 2026-12-23 合并重复 Claim：framework-selection-c03 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
@@ -26714,14 +26574,15 @@
           "id": "gsd-project-scale-selection-c02",
           "statement": "L1 项目不存在 Context Rot，GSD 是纯开销",
           "about": [
-            "gsd-project-scale-selection"
+            "gsd-project-scale-selection",
+            "framework-selection"
           ],
           "source": "Vibe-Coding系列06：GSD项目规模分级",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "单文件/脚本级项目应跳过 GSD 直接执行。",
+          "evidence": "单文件/脚本级项目应跳过 GSD 直接执行。 2026-12-23 合并重复 Claim：framework-selection-c04 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
@@ -26731,14 +26592,15 @@
           "id": "gsd-project-scale-selection-c03",
           "statement": "L2 项目是 GSD 的\"甜蜜点\"",
           "about": [
-            "gsd-project-scale-selection"
+            "gsd-project-scale-selection",
+            "framework-selection"
           ],
           "source": "Vibe-Coding系列06：GSD项目规模分级",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "项目足够复杂需要结构化，但又没复杂到触发 Context 上限。",
+          "evidence": "项目足够复杂需要结构化，但又没复杂到触发 Context 上限。 2026-12-23 合并重复 Claim：framework-selection-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
@@ -26787,7 +26649,7 @@
       "method_type": "workflow",
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.55,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "judgment-ledger-c01",
@@ -26801,7 +26663,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "能复述刚看过的报告说明理解了、记住了；换一个入口、换一套约束，在看到 Agent 答案之前还能提出自己的解释，挑出最能分辨对错的那项验证，证据出来后愿意改判，这才接近架构能力。这组指标是设计，还没有攒满一个季度的数据。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -26815,10 +26677,10 @@
           "source": "PKC系列03：Huabu与知识库的研究工作台",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.55,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "三条分别防三种自欺：事后补写预测会被结果带偏；五条以内的比例波动大，看起来像进步其实是噪声；只在原题上准是记住了答案。健脑房一文把它作为\"能计量\"那条原则的具体做法，与\"隔一段时间、换一道题\"的能力评估一致（[[human-ai-collaboration]]）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -26832,10 +26694,10 @@
           "source": "PKC系列03：Huabu与知识库的研究工作台",
           "first_seen": "2026-12-11",
           "last_updated": "2026-12-13",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "混在一起会让 Claim 带上个人的犹豫和误判，也让账本没法按问题类型汇总。研究简报里预测和改判两栏单独存，其余字段交给知识编译流程改 Claim（[[personal-knowledge-compiler-workflow]]）。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -27044,7 +26906,7 @@
       "method_type": "architecture-pattern",
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.83,
+      "avg_confidence": 0.67,
       "claims": [
         {
           "id": "orchestrator-pattern-multi-agent-c01",
@@ -27056,10 +26918,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-05-07",
-          "confidence": 0.8,
+          "confidence": 0.5,
           "status": "stale",
           "evidence": "Gateway 是纯通讯层（消息路由 + 心跳 + WebSocket），不做任何任务分解或调度决策。编排逻辑由用户指定的 Orchestrator Agent（一个普通 Node）通过 sessions_spawn 工具实现。来源：OpenClaw 官方 Sub-agents 文档 + Meta Intelligence 技术分析。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 待定——依据：官方 sub-agent 与 nesting 文档只描述 agent 侧编排，没有直接论述 Gateway 是否参与编排，本轮查不到能下结论的原文",
           "about_relations": [
             {
@@ -27080,10 +26942,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.8,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "**现行结论（2026-11-07 修订）**：“最深 5 层”与当前默认边界一致；但“推荐 2 层”只对应最初 changelog 里的 maxSpawnDepth: 2 示例，现行文档没有这条推荐。 以下为原记录： maxSpawnDepth 范围 1-5，默认 1（不允许嵌套）。设为 2 时 Orchestrator 获得 sessions_spawn 权限可 spawn worker。Depth 2 的 leaf worker 无 session 工具，不能再 spawn。每 session 最多 5 个活跃子 Agent（maxChildrenPerAgent），全局并发上限默认 8。来源：OpenClaw 官方文档 docs.openclaw.ai/tools/subagents。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 修订——依据：依据：OpenClaw 官方文档 Nested sub-agents https://docs.openclaw.ai/tools/subagents/nesting （extract 原文）：默认深度边界为 5，depth 1 起默认即 orchestrator，maxSpawnDepth 可配置，每个会话 maxChildrenPerAgent 默认 5",
           "about_relations": [],
           "relations": []
@@ -27097,10 +26959,10 @@
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
           "last_updated": "2026-11-07",
-          "confidence": 0.9,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "`sessions_spawn` 始终非阻塞，返回 `{ status: \"accepted\", runId, childSessionKey }`。Orchestrator 通过 sessions_list 监控和 sessions_result 收集结果。这种设计使编排者可以发出多个并行 spawn 而不必等待。",
-          "evidence_type": "产品与服务",
+          "evidence_type": "",
           "review": "2026-11-07 确认——依据：依据：OpenClaw 官方 Sub-agents 文档 https://docs.openclaw.ai/tools/subagents 说明 sub-agent 是后台运行并向请求方 announce 结果；参数教程 https://www.stanza.dev/courses/openclaw-automation/sub-agents/openclaw-automation-sessions-spawn 说明立即返回（第三方，仅作线索；accepted 字面值未核）",
           "about_relations": [],
           "relations": []
@@ -27255,7 +27117,7 @@
       "method_type": "workflow",
       "decision_status": null,
       "claims_count": 2,
-      "avg_confidence": 0.65,
+      "avg_confidence": 0.62,
       "claims": [
         {
           "id": "presentation-preparation-c01",
@@ -27266,10 +27128,10 @@
           "source": "魏斯曼演讲大师课读书笔记：结构、开场与串联",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.7,
+          "confidence": 0.75,
           "status": "active",
           "evidence": "作者审客户演讲稿时什么都不看、不听，先问这四个问题，建议读者每次演讲都先问自己并一一回答。对照我自己：准备得好的分享都先回答过前两个问题（讲给领导是要他对技术路线有判断还是要资源；同一个 agent runtime，平台架构师、安全团队、业务负责人关心的不同），只是没写下来。后两个以前想得少：习惯先堆材料、一边写一边调顺序。书里的顺序是倒过来的——先归类出石柱、选好结构，再往石柱里填材料，这样不容易写到一半发现两节在讲同一件事。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -27284,10 +27146,10 @@
           "source": "",
           "first_seen": "2026-11-22",
           "last_updated": "2026-11-24",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "十个阶段（场合、目的、听众与诉求、主线问题、头脑风暴、罗马石柱、叙述结构、开场白、串联与收尾、逐页大纲），一次只推进一个：先听用户说，再给草案和追问，用户确认了才往下；讨论中简报实时写进 `briefs/<日期>-<题目>.md`。另有审稿模式：给已有的 PPT、大纲或文章，按书里的做法诊断并给出按影响排序的改进建议。这正是 [[skill-pattern]] 里的 Inversion 模式（输入控制，先提问再行动），用来避免\"直接生成一份看起来完整、但目的和结构没想清楚的 PPT\"。skill 已发布，可在 Claude Code、Codex 与 Claude 桌面端安装；还没有用它准备过一场真实演讲，置信度先给 0.6。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [
             {
@@ -27955,7 +27817,7 @@
       "method_type": "workflow",
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.56,
+      "avg_confidence": 0.5,
       "claims": [
         {
           "id": "six-layer-thinking-loop-c01",
@@ -27971,7 +27833,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "文章原话：\"这六层是为了练习方便整合出来的，不是心理学里公认的量表。\"闭环的说法与作者在《控制论与科学方法论》里的论述一致——科学方法本身就是这样一个闭环（见 [[negative-feedback]]）。引用本方法时应保留这一限定，不要把六层说成某个理论的标准分层。 合并自 negative-feedback-c06（2026-12-21）：L6 复盘时区分判断错、执行错还是运气，再带着更新过的认知重新观察；实践是下一轮觉察的起点，不是思考的终点。只分析、只阅读而不行动，就没有现实反馈，思考成了无限循环——相当于没有误差信号的开环。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "2026-12-21 合并——并入重复 Claim negative-feedback-c06（已删除），保留本条",
           "about_relations": [
             {
@@ -27991,10 +27853,10 @@
           "source": "如何训练自己的思考",
           "first_seen": "2026-11-29",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "走查示例\"为什么很多企业在 AI 上投入不少、业务上看不到价值\"：L2 把它改写成\"为什么部分企业在投入不断增加时，没能把投入转化成可持续的流程改善和可衡量的业务成果\"，并追问价值指什么、投入指什么、成功指什么、看多长时间。第一次实践里，L1 坚持\"我说的是事实\"，拆开后才看到一句话里混着事实、评判和对方在意的东西；L2 把\"说话太直接\"拆成要保留的（真诚）和要改的（想到答案就直接说出口）——定义一做清楚，后面的改法就出来了。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -28011,7 +27873,7 @@
           "confidence": 0.5,
           "status": "active",
           "evidence": "走查里的三个假设：H1 员工能力不足 → 培训、带着做 → 看任务完成质量与耗时；H2 流程没变 → 重新设计流程与分工 → 看周期、成本、流程质量；H3 激励机制不匹配 → 调整管理与考核 → 看采用率、持续使用、业务成果。L4 的模型（技术能力 → 流程重设计 → 组织机制约束 → 业务结果）标明只是待验证的分析模型。skill 化后，L5 的产出固定为：相对最优的选项、依赖的假设、一周内的最小验证、回看日期。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -28025,10 +27887,10 @@
           "source": "把六层思考用在人身上",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "术语出自 Bryan Caplan（据文章，未核原文）。1 分是故意挑一个最弱、最好驳的说法。第一次写得 4 分：最硬的那条证据被用对方的逻辑反过来解释了一遍，一个原本当作\"逃避\"的举动被解释成合理提议；差的一分是对方最可能说出口的\"你从一开始就对我有成见\"——不需要事实支撑就能成立，最难回应。两点观察：反方里的理由对方早就当面说过，只是没被放进自己的判断；替对方把话想全不等于同意或退让，想全了再直说，话更准、也更难被驳回。",
-          "evidence_type": "实测经验",
+          "evidence_type": "",
           "review": "",
           "about_relations": [],
           "relations": []
@@ -28043,10 +27905,10 @@
           "source": "实然与应然：中间那条原则",
           "first_seen": "2026-11-30",
           "last_updated": "2026-12-02",
-          "confidence": 0.6,
+          "confidence": 0.5,
           "status": "active",
           "evidence": "想乱的具体原因：\"谁更可能判断正确\"\"谁有权决定\"\"出了错谁能纠正\"轮流成了讨论中心，却用的是同一个\"谁\"。封桥一例里，\"桥是否安全\"\"应不应该封\"\"谁有权下令封\"是三个问题，依据不同。第三句写出来就知道往哪里挖：争危险程度就补证据，争多大风险值得全城绕行就摆利害，争谁有权封就查授权。理论依据见 [[is-ought-problem]]。",
-          "evidence_type": "理论",
+          "evidence_type": "",
           "review": "",
           "about_relations": [
             {
@@ -29749,20 +29611,21 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 2,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.62,
       "claims": [
         {
           "id": "spec-driven-vs-methodology-framework-c01",
           "statement": "规范驱动与方法论框架互补不可互替",
           "about": [
-            "spec-driven-vs-methodology-framework"
+            "spec-driven-vs-methodology-framework",
+            "framework-selection"
           ],
           "source": "Vibe-Coding系列04：流程框架选择指南",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "规范驱动（GSD/SpecKit/OpenSpec）解决\"做什么\"，方法论（Superpowers）解决\"怎么做\"。",
+          "evidence": "规范驱动（GSD/SpecKit/OpenSpec）解决\"做什么\"，方法论（Superpowers）解决\"怎么做\"。 2026-12-23 合并重复 Claim：framework-selection-c01 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
           "about_relations": [],
@@ -29772,14 +29635,15 @@
           "id": "spec-driven-vs-methodology-framework-c02",
           "statement": "GSD/SpecKit/OpenSpec 只能三选一",
           "about": [
-            "spec-driven-vs-methodology-framework"
+            "spec-driven-vs-methodology-framework",
+            "framework-selection"
           ],
           "source": "Vibe-Coding系列04：流程框架选择指南",
           "first_seen": "2026-04-13",
           "last_updated": "2026-04-13",
-          "confidence": 0.5,
+          "confidence": 0.75,
           "status": "active",
-          "evidence": "三者功能高度重叠（都管\"做什么\"），Superpowers 管\"怎么做\"几乎必选搭配。",
+          "evidence": "三者功能高度重叠（都管\"做什么\"），Superpowers 管\"怎么做\"几乎必选搭配。 2026-12-23 合并重复 Claim：framework-selection-c02 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "",
           "review": "2026-12-06 待定——依据：本轮仍无官方表述：GSD 已迁 [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core)（topics 含 spec-driven-development，与 SpecKit / OpenSpec 同类重叠成立）；\"一个规划工具 + Superpowers\"的组合说法只见于第三方（spec-coding.dev、specroot.io、bswen，后者注明 Superpowers 与 OpenSpec 合用\"not officially documented\"），不能单独支撑结论。连续两轮待定",
           "about_relations": [],
