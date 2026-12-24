@@ -67,8 +67,8 @@
 <line x1="910" y1="640" x2="910" y2="696" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
 <rect x="60" y="700" width="540" height="96" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
 <text x="84" y="734" font-size="17" font-weight="700" fill="#1f2937">SPARQL 查询</text>
-<text x="84" y="762" font-size="14" fill="#374151">查补全后的图；本体也是三元组，规则本身也能查</text>
-<text x="84" y="784" font-size="13" fill="#0f766e" font-family="Menlo, Consolas, monospace">?x mf:isA+ n:rag-architecture-comparison</text>
+<text x="84" y="762" font-size="14" fill="#374151">查补全后的图：不带 +，一步也能查到 OA-RAG 是一种 RAG</text>
+<text x="84" y="784" font-size="13" fill="#0f766e" font-family="Menlo, Consolas, monospace">?x mf:isA n:rag-architecture-comparison</text>
 <rect x="640" y="700" width="540" height="96" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
 <text x="664" y="734" font-size="17" font-weight="700" fill="#1f2937">违反报告</text>
 <text x="664" y="762" font-size="14" fill="#374151">每条写明哪个节点或 Claim、违反了哪个形状</text>
