@@ -135,6 +135,11 @@ SPARQL 自己不做推理，推理有两种接法：
 
 两种方式的取舍：先推理、结果存进图，查询简单，所有工具都看得到推出的边，代价是数据膨胀、改一条边要重算它推出的结果；查询时改写，图里只存人写下的边，代价是每次查询都要改写，规则复杂了不好改写。规则少、数据小的时候两种都行；问答检索本来就在查询时沿边走，接本体时用改写更自然。
 
+SPARQL、Cypher、GQL 这些图查询语言，本身都只是**图层面的查询**：做模式匹配，沿边走。Cypher 写 `-[:PART_OF*]->`、GQL 写量化路径，和 SPARQL 的 `+` 一样，图里有什么边就走什么边，语言本身不知道哪种关系该走、哪种不该走。差别在旁边有没有标准的语义层：
+
+- **RDF 这一侧**，OWL 和 SHACL 都是 W3C 标准，规则和数据一样是三元组，存在同一张图里；W3C 还专门规定了 SPARQL 在 RDFS、OWL 2 RL 等推理语义下怎么回答查询（SPARQL 1.1 Entailment Regimes）。
+- **属性图这一侧**，GQL（ISO/IEC 39075:2024）的"图类型"能规定有哪些节点类型、边类型、边的两端能接什么，管的是校验，没有"哪种关系可传递"这类推理语义。Neo4j 的 neosemantics 能导入 OWL，只做基础的 RDFS 推理（标签推断、子类层级）；维护者明确说不打算做完整的 OWL 推理，要的话在外面推理完再把结果导进来。
+
 ### 推理和校验是两回事
 
 OWL 和 SHACL 都读同一份数据，做的事方向相反：
@@ -160,6 +165,12 @@ OWL 和 SHACL 都读同一份数据，做的事方向相反：
 全库导出 207 个节点、870 条边、1317 条 Claim，共 28,661 个三元组，约 1 秒。
 
 ## 三、十一种关系，按逻辑性质分三组
+
+先看不加约束会怎样。全库 207 个节点、870 条边，如果任何边都能一路走下去：按方向走，能连到 36,451 对节点，占全部可能节点对（207 × 206 = 42,642）的 85%；不分方向走，正好 42,642 对，每个节点都能走到其他所有节点。什么都和什么有关，就等于没有提供信息。
+
+GraphRAG 就处在这种状态：它抽出的关系没有类型，只有一句描述和一个权重，没法说哪种边能接着走、哪种不能。它控制多跳带来的噪声，靠的是限制跳数、按权重排序、做社区摘要，属于统计上的控制。我在问答检索里看到的也是这样：沿关系走到的邻居 Claim 加分很低，等于用排序把多跳的噪声压住了。本体换了一个思路，按语义控制：先定好哪种关系沿着走下去仍然成立，只让那几种走。
+
+这样图会"精简"，要分两层看。推理和检索这一层，只有声明了可传递的关系才往下走，推出来的、检索带进来的东西少而准；把推理结果存进图，数据也几乎不膨胀。写入这一层，SHACL 不让表外的关系类型、成环的边、镜像边、写反的边写进来，存下的边更干净，但不会变少，存的仍是人写下的那 870 条。代价是用召回换准确：组成不传递，要一整棵子树就得在查询里明确写 `partOf+`。
 
 [02](Enterprise-Knowledge-Center系列02：节点与关系的定义.md) 里十一种关系是按意思分的，每种有一条判断标准。到了本体里，要再按另一个维度分一次：**逻辑性质**。推理机不认意思，只认性质：
 
@@ -230,10 +241,14 @@ OWL 和 SHACL 都读同一份数据，做的事方向相反：
 - [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)——按本体检索 Claim，沿关系走一步的实测
 - [PKC 系列 04：用本体的眼光看 Mindforge](../pkc/PKC系列04：用本体的眼光看Mindforge.md)——TBox 与 ABox，四级台阶
 - [Ontology 系列 02：本体能翻译成多少 SQL](../Ontology/Ontology系列02：本体能翻译成多少SQL.md)
+- [GraphRAG 系列 01：GraphRAG 的图和本体的图](../graph/GraphRAG系列01：GraphRAG的图和本体的图.md)——GraphRAG 的关系没有类型
 - [RDF 1.1 Turtle](https://www.w3.org/TR/turtle/)
 - [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/owl2-profiles/)
 - [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/)
 - [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/)
+- [SPARQL 1.1 Entailment Regimes](https://www.w3.org/TR/sparql11-entailment/)
+- [ISO/IEC 39075:2024 GQL](https://www.iso.org/standard/76120.html)
+- [Neosemantics：Any plan to add ontological reasoning?](https://github.com/neo4j-labs/neosemantics/issues/163)
 - [SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/)
 - [GraphDB Reasoning](https://graphdb.ontotext.com/documentation/standard/reasoning.html)
 - [Stardog Inference Engine](https://docs.stardog.com/inference-engine/index)
