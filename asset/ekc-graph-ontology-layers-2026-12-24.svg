@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" width="1240" height="800" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+  <rect width="1240" height="800" fill="#faf7f0"/>
+  <text x="48" y="58" font-size="26" font-weight="700" fill="#2b2b2b">图、本体、形状、引擎：各管一件事</text>
+  <text x="48" y="90" font-size="15" fill="#6b6459">从下往上读：图存事实，本体说这些事实属于哪些类、关系有什么性质，形状规定数据必须长什么样，引擎拿这几个文件干活</text>
+
+  <!-- 左侧括注 -->
+  <g font-size="15" fill="#6b6459">
+    <path d="M196 370 h-14 v130 h14" fill="none" stroke="#9a907f" stroke-width="1.5"/>
+    <text x="54" y="414">本体</text>
+    <text x="54" y="436">＝类型层</text>
+    <text x="54" y="458">＋公理</text>
+    <path d="M196 238 h-14 v112 h14" fill="none" stroke="#9a907f" stroke-width="1.5"/>
+    <text x="54" y="288">校验</text>
+    <text x="54" y="310">（另一回事）</text>
+    <path d="M196 518 h-14 v100 h14" fill="none" stroke="#9a907f" stroke-width="1.5"/>
+    <text x="54" y="566">图＝数据</text>
+    <text x="54" y="588">（ABox）</text>
+  </g>
+
+  <!-- 第 4 层：引擎 -->
+  <g>
+    <rect x="210" y="118" width="700" height="100" rx="10" fill="#efe9f6" stroke="#7a5ea8" stroke-width="2"/>
+    <text x="232" y="148" font-size="18" font-weight="700" fill="#4b3576">④ 引擎：拿文件干活</text>
+    <rect x="232" y="162" width="206" height="42" rx="6" fill="#ffffff" stroke="#b9a6d8"/>
+    <text x="248" y="189" font-size="15" fill="#2b2b2b">推理机 owlrl：补边</text>
+    <rect x="452" y="162" width="226" height="42" rx="6" fill="#ffffff" stroke="#b9a6d8"/>
+    <text x="466" y="189" font-size="15" fill="#2b2b2b">SHACL 引擎：报违反</text>
+    <rect x="692" y="162" width="198" height="42" rx="6" fill="#ffffff" stroke="#b9a6d8"/>
+    <text x="708" y="189" font-size="15" fill="#2b2b2b">SPARQL：沿边查</text>
+  </g>
+
+  <!-- 第 3 层：形状 -->
+  <g>
+    <rect x="210" y="238" width="700" height="112" rx="10" fill="#fbefe2" stroke="#c07a2c" stroke-width="2"/>
+    <text x="232" y="268" font-size="18" font-weight="700" fill="#8a5213">③ 形状（SHACL）：数据必须长什么样</text>
+    <text x="232" y="296" font-size="15" fill="#2b2b2b">封闭世界：要求有的，缺了就报违反；只检查，不补任何东西</text>
+    <text x="232" y="322" font-size="15" fill="#2b2b2b">例：Claim 的等级只能三档之一；决策不能做"理论基础"的起点；层级不能成环</text>
+  </g>
+
+  <!-- 第 2 层：本体 -->
+  <g>
+    <rect x="210" y="370" width="700" height="130" rx="10" fill="#e3f1ee" stroke="#2f8f7f" stroke-width="2"/>
+    <text x="232" y="400" font-size="18" font-weight="700" fill="#1d6457">② 本体（OWL，TBox）：有哪些类、关系有什么性质</text>
+    <text x="232" y="428" font-size="15" fill="#2b2b2b">类型层：概念、方法、决策三类，两两互斥；十一种关系，都归在"有关联"下面</text>
+    <text x="232" y="454" font-size="15" fill="#2b2b2b">公理：只有"是一种"可传递，"对比"对称，其余不推</text>
+    <text x="232" y="480" font-size="15" fill="#2b2b2b">开放世界：没写的不等于不存在；可以先于数据写好，也可以给别人复用</text>
+  </g>
+
+  <!-- 第 1 层：图 -->
+  <g>
+    <rect x="210" y="518" width="700" height="100" rx="10" fill="#e6edf6" stroke="#3f6ea8" stroke-width="2"/>
+    <text x="232" y="548" font-size="18" font-weight="700" fill="#244a78">① 图：存人写下的事实</text>
+    <text x="232" y="576" font-size="15" fill="#2b2b2b">207 个节点、870 条边、1317 条 Claim（2026-12-24 的库）</text>
+    <text x="232" y="600" font-size="15" fill="#2b2b2b">例：Kata Containers 组成 agent-sandbox；OA-RAG 是一种 Agentic RAG</text>
+  </g>
+
+  <!-- 贯穿各层：全局标识 -->
+  <g>
+    <rect x="210" y="640" width="700" height="62" rx="10" fill="#f1ede4" stroke="#9a907f" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="232" y="668" font-size="16" font-weight="700" fill="#4d473d">贯穿各层：全局标识（IRI）与共享词表</text>
+    <text x="232" y="690" font-size="14" fill="#4d473d">每个节点、每种关系都有一个全局唯一的名字，别的系统引用时不会认错</text>
+  </g>
+
+  <!-- 右侧：Mindforge 文件 -->
+  <g font-size="14">
+    <text x="950" y="140" font-size="16" font-weight="700" fill="#2b2b2b">在 Mindforge 里对应</text>
+    <line x1="910" y1="168" x2="944" y2="168" stroke="#7a5ea8" stroke-width="1.5"/>
+    <text x="950" y="164" fill="#2b2b2b">rdf_check.py</text>
+    <text x="950" y="184" fill="#6b6459">手动跑：校验 + 推理</text>
+
+    <line x1="910" y1="294" x2="944" y2="294" stroke="#c07a2c" stroke-width="1.5"/>
+    <text x="950" y="290" fill="#2b2b2b">shapes.ttl</text>
+    <text x="950" y="310" fill="#6b6459">和 ontology.ttl 同源生成</text>
+
+    <line x1="910" y1="434" x2="944" y2="434" stroke="#2f8f7f" stroke-width="1.5"/>
+    <text x="950" y="420" fill="#2b2b2b">ontology.ttl</text>
+    <text x="950" y="440" fill="#6b6459">由 _relations.md 的</text>
+    <text x="950" y="460" fill="#6b6459">关系表生成，进 git</text>
+
+    <line x1="910" y1="568" x2="944" y2="568" stroke="#3f6ea8" stroke-width="1.5"/>
+    <text x="950" y="556" fill="#2b2b2b">wiki/ 下的节点与 Claim</text>
+    <text x="950" y="576" fill="#6b6459">Markdown 是正本</text>
+    <text x="950" y="596" fill="#6b6459">需要时导出成 RDF</text>
+  </g>
+
+  <text x="48" y="756" font-size="14" fill="#6b6459">GraphRAG 基本只有第 ① 层（实体有类型，关系没有），靠统计控制噪声；加上本体和形状（②③），按关系的性质决定哪些边能走、哪些数据能写进来</text>
+</svg>
