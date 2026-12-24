@@ -19,7 +19,8 @@ tags:
 > 3. [Enterprise Knowledge Center 系列 03：Claim 的定义](Enterprise-Knowledge-Center系列03：Claim的定义.md)（一条 Claim 由什么组成、证据怎么记、什么句子才算）
 > 4. [Enterprise Knowledge Center 系列 04：打分与演进](Enterprise-Knowledge-Center系列04：打分与演进.md)（等级怎么算、什么时候过期、怎么随证据变化）
 > 5. **本文：使用与维护**（别人怎么用、划不划算、日常怎么维护）
-> 6. [Enterprise Knowledge Center 系列 06：从图谱到本体](Enterprise-Knowledge-Center系列06：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
+> 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
+> 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 

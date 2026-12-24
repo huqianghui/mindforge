@@ -1,5 +1,5 @@
 ---
-title: Enterprise Knowledge Center 系列 06：从图谱到本体
+title: Enterprise Knowledge Center 系列 07：从图谱到本体
 description: 图谱里早就有类、关系和论断，缺的是机器能执行的规则——规则写在给人看的文档里，只有我自己的脚本认得。把规则写成标准文件以后，OWL 本体交给推理机，SHACL 形状交给校验引擎，SPARQL 去查，外部工具不用读我的代码就知道哪些关系能传递、数据必须长什么样。十一种关系按逻辑性质分三组，只有"是一种"可传递，"对比"对称，组成、扩展、归属都不传递；两个标准文件都由同一张关系表生成，表改了文件没跟上，提交就被拒绝。全库导出 28,661 个三元组，SHACL 违反 0 条，埋 10 类错全部报出。
 created: 2026-12-24
 tags:
@@ -12,7 +12,7 @@ tags:
   - sparql
 ---
 
-# Enterprise Knowledge Center 系列 06：从图谱到本体
+# Enterprise Knowledge Center 系列 07：从图谱到本体
 
 > **Enterprise Knowledge Center 系列文章**
 > 1. [Enterprise Knowledge Center 系列 01：设计初衷与原则](Enterprise-Knowledge-Center系列01：设计初衷与原则.md)（为什么要编译知识，六条原则）
@@ -20,7 +20,8 @@ tags:
 > 3. [Enterprise Knowledge Center 系列 03：Claim 的定义](Enterprise-Knowledge-Center系列03：Claim的定义.md)（一条 Claim 由什么组成、证据怎么记、什么句子才算）
 > 4. [Enterprise Knowledge Center 系列 04：打分与演进](Enterprise-Knowledge-Center系列04：打分与演进.md)（等级怎么算、什么时候过期、怎么随证据变化）
 > 5. [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)（别人怎么用、划不划算、日常怎么维护）
-> 6. **本文：从图谱到本体**（把规则写成标准文件，让推理机、校验引擎和查询直接用）
+> 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
+> 7. **本文：从图谱到本体**（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -166,11 +167,7 @@ OWL 和 SHACL 都读同一份数据，做的事方向相反：
 
 ## 三、十一种关系，按逻辑性质分三组
 
-先看不加约束会怎样。全库 207 个节点、870 条边，如果任何边都能一路走下去：按方向走，能连到 36,451 对节点，占全部可能节点对（207 × 206 = 42,642）的 85%；不分方向走，正好 42,642 对，每个节点都能走到其他所有节点。什么都和什么有关，就等于没有提供信息。
-
-GraphRAG 就处在这种状态：它抽出的关系没有类型，只有一句描述和一个权重，没法说哪种边能接着走、哪种不能。它控制多跳带来的噪声，靠的是限制跳数、按权重排序、做社区摘要，属于统计上的控制。我在问答检索里看到的也是这样：沿关系走到的邻居 Claim 加分很低，等于用排序把多跳的噪声压住了。本体换了一个思路，按语义控制：先定好哪种关系沿着走下去仍然成立，只让那几种走。
-
-这样图会"精简"，要分两层看。推理和检索这一层，只有声明了可传递的关系才往下走，推出来的、检索带进来的东西少而准；把推理结果存进图，数据也几乎不膨胀。写入这一层，SHACL 不让表外的关系类型、成环的边、镜像边、写反的边写进来，存下的边更干净，但不会变少，存的仍是人写下的那 870 条。代价是用召回换准确：组成不传递，要一整棵子树就得在查询里明确写 `partOf+`。
+不加约束时，任何边都能一路走下去，几乎每个节点都连得到其他所有节点；GraphRAG 靠跳数、权重、社区摘要在统计上压住这种噪声，本体则先定好哪种关系能走。这部分的数字和两种做法的对比见 [06](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)，这里只讲哪种关系能走。
 
 [02](Enterprise-Knowledge-Center系列02：节点与关系的定义.md) 里十一种关系是按意思分的，每种有一条判断标准。到了本体里，要再按另一个维度分一次：**逻辑性质**。推理机不认意思，只认性质：
 
@@ -239,6 +236,7 @@ GraphRAG 就处在这种状态：它抽出的关系没有类型，只有一句�
 
 - [Enterprise Knowledge Center 系列 02：节点与关系的定义](Enterprise-Knowledge-Center系列02：节点与关系的定义.md)——十一种关系的判断标准，"是一种"和"归属"的来由
 - [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)——按本体检索 Claim，沿关系走一步的实测
+- [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)——图、本体、校验各管什么，和 GraphRAG 的区别
 - [PKC 系列 04：用本体的眼光看 Mindforge](../pkc/PKC系列04：用本体的眼光看Mindforge.md)——TBox 与 ABox，四级台阶
 - [Ontology 系列 02：本体能翻译成多少 SQL](../Ontology/Ontology系列02：本体能翻译成多少SQL.md)
 - [GraphRAG 系列 01：GraphRAG 的图和本体的图](../graph/GraphRAG系列01：GraphRAG的图和本体的图.md)——GraphRAG 的关系没有类型

@@ -361,7 +361,8 @@
 - [Enterprise Knowledge Center 系列 03：Claim 的定义](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列03：Claim的定义.md)
 - [Enterprise Knowledge Center 系列 04：打分与演进](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列04：打分与演进.md)
 - [Enterprise Knowledge Center 系列 05：使用与维护](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列05：使用与维护.md)
-- [Enterprise Knowledge Center 系列 06：从图谱到本体](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列06：从图谱到本体.md)
+- [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)
+- [Enterprise Knowledge Center 系列 07：从图谱到本体](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列07：从图谱到本体.md)
 
 ### Notes/Ontology
 
