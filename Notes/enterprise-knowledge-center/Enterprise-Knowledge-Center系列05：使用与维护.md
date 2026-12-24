@@ -21,6 +21,9 @@ tags:
 > 5. **本文：使用与维护**（别人怎么用、划不划算、日常怎么维护）
 > 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
+> 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（22 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成四次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -128,6 +131,7 @@ tags:
 
 - [Enterprise Knowledge Center 系列 01：设计初衷与原则](Enterprise-Knowledge-Center系列01：设计初衷与原则.md)——规则必须能执行，使用端按本体检索的设想
 - [Enterprise Knowledge Center 系列 04：打分与演进](Enterprise-Knowledge-Center系列04：打分与演进.md)——等级怎么算，风险备注
+- [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)——这九步落到 Azure SQL 与 AI Search 之后的实现、评测与耗时
 - [PKC 系列 03：Huabu 与知识库的研究工作台](../pkc/PKC系列03：Huabu与知识库的研究工作台.md)——从发现差距到拿到证据
 - [论文阅读：OG-RAG](../../paper/2026-12-14-OG-RAG.md)——用领域本体整理事实，整组检索
 - [论文阅读：OA-RAG](../../paper/2026-12-14-OA-RAG.md)——让 Agent 查 OWL 本体和推理结果

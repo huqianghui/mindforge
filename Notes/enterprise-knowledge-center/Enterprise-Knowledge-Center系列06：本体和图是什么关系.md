@@ -21,6 +21,9 @@ tags:
 > 5. [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)（别人怎么用、划不划算、日常怎么维护）
 > 6. **本文：本体和图是什么关系**（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
+> 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（22 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成四次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
 
 图、知识图谱、本体、GraphRAG，这几个词经常混在一起用。我做 Mindforge 的时候，节点、边、Claim 都有了，还是会反复问自己：这算图还是算本体？多出来的那部分到底是什么？为什么不直接建一张 GraphRAG 的图？把这几个问题的答案写下来，后面讲 OWL 和 SHACL 的时候，才知道每个文件放在哪一层。
 

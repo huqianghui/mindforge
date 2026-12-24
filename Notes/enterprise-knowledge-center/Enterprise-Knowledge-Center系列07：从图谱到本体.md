@@ -22,6 +22,9 @@ tags:
 > 5. [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)（别人怎么用、划不划算、日常怎么维护）
 > 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. **本文：从图谱到本体**（把规则写成标准文件，让推理机、校验引擎和查询直接用）
+> 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（22 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成四次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -238,6 +241,7 @@ OWL 和 SHACL 都读同一份数据，做的事方向相反：
 - [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)——按本体检索 Claim，沿关系走一步的实测
 - [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)——图、本体、校验各管什么，和 GraphRAG 的区别
 - [PKC 系列 04：用本体的眼光看 Mindforge](../pkc/PKC系列04：用本体的眼光看Mindforge.md)——TBox 与 ABox，四级台阶
+- [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)——关系类型的逻辑性质落成 relation_types 表
 - [Ontology 系列 02：本体能翻译成多少 SQL](../Ontology/Ontology系列02：本体能翻译成多少SQL.md)
 - [GraphRAG 系列 01：GraphRAG 的图和本体的图](../graph/GraphRAG系列01：GraphRAG的图和本体的图.md)——GraphRAG 的关系没有类型
 - [RDF 1.1 Turtle](https://www.w3.org/TR/turtle/)

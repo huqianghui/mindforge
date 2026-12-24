@@ -363,6 +363,9 @@
 - [Enterprise Knowledge Center 系列 05：使用与维护](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列05：使用与维护.md)
 - [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)
 - [Enterprise Knowledge Center 系列 07：从图谱到本体](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列07：从图谱到本体.md)
+- [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)
+- [Enterprise Knowledge Center 系列 09：知识怎么进库](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列09：知识怎么进库.md)
+- [Enterprise Knowledge Center 系列 10：问题怎么被回答](Notes/enterprise-knowledge-center/Enterprise-Knowledge-Center系列10：问题怎么被回答.md)
 
 ### Notes/Ontology
 
