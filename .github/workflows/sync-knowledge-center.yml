@@ -1,0 +1,79 @@
+# 知识中心同步：正本（本仓库 main）一变，图和本体进 Azure SQL、文章段落进 Azure AI Search。
+# 设计见 mindforge-managed-app 的 docs/17 §2；同步脚本在那个仓库的 scripts/ 下。
+# 身份：GitHub OIDC 联合凭据 → 应用 gh-mindforge-sync（无密钥）；SQL 用户 kg_sync 角色、嵌入部署调用、索引写入三处权限。
+name: Sync knowledge center
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - 'Notes/**'
+      - 'Azure/**'
+      - 'paper/**'
+      - 'book/**'
+      - 'product/**'
+  schedule:
+    - cron: '0 13 * * *'   # 每天 21:00（北京时间）兜底
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '忽略 chunk_state，全部文章重算向量重推'
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: sync-knowledge-center
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout mindforge (正本)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout managed-app (同步脚本)
+        uses: actions/checkout@v4
+        with:
+          repository: huqianghui/mindforge-managed-app
+          path: .managed-app
+          sparse-checkout: |
+            scripts
+            infra/sql
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps and sqlcmd
+        run: |
+          pip install --quiet requests pyyaml
+          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
+          echo "deb [arch=amd64] https://packages.microsoft.com/ubuntu/22.04/prod jammy main" | sudo tee /etc/apt/sources.list.d/microsoft-prod.list >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq sqlcmd >/dev/null
+          sqlcmd --version
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: 图和本体 → Azure SQL
+        run: python3 .managed-app/scripts/sync-sql.py --repo "$GITHUB_WORKSPACE" --no-pull
+
+      - name: 文章段落 → Azure AI Search
+        run: python3 .managed-app/scripts/sync-chunks.py --repo "$GITHUB_WORKSPACE" --no-pull ${{ inputs.full && '--full' || '' }}
+
+      - name: Summary
+        if: always()
+        run: echo "mindforge@${GITHUB_SHA::7} synced at $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
