@@ -56,9 +56,10 @@ jobs:
       - name: Install Python deps and sqlcmd
         run: |
           pip install --quiet requests pyyaml
-          curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo tee /etc/apt/trusted.gpg.d/microsoft.asc >/dev/null
-          echo "deb [arch=amd64] https://packages.microsoft.com/ubuntu/22.04/prod jammy main" | sudo tee /etc/apt/sources.list.d/microsoft-prod.list >/dev/null
-          sudo apt-get update -qq && sudo apt-get install -y -qq sqlcmd >/dev/null
+          # apt 源里的 go-sqlcmd 停在 v1.5.0，解析几 MB 的单行 EXEC 会报 "Syntax error at line 1"；
+          # 直接装与本机一致的 GitHub Release 版本（v1.11.0）。
+          curl -sSL -o /tmp/sqlcmd.tar.bz2 https://github.com/microsoft/go-sqlcmd/releases/download/v1.11.0/sqlcmd-linux-amd64.tar.bz2
+          sudo tar -xjf /tmp/sqlcmd.tar.bz2 -C /usr/local/bin sqlcmd
           sqlcmd --version
 
       - name: Azure login (OIDC)
