@@ -75,6 +75,9 @@ jobs:
       - name: 文章段落 → Azure AI Search
         run: python3 .managed-app/scripts/sync-chunks.py --repo "$GITHUB_WORKSPACE" --no-pull ${{ inputs.full && '--full' || '' }}
 
+      - name: 派生数据（目录、统计、时间轴、学习路径、周报）→ Azure SQL
+        run: python3 .managed-app/scripts/sync-derived.py --repo "$GITHUB_WORKSPACE" --no-pull
+
       - name: Summary
         if: always()
         run: echo "mindforge@${GITHUB_SHA::7} synced at $(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
