@@ -241,7 +241,7 @@ A 是针对问题 B 的解决方案或缓解手段。方向是**方案 → 问�
 | 标记满 30 天，仍无 Claim、无人批 | 到期复核 | 每周 `/loop-hygiene` 全部列进 LOOP_STATE「🔗 待挂边的 Claim」，`/evolve-wiki` 逐条三选一：补 Claim / 批准 / 退役 |
 | 标记满 90 天，仍无 Claim、无人批 | 拟退役 | 列为拟退役，`/evolve-wiki` 确认后删行、记理由；不自动删 |
 
-标记日期取 source 节点修改记录里最近一条"改为候选 / 新增候选 [[A]] `t` [[B]]"的时间。`python3 wiki/scripts/claims.py edges --candidates [--due 30] [--retire 90]` 按标记日期从旧到新列出全部候选边和它们的状态。候选边不参与查询时的沿边展开（`usp_expand` 按 `review_state` 过滤——待实现，见 managed-app docs/17）。
+标记日期取 source 节点修改记录里最近一条"改为候选 / 新增候选 [[A]] `t` [[B]]"的时间。首批存量候选边不等 30 天：按 `wiki/scripts/edge-candidates-plan.txt` 里的计划复核日分到接下来几个周六，每周到期的全部处理，处理完的行从计划里删掉；计划之外的新候选按 30 / 90 天规则。`python3 wiki/scripts/claims.py edges --candidates [--due 30] [--retire 90]` 按标记日期从旧到新列出全部候选边和它们的状态。候选边不参与查询时的沿边展开（`usp_expand` 按 `review_state` 过滤——待实现，见 managed-app docs/17）。
 
 判定一条边该批准、候选还是退役的准则（由 2026-12-25 逐条裁决归纳），见 `.claude/commands/edge-claims.md`「判定准则」。
 

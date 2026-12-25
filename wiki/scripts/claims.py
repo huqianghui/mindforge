@@ -1042,6 +1042,17 @@ if __name__ == "__main__":
                 return int(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else default
             due, ret = arg("--due", 30), arg("--retire", 90)
             today = date.today()
+            # 首批存量候选边的分周计划（edge-candidates-plan.txt：边<TAB>计划复核日）：有计划日的按计划日到期，不等 30 天
+            plan: dict[str, date] = {}
+            pf_plan = Path(__file__).parent / "edge-candidates-plan.txt"
+            if pf_plan.exists():
+                for line in pf_plan.read_text(encoding="utf-8").splitlines():
+                    if line.strip() and not line.startswith("#") and "\t" in line:
+                        es, ds = line.split("\t")[:2]
+                        try:
+                            plan[es.strip()] = date.fromisoformat(ds.strip())
+                        except ValueError:
+                            pass
             rows = []
             for e, is_cand in det.items():
                 if not is_cand:
@@ -1054,8 +1065,16 @@ if __name__ == "__main__":
                         if f"候选 {e[0]} `{e[1]}` {e[2]}" in line or f"候选 [[{e[0]}]] `{e[1]}` [[{e[2]}]]" in line:
                             marked = line[2:12]
                 age = (today - date.fromisoformat(marked)).days if marked else None
-                state = "可转正" if sup.get(e) != "无依据" else ("拟退役" if age is not None and age >= ret else ("到期复核" if age is not None and age >= due else "未到期"))
-                rows.append((marked or "0000-00-00", age, state, e))
+                planned = plan.get(f"{e[0]} `{e[1]}` {e[2]}")
+                if sup.get(e) != "无依据":
+                    state = "可转正"
+                elif age is not None and age >= ret:
+                    state = "拟退役"
+                elif planned is not None:
+                    state = "到期复核" if today >= planned else f"计划 {planned.isoformat()}"
+                else:
+                    state = "到期复核" if age is not None and age >= due else "未到期"
+                rows.append((planned.isoformat() if planned else (marked or "0000-00-00"), age, state, e))
             rows.sort()
             cnt = {}
             for _, _, st, _ in rows:
