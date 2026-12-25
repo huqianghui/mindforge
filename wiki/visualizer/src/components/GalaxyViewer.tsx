@@ -344,9 +344,10 @@ export default function GalaxyViewer({
     [highlighted, hoverNode, selectedNode]
   );
 
+  // 3D 线段画不了虚线：候选边（无依据、未经人批准）一律用暗色，不发粒子，和平面模式的虚线对应
   const linkColor = useCallback(
     (link: GraphLink) =>
-      linkActive(link) ? RELATION_COLORS[link.relation_type] || RELATION_COLORS.untyped : DIM_LINK,
+      linkActive(link) && !link.candidate ? RELATION_COLORS[link.relation_type] || RELATION_COLORS.untyped : DIM_LINK,
     [linkActive]
   );
 
@@ -369,7 +370,7 @@ export default function GalaxyViewer({
         linkColor={linkColor}
         linkOpacity={0.45}
         linkCurvature={0.18}
-        linkDirectionalParticles={(l: GraphLink) => (focused && linkActive(l) ? 3 : 0)}
+        linkDirectionalParticles={(l: GraphLink) => (focused && linkActive(l) && !l.candidate ? 3 : 0)}
         linkDirectionalParticleWidth={1.6}
         linkDirectionalParticleSpeed={0.006}
         linkDirectionalParticleColor={(l: GraphLink) => RELATION_COLORS[l.relation_type] || RELATION_COLORS.untyped}

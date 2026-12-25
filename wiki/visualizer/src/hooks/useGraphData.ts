@@ -92,6 +92,7 @@ export function useGraphData(): UseGraphDataReturn {
         relation_type: l.relation_type,
         description: l.description,
         color: RELATION_COLORS[l.relation_type] || RELATION_COLORS.untyped,
+        candidate: l.candidate,
       }));
 
     return { nodes, links };

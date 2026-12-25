@@ -37,6 +37,17 @@ export default function Legend() {
       <Typography variant="caption" sx={{ fontWeight: 700, mt: 1, mb: 0.5, display: 'block' }}>
         节点大小 = 论断数量
       </Typography>
+      <Typography variant="caption" sx={{ fontWeight: 700, mt: 1, mb: 0.5, display: 'block' }}>
+        边
+      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.3 }}>
+        <Box sx={{ width: 22, borderTop: '2px solid', borderColor: 'text.secondary', flexShrink: 0 }} />
+        <Typography variant="caption">有依据或已批准</Typography>
+      </Box>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box sx={{ width: 22, borderTop: '2px dashed', borderColor: 'text.secondary', flexShrink: 0 }} />
+        <Typography variant="caption">候选（无依据、未批准；查询不走）</Typography>
+      </Box>
     </Paper>
   );
 }

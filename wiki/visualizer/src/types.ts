@@ -86,6 +86,8 @@ export interface GraphLink {
   relation_type: string;
   description: string;
   color: string;
+  /** 候选边：无依据也没有人工批准（_relations.md「候选边怎么演进」）；平面图画虚线、3D 图用暗色，查询时不走 */
+  candidate?: boolean;
 }
 
 export interface GraphData {
