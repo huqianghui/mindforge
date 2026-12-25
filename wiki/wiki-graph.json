@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-25",
   "stats": {
     "nodes": 207,
     "links": 920,
@@ -7,7 +7,7 @@
     "claims": 1317,
     "claims_multi_about": 362,
     "claim_links": 29,
-    "links_with_evidence": 255,
+    "links_with_evidence": 265,
     "categories": 16
   },
   "nodes": [
@@ -4549,7 +4549,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-harness",
+              "relation_type": "part-of",
+              "target": "agent-platform"
+            }
+          ],
           "relations": []
         },
         {
@@ -4580,7 +4586,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "ai-gateway",
+              "relation_type": "part-of",
+              "target": "agent-platform"
+            }
+          ],
           "relations": []
         }
       ],
@@ -4730,7 +4742,23 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "a2a-protocol",
+              "relation_type": "part-of",
+              "target": "agent-protocol-stack"
+            },
+            {
+              "source": "ag-ui-protocol",
+              "relation_type": "part-of",
+              "target": "agent-protocol-stack"
+            },
+            {
+              "source": "model-context-protocol",
+              "relation_type": "part-of",
+              "target": "agent-protocol-stack"
+            }
+          ],
           "relations": []
         },
         {
@@ -4886,7 +4914,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-registry",
+              "relation_type": "uses",
+              "target": "ai-gateway"
+            }
+          ],
           "relations": []
         },
         {
@@ -5181,7 +5215,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-session-control-plane",
+              "relation_type": "part-of",
+              "target": "agent-runtime"
+            }
+          ],
           "relations": []
         },
         {
@@ -6051,7 +6091,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "kata-containers",
+              "relation_type": "part-of",
+              "target": "agent-sandbox"
+            }
+          ],
           "relations": []
         },
         {
@@ -6646,7 +6692,13 @@
             }
           ],
           "review": "2026-11-16 修订——依据：[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]（11-15 修订后的\"最小控制面的四块\"与\"沙箱后端的两种接法\"）、[[AKS-Agent-Runtime系列03补充：沙箱后端agent-sandbox与OpenSandbox]]",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-session-control-plane",
+              "relation_type": "uses",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -6912,7 +6964,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-session-control-plane",
+              "relation_type": "uses",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -9360,7 +9418,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 ArchUnit（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "four-layer-architecture-quality-gate",
+              "relation_type": "implements",
+              "target": "architecture-testing"
+            }
+          ],
           "relations": []
         },
         {
@@ -15037,7 +15101,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "context-engineering",
+              "relation_type": "uses",
+              "target": "model-context-protocol"
+            }
+          ],
           "relations": []
         },
         {
@@ -19217,7 +19287,18 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "vision-language-action-model",
+              "relation_type": "part-of",
+              "target": "embodied-ai"
+            },
+            {
+              "source": "world-model",
+              "relation_type": "part-of",
+              "target": "embodied-ai"
+            }
+          ],
           "relations": []
         },
         {
@@ -20265,7 +20346,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "enterprise-ontology",
+              "relation_type": "contrasts",
+              "target": "graphrag"
+            }
+          ],
           "relations": []
         },
         {
@@ -20490,7 +20577,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "semantic-layer",
+              "relation_type": "part-of",
+              "target": "enterprise-ontology"
+            }
+          ],
           "relations": []
         },
         {
@@ -20523,7 +20616,23 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "enterprise-ontology",
+              "relation_type": "uses",
+              "target": "owl"
+            },
+            {
+              "source": "apache-ossie",
+              "relation_type": "part-of",
+              "target": "enterprise-ontology"
+            },
+            {
+              "source": "fabric-iq",
+              "relation_type": "implements",
+              "target": "enterprise-ontology"
+            }
+          ],
           "relations": []
         }
       ],
@@ -25333,7 +25442,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-harness",
+              "relation_type": "grounds",
+              "target": "harness-engineering"
+            }
+          ],
           "relations": []
         },
         {
@@ -25794,7 +25909,13 @@
             }
           ],
           "review": "2026-12-21 修订（冲突 #4）——依据：[[copilot-studio-harness-selection-c01]]（harness 建后不能互转）；\"换 harness\"补上\"要重建\"的限定",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-harness",
+              "relation_type": "grounds",
+              "target": "harness-engineering"
+            }
+          ],
           "relations": []
         },
         {
@@ -25833,7 +25954,13 @@
             }
           ],
           "review": "2026-11-22 确认——依据：[obra/superpowers](https://github.com/obra/superpowers) 当前 v7.0.2（2026-11-03）：顶层无 agents/、commands/，skills/ 15 个，hooks/ 只剩 session-start 与 hooks 配置——收敛趋势延续",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "harness-engineering",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": []
         },
         {
@@ -26762,7 +26889,13 @@
             }
           ],
           "review": "2026-11-07 待定——依据：Issue #416 存在（https://github.com/NousResearch/hermes-agent/issues/416，标题 Skill Validation & Linting），但检索摘录未显示其当前开闭状态与是否已落地",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "hermes-agent",
+              "relation_type": "uses",
+              "target": "skill-pattern"
+            }
+          ],
           "relations": []
         },
         {
@@ -30452,7 +30585,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "meta-harness",
+              "relation_type": "extends",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -31446,7 +31585,13 @@
             }
           ],
           "review": "2026-11-07 确认——依据：VS Code 官方博客 2026-05-15 https://code.visualstudio.com/blogs/2026/05/15/agent-harnesses-github-copilot-vscode ：\"The model is the engine. The harness is the car.\"",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "model-harness-codesign",
+              "relation_type": "extends",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -31962,7 +32107,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "model-harness-codesign",
+              "relation_type": "extends",
+              "target": "agent-harness"
+            }
+          ],
           "relations": []
         },
         {
@@ -35177,7 +35328,13 @@
             }
           ],
           "review": "2026-11-07 修订——依据：OpenClaw 官方文档 https://docs.openclaw.ai/tools/subagents/nesting",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "orchestrator-pattern-multi-agent",
+              "relation_type": "implements",
+              "target": "openclaw-agent-gateway"
+            }
+          ],
           "relations": []
         },
         {
@@ -35801,7 +35958,18 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "apache-ossie",
+              "relation_type": "contrasts",
+              "target": "owl"
+            },
+            {
+              "source": "fabric-iq",
+              "relation_type": "contrasts",
+              "target": "owl"
+            }
+          ],
           "relations": []
         }
       ],
@@ -37797,7 +37965,13 @@
             }
           ],
           "review": "2026-11-24 降级——依据：[Azure Cosmos DB for Apache Gremlin](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin) 仍在维护，但 [Gremlin limits](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/limits) 页提示新建 OLAP 图或迁移 Gremlin 应用时考虑 Graph in Microsoft Fabric；OmniRAG 的官方说明与成本数字本轮未核到",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "llm-wiki",
+              "relation_type": "is-a",
+              "target": "rag-architecture-comparison"
+            }
+          ],
           "relations": []
         },
         {
@@ -37835,7 +38009,13 @@
             }
           ],
           "review": "2026-12-21 修订（冲突 #11）——依据：[[agentic-rag-c02]]、[[agentic-rag-c03]]、[[rag-architecture-comparison-c12]]；\"检索质量的上限\"收窄为\"知识加工不变时查询这一环的效果\"，撤销长效标记",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agentic-rag",
+              "relation_type": "is-a",
+              "target": "rag-architecture-comparison"
+            }
+          ],
           "relations": []
         },
         {
@@ -39567,7 +39747,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "bitter-lesson",
+              "relation_type": "grounds",
+              "target": "reinforcement-learning"
+            }
+          ],
           "relations": []
         },
         {
@@ -43414,7 +43600,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "recursive-self-improvement",
+              "relation_type": "uses",
+              "target": "skillopt"
+            }
+          ],
           "relations": []
         },
         {
@@ -44377,7 +44569,13 @@
             }
           ],
           "review": "2026-11-22 确认——依据：[Silero VAD README](https://github.com/snakers4/silero-vad)：JIT 模型约 2MB，30+ ms 音频块单 CPU 线程处理不到 1ms",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "voice-activity-detection",
+              "relation_type": "part-of",
+              "target": "speech-technology-stack"
+            }
+          ],
           "relations": []
         },
         {
@@ -45684,7 +45882,13 @@
             }
           ],
           "review": "2026-11-29 确认——依据：[[Voice-Live系列03：数字人出场延迟优化]] 10-01 补测逐轮三轮首音频 1071/1069/1067 ms 不退化，与本条\"多轮稳定\"一致、分段数字未被后续文章推翻；产品侧 [Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview) 仍提供 semantic VAD 与 end-of-utterance 判停配置，判停窗仍是可调参数",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "voice-activity-detection",
+              "relation_type": "extends",
+              "target": "turn-taking"
+            }
+          ],
           "relations": []
         },
         {
@@ -49789,7 +49993,13 @@
             }
           ],
           "review": "2026-11-07 确认——依据：依据：Medium 对 Superpowers、GSD、gstack 的对比（第三方线索）https://medium.com/@tentenco/superpowers-gsd-and-gstack-what-each-claude-code-framework-actually-constrains-12a1560960ad ；官方仓库 https://github.com/gsd-build/get-shit-done 仍活跃（64.4k stars），GSD 定位为解决 context rot，与原文一致",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "gsd-five-step-workflow",
+              "relation_type": "part-of",
+              "target": "three-layer-plugin-architecture"
+            }
+          ],
           "relations": []
         },
         {
@@ -49956,7 +50166,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Context Rot/GSD（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "gsd-project-scale-selection",
+              "relation_type": "implements",
+              "target": "framework-selection"
+            }
+          ],
           "relations": []
         }
       ],
@@ -50501,7 +50717,13 @@
             }
           ],
           "review": "2026-11-07 修订——依据：依据：OpenClaw 官方文档 Nested sub-agents https://docs.openclaw.ai/tools/subagents/nesting （extract 原文）：默认深度边界为 5，depth 1 起默认即 orchestrator，maxSpawnDepth 可配置，每个会话 maxChildrenPerAgent 默认 5",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "orchestrator-pattern-multi-agent",
+              "relation_type": "implements",
+              "target": "openclaw-agent-gateway"
+            }
+          ],
           "relations": []
         },
         {
@@ -53066,7 +53288,13 @@
             }
           ],
           "review": "2026-11-07 降级——依据：依据：Microsoft Learn Build a voice agent with hosted agents 把 speech-to-speech（GPT-4o Realtime、gpt-realtime）与级联并列为官方支持的路径 https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent ；Migrate from Voice Live 文档 https://learn.microsoft.com/en-us/azure/foundry/agen",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "cascaded-vs-e2e-voice",
+              "relation_type": "produces",
+              "target": "cascaded-pipeline"
+            }
+          ],
           "relations": []
         },
         {
@@ -53894,7 +54122,13 @@
             }
           ],
           "review": "2026-11-07 修订——依据：[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-runtime",
+              "relation_type": "grounds",
+              "target": "foundry-agent-type-selection"
+            }
+          ],
           "relations": []
         },
         {
@@ -54044,7 +54278,13 @@
             }
           ],
           "review": "2026-11-16 确认——依据：来源 [[AKS-Agent-Runtime系列10：为什么在AKS上自建]]（2026-11-15 修订），修订后原文仍含本条的数字与结论",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "agent-runtime",
+              "relation_type": "grounds",
+              "target": "foundry-agent-type-selection"
+            }
+          ],
           "relations": []
         }
       ],
@@ -54958,7 +55198,13 @@
             }
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 VERL/TRL（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "rl-infra-framework-selection",
+              "relation_type": "produces",
+              "target": "verl"
+            }
+          ],
           "relations": []
         },
         {
@@ -55357,7 +55603,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "video-production-route-selection",
+              "relation_type": "uses",
+              "target": "video-generation-model"
+            }
+          ],
           "relations": []
         }
       ],
@@ -55747,7 +55999,8 @@
       "relation_type": "part-of",
       "description": "agent 协议栈的一层",
       "evidence": [
-        "agent-protocol-stack-c01"
+        "agent-protocol-stack-c01",
+        "agent-protocol-stack-c02"
       ],
       "support": "依据弱",
       "approved": true
@@ -55977,7 +56230,8 @@
       "relation_type": "part-of",
       "description": "agent 协议栈的一层",
       "evidence": [
-        "agent-protocol-stack-c01"
+        "agent-protocol-stack-c01",
+        "agent-protocol-stack-c02"
       ],
       "support": "依据弱",
       "approved": true
@@ -56155,7 +56409,9 @@
       "relation_type": "grounds",
       "description": "harness 的概念基础；怎么把它做好见 harness-engineering",
       "evidence": [
+        "harness-engineering-c02",
         "harness-engineering-c06",
+        "harness-engineering-c17",
         "harness-engineering-c19"
       ],
       "support": "依据弱"
@@ -56203,9 +56459,13 @@
     {
       "source": "agent-harness",
       "target": "agent-platform",
-      "relation_type": "contrasts",
-      "description": "调用方不应关心 agent 背后是哪个 harness",
-      "support": "无依据"
+      "relation_type": "part-of",
+      "description": "harness 是完整 agent 方案七层里的一层",
+      "evidence": [
+        "agent-platform-c08"
+      ],
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agent-infra-three-layers",
@@ -56439,13 +56699,6 @@
     },
     {
       "source": "agent-platform",
-      "target": "agent-harness",
-      "relation_type": "contrasts",
-      "description": "调用方不应关心 agent 背后是哪个 harness",
-      "support": "无依据"
-    },
-    {
-      "source": "agent-platform",
       "target": "agent-infra-three-layers",
       "relation_type": "part-of",
       "description": "三层中的 Platform 层",
@@ -56491,9 +56744,13 @@
     {
       "source": "agent-registry",
       "target": "ai-gateway",
-      "relation_type": "contrasts",
-      "description": "注册中心解决找得到，网关解决调得通、管得住",
-      "support": "无依据"
+      "relation_type": "uses",
+      "description": "开源注册中心没有认证授权，要藏在网关后面",
+      "evidence": [
+        "agent-registry-c02"
+      ],
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "agent-registry",
@@ -56554,9 +56811,11 @@
       "relation_type": "grounds",
       "description": "Prompt / Hosted 的分水岭正是 runtime 归属",
       "evidence": [
-        "foundry-agent-type-selection-c01"
+        "foundry-agent-type-selection-c01",
+        "foundry-agent-type-selection-c08",
+        "foundry-agent-type-selection-c12"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-runtime",
@@ -56658,7 +56917,8 @@
       "relation_type": "part-of",
       "description": "会话平面：agent runtime 里最重的自研部分",
       "evidence": [
-        "agent-runtime-c02"
+        "agent-runtime-c02",
+        "agent-runtime-c06"
       ],
       "support": "依据弱",
       "approved": true
@@ -56669,7 +56929,9 @@
       "relation_type": "uses",
       "description": "\"harness 的 harness\"：控制面经适配器驱动多种编码 CLI",
       "evidence": [
-        "agent-session-control-plane-c03"
+        "agent-session-control-plane-c03",
+        "agent-session-control-plane-c05",
+        "agent-session-control-plane-c13"
       ],
       "support": "依据弱"
     },
@@ -56785,9 +57047,10 @@
       "relation_type": "is-a",
       "description": "一种只改查询环的 RAG，与 GraphRAG、PIKE-RAG 叠加",
       "evidence": [
+        "rag-architecture-comparison-c05",
         "rag-architecture-comparison-c12"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -56852,7 +57115,8 @@
       "relation_type": "part-of",
       "description": "agent 网关是自建 agent platform 的统一入口",
       "evidence": [
-        "agent-platform-c02"
+        "agent-platform-c02",
+        "agent-platform-c09"
       ],
       "support": "依据弱",
       "approved": true
@@ -57014,7 +57278,8 @@
       "relation_type": "part-of",
       "description": "子项：跨工具交换本体与映射文档的开放格式；本体层写法接近关系建模与 ORM，约束不参与推理",
       "evidence": [
-        "apache-ossie-c02"
+        "apache-ossie-c02",
+        "enterprise-ontology-c28"
       ],
       "support": "有依据"
     },
@@ -57037,7 +57302,8 @@
       "evidence": [
         "apache-ossie-c01",
         "apache-ossie-c03",
-        "apache-ossie-c06"
+        "apache-ossie-c06",
+        "owl-c09"
       ],
       "support": "有依据"
     },
@@ -57192,6 +57458,17 @@
       "relation_type": "grounds",
       "description": "Bitter Lesson 是 FDE 价值锚从操作知识迁移到三元能力的理论依据",
       "support": "无依据"
+    },
+    {
+      "source": "bitter-lesson",
+      "target": "reinforcement-learning",
+      "relation_type": "grounds",
+      "description": "Bitter Lesson 是 RL 方法论层面的依据，不是 RL 论文",
+      "evidence": [
+        "reinforcement-learning-c03"
+      ],
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "brevity-constraints",
@@ -57699,7 +57976,8 @@
       "relation_type": "uses",
       "description": "MCP 本身的定义与 runtime 落点",
       "evidence": [
-        "context-engineering-c04"
+        "context-engineering-c04",
+        "context-engineering-c11"
       ],
       "support": "依据弱"
     },
@@ -58420,6 +58698,7 @@
       "relation_type": "contrasts",
       "description": "有栏目没内容 vs 有内容没栏目；关系实例的\"从文档抽取\"一类",
       "evidence": [
+        "enterprise-ontology-c21",
         "graphrag-c02"
       ],
       "support": "依据弱"
@@ -58440,7 +58719,8 @@
       "relation_type": "uses",
       "description": "计算机本体的标准表示语言；落到执行层的五条路线见本页",
       "evidence": [
-        "enterprise-ontology-c26"
+        "enterprise-ontology-c26",
+        "enterprise-ontology-c28"
       ],
       "support": "依据弱",
       "approved": true
@@ -58527,7 +58807,8 @@
         "enterprise-ontology-c07",
         "enterprise-ontology-c10",
         "enterprise-ontology-c14",
-        "enterprise-ontology-c20"
+        "enterprise-ontology-c20",
+        "enterprise-ontology-c28"
       ],
       "support": "有依据"
     },
@@ -58588,7 +58869,8 @@
       "relation_type": "contrasts",
       "description": "Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份",
       "evidence": [
-        "fabric-iq-c07"
+        "fabric-iq-c07",
+        "owl-c09"
       ],
       "support": "有依据"
     },
@@ -59159,6 +59441,17 @@
       "support": "无依据"
     },
     {
+      "source": "harness-engineering",
+      "target": "skill-pattern",
+      "relation_type": "uses",
+      "description": "外层 harness 框架正在 Skill 化收敛",
+      "evidence": [
+        "harness-engineering-c18"
+      ],
+      "support": "有依据",
+      "approved": true
+    },
+    {
       "source": "harness-portability-spectrum",
       "target": "agent-harness",
       "relation_type": "extends",
@@ -59312,7 +59605,8 @@
       "evidence": [
         "hermes-agent-c01",
         "hermes-agent-c02",
-        "hermes-agent-c03"
+        "hermes-agent-c03",
+        "hermes-agent-c04"
       ],
       "support": "有依据"
     },
@@ -59497,9 +59791,10 @@
       "relation_type": "part-of",
       "description": "执行平面里的隔离原语",
       "evidence": [
-        "agent-sandbox-c01"
+        "agent-sandbox-c01",
+        "agent-sandbox-c20"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -59648,6 +59943,17 @@
         "wiki-over-rag-for-personal-knowledge-c03"
       ],
       "support": "有依据",
+      "approved": true
+    },
+    {
+      "source": "llm-wiki",
+      "target": "rag-architecture-comparison",
+      "relation_type": "is-a",
+      "description": "LLM Wiki 是对比里的一种架构（编译式知识）",
+      "evidence": [
+        "rag-architecture-comparison-c04"
+      ],
+      "support": "依据弱",
       "approved": true
     },
     {
@@ -59860,6 +60166,7 @@
       "description": "把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象",
       "evidence": [
         "meta-harness-c01",
+        "meta-harness-c02",
         "meta-harness-c04"
       ],
       "support": "有依据",
@@ -59918,7 +60225,8 @@
       "relation_type": "part-of",
       "description": "协议栈里向下连工具与数据的那一层",
       "evidence": [
-        "agent-protocol-stack-c01"
+        "agent-protocol-stack-c01",
+        "agent-protocol-stack-c02"
       ],
       "support": "依据弱",
       "approved": true
@@ -59974,9 +60282,11 @@
       "relation_type": "extends",
       "description": "第一方绑定 vs 多模型适配",
       "evidence": [
+        "model-harness-codesign-c01",
         "model-harness-codesign-c02",
         "model-harness-codesign-c04",
         "model-harness-codesign-c11",
+        "model-harness-codesign-c13",
         "model-harness-codesign-c15"
       ],
       "support": "有依据"
@@ -60701,6 +61011,7 @@
       "description": "SkillOpt 是 skill 层固定机制自我改进（L3）的代表，其门控与有界步长是改进路径的训练纪律",
       "evidence": [
         "recursive-self-improvement-c03",
+        "skillopt-c08",
         "skillopt-c09"
       ],
       "support": "依据弱"
@@ -60742,13 +61053,6 @@
       "target": "harness-engineering",
       "relation_type": "untyped",
       "description": ""
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "bitter-lesson",
-      "relation_type": "grounds",
-      "description": "RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）",
-      "support": "无依据"
     },
     {
       "source": "reinforcement-learning",
@@ -61156,7 +61460,8 @@
         "enterprise-ontology-c15",
         "enterprise-ontology-c20",
         "enterprise-ontology-c25",
-        "enterprise-ontology-c26"
+        "enterprise-ontology-c26",
+        "enterprise-ontology-c27"
       ],
       "support": "有依据"
     },
@@ -61223,13 +61528,6 @@
       "target": "agent-paradigms",
       "relation_type": "contrasts",
       "description": "Agent Pattern 与 Skill Pattern 正交互补",
-      "support": "无依据"
-    },
-    {
-      "source": "skill-pattern",
-      "target": "harness-engineering",
-      "relation_type": "grounds",
-      "description": "Skill Pattern 是 Harness 设计的认知层",
       "support": "无依据"
     },
     {
@@ -61695,7 +61993,10 @@
       "target": "embodied-ai",
       "relation_type": "part-of",
       "description": "具身智能五条主线的行动层",
-      "support": "无依据",
+      "evidence": [
+        "embodied-ai-c05"
+      ],
+      "support": "依据弱",
       "approved": true
     },
     {
@@ -61747,7 +62048,10 @@
       "target": "speech-technology-stack",
       "relation_type": "part-of",
       "description": "VAD 是 Speech 技术栈的基础组件",
-      "support": "无依据",
+      "evidence": [
+        "speech-technology-stack-c03"
+      ],
+      "support": "有依据",
       "approved": true
     },
     {
@@ -61756,7 +62060,8 @@
       "relation_type": "extends",
       "description": "Semantic VAD 本质是 Turn-Taking Policy 的接口，打断需要完整 Turn State Machine",
       "evidence": [
-        "speech-technology-stack-c09"
+        "speech-technology-stack-c09",
+        "turn-taking-c04"
       ],
       "support": "有依据"
     },
@@ -61828,6 +62133,7 @@
       "relation_type": "part-of",
       "description": "具身智能五条主线的认知层",
       "evidence": [
+        "embodied-ai-c05",
         "world-model-c07"
       ],
       "support": "依据弱",
@@ -62071,7 +62377,10 @@
       "target": "architecture-testing",
       "relation_type": "implements",
       "description": "本方法的 Layer 2 实施架构测试",
-      "support": "无依据"
+      "evidence": [
+        "architecture-testing-c03"
+      ],
+      "support": "依据弱"
     },
     {
       "source": "four-layer-architecture-quality-gate",
@@ -62123,9 +62432,13 @@
     {
       "source": "gsd-five-step-workflow",
       "target": "three-layer-plugin-architecture",
-      "relation_type": "uses",
-      "description": "三层架构是此工作流的框架基础",
-      "support": "无依据"
+      "relation_type": "part-of",
+      "description": "GSD 是三层插件架构里的一层",
+      "evidence": [
+        "gsd-five-step-workflow-c01"
+      ],
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "gsd-five-step-workflow",
@@ -62162,7 +62475,8 @@
       "relation_type": "implements",
       "description": "此方法的概念定义页",
       "evidence": [
-        "gsd-project-scale-selection-c02"
+        "gsd-project-scale-selection-c02",
+        "gsd-project-scale-selection-c03"
       ],
       "support": "依据弱"
     },
@@ -62308,7 +62622,9 @@
       "description": "Orchestrator Pattern 是 OpenClaw 多 Agent 能力的核心实现方式",
       "evidence": [
         "openclaw-agent-gateway-c04",
-        "orchestrator-pattern-multi-agent-c01"
+        "openclaw-agent-gateway-c05",
+        "orchestrator-pattern-multi-agent-c01",
+        "orchestrator-pattern-multi-agent-c02"
       ],
       "support": "有依据"
     },
@@ -62782,7 +63098,10 @@
       "target": "cascaded-pipeline",
       "relation_type": "produces",
       "description": "基于此决策选定的级联架构",
-      "support": "无依据",
+      "evidence": [
+        "cascaded-vs-e2e-voice-c01"
+      ],
+      "support": "有依据",
       "approved": true
     },
     {
@@ -63017,6 +63336,7 @@
       "relation_type": "produces",
       "description": "本决策的默认选择，Agent RL 的事实标准分布式基础设施",
       "evidence": [
+        "rl-infra-framework-selection-c01",
         "rl-infra-framework-selection-c02"
       ],
       "support": "有依据"
@@ -63076,7 +63396,8 @@
       "relation_type": "uses",
       "description": "选项 C",
       "evidence": [
-        "video-production-route-selection-c01"
+        "video-production-route-selection-c01",
+        "video-production-route-selection-c04"
       ],
       "support": "依据弱"
     },
