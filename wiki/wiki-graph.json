@@ -2,12 +2,12 @@
   "generated_at": "2026-12-25",
   "stats": {
     "nodes": 207,
-    "links": 921,
+    "links": 920,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 362,
     "claim_links": 29,
-    "links_with_evidence": 266,
+    "links_with_evidence": 265,
     "categories": 16
   },
   "nodes": [
@@ -20840,9 +20840,9 @@
           "review": "2026-11-07 确认——依据：[Agent identities, service principals, and applications](https://learn.microsoft.com/en-us/entra/agent-id/agent-service-principals)（一个 blueprint 产生多个 agent identity，凭据集中在 blueprint）",
           "about_relations": [
             {
-              "source": "workload-identity",
-              "relation_type": "contrasts",
-              "target": "entra-agent-id"
+              "source": "entra-agent-id",
+              "relation_type": "is-a",
+              "target": "workload-identity"
             }
           ],
           "relations": []
@@ -20995,9 +20995,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "workload-identity",
-              "relation_type": "contrasts",
-              "target": "entra-agent-id"
+              "source": "entra-agent-id",
+              "relation_type": "is-a",
+              "target": "workload-identity"
             }
           ],
           "relations": []
@@ -58768,9 +58768,11 @@
       "relation_type": "is-a",
       "description": "agent 是一种新形态的工作负载，Agent ID 是它的工作负载身份",
       "evidence": [
+        "entra-agent-id-c04",
+        "entra-agent-id-c08",
         "workload-identity-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -62132,17 +62134,6 @@
       "description": "治理平面里认工作负载的那一层",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "workload-identity",
-      "target": "entra-agent-id",
-      "relation_type": "contrasts",
-      "description": "网络层的工作负载身份 vs 目录里的 agent 身份",
-      "evidence": [
-        "entra-agent-id-c04",
-        "entra-agent-id-c08"
-      ],
-      "support": "有依据"
     },
     {
       "source": "world-model",
