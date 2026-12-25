@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 左栏开放式生成没有 ground truth 只能靠 LLM judge——它是 RLHF 的推理时版本；右栏任务优先接程序化验证器，judge 退为兜底；typed 决策模型是同一判断层的另一种实现
 - **ID**：llm-as-a-judge-c07
-- **关于**：[[llm-as-a-judge]]
+- **关于**：[[llm-as-a-judge]]、[[system-one-model]]
+- **关于关系**：[[llm-as-a-judge]] `contrasts` [[system-one-model]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]、[[TypeSafe-Jev：可校准的决策原语]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 425b9bc5
+- 2026-12-25 14:23｜/edge-claims｜关于 llm-as-a-judge→llm-as-a-judge、system-one-model；关于关系 （无）→llm-as-a-judge `contrasts` system-one-m…｜不变｜边 Claim 归位：typed 决策模型是同一判断层的另一种实现（2026-12-25 第三轮，用户确认准则）｜校验 d9a4769d

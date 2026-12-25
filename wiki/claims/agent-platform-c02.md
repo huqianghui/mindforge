@@ -8,8 +8,8 @@ tags:
 
 ### Claim: 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写
 - **ID**：agent-platform-c02
-- **关于**：[[agent-platform]]、[[ai-gateway]]、[[agent-runtime]]
-- **关于关系**：[[ai-gateway]] `part-of` [[agent-platform]]
+- **关于**：[[agent-platform]]、[[ai-gateway]]、[[agent-runtime]]、[[agent-sandbox]]
+- **关于关系**：[[ai-gateway]] `part-of` [[agent-platform]]；[[agent-runtime]] `contrasts` [[agent-platform]]；[[agent-sandbox]] `part-of` [[agent-runtime]]
 - **来源**：[[AKS-Agent-Runtime系列00：导读]]、[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]、[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-29
@@ -29,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6613e2d3
+- 2026-12-25 14:23｜/edge-claims｜关于 agent-platform、ai-gateway、agent-runtime→agent-platform、ai-gateway、agent-runtime…；关于关系 ai-gateway `part-of` agent-platform→ai-gateway `part-of` agent-platform；age…｜不变｜边 Claim 归位：平台是在 runtime 外面再补注册、网关、目录；沙箱是 runtime 的组件（2026-12-25 第三轮，用户确认准则）｜校验 ae203d16

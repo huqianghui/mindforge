@@ -8,8 +8,8 @@ tags:
 
 ### Claim: 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升
 - **ID**：rag-staged-rollout-c01
-- **关于**：[[rag-staged-rollout]]、[[graphrag]]
-- **关于关系**：[[graphrag]] `part-of` [[rag-staged-rollout]]
+- **关于**：[[rag-staged-rollout]]、[[graphrag]]、[[rag-architecture-comparison]]
+- **关于关系**：[[graphrag]] `part-of` [[rag-staged-rollout]]；[[rag-staged-rollout]] `implements` [[rag-architecture-comparison]]
 - **来源**：[[RAG系列01：基础RAG的三个前提]]、[[RAG系列03：GraphRAG的适用边界]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 实测经验→（删）；时效类别 （无）→实测经验；新增证据 本人实测/支持、推断/支持｜等级 （无）→已验证；置信度 0.6→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 acc750f3
+- 2026-12-25 14:23｜/edge-claims｜关于 rag-staged-rollout、graphrag→rag-staged-rollout、graphrag、rag-archite…；关于关系 graphrag `part-of` rag-staged-rollout→graphrag `part-of` rag-staged-rollout；r…｜不变｜边 Claim 归位：路由比替换划算（2026-12-25 第三轮，用户确认准则）｜校验 658b8827

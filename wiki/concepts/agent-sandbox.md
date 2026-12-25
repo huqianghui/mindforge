@@ -67,6 +67,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（可用 · active）
+- [[agent-platform-c02]] 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写（待验证 · stale）
 - [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（待验证 · stale）
 - [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（可用 · active）
 - [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（待验证 · active）
@@ -77,6 +78,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
 - [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]、[[agent-sandbox-c25]]
 - 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
+- 本页 `part-of` [[agent-runtime]]：[[agent-platform-c02]]
 - [[aks-vs-aca-sandbox]] `belongs-to` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
@@ -134,3 +136,4 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-sandbox `part-of` aca-sandboxes；去掉关系 agent-sandbox `part-of` agent-in-sandbox-remote-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 c49eda16
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-sandbox `part-of` agent-infra-three-layers；批准关系 agent-sandbox `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c49eda16
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]｜—｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]：沙箱出站经网关（2026-12-25 第三轮）｜校验 c49eda16

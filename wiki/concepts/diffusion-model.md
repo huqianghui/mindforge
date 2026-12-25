@@ -34,8 +34,13 @@ related:
 - [[diffusion-model-c03]] flow matching 已成具身域跨线路共同底座；Cosmos 双轨是"表示连续还是离散决定生成机制"的受控对照（可用 · active）
 - [[diffusion-model-c04]] 视频世界模型渲染"后果"的机制——片段内部后果是"联合浮现"，跨片段才是自回归；两种"因果"要分清（待验证 · active）
 
+**也关于本页的 Claim**（主页面在别处）
+
+- [[vision-language-action-model-c02]] π0 证明 VLM 知识可以接到连续控制上——双专家共享 self-attention 交互 + 流匹配整块生成；但权重分离 ≠ 梯度隔离，动作损失仍侵蚀 VLM 主干（KI 因此而生）（可用 · active）
+
 **说明本页关联的 Claim**
 
+- 本页 `grounds` [[vision-language-action-model]]：[[vision-language-action-model-c02]]
 - 本页 `grounds` [[world-model]]：[[diffusion-model-c04]]
 <!-- CLAIMS:END -->
 

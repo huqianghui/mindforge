@@ -97,3 +97,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-harness-codesign `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 35ec59cb
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[model-harness-codesign]] `uses` [[model-context-protocol]]｜—｜批准关系 [[model-harness-codesign]] `uses` [[model-context-protocol]]：协同设计把 MCP 当治理面（2026-12-25 第三轮）｜校验 35ec59cb

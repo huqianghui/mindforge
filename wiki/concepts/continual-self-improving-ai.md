@@ -38,6 +38,10 @@ related:
 - [[continual-self-improving-ai-c05]] CL-RL 四篇全景——一刀切在「改不改 base 参数」（可用 · active）
 - [[continual-self-improving-ai-c06]] skill 应「用完即消失」——Agent 应「成为技能」而非「依赖技能」（可用 · active）
 - [[continual-self-improving-ai-c07]] 持续学习的最优架构很可能是 hybrid——短期 JitRL + 长期 LifeSkill（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `contrasts` [[rag-architecture-comparison]]：[[continual-self-improving-ai-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -51,7 +55,7 @@ related:
 
 ## 关联概念
 
-- [[rag-architecture-comparison]] — `uses` EntiGraph + RAG 互补关系
+- [[rag-architecture-comparison]] — `contrasts` EntiGraph 合成数据持续预训练与 RAG 的对比
 - [[advantage-function]] — `uses` JitRL 用非参数 kNN 估 advantage 做 test-time 策略改进
 
 ## 来源日记
@@ -62,3 +66,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 continual-self-improving-ai `extends` bitter-lesson；去掉关系 continual-self-improving-ai `extends` online-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6d9f2c54
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜新增关系 continual-self-improving-ai `contrasts` rag-architecture-comparison；去掉关系 continual-self-improving-ai `uses` rag-architecture-comparison｜—｜改类型 uses → contrasts，新增关系 [[continual-self-improving-ai]] `contrasts` [[rag-architecture-comparison]]：c02/c03 是对比不是使用｜校验 b5f83813

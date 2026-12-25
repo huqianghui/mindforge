@@ -58,6 +58,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[context-engineering-c04]] Context Engineering 是"操作系统"，MCP 是"USB-C 接口"（待验证 · active）
 - [[context-engineering-c05]] MCP 标准化为未来 AI "App Store" 生态奠基（可用 · active）
 - [[context-engineering-c11]] 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关（待验证 · active）
+- [[context7-c02]] Context7 的 MCP 仍只有 2 个工具，另有不走 MCP 的 CLI+Skills 模式（可用 · active）
 - [[harness-portability-spectrum-c01]] 离模型越近越可移植——skill/MCP 高、prompt 中、subagent/hook/command 低（待验证 · active）
 - [[mcp-vs-cli-c01]] MCP 曾有严重的 context 膨胀问题，tool search 延迟加载已大幅缓解（可用 · active）
 - [[mcp-vs-cli-c04]] MCP 与 CLI 应共存互补（可用 · active）
@@ -78,6 +79,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - [[ai-native-design-tools]] `uses` 本页：[[ai-native-design-tools-c01]]、[[ai-native-design-tools-c04]]
 - [[context-engineering]] `uses` 本页：[[context-engineering-c04]]、[[context-engineering-c11]]
+- [[context7]] `implements` 本页：[[context7-c02]]
 - [[mcp-vs-cli]] `part-of` 本页：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 - 本页 `constrains` [[agent-runtime]]：[[model-context-protocol-c03]]
 - 本页 `contrasts` [[context-engineering]]：[[context-engineering-c04]]、[[model-context-protocol-c02]]
@@ -97,7 +99,6 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[context-engineering]] — `contrasts` 学科与协议：CE 决定放什么进上下文，MCP 规定怎么接进来
 - [[agent-runtime]] — `constrains` 暂停后 MCP 连接要重建
 - [[agent-harness]] — `uses` harness 是 MCP 客户端
-- [[context7]] — `implements` 一个具体的文档类 MCP server
 
 ## 来源日记
 
@@ -111,3 +112,4 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 model-context-protocol `extends` model-harness-codesign｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 25e444a0
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-context-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 25e444a0
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 model-context-protocol `implements` context7｜—｜退役关系 [[model-context-protocol]] `implements` [[context7]]：方向反了：Context7 实现 MCP（2026-12-25 第三轮）｜校验 a6e2199b

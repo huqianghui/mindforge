@@ -46,7 +46,6 @@ related:
 ## 关联概念
 
 - [[communication]] — `part-of` 沟通与表达里"说"的一侧
-- [[presentation-preparation]] — `produces` 本页的论断落成可执行的准备步骤
 - [[skill-pattern]] — `uses` 准备流程做成 skill 时用的是 Inversion 模式：先提问、确认再往下
 - [[ai-writing-fingerprint]] — `contrasts` 同属表达：书面一侧关心读起来是不是人在说话
 
@@ -59,3 +58,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 presentation `part-of` communication｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1933e1a0
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 presentation `produces` presentation-preparation｜—｜退役关系 [[presentation]] `produces` [[presentation-preparation]]：与已批准的 presentation-preparation part-of presentation 重复，方向也不合方法归属约定（2026-12-25 第三轮）｜校验 2f3beb63

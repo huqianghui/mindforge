@@ -121,3 +121,7 @@ OntologyBench 造金标准的过程本身就是这套做法的一次完整演示
 
 - [[2026-12-14-LLM能把本体建到哪一步]] — 七条做法、金标准制作流程、负迁移门槛、修复只修局部
 - [[2026-12-14-OG-RAG]] — 半自动本体构建的企业小循环
+
+## 修改记录
+
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[llm-ontology-construction]] `implements` [[ontology-learning]]｜—｜批准关系 [[llm-ontology-construction]] `implements` [[ontology-learning]]：LLM 辅助构建是本体学习的一种做法（2026-12-25 第三轮）｜校验 1530e0cf

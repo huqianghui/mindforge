@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器
 - **ID**：voice-live-agent-c12
-- **关于**：[[voice-live-agent]]
+- **关于**：[[voice-live-agent]]、[[viseme]]
+- **关于关系**：[[voice-live-agent]] `uses` [[viseme]]
 - **来源**：[[浏览器动态内容的计算光谱]]
 - **首次出现**：2026-08-26
 - **最近更新**：2026-09-25
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:22｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.85→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ac442b74
+- 2026-12-25 14:23｜/edge-claims｜关于 voice-live-agent→voice-live-agent、viseme；关于关系 （无）→voice-live-agent `uses` viseme｜不变｜边 Claim 归位：数字人 = 神经视频合成 + viseme 时间轴 + WebRTC（2026-12-25 第三轮，用户确认准则）｜校验 6f8b6808

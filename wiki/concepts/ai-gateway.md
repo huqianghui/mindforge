@@ -89,7 +89,6 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - [[workload-identity]] — `uses` Agent Grid 按 SPIFFE ID 选中成员执行策略
 - [[model-context-protocol]] — `uses` 网关上的 MCP 聚合与按工具授权
-- [[agent-runtime]] — `part-of` 模型网关与出站网关在 runtime 的数据路径上
 - [[agent-platform]] — `part-of` agent 网关是自建 agent platform 的统一入口
 - [[relationship-based-access-control]] — `uses` 网关的授权回调交给关系型授权决策点
 - [[a2a-protocol]] — `uses` agent 网关代理 A2A 调用、改写 Agent Card
@@ -118,3 +117,6 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-gateway `part-of` credential-out-of-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-gateway `part-of` agent-platform；批准关系 ai-gateway `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872
 - 2026-12-25 13:39｜人工（/edge-claims 确认）｜新增关系 ai-gateway `uses` agent-registry｜—｜新增关系 [[ai-gateway]] `uses` [[agent-registry]]：用户 2026-12-25 确认；由 agent-registry-c02 支撑｜校验 cf5a3ea4
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 ai-gateway `part-of` agent-runtime｜—｜退役关系 [[ai-gateway]] `part-of` [[agent-runtime]]：ai-gateway-c13 明说 agentgateway 不属于 agent runtime，跨在平台治理与运行时之间；归属已由 ai-gateway part-of agent-platform 表达（2026-12-25 第三轮）｜校验 127293f1
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `constrains` [[agent-sandbox]]｜—｜批准关系 [[ai-gateway]] `constrains` [[agent-sandbox]]：网关策略约束沙箱出站（2026-12-25 第三轮）｜校验 127293f1
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]｜—｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]：通用网关与 OpenClaw 网关的对比（2026-12-25 第三轮）｜校验 127293f1

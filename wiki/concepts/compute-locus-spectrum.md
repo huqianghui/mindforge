@@ -44,6 +44,7 @@ related:
 - [[clock-driven-rendering]] `extends` 本页：[[compute-locus-spectrum-c09]]
 - [[frame-driven-rendering]] `extends` 本页：[[compute-locus-spectrum-c09]]
 - [[programmatic-video]] `uses` 本页：[[compute-locus-spectrum-c09]]
+- [[viseme]] `uses` 本页：[[compute-locus-spectrum-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 知识图谱可视化让 PKC 从文本走向交互式图谱
 - **ID**：personal-knowledge-compiler-c06
-- **关于**：[[personal-knowledge-compiler]]
+- **关于**：[[personal-knowledge-compiler]]、[[graph-engineering]]
+- **关于关系**：[[graph-engineering]] `grounds` [[personal-knowledge-compiler]]
 - **来源**：[[2026-04-15-周三]]
 - **首次出现**：2026-04-15
 - **最近更新**：2026-12-02
@@ -31,3 +32,4 @@ tags:
 
 - 2026-12-23 11:54｜迁移（第 5 批）｜证据类型 实测经验→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d5dd19bd
 - 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 4ff7936a
+- 2026-12-25 14:23｜/edge-claims｜关于 personal-knowledge-compiler→personal-knowledge-compiler、graph-engin…；关于关系 （无）→graph-engineering `grounds` personal-kn…｜不变｜边 Claim 归位：知识图谱可视化让 PKC 走向交互式图谱（2026-12-25 第三轮，用户确认准则）｜校验 9883d3bc

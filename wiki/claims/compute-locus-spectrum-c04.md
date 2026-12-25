@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 跨位面组合形态——云端语音 API 的 viseme 事件流驱动本地渲染载体，时间轴是两个位面的耦合接口
 - **ID**：compute-locus-spectrum-c04
-- **关于**：[[compute-locus-spectrum]]
+- **关于**：[[compute-locus-spectrum]]、[[viseme]]
+- **关于关系**：[[viseme]] `uses` [[compute-locus-spectrum]]
 - **来源**：[[Blender系列04：人物面试动画实战]]、[[浏览器动态内容的计算光谱]]
 - **首次出现**：2026-09-07
 - **最近更新**：2026-11-24
@@ -28,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:04｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 74bef108
+- 2026-12-25 14:23｜/edge-claims｜关于 compute-locus-spectrum→compute-locus-spectrum、viseme；关于关系 （无）→viseme `uses` compute-locus-spectrum｜不变｜边 Claim 归位：viseme 事件流驱动本地渲染，时间轴是两个位面的耦合接口（2026-12-25 第三轮，用户确认准则）｜校验 000bcd2e

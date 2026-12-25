@@ -33,6 +33,16 @@ viseme 是语音驱动动画领域的基础单位，跨 TTS、数字人、3D 动
 - [[viseme-c02]] viseme 是离散的驱动信号，渲染输出是连续的——"查表贴图"是误解，实际是协同发音条件下的神经渲染（待验证 · active）
 - [[viseme-c03]] "viseme 是数字人准入闸门"约束的是"谁来出声"，不约束"头怎么动"（待验证 · active）
 - [[viseme-c04]] viseme 时间轴是云端计算与本地渲染两个位面的耦合接口，客户端自渲染要守六条同步规则（待验证 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[compute-locus-spectrum-c04]] 跨位面组合形态——云端语音 API 的 viseme 事件流驱动本地渲染载体，时间轴是两个位面的耦合接口（可用 · active）
+- [[voice-live-agent-c12]] 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器（待验证 · stale）
+
+**说明本页关联的 Claim**
+
+- 本页 `uses` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c04]]
+- [[voice-live-agent]] `uses` 本页：[[voice-live-agent-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

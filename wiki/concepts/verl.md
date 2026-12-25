@@ -81,3 +81,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 - [[Slime与VERL架构对比]] — VERL 的 Controller+Workers 范式、Ray 底座、组件选型对比
 - [[Agent-Lightning系列08：RL实战]] — calc_x 首跑 VERL 训练的真实断点：verl 0.8.0 fsdp_workers 缺失、版本锁定、两条 LLM 通路、GRPO 默认配置印证系列07
 - [[ms-swift全景|ms-swift全景：魔搭一站式微调推理框架的命令体系、数据格式与同类框架对比]] — 轻量微调赛道对照：ms-swift/LLaMA-Factory vs verl 的量级分野与选型判据
+
+## 修改记录
+
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[verl]] `uses` [[distributed-training-parallelism]]｜—｜批准关系 [[verl]] `uses` [[distributed-training-parallelism]]：VERL 依赖分布式训练并行（2026-12-25 第三轮）｜校验 f3e441d8

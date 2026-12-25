@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 代码骨架 = environment-agnostic 的六阶段主循环，接新任务只写 EnvAdapter
 - **ID**：skillopt-c04
-- **关于**：[[skillopt]]
+- **关于**：[[skillopt]]、[[environment-agnostic]]
+- **关于关系**：[[skillopt]] `implements` [[environment-agnostic]]
 - **来源**：[[SkillOpt系列01：源码篇]]
 - **首次出现**：2026-07-01
 - **最近更新**：2026-12-13
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:46｜迁移（第 4 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 cffe45f6
+- 2026-12-25 14:23｜/edge-claims｜关于 skillopt→skillopt、environment-agnostic；关于关系 （无）→skillopt `implements` environment-agnos…｜不变｜边 Claim 归位：代码骨架是 environment-agnostic 的六阶段主循环（2026-12-25 第三轮，用户确认准则）｜校验 d6b89112

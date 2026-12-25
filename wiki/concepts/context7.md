@@ -27,6 +27,15 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 - [[context7-c01]] Context7 解决 LLM 使用过时 API 的问题（可用 · active）
 - [[context7-c02]] Context7 的 MCP 仍只有 2 个工具，另有不走 MCP 的 CLI+Skills 模式（可用 · active）
 - [[context7-c03]] 支持版本特定查询和数千库文档（可用 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[agent-search-tools-c01]] Exa 与 Tavily 功能大量重叠，Context7 专注版本化技术文档（可用 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[model-context-protocol]]：[[context7-c02]]
+- 本页 `is-a` [[agent-search-tools]]：[[agent-search-tools-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -37,6 +46,7 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 ## 关联概念
 
 - [[agent-search-tools]] — `is-a` 一种专查版本对应技术文档的 Agent 搜索工具（三剑客之一）
+- [[model-context-protocol]] — `implements` Context7 以 MCP server 提供版本化技术文档，另有不走 MCP 的 CLI+Skills 模式
 
 ## 来源日记
 
@@ -45,3 +55,4 @@ Context7 是一个实时文档 MCP Server，解决 LLM 因训练数据截止日�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context7 `is-a` agent-search-tools；去掉关系 context7 `part-of` agent-search-tools｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 83dbe841
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜新增关系 context7 `implements` model-context-protocol｜—｜新增关系 [[context7]] `implements` [[model-context-protocol]]：替代原反向边；由 context7-c02 支撑（2026-12-25 第三轮）｜校验 edd42ff8

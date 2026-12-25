@@ -70,6 +70,7 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - 本页 `contrasts` [[vision-language-action-model]]：[[computer-use-c25]]
 - 本页 `extends` [[agent-loop-architecture]]：[[computer-use-c03]]
 - 本页 `grounds` [[model-harness-codesign]]：[[model-harness-codesign-c15]]
+- 本页 `uses` [[system-one-model]]：[[computer-use-c16]]
 - [[turn-taking]] `contrasts` 本页：[[turn-taking-c09]]
 - [[vision-language-action-model]] `contrasts` 本页：[[computer-use-c25]]
 <!-- CLAIMS:END -->

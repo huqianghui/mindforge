@@ -35,11 +35,13 @@ Environment-agnostic 指训练/优化框架把"任务环境"完全隔离到单�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[method-agnostic-c06]] environment-agnostic 是 method-agnostic 的环境侧孪生（待验证 · active）
+- [[skillopt-c04]] 代码骨架 = environment-agnostic 的六阶段主循环，接新任务只写 EnvAdapter（可用 · active）
 
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[method-agnostic]]：[[method-agnostic-c06]]
 - [[method-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
+- [[skillopt]] `implements` 本页：[[skillopt-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

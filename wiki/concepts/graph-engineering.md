@@ -40,10 +40,15 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 - [[graph-engineering-c05]] "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层（待验证 · active）
 - [[graph-engineering-c06]] 外部文献共现只能产出"候选边"交人审——ABC 模型（A–B、B–C 常共现则 A–C 可能有联系）提示的是"值得看一眼"，不能当证据直接进图（待验证 · active）
 
+**也关于本页的 Claim**（主页面在别处）
+
+- [[personal-knowledge-compiler-c06]] 知识图谱可视化让 PKC 从文本走向交互式图谱（待验证 · active）
+
 **说明本页关联的 Claim**
 
 - [[agent-framework]] `contrasts` 本页：[[graph-engineering-c02]]
 - 本页 `contrasts` [[agent-framework]]：[[graph-engineering-c02]]
+- 本页 `grounds` [[personal-knowledge-compiler]]：[[personal-knowledge-compiler-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

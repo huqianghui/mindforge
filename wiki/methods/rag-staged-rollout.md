@@ -98,6 +98,7 @@ related_methods:
 **说明本页关联的 Claim**
 
 - [[graphrag]] `part-of` 本页：[[rag-staged-rollout-c01]]
+- 本页 `implements` [[rag-architecture-comparison]]：[[rag-staged-rollout-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

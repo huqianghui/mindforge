@@ -40,6 +40,14 @@ related:
 - [[distributed-training-parallelism-c03]] FSDP 多卡是"提效的副本"，TP/PP 多卡是"否则算不了的协作"（待验证 · active）
 - [[distributed-training-parallelism-c04]] FSDP 是 PyTorch 官方内置，Megatron 是外部项目；适用规模接力而非优劣（待验证 · active）
 - [[distributed-training-parallelism-c05]] 同名 TP/PP 在推理与训练是两回事——推理只 forward，训练带 backward+梯度+optimizer（待验证 · active）
+
+**也关于本页的 Claim**（主页面在别处）
+
+- [[slime-rl-framework-c02]] 技术选型 = Megatron（训练）+ SGLang（推理）+ Ray（轻量调度）（可用 · active）
+
+**说明本页关联的 Claim**
+
+- [[slime-rl-framework]] `uses` 本页：[[slime-rl-framework-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

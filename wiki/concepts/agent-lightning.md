@@ -57,6 +57,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 - 本页 `constrains` [[prompt-optimization-tool-selection]]：[[prompt-optimization-tool-selection-c01]]
 - 本页 `contrasts` [[slime-rl-framework]]：[[agent-lightning-c10]]
+- 本页 `implements` [[method-agnostic]]：[[agent-lightning-c02]]
 - 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]
 - [[automatic-prompt-optimization]] `part-of` 本页：[[agent-lightning-c05]]、[[agent-lightning-c06]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c04]]

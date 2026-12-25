@@ -38,10 +38,12 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 **也关于本页的 Claim**（主页面在别处）
 
 - [[azure-copilot-ecosystem-c09]] Copilot → Cowork → Super App 是人在环里位置的三次后移；微软定价已按此分档——席位价留在辅助档，Cowork 起按 Copilot Credits 计任务四项输入，但按量 ≠ 按结果；新版 Copilot 统一入口是"借 C 端 agent 形态提升企业渗透"（待验证 · stale）
+- [[mcp-vs-cli-c05]] Azure Skills 是 MCP/CLI 共存互补的最佳实战案例（可用 · active）
 
 **说明本页关联的 Claim**
 
 - [[ag-ui-protocol]] `part-of` 本页：[[azure-copilot-ecosystem-c07]]
+- 本页 `implements` [[mcp-vs-cli]]：[[mcp-vs-cli-c05]]
 - [[cost-per-task]] `grounds` 本页：[[azure-copilot-ecosystem-c09]]
 <!-- CLAIMS:END -->
 

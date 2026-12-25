@@ -104,3 +104,4 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 ## 修改记录
 
 - 2026-12-23 22:26｜人工（用户裁决，Claude Code 执行）｜新增关系 fabric-iq `part-of` microsoft-iq；去掉关系 fabric-iq `part-of` rag-architecture-comparison｜—｜用户裁决：Fabric IQ 是 Microsoft IQ（agent 上下文层）的一部分，不是 RAG 的组成部分；官方 Fabric IQ 概览页原文为依据｜校验 deff809d
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[fabric-iq]] `contrasts` [[graphrag]]｜—｜批准关系 [[fabric-iq]] `contrasts` [[graphrag]]：本体产品与无 schema 图的对比（2026-12-25 第三轮）｜校验 deff809d

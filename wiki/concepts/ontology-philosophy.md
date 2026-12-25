@@ -61,3 +61,7 @@ related:
 
 - [[西方本体论的当代转折]] — 当代哲学转向
 - [[本体论：从哲学到计算机科学]] — 概念迁移
+
+## 修改记录
+
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]｜—｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]：本体论是企业本体的认知前提（2026-12-25 第三轮）｜校验 64baa2f6

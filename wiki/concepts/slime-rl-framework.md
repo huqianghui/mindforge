@@ -48,6 +48,7 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c03]]
 - 本页 `contrasts` [[agent-lightning]]：[[agent-lightning-c10]]
 - 本页 `contrasts` [[verl]]：[[agent-lightning-c10]]、[[rl-infra-framework-selection-c03]]
+- 本页 `uses` [[distributed-training-parallelism]]：[[slime-rl-framework-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

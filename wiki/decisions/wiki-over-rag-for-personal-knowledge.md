@@ -73,6 +73,7 @@ related_methods:
 **说明本页关联的 Claim**
 
 - [[llm-wiki]] `grounds` 本页：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
+- [[rag-architecture-comparison]] `contrasts` 本页：[[wiki-over-rag-for-personal-knowledge-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

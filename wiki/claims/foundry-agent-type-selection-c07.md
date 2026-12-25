@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Workflow Agent 定于 2026-12-01 退役、已移出官方类型，官方类型收窄为 Prompt/Hosted 二元，编排责任下沉到 Hosted 内 harness + A2A + Skills
 - **ID**：foundry-agent-type-selection-c07
-- **关于**：[[foundry-agent-type-selection]]
+- **关于**：[[foundry-agent-type-selection]]、[[a2a-protocol]]
+- **关于关系**：[[foundry-agent-type-selection]] `uses` [[a2a-protocol]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]
 - **首次出现**：2026-07-31
 - **最近更新**：2026-11-07
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:16｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持、官方文档/支持｜等级 （无）→可用；置信度 0.85→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 fc057133
+- 2026-12-25 14:23｜/edge-claims｜关于 foundry-agent-type-selection→foundry-agent-type-selection、a2a-protoc…；关于关系 （无）→foundry-agent-type-selection `uses` a2a…｜不变｜边 Claim 归位：编排责任下沉到 Hosted 内 harness + A2A + Skills（2026-12-25 第三轮，用户确认准则）｜校验 20916106

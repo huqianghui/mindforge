@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 宿主中介沙箱——应用被装进两层 iframe、放在独立 usercontent 子域名下，CSP 把 fetch / 外部 iframe / Worker / CDN 全部限制为 self，唯一出口是交给宿主的 JSON-RPC `http/send`
 - **ID**：copilot-managed-runtime-c03
-- **关于**：[[copilot-managed-runtime]]
+- **关于**：[[copilot-managed-runtime]]、[[credential-out-of-sandbox]]
+- **关于关系**：[[copilot-managed-runtime]] `contrasts` [[credential-out-of-sandbox]]
 - **来源**：[[Copilot-Managed-Runtime系列03：宿主沙箱与安全边界]]、[[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-10-29
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:15｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 本人实测/支持、推断/支持｜等级 （无）→已验证；置信度 0.8→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c193f0db
+- 2026-12-25 14:23｜/edge-claims｜关于 copilot-managed-runtime→copilot-managed-runtime、credential-out-…；关于关系 （无）→copilot-managed-runtime `contrasts` cre…｜不变｜边 Claim 归位：宿主中介沙箱是另一种隔离与出口方案（2026-12-25 第三轮，用户确认准则）｜校验 0045ae64

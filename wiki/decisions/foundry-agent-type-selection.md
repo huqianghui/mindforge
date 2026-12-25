@@ -85,9 +85,25 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（待验证 · active）
 - [[foundry-agent-type-selection-c12]] 在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份（待验证 · active）
 
+**也关于本页的 Claim**（主页面在别处）
+
+- [[agent-infra-three-layers-c01]] Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突（待验证 · active）
+- [[agent-platform-c01]] 微软的三种托管 agent platform 打包的层数不同——Copilot Studio 三层全包、Foundry 的 Prompt Agent 全包而 Hosted Agent 只托管 runtime、Copilot Managed Runtime 托管的是应用而不是 agent；Agent 365 只做狭义 platform（待验证 · active）
+- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（待验证 · stale）
+- [[entra-agent-id-c14]] 微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份（可用 · active）
+- [[foundry-agent-service-c01]] Foundry 的产品差异在"运行时归谁"——Prompt Agent 是 Foundry 帮你运行，Hosted Agent 是你运行、Foundry 托管；Workflow Agent 已移出官方类型（定于 2026-12-01 退役）（可用 · stale）
+- [[foundry-agent-service-c04]] Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 的 agent 绑定只认 Prompt Agent，Copilot Studio 调 Foundry agent 要经 connected agent，治理在 Entra Agent ID 与 Agent 365 汇合（待验证 · stale）
+
 **说明本页关联的 Claim**
 
+- [[agent-infra-three-layers]] `grounds` 本页：[[agent-infra-three-layers-c01]]
 - [[agent-runtime]] `grounds` 本页：[[foundry-agent-type-selection-c01]]、[[foundry-agent-type-selection-c08]]、[[foundry-agent-type-selection-c12]]
+- [[agent-session-control-plane]] `constrains` 本页：[[agent-runtime-c06]]
+- [[copilot-studio]] `contrasts` 本页：[[foundry-agent-service-c04]]
+- [[entra-agent-id]] `grounds` 本页：[[entra-agent-id-c14]]
+- [[foundry-agent-service]] `constrains` 本页：[[foundry-agent-service-c01]]
+- 本页 `belongs-to` [[agent-platform]]：[[agent-platform-c01]]
+- 本页 `uses` [[a2a-protocol]]：[[foundry-agent-type-selection-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

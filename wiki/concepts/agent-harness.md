@@ -61,6 +61,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-loop-architecture-c07]] agent loop 不是什么——exploration policy/搜索编排不在现有 coding agent 的 harness 里（待验证 · active）
 - [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（待验证 · stale）
 - [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（待验证 · active）
+- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（待验证 · stale）
 - [[agent-session-control-plane-c03]] 控制面靠每个 harness 一个适配器驱动多种编码 CLI——拼命令行、解析输出成统一事件流、记住原生会话 ID；弹出确认即判本轮失败（待验证 · active）
 - [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（待验证 · active）
 - [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（待验证 · stale）
@@ -140,6 +141,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[foundry-agent-service]] `uses` 本页：[[foundry-agent-service-c03]]
 - [[github-copilot]] `uses` 本页：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[harness-portability-spectrum]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
+- [[harness-terminal-sandbox]] `part-of` 本页：[[agent-sandbox-c24]]
 - [[loop-engineering]] `extends` 本页：[[loop-engineering-c04]]
 - [[meta-harness]] `extends` 本页：[[meta-harness-c01]]、[[meta-harness-c02]]、[[meta-harness-c04]]
 - [[model-context-protocol]] `uses` 本页：[[model-context-protocol-c03]]

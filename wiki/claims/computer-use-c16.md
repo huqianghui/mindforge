@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据
 - **ID**：computer-use-c16
-- **关于**：[[computer-use]]
+- **关于**：[[computer-use]]、[[system-one-model]]
+- **关于关系**：[[computer-use]] `uses` [[system-one-model]]
 - **来源**：[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:48｜迁移（第 4 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 33aa80d1
+- 2026-12-25 14:23｜/edge-claims｜关于 computer-use→computer-use、system-one-model；关于关系 （无）→computer-use `uses` system-one-model｜不变｜边 Claim 归位：Jev skill 作为条件默认进入 computer-use 的选路（2026-12-25 第三轮，用户确认准则）｜校验 5532e763

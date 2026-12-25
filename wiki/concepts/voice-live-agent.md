@@ -65,6 +65,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 **说明本页关联的 Claim**
 
 - [[cascaded-pipeline]] `implements` 本页：[[voice-live-agent-c01]]
+- 本页 `uses` [[viseme]]：[[voice-live-agent-c12]]
 - [[weak-network-adaptive-degradation]] `addresses` 本页：[[voice-live-agent-c20]]
 <!-- CLAIMS:END -->
 

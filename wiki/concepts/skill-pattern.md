@@ -85,3 +85,4 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 ## 修改记录
 
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 skill-pattern `grounds` harness-engineering｜—｜退役关系 [[skill-pattern]] `grounds` [[harness-engineering]]：harness-engineering-c18 说的是 harness 框架 Skill 化，方向应为 harness-engineering uses skill-pattern｜校验 21fe6a99
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[skill-pattern]] `grounds` [[skill-runtime]]｜—｜批准关系 [[skill-pattern]] `grounds` [[skill-runtime]]：Skill 模式是 Skill Runtime 的前提（2026-12-25 第三轮）｜校验 21fe6a99

@@ -103,7 +103,6 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 ## 关联方法
 
-- [[ontology-coverage-testing]] — `uses` 四组对比按关系路径统计覆盖，免得平均分好看只是因为题目没走到难的分支
 - [[rag-staged-rollout]] — `part-of` 演进路线第 4 步（结构侧）：小语料试建、只对全局型问题调用
 
 ## 来源日记
@@ -119,3 +118,5 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 graphrag `is-a` rag-architecture-comparison；去掉关系 graphrag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 73cd53ed
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 graphrag `uses` ontology-coverage-testing｜—｜退役关系 [[graphrag]] `uses` [[ontology-coverage-testing]]：GraphRAG 不使用本体覆盖测试；enterprise-ontology-c21 讲的是本体与开放抽取的差别，已挂在 contrasts 边上（2026-12-25 第三轮）｜校验 774df4e9
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[graphrag]] `implements` [[graph-engineering]]｜—｜批准关系 [[graphrag]] `implements` [[graph-engineering]]：GraphRAG 是图工程的一种实现（2026-12-25 第三轮）｜校验 774df4e9

@@ -51,18 +51,26 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 **也关于本页的 Claim**（主页面在别处）
 
+- [[continual-self-improving-ai-c03]] EntiGraph + RAG 优于纯 RAG（可用 · active）
+- [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（待验证 · active）
 - [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（待验证 · active）
 - [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（待验证 · active）
+- [[rag-staged-rollout-c01]] 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升（已验证 · active）
+- [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
 
 **说明本页关联的 Claim**
 
 - [[agentic-rag]] `is-a` 本页：[[rag-architecture-comparison-c05]]、[[rag-architecture-comparison-c12]]
+- [[continual-self-improving-ai]] `contrasts` 本页：[[continual-self-improving-ai-c03]]
+- [[enterprise-ontology]] `grounds` 本页：[[enterprise-ontology-c23]]
 - [[graphrag]] `is-a` 本页：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
 - [[llm-wiki]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - [[llm-wiki]] `is-a` 本页：[[rag-architecture-comparison-c04]]
 - [[og-rag]] `is-a` 本页：[[rag-architecture-comparison-c13]]
 - [[pike-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
 - 本页 `contrasts` [[llm-wiki]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
+- 本页 `contrasts` [[wiki-over-rag-for-personal-knowledge]]：[[wiki-over-rag-for-personal-knowledge-c03]]
+- [[rag-staged-rollout]] `implements` 本页：[[rag-staged-rollout-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -82,7 +82,7 @@ related:
 - [[reinforcement-learning]] — `contrasts` RAFT 是"RL 的数据哲学 + SFT 的更新机制"，reward 只过滤不进梯度；SFT 飞轮到顶/要压榨负例/reward 有程度/难题 0 正样本时该升级到 RL
 - [[continual-self-improving-ai]] — `implements` 自蒸馏/ReST 是模型自举式持续自我提升的具体训练机制
 - [[generation-evaluation-separation]] — `uses` grader（评分）与 model（生成）分离，reward 作为独立裁判筛选自产轨迹
-- [[bitter-lesson]] — `implements` 用采样+算力换训练数据、自动 reward 替代人工标注，呼应算力终将胜出
+- [[bitter-lesson]] — `implements` 用采样+算力换训练数据、自动 reward 替代人工标注，呼应算力终将胜出（候选）
 - [[skillopt]] — `contrasts` 同属拒绝采样谱系"打分筛选、只留改进"，RAFT 筛样本、SkillOpt 筛编辑
 - [[advantage-function]] — `contrasts` RAFT 的 reward 只当接受/拒绝阈值（无基线、选完即弃），在 reward 用法光谱最左；advantage 在最右（减基线进梯度）
 - [[prompt-optimization-tool-selection]] — `contrasts` "是否走向权重微调（SFT/RL）"是该决策的关键前提
@@ -100,3 +100,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 rejection-sampling-finetuning `part-of` agent-lightning；去掉关系 rejection-sampling-finetuning `part-of` method-agnostic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 44683a1c
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜改回候选 rejection-sampling-finetuning `implements` bitter-lesson｜—｜改为候选 [[rejection-sampling-finetuning]] `implements` [[bitter-lesson]]：关系弱，bitter-lesson-c06 不说明它（2026-12-25 第三轮）｜校验 8c5482af

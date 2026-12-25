@@ -52,6 +52,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 
 **说明本页关联的 Claim**
 
+- [[reward-design-three-inputs]] `constrains` 本页：[[reward-design-three-inputs-c07]]
 - 本页 `constrains` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c05]]
 - 本页 `is-a` [[reinforcement-learning]]：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
 - 本页 `uses` [[process-reward-model]]：[[process-reward-model-c03]]

@@ -35,9 +35,14 @@ Rubric（评分细则）是评估体系中"评什么、怎么给分"的结构化
 - [[rubric-c04]] Rubric as Reward 呈三阶段趋势线——从评估报表到进入训练循环再到 rubric 本身被优化（待验证 · active）
 - [[rubric-c05]] Rubric 进训练循环带来 reward hacking 新形态——四类防御只提高 hack 难度，不消除（Goodhart）（待验证 · active）
 
+**也关于本页的 Claim**（主页面在别处）
+
+- [[generation-evaluation-separation-c05]] rubric 时代的 reward hacking 防御与分离原则同构——训练循环域实例（待验证 · active）
+
 **说明本页关联的 Claim**
 
 - 本页 `constrains` [[llm-as-a-judge]]：[[rubric-c03]]
+- 本页 `uses` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

@@ -37,8 +37,13 @@ related:
 - [[method-agnostic-c05]] 「让算法替换成为配置问题」是同一原则在 infra 层的表达（待验证 · active）
 - [[method-agnostic-c06]] environment-agnostic 是 method-agnostic 的环境侧孪生（待验证 · active）
 
+**也关于本页的 Claim**（主页面在别处）
+
+- [[agent-lightning-c02]] method-agnostic 的接缝是 adapter——换算法不动 agent（0.x 架构）（可用 · active）
+
 **说明本页关联的 Claim**
 
+- [[agent-lightning]] `implements` 本页：[[agent-lightning-c02]]
 - [[environment-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
 - 本页 `contrasts` [[environment-agnostic]]：[[method-agnostic-c06]]
 <!-- CLAIMS:END -->

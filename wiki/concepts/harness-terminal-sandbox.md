@@ -47,6 +47,7 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 - [[agent-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
 - 本页 `contrasts` [[aca-sandboxes]]：[[aca-sandboxes-c07]]
 - 本页 `contrasts` [[agent-sandbox]]：[[agent-sandbox-c24]]
+- 本页 `part-of` [[agent-harness]]：[[agent-sandbox-c24]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

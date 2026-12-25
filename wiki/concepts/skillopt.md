@@ -60,6 +60,7 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 - [[rejection-sampling-finetuning]] `contrasts` 本页：[[skillopt-c03]]
 - 本页 `contrasts` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - 本页 `contrasts` [[rejection-sampling-finetuning]]：[[skillopt-c03]]
+- 本页 `implements` [[environment-agnostic]]：[[skillopt-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

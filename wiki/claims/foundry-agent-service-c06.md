@@ -8,8 +8,8 @@ tags:
 
 ### Claim: Hosted Agents 已包了自建 agent runtime 里最费劲的几块——每会话 VM 沙箱、空闲释放与带状态恢复、会话与对话分开、部署即建 agent identity、按用户隔离会话
 - **ID**：foundry-agent-service-c06
-- **关于**：[[foundry-agent-service]]、[[agent-runtime]]
-- **关于关系**：[[foundry-agent-service]] `implements` [[agent-runtime]]
+- **关于**：[[foundry-agent-service]]、[[agent-runtime]]、[[entra-agent-id]]
+- **关于关系**：[[foundry-agent-service]] `implements` [[agent-runtime]]；[[foundry-agent-service]] `uses` [[entra-agent-id]]
 - **来源**：[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-29
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:18｜迁移（第 1 批）｜证据类型 实测经验→（删）；时效类别 （无）→产品与服务；新增证据 本人实测/旁证、官方文档/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 76eff3a6
+- 2026-12-25 14:23｜/edge-claims｜关于 foundry-agent-service、agent-runtime→foundry-agent-service、agent-runtime、ent…；关于关系 foundry-agent-service `implements` agen…→foundry-agent-service `implements` agen…｜不变｜边 Claim 归位：部署即建 agent identity（2026-12-25 第三轮，用户确认准则）｜校验 1039f250

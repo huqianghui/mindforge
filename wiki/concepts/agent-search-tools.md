@@ -29,6 +29,10 @@ Exa、Tavily 和 Context7 是 AI Agent 的三大搜索工具，覆盖不同搜�
 - [[agent-search-tools-c02]] Agent 需要结构化内容而非链接列表（待验证 · active）
 - [[agent-search-tools-c03]] Exa MCP Server 只是协议适配器（可用 · active）
 - [[agent-search-tools-c04]] agent 的外部工具栈可以分四层——检索层找最相关的信息、访问层去具体平台拿原始数据、描述层让 agent 知道工具怎么用、执行层跑命令；按"要什么"选层，而不是在 MCP 与 CLI 之间二选一（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- [[context7]] `is-a` 本页：[[agent-search-tools-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

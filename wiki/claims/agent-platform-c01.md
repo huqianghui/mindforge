@@ -8,8 +8,8 @@ tags:
 
 ### Claim: 微软的三种托管 agent platform 打包的层数不同——Copilot Studio 三层全包、Foundry 的 Prompt Agent 全包而 Hosted Agent 只托管 runtime、Copilot Managed Runtime 托管的是应用而不是 agent；Agent 365 只做狭义 platform
 - **ID**：agent-platform-c01
-- **关于**：[[agent-platform]]、[[copilot-studio]]、[[foundry-agent-service]]、[[copilot-managed-runtime]]
-- **关于关系**：[[copilot-studio]] `implements` [[agent-platform]]；[[foundry-agent-service]] `implements` [[agent-platform]]；[[copilot-managed-runtime]] `implements` [[agent-platform]]
+- **关于**：[[agent-platform]]、[[copilot-studio]]、[[foundry-agent-service]]、[[copilot-managed-runtime]]、[[foundry-agent-type-selection]]
+- **关于关系**：[[copilot-studio]] `implements` [[agent-platform]]；[[foundry-agent-service]] `implements` [[agent-platform]]；[[copilot-managed-runtime]] `implements` [[agent-platform]]；[[foundry-agent-type-selection]] `belongs-to` [[agent-platform]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]、[[Foundry-Agent三种形态对比与选型]]、[[Copilot-Studio系列03：四种Harness对比与选型]]、[[Agent基础设施系列01：三层划分与自建路线]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-12-21
@@ -30,3 +30,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 b1144cb5
+- 2026-12-25 14:23｜/edge-claims｜关于 agent-platform、copilot-studio、foundry-a…→agent-platform、copilot-studio、foundry-a…；关于关系 copilot-studio `implements` agent-platf…→copilot-studio `implements` agent-platf…｜不变｜边 Claim 归位：三种托管平台打包的层数不同（2026-12-25 第三轮，用户确认准则）｜校验 f38e808e

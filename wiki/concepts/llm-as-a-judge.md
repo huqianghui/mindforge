@@ -49,6 +49,7 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 
 - [[end-of-turn-detection]] `contrasts` 本页：[[llm-as-a-judge-c06]]
 - 本页 `contrasts` [[end-of-turn-detection]]：[[llm-as-a-judge-c06]]
+- 本页 `contrasts` [[system-one-model]]：[[llm-as-a-judge-c07]]
 - 本页 `grounds` [[reward-design-three-inputs]]：[[llm-as-a-judge-c04]]
 - [[rubric]] `constrains` 本页：[[rubric-c03]]
 <!-- CLAIMS:END -->

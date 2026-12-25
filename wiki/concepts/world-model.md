@@ -58,6 +58,7 @@ related:
 - [[reinforcement-learning]] `contrasts` 本页：[[reinforcement-learning-c10]]
 - [[spatial-intelligence]] `grounds` 本页：[[spatial-intelligence-c01]]
 - [[video-generation-model]] `contrasts` 本页：[[world-model-c12]]、[[world-model-c13]]
+- [[vision-language-action-model]] `contrasts` 本页：[[embodied-ai-c05]]
 - 本页 `contrasts` [[reinforcement-learning]]：[[reinforcement-learning-c10]]
 - 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c05]]、[[world-model-c07]]
 - 本页 `uses` [[spatial-intelligence]]：[[spatial-intelligence-c01]]

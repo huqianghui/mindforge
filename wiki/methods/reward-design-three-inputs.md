@@ -99,6 +99,7 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 
 - [[cost-per-task]] `uses` 本页：[[reward-design-three-inputs-c07]]
 - [[llm-as-a-judge]] `grounds` 本页：[[llm-as-a-judge-c04]]
+- 本页 `constrains` [[rlvr]]：[[reward-design-three-inputs-c07]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Context7 的 MCP 仍只有 2 个工具，另有不走 MCP 的 CLI+Skills 模式
 - **ID**：context7-c02
-- **关于**：[[context7]]
+- **关于**：[[context7]]、[[model-context-protocol]]
+- **关于关系**：[[context7]] `implements` [[model-context-protocol]]
 - **来源**：[[Context7：实时获取最新文档的MCP-Server]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -33,3 +34,4 @@ tags:
 
 - 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.7→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 73e0e8d2
 - 2026-12-23 15:37｜Claude Code（用户授权）｜论断 架构极简——仅 2 个工具→Context7 的 MCP 仍只有 2 个工具，另有不走 MCP 的 CLI…；引文改写｜不变｜含义修订：标题改为复核时写下的现行结论，原论断留在引文里｜校验 441dc692
+- 2026-12-25 14:23｜/edge-claims｜关于 context7→context7、model-context-protocol；关于关系 （无）→context7 `implements` model-context-pro…｜不变｜边 Claim 归位：Context7 的 MCP 仍只有 2 个工具，另有 CLI+Skills 模式（2026-12-25 第三轮，用户确认准则）｜校验 87944559

@@ -8,7 +8,8 @@ tags:
 
 ### Claim: π0 证明 VLM 知识可以接到连续控制上——双专家共享 self-attention 交互 + 流匹配整块生成；但权重分离 ≠ 梯度隔离，动作损失仍侵蚀 VLM 主干（KI 因此而生）
 - **ID**：vision-language-action-model-c02
-- **关于**：[[vision-language-action-model]]
+- **关于**：[[vision-language-action-model]]、[[diffusion-model]]
+- **关于关系**：[[diffusion-model]] `grounds` [[vision-language-action-model]]
 - **来源**：[[VLA系列04：π0、FAST与Hi-Robot]]、[[VLA系列05：π0.5与实时分块]]
 - **首次出现**：2026-09-21
 - **最近更新**：2026-09-25
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:05｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持、实验论文/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 12070bd2
+- 2026-12-25 14:23｜/edge-claims｜关于 vision-language-action-model→vision-language-action-model、diffusion-…；关于关系 （无）→diffusion-model `grounds` vision-langua…｜不变｜边 Claim 归位：π0 用流匹配整块生成动作（2026-12-25 第三轮，用户确认准则）｜校验 53b59675

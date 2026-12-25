@@ -51,12 +51,15 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 **也关于本页的 Claim**（主页面在别处）
 
+- [[foundry-agent-service-c06]] Hosted Agents 已包了自建 agent runtime 里最费劲的几块——每会话 VM 沙箱、空闲释放与带状态恢复、会话与对话分开、部署即建 agent identity、按用户隔离会话（可用 · active）
 - [[workload-identity-c02]] SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent（待验证 · stale）
 
 **说明本页关联的 Claim**
 
 - [[copilot-studio]] `uses` 本页：[[entra-agent-id-c14]]
+- 本页 `grounds` [[foundry-agent-type-selection]]：[[entra-agent-id-c14]]
 - 本页 `is-a` [[workload-identity]]：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]、[[workload-identity-c02]]
+- [[foundry-agent-service]] `uses` 本页：[[foundry-agent-service-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

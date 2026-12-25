@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Foundry 的产品差异在"运行时归谁"——Prompt Agent 是 Foundry 帮你运行，Hosted Agent 是你运行、Foundry 托管；Workflow Agent 已移出官方类型（定于 2026-12-01 退役）
 - **ID**：foundry-agent-service-c01
-- **关于**：[[foundry-agent-service]]
+- **关于**：[[foundry-agent-service]]、[[foundry-agent-type-selection]]
+- **关于关系**：[[foundry-agent-service]] `constrains` [[foundry-agent-type-selection]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]、[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-07-19
 - **最近更新**：2026-11-07
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:18｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f78a4682
+- 2026-12-25 14:23｜/edge-claims｜关于 foundry-agent-service→foundry-agent-service、foundry-agent-typ…；关于关系 （无）→foundry-agent-service `constrains` foun…｜不变｜边 Claim 归位：产品差异在运行时归谁，决定选型（2026-12-25 第三轮，用户确认准则）｜校验 8aba9362

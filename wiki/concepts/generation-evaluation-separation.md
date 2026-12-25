@@ -59,6 +59,7 @@ related:
 - 本页 `grounds` [[cost-per-task]]：[[cost-per-task-c03]]
 - [[meta-harness]] `implements` 本页：[[generation-evaluation-separation-c02]]
 - [[recursive-self-improvement]] `constrains` 本页：[[cost-per-task-c03]]
+- [[rubric]] `uses` 本页：[[generation-evaluation-separation-c05]]
 - [[spec-driven-development]] `implements` 本页：[[generation-evaluation-separation-c04]]
 <!-- CLAIMS:END -->
 

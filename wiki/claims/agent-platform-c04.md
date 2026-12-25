@@ -8,8 +8,8 @@ tags:
 
 ### Claim: 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本
 - **ID**：agent-platform-c04
-- **关于**：[[agent-platform]]、[[a2a-protocol]]
-- **关于关系**：[[agent-platform]] `uses` [[a2a-protocol]]
+- **关于**：[[agent-platform]]、[[a2a-protocol]]、[[agent-registry]]
+- **关于关系**：[[agent-platform]] `uses` [[a2a-protocol]]；[[agent-registry]] `part-of` [[agent-platform]]；[[agent-registry]] `uses` [[a2a-protocol]]
 - **来源**：[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-16
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d3c7eba1
+- 2026-12-25 14:23｜/edge-claims｜关于 agent-platform、a2a-protocol→agent-platform、a2a-protocol、agent-regis…；关于关系 agent-platform `uses` a2a-protocol→agent-platform `uses` a2a-protocol；agen…｜不变｜边 Claim 归位：发现分三层：跨框架用 A2A Agent Card、企业级同步到 agent 目录（2026-12-25 第三轮，用户确认准则）｜校验 09c085c7

@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Exa 与 Tavily 功能大量重叠，Context7 专注版本化技术文档
 - **ID**：agent-search-tools-c01
-- **关于**：[[agent-search-tools]]
+- **关于**：[[agent-search-tools]]、[[context7]]
+- **关于关系**：[[context7]] `is-a` [[agent-search-tools]]
 - **来源**：[[Agent搜索三剑客：Exa、Tavily与Context7]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-24
@@ -33,3 +34,4 @@ tags:
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.65→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f81221f9
 - 2026-12-23 15:37｜Claude Code（用户授权）｜论断 三大搜索工具互补而非可替代→Exa 与 Tavily 功能大量重叠，Context7 专注版本化技术文档；引文改写｜不变｜含义修订：标题改为复核时写下的现行结论，原论断留在引文里｜校验 ab4fa24f
+- 2026-12-25 14:23｜/edge-claims｜关于 agent-search-tools→agent-search-tools、context7；关于关系 （无）→context7 `is-a` agent-search-tools｜不变｜边 Claim 归位：Context7 专注版本化技术文档，是搜索工具的一种（2026-12-25 第三轮，用户确认准则）｜校验 7a2e9edf

@@ -62,10 +62,13 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - [[agent-harness]] `part-of` 本页：[[agent-platform-c08]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c01]]
 - 本页 `uses` [[a2a-protocol]]：[[agent-platform-c04]]
+- [[agent-registry]] `part-of` 本页：[[agent-platform-c04]]
+- [[agent-runtime]] `contrasts` 本页：[[agent-platform-c02]]
 - [[ai-gateway]] `part-of` 本页：[[agent-platform-c02]]、[[agent-platform-c09]]
 - [[copilot-managed-runtime]] `implements` 本页：[[agent-platform-c01]]
 - [[copilot-studio]] `implements` 本页：[[agent-platform-c01]]
 - [[foundry-agent-service]] `implements` 本页：[[agent-platform-c01]]
+- [[foundry-agent-type-selection]] `belongs-to` 本页：[[agent-platform-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -79,7 +82,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - [[agent-fleet-management]] — `contrasts` platform 管造和跑、治理止于自家托管；fleet 管跨平台运营
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card；能被发现不等于能被调用
-- [[ai-gateway]] — `contrasts` 注册中心解决"找得到"，agent 网关解决"调得通、管得住"
 - [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
 - [[agent-framework]] — `contrasts` framework 不管注册与治理
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Platform 层
@@ -103,3 +105,4 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-platform `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-platform `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` agent-harness｜—｜退役关系 [[agent-platform]] `contrasts` [[agent-harness]]：改为 agent-harness part-of agent-platform（单侧声明）｜校验 e805a753
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` ai-gateway｜—｜退役关系 [[agent-platform]] `contrasts` [[ai-gateway]]：agent-platform-c02/c09 说网关是平台的一层，已有 ai-gateway part-of agent-platform，contrasts 类型不对（2026-12-25 第三轮）｜校验 daf13086

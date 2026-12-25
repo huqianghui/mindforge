@@ -9,7 +9,7 @@ tags:
 ### Claim: FinOps 语境下两本账同样成立：接收方验收分作历史可比业务口径不动，中圈优化 reward = 成功率 / 成本单设；RLVR 式客观分要尽可能多接，延迟稀疏处用规则校验 / PRM / 抽样复核作近端代理
 - **ID**：reward-design-three-inputs-c07
 - **关于**：[[reward-design-three-inputs]]、[[cost-per-task]]、[[process-reward-model]]、[[rlvr]]
-- **关于关系**：[[cost-per-task]] `uses` [[reward-design-three-inputs]]
+- **关于关系**：[[cost-per-task]] `uses` [[reward-design-three-inputs]]；[[reward-design-three-inputs]] `constrains` [[rlvr]]
 - **来源**：[[FinOps系列01：从token价格到任务花费]]、[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-26
 - **最近更新**：2026-09-28
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f44170b2
+- 2026-12-25 14:23｜/edge-claims｜关于关系 cost-per-task `uses` reward-design-thre…→cost-per-task `uses` reward-design-thre…｜不变｜边 Claim 归位：RLVR 式客观分要尽可能多接（2026-12-25 第三轮，用户确认准则）｜校验 75c387d9

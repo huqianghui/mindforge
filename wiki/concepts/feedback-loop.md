@@ -44,6 +44,7 @@ related:
 
 - 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 - [[meta-harness]] `implements` 本页：[[feedback-loop-c02]]
+- [[personal-knowledge-compiler]] `uses` 本页：[[feedback-loop-c03]]
 - [[reconciliation-loop]] `is-a` 本页：[[reconciliation-loop-c01]]
 <!-- CLAIMS:END -->
 
@@ -58,7 +59,6 @@ related:
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` 反馈闭环是 Harness 认知系统（L6 Eval）的核心
-- [[personal-knowledge-compiler]] — `uses` PKC 的知识迭代依赖实践反馈闭环
 - [[generation-evaluation-separation]] — `uses` 分离的评估环节是闭环的关键节点
 - [[negative-feedback]] — `uses` 标签守护的两路调和都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
 
@@ -68,3 +68,7 @@ related:
 - [[2026-04-16-Meta-Harness]] — Steering Loop 四步闭环
 - [[PKC系列02：个人知识编译器进化]] — 知识管理反馈闭环
 - [[2026-10-26-周一]] / [[Azure资源标签守护：事件订阅与定时扫描的自动修复]] — 事件 + 定时扫描双路调和、幂等修复、告警只交接自动化解决不了的问题（运维域实例）
+
+## 修改记录
+
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 feedback-loop `uses` personal-knowledge-compiler｜—｜退役关系 [[feedback-loop]] `uses` [[personal-knowledge-compiler]]：方向反了：是 PKC 用反馈闭环（2026-12-25 第三轮）｜校验 f988c844

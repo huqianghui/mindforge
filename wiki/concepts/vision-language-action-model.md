@@ -47,7 +47,9 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 **说明本页关联的 Claim**
 
 - [[computer-use]] `contrasts` 本页：[[computer-use-c25]]
+- [[diffusion-model]] `grounds` 本页：[[vision-language-action-model-c02]]
 - 本页 `contrasts` [[computer-use]]：[[computer-use-c25]]
+- 本页 `contrasts` [[world-model]]：[[embodied-ai-c05]]
 - 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c05]]
 <!-- CLAIMS:END -->
 
@@ -73,3 +75,4 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 vision-language-action-model `part-of` embodied-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 fe2999c9
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[vision-language-action-model]] `uses` [[action-chunking]]｜—｜批准关系 [[vision-language-action-model]] `uses` [[action-chunking]]：VLA 策略按动作块输出（2026-12-25 第三轮）｜校验 fe2999c9

@@ -8,8 +8,8 @@ tags:
 
 ### Claim: Hosted Agent 是托管的 Runtime、Agent 365 是 Platform 控制面——两者不在同一层，自建 runtime 与 Agent 365 不冲突
 - **ID**：agent-infra-three-layers-c01
-- **关于**：[[agent-infra-three-layers]]、[[agent-platform]]
-- **关于关系**：[[agent-platform]] `part-of` [[agent-infra-three-layers]]
+- **关于**：[[agent-infra-three-layers]]、[[agent-platform]]、[[foundry-agent-type-selection]]
+- **关于关系**：[[agent-platform]] `part-of` [[agent-infra-three-layers]]；[[agent-infra-three-layers]] `grounds` [[foundry-agent-type-selection]]
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:14｜迁移（第 7 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 65fc9a8e
+- 2026-12-25 14:23｜/edge-claims｜关于 agent-infra-three-layers、agent-platform→agent-infra-three-layers、agent-platform…；关于关系 agent-platform `part-of` agent-infra-th…→agent-platform `part-of` agent-infra-th…｜不变｜边 Claim 归位：三层模型是 Foundry 选型的依据：Hosted 是 Runtime、Agent 365 是 Platform（2026-12-25 第三轮，用户确认准则）｜校验 449de28c

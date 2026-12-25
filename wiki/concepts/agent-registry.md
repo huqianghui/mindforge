@@ -39,9 +39,12 @@ related:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（待验证 · stale）
+- [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（待验证 · stale）
 
 **说明本页关联的 Claim**
 
+- 本页 `part-of` [[agent-platform]]：[[agent-platform-c04]]
+- 本页 `uses` [[a2a-protocol]]：[[agent-platform-c04]]
 - [[ai-gateway]] `uses` 本页：[[agent-registry-c02]]
 <!-- CLAIMS:END -->
 

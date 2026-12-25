@@ -50,11 +50,13 @@ related:
 
 - [[actor-snapshot-scheduling-c04]] 恢复时出站白名单按应用当前权限重新下发——撤销对暂停会话在恢复那一刻生效；而带内存的快照会把暂停时的凭据与身份一起冻住（已验证 · active）
 - [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（待验证 · stale）
+- [[copilot-managed-runtime-c03]] 宿主中介沙箱——应用被装进两层 iframe、放在独立 usercontent 子域名下，CSP 把 fetch / 外部 iframe / Worker / CDN 全部限制为 self，唯一出口是交给宿主的 JSON-RPC `http/send`（已验证 · active）
 
 **说明本页关联的 Claim**
 
 - [[aca-sandboxes]] `implements` 本页：[[credential-out-of-sandbox-c08]]
 - [[actor-snapshot-scheduling]] `constrains` 本页：[[actor-snapshot-scheduling-c04]]
+- [[copilot-managed-runtime]] `contrasts` 本页：[[copilot-managed-runtime-c03]]
 - 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c05]]
 <!-- CLAIMS:END -->
 

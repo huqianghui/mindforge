@@ -53,6 +53,7 @@ related:
 - [[agent-framework]] `part-of` 本页：[[agent-framework-c06]]
 - [[agent-harness]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
 - 本页 `contrasts` [[agent-harness]]：[[agent-infra-three-layers-c02]]
+- 本页 `grounds` [[foundry-agent-type-selection]]：[[agent-infra-three-layers-c01]]
 - [[agent-platform]] `part-of` 本页：[[agent-infra-three-layers-c01]]
 - [[durable-execution]] `part-of` 本页：[[durable-execution-c01]]
 <!-- CLAIMS:END -->

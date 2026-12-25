@@ -61,6 +61,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（已验证 · active）
 - [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（待验证 · stale）
 - [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（待验证 · stale）
+- [[foundry-agent-type-selection-c07]] Workflow Agent 定于 2026-12-01 退役、已移出官方类型，官方类型收窄为 Prompt/Hosted 二元，编排责任下沉到 Hosted 内 harness + A2A + Skills（可用 · stale）
 
 **说明本页关联的 Claim**
 
@@ -71,7 +72,9 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - [[a2ui-protocol]] `contrasts` 本页：[[agent-protocol-stack-c01]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
 - [[agent-platform]] `uses` 本页：[[agent-platform-c04]]
+- [[agent-registry]] `uses` 本页：[[agent-platform-c04]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
+- [[foundry-agent-type-selection]] `uses` 本页：[[foundry-agent-type-selection-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

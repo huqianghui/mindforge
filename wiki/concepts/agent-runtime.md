@@ -88,7 +88,9 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - [[agent-harness]] `contrasts` 本页：[[agent-harness-c03]]
 - 本页 `contrasts` [[agent-harness]]：[[agent-harness-c03]]
+- 本页 `contrasts` [[agent-platform]]：[[agent-platform-c02]]
 - 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c01]]、[[foundry-agent-type-selection-c08]]、[[foundry-agent-type-selection-c12]]
+- [[agent-sandbox]] `part-of` 本页：[[agent-platform-c02]]
 - [[agent-session-control-plane]] `part-of` 本页：[[agent-runtime-c02]]、[[agent-runtime-c06]]
 - [[durable-execution]] `part-of` 本页：[[agent-runtime-c01]]
 - [[foundry-agent-service]] `implements` 本页：[[foundry-agent-service-c06]]
@@ -109,7 +111,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 ## 关联概念
 
-- [[a2a-protocol]] — `uses` agent 调 agent 的协议面，在 runtime 里落成子会话
+- [[a2a-protocol]] — `uses` agent 调 agent 的协议面，在 runtime 里落成子会话（候选）
 - [[entra-agent-id]] — `uses` agent 身份：runtime 里 agent 以谁的身份行事
 - [[agent-harness]] — `contrasts` harness 面向模型、runtime 面向基础设施
 - [[agent-framework]] — `contrasts` 逻辑 vs 设施
@@ -139,3 +141,5 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-runtime `uses` reconciliation-loop｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c286e19b
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-runtime `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c286e19b
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `uses` [[entra-agent-id]]｜—｜批准关系 [[agent-runtime]] `uses` [[entra-agent-id]]：runtime 给 agent 配身份（2026-12-25 第三轮）｜校验 c286e19b
+- 2026-12-25 14:23｜人工（/edge-claims 确认）｜改回候选 agent-runtime `uses` a2a-protocol｜—｜改为候选 [[agent-runtime]] `uses` [[a2a-protocol]]：A2A 流量由网关承载，runtime 是否直接用 A2A 存疑（2026-12-25 第三轮）｜校验 0018cfca

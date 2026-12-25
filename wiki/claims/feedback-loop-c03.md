@@ -8,7 +8,8 @@ tags:
 
 ### Claim: 知识管理也需要反馈闭环——日记到 wiki 的循环
 - **ID**：feedback-loop-c03
-- **关于**：[[feedback-loop]]
+- **关于**：[[feedback-loop]]、[[personal-knowledge-compiler]]
+- **关于关系**：[[personal-knowledge-compiler]] `uses` [[feedback-loop]]
 - **来源**：[[PKC系列02：个人知识编译器进化]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-04-17
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:15｜迁移（第 7 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6a379fe8
+- 2026-12-25 14:23｜/edge-claims｜关于 feedback-loop→feedback-loop、personal-knowledge-compil…；关于关系 （无）→personal-knowledge-compiler `uses` feed…｜不变｜边 Claim 归位：日记到 wiki 的循环（2026-12-25 第三轮，用户确认准则）｜校验 20852fbb
