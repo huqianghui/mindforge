@@ -75,3 +75,7 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 - [[Agent基础设施系列12：本地coding-agent调用ACA沙箱]] — 基线实测：创建、exec 延迟、出站、挂起恢复
 - [[Agent基础设施系列13：把coding-agent装进ACA沙箱]] — agent 装进沙箱、快照固化、VMM 实测
 - [[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]] — 经 Dev Tunnel 接进 Agents window
+
+## 修改记录
+
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜批准关系 [[aca-sandboxes]] `implements` [[agent-sandbox]]｜—｜批准关系 [[aca-sandboxes]] `implements` [[agent-sandbox]]：产品实现概念，关系成立，暂无 Claim（2026-12-25 用户确认）｜校验 f9891b5f

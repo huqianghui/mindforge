@@ -839,6 +839,9 @@ def write_page(slug: str, draft: str, actor: str, reason: str, create_dir: str |
         old_body, audit = split_audit(old_full)
     new_body, _ = split_audit(draft)
     change = describe_page_change(slug, old_body, new_body)
+    # 存量边的人工批准（2026-12-25，/edge-claims）：边本身不改，理由以「批准关系 [[A]] `t` [[B]]」开头，也要记一行，approved_edges() 按这行判断
+    if not change and reason.strip().startswith("批准关系") and actor.startswith("人工"):
+        change = reason.strip().split("：", 1)[0].split("，", 1)[0]
     if change:
         stamp = now or datetime.now().strftime("%Y-%m-%d %H:%M")
         audit.append(f"- {stamp}｜{_short(actor, 30)}｜{change}｜—｜{reason.replace('｜', '/').strip()}"
@@ -1034,6 +1037,14 @@ if __name__ == "__main__":
         if "--unattached" in sys.argv:
             # 候选边 Claim（2026-12-25，/edge-claims）：「关于」≥2 个节点、没写「关于关系」、主节点与另一节点之间图上已有边。
             # 这类 Claim 很可能是在说明那条边，却被当成节点 Claim 归档，边因此空着。只列出，是否挂上由人判断。
+            # 已人工判为「不挂」的候选记在 edge-claims-reviewed.txt（Claim ID<TAB>边），不再列出
+            reviewed: set[tuple[str, str]] = set()
+            rv = Path(__file__).parent / "edge-claims-reviewed.txt"
+            if rv.exists():
+                for line in rv.read_text(encoding="utf-8").splitlines():
+                    if line.strip() and not line.startswith("#") and "\t" in line:
+                        cid, edge_s = line.split("\t")[:2]
+                        reviewed.add((cid.strip(), edge_s.strip()))
             rows = []
             for c in load_claims():
                 if len(c["about"]) < 2 or c["about_edges"] or status_value(c) == "outdated":
@@ -1041,7 +1052,7 @@ if __name__ == "__main__":
                 a = c["about"][0]
                 for b in c["about"][1:]:
                     for e in det:
-                        if {e[0], e[2]} == {a, b}:
+                        if {e[0], e[2]} == {a, b} and (c["id"], f"{e[0]} `{e[1]}` {e[2]}") not in reviewed:
                             rows.append((c["id"], e, sup.get(e, "无依据"), c["statement"]))
             print(f"候选边 Claim {len(rows)} 条（涉及 {len({r[0] for r in rows})} 条 Claim、{len({r[1] for r in rows})} 条边）")
             for cid, e, v, st in sorted(rows, key=lambda r: (r[2] != "无依据", r[0])):

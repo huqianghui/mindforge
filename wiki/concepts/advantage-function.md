@@ -47,11 +47,8 @@ related:
 ## 关联概念
 
 - [[reinforcement-learning]] — `part-of` 优势函数是 RL 策略改进的核心构造，GRPO/PPO/RLVR 都以 advantage 为梯度信号
-- [[rejection-sampling-finetuning]] — `contrasts` RAFT 的 reward 只当接受/拒绝阈值（无基线、选完即弃），在 reward 用法光谱最左；advantage 在最右（减基线进梯度）
-- [[skillopt]] — `contrasts` SkillOpt 把分数当离散门控信号（accept/reject），RL 把 advantage 当连续梯度信号——分数用法的两条路
-- [[verl]] — `uses` verl 实现的 PPO/GRPO 训练内核以 advantage 估计为核心
-- [[online-learning]] — `grounds` "算不算 advantage"是判断一个方法在做 RL 机器（而非 harness）的技术命门
-- [[process-reward-model]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法
+- [[online-learning]] — `grounds` "算不算 advantage"是判断一个方法在做 RL 机器（而非 harness）的技术命门（候选）
+- [[process-reward-model]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法（候选）
 
 ## 来源日记
 
@@ -61,3 +58,8 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 advantage-function `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47ffd191
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 advantage-function `contrasts` rejection-sampling-finetuning｜—｜退役关系 [[advantage-function]] `contrasts` [[rejection-sampling-finetuning]]：拒绝采样微调不用优势函数，对比对象不对（2026-12-25 用户确认）｜校验 0d9c4b8a
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 advantage-function `contrasts` skillopt｜—｜退役关系 [[advantage-function]] `contrasts` [[skillopt]]：SkillOpt 是文本空间优化器，不用优势函数（2026-12-25 用户确认）｜校验 f977c3be
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 advantage-function `uses` verl｜—｜退役关系 [[advantage-function]] `uses` [[verl]]：方向反了：VERL 实现优势函数（2026-12-25 用户确认）｜校验 ad18a2bd
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 advantage-function `contrasts` process-reward-model｜—｜改为候选 [[advantage-function]] `contrasts` [[process-reward-model]]：对比成立但无 Claim（2026-12-25 用户确认）｜校验 3f2b111f
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 advantage-function `grounds` online-learning｜—｜改为候选 [[advantage-function]] `grounds` [[online-learning]]：关系弱（2026-12-25 用户确认）｜校验 e3fe6b87

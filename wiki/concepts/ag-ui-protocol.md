@@ -71,7 +71,6 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
 - [[azure-copilot-ecosystem]] — `part-of` AG-UI 是 Foundry "custom protocols" 之一，Microsoft Agent Framework 已支持
-- [[mcp-vs-cli]] — `contrasts` MCP 解决 Agent 向下的工具集成，AG-UI 解决向上的 UI 集成——同为协议路线但方向相反
 - [[a2ui-protocol]] — `contrasts` AG-UI 管 Agent 与前端的事件交互，A2UI 管界面的声明式描述；AG-UI 是 A2UI 最常见的承载通道
 - [[a2a-protocol]] — `contrasts` AG-UI 向上连前端，A2A 横向连其他 Agent
 - [[model-context-protocol]] — `contrasts` AG-UI 向上连 UI，MCP 向下连工具与数据
@@ -85,3 +84,4 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ag-ui-protocol `extends` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 04756b40
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ag-ui-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 04756b40
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 ag-ui-protocol `contrasts` mcp-vs-cli｜—｜退役关系 [[ag-ui-protocol]] `contrasts` [[mcp-vs-cli]]：同上；ag-ui contrasts model-context-protocol 已另有边（2026-12-25 用户确认）｜校验 9d5da37a

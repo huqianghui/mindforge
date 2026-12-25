@@ -9,7 +9,7 @@ tags:
 ### Claim: framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写
 - **ID**：agent-framework-c06
 - **关于**：[[agent-framework]]、[[agent-infra-three-layers]]、[[a2a-protocol]]、[[ag-ui-protocol]]
-- **关于关系**：[[agent-framework]] `part-of` [[agent-infra-three-layers]]；[[agent-framework]] `uses` [[ag-ui-protocol]]
+- **关于关系**：[[agent-framework]] `part-of` [[agent-infra-three-layers]]；[[agent-framework]] `uses` [[ag-ui-protocol]]；[[a2a-protocol]] `contrasts` [[agent-framework]]
 - **来源**：[[AG-UI协议解析]]、[[Foundry-Agent三种形态对比与选型]]、[[Agent-Lightning系列08：RL实战]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.65→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 a93cc5f4
+- 2026-12-25 14:17｜/edge-claims｜关于关系 agent-framework `part-of` agent-infra-t…→agent-framework `part-of` agent-infra-t…｜不变｜边 Claim 归位：补说明 [[a2a-protocol]] `contrasts` [[agent-framework]]（framework 变成协议后面可互换的 backend，与 A2A 的分界，2026-12-25 用户确认）｜校验 fa83e75b

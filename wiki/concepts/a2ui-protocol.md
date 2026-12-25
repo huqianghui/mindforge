@@ -45,6 +45,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 
 **说明本页关联的 Claim**
 
+- 本页 `contrasts` [[a2a-protocol]]：[[agent-protocol-stack-c01]]
 - 本页 `contrasts` [[ag-ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
@@ -58,8 +59,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
 - [[ag-ui-protocol]] — `contrasts` A2UI 管"画什么"（组件、结构、数据绑定），AG-UI 管"怎么交互"（运行生命周期、文本流、工具调用、状态同步），并承载 A2UI 载荷
-- [[a2a-protocol]] — `uses` A2UI 可经 A2A 扩展传输，让远端 Agent 直接回 UI
-- [[mcp-vs-cli]] — `contrasts` MCP 只交付经授权的业务数据、不决定 UI，A2UI 只描述界面、不取数
+- [[a2a-protocol]] — `contrasts` 四协议按方向分工：A2UI 让 agent 描述界面，A2A 横向连 agent；A2UI 与传输无关
 
 ## 来源日记
 
@@ -69,3 +69,5 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 a2ui-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6ad38e50
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 a2ui-protocol `contrasts` mcp-vs-cli｜—｜退役关系 [[a2ui-protocol]] `contrasts` [[mcp-vs-cli]]：同上（2026-12-25 用户确认）｜校验 83cdeac2
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜新增关系 a2ui-protocol `contrasts` a2a-protocol；去掉关系 a2ui-protocol `uses` a2a-protocol｜—｜改类型 uses → contrasts，新增关系 [[a2ui-protocol]] `contrasts` [[a2a-protocol]]：用户 2026-12-25 指出 uses 不对；由 agent-protocol-stack-c01 支撑｜校验 79c0ffbe

@@ -72,6 +72,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 
 **说明本页关联的 Claim**
 
+- [[a2a-protocol]] `contrasts` 本页：[[agent-protocol-stack-c01]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]

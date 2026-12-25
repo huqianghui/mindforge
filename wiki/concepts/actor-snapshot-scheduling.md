@@ -58,9 +58,9 @@ related:
 
 - [[agent-runtime]] — `part-of` agent runtime 的调度与生命周期子层
 - [[agent-sandbox]] — `part-of` 沙箱"房间怎么分"一件中，环境分配与回收的一种调度形态
-- [[agent-session-control-plane]] — `part-of` Durable 会话的暂停 / 恢复由会话控制面编排
+- [[agent-session-control-plane]] — `part-of` Durable 会话的暂停 / 恢复由会话控制面编排（候选）
 - [[credential-out-of-sandbox]] — `constrains` 快照里的凭据与身份会过期或被冻结，恢复时必须从沙箱外重新取
-- [[durable-execution]] — `contrasts` 前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度
+- [[durable-execution]] — `contrasts` 前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度（候选）
 
 ## 来源日记
 
@@ -73,3 +73,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 actor-snapshot-scheduling `part-of` agent-runtime；批准关系 actor-snapshot-scheduling `part-of` agent-session-control-plane｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a78c222b
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 actor-snapshot-scheduling `contrasts` durable-execution｜—｜改为候选 [[actor-snapshot-scheduling]] `contrasts` [[durable-execution]]：差别没人写（2026-12-25 用户确认）｜校验 fdc0397b
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 actor-snapshot-scheduling `part-of` agent-session-control-plane｜—｜改为候选 [[actor-snapshot-scheduling]] `part-of` [[agent-session-control-plane]]：与 part-of agent-runtime 归属重复（2026-12-25 用户确认）｜校验 d6776432

@@ -56,6 +56,7 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 
 **说明本页关联的 Claim**
 
+- [[a2a-protocol]] `contrasts` 本页：[[agent-framework-c06]]
 - 本页 `contrasts` [[graph-engineering]]：[[graph-engineering-c02]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[agent-framework-c06]]
 - 本页 `produces` [[agent-harness]]：[[agent-framework-c04]]、[[agent-harness-c02]]

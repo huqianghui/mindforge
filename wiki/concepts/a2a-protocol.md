@@ -65,7 +65,10 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[ag-ui-protocol]]：[[ag-ui-protocol-c01]]
+- 本页 `contrasts` [[agent-framework]]：[[agent-framework-c06]]
+- 本页 `contrasts` [[model-context-protocol]]：[[agent-protocol-stack-c01]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
+- [[a2ui-protocol]] `contrasts` 本页：[[agent-protocol-stack-c01]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
 - [[agent-platform]] `uses` 本页：[[agent-platform-c04]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
@@ -80,10 +83,10 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
 - [[ag-ui-protocol]] — `contrasts` 同属 Agent 协议栈，A2A 横向连 Agent，AG-UI 向上连前端
-- [[mcp-vs-cli]] — `contrasts` MCP 管 Agent↔工具，A2A 管 Agent↔Agent；两者可嵌套（被委派的 Agent 内部用 MCP 调工具）
 - [[entra-agent-id]] — `uses` 跨 Agent 调用的工作负载身份与委派链需要独立的 Agent 身份体系承载
-- [[orchestrator-pattern-multi-agent]] — `constrains` 只有跨团队/跨框架的独立 Agent 才值得拆成 A2A 调用，同团队的编排留在框架内
+- [[orchestrator-pattern-multi-agent]] — `constrains` 只有跨团队/跨框架的独立 Agent 才值得拆成 A2A 调用，同团队的编排留在框架内（候选）
 - [[agent-framework]] — `contrasts` 同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A
+- [[model-context-protocol]] — `contrasts` 四协议按方向分工：A2A 横向连 agent，MCP 向下连工具与数据
 
 ## 来源日记
 
@@ -94,3 +97,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 a2a-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f06a50aa
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 a2a-protocol `contrasts` mcp-vs-cli｜—｜退役关系 [[a2a-protocol]] `contrasts` [[mcp-vs-cli]]：对比对象应是 model-context-protocol 节点而非 MCP vs CLI 决策（2026-12-25 用户确认）｜校验 b4e5a60e
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 a2a-protocol `constrains` orchestrator-pattern-multi-agent｜—｜改为候选 [[a2a-protocol]] `constrains` [[orchestrator-pattern-multi-agent]]：方向与类型存疑，无 Claim（2026-12-25 用户确认）｜校验 9c44e19a
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜新增关系 a2a-protocol `contrasts` model-context-protocol｜—｜新增关系 [[a2a-protocol]] `contrasts` [[model-context-protocol]]：退役 mcp-vs-cli 对比边后补上与 MCP 本体节点的对比；由 agent-protocol-stack-c01 支撑｜校验 127af0a8
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜批准关系 [[a2a-protocol]] `uses` [[entra-agent-id]]｜—｜批准关系 [[a2a-protocol]] `uses` [[entra-agent-id]]：A2A 卡片只写怎么认证，身份靠 Entra Agent ID 这类外部身份（2026-12-25 用户确认）｜校验 127af0a8

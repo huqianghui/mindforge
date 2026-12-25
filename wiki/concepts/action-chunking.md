@@ -52,3 +52,4 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 action-chunking `extends` agent-loop-architecture｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1946b2aa
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 action-chunking `part-of` vision-language-action-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1946b2aa
+- 2026-12-25 14:17｜人工（/edge-claims 确认）｜批准关系 [[action-chunking]] `uses` [[diffusion-model]]｜—｜批准关系 [[action-chunking]] `uses` [[diffusion-model]]：动作块由扩散 / flow matching 策略生成（Diffusion Policy、π0）（2026-12-25 用户确认）｜校验 1946b2aa
