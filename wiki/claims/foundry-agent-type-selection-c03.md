@@ -8,7 +8,8 @@ tags:
 
 ### Claim: Voice Live 与两类 Agent 的组合方向相反
 - **ID**：foundry-agent-type-selection-c03
-- **关于**：[[foundry-agent-type-selection]]
+- **关于**：[[foundry-agent-type-selection]]、[[voice-live-agent]]
+- **关于关系**：[[voice-live-agent]] `grounds` [[foundry-agent-type-selection]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]
 - **首次出现**：2026-07-19
 - **最近更新**：2026-11-07
@@ -29,3 +30,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:16｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 9a0e8fc9
+- 2026-12-25 14:49｜/edge-claims｜关于 foundry-agent-type-selection→foundry-agent-type-selection、voice-live…；关于关系 （无）→voice-live-agent `grounds` foundry-agen…｜不变｜边 Claim 归位：Voice Live 与两类 Agent 的组合方向相反，是选型依据（2026-12-25 第三轮，用户确认准则）｜校验 7abd8f5f

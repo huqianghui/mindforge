@@ -95,7 +95,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里面向低代码构建的那一支（Power Platform 上的 SaaS）
 - [[copilot-managed-runtime]] — `uses` Copilot Studio 用 Create apps 生成的应用跑在 Managed Runtime 上
 - [[foundry-agent-type-selection]] — `contrasts` Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层
-- [[generation-evaluation-separation]] — `uses` "指纹 + 两组对照"是验证陈述纪律在 agent 路由上的应用
+- [[generation-evaluation-separation]] — `uses` "指纹 + 两组对照"是验证陈述纪律在 agent 路由上的应用（候选）
 - [[copilot-studio-harness-selection]] — `constrains` harness 建后不能互转（2026-10 时新建默认 GitHub Copilot harness，现称 Microsoft Copilot harness），使 harness 选型成为建 agent 时的不可逆决策
 - [[github-copilot]] — `contrasts` 同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent
 - [[foundry-agent-service]] — `contrasts` Copilot Studio 是 SaaS 构建产品，Foundry 是 PaaS 运行时，不在同一层，常分层组合
@@ -120,3 +120,5 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-studio `part-of` microsoft-ai-ecosystem；去掉关系 copilot-studio `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6e40d403
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[copilot-studio]] `constrains` [[copilot-studio-harness-selection]]｜—｜批准关系 [[copilot-studio]] `constrains` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6e40d403
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 copilot-studio `uses` generation-evaluation-separation｜—｜改为候选 [[copilot-studio]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f6bd60e0

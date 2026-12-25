@@ -47,7 +47,7 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 ## 关联概念
 
 - [[caveman-token-compression]] — `grounds` 为 Caveman 的"简洁约束提升准确率"提供学术支撑
-- [[scaling-laws]] — `constrains` 简洁约束揭示 scaling laws 的非单调性——在特定任务上大模型反而表现差
+- [[scaling-laws]] — `constrains` 简洁约束揭示 scaling laws 的非单调性——在特定任务上大模型反而表现差（候选）
 
 ## 来源日记
 
@@ -58,3 +58,5 @@ Brevity Constraints 指对 LLM 施加的输出长度约束（如"回答不超过
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 brevity-constraints `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8ed3c24e
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 brevity-constraints `constrains` scaling-laws｜—｜改为候选 [[brevity-constraints]] `constrains` [[scaling-laws]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 74b9ad05
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[brevity-constraints]] `grounds` [[caveman-token-compression]]｜—｜批准关系 [[brevity-constraints]] `grounds` [[caveman-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 74b9ad05

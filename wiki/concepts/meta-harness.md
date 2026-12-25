@@ -66,14 +66,13 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[harness-engineering]] — `extends` Meta-Harness 是 Harness Engineering 的自动化演进——从手工设计到搜索优化
 - [[agent-loop-architecture]] — `uses` Meta-Harness 的 Proposer 运行在 Agent Loop 之上
 - [[context-engineering]] — `implements` 自动搜索"给模型看什么、怎么组织上下文"的存储、检索与呈现策略
-- [[bitter-lesson]] — `implements` Meta-Harness 用搜索替代人工设计，呼应 Bitter Lesson 的核心主张
+- [[bitter-lesson]] — `implements` Meta-Harness 用搜索替代人工设计，呼应 Bitter Lesson 的核心主张（候选）
 - [[claude-code-agent-subagent]] — `uses` 论文选用 Claude Code 作为 Proposer
-- [[rtk-token-compression]] — `contrasts` RTK 压缩工具输出是手工 Harness 优化，Meta-Harness 将此过程自动化
 - [[cybernetics-agent-design]] — `implements` 控制论视角下，Meta-Harness 的搜索循环是负反馈 + 探索的工程实现
 - [[feedback-loop]] — `implements` Meta-Harness 是反馈闭环的自动化形式
 - [[generation-evaluation-separation]] — `implements` proposer 生成候选 harness、在评估任务上实际运行打分，评估不来自 proposer 自评
-- [[model-harness-codesign]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness
-- [[agent-session-control-plane]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层
+- [[model-harness-codesign]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness（候选）
+- [[agent-session-control-plane]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层（候选）
 - [[agent-harness]] — `extends` 把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象
 
 ## 来源日记
@@ -86,3 +85,10 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 meta-harness `implements` context-engineering；去掉关系 meta-harness `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 72cdc4fe
 - 2026-12-23 22:12｜人工（用户裁决，Claude Code 执行）｜新增关系 meta-harness `extends` agent-harness｜—｜方向写反：按边上的说明（harness 优化被自动化为搜索问题），是 meta-harness 把 agent harness 延伸到自动搜索，不是反过来（2026-12-23 本体实验第二轮发现，用户裁决）｜校验 446ec246
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 meta-harness `contrasts` agent-session-control-plane｜—｜改为候选 [[meta-harness]] `contrasts` [[agent-session-control-plane]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 09ed1dc4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 meta-harness `contrasts` model-harness-codesign｜—｜改为候选 [[meta-harness]] `contrasts` [[model-harness-codesign]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fd7d9f93
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 meta-harness `contrasts` rtk-token-compression｜—｜退役关系 [[meta-harness]] `contrasts` [[rtk-token-compression]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bdfe8f19
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 meta-harness `implements` bitter-lesson｜—｜改为候选 [[meta-harness]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[meta-harness]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]｜—｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654

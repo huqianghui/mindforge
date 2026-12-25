@@ -94,7 +94,7 @@ related_methods:
 ## 关联概念
 
 - [[skillopt]] — `constrains` 判断式是 SkillOpt 门控开跑前的统计学前置检查——δ_remain ≤ δ_min 时 gate 抛硬币，训练不应启动
-- [[generation-evaluation-separation]] — `implements` 算账依赖独立、逐任务的评估产物——评估质量决定三个数的可信度
+- [[generation-evaluation-separation]] — `implements` 算账依赖独立、逐任务的评估产物——评估质量决定三个数的可信度（候选）
 - [[prompt-optimization-maturity-ladder]] — `extends` 把 L2 的评估信号判断延伸到每一轮开跑前的算账（σ_d / δ_min / δ_remain）
 
 ## 关联方法
@@ -109,3 +109,6 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 pre-run-three-number-accounting `extends` prompt-optimization-maturity-ladder；去掉关系 pre-run-three-number-accounting `extends` automatic-prompt-optimization｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a3a1f6f0
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[pre-run-three-number-accounting]] `constrains` [[skillopt]]｜—｜批准关系 [[pre-run-three-number-accounting]] `constrains` [[skillopt]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a3a1f6f0
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 pre-run-three-number-accounting `implements` generation-evaluation-separation｜—｜改为候选 [[pre-run-three-number-accounting]] `implements` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 89fc4a11
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[pre-run-three-number-accounting]] `produces` [[reward-design-three-inputs]]｜—｜批准关系 [[pre-run-three-number-accounting]] `produces` [[reward-design-three-inputs]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 89fc4a11

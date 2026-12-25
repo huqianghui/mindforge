@@ -103,3 +103,4 @@ related:
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 hybrid-inference-framework-selection `constrains` hybrid-linear-attention-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 81458d8c
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 hybrid-inference-framework-selection `belongs-to` llm-serving；去掉关系 hybrid-inference-framework-selection `part-of` llm-serving｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 397423a3
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[hybrid-inference-framework-selection]] `addresses` [[prefix-caching]]｜—｜批准关系 [[hybrid-inference-framework-selection]] `addresses` [[prefix-caching]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 397423a3

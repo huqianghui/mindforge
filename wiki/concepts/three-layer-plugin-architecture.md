@@ -57,3 +57,4 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 three-layer-plugin-architecture `implements` harness-engineering；去掉关系 three-layer-plugin-architecture `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 e484de3b
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[three-layer-plugin-architecture]] `uses` [[claude-code-extension-system]]｜—｜批准关系 [[three-layer-plugin-architecture]] `uses` [[claude-code-extension-system]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e484de3b

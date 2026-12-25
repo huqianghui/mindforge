@@ -108,3 +108,7 @@ related_methods: []
 ## 来源
 
 - [[OpenClaw架构解读]] — claw0 架构解读
+
+## 修改记录
+
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[openclaw-five-stage-gateway]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[openclaw-five-stage-gateway]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a8f4baac

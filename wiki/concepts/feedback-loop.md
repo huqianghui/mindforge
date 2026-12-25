@@ -59,7 +59,7 @@ related:
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` 反馈闭环是 Harness 认知系统（L6 Eval）的核心
-- [[generation-evaluation-separation]] — `uses` 分离的评估环节是闭环的关键节点
+- [[generation-evaluation-separation]] — `uses` 分离的评估环节是闭环的关键节点（候选）
 - [[negative-feedback]] — `uses` 标签守护的两路调和都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
 
 ## 来源日记
@@ -72,3 +72,5 @@ related:
 ## 修改记录
 
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 feedback-loop `uses` personal-knowledge-compiler｜—｜退役关系 [[feedback-loop]] `uses` [[personal-knowledge-compiler]]：方向反了：是 PKC 用反馈闭环（2026-12-25 第三轮）｜校验 f988c844
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]｜—｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f988c844
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 feedback-loop `uses` generation-evaluation-separation｜—｜改为候选 [[feedback-loop]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9f185aa0

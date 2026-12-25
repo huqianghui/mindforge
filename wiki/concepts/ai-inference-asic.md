@@ -56,8 +56,8 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 ## 关联概念
 
 - [[model-harness-codesign]] — `extends` 模型厂商自研推理芯片（如 Jalapeño）把第一方绑定从模型加 harness 延伸到芯片；一般的软硬件协同设计不在此列
-- [[hybrid-inference-framework-selection]] — `grounds` 工作点读数法（峰值/最低TBT/matched）为推理框架与硬件选型的 benchmark 解读提供方法论
-- [[prefix-caching]] — `uses` KV Cache 管理、prefill/decode 分离是芯片-软件栈联合优化的软件侧对象
+- [[hybrid-inference-framework-selection]] — `grounds` 工作点读数法（峰值/最低TBT/matched）为推理框架与硬件选型的 benchmark 解读提供方法论（候选）
+- [[prefix-caching]] — `uses` KV Cache 管理、prefill/decode 分离是芯片-软件栈联合优化的软件侧对象（候选）
 
 ## 来源日记
 
@@ -68,3 +68,5 @@ AI ASIC（Application-Specific Integrated Circuit）是针对 AI 负载专门设
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-inference-asic `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2fc49f7c
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-inference-asic `extends` model-harness-codesign｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2fc49f7c
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-inference-asic `grounds` hybrid-inference-framework-selection｜—｜改为候选 [[ai-inference-asic]] `grounds` [[hybrid-inference-framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0f704acd
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-inference-asic `uses` prefix-caching｜—｜改为候选 [[ai-inference-asic]] `uses` [[prefix-caching]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 be68f840

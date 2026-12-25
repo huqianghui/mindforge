@@ -77,3 +77,4 @@ ICE（Interactive Connectivity Establishment，RFC 8445）是 WebRTC 建连前�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ice-nat-traversal `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8e9cb132
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[ice-nat-traversal]] `grounds` [[weak-network-adaptive-degradation]]｜—｜批准关系 [[ice-nat-traversal]] `grounds` [[weak-network-adaptive-degradation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8e9cb132

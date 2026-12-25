@@ -52,7 +52,7 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 
 - [[harness-quality-gate]] — `part-of` 架构测试是 Harness 质量门禁第 2 维度（架构验证）
 - [[fitness-functions]] — `implements` 架构测试是适应度函数的具体实现手段之一
-- [[harness-engineering]] — `uses` 架构约束是 Harness Engineering 约束系统的重要组成
+- [[harness-engineering]] — `uses` 架构约束是 Harness Engineering 约束系统的重要组成（候选）
 
 ## 来源日记
 
@@ -61,3 +61,5 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 architecture-testing `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6140daeb
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[architecture-testing]] `implements` [[fitness-functions]]｜—｜批准关系 [[architecture-testing]] `implements` [[fitness-functions]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6140daeb
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 architecture-testing `uses` harness-engineering｜—｜改为候选 [[architecture-testing]] `uses` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d1dff8c4

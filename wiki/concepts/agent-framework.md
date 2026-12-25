@@ -77,11 +77,11 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - [[agent-runtime]] — `contrasts` 逻辑 vs 设施：framework 定义状态与恢复，runtime 让它可靠
 - [[agent-platform]] — `contrasts` framework 不管注册、身份与治理
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Framework 层
-- [[durable-execution]] — `uses` framework 的 checkpoint 只解决"能存能读"，持久执行补上故障检测与重放
+- [[durable-execution]] — `uses` framework 的 checkpoint 只解决"能存能读"，持久执行补上故障检测与重放（候选）
 - [[graph-engineering]] — `contrasts` LangGraph 时代的图是开发者写的静态资产，新范式下的图由模型在运行时现写
 - [[ag-ui-protocol]] — `uses` 前端经 AG-UI 对接任意 framework backend
 - [[a2a-protocol]] — `contrasts` 同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A
-- [[framework-selection]] — `contrasts` 同名不同物：Vibe Coding 方法论框架
+- [[framework-selection]] — `contrasts` 同名不同物：Vibe Coding 方法论框架（候选）
 - [[agent-protocol-stack]] — `contrasts` 协议之后 framework 可互换
 
 ## 来源日记
@@ -96,3 +96,8 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-framework `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a7030a0d
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-framework]] `contrasts` [[agent-platform]]｜—｜批准关系 [[agent-framework]] `contrasts` [[agent-platform]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a7030a0d
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-framework]] `contrasts` [[agent-protocol-stack]]｜—｜批准关系 [[agent-framework]] `contrasts` [[agent-protocol-stack]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a7030a0d
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-framework]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[agent-framework]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a7030a0d
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `contrasts` framework-selection｜—｜改为候选 [[agent-framework]] `contrasts` [[framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f13a0994
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `uses` durable-execution｜—｜改为候选 [[agent-framework]] `uses` [[durable-execution]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 04365bfd

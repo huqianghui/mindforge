@@ -68,8 +68,7 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 - [[model-context-protocol]] — `uses` MCP 本身的定义与 runtime 落点
 - [[harness-engineering]] — `part-of` Context Engineering 是 Harness Engineering 的子集
 - [[context7]] — `uses` Context7 是 Context Engineering 的文档层工具
-- [[cybernetics-agent-design]] — `implements` Context 管理是共轭变换（表示层设计）的工程实践
-- [[claude-code-memory-system]] — `uses` 压缩后从磁盘重新注入指令，与"压缩 + 完整日志按需取回"同一思路
+- [[cybernetics-agent-design]] — `implements` Context 管理是共轭变换（表示层设计）的工程实践（候选）
 - [[agent-search-tools]] — `uses` 信息获取靠 Agent 搜索工具；工具本身属于工具交互层
 
 ## 来源日记
@@ -90,3 +89,6 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context-engineering `uses` agent-search-tools｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6679da34
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 context-engineering `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6679da34
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 context-engineering `implements` cybernetics-agent-design｜—｜改为候选 [[context-engineering]] `implements` [[cybernetics-agent-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1284fb72
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜去掉关系 context-engineering `uses` claude-code-memory-system｜—｜退役关系 [[context-engineering]] `uses` [[claude-code-memory-system]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0d52c543
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[context-engineering]] `uses` [[context7]]｜—｜批准关系 [[context-engineering]] `uses` [[context7]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0d52c543

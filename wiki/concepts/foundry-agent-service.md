@@ -94,3 +94,4 @@ Foundry Agent Service（前身 Azure AI Agent Service）是 Azure 上的 **PaaS 
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 foundry-agent-service `part-of` microsoft-ai-ecosystem；去掉关系 foundry-agent-service `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c38d0f68
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[foundry-agent-service]] `uses` [[agent-sandbox]]｜—｜批准关系 [[foundry-agent-service]] `uses` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c38d0f68

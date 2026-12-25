@@ -59,3 +59,7 @@ Rubric（评分细则）是评估体系中"评什么、怎么给分"的结构化
 ## 来源日记
 
 - [[2026-08-03-周一]] — rubric 与 evaluator 概念梳理主任务，概念篇 + 链路篇两篇成文
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rubric]] `grounds` [[reward-design-three-inputs]]｜—｜批准关系 [[rubric]] `grounds` [[reward-design-three-inputs]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 96638f1b

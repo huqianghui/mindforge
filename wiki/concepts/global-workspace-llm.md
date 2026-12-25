@@ -42,9 +42,14 @@ Anthropic 可解释性研究发现：语言模型残差流中存在一个占活�
 
 ## 关联概念
 
-- [[claude-code-memory-system]] — `contrasts` 外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的"状态保持"
-- [[conjugate-transformation]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路
+- [[claude-code-memory-system]] — `contrasts` 外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的"状态保持"（候选）
+- [[conjugate-transformation]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路（候选）
 
 ## 来源日记
 
 - [[2026-07-23-语言模型中的全局工作空间]] — J-lens 方法、J-space 五大特性、安全审计、意识哲学定位（2026-07-23）
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 global-workspace-llm `contrasts` claude-code-memory-system｜—｜改为候选 [[global-workspace-llm]] `contrasts` [[claude-code-memory-system]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6e29efc8
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 global-workspace-llm `contrasts` conjugate-transformation｜—｜改为候选 [[global-workspace-llm]] `contrasts` [[conjugate-transformation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 89cb481b

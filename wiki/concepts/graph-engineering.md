@@ -64,7 +64,6 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 - [[agent-framework]] — `contrasts` LangGraph 时代的静态图 vs 模型现写的一次性图
 - [[loop-engineering]] — `extends` 含义②（循环之图）是 loop engineering 的自然延伸：设计单位从单循环升级为带锚点的循环网络（Perez 文标题即 "From Loop Engineering to Graph Engineering"）
-- [[model-harness-codesign]] — `uses` 含义①（编排图）的两条实现路线（Claude 显式 vs Codex 隐式）是第一方 harness 的路线分歧新轴
 - [[personal-knowledge-compiler]] — `grounds` 含义③（类型化知识图）为 PKC 提供 GraphRAG 坐标系定位：wikilink vault 已是 80% 图索引，缺 linter + eval
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 图 vs 向量胜负域的独立基准数字为该决策补充"按问题类型路由"的支撑
 
@@ -78,3 +77,5 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 graph-engineering `part-of` graphrag｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3665e30a
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 graph-engineering `extends` loop-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 3665e30a
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[graph-engineering]] `grounds` [[wiki-over-rag-for-personal-knowledge]]｜—｜批准关系 [[graph-engineering]] `grounds` [[wiki-over-rag-for-personal-knowledge]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3665e30a
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 graph-engineering `uses` model-harness-codesign｜—｜退役关系 [[graph-engineering]] `uses` [[model-harness-codesign]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 356b236e

@@ -84,9 +84,7 @@ related:
 - [[generation-evaluation-separation]] — `uses` grader（评分）与 model（生成）分离，reward 作为独立裁判筛选自产轨迹
 - [[bitter-lesson]] — `implements` 用采样+算力换训练数据、自动 reward 替代人工标注，呼应算力终将胜出（候选）
 - [[skillopt]] — `contrasts` 同属拒绝采样谱系"打分筛选、只留改进"，RAFT 筛样本、SkillOpt 筛编辑
-- [[advantage-function]] — `contrasts` RAFT 的 reward 只当接受/拒绝阈值（无基线、选完即弃），在 reward 用法光谱最左；advantage 在最右（减基线进梯度）
-- [[prompt-optimization-tool-selection]] — `contrasts` "是否走向权重微调（SFT/RL）"是该决策的关键前提
-- [[diffusion-model]] — `contrasts` 同为生成方法选型语境：RAFT 适用范围讨论曾浅提扩散（跨域仅此一处独立引用）
+- [[prompt-optimization-tool-selection]] — `contrasts` "是否走向权重微调（SFT/RL）"是该决策的关键前提（候选）
 - [[rlvr]] — `contrasts` 同一数据哲学，RLVR 用策略梯度更新、RAFT 用 SFT 更新；CodingDINO 的单次保留率是两者共同的"内化"证据
 
 ## 来源日记
@@ -101,3 +99,10 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 rejection-sampling-finetuning `part-of` agent-lightning；去掉关系 rejection-sampling-finetuning `part-of` method-agnostic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 44683a1c
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜改回候选 rejection-sampling-finetuning `implements` bitter-lesson｜—｜改为候选 [[rejection-sampling-finetuning]] `implements` [[bitter-lesson]]：关系弱，bitter-lesson-c06 不说明它（2026-12-25 第三轮）｜校验 8c5482af
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 rejection-sampling-finetuning `contrasts` advantage-function｜—｜退役关系 [[rejection-sampling-finetuning]] `contrasts` [[advantage-function]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 998cd4bb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 rejection-sampling-finetuning `contrasts` diffusion-model｜—｜退役关系 [[rejection-sampling-finetuning]] `contrasts` [[diffusion-model]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 95a897d7
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 rejection-sampling-finetuning `contrasts` prompt-optimization-tool-selection｜—｜改为候选 [[rejection-sampling-finetuning]] `contrasts` [[prompt-optimization-tool-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[reinforcement-learning]]｜—｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[rlvr]]｜—｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[rlvr]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `implements` [[continual-self-improving-ai]]｜—｜批准关系 [[rejection-sampling-finetuning]] `implements` [[continual-self-improving-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[rejection-sampling-finetuning]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1

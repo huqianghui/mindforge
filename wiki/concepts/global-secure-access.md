@@ -62,3 +62,10 @@ Global Secure Access（GSA）是微软的 SSE（Security Service Edge）方案�
 - [[Global-Secure-Access：微软SSE的设计与实时媒体问题]] — 产品定位、四个转发 profile、客户端截获机制、UDP 案例、DNS 案例与性能实测（2026-10-14 建，2026-10-21 新增第八节）
 - [[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] — 端口钉死排查与复现脚本（2026-10-14）
 - [[AKS-Agent-Runtime系列14：让PoC能交给别人部署]] — GSA 下 SSH 被 reset，构建机改走 run-command（2026-11-21）
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[global-secure-access]] `constrains` [[ice-nat-traversal]]｜—｜批准关系 [[global-secure-access]] `constrains` [[ice-nat-traversal]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 65cf2602
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[global-secure-access]] `constrains` [[realtime-protocol-selection]]｜—｜批准关系 [[global-secure-access]] `constrains` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 65cf2602
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[global-secure-access]] `constrains` [[voice-live-agent]]｜—｜批准关系 [[global-secure-access]] `constrains` [[voice-live-agent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 65cf2602
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[global-secure-access]] `constrains` [[weak-network-adaptive-degradation]]｜—｜批准关系 [[global-secure-access]] `constrains` [[weak-network-adaptive-degradation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 65cf2602

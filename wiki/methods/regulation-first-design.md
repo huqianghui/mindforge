@@ -107,7 +107,7 @@ related_methods:
 
 ## 关联方法
 
-- [[cybernetics-harness-design-sheet]] — `contrasts` 那张表按控制论五层检查单个 agent 的设计，本方法按调节回路组织项目的 harness
+- [[cybernetics-harness-design-sheet]] — `contrasts` 那张表按控制论五层检查单个 agent 的设计，本方法按调节回路组织项目的 harness（候选）
 
 ## 来源
 
@@ -116,3 +116,5 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 regulation-first-design `implements` cybernetics-agent-design；去掉关系 regulation-first-design `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1e7a2f26
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 regulation-first-design `contrasts` cybernetics-harness-design-sheet｜—｜改为候选 [[regulation-first-design]] `contrasts` [[cybernetics-harness-design-sheet]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dc221ccc
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[regulation-first-design]] `implements` [[harness-engineering]]｜—｜批准关系 [[regulation-first-design]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dc221ccc

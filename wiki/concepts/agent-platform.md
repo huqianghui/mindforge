@@ -79,7 +79,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 ## 关联概念
 
-- [[agent-fleet-management]] — `contrasts` platform 管造和跑、治理止于自家托管；fleet 管跨平台运营
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card；能被发现不等于能被调用
 - [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
@@ -106,3 +105,7 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-platform `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` agent-harness｜—｜退役关系 [[agent-platform]] `contrasts` [[agent-harness]]：改为 agent-harness part-of agent-platform（单侧声明）｜校验 e805a753
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` ai-gateway｜—｜退役关系 [[agent-platform]] `contrasts` [[ai-gateway]]：agent-platform-c02/c09 说网关是平台的一层，已有 ai-gateway part-of agent-platform，contrasts 类型不对（2026-12-25 第三轮）｜校验 daf13086
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` agent-fleet-management｜—｜退役关系 [[agent-platform]] `contrasts` [[agent-fleet-management]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `contrasts` [[agent-framework]]｜—｜批准关系 [[agent-platform]] `contrasts` [[agent-framework]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `uses` [[agent-protocol-stack]]｜—｜批准关系 [[agent-platform]] `uses` [[agent-protocol-stack]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-platform]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38

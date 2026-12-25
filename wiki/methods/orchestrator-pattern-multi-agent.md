@@ -106,7 +106,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 ## 关联概念
 
 - [[openclaw-agent-gateway]] — `implements` Orchestrator Pattern 是 OpenClaw 多 Agent 能力的核心实现方式
-- [[hermes-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern
+- [[hermes-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern（候选）
 - [[agent-loop-architecture]] — `extends` 在单 Agent Loop 基础上扩展为多 Agent 协作
 
 ## 关联方法
@@ -120,3 +120,4 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 orchestrator-pattern-multi-agent `extends` openclaw-five-stage-gateway｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ccd55d99
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 orchestrator-pattern-multi-agent `extends` agent-loop-architecture｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ccd55d99
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 orchestrator-pattern-multi-agent `contrasts` hermes-agent｜—｜改为候选 [[orchestrator-pattern-multi-agent]] `contrasts` [[hermes-agent]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 508ac6b9

@@ -93,8 +93,8 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[reconciliation-loop]] — `uses` 会话层从状态库往外回收，另需从外往里的对账器兜底
 - [[actor-snapshot-scheduling]] — `uses` Durable 会话靠快照换出执行单元，会话 ID 不随 Pod 走
 - [[credential-out-of-sandbox]] — `uses` 治理平面的出站网关是 fencing token 唯一能统一校验的位置
-- [[harness-portability-spectrum]] — `uses` 一个控制面经适配器托管多种 harness，正是 harness 与 runtime 不绑死的实例
-- [[meta-harness]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层
+- [[harness-portability-spectrum]] — `uses` 一个控制面经适配器托管多种 harness，正是 harness 与 runtime 不绑死的实例（候选）
+- [[meta-harness]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层（候选）
 - [[ai-gateway]] — `uses` 会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查
 - [[foundry-agent-type-selection]] — `constrains` 选 AKS 自建就要自己写并长期维护会话控制面，这笔成本约束了选型
 
@@ -117,3 +117,10 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-session-control-plane `constrains` foundry-agent-type-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 84acf912
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-session-control-plane `part-of` agent-infra-three-layers；批准关系 agent-session-control-plane `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 84acf912
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[ai-gateway]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[ai-gateway]]：控制面经网关调模型与工具（2026-12-25 第三轮）｜校验 84acf912
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-session-control-plane `contrasts` meta-harness｜—｜改为候选 [[agent-session-control-plane]] `contrasts` [[meta-harness]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[actor-snapshot-scheduling]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[actor-snapshot-scheduling]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[agent-sandbox]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[credential-out-of-sandbox]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[credential-out-of-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[durable-execution]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[durable-execution]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-session-control-plane `uses` harness-portability-spectrum｜—｜改为候选 [[agent-session-control-plane]] `uses` [[harness-portability-spectrum]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 da0154a6
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 da0154a6

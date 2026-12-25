@@ -55,9 +55,9 @@ related:
 ## 关联概念
 
 - [[agent-runtime]] — `part-of` agent runtime 的持久执行子层
-- [[agent-framework]] — `contrasts` framework 的 checkpoint 只定义存什么，持久执行补故障检测与重放
+- [[agent-framework]] — `contrasts` framework 的 checkpoint 只定义存什么，持久执行补故障检测与重放（候选）
 - [[agent-infra-three-layers]] — `part-of` Runtime 层四个子层中的持久执行子层
-- [[actor-snapshot-scheduling]] — `contrasts` 前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度
+- [[actor-snapshot-scheduling]] — `contrasts` 前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度（候选）
 
 ## 来源日记
 
@@ -71,3 +71,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 durable-execution `part-of` agent-infra-three-layers；批准关系 durable-execution `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 55f77af6
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 durable-execution `contrasts` actor-snapshot-scheduling｜—｜改为候选 [[durable-execution]] `contrasts` [[actor-snapshot-scheduling]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2daa23a9
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 durable-execution `contrasts` agent-framework｜—｜改为候选 [[durable-execution]] `contrasts` [[agent-framework]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a81c382c

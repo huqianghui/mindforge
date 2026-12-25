@@ -49,3 +49,4 @@ OpenCLI 之于 CLI 就如 OpenAPI 之于 HTTP API——它是一个接口描述�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 opencli `part-of` openclaw-agent-gateway｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 5d81631e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[opencli]] `contrasts` [[mcp-vs-cli]]｜—｜批准关系 [[opencli]] `contrasts` [[mcp-vs-cli]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5d81631e

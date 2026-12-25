@@ -72,7 +72,7 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 
 - [[confidence-calibration]] — `uses` System One 模型的可用性建立在校准之上：RLCD 是模型层校准，应用层校准由使用方补
 - [[llm-as-a-judge]] — `contrasts` 两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）
-- [[harness-quality-gate]] — `grounds` 为门控提供可读的不确定性信号（confidence + 候选概率），使"该不该执行"从布尔开关变成带阈值的策略
+- [[harness-quality-gate]] — `grounds` 为门控提供可读的不确定性信号（confidence + 候选概率），使"该不该执行"从布尔开关变成带阈值的策略（候选）
 - [[cost-per-task]] — `addresses` 判断层压低成本里的第一项和时间；成功率与错误成本仍靠验收器、门控与人工确认
 
 ## 关联方法
@@ -90,3 +90,4 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 system-one-model `extends` generation-evaluation-separation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 b2aac0eb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 system-one-model `grounds` harness-quality-gate｜—｜改为候选 [[system-one-model]] `grounds` [[harness-quality-gate]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 997f8222

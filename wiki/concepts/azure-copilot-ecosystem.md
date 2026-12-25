@@ -60,7 +60,7 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 ## 关联概念
 
 - [[mcp-vs-cli]] — `implements` Azure Skills 是 MCP 与 CLI 共存互补的最佳实战案例
-- [[skill-hub-ecosystem]] — `contrasts` Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补
+- [[skill-hub-ecosystem]] — `contrasts` Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补（候选）
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里 Azure 自带的 Copilot 一层：Copilot Agents、Azure Skills、Azure MCP Server
 
 ## 来源日记
@@ -81,3 +81,4 @@ Azure Copilot 生态包含三个层次：Azure Copilot Agents（Portal 内的 ag
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 azure-copilot-ecosystem `part-of` microsoft-ai-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 aed9b623
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 azure-copilot-ecosystem `contrasts` skill-hub-ecosystem｜—｜改为候选 [[azure-copilot-ecosystem]] `contrasts` [[skill-hub-ecosystem]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f48cb8e2

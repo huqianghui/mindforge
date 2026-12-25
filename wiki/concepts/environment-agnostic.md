@@ -52,9 +52,12 @@ Environment-agnostic 指训练/优化框架把"任务环境"完全隔离到单�
 ## 关联概念
 
 - [[method-agnostic]] — `contrasts` 环境侧孪生：method-agnostic 解耦"用什么方法优化"（换算法只换槽位），environment-agnostic 解耦"在什么任务上优化"（接新环境只写 adapter）——同一 agnostic 原则的两个正交轴
-- [[agent-lightning]] — `contrasts` 其环境契约是隐式形态（rollout 函数 + tracer 上报），与 SkillOpt 的显式 EnvAdapter 形态构成"小而隐式 vs 大而显式"的取舍两端
 
 ## 来源日记
 
 - [[SkillOpt系列01：源码篇]] — EnvAdapter 四个 abstract 方法、六阶段主循环回调消费环境、与 method-agnostic 的同构关系
 - [[SkillOpt系列03：提示词调优实战]] — video2frames 移植实证：组合根模式、五文件显式契约取舍、conversation.json 隐式契约静默 skip 事故
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 environment-agnostic `contrasts` agent-lightning｜—｜退役关系 [[environment-agnostic]] `contrasts` [[agent-lightning]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 80cb1225

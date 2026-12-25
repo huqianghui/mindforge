@@ -67,3 +67,4 @@ Agent Loop 是所有 AI Agent 的运行时核心——一个 while 循环执行 
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-loop-architecture `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16087440
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-loop-architecture]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[agent-loop-architecture]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 16087440

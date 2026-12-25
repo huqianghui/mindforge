@@ -95,7 +95,7 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - [[skillopt]] — `contrasts` 同为文本空间优化，但 APO 优化一次性 prompt、无优化器纪律；SkillOpt 优化持久 skill artifact 且带 validation gate/bounded LR/rejected buffer/slow-meta 四块纪律
 - [[generation-evaluation-separation]] — `uses` Judge 打分与 Critic 诊断/生成分离，是生成-评估分离原则的体现
 - [[reinforcement-learning]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号进 policy gradient
-- [[bitter-lesson]] — `implements` APO 是"用算力换 prompt 质量"的搜索方法，呼应算力终将胜出
+- [[bitter-lesson]] — `implements` APO 是"用算力换 prompt 质量"的搜索方法，呼应算力终将胜出（候选）
 - [[rl-infra-framework-selection]] — `constrains` 从 APO 升级到 RL 时，APO 摆动的根源（评估噪声）会原样带进 RL，选 agent-lightning 还是 rllm 之前先把 reward / eval 做稳
 
 ## 来源日记
@@ -114,3 +114,7 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 automatic-prompt-optimization `part-of` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 706e2ab9
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 automatic-prompt-optimization `part-of` method-agnostic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 28905b71
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[automatic-prompt-optimization]] `constrains` [[rl-infra-framework-selection]]｜—｜批准关系 [[automatic-prompt-optimization]] `constrains` [[rl-infra-framework-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 28905b71
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[automatic-prompt-optimization]] `contrasts` [[reinforcement-learning]]｜—｜批准关系 [[automatic-prompt-optimization]] `contrasts` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 28905b71
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 automatic-prompt-optimization `implements` bitter-lesson｜—｜改为候选 [[automatic-prompt-optimization]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b27a5a2f
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[automatic-prompt-optimization]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[automatic-prompt-optimization]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b27a5a2f

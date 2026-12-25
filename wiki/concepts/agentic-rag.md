@@ -59,7 +59,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 
 - [[rag-architecture-comparison]] — `is-a` 一种只改查询环的 RAG，与 GraphRAG、PIKE-RAG 叠加
 - [[graphrag]] — `contrasts` 改查询 vs 改知识：GraphRAG 从第 ① 环重做，Agentic RAG 不碰知识
-- [[agent-platform]] — `uses` Multi-Agent 结构里 Agent 以谁的身份访问业务系统、怎么观测，归平台层治理
+- [[agent-platform]] — `uses` Multi-Agent 结构里 Agent 以谁的身份访问业务系统、怎么观测，归平台层治理（候选）
 
 ## 关联方法
 
@@ -79,3 +79,4 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agentic-rag `is-a` rag-architecture-comparison；去掉关系 agentic-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 359a2b2a
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agentic-rag `part-of` rag-staged-rollout｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 359a2b2a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agentic-rag `uses` agent-platform｜—｜改为候选 [[agentic-rag]] `uses` [[agent-platform]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 13dc68dc

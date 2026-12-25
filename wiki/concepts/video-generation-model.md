@@ -68,7 +68,7 @@ related:
 - [[diffusion-model]] — `uses` 主流视频模型用扩散方法在时间维上生成；也有自回归等其他路线
 - [[programmatic-video]] — `contrasts` 用代码与时间线确定性合成 vs 模型概率生成
 - [[world-model]] — `contrasts` 生成像素的视频模型不等于对世界状态建模
-- [[llm-as-a-judge]] — `uses` 两轮复测用 Astra 做诊断与换序盲评；机器偏好与人能不能用要分开记
+- [[llm-as-a-judge]] — `uses` 两轮复测用 Astra 做诊断与换序盲评；机器偏好与人能不能用要分开记（候选）
 
 ## 来源日记
 
@@ -83,3 +83,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 video-generation-model `uses` diffusion-model；去掉关系 video-generation-model `extends` diffusion-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d3598c19
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[video-generation-model]] `contrasts` [[programmatic-video]]｜—｜批准关系 [[video-generation-model]] `contrasts` [[programmatic-video]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d3598c19
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 video-generation-model `uses` llm-as-a-judge｜—｜改为候选 [[video-generation-model]] `uses` [[llm-as-a-judge]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1097da1e

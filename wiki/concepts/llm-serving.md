@@ -90,3 +90,7 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 llm-serving `uses` ai-inference-asic｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 68794e5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `constrains` [[model-routing]]｜—｜批准关系 [[llm-serving]] `constrains` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[llm-serving]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `contrasts` [[ai-gateway]]｜—｜批准关系 [[llm-serving]] `contrasts` [[ai-gateway]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `uses` [[throughput-latency-operating-point]]｜—｜批准关系 [[llm-serving]] `uses` [[throughput-latency-operating-point]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e

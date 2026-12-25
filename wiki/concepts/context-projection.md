@@ -52,7 +52,7 @@ related:
 
 - [[context-explosion]] — `addresses` 上下文投影是解决 Context 爆炸的核心机制
 - [[context-engineering]] — `implements` Context Engineering 的一种高级做法：状态持久化在外、按需投影成模型上下文
-- [[conjugate-transformation]] — `uses` 投影过程本质上是一种共轭变换（选择性编码）
+- [[conjugate-transformation]] — `uses` 投影过程本质上是一种共轭变换（选择性编码）（候选）
 
 ## 来源日记
 
@@ -61,3 +61,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 context-projection `implements` context-engineering；去掉关系 context-projection `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47e588c3
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 context-projection `uses` conjugate-transformation｜—｜改为候选 [[context-projection]] `uses` [[conjugate-transformation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5772968c

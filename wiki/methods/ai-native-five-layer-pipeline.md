@@ -99,13 +99,13 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 ## 关联概念
 
 - [[harness-engineering]] — `implements` Pipeline 是 Harness Engineering 的具体工作流实现
-- [[framework-selection]] — `uses` Pipeline 各阶段对应不同框架选型
+- [[framework-selection]] — `uses` Pipeline 各阶段对应不同框架选型（候选）
 - [[ai-native-design-tools]] — `uses` 第一层（设计）用 AI-Native 设计工具产出视觉信息
 - [[harness-quality-gate]] — `uses` Step 4 / 5 的质量保障用 Harness 质量门禁
 
 ## 关联方法
 
-- [[cybernetics-harness-design-sheet]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角
+- [[cybernetics-harness-design-sheet]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）
 
 ## 来源
 
@@ -115,3 +115,6 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 
 - 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-native-five-layer-pipeline `implements` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 3f31a083
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 ai-native-five-layer-pipeline `uses` ai-native-design-tools；新增关系 ai-native-five-layer-pipeline `uses` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 21962668
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-native-five-layer-pipeline `contrasts` cybernetics-harness-design-sheet｜—｜改为候选 [[ai-native-five-layer-pipeline]] `contrasts` [[cybernetics-harness-design-sheet]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fe02cdc5
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-native-five-layer-pipeline]] `implements` [[harness-engineering]]｜—｜批准关系 [[ai-native-five-layer-pipeline]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fe02cdc5
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-native-five-layer-pipeline `uses` framework-selection｜—｜改为候选 [[ai-native-five-layer-pipeline]] `uses` [[framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d4d6f6e6

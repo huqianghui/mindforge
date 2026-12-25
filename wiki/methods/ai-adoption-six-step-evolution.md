@@ -103,12 +103,12 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 
 ## 关联概念
 
-- [[harness-engineering]] — `implements` 约束系统（Step 5）正是 Harness Engineering 的实践
-- [[one-person-team]] — `grounds` 六步进化的最终状态对应 One Person Team 概念
+- [[harness-engineering]] — `implements` 约束系统（Step 5）正是 Harness Engineering 的实践（候选）
+- [[one-person-team]] — `grounds` 六步进化的最终状态对应 One Person Team 概念（候选）
 
 ## 关联方法
 
-- [[gsd-five-step-workflow]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变
+- [[gsd-five-step-workflow]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变（候选）
 
 ## 来源
 
@@ -120,3 +120,6 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 
 - 2026-12-23 14:50｜人工（用户裁决，Claude Code 执行）｜新增关系 ai-adoption-six-step-evolution `extends` ai-native-five-layer-pipeline；去掉关系 ai-adoption-six-step-evolution `extends` ai-native-pipeline｜—｜同义词合并：ai-native-pipeline 是 04-13 引入方法类时照着复制出的同一件事，并入方法节点 ai-native-five-layer-pipeline｜校验 c828e225
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-adoption-six-step-evolution `extends` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c012af0a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `contrasts` gsd-five-step-workflow｜—｜改为候选 [[ai-adoption-six-step-evolution]] `contrasts` [[gsd-five-step-workflow]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 758c0c9b
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `grounds` one-person-team｜—｜改为候选 [[ai-adoption-six-step-evolution]] `grounds` [[one-person-team]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7549d6a3
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `implements` harness-engineering｜—｜改为候选 [[ai-adoption-six-step-evolution]] `implements` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 45cb7acf

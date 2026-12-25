@@ -110,3 +110,7 @@ related:
 - [[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]] — 拒答测试题要先确认不在知识源里
 - [[GPT-6.3-Astra升级背后的后训练逻辑]] — 生成变快后评估成为瓶颈、代理模型的可信度
 
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[generation-evaluation-separation]] `grounds` [[harness-engineering]]｜—｜批准关系 [[generation-evaluation-separation]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d61b4e1e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[generation-evaluation-separation]] `uses` [[negative-feedback]]｜—｜批准关系 [[generation-evaluation-separation]] `uses` [[negative-feedback]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d61b4e1e

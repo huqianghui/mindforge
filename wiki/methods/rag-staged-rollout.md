@@ -118,7 +118,7 @@ related_methods:
 
 ## 关联方法
 
-- [[ontology-coverage-testing]] — `contrasts` 同为"按类型统计、不看平均分"：RAG 按问题类型 A/B，本体按关系路径统计覆盖
+- [[ontology-coverage-testing]] — `contrasts` 同为"按类型统计、不看平均分"：RAG 按问题类型 A/B，本体按关系路径统计覆盖（候选）
 
 ## 来源
 
@@ -129,3 +129,5 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rag-staged-rollout `implements` rag-architecture-comparison；去掉关系 rag-staged-rollout `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 bb805df0
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 rag-staged-rollout `contrasts` ontology-coverage-testing｜—｜改为候选 [[rag-staged-rollout]] `contrasts` [[ontology-coverage-testing]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0670e0b5
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rag-staged-rollout]] `uses` [[llm-as-a-judge]]｜—｜批准关系 [[rag-staged-rollout]] `uses` [[llm-as-a-judge]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0670e0b5

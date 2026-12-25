@@ -58,10 +58,7 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 
 - [[model-context-protocol]] — `part-of` MCP 的子话题：与 CLI 怎么取舍、context 膨胀与 tool search
 - [[opencli]] — `contrasts` OpenCLI 为 CLI 路线提供标准化接口描述
-- [[rtk-token-compression]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现两条工具集成路线的不同取舍
-- [[a2a-protocol]] — `contrasts` MCP 管 Agent↔工具，A2A 管 Agent↔Agent；两者可嵌套（被委派的 Agent 内部用 MCP 调工具）
-- [[ag-ui-protocol]] — `contrasts` MCP 解决 Agent 向下的工具集成，AG-UI 解决向上的 UI 集成——同为协议路线但方向相反
-- [[a2ui-protocol]] — `contrasts` MCP 只交付经授权的业务数据、不决定 UI，A2UI 只描述界面、不取数
+- [[rtk-token-compression]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现两条工具集成路线的不同取舍（候选）
 
 ## 来源日记
 
@@ -73,3 +70,8 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 mcp-vs-cli `part-of` model-context-protocol；去掉关系 mcp-vs-cli `extends` model-context-protocol；去掉关系 mcp-vs-cli `part-of` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 18f21108
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 mcp-vs-cli `contrasts` a2a-protocol｜—｜退役关系 [[mcp-vs-cli]] `contrasts` [[a2a-protocol]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 cfd25250
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 mcp-vs-cli `contrasts` a2ui-protocol｜—｜退役关系 [[mcp-vs-cli]] `contrasts` [[a2ui-protocol]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 17b8a2e3
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 mcp-vs-cli `contrasts` ag-ui-protocol｜—｜退役关系 [[mcp-vs-cli]] `contrasts` [[ag-ui-protocol]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f27ee5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[mcp-vs-cli]] `contrasts` [[opencli]]｜—｜批准关系 [[mcp-vs-cli]] `contrasts` [[opencli]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f27ee5e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 mcp-vs-cli `contrasts` rtk-token-compression｜—｜改为候选 [[mcp-vs-cli]] `contrasts` [[rtk-token-compression]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 525d7a39

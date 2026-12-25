@@ -68,11 +68,11 @@ related:
 ## 关联概念
 
 - [[agent-harness]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
-- [[harness-engineering]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次
-- [[harness-portability-spectrum]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime
+- [[harness-engineering]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次（候选）
+- [[harness-portability-spectrum]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime（候选）
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 Runtime 层归属
 - [[copilot-studio-harness-selection]] — `grounds` Copilot Studio 的各个 harness 落在锁定矩阵的不同格
-- [[entra-agent-id]] — `uses` Runtime ↔ Platform 接口的身份一环
+- [[entra-agent-id]] — `uses` Runtime ↔ Platform 接口的身份一环（候选）
 
 ## 来源日记
 
@@ -86,3 +86,10 @@ related:
 - [[AKS-Agent-Runtime系列10：为什么在AKS上自建]] — 系列总结
 - [[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]] — 原生机制能看到什么、社区底座与自研的边界
 - [[AKS-Agent-Runtime系列10：为什么在AKS上自建]] — 八层技术栈
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-infra-three-layers `contrasts` harness-engineering｜—｜改为候选 [[agent-infra-three-layers]] `contrasts` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1f35ccbd
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-infra-three-layers `contrasts` harness-portability-spectrum｜—｜改为候选 [[agent-infra-three-layers]] `contrasts` [[harness-portability-spectrum]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 747bb88a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-infra-three-layers]] `grounds` [[copilot-studio-harness-selection]]｜—｜批准关系 [[agent-infra-three-layers]] `grounds` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 747bb88a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-infra-three-layers `uses` entra-agent-id｜—｜改为候选 [[agent-infra-three-layers]] `uses` [[entra-agent-id]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 52898733

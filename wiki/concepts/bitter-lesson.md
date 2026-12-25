@@ -53,7 +53,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 ## 关联概念
 
 - [[harness-engineering]] — `contrasts` Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战
-- [[forward-deployed-engineer]] — `grounds` Bitter Lesson 是 FDE 价值锚从操作知识迁移到三元能力的理论依据
+- [[forward-deployed-engineer]] — `grounds` Bitter Lesson 是 FDE 价值锚从操作知识迁移到三元能力的理论依据（候选）
 - [[reinforcement-learning]] — `grounds` Bitter Lesson 是 RL 方法论层面的依据，不是 RL 论文
 
 ## 来源日记
@@ -65,3 +65,5 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 ## 修改记录
 
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 bitter-lesson `grounds` reinforcement-learning｜—｜新增关系 [[bitter-lesson]] `grounds` [[reinforcement-learning]]：由 reinforcement-learning-c03 支撑，替代原反向边｜校验 f7e615f3
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[bitter-lesson]] `contrasts` [[harness-engineering]]｜—｜批准关系 [[bitter-lesson]] `contrasts` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f7e615f3
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 bitter-lesson `grounds` forward-deployed-engineer｜—｜改为候选 [[bitter-lesson]] `grounds` [[forward-deployed-engineer]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aa00507a

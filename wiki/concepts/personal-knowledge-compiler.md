@@ -140,7 +140,6 @@ related:
 - [[llm-wiki]] — `implements` PKC 是 LLM Wiki 的实践方法论
 - [[notion-as-ai-layer]] — `contrasts` Notion 在知识管理中的替代方案
 - [[graphrag]] — `contrasts` 九类关系各带描述、自己写出来的图 vs 模型抽取、关系无类型的图
-- [[spatial-intelligence]] — `contrasts` Spatial Memory 的"数据库式消费"与 PKC"编译一次持续查询"是同一原则在空间域与知识域的两个实例
 - [[context-engineering]] — `uses` 研究现场按一小块图给 Agent 上下文，边界清楚胜过多
 - [[feedback-loop]] — `uses` 日记到 wiki 的循环是知识管理的反馈闭环
 
@@ -157,3 +156,5 @@ related:
 
 - 2026-12-23 14:53｜人工（用户裁决，Claude Code 执行）｜新增关系 personal-knowledge-compiler `uses` context-engineering｜—｜同义词合并：personal-knowledge-compiler-workflow 是 04-13 引入方法类时照着复制出的同一件事，并入 personal-knowledge-compiler；它的 grounds llm-wiki 方向写反，已由 PKC implements llm-wiki 表达，不迁入｜校验 9ec58462
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜新增关系 personal-knowledge-compiler `uses` feedback-loop｜—｜新增关系 [[personal-knowledge-compiler]] `uses` [[feedback-loop]]：替代原反向边；由 feedback-loop-c03 支撑（2026-12-25 第三轮）｜校验 638a47d8
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[personal-knowledge-compiler]] `contrasts` [[notion-as-ai-layer]]｜—｜批准关系 [[personal-knowledge-compiler]] `contrasts` [[notion-as-ai-layer]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 638a47d8
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 personal-knowledge-compiler `contrasts` spatial-intelligence｜—｜退役关系 [[personal-knowledge-compiler]] `contrasts` [[spatial-intelligence]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fd8f334a

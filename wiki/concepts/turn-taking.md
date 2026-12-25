@@ -66,9 +66,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 ## 关联概念
 
 
-- [[voice-live-agent]] — `uses` Voice Agent 的对话自然度依赖 Turn-Taking 质量
 - [[speech-technology-stack]] — `part-of` Turn-Taking 是 Core Processing 层的关键组件
-- [[grapheme-to-phoneme]] — `contrasts` Semantic VAD 决定"什么时候说"，G2P 决定"怎么说"——不同层级但存在间接耦合
 - [[computer-use]] — `contrasts` 同一轮次状态机问题的 GUI 域版本：截图式 computer use 是半双工，流式 computer use 把轮次内化进模型
 - [[voice-agent-build-approach]] — `constrains` 选项 C 的工程量主要来自轮次控制
 
@@ -85,3 +83,5 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 turn-taking `constrains` voice-agent-build-approach｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 eada1461
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 turn-taking `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 eada1461
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 turn-taking `contrasts` grapheme-to-phoneme｜—｜退役关系 [[turn-taking]] `contrasts` [[grapheme-to-phoneme]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 be04079d
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 turn-taking `uses` voice-live-agent｜—｜退役关系 [[turn-taking]] `uses` [[voice-live-agent]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 50eda260

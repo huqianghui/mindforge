@@ -85,7 +85,7 @@ related_methods: []
 ## 关联概念
 
 - [[automatic-prompt-optimization]] — `uses` agent-lightning 的 APO 是本决策评估的候选算法之一，但 APO 内置不构成选 agent-lightning 的理由
-- [[rejection-sampling-finetuning]] — `contrasts` "是否走向权重微调（SFT/RL）"是本决策的关键前提——若会，则 agent-lightning 的 method-agnostic 价值才兑现
+- [[rejection-sampling-finetuning]] — `contrasts` "是否走向权重微调（SFT/RL）"是本决策的关键前提——若会，则 agent-lightning 的 method-agnostic 价值才兑现（候选）
 - [[skillopt]] — `uses` APO 与 SkillOpt 的场景选型决策表
 
 ## 关联方法
@@ -101,3 +101,4 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 prompt-optimization-tool-selection `constrains` agent-lightning｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 58c591bd
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 prompt-optimization-tool-selection `contrasts` rejection-sampling-finetuning｜—｜改为候选 [[prompt-optimization-tool-selection]] `contrasts` [[rejection-sampling-finetuning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1780b382

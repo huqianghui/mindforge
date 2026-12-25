@@ -81,8 +81,8 @@ related:
 - [[agent-harness]] — `extends` 第一方绑定 vs 多模型适配
 - [[harness-engineering]] — `extends` 把 harness 从工程实践议题延伸到产品战略层：引擎和车要不要同厂造
 - [[agent-loop-architecture]] — `uses` turn/round/run 三层 tool-calling 循环是 harness 的内核结构，VS Code 与 Claude Code 已收敛
-- [[meta-harness]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness
-- [[reinforcement-learning]] — `uses` agentic RL 使"模型在自家 harness 里训练"（训练分布对齐）成为第一方优势的技术根基
+- [[meta-harness]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness（候选）
+- [[reinforcement-learning]] — `uses` agentic RL 使"模型在自家 harness 里训练"（训练分布对齐）成为第一方优势的技术根基（候选）
 
 ## 来源日记
 
@@ -98,3 +98,6 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-harness-codesign `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 35ec59cb
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[model-harness-codesign]] `uses` [[model-context-protocol]]｜—｜批准关系 [[model-harness-codesign]] `uses` [[model-context-protocol]]：协同设计把 MCP 当治理面（2026-12-25 第三轮）｜校验 35ec59cb
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 model-harness-codesign `contrasts` meta-harness｜—｜改为候选 [[model-harness-codesign]] `contrasts` [[meta-harness]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e49b717e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-harness-codesign]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[model-harness-codesign]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e49b717e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 model-harness-codesign `uses` reinforcement-learning｜—｜改为候选 [[model-harness-codesign]] `uses` [[reinforcement-learning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2f8c89bf

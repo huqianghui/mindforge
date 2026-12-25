@@ -134,7 +134,7 @@ related_methods:
 
 - [[voice-live-agent]] — `addresses` 数字人在办公网弱网下画面卡死并饿死音频的问题；本方法是该页弱网 Claim 的实施形态
 - [[realtime-protocol-selection]] — `uses` RTP / RTCP 统计量（inbound-rtp、candidate-pair）与 ICE 候选类型（只有 host = UDP 门没过；srflx↔srflx 直连 / 含 relay 中继）作为判决与分级输入；"媒体面始终浏览器↔Azure 直连、控制面经后端"决定弱网收益与测点都落在浏览器侧
-- [[generation-evaluation-separation]] — `uses` 测量工具可观测性纪律与"实测锚点 / 推导区间分开标"的验证陈述纪律
+- [[generation-evaluation-separation]] — `uses` 测量工具可观测性纪律与"实测锚点 / 推导区间分开标"的验证陈述纪律（候选）
 - [[compute-locus-spectrum]] — `extends` 为云端渲染推流层补弱网维度：像素→比特→包数三步换算，层内判据从并发单位成本扩到每帧包数与可解码性
 
 ## 关联方法
@@ -153,3 +153,5 @@ related_methods:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 weak-network-adaptive-degradation `extends` pre-run-three-number-accounting｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 93cf5572
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 weak-network-adaptive-degradation `extends` compute-locus-spectrum｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 93cf5572
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 weak-network-adaptive-degradation `uses` generation-evaluation-separation｜—｜改为候选 [[weak-network-adaptive-degradation]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 186522a4
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[weak-network-adaptive-degradation]] `uses` [[realtime-protocol-selection]]｜—｜批准关系 [[weak-network-adaptive-degradation]] `uses` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 186522a4

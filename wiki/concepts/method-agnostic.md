@@ -58,13 +58,13 @@ related:
 
 ## 关联概念
 
-- [[bitter-lesson]] — `implements` method-agnostic 阶梯让优化方法可随算力升级，体现"计算胜过人工设计"
-- [[verl]] — `contrasts` VERL 在 RL 引擎内部实现"算法可插拔"，是同一原则在更低一层的表达
+- [[bitter-lesson]] — `implements` method-agnostic 阶梯让优化方法可随算力升级，体现"计算胜过人工设计"（候选）
+- [[verl]] — `contrasts` VERL 在 RL 引擎内部实现"算法可插拔"，是同一原则在更低一层的表达（候选）
 
 > 反向入边（在对方页面声明，此处仅备注不重复建边）：[[automatic-prompt-optimization]] 与 [[rejection-sampling-finetuning]] 各以 `part-of` 指向本页（三级阶梯的两档）；[[prompt-optimization-tool-selection]] 以 method-agnostic 是否用得上作为选型关键。
 
 <!-- relation-type: implements / grounds / extends / constrains / contrasts / part-of / uses / produces -->
-- [[skillopt]] — `contrasts` environment-agnostic 是 method-agnostic 的环境侧孪生（换环境 vs 换算法）
+- [[skillopt]] — `contrasts` environment-agnostic 是 method-agnostic 的环境侧孪生（换环境 vs 换算法）（候选）
 - [[environment-agnostic]] — `contrasts` 环境侧孪生：method-agnostic 解耦"用什么方法优化"（换算法只换槽位），environment-agnostic 解耦"在什么任务上优化"（接新环境只写 adapter）——同一 agnostic 原则的两个正交轴
 
 ## 来源日记
@@ -74,3 +74,6 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 method-agnostic `part-of` agent-lightning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 54f6961f
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 method-agnostic `contrasts` skillopt｜—｜改为候选 [[method-agnostic]] `contrasts` [[skillopt]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c16d0919
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 method-agnostic `contrasts` verl｜—｜改为候选 [[method-agnostic]] `contrasts` [[verl]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ad04ac1f
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 method-agnostic `implements` bitter-lesson｜—｜改为候选 [[method-agnostic]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d1da4e38

@@ -63,7 +63,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 ## 关联概念
 
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里面向开发者与代码平台的那一支
-- [[agent-memory-lifecycle]] — `implements` Copilot Memory 与 Dreaming 是该页记忆生命周期机制的产品实现
+- [[agent-memory-lifecycle]] — `implements` Copilot Memory 与 Dreaming 是该页记忆生命周期机制的产品实现（候选）
 - [[copilot-studio]] — `contrasts` 同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent
 - [[harness-engineering]] — `implements` VS Code、CLI、app 统一到同一个 harness，harness 决定 agent 表现
 - [[model-routing]] — `implements` Fusion 按 effort 档在多模型间路由（Single / Cascade / Critique）
@@ -81,3 +81,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 github-copilot `part-of` microsoft-ai-ecosystem；去掉关系 github-copilot `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 22125e8b
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 github-copilot `implements` agent-memory-lifecycle｜—｜改为候选 [[github-copilot]] `implements` [[agent-memory-lifecycle]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `implements` [[harness-engineering]]｜—｜批准关系 [[github-copilot]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `implements` [[model-routing]]｜—｜批准关系 [[github-copilot]] `implements` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `uses` [[agent-sandbox]]｜—｜批准关系 [[github-copilot]] `uses` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df

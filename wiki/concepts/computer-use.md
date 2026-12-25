@@ -115,3 +115,7 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - [[Accio-Work：阿里跨境AI-Agent工作台解读]] — 桌面客户端 + 浏览器扩展的双端分工
 - [[Computer-Use与Browser-Use系列10：从轮询到流式]] — Skydive 的流式架构、harness 五变三不变、两级同步安全、三个社区各做一块
 
+## 修改记录
+
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[computer-use]] `grounds` [[harness-portability-spectrum]]｜—｜批准关系 [[computer-use]] `grounds` [[harness-portability-spectrum]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 72b4c1a3
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[computer-use]] `grounds` [[skill-runtime]]｜—｜批准关系 [[computer-use]] `grounds` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 72b4c1a3

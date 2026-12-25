@@ -54,7 +54,7 @@ related:
 
 ## 关联概念
 
-- [[communication]] — `contrasts` 同属"把判断用出来"：本页管想清楚，沟通管说清楚；"用在人身上"一块两边相接
+- [[communication]] — `contrasts` 同属"把判断用出来"：本页管想清楚，沟通管说清楚；"用在人身上"一块两边相接（候选）
 - [[negative-feedback]] — `uses` 觉察—推理—拓展—校验、L6 回到 L1，都是判断与现实偏差拿回来修正下一轮的闭环
 
 ## 来源日记
@@ -65,3 +65,8 @@ related:
 - [[实然与应然：中间那条原则]] — 事实到"应该"中间的原则，接进六层的 L2 与 L3
 - [[2026-11-29-周日]] — 《如何训练自己的思考》成文，做 mindful-awareness 与 deep-thinking 两个 skill
 - [[2026-11-30-周一]] — 《把六层思考用在人身上》《实然与应然》成文
+
+## 修改记录
+
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 critical-thinking `contrasts` communication｜—｜改为候选 [[critical-thinking]] `contrasts` [[communication]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b50f1db2
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[critical-thinking]] `uses` [[negative-feedback]]｜—｜批准关系 [[critical-thinking]] `uses` [[negative-feedback]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b50f1db2

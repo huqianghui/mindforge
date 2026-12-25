@@ -137,7 +137,7 @@ related_methods:
 - [[cost-per-task]] — `uses` 费用按模型归属记账、切换算缓存总账、价格为空不报节省——任务完成花费口径在路由与执行器层的落地
 - [[model-routing]] — `implements` 在"昂贵模型判断、廉价模型执行"之上加第三个角色：判断交给不生成文本的决策模型，粒度从每请求提到每任务
 - [[computer-use]] — `addresses` 解决 GUI action loop 里"每步都让 LLM 完整思考一次"导致的串行慢与贵；不解决纯视觉与桌面权限问题
-- [[prefix-caching]] — `uses` 任务级绑定与最小保持时间的依据是缓存不跨模型共享，切换要算总账
+- [[prefix-caching]] — `uses` 任务级绑定与最小保持时间的依据是缓存不跨模型共享，切换要算总账（候选）
 
 ## 关联方法
 
@@ -153,3 +153,8 @@ related_methods:
 
 - 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 decision-policy-executor-split `extends` harness-quality-gate；去掉关系 decision-policy-executor-split `extends` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 ea0c4bdd
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 decision-policy-executor-split `implements` model-routing；去掉关系 decision-policy-executor-split `extends` harness-quality-gate；去掉关系 decision-policy-executor-split `extends` model-routing｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d5a37437
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[decision-policy-executor-split]] `addresses` [[computer-use]]｜—｜批准关系 [[decision-policy-executor-split]] `addresses` [[computer-use]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d5a37437
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[decision-policy-executor-split]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[decision-policy-executor-split]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d5a37437
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[decision-policy-executor-split]] `uses` [[confidence-calibration]]｜—｜批准关系 [[decision-policy-executor-split]] `uses` [[confidence-calibration]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d5a37437
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[decision-policy-executor-split]] `uses` [[cost-per-task]]｜—｜批准关系 [[decision-policy-executor-split]] `uses` [[cost-per-task]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d5a37437
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 decision-policy-executor-split `uses` prefix-caching｜—｜改为候选 [[decision-policy-executor-split]] `uses` [[prefix-caching]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5077746e

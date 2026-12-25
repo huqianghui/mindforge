@@ -42,7 +42,6 @@ related:
 ## 关联概念
 
 - [[skill-runtime]] — `part-of` Skill Runtime 的编排层：多 Skill 的决策与路由
-- [[presentation-preparation]] — `contrasts` 上游讨论内容与结构，本页的 skill 是下游生成幻灯片
 
 ## 来源日记
 
@@ -52,3 +51,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 skill-creator-orchestration `part-of` skill-runtime；去掉关系 skill-creator-orchestration `extends` skill-runtime；去掉关系 skill-creator-orchestration `part-of` claude-code-extension-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1ce47216
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 skill-creator-orchestration `contrasts` presentation-preparation｜—｜退役关系 [[skill-creator-orchestration]] `contrasts` [[presentation-preparation]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fb2046fe

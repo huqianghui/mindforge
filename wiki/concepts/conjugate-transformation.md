@@ -55,10 +55,10 @@ related:
 ## 关联概念
 
 - [[cybernetics-agent-design]] — `part-of` 共轭变换是控制论三大机制之一
-- [[context-engineering]] — `implements` Context Engineering 的核心工作就是设计共轭变换
-- [[harness-engineering]] — `grounds` 表示层设计是 Harness 工程的关键环节
-- [[negative-feedback]] — `uses` 负反馈的 error 计算依赖正确的表示（共轭变换）
-- [[global-workspace-llm]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路
+- [[context-engineering]] — `implements` Context Engineering 的核心工作就是设计共轭变换（候选）
+- [[harness-engineering]] — `grounds` 表示层设计是 Harness 工程的关键环节（候选）
+- [[negative-feedback]] — `uses` 负反馈的 error 计算依赖正确的表示（共轭变换）（候选）
+- [[global-workspace-llm]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路（候选）
 
 ## 关联方法
 
@@ -71,3 +71,7 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 conjugate-transformation `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 929a5ccd
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `contrasts` global-workspace-llm｜—｜改为候选 [[conjugate-transformation]] `contrasts` [[global-workspace-llm]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fc3d12e0
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `grounds` harness-engineering｜—｜改为候选 [[conjugate-transformation]] `grounds` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8e3a7c50
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `implements` context-engineering｜—｜改为候选 [[conjugate-transformation]] `implements` [[context-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d7b7bad5
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `uses` negative-feedback｜—｜改为候选 [[conjugate-transformation]] `uses` [[negative-feedback]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8306adc7

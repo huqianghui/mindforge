@@ -69,7 +69,6 @@ related:
 - [[cybernetics-agent-design]] — `part-of` 在线学习是控制论四概念辨析（控制论/RL/优化/在线学习）的一档，对应控制论中的自适应控制
 - [[negative-feedback]] — `uses` 在线学习的快回路就是负反馈控制（error → correction，不改参数）
 - [[harness-engineering]] — `contrasts` Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness
-- [[compute-locus-spectrum]] — `contrasts` storage-locus（学到的知识存哪）与 compute-locus（画面在哪算）是"位面判据"家族在不同域的应用：一个问持久化位置、一个问计算位置
 - [[agent-harness]] — `contrasts` 学习改模型参数、harness 不改；分界看学到的结果存在哪里
 
 ## 来源日记
@@ -81,3 +80,6 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 online-learning `part-of` cybernetics-agent-design｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 093a93c4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 online-learning `contrasts` compute-locus-spectrum｜—｜退役关系 [[online-learning]] `contrasts` [[compute-locus-spectrum]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0982f9ad
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[online-learning]] `contrasts` [[harness-engineering]]｜—｜批准关系 [[online-learning]] `contrasts` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0982f9ad
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[online-learning]] `uses` [[negative-feedback]]｜—｜批准关系 [[online-learning]] `uses` [[negative-feedback]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0982f9ad

@@ -52,9 +52,9 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 ## 关联概念
 
 - [[reinforcement-learning]] — `part-of` PRM/ORM 是 RL reward 信号设计的基础分类
-- [[rejection-sampling-finetuning]] — `uses` 拒绝采样按 reward 筛轨迹，用 ORM 筛结果、用 PRM 可同时筛过程（"过程和结果都好的轨迹才进训练集"）
+- [[rejection-sampling-finetuning]] — `uses` 拒绝采样按 reward 筛轨迹，用 ORM 筛结果、用 PRM 可同时筛过程（"过程和结果都好的轨迹才进训练集"）（候选）
 - [[generation-evaluation-separation]] — `implements` PRM 把评估从"终点验收"细化到"逐步评估"，是评估侧的粒度升级
-- [[advantage-function]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法
+- [[advantage-function]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法（候选）
 
 ## 关联方法
 
@@ -68,3 +68,6 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 process-reward-model `part-of` reward-design-three-inputs｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 86f1b005
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 process-reward-model `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 86f1b005
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 process-reward-model `contrasts` advantage-function｜—｜改为候选 [[process-reward-model]] `contrasts` [[advantage-function]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 600632fc
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[process-reward-model]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[process-reward-model]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 600632fc
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 process-reward-model `uses` rejection-sampling-finetuning｜—｜改为候选 [[process-reward-model]] `uses` [[rejection-sampling-finetuning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0592826e

@@ -115,7 +115,7 @@ OntologyBench 造金标准的过程本身就是这套做法的一次完整演示
 
 ## 关联方法
 
-- [[ontology-coverage-testing]] — `contrasts` 同为"本体落地前的验证"：覆盖测试按关系路径出题、查执行方式，本方法按物理锚点评分、测下游提升与负迁移
+- [[ontology-coverage-testing]] — `contrasts` 同为"本体落地前的验证"：覆盖测试按关系路径出题、查执行方式，本方法按物理锚点评分、测下游提升与负迁移（候选）
 
 ## 来源
 
@@ -125,3 +125,6 @@ OntologyBench 造金标准的过程本身就是这套做法的一次完整演示
 ## 修改记录
 
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[llm-ontology-construction]] `implements` [[ontology-learning]]｜—｜批准关系 [[llm-ontology-construction]] `implements` [[ontology-learning]]：LLM 辅助构建是本体学习的一种做法（2026-12-25 第三轮）｜校验 1530e0cf
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 llm-ontology-construction `contrasts` ontology-coverage-testing｜—｜改为候选 [[llm-ontology-construction]] `contrasts` [[ontology-coverage-testing]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c5224baf
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-ontology-construction]] `produces` [[enterprise-ontology]]｜—｜批准关系 [[llm-ontology-construction]] `produces` [[enterprise-ontology]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c5224baf
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-ontology-construction]] `uses` [[owl]]｜—｜批准关系 [[llm-ontology-construction]] `uses` [[owl]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c5224baf

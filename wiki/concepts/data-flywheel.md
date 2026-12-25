@@ -65,10 +65,10 @@ related:
 
 ## 关联概念
 
-- [[cost-per-task]] — `uses` 任务完成花费是贯穿三层循环的同一把刻度（单位经济学 / 评估目标 / RSI 优化对象），也是迁栏阈值的来源
+- [[cost-per-task]] — `uses` 任务完成花费是贯穿三层循环的同一把刻度（单位经济学 / 评估目标 / RSI 优化对象），也是迁栏阈值的来源（候选）
 - [[recursive-self-improvement]] — `contrasts` RSI 是飞轮去掉人之后的样子：同一循环形状，主语从产品/公司换成 agent 系统，积累从数据资本换成能力本身，时间常数差两到三个量级
 - [[reinforcement-learning]] — `uses` 内圈 RSI 几乎只能建立在 RLVR 式可验证信号之上；RLHF 式主观分对应左栏、在离线回放中无法重新获得
-- [[skillopt]] — `uses` `best_skill.md` 是 RSI 积累"能力本身"这类资产的具体形态；bad-case mining 是中圈到内圈的同一循环
+- [[skillopt]] — `uses` `best_skill.md` 是 RSI 积累"能力本身"这类资产的具体形态；bad-case mining 是中圈到内圈的同一循环（候选）
 - [[generation-evaluation-separation]] — `uses` 内圈加速的刹车：判分的评估器不能与被优化策略共享目标函数
 
 ## 关联方法
@@ -87,3 +87,8 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 data-flywheel `extends` bitter-lesson｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d7a8ec04
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 data-flywheel `uses` cost-per-task｜—｜改为候选 [[data-flywheel]] `uses` [[cost-per-task]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef6e49c6
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[data-flywheel]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[data-flywheel]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef6e49c6
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[data-flywheel]] `uses` [[reinforcement-learning]]｜—｜批准关系 [[data-flywheel]] `uses` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef6e49c6
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[data-flywheel]] `uses` [[reward-design-three-inputs]]｜—｜批准关系 [[data-flywheel]] `uses` [[reward-design-three-inputs]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef6e49c6
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 data-flywheel `uses` skillopt｜—｜改为候选 [[data-flywheel]] `uses` [[skillopt]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 367df682

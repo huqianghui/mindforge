@@ -54,7 +54,7 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 - [[continual-self-improving-ai]] — `implements` Hermes 是持续自我改进 AI 理念的工程实现
 - [[openclaw-agent-gateway]] — `contrasts` 单体 vs 分布式两种 Agent 架构路线
 - [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
-- [[orchestrator-pattern-multi-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern
+- [[orchestrator-pattern-multi-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern（候选）
 - [[skill-pattern]] — `uses` 复杂任务、错误恢复、用户纠正等事件触发自动生成 skill
 
 ## 来源日记
@@ -64,3 +64,6 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 hermes-agent `extends` ai-skill-formation；去掉关系 hermes-agent `part-of` skill-hub-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 53aa8087
+- 2026-12-25 14:43｜人工（/edge-claims 确认）｜批准关系 [[hermes-agent]] `contrasts` [[agent-zero]]｜—｜批准关系 [[hermes-agent]] `contrasts` [[agent-zero]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 53aa8087
+- 2026-12-25 14:43｜人工（/edge-claims 确认）｜改回候选 hermes-agent `contrasts` orchestrator-pattern-multi-agent｜—｜改为候选 [[hermes-agent]] `contrasts` [[orchestrator-pattern-multi-agent]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1c9acae0
+- 2026-12-25 14:43｜人工（/edge-claims 确认）｜批准关系 [[hermes-agent]] `implements` [[continual-self-improving-ai]]｜—｜批准关系 [[hermes-agent]] `implements` [[continual-self-improving-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1c9acae0

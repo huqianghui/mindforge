@@ -57,7 +57,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 ## 关联概念
 
 - [[rtk-token-compression]] — `contrasts` Caveman 压缩 output tokens（LLM 回复），RTK 压缩 input tokens（工具输出），两者互补
-- [[context-engineering]] — `implements` Caveman 是 Context Engineering 在输出侧的实践
+- [[context-engineering]] — `implements` Caveman 是 Context Engineering 在输出侧的实践（候选）
 - [[three-layer-token-optimization]] — `part-of` 三层压缩（compact / RTK / Caveman）里压缩模型输出的一层
 - [[skill-pattern]] — `implements` Caveman 是 Skill Pattern 的典型实例——通过 SessionStart Hook 注入能力
 - [[model-routing]] — `contrasts` Caveman 压缩 LLM 输出（减 token 数量），模型路由不动内容只换便宜模型执行（降单价）
@@ -72,3 +72,6 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 caveman-token-compression `part-of` three-layer-token-optimization；去掉关系 caveman-token-compression `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 dfd95050
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[caveman-token-compression]] `contrasts` [[model-routing]]｜—｜批准关系 [[caveman-token-compression]] `contrasts` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dfd95050
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 caveman-token-compression `implements` context-engineering｜—｜改为候选 [[caveman-token-compression]] `implements` [[context-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 51faa2be
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[caveman-token-compression]] `implements` [[skill-pattern]]｜—｜批准关系 [[caveman-token-compression]] `implements` [[skill-pattern]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 51faa2be

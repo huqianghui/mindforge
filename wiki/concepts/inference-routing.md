@@ -76,3 +76,5 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 inference-routing `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9c0cf1b7
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[inference-routing]] `contrasts` [[model-routing]]｜—｜批准关系 [[inference-routing]] `contrasts` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c0cf1b7
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[inference-routing]] `uses` [[throughput-latency-operating-point]]｜—｜批准关系 [[inference-routing]] `uses` [[throughput-latency-operating-point]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c0cf1b7

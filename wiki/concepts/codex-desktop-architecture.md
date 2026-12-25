@@ -87,7 +87,7 @@ Codex Desktop（现顶着 ChatGPT.app 的名字，bundle identifier 仍是 `com.
 - [[agent-harness]] — `implements` Codex Desktop 是一个具体 harness 的架构拆解
 - [[model-harness-codesign]] — `grounds` 三元组合与 per-model 切片架构为"第一方绑定路线"提供字段级实证载体
 - [[computer-use]] — `uses` Computer Use 是 bundled plugins 一元的旗舰 payload；其分发链与治理层论断归口该页
-- [[mcp-vs-cli]] — `uses` 架构内部用 MCP 作 CLI↔native helper 的解耦协议
+- [[mcp-vs-cli]] — `uses` 架构内部用 MCP 作 CLI↔native helper 的解耦协议（候选）
 - [[harness-portability-spectrum]] — `grounds` bundled payload 随第一方 App 分发 = 可移植性光谱"不可移植端"的实证
 - [[model-routing]] — `uses` provider 层回环网关是模型路由在 Codex 架构内的接入位置（目录别名 → 本机服务 → Azure 部署）
 
@@ -100,3 +100,10 @@ Codex Desktop（现顶着 ChatGPT.app 的名字，bundle identifier 仍是 `com.
 - [[Codex-Desktop系列05：模型条目里的Harness]] — 九层解剖（论断归口 codesign）
 - [[Codex-Desktop系列06：ModelInfo字段手册]] — 源码级字段核实、cua_repl、治理字段
 - [[Codex-Desktop系列07：用Jev做模型与推理强度路由]] — auto-jev 目录别名、回环网关与 launchd 生命周期、安装器三处改动与回滚、项目级 config 覆盖全局的菜单回退根因
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[codex-desktop-architecture]] `grounds` [[harness-portability-spectrum]]｜—｜批准关系 [[codex-desktop-architecture]] `grounds` [[harness-portability-spectrum]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 29a2b42f
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[codex-desktop-architecture]] `grounds` [[model-harness-codesign]]｜—｜批准关系 [[codex-desktop-architecture]] `grounds` [[model-harness-codesign]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 29a2b42f
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[codex-desktop-architecture]] `implements` [[agent-harness]]｜—｜批准关系 [[codex-desktop-architecture]] `implements` [[agent-harness]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 29a2b42f
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 codex-desktop-architecture `uses` mcp-vs-cli｜—｜改为候选 [[codex-desktop-architecture]] `uses` [[mcp-vs-cli]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 00b71ee6

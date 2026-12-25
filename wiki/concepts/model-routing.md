@@ -70,8 +70,8 @@ related:
 - [[rtk-token-compression]] — `contrasts` RTK 压缩工具输出（减 token 数量），模型路由降 token 单价，两条正交轴可叠加
 - [[caveman-token-compression]] — `contrasts` Caveman 压缩 LLM 输出（减 token 数量），模型路由不动内容只换便宜模型执行
 - [[three-layer-token-optimization]] — `extends` 三层压缩（compact/RTK/Caveman）之外的第四正交轴；叠加路由后成本可从 ~78% 压缩进一步降到约 12%
-- [[mcp-vs-cli]] — `uses` CodexSaver 以 MCP Server 形态实现路由，因此平台无关，是 MCP 集成路线的典型应用
-- [[claude-code-agent-subagent]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制
+- [[mcp-vs-cli]] — `uses` CodexSaver 以 MCP Server 形态实现路由，因此平台无关，是 MCP 集成路线的典型应用（候选）
+- [[claude-code-agent-subagent]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制（候选）
 - [[system-one-model]] — `uses` 路由的判断层可以交给不生成文本的 typed 决策模型：封闭候选 + confidence 阈值 + 分层兜底
 
 ## 来源日记
@@ -86,3 +86,8 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-routing `extends` three-layer-token-optimization｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 965ce354
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-routing]] `contrasts` [[caveman-token-compression]]｜—｜批准关系 [[model-routing]] `contrasts` [[caveman-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 965ce354
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 model-routing `contrasts` claude-code-agent-subagent｜—｜改为候选 [[model-routing]] `contrasts` [[claude-code-agent-subagent]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8fb0ceca
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-routing]] `contrasts` [[rtk-token-compression]]｜—｜批准关系 [[model-routing]] `contrasts` [[rtk-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8fb0ceca
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-routing]] `uses` [[llm-serving]]｜—｜批准关系 [[model-routing]] `uses` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8fb0ceca
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 model-routing `uses` mcp-vs-cli｜—｜改为候选 [[model-routing]] `uses` [[mcp-vs-cli]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 feeef979

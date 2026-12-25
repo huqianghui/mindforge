@@ -46,8 +46,8 @@ related:
 ## 关联概念
 
 - [[communication]] — `part-of` 沟通与表达里"说"的一侧
-- [[skill-pattern]] — `uses` 准备流程做成 skill 时用的是 Inversion 模式：先提问、确认再往下
-- [[ai-writing-fingerprint]] — `contrasts` 同属表达：书面一侧关心读起来是不是人在说话
+- [[skill-pattern]] — `uses` 准备流程做成 skill 时用的是 Inversion 模式：先提问、确认再往下（候选）
+- [[ai-writing-fingerprint]] — `contrasts` 同属表达：书面一侧关心读起来是不是人在说话（候选）
 
 ## 来源日记
 
@@ -59,3 +59,5 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 presentation `part-of` communication｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 1933e1a0
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 presentation `produces` presentation-preparation｜—｜退役关系 [[presentation]] `produces` [[presentation-preparation]]：与已批准的 presentation-preparation part-of presentation 重复，方向也不合方法归属约定（2026-12-25 第三轮）｜校验 2f3beb63
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 presentation `contrasts` ai-writing-fingerprint｜—｜改为候选 [[presentation]] `contrasts` [[ai-writing-fingerprint]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 4a39f1e0
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 presentation `uses` skill-pattern｜—｜改为候选 [[presentation]] `uses` [[skill-pattern]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0963b682

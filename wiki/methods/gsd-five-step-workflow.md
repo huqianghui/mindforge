@@ -101,7 +101,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 - [[three-layer-plugin-architecture]] — `part-of` GSD 是三层插件架构里的一层
 - [[framework-selection]] — `implements` 框架选型决定是否使用此工作流
-- [[ai-adoption-six-step-evolution]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变
+- [[ai-adoption-six-step-evolution]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变（候选）
 
 ## 关联方法
 
@@ -117,3 +117,6 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 gsd-five-step-workflow `part-of` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 154e8613
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 gsd-five-step-workflow `part-of` three-layer-plugin-architecture；去掉关系 gsd-five-step-workflow `uses` three-layer-plugin-architecture｜—｜改类型 uses → part-of，新增关系 [[gsd-five-step-workflow]] `part-of` [[three-layer-plugin-architecture]]：gsd-five-step-workflow-c01｜校验 6a0b9e2c
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 gsd-five-step-workflow `contrasts` ai-adoption-six-step-evolution｜—｜改为候选 [[gsd-five-step-workflow]] `contrasts` [[ai-adoption-six-step-evolution]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e707b1a5
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[gsd-five-step-workflow]] `implements` [[framework-selection]]｜—｜批准关系 [[gsd-five-step-workflow]] `implements` [[framework-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e707b1a5
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[gsd-five-step-workflow]] `uses` [[code-reuse-four-layer-defense]]｜—｜批准关系 [[gsd-five-step-workflow]] `uses` [[code-reuse-four-layer-defense]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e707b1a5

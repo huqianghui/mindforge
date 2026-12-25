@@ -112,7 +112,6 @@ related_methods: []
 - [[communication]] — `part-of` 沟通与表达领域的准备流程
 - [[presentation]] — `part-of` 演讲领域的准备步骤
 - [[skill-pattern]] — `implements` 做成 skill 时是 Inversion 模式的实例
-- [[skill-creator-orchestration]] — `contrasts` 本流程产出简报与逐页大纲，交给 PPT 生成 skill 去做幻灯片
 
 ## 关联方法
 
@@ -126,3 +125,4 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 presentation-preparation `part-of` communication；批准关系 presentation-preparation `part-of` presentation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2514d2b1
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 presentation-preparation `contrasts` skill-creator-orchestration｜—｜退役关系 [[presentation-preparation]] `contrasts` [[skill-creator-orchestration]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5d85b14e

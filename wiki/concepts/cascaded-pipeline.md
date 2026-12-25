@@ -111,7 +111,6 @@ related:
 - [[voice-activity-detection]] — `uses` VAD 是 Speech In 一步的关键子技术
 - [[harness-engineering]] — `grounds` 级联失败驱动了 Harness Engineering 的出现
 - [[realtime-protocol-selection]] — `constrains` 级联管线的延迟目标约束协议选择
-- [[hybrid-linear-attention-architecture]] — `contrasts` 推理架构选型与级联/端到端管线选型同属"为约束选架构"的工程决策族
 
 ## 来源日记
 
@@ -123,3 +122,6 @@ related:
 
 - 2026-12-23 14:43｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-pipeline `uses` voice-activity-detection｜—｜同义词合并：voice-cascaded-pipeline 与本节点讲同一个语音级联管线架构，按用户裁决并入本节点，适用条件、步骤、决策点与关联一并迁入｜校验 cb2246c4
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 cascaded-pipeline `implements` speech-technology-stack；去掉关系 cascaded-pipeline `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 56acb210
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[cascaded-pipeline]] `constrains` [[realtime-protocol-selection]]｜—｜批准关系 [[cascaded-pipeline]] `constrains` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 56acb210
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 cascaded-pipeline `contrasts` hybrid-linear-attention-architecture｜—｜退役关系 [[cascaded-pipeline]] `contrasts` [[hybrid-linear-attention-architecture]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6cba2238
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[cascaded-pipeline]] `uses` [[turn-taking]]｜—｜批准关系 [[cascaded-pipeline]] `uses` [[turn-taking]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6cba2238

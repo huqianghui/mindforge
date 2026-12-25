@@ -52,7 +52,6 @@ related:
 
 - [[embodied-ai]] — `part-of` 具身智能五条主线的空间层，也是其认知底座（感知/理解/规划三段）
 - [[world-model]] — `grounds` 分层栈的重建/表征层为世界模型提供状态与显式一致性基础
-- [[personal-knowledge-compiler]] — `contrasts` Spatial Memory 的"数据库式消费"与 PKC"编译一次持续查询"是同一原则在空间域与知识域的两个实例
 
 ## 来源日记
 
@@ -63,3 +62,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 spatial-intelligence `part-of` embodied-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 185af870
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 spatial-intelligence `contrasts` personal-knowledge-compiler｜—｜退役关系 [[spatial-intelligence]] `contrasts` [[personal-knowledge-compiler]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 12de352f

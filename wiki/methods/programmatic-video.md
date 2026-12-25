@@ -135,7 +135,7 @@ related_methods: []
 
 - [[frame-driven-rendering]] — `uses` 整条工作流以帧号为唯一时间源：分镜按帧区间写、动画按帧号算、导出可并行且确定
 - [[compute-locus-spectrum]] — `uses` 用计算位置判据决定渲染位置（服务端 vs 客户端）与图形技术（CSS 足够 vs 上 WebGL/WebGPU），并区分 Blender 离线资产与浏览器实时光栅化
-- [[feedback-loop]] — `implements` "agent 写代码 → 内置浏览器播放 → 按画面发现问题 → 改代码"是反馈闭环在视频生产域的实例
+- [[feedback-loop]] — `implements` "agent 写代码 → 内置浏览器播放 → 按画面发现问题 → 改代码"是反馈闭环在视频生产域的实例（候选）
 
 ## 关联方法
 
@@ -149,3 +149,4 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 programmatic-video `part-of` clock-driven-rendering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d534d28e
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 programmatic-video `implements` feedback-loop｜—｜改为候选 [[programmatic-video]] `implements` [[feedback-loop]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 affcad85

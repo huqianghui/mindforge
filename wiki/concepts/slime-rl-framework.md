@@ -62,9 +62,14 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 - [[reinforcement-learning]] — `implements` Slime 是面向 RL Scaling 的大模型 RL 工业实现
 - [[agent-lightning]] — `contrasts` agent-lightning 的 store 飞轮与 Slime 的 Data Buffer 数据流哲学同构，比其实际绑定的 VERL 更近
 - [[distributed-training-parallelism]] — `uses` 强绑定 Megatron（TP/PP/EP/MoE）做训练后端
-- [[prefix-caching]] — `uses` rollout 强绑定 SGLang，倚重其 RadixAttention 前缀复用
+- [[prefix-caching]] — `uses` rollout 强绑定 SGLang，倚重其 RadixAttention 前缀复用（候选）
 
 ## 来源日记
 
 - [[Slime与VERL架构对比]] — Slime 定位/哲学/选型/动机、Slime vs VERL 架构级对比、迁移决策
 - [[Agent-Lightning系列07：强化学习与VERL入门]] — §六把 Slime 列为 VERL 主要替代品
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[slime-rl-framework]] `implements` [[reinforcement-learning]]｜—｜批准关系 [[slime-rl-framework]] `implements` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef55a11c
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 slime-rl-framework `uses` prefix-caching｜—｜改为候选 [[slime-rl-framework]] `uses` [[prefix-caching]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 cd2b47ac

@@ -118,7 +118,6 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[agent-platform]] — `contrasts` runtime 在数据路径上执行，platform 管台账与合规
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Runtime 层
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 runtime 归属
-- [[copilot-managed-runtime]] — `contrasts` 同名不同物
 - [[agent-memory-lifecycle]] — `uses` 常驻形态多出的长期记忆层
 - [[llm-serving]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
 - [[skill-runtime]] — `contrasts` 同名不同物：skill 脚本的执行环境
@@ -143,3 +142,8 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-runtime `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c286e19b
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `uses` [[entra-agent-id]]｜—｜批准关系 [[agent-runtime]] `uses` [[entra-agent-id]]：runtime 给 agent 配身份（2026-12-25 第三轮）｜校验 c286e19b
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜改回候选 agent-runtime `uses` a2a-protocol｜—｜改为候选 [[agent-runtime]] `uses` [[a2a-protocol]]：A2A 流量由网关承载，runtime 是否直接用 A2A 存疑（2026-12-25 第三轮）｜校验 0018cfca
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `contrasts` [[agent-framework]]｜—｜批准关系 [[agent-runtime]] `contrasts` [[agent-framework]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0018cfca
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 agent-runtime `contrasts` copilot-managed-runtime｜—｜退役关系 [[agent-runtime]] `contrasts` [[copilot-managed-runtime]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `contrasts` [[llm-serving]]｜—｜批准关系 [[agent-runtime]] `contrasts` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `contrasts` [[skill-runtime]]｜—｜批准关系 [[agent-runtime]] `contrasts` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `uses` [[agent-memory-lifecycle]]｜—｜批准关系 [[agent-runtime]] `uses` [[agent-memory-lifecycle]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33

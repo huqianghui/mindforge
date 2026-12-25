@@ -70,3 +70,5 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 oa-rag `is-a` agentic-rag；去掉关系 oa-rag `extends` agentic-rag｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f04794e6
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oa-rag]] `contrasts` [[og-rag]]｜—｜批准关系 [[oa-rag]] `contrasts` [[og-rag]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f04794e6
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oa-rag]] `uses` [[enterprise-ontology]]｜—｜批准关系 [[oa-rag]] `uses` [[enterprise-ontology]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f04794e6

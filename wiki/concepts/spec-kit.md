@@ -50,3 +50,7 @@ Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个
 
 - [[Spec-Kit系列01：整体认识]] — 十命令工作流与协作扩展（2026-07-20）
 - [[Spec-Kit系列00：SDD、TDD与V-Model融合]] — Constitution 与 V-Model 扩展背景（2026-07-20）
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[spec-kit]] `implements` [[harness-engineering]]｜—｜批准关系 [[spec-kit]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 83758c39

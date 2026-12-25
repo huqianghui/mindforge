@@ -53,7 +53,6 @@ Agent 跨会话记忆不只是"存下来、下次读"，而是一条带信任与
 
 ## 关联概念
 
-- [[claude-code-memory-system]] — `contrasts` 前者靠分层与人工提权管理记忆，本页靠核对、投票、过期自动管理
 
 ## 来源日记
 
@@ -67,3 +66,4 @@ Agent 跨会话记忆不只是"存下来、下次读"，而是一条带信任与
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-memory-lifecycle `part-of` github-copilot｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 ffdfb5d9
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-memory-lifecycle `part-of` agent-runtime；去掉关系 agent-memory-lifecycle `part-of` recursive-self-improvement｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 587b9a1f
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 agent-memory-lifecycle `contrasts` claude-code-memory-system｜—｜退役关系 [[agent-memory-lifecycle]] `contrasts` [[claude-code-memory-system]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 da39a3ee

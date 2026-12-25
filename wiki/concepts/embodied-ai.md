@@ -56,7 +56,7 @@ related:
 ## 关联概念
 
 - [[agent-loop-architecture]] — `extends` 软件 Agent loop 在具身系统里扩展为分层多频率控制回路（任务层 0.1–1Hz / 策略层 10–50Hz / 控制层 100–1000Hz + 独立安全监视器），五个本质分野：结束信号来源/时间角色/工具性质/观测性质/安全边界位置
-- [[cybernetics-agent-design]] — `uses` bounded autonomy 权限模型与 ODD 安全退出是调节器/负反馈框架在物理域的应用
+- [[cybernetics-agent-design]] — `uses` bounded autonomy 权限模型与 ODD 安全退出是调节器/负反馈框架在物理域的应用（候选）
 - [[scaling-laws]] — `uses` VITRA 证明数据规模-泛化 scaling 在人类视频预训练路线成立
 
 ## 来源日记
@@ -70,3 +70,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 embodied-ai `extends` agent-loop-architecture｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 e1e035bb
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 embodied-ai `uses` cybernetics-agent-design｜—｜改为候选 [[embodied-ai]] `uses` [[cybernetics-agent-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 73196b91
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[embodied-ai]] `uses` [[scaling-laws]]｜—｜批准关系 [[embodied-ai]] `uses` [[scaling-laws]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 73196b91

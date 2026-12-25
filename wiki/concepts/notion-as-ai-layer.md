@@ -40,3 +40,7 @@ Notion Agent 不是自主 agent 系统或多 agent 协作系统——它是"AI �
 ## 来源日记
 
 - [[Notion学习笔记]] — Notion AI 定位分析
+
+## 修改记录
+
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[notion-as-ai-layer]] `contrasts` [[personal-knowledge-compiler]]｜—｜批准关系 [[notion-as-ai-layer]] `contrasts` [[personal-knowledge-compiler]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d9e30b81

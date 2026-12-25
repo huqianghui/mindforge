@@ -65,3 +65,4 @@ related:
 ## 修改记录
 
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]｜—｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]：本体论是企业本体的认知前提（2026-12-25 第三轮）｜校验 64baa2f6
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[ontology-philosophy]] `grounds` [[owl]]｜—｜批准关系 [[ontology-philosophy]] `grounds` [[owl]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 64baa2f6

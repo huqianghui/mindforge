@@ -52,10 +52,16 @@ Skill Runtime 是解决 Context 爆炸问题的范式方案：从 document-centr
 - [[agent-runtime]] — `contrasts` 同名不同物：skill 脚本的执行环境
 - [[context-explosion]] — `addresses` Skill Runtime 是 Context 爆炸的解法方向
 - [[context-projection]] — `implements` Skill Runtime 的 Selection Layer 实现上下文投影
-- [[cybernetics-agent-design]] — `contrasts` 控制论框架中 Skill Runtime 对应缺位的 L5 状态观测层
+- [[cybernetics-agent-design]] — `contrasts` 控制论框架中 Skill Runtime 对应缺位的 L5 状态观测层（候选）
 
 ## 来源日记
 
 - [[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]] — Skill Runtime 范式提出
 - [[Foundry-Toolbox与Skills解析]] — SEP-2640、skill=MCP Resource、progressive disclosure 三步（2026-07-30）
 - [[2026-08-10-周一]] — skill scripts 可移植性断层、各托管 runtime 环境差异实测、四条实操策略（2026-08-10）
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[skill-runtime]] `addresses` [[context-explosion]]｜—｜批准关系 [[skill-runtime]] `addresses` [[context-explosion]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 99791c5b
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[skill-runtime]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[skill-runtime]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 99791c5b
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skill-runtime `contrasts` cybernetics-agent-design｜—｜改为候选 [[skill-runtime]] `contrasts` [[cybernetics-agent-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c425d1cc

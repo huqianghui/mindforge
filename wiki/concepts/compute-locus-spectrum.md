@@ -61,8 +61,7 @@ related:
 ## 关联概念
 
 - [[voice-live-agent]] — `grounds` 数字人三条技术路线的选型判据（计算发生在哪里）由本光谱提供
-- [[online-learning]] — `contrasts` storage-locus（学到的知识存哪）与 compute-locus（画面在哪算）是"位面判据"家族在不同域的应用：一个问持久化位置、一个问计算位置
-- [[spatial-intelligence]] — `uses` 借空间智能的两条 3D 内容生产路线（神经 3D 生成 / Agent + DCC）补出光谱的离线生产端实例
+- [[spatial-intelligence]] — `uses` 借空间智能的两条 3D 内容生产路线（神经 3D 生成 / Agent + DCC）补出光谱的离线生产端实例（候选）
 
 ## 来源日记
 
@@ -75,3 +74,9 @@ related:
 - [[Remotion系列02：快速上手]] — 渲染三维度（图形技术/渲染位置/输出方式）、客户端 vs 服务端渲染
 - [[Remotion系列03：从洛杉矶飞到上海]] — Render on the server 实为本机渲染、Blender 资产 + 浏览器 WebGL 光栅化主片
 - [[Voice-Live系列12：数字人弱网表现]] — 5.2.1 自适应调带宽而非包数、5.2.2 像素→比特→包数三步换算、照片数字人 2.4 倍修正
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 compute-locus-spectrum `contrasts` online-learning｜—｜退役关系 [[compute-locus-spectrum]] `contrasts` [[online-learning]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f3f26067
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[compute-locus-spectrum]] `grounds` [[voice-live-agent]]｜—｜批准关系 [[compute-locus-spectrum]] `grounds` [[voice-live-agent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f3f26067
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 compute-locus-spectrum `uses` spatial-intelligence｜—｜改为候选 [[compute-locus-spectrum]] `uses` [[spatial-intelligence]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0f228ee4

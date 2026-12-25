@@ -119,7 +119,7 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 
 ## 关联概念
 
-- [[automatic-prompt-optimization]] — `implements` APO 页"真正瓶颈是 reward 设计 + 评估噪声 + 数据量"的教训在此落为可执行工作流；reward 是 APO/SkillOpt/RL 共享的地基
+- [[automatic-prompt-optimization]] — `implements` APO 页"真正瓶颈是 reward 设计 + 评估噪声 + 数据量"的教训在此落为可执行工作流；reward 是 APO/SkillOpt/RL 共享的地基（候选）
 - [[skillopt]] — `constrains` 优化 reward 的信噪比直接决定 SkillOpt 门控是否可分辨（δ_min 减半 → gate 的 reject 重新有意义）
 - [[generation-evaluation-separation]] — `implements` judge 分字段 rubric + temperature=0 + 多次取中位数是生成-评估分离在 reward 层的工程化
 - [[rlvr]] — `constrains` 验证器若是代理指标，RLVR 会沿代理与目标的缝隙优化，两本账规则同样适用于训练侧
@@ -133,3 +133,8 @@ Reward 设计不是写规格，是做实验。这个工作流回答"训练用的
 - [[FinOps系列02：数据飞轮与RSI]] — 两本账分家作内圈安全阀、先把 reward 做稳、RLVR 近端代理（2026-09-26）
 - [[GPT-6.3-Astra升级背后的后训练逻辑]] — 马自达车头面板的代理指标反转、多 agent 分区协作、代理模型被钻空子
 
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reward-design-three-inputs]] `constrains` [[skillopt]]｜—｜批准关系 [[reward-design-three-inputs]] `constrains` [[skillopt]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0d772391
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 reward-design-three-inputs `implements` automatic-prompt-optimization｜—｜改为候选 [[reward-design-three-inputs]] `implements` [[automatic-prompt-optimization]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 12e6812f
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reward-design-three-inputs]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[reward-design-three-inputs]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 12e6812f

@@ -50,3 +50,9 @@ oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是"不�
 ## 来源日记
 
 - [[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]] — OMC 多 Agent 编排深度分析
+
+## 修改记录
+
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oh-my-claude-code]] `implements` [[harness-engineering]]｜—｜批准关系 [[oh-my-claude-code]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1803b11b
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oh-my-claude-code]] `uses` [[claude-code-agent-subagent]]｜—｜批准关系 [[oh-my-claude-code]] `uses` [[claude-code-agent-subagent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1803b11b
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oh-my-claude-code]] `uses` [[terminal-multiplexer-for-ai]]｜—｜批准关系 [[oh-my-claude-code]] `uses` [[terminal-multiplexer-for-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1803b11b

@@ -98,3 +98,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 cost-per-task `extends` bitter-lesson；去掉关系 cost-per-task `extends` generation-evaluation-separation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 bbf3cff3
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[cost-per-task]] `constrains` [[model-routing]]｜—｜批准关系 [[cost-per-task]] `constrains` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bbf3cff3
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[cost-per-task]] `constrains` [[three-layer-token-optimization]]｜—｜批准关系 [[cost-per-task]] `constrains` [[three-layer-token-optimization]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bbf3cff3

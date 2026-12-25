@@ -66,3 +66,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 context-explosion `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 db04599d
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[context-explosion]] `constrains` [[context-engineering]]｜—｜批准关系 [[context-explosion]] `constrains` [[context-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 db04599d
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[context-explosion]] `constrains` [[framework-selection]]｜—｜批准关系 [[context-explosion]] `constrains` [[framework-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 db04599d
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[context-explosion]] `constrains` [[gsd-project-scale-selection]]｜—｜批准关系 [[context-explosion]] `constrains` [[gsd-project-scale-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 db04599d
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[context-explosion]] `constrains` [[spec-driven-vs-methodology-framework]]｜—｜批准关系 [[context-explosion]] `constrains` [[spec-driven-vs-methodology-framework]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 db04599d

@@ -51,3 +51,7 @@ Claude Code 的扩展体系经历三次演进：Command（固定 prompt 模板�
 
 - [[Claude-Code系列04：Command、Skill与Agent]] — Command/Skill/Agent 三层解析
 - [[Claude-Code系列06：Plugin生态与开发]] — Plugin 生态与演进
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[claude-code-extension-system]] `uses` [[skill-runtime]]｜—｜批准关系 [[claude-code-extension-system]] `uses` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f5606ee

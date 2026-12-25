@@ -140,3 +140,5 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 video-model-test-plan `part-of` video-generation-model｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 628bf704
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[video-model-test-plan]] `uses` [[cost-per-task]]｜—｜批准关系 [[video-model-test-plan]] `uses` [[cost-per-task]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 628bf704
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[video-model-test-plan]] `uses` [[llm-as-a-judge]]｜—｜批准关系 [[video-model-test-plan]] `uses` [[llm-as-a-judge]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 628bf704

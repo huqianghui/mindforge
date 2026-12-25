@@ -48,9 +48,14 @@ Scaling Laws 与 Bitter Lesson 的关系：后者是定性方法论（"计算终
 
 - [[bitter-lesson]] — `implements` Scaling Laws 是 Bitter Lesson 的定量化实现
 - [[continual-self-improving-ai]] — `constrains` 数据幂律增长约束驱动了自我改进方法
-- [[reinforcement-learning]] — `grounds` RL 中 search + learning 的算力扩展遵循 Scaling Laws
+- [[reinforcement-learning]] — `grounds` RL 中 search + learning 的算力扩展遵循 Scaling Laws（候选）
 
 ## 来源日记
 
 - [[2026-03-21-The-Bitter-Lesson]] — Section 五 Scaling Laws 与 Bitter Lesson 的精确对比
 - [[2026-03-22-Continually-Self-Improving-AI]] — 训练数据幂律增长约束
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[scaling-laws]] `constrains` [[continual-self-improving-ai]]｜—｜批准关系 [[scaling-laws]] `constrains` [[continual-self-improving-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5c2fad87
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 scaling-laws `grounds` reinforcement-learning｜—｜改为候选 [[scaling-laws]] `grounds` [[reinforcement-learning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ecef351f

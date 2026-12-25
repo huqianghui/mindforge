@@ -64,3 +64,5 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 requisite-variety `part-of` negative-feedback｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c0f9e4b0
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[requisite-variety]] `constrains` [[harness-engineering]]｜—｜批准关系 [[requisite-variety]] `constrains` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c0f9e4b0
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[requisite-variety]] `grounds` [[cybernetics-agent-design]]｜—｜批准关系 [[requisite-variety]] `grounds` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c0f9e4b0

@@ -65,7 +65,7 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 - [[harness-engineering]] — `extends` Loop Engineering 是 Harness Engineering 的时间维度切片：内循环 ⊂ Harness 的 L6 Eval 层，外循环 ⊃ Harness（补上人退出后系统怎么自转）
 - [[autoresearch]] — `contrasts` AutoResearch 与 Ralph Loop 同为外循环可插拔的"单任务执行内核"，区别在 selection 机制；AutoResearch 五约束正是外循环的保障性护栏
 - [[generation-evaluation-separation]] — `uses` 外循环用 maker/checker 分离做独立验证（独立模型打分而非自评）
-- [[agent-paradigms]] — `uses` cron=workflow（预定义路径）、dynamic workflow=agent（模型自主控制流），对应 Anthropic 的 workflow/agent 二分
+- [[agent-paradigms]] — `uses` cron=workflow（预定义路径）、dynamic workflow=agent（模型自主控制流），对应 Anthropic 的 workflow/agent 二分（候选）
 - [[personal-knowledge-compiler]] — `produces` 把 PKC 改造成外循环系统是 Loop Engineering 的一次落地实践
 - [[feedback-loop]] — `implements` Loop Engineering 的内循环本质就是经典反馈闭环落在 Coding Agent 语境里
 - [[cybernetics-agent-design]] — `implements` "模型是无状态控制器、外循环补其身体"是控制论的直接应用
@@ -82,3 +82,9 @@ Loop Engineering（循环工程，2026 年出现的新词）是 Agentic Engineer
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 loop-engineering `extends` agent-harness；批准关系 loop-engineering `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 876d5eb4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[loop-engineering]] `contrasts` [[autoresearch]]｜—｜批准关系 [[loop-engineering]] `contrasts` [[autoresearch]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 876d5eb4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[loop-engineering]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[loop-engineering]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 876d5eb4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[loop-engineering]] `implements` [[feedback-loop]]｜—｜批准关系 [[loop-engineering]] `implements` [[feedback-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 876d5eb4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[loop-engineering]] `produces` [[personal-knowledge-compiler]]｜—｜批准关系 [[loop-engineering]] `produces` [[personal-knowledge-compiler]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 876d5eb4
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 loop-engineering `uses` agent-paradigms｜—｜改为候选 [[loop-engineering]] `uses` [[agent-paradigms]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6a6ba3bc
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[loop-engineering]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[loop-engineering]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6a6ba3bc

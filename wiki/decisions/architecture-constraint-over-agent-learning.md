@@ -89,3 +89,4 @@ Coding Agent 每次会话倾向从头实现功能而非复用已有代码，因�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 architecture-constraint-over-agent-learning `grounds` code-reuse-in-agent-era｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 39f7dbc0
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[architecture-constraint-over-agent-learning]] `uses` [[harness-engineering]]｜—｜批准关系 [[architecture-constraint-over-agent-learning]] `uses` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 39f7dbc0

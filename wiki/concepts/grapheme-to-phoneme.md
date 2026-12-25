@@ -54,8 +54,6 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 ## 关联概念
 
 - [[speech-technology-stack]] — `part-of` G2P 是 Speech Out 层的核心转换模块
-- [[turn-taking]] — `contrasts` Semantic VAD 决定"什么时候说"，G2P 决定"怎么说"——不同层级但存在间接耦合
-- [[voice-live-agent]] — `uses` Voice Agent 的发音准确度依赖 G2P 控制能力
 - [[cascaded-pipeline]] — `part-of` G2P 是级联 TTS 管线的内部组件
 
 ## 来源日记
@@ -66,3 +64,5 @@ G2P 在 TTS Pipeline 中位于 Text Normalization 之后、Acoustic Model 之前
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 grapheme-to-phoneme `part-of` cascaded-pipeline；批准关系 grapheme-to-phoneme `part-of` speech-technology-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 0012466d
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 grapheme-to-phoneme `contrasts` turn-taking｜—｜退役关系 [[grapheme-to-phoneme]] `contrasts` [[turn-taking]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6a945fae
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 grapheme-to-phoneme `uses` voice-live-agent｜—｜退役关系 [[grapheme-to-phoneme]] `uses` [[voice-live-agent]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e823af57

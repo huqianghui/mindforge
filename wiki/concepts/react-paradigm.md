@@ -67,3 +67,5 @@ ReAct 与 Plan-and-Solve、Reflection 构成 Agent 三种经典范式，分别�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 react-paradigm `is-a` agent-paradigms；去掉关系 react-paradigm `part-of` agent-paradigms｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9dcbcdcb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[react-paradigm]] `uses` [[feedback-loop]]｜—｜批准关系 [[react-paradigm]] `uses` [[feedback-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9dcbcdcb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[react-paradigm]] `uses` [[negative-feedback]]｜—｜批准关系 [[react-paradigm]] `uses` [[negative-feedback]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9dcbcdcb

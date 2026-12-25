@@ -45,8 +45,8 @@ AI 正在重新定义技术角色的能力边界，一个掌握 AI 编排能力�
 
 ## 关联概念
 
-- [[oh-my-claude-code]] — `uses` OMC 的 Autopilot 模式助力一人团队
-- [[ai-skill-formation]] — `contrasts` AI 技能形成的放大器效应与一人团队模式的张力
+- [[oh-my-claude-code]] — `uses` OMC 的 Autopilot 模式助力一人团队（候选）
+- [[ai-skill-formation]] — `contrasts` AI 技能形成的放大器效应与一人团队模式的张力（候选）
 
 ## 来源日记
 
@@ -58,3 +58,5 @@ AI 正在重新定义技术角色的能力边界，一个掌握 AI 编排能力�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 one-person-team `extends` forward-deployed-engineer｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a51430f2
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 one-person-team `contrasts` ai-skill-formation｜—｜改为候选 [[one-person-team]] `contrasts` [[ai-skill-formation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6aba659d
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 one-person-team `uses` oh-my-claude-code｜—｜改为候选 [[one-person-team]] `uses` [[oh-my-claude-code]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e3913109

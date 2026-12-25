@@ -73,7 +73,6 @@ related:
 ## 关联概念
 
 - [[llm-serving]] — `part-of` 贯穿推理服务各层的缓存主线
-- [[distributed-training-parallelism]] — `contrasts` 推理并行（vLLM/SGLang TP/PP，无 backward）与训练并行的本质区别
 - [[model-routing]] — `constrains` 缓存不跨模型共享，切换模型要算历史读取的总账
 
 ## 来源日记
@@ -91,3 +90,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 prefix-caching `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c6b65844
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 prefix-caching `contrasts` distributed-training-parallelism｜—｜退役关系 [[prefix-caching]] `contrasts` [[distributed-training-parallelism]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5bc078b0

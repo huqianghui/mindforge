@@ -104,6 +104,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - [[foundry-agent-service]] `constrains` 本页：[[foundry-agent-service-c01]]
 - 本页 `belongs-to` [[agent-platform]]：[[agent-platform-c01]]
 - 本页 `uses` [[a2a-protocol]]：[[foundry-agent-type-selection-c07]]
+- [[voice-live-agent]] `grounds` 本页：[[foundry-agent-type-selection-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -146,3 +147,4 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 foundry-agent-type-selection `constrains` agent-session-control-plane｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 9a44a37d
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 foundry-agent-type-selection `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9a44a37d
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 foundry-agent-type-selection `belongs-to` agent-platform；去掉关系 foundry-agent-type-selection `part-of` agent-platform｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 48cb485f
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[foundry-agent-type-selection]] `contrasts` [[copilot-studio-harness-selection]]｜—｜批准关系 [[foundry-agent-type-selection]] `contrasts` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 48cb485f

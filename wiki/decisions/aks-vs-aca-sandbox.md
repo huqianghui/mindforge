@@ -103,3 +103,5 @@ related_methods:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 aks-vs-aca-sandbox `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ba8a3954
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 aks-vs-aca-sandbox `belongs-to` agent-sandbox；去掉关系 aks-vs-aca-sandbox `part-of` agent-sandbox｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 9c17d91a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[aks-vs-aca-sandbox]] `uses` [[aca-sandboxes]]｜—｜批准关系 [[aks-vs-aca-sandbox]] `uses` [[aca-sandboxes]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c17d91a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[aks-vs-aca-sandbox]] `uses` [[agent-in-sandbox-remote-control]]｜—｜批准关系 [[aks-vs-aca-sandbox]] `uses` [[agent-in-sandbox-remote-control]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c17d91a

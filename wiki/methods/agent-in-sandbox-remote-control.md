@@ -127,3 +127,8 @@ related_methods: []
 - [[Agent基础设施系列13：把coding-agent装进ACA沙箱]] — 六步流程、key 不进沙箱、快照固化、sbx 脚本与坑
 - [[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]] — 交互式遥控、agent host、终端沙箱
 - [[Agent基础设施系列12：本地coding-agent调用ACA沙箱]] — 对照组：本地 agent 驱动沙箱
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-in-sandbox-remote-control]] `uses` [[aca-sandboxes]]｜—｜批准关系 [[agent-in-sandbox-remote-control]] `uses` [[aca-sandboxes]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 82940239
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-in-sandbox-remote-control]] `uses` [[credential-out-of-sandbox]]｜—｜批准关系 [[agent-in-sandbox-remote-control]] `uses` [[credential-out-of-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 82940239

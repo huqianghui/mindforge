@@ -50,7 +50,7 @@ related:
 
 - [[communication]] — `part-of` 沟通与表达里"写"的一侧
 - [[generation-evaluation-separation]] — `uses` agent 层的 Writer → Humanizer → Reviewer 是生成与评估分离在文本域的实例
-- [[presentation]] — `contrasts` 同属表达：演讲关心听众跟不跟得上结构，书面关心读起来是不是人在说话
+- [[presentation]] — `contrasts` 同属表达：演讲关心听众跟不跟得上结构，书面关心读起来是不是人在说话（候选）
 
 ## 来源日记
 
@@ -59,3 +59,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-writing-fingerprint `part-of` communication｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 457e8842
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-writing-fingerprint `contrasts` presentation｜—｜改为候选 [[ai-writing-fingerprint]] `contrasts` [[presentation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a3ca24d1

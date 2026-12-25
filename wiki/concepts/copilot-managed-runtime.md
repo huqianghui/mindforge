@@ -74,12 +74,12 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 ## 关联概念
 
 - [[agent-platform]] — `implements` M365 侧托管应用的平台，替你承担身份、分享与治理
-- [[agent-runtime]] — `contrasts` 名字带 runtime，但托管的是应用不是 agent
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里 Microsoft 365 侧的应用托管这一层
 - [[copilot-studio-harness-selection]] — `constrains` 应用只能经 Connector 出站且收不到回调，使"能否被应用同步调用"这一维对所有 harness 都是否
-- [[generation-evaluation-separation]] — `uses` "调用成功 ≠ agent 接手"的判定沿用指纹 + 对照的验证纪律
+- [[generation-evaluation-separation]] — `uses` "调用成功 ≠ agent 接手"的判定沿用指纹 + 对照的验证纪律（候选）
 - [[agent-sandbox]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
 - [[credential-out-of-sandbox]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
+- [[agent-runtime]] — `implements` 托管运行时是 agent runtime 的一种实现
 
 ## 来源日记
 
@@ -103,3 +103,9 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-managed-runtime `part-of` microsoft-ai-ecosystem；去掉关系 copilot-managed-runtime `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ea4ab78a
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜新增关系 copilot-managed-runtime `implements` agent-runtime｜—｜新增关系 [[copilot-managed-runtime]] `implements` [[agent-runtime]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d3140f27
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[copilot-managed-runtime]] `implements` [[agent-runtime]]｜—｜批准关系 [[copilot-managed-runtime]] `implements` [[agent-runtime]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d3140f27
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[copilot-managed-runtime]] `constrains` [[copilot-studio-harness-selection]]｜—｜批准关系 [[copilot-managed-runtime]] `constrains` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d3140f27
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜去掉关系 copilot-managed-runtime `contrasts` agent-runtime｜—｜退役关系 [[copilot-managed-runtime]] `contrasts` [[agent-runtime]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e3bde646
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[copilot-managed-runtime]] `contrasts` [[agent-sandbox]]｜—｜批准关系 [[copilot-managed-runtime]] `contrasts` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e3bde646
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 copilot-managed-runtime `uses` generation-evaluation-separation｜—｜改为候选 [[copilot-managed-runtime]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f6a66a13

@@ -71,10 +71,14 @@ related:
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` 控制论是 Harness Engineering 的理论根基
-- [[skill-runtime]] — `contrasts` Skill Runtime 对应控制论中缺位的 L5 状态观测层
+- [[skill-runtime]] — `contrasts` Skill Runtime 对应控制论中缺位的 L5 状态观测层（候选）
 - [[agent-harness]] — `grounds` 调节可观测的系统与驾驭不完全可控的力量之分：harness 是柔性控制，要多层防线叠加
 
 ## 来源日记
 
 - [[2026-04-17-周五]] — 阅读《控制论与科学方法论》，整理控制论与 Agent 设计的映射
 - [[控制论相关概念澄清]] — 词源、Control 与 Harness、Regulation 与 Optimization、四个治理词、控制与学习的判断规则、三层架构
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-agent-design `contrasts` skill-runtime｜—｜改为候选 [[cybernetics-agent-design]] `contrasts` [[skill-runtime]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6b225552

@@ -117,9 +117,9 @@ related_methods:
 
 ## 关联方法
 
-- [[video-model-test-plan]] — `contrasts` 同为"先定测试方案再比方案"：视频模型按自己的素材定题，本体按关系路径定题
-- [[rag-staged-rollout]] — `contrasts` 同为"按类型统计、不看平均分"：本体按关系路径统计覆盖，RAG 按问题类型 A/B
-- [[llm-ontology-construction]] — `contrasts` 同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移
+- [[video-model-test-plan]] — `contrasts` 同为"先定测试方案再比方案"：视频模型按自己的素材定题，本体按关系路径定题（候选）
+- [[rag-staged-rollout]] — `contrasts` 同为"按类型统计、不看平均分"：本体按关系路径统计覆盖，RAG 按问题类型 A/B（候选）
+- [[llm-ontology-construction]] — `contrasts` 同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移（候选）
 
 ## 来源
 
@@ -130,3 +130,6 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ontology-coverage-testing `part-of` enterprise-ontology｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 4b937c93
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 ontology-coverage-testing `contrasts` llm-ontology-construction｜—｜改为候选 [[ontology-coverage-testing]] `contrasts` [[llm-ontology-construction]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dc4f33bd
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 ontology-coverage-testing `contrasts` rag-staged-rollout｜—｜改为候选 [[ontology-coverage-testing]] `contrasts` [[rag-staged-rollout]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1637c368
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 ontology-coverage-testing `contrasts` video-model-test-plan｜—｜改为候选 [[ontology-coverage-testing]] `contrasts` [[video-model-test-plan]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6f08083c

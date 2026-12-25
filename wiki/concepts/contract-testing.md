@@ -47,3 +47,4 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 contract-testing `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8f1237b3
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[contract-testing]] `contrasts` [[testcontainers]]｜—｜批准关系 [[contract-testing]] `contrasts` [[testcontainers]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f1237b3

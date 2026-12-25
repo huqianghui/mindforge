@@ -52,9 +52,12 @@ related:
 
 - [[vision-language-action-model]] — `grounds` 连续动作头（扩散/flow matching）的方法论地基
 - [[world-model]] — `grounds` 像素路线视频生成的方法论地基
-- [[rejection-sampling-finetuning]] — `contrasts` 同为生成方法选型语境：RAFT 适用范围讨论曾浅提扩散（跨域仅此一处独立引用）
 
 ## 来源日记
 
 - [[2026-09-18-周五]] — 扩散模型基础成文（含 flow matching 谱系追问）
 - [[2026-09-21-周一]] — Cosmos 双轨与 π 系列 flow matching 实例
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 diffusion-model `contrasts` rejection-sampling-finetuning｜—｜退役关系 [[diffusion-model]] `contrasts` [[rejection-sampling-finetuning]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d75a8a26

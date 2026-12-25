@@ -127,11 +127,11 @@ related_methods: []
 
 - [[critical-thinking]] — `part-of` "思考与认知"领域里"怎么想"的那条路
 - [[negative-feedback]] — `implements` L6 回到 L1，是负反馈闭环在个人判断上的实例
-- [[communication]] — `produces` 用在人身上时，L1~L3 的产物（三层拆分、对方认可的反方）直接变成改写说法的依据
+- [[communication]] — `produces` 用在人身上时，L1~L3 的产物（三层拆分、对方认可的反方）直接变成改写说法的依据（候选）
 
 ## 关联方法
 
-- [[presentation-preparation]] — `contrasts` 同为"先想清楚再动手"：演讲准备先定目的、听众与结构，六层先定事实、问题与反方
+- [[presentation-preparation]] — `contrasts` 同为"先想清楚再动手"：演讲准备先定目的、听众与结构，六层先定事实、问题与反方（候选）
 
 ## 来源
 
@@ -143,3 +143,5 @@ related_methods: []
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 six-layer-thinking-loop `part-of` critical-thinking｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f671003c
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 six-layer-thinking-loop `contrasts` presentation-preparation｜—｜改为候选 [[six-layer-thinking-loop]] `contrasts` [[presentation-preparation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0ef124d6
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 six-layer-thinking-loop `produces` communication｜—｜改为候选 [[six-layer-thinking-loop]] `produces` [[communication]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 385678a8

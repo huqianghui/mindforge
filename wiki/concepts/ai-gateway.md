@@ -120,3 +120,5 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 ai-gateway `part-of` agent-runtime｜—｜退役关系 [[ai-gateway]] `part-of` [[agent-runtime]]：ai-gateway-c13 明说 agentgateway 不属于 agent runtime，跨在平台治理与运行时之间；归属已由 ai-gateway part-of agent-platform 表达（2026-12-25 第三轮）｜校验 127293f1
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `constrains` [[agent-sandbox]]｜—｜批准关系 [[ai-gateway]] `constrains` [[agent-sandbox]]：网关策略约束沙箱出站（2026-12-25 第三轮）｜校验 127293f1
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]｜—｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]：通用网关与 OpenClaw 网关的对比（2026-12-25 第三轮）｜校验 127293f1
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `contrasts` [[llm-serving]]｜—｜批准关系 [[ai-gateway]] `contrasts` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 127293f1
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `uses` [[relationship-based-access-control]]｜—｜批准关系 [[ai-gateway]] `uses` [[relationship-based-access-control]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 127293f1

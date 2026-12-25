@@ -55,3 +55,6 @@ Fleet management 是把企业里的全部 agent 当作一笔资产来运营：�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-fleet-management `extends` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6c0eb03c
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-fleet-management]] `uses` [[agent-registry]]｜—｜批准关系 [[agent-fleet-management]] `uses` [[agent-registry]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6c0eb03c
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-fleet-management]] `uses` [[ai-gateway]]｜—｜批准关系 [[agent-fleet-management]] `uses` [[ai-gateway]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6c0eb03c
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-fleet-management]] `uses` [[entra-agent-id]]｜—｜批准关系 [[agent-fleet-management]] `uses` [[entra-agent-id]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6c0eb03c

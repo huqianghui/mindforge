@@ -58,3 +58,7 @@ Spec-Driven Development（规格驱动开发）是 AI 时代的开发方法论�
 
 - [[Spec-Kit系列00：SDD、TDD与V-Model融合]] — SDD/TDD/V-Model 融合方法论（2026-07-20）
 - [[Spec-Kit系列01：整体认识]] — SDD 在 spec-kit 中的工程落地（2026-07-20）
+
+## 修改记录
+
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[spec-driven-development]] `implements` [[harness-engineering]]｜—｜批准关系 [[spec-driven-development]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5a80e5cf

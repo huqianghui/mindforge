@@ -52,14 +52,13 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 
 ## 关联概念
 
-- [[harness-engineering]] — `uses` Harness 资产库是三资产之一；"Harness 是长出来的、必须可拆卸"支撑"不可能教完"论证
-- [[personal-knowledge-compiler]] — `uses` 跨客户模式库的编译机制：日记捕获 → LLM 编译 → 人工审核 → 知识演进
-- [[ai-skill-formation]] — `uses` "复杂决策场景 AI 是放大器而非替代器"支撑信任资本的基础能力前提
+- [[harness-engineering]] — `uses` Harness 资产库是三资产之一；"Harness 是长出来的、必须可拆卸"支撑"不可能教完"论证（候选）
+- [[ai-skill-formation]] — `uses` "复杂决策场景 AI 是放大器而非替代器"支撑信任资本的基础能力前提（候选）
 - [[one-person-team]] — `extends` FDE 的 2-3 人精英组把一人团队模式延伸到交付组织层
 
 ## 关联方法
 
-- [[ai-adoption-six-step-evolution]] — `uses` Mitchell Hashimoto 六步模型映射到 FDE 团队的管理动作
+- [[ai-adoption-six-step-evolution]] — `uses` Mitchell Hashimoto 六步模型映射到 FDE 团队的管理动作（候选）
 
 ## 来源日记
 
@@ -68,3 +67,7 @@ FDE（前线部署工程师）——被部署到客户前线，用工程能力�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 forward-deployed-engineer `extends` one-person-team｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 06e89583
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 forward-deployed-engineer `uses` ai-adoption-six-step-evolution｜—｜改为候选 [[forward-deployed-engineer]] `uses` [[ai-adoption-six-step-evolution]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fdb587ef
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 forward-deployed-engineer `uses` ai-skill-formation｜—｜改为候选 [[forward-deployed-engineer]] `uses` [[ai-skill-formation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bb8327ae
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 forward-deployed-engineer `uses` harness-engineering｜—｜改为候选 [[forward-deployed-engineer]] `uses` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 013b5989
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 forward-deployed-engineer `uses` personal-knowledge-compiler｜—｜退役关系 [[forward-deployed-engineer]] `uses` [[personal-knowledge-compiler]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 af2c0b5f

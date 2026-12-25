@@ -102,8 +102,8 @@ related_methods:
 
 ## 关联方法
 
-- [[ai-native-five-layer-pipeline]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角
-- [[regulation-first-design]] — `contrasts` 本表检查单个 agent 的五层设计，那页按调节回路组织项目 harness
+- [[ai-native-five-layer-pipeline]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）
+- [[regulation-first-design]] — `contrasts` 本表检查单个 agent 的五层设计，那页按调节回路组织项目 harness（候选）
 
 ## 来源
 
@@ -112,3 +112,6 @@ related_methods:
 ## 修改记录
 
 - 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 cybernetics-harness-design-sheet `contrasts` harness-quality-gate；去掉关系 cybernetics-harness-design-sheet `contrasts` harness-five-dimension-quality-gate｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 8e4e7dc3
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-harness-design-sheet `contrasts` ai-native-five-layer-pipeline｜—｜改为候选 [[cybernetics-harness-design-sheet]] `contrasts` [[ai-native-five-layer-pipeline]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6aa92b2c
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-harness-design-sheet `contrasts` regulation-first-design｜—｜改为候选 [[cybernetics-harness-design-sheet]] `contrasts` [[regulation-first-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 46d8efcc
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[cybernetics-harness-design-sheet]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[cybernetics-harness-design-sheet]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 46d8efcc

@@ -97,7 +97,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 ## 关联概念
 
 - [[agent-harness]] — `uses` Copilot Studio 里怎么选 harness
-- [[agent-platform]] — `uses` 托管 platform 上的不可逆选择
+- [[agent-platform]] — `uses` 托管 platform 上的不可逆选择（候选）
 - [[copilot-studio]] — `belongs-to` Copilot Studio 里建 agent 时的 harness 选型：定义在同一处、执行在三套服务里、建后不能互转
 - [[foundry-agent-type-selection]] — `contrasts` 同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线
 
@@ -119,3 +119,5 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-studio-harness-selection `part-of` copilot-studio；去掉关系 copilot-studio-harness-selection `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 293d4129
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 copilot-studio-harness-selection `belongs-to` copilot-studio；去掉关系 copilot-studio-harness-selection `part-of` copilot-studio｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 0632fe8b
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[copilot-studio-harness-selection]] `contrasts` [[foundry-agent-type-selection]]｜—｜批准关系 [[copilot-studio-harness-selection]] `contrasts` [[foundry-agent-type-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0632fe8b
+- 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 copilot-studio-harness-selection `uses` agent-platform｜—｜改为候选 [[copilot-studio-harness-selection]] `uses` [[agent-platform]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaf3a1f7

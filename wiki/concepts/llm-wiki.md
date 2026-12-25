@@ -54,9 +54,8 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 ## 关联概念
 
-- [[azure-copilot-ecosystem]] — `uses` Azure 企业级实现的基础设施层
 - [[rag-architecture-comparison]] — `contrasts` LLM Wiki 是"编译式"知识，RAG 是"检索式"知识
-- [[loop-engineering]] — `constrains` "什么值得进入 wiki 永远是人的判断"是外循环的硬闸门
+- [[loop-engineering]] — `constrains` "什么值得进入 wiki 永远是人的判断"是外循环的硬闸门（候选）
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 这个决策的理论基础
 - [[rag-architecture-comparison]] — `is-a` LLM Wiki 是对比里的一种架构（编译式知识）
 
@@ -69,3 +68,5 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 llm-wiki `grounds` wiki-over-rag-for-personal-knowledge｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 75bdffb7
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 llm-wiki `is-a` rag-architecture-comparison｜—｜新增关系 [[llm-wiki]] `is-a` [[rag-architecture-comparison]]：rag-architecture-comparison-c04 把 LLM Wiki 当对比里的一种架构；contrasts 边保留（llm-wiki-c03/c05 支撑）｜校验 da9af22b
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 llm-wiki `constrains` loop-engineering｜—｜改为候选 [[llm-wiki]] `constrains` [[loop-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0d069348
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 llm-wiki `uses` azure-copilot-ecosystem｜—｜退役关系 [[llm-wiki]] `uses` [[azure-copilot-ecosystem]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fcf30582

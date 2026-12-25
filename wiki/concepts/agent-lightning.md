@@ -78,13 +78,13 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 ## 关联概念
 
-- [[bitter-lesson]] — `implements` 三级优化阶梯（APO→SFT→RL）由轻到重正是算力换能力的工程落地
+- [[bitter-lesson]] — `implements` 三级优化阶梯（APO→SFT→RL）由轻到重正是算力换能力的工程落地（候选）
 - [[generation-evaluation-separation]] — `uses` litagent（生成）与 reward grader（评估）分离正是生成-评估分离原则的框架级实例
 - [[sft-rejection-sampling-hands-on]] — `produces` 三级阶梯第二级（SFT）的动手实战流程页
 - [[verl]] — `uses` VERL 是 agent-lightning RL 级唯一内置后端，二者是架构锁定关系
 - [[slime-rl-framework]] — `contrasts` Slime 的 Data Buffer 数据流与 agent-lightning 的 store 飞轮同构，比所绑的 VERL 更近（但不同层）
 - [[skillopt]] — `contrasts` 权重级（policy/θ，需 GPU）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加
-- [[environment-agnostic]] — `contrasts` 其环境契约是隐式形态（rollout 函数 + tracer 上报），与 SkillOpt 的显式 EnvAdapter 形态构成"小而隐式 vs 大而显式"的取舍两端
+- [[environment-agnostic]] — `implements` 
 - [[prompt-optimization-tool-selection]] — `constrains` 差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
 - [[method-agnostic]] — `implements` 控制平面解耦、算法槽位可替换，落实 method-agnostic 设计原则
 - [[reinforcement-learning]] — `uses` 三级阶梯的最高级：RL（经 VERL），需 SFT warmup
@@ -106,3 +106,9 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-lightning `constrains` prompt-optimization-tool-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 3811bd78
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 agent-lightning `implements` method-agnostic；新增关系 agent-lightning `uses` reinforcement-learning；新增关系 agent-lightning `uses` rejection-sampling-finetuning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 05fb9383
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜新增关系 agent-lightning `implements` environment-agnostic；去掉关系 agent-lightning `contrasts` environment-agnostic｜—｜改类型 contrasts → implements，新增关系 [[agent-lightning]] `implements` [[environment-agnostic]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 4214b305
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `implements` [[environment-agnostic]]｜—｜批准关系 [[agent-lightning]] `implements` [[environment-agnostic]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 4214b305
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `contrasts` [[skillopt]]｜—｜批准关系 [[agent-lightning]] `contrasts` [[skillopt]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 4214b305
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-lightning `implements` bitter-lesson｜—｜改为候选 [[agent-lightning]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `produces` [[sft-rejection-sampling-hands-on]]｜—｜批准关系 [[agent-lightning]] `produces` [[sft-rejection-sampling-hands-on]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[agent-lightning]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7

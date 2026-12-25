@@ -118,3 +118,6 @@ related_methods:
 
 - 2026-12-23 14:44｜人工（用户裁决，Claude Code 执行）｜新增关系 voice-agent-build-approach `uses` cascaded-pipeline；去掉关系 voice-agent-build-approach `uses` voice-cascaded-pipeline｜—｜同义词合并：voice-cascaded-pipeline 并入 cascaded-pipeline，关联改指保留的节点｜校验 0f854700
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 voice-agent-build-approach `constrains` turn-taking｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 220a616f
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[foundry-agent-service]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[foundry-agent-service]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[voice-live-agent]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[voice-live-agent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[weak-network-adaptive-degradation]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[weak-network-adaptive-degradation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f

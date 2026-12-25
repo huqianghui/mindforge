@@ -60,11 +60,13 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（可用 · active）
+- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的组合方向相反（可用 · active）
 - [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（待验证 · active）
 
 **说明本页关联的 Claim**
 
 - [[cascaded-pipeline]] `implements` 本页：[[voice-live-agent-c01]]
+- 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c03]]
 - 本页 `uses` [[viseme]]：[[voice-live-agent-c12]]
 - [[weak-network-adaptive-degradation]] `addresses` 本页：[[voice-live-agent-c20]]
 <!-- CLAIMS:END -->
@@ -120,3 +122,5 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 voice-live-agent `grounds` cascaded-vs-e2e-voice；去掉关系 voice-live-agent `part-of` voice-agent-build-approach｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d27198f2
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 voice-live-agent `extends` intelligent-dictation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d178dfeb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-live-agent]] `grounds` [[foundry-agent-type-selection]]｜—｜批准关系 [[voice-live-agent]] `grounds` [[foundry-agent-type-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d178dfeb
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-live-agent]] `uses` [[end-of-turn-detection]]｜—｜批准关系 [[voice-live-agent]] `uses` [[end-of-turn-detection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d178dfeb

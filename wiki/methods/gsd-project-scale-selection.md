@@ -90,10 +90,16 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 
 ## 关联方法
 
-- [[ai-native-five-layer-pipeline]] — `uses` Pipeline 是 L2+ 项目的完整开发流程
+- [[ai-native-five-layer-pipeline]] — `uses` Pipeline 是 L2+ 项目的完整开发流程（候选）
 - [[gsd-five-step-workflow]] — `uses` GSD 五步是 L2 项目的具体执行方法
 
 ## 来源
 
 - [[Vibe-Coding系列06：GSD项目规模分级|Vibe Coding系列06]] — GSD 项目规模分级实践
 - [[Vibe-Coding系列04：流程框架选择指南|Vibe Coding系列04]] — 框架选型指南
+
+## 修改记录
+
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 gsd-project-scale-selection `uses` ai-native-five-layer-pipeline｜—｜改为候选 [[gsd-project-scale-selection]] `uses` [[ai-native-five-layer-pipeline]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 49ac841b
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[gsd-project-scale-selection]] `uses` [[gsd-five-step-workflow]]｜—｜批准关系 [[gsd-project-scale-selection]] `uses` [[gsd-five-step-workflow]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 49ac841b
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[gsd-project-scale-selection]] `uses` [[three-layer-plugin-architecture]]｜—｜批准关系 [[gsd-project-scale-selection]] `uses` [[three-layer-plugin-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 49ac841b

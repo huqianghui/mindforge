@@ -137,3 +137,5 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-sandbox `part-of` aca-sandboxes；去掉关系 agent-sandbox `part-of` agent-in-sandbox-remote-control｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 c49eda16
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-sandbox `part-of` agent-infra-three-layers；批准关系 agent-sandbox `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c49eda16
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]｜—｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]：沙箱出站经网关（2026-12-25 第三轮）｜校验 c49eda16
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `contrasts` [[copilot-managed-runtime]]｜—｜批准关系 [[agent-sandbox]] `contrasts` [[copilot-managed-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c49eda16
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-sandbox]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c49eda16

@@ -57,9 +57,9 @@ related:
 
 - [[agent-harness]] — `extends` harness 资产换宿主能否存活；harness 与 runtime 是否绑死看是不是平台自己的代码
 - [[harness-engineering]] — `part-of` 可移植性分层是 harness 资产投资决策的一个判据维度，原始 Claim 归口该页
-- [[skill-runtime]] — `uses` scripts 断层与 runtime 依赖问题界定了 skill 可移植性的下界
+- [[skill-runtime]] — `uses` scripts 断层与 runtime 依赖问题界定了 skill 可移植性的下界（候选）
 - [[model-harness-codesign]] — `constrains` 第一方绑定路线的服务端工具全家桶（runtime 私有接口）天然压低跨 harness 可移植性
-- [[agent-infra-three-layers]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime
+- [[agent-infra-three-layers]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime（候选）
 
 ## 来源日记
 
@@ -71,3 +71,6 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 harness-portability-spectrum `part-of` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 17c858be
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-portability-spectrum]] `constrains` [[model-harness-codesign]]｜—｜批准关系 [[harness-portability-spectrum]] `constrains` [[model-harness-codesign]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 17c858be
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-portability-spectrum `contrasts` agent-infra-three-layers｜—｜改为候选 [[harness-portability-spectrum]] `contrasts` [[agent-infra-three-layers]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a3f59aea
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-portability-spectrum `uses` skill-runtime｜—｜改为候选 [[harness-portability-spectrum]] `uses` [[skill-runtime]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 226d041c

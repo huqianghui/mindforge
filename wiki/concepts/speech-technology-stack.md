@@ -86,3 +86,5 @@ related:
 
 - 2026-12-23 14:28｜人工（用户裁决，Claude Code 执行）｜去掉关系 speech-technology-stack `part-of` end-of-turn-detection｜—｜删除方向写反的 part-of：本意是判停属于技术栈，判停已经由 turn-taking 归入技术栈；这条边使 part-of 成环（speech-technology-stack → end-of-turn-detection → turn-taking → speech-technology-stack）｜校验 2dca7372
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 speech-technology-stack `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2dca7372
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[speech-technology-stack]] `produces` [[viseme]]｜—｜批准关系 [[speech-technology-stack]] `produces` [[viseme]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2dca7372
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[speech-technology-stack]] `uses` [[realtime-protocol-selection]]｜—｜批准关系 [[speech-technology-stack]] `uses` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2dca7372

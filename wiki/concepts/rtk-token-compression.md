@@ -60,9 +60,8 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 
 - [[caveman-token-compression]] — `contrasts` RTK 压缩 input tokens（工具输出），Caveman 压缩 output tokens（LLM 回复），两者互补
 - [[three-layer-token-optimization]] — `part-of` 三层压缩（compact / RTK / Caveman）里压缩工具输出的一层
-- [[mcp-vs-cli]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现了两条工具集成路线的不同取舍
+- [[mcp-vs-cli]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现了两条工具集成路线的不同取舍（候选）
 - [[model-routing]] — `contrasts` RTK 压缩 token 数量，模型路由降 token 单价，两条正交优化轴可叠加
-- [[meta-harness]] — `contrasts` RTK 压缩工具输出是手工 Harness 优化，Meta-Harness 将此过程自动化
 
 ## 来源日记
 
@@ -76,3 +75,6 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rtk-token-compression `part-of` three-layer-token-optimization；去掉关系 rtk-token-compression `extends` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 088b3a98
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 rtk-token-compression `contrasts` mcp-vs-cli｜—｜改为候选 [[rtk-token-compression]] `contrasts` [[mcp-vs-cli]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e55f247c
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜去掉关系 rtk-token-compression `contrasts` meta-harness｜—｜退役关系 [[rtk-token-compression]] `contrasts` [[meta-harness]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1033212c
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rtk-token-compression]] `contrasts` [[model-routing]]｜—｜批准关系 [[rtk-token-compression]] `contrasts` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1033212c

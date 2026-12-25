@@ -68,7 +68,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 - [[rejection-sampling-finetuning]] — `contrasts` 同一数据哲学（验证器挑出好答案写进权重），RAFT 用 SFT 更新、RLVR 用策略梯度
 - [[process-reward-model]] — `uses` 终点信号延迟稀疏时用 PRM 作近端代理
 - [[generation-evaluation-separation]] — `implements` 生成由策略做、判定交给独立验证器，是分离原则在训练循环里的落点
-- [[model-harness-codesign]] — `grounds` 厂商拿得到验证器的推理端循环会被后训练内化，harness 的价值往评估侧移
+- [[model-harness-codesign]] — `grounds` 厂商拿得到验证器的推理端循环会被后训练内化，harness 的价值往评估侧移（候选）
 - [[llm-as-a-judge]] — `contrasts` 写不出验证器的任务退回 judge 打分，即 RLHF 的推理时版本
 
 ## 关联方法
@@ -86,3 +86,7 @@ RLVR 是 LLM 强化学习里 reward 由**程序化验证器**直接给出的那�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 rlvr `is-a` reinforcement-learning；去掉关系 rlvr `part-of` reinforcement-learning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f14dfcfc
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rlvr]] `contrasts` [[llm-as-a-judge]]｜—｜批准关系 [[rlvr]] `contrasts` [[llm-as-a-judge]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f14dfcfc
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rlvr]] `contrasts` [[rejection-sampling-finetuning]]｜—｜批准关系 [[rlvr]] `contrasts` [[rejection-sampling-finetuning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f14dfcfc
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 rlvr `grounds` model-harness-codesign｜—｜改为候选 [[rlvr]] `grounds` [[model-harness-codesign]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6d2ef87a
+- 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rlvr]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[rlvr]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6d2ef87a

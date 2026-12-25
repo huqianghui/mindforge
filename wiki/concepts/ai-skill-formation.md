@@ -54,8 +54,8 @@ related:
 
 ## 关联概念
 
-- [[one-person-team]] — `contrasts` 技能形成影响与一人团队模式的张力
-- [[spec-driven-development]] — `uses` 概念理解的新用途是写出精准的 Spec，代码阅读让位于 Spec 驱动的验证体系
+- [[one-person-team]] — `contrasts` 技能形成影响与一人团队模式的张力（候选）
+- [[spec-driven-development]] — `uses` 概念理解的新用途是写出精准的 Spec，代码阅读让位于 Spec 驱动的验证体系（候选）
 - [[harness-engineering]] — `constrains` 新人、新领域、安全关键场景下不能把验证全部交给 harness
 - [[human-ai-collaboration]] — `part-of` 人机协作里人这一侧：协作中人的能力会不会流失、怎么练
 - [[critical-thinking]] — `uses` 核心力量里的先想后看、定义问题、对自己判断的觉察，练法在思考训练那边
@@ -72,3 +72,8 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-skill-formation `part-of` human-ai-collaboration｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 47f86a66
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-skill-formation]] `constrains` [[harness-engineering]]｜—｜批准关系 [[ai-skill-formation]] `constrains` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 47f86a66
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-skill-formation `contrasts` one-person-team｜—｜改为候选 [[ai-skill-formation]] `contrasts` [[one-person-team]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5ec156f5
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-skill-formation]] `uses` [[critical-thinking]]｜—｜批准关系 [[ai-skill-formation]] `uses` [[critical-thinking]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5ec156f5
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-skill-formation]] `uses` [[judgment-ledger]]｜—｜批准关系 [[ai-skill-formation]] `uses` [[judgment-ledger]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5ec156f5
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-skill-formation `uses` spec-driven-development｜—｜改为候选 [[ai-skill-formation]] `uses` [[spec-driven-development]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 608424ac

@@ -39,9 +39,15 @@ AI Agent 的三种经典范式——ReAct（试错迭代）、Plan-and-Solve（�
 ## 关联概念
 
 - [[agent-loop-architecture]] — `uses` Agent Loop 是范式执行的运行时载体
-- [[harness-engineering]] — `uses` Harness 提供范式切换的系统级支撑
-- [[skill-pattern]] — `contrasts` Agent Pattern 与 Skill Pattern 正交互补
+- [[harness-engineering]] — `uses` Harness 提供范式切换的系统级支撑（候选）
+- [[skill-pattern]] — `contrasts` Agent Pattern 与 Skill Pattern 正交互补（候选）
 
 ## 来源日记
 
 - [[Agent范式与人类问题处理模式]] — Agent 范式与人类认知的系统对比
+
+## 修改记录
+
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-paradigms `contrasts` skill-pattern｜—｜改为候选 [[agent-paradigms]] `contrasts` [[skill-pattern]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 baafd94b
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-paradigms]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[agent-paradigms]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 baafd94b
+- 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-paradigms `uses` harness-engineering｜—｜改为候选 [[agent-paradigms]] `uses` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d54ee2f0

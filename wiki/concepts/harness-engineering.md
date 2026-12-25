@@ -98,13 +98,12 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 - [[bitter-lesson]] — `contrasts` Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战
 - [[one-person-team]] — `produces` Harness Engineering 是实现一人团队的技术基础
-- [[rtk-token-compression]] — `uses` Token 压缩是 Harness 工程的一个环节
-- [[harness-quality-gate]] — `contrasts` 名称类似但不同概念：前者是 AI Agent 系统工程范式，后者是 DevOps 质量门禁
+- [[rtk-token-compression]] — `uses` Token 压缩是 Harness 工程的一个环节（候选）
 - [[cybernetics-harness-design-sheet]] — `produces` 控制论 Design Sheet 是 Harness 设计流程的前置检查工具
 - [[online-learning]] — `contrasts` Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness
 - [[reinforcement-learning]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[skill-runtime]] — `constrains` harness + runtime 共同决定 skill 声明的依赖是否被满足，scripts 层可移植性受 runtime 约束
-- [[agent-infra-three-layers]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次
+- [[agent-infra-three-layers]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次（候选）
 - [[skill-pattern]] — `uses` 外层 harness 框架正在 Skill 化收敛
 
 ## 来源日记
@@ -125,3 +124,12 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 ## 修改记录
 
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 harness-engineering `uses` skill-pattern｜—｜新增关系 [[harness-engineering]] `uses` [[skill-pattern]]：由 harness-engineering-c18 支撑｜校验 32453c67
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `constrains` [[skill-runtime]]｜—｜批准关系 [[harness-engineering]] `constrains` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 32453c67
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-engineering `contrasts` agent-infra-three-layers｜—｜改为候选 [[harness-engineering]] `contrasts` [[agent-infra-three-layers]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bdfef7bb
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `contrasts` [[bitter-lesson]]｜—｜批准关系 [[harness-engineering]] `contrasts` [[bitter-lesson]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bdfef7bb
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 harness-engineering `contrasts` harness-quality-gate｜—｜退役关系 [[harness-engineering]] `contrasts` [[harness-quality-gate]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `contrasts` [[online-learning]]｜—｜批准关系 [[harness-engineering]] `contrasts` [[online-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `contrasts` [[reinforcement-learning]]｜—｜批准关系 [[harness-engineering]] `contrasts` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `produces` [[cybernetics-harness-design-sheet]]｜—｜批准关系 [[harness-engineering]] `produces` [[cybernetics-harness-design-sheet]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `produces` [[one-person-team]]｜—｜批准关系 [[harness-engineering]] `produces` [[one-person-team]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
+- 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-engineering `uses` rtk-token-compression｜—｜改为候选 [[harness-engineering]] `uses` [[rtk-token-compression]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1d110190

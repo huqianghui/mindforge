@@ -79,3 +79,8 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 - [[Media-Generation系列05：用关键帧纠错重拍长镜头]] — 评审模型兼任诊断者、半秒抽帧漏动作、盲评选择不是成功率
 - [[Media-Generation系列06：只改文字还是只改画面]] — 人工与机器首选分歧、全票选中而人全否、位置偏好
 
+## 修改记录
+
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `constrains` [[automatic-prompt-optimization]]｜—｜批准关系 [[llm-as-a-judge]] `constrains` [[automatic-prompt-optimization]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `constrains` [[video-model-test-plan]]｜—｜批准关系 [[llm-as-a-judge]] `constrains` [[video-model-test-plan]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
+- 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[llm-as-a-judge]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
