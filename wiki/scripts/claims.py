@@ -1034,6 +1034,35 @@ if __name__ == "__main__":
         if "--list" in sys.argv:
             for e, v in sorted(sup.items(), key=lambda x: (x[1] != "无依据", x[0])):
                 print(f"{v}\t{e[0]} `{e[1]}` {e[2]}" + ("\t候选" if det[e] else ""))
+        if "--candidates" in sys.argv:
+            # 候选边的演进（2026-12-25，_relations.md「候选边怎么演进」）：按标记日期从旧到新全部列出，不设条数上限；
+            # 满 --due 天（默认 30）的到期复核，满 --retire 天（默认 90）仍无 Claim、无人批的拟退役；已有 Claim 支撑的标"可转正"。
+            from datetime import date
+            def arg(name, default):
+                return int(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else default
+            due, ret = arg("--due", 30), arg("--retire", 90)
+            today = date.today()
+            rows = []
+            for e, is_cand in det.items():
+                if not is_cand:
+                    continue
+                marked = None
+                p = page_files().get(e[0])
+                if p:
+                    _, audit = split_audit(p.read_text(encoding="utf-8"))
+                    for line in audit:
+                        if f"候选 {e[0]} `{e[1]}` {e[2]}" in line or f"候选 [[{e[0]}]] `{e[1]}` [[{e[2]}]]" in line:
+                            marked = line[2:12]
+                age = (today - date.fromisoformat(marked)).days if marked else None
+                state = "可转正" if sup.get(e) != "无依据" else ("拟退役" if age is not None and age >= ret else ("到期复核" if age is not None and age >= due else "未到期"))
+                rows.append((marked or "0000-00-00", age, state, e))
+            rows.sort()
+            cnt = {}
+            for _, _, st, _ in rows:
+                cnt[st] = cnt.get(st, 0) + 1
+            print(f"候选边 {len(rows)} 条 {cnt}（到期 ≥{due} 天，拟退役 ≥{ret} 天）")
+            for marked, age, st, e in rows:
+                print(f"{marked}\t{age if age is not None else '?'}天\t{st}\t{e[0]} `{e[1]}` {e[2]}")
         if "--unattached" in sys.argv:
             # 候选边 Claim（2026-12-25，/edge-claims）：「关于」≥2 个节点、没写「关于关系」、主节点与另一节点之间图上已有边。
             # 这类 Claim 很可能是在说明那条边，却被当成节点 Claim 归档，边因此空着。只列出，是否挂上由人判断。
