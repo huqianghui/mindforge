@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 666" width="1240" height="666" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="1240" height="666" fill="#ffffff"/>
-<text x="40" y="50" font-size="24" font-weight="700" fill="#191919">Claim 加文章，在哪些场景比单独 RAG 好</text>
+<text x="40" y="50" font-size="24" font-weight="700" fill="#191919">知识本体 + 文章，在哪些场景比单独 RAG 好</text>
 <text x="40" y="82" font-size="15" fill="#666666">每类 6 题、跑两遍合并（每点 12 题次）；回答模型 gpt-6.1-terra，评分模型 gpt-6.3-astra；2026-12-23</text>
 <circle cx="48" cy="116" r="7" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
 <text x="62" y="121" font-size="15" fill="#191919">单独 RAG</text>
 <circle cx="198" cy="116" r="7" fill="#1757ac" stroke="#fff" stroke-width="2"/>
-<text x="212" y="121" font-size="15" fill="#191919">Claim 加文章</text>
+<text x="212" y="121" font-size="15" fill="#191919">知识本体 + 文章</text>
 <text x="300" y="154" font-size="16" font-weight="700" fill="#191919">答对分（0–2，越高越好）</text>
 <text x="800" y="154" font-size="16" font-weight="700" fill="#191919">说错了的比例（越低越好）</text>
 <line x1="300.0" y1="164" x2="300.0" y2="576" stroke="#e6e6e6" stroke-width="1"/>
@@ -105,5 +105,5 @@
 <circle cx="864.6" cy="547.0" r="8" fill="#1757ac" stroke="#fff" stroke-width="2"/>
 <text x="850.6" y="552.0" text-anchor="end" font-size="13" fill="#666666">17%</text>
 <text x="939.4" y="552.0" font-size="13" fill="#666666">33%</text>
-<text x="40" y="634" font-size="14" fill="#666666">⑥ 单篇细节是唯一 Claim 加文章不占优的一类：步骤和命令原文就有，RAG 就够；Claim 占掉了一部分上下文。</text>
+<text x="40" y="634" font-size="14" fill="#666666">⑥ 单篇细节是唯一 知识本体 + 文章不占优的一类：步骤和命令原文就有，RAG 就够；Claim 占掉了一部分上下文。</text>
 </svg>

@@ -21,7 +21,7 @@
 <rect x="740" y="120" width="660" height="520" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
 <rect x="740" y="120" width="660" height="56" rx="14" fill="#eff6ff"/>
 <rect x="740" y="160" width="660" height="16" fill="#eff6ff"/>
-<text x="764" y="156" font-size="20" font-weight="700" fill="#1d4ed8">Claim 加文章</text>
+<text x="764" y="156" font-size="20" font-weight="700" fill="#1d4ed8">知识本体 + 文章</text>
 <text x="768" y="214" font-size="16" font-weight="700" fill="#1c1917">已有框架开始直接解决，但不能说问题已全面解决。</text>
 <rect x="758" y="229" width="624" height="30" rx="0" fill="#e3f1e6"/>
 <text x="768" y="250" font-size="16" fill="#1c1917">· gstack 已在规划流程中内置复用检查：写新代码前走</text>

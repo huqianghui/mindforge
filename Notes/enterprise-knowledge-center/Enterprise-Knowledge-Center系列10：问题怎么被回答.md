@@ -113,7 +113,7 @@ tags:
 - Four-Layer Code Reuse Defense **实现** Code Reuse in Agent Era（有依据、未审批）
 - 架构约束优于 Agent 学习 **产出** Four-Layer Code Reuse Defense（有依据、未审批）
 - Code Reuse in Agent Era **支撑** 架构约束优于 Agent 学习（无依据、已批准）
-- Code Reuse in Agent Era **属于** Harness Engineering（无依据、已批准）
+	- Code Reuse in Agent Era **属于** Harness Engineering（无依据、已批准）
 - Four-Layer Code Reuse Defense **实现** Harness Engineering（无依据、未审批）
 - Subagent **约束** 两个入口节点各一条（一条已批准、一条未审批，都无依据）
 - GSD 五步工作流 **使用** Four-Layer Code Reuse Defense（无依据、未审批）
@@ -216,7 +216,7 @@ tags:
 
 ## 相关阅读
 
-- [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)——九步流程的来历，Claim 加文章对单独 RAG 的实验
+- [Enterprise Knowledge Center 系列 05：使用与维护](Enterprise-Knowledge-Center系列05：使用与维护.md)——九步流程的来历，知识本体 + 文章对单独 RAG 的实验
 - [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)——哪些关系能沿着走下去
 - [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)——为什么 app 只连 SQL、SQL 替它去问 AI Search
 - [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)——索引怎么配、切段参数
