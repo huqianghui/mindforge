@@ -43,6 +43,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c12]]
+- [[entra-agent-id]] `is-a` 本页：[[workload-identity-c02]]
 - 本页 `contrasts` [[entra-agent-id]]：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]
 <!-- CLAIMS:END -->
 

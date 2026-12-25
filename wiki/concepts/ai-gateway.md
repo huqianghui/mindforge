@@ -68,10 +68,10 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 **说明本页关联的 Claim**
 
-- [[agent-registry]] `uses` 本页：[[agent-registry-c02]]
 - 本页 `contrasts` [[inference-routing]]：[[inference-routing-c09]]
 - 本页 `part-of` [[agent-platform]]：[[agent-platform-c02]]、[[agent-platform-c09]]
 - 本页 `uses` [[a2a-protocol]]：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
+- 本页 `uses` [[agent-registry]]：[[agent-registry-c02]]
 - 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - 本页 `uses` [[workload-identity]]：[[ai-gateway-c12]]
 - [[inference-routing]] `contrasts` 本页：[[inference-routing-c09]]
@@ -97,6 +97,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[openclaw-agent-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
 - [[llm-serving]] — `contrasts` 网关认会话与限流，推理服务负责生成
 - [[inference-routing]] — `contrasts` 推理路由在自托管副本之间选 Pod；托管端点（Azure OpenAI、Foundry）不在它的范围内，归 AI 网关 / APIM
+- [[agent-registry]] — `uses` 网关路由要从注册中心取 agent 信息；开源注册中心没有认证授权，要藏在网关后面
 
 ## 来源日记
 
@@ -116,3 +117,4 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 ai-gateway `part-of` credential-out-of-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 ai-gateway `part-of` agent-platform；批准关系 ai-gateway `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 16bd7872
+- 2026-12-25 13:39｜人工（/edge-claims 确认）｜新增关系 ai-gateway `uses` agent-registry｜—｜新增关系 [[ai-gateway]] `uses` [[agent-registry]]：用户 2026-12-25 确认；由 agent-registry-c02 支撑｜校验 cf5a3ea4

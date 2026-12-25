@@ -56,6 +56,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 **说明本页关联的 Claim**
 
 - [[copilot-studio]] `uses` 本页：[[entra-agent-id-c14]]
+- 本页 `is-a` [[workload-identity]]：[[workload-identity-c02]]
 - [[workload-identity]] `contrasts` 本页：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]
 <!-- CLAIMS:END -->
 
@@ -79,6 +80,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - [[foundry-agent-type-selection]] — `grounds` 双层身份模型是该决策"身份层三者同源、治理分水岭在内容层"论断的身份层机制依据
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态的 agent 身份治理底座
 - [[microsoft-ai-pillars-selection]] — `constrains` 治理面在 Entra Agent ID 与 Agent 365 汇合，三支柱组合方案的身份要按它设计
+- [[workload-identity]] — `is-a` agent 是一种新形态的工作负载，Agent ID 是它的工作负载身份
 
 ## 来源日记
 
@@ -92,3 +94,4 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 entra-agent-id `constrains` microsoft-ai-pillars-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 d330c57d
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 entra-agent-id `part-of` microsoft-ai-ecosystem；去掉关系 entra-agent-id `part-of` azure-copilot-ecosystem｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c0331801
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 entra-agent-id `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 c0331801
+- 2026-12-25 13:39｜人工（/edge-claims 确认）｜新增关系 entra-agent-id `is-a` workload-identity｜—｜新增关系 [[entra-agent-id]] `is-a` [[workload-identity]]：用户 2026-12-25 确认；由 workload-identity-c02 支撑（SPIFFE 是 agent 工作负载身份的底座）｜校验 fa41aa13

@@ -42,7 +42,7 @@ related:
 
 **说明本页关联的 Claim**
 
-- 本页 `uses` [[ai-gateway]]：[[agent-registry-c02]]
+- [[ai-gateway]] `uses` 本页：[[agent-registry-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -52,7 +52,6 @@ related:
 ## 关联概念
 
 - [[agent-platform]] — `part-of` 完整方案七层里的注册与发现
-- [[ai-gateway]] — `uses` 开源注册中心没有认证授权，要藏在网关后面
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card
 
 ## 来源日记
@@ -65,3 +64,4 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-registry `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 71b0a5d7
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 agent-registry `uses` ai-gateway；去掉关系 agent-registry `contrasts` ai-gateway｜—｜改类型 contrasts → uses，新增关系 [[agent-registry]] `uses` [[ai-gateway]]：agent-registry-c02｜校验 b495cedc
+- 2026-12-25 13:39｜人工（/edge-claims 确认）｜去掉关系 agent-registry `uses` ai-gateway｜—｜退役关系 [[agent-registry]] `uses` [[ai-gateway]]：用户 2026-12-25 定方向为 ai-gateway uses agent-registry（网关路由要从注册中心取 agent 信息）｜校验 b90760d2
