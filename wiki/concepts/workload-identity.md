@@ -43,8 +43,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c12]]
-- [[entra-agent-id]] `is-a` 本页：[[workload-identity-c02]]
-- 本页 `contrasts` [[entra-agent-id]]：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]
+- [[entra-agent-id]] `is-a` 本页：[[entra-agent-id-c04]]、[[entra-agent-id-c08]]、[[workload-identity-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -54,7 +53,6 @@ related:
 ## 关联概念
 
 - [[agent-runtime]] — `part-of` 治理平面里认工作负载的那一层
-- [[entra-agent-id]] — `contrasts` 网络层的工作负载身份 vs 目录里的 agent 身份
 
 ## 来源日记
 
@@ -67,3 +65,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 workload-identity `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a63f3a5c
+- 2026-12-25 13:41｜人工（/edge-claims 确认）｜去掉关系 workload-identity `contrasts` entra-agent-id｜—｜退役关系 [[workload-identity]] `contrasts` [[entra-agent-id]]：用户 2026-12-25 定两者是 is-a 不是对比；原支撑 Claim entra-agent-id-c04/c08 已改挂 is-a 边｜校验 132e48f1

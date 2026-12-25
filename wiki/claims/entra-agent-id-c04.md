@@ -9,7 +9,7 @@ tags:
 ### Claim: 1:N 工厂模型的六层设计动机——本质是大规模 Agent 的 Workload Identity 治理，不是新 App
 - **ID**：entra-agent-id-c04
 - **关于**：[[entra-agent-id]]、[[workload-identity]]
-- **关于关系**：[[workload-identity]] `contrasts` [[entra-agent-id]]
+- **关于关系**：[[entra-agent-id]] `is-a` [[workload-identity]]
 - **来源**：[[Entra-Agent-ID的双层身份模型]]
 - **首次出现**：2026-08-03
 - **最近更新**：2026-11-07
@@ -31,3 +31,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:14｜迁移（第 1 批）｜时效类别 （无）→理论与方法；新增证据 本人实测/旁证、官方文档/旁证、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6517a9e5
+- 2026-12-25 13:41｜/edge-claims｜关于关系 workload-identity `contrasts` entra-age…→entra-agent-id `is-a` workload-identity｜不变｜边 Claim 归位：用户 2026-12-25 定 agent 是一种新形态的 workload，contrasts 边退役，论断改为说明 entra-agent-id is-a workload-identity｜校验 e3d5c3c8

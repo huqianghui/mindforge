@@ -9,7 +9,7 @@ tags:
 ### Claim: agent 身份的另一种实现——Agent Substrate 给每个 actor 一张短期 SPIFFE 证书、身份由运行时投射而非从环境变量读
 - **ID**：entra-agent-id-c08
 - **关于**：[[entra-agent-id]]、[[workload-identity]]
-- **关于关系**：[[workload-identity]] `contrasts` [[entra-agent-id]]
+- **关于关系**：[[entra-agent-id]] `is-a` [[workload-identity]]
 - **来源**：[[Agent基础设施系列03：kagent与Agent-Substrate]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:14｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.55→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ef6e8ee1
+- 2026-12-25 13:41｜/edge-claims｜关于关系 workload-identity `contrasts` entra-age…→entra-agent-id `is-a` workload-identity｜不变｜边 Claim 归位：用户 2026-12-25 定 agent 是一种新形态的 workload，contrasts 边退役，论断改为说明 entra-agent-id is-a workload-identity｜校验 b91529cb
