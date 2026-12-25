@@ -22,6 +22,9 @@ tags:
 > 
 > 企业版见 [Enterprise Knowledge Center 系列 01：设计初衷与原则](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列01：设计初衷与原则.md)（写给企业的方法论）
 
+> [!NOTE]
+> 这篇写于 2026-12-21，记的是当时的想法和数字。之后几处有变化，以 Enterprise Knowledge Center 系列为准：关系从九种扩到十一种（加了"是一种""归属"，见 [EKC 02](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列02：节点与关系的定义.md)）；置信度改成由证据算出的三档等级（[EKC 04](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列04：打分与演进.md)）；文中"把典型方向写成 domain 和 range"的计划试过后没有采用，只拦三种必然写反的方向（[EKC 07](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列07：从图谱到本体.md)）；第 3 级里能由机器执行的部分已经做完，负责人和裁决要多人才有；企业版的落地见 [EKC 08](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)–[10](../enterprise-knowledge-center/Enterprise-Knowledge-Center系列10：问题怎么被回答.md)。
+
 最近读到一篇[知识与本体（Ontology）的演进探索](https://mp.weixin.qq.com/s?__biz=MzY5NTM2Nzg3MA==&mid=2247486541&idx=1&sn=a16bbf94a92aac0fae96e4473023be9f)，讲知识在符号、参数、上下文三种形态之间循环，本体从"知识的载体"转成"地基与护栏"。很多地方和 Mindforge 的做法是通的：知识先编译成显式的一层，用的时候再装进上下文；AI 生成的结论要带证据、会过期，不能直接变成常识。
 
 对照着想的时候，我反而卡在几个更基础的问题上：Mindforge 到底算不算一个本体？概念、方法、决策三类页面加九种关系类型，能不能看成 RDFS？页面里的内容是不是 RDF？Claim 是不是本体的一个属性？这几个问题想清楚之后，往企业里推荐这套做法时该从哪里讲、从哪里试，也就清楚了。

@@ -22,8 +22,8 @@ tags:
 > 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 > 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
-> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（22 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
-> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成四次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（24 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成三次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -31,7 +31,7 @@ tags:
 
 ## 一、使用：Claim 加文章怎么检索
 
-问答这一端，我没有拿 Claim 替代文章检索，而是把两路并在一起：
+问答这一端，我没有拿 Claim 替代文章检索，而是把两路并在一起（下面六步在 [10](Enterprise-Knowledge-Center系列10：问题怎么被回答.md) 里拆成九步，前面又加了一步问题改写）：
 
 ![Claim 加文章：一个问题是怎么被回答的|900](../../asset/ekc-claim-plus-article-retrieval-2026-12-23.png)
 
@@ -114,7 +114,7 @@ tags:
 
 ## 六、企业版要变的
 
-- **问答接进企业的 Agent。**检索做成一个服务，作为工具交给 Copilot Studio 里的 Agent 调用；数据放在数据库里，权限按领域和文档来源控制，看不到某条证据的人，回答里也不引用它。
+- **问答接进企业的 Agent。**检索已经做成数据库里的存储过程，企业内应用直接调用（见 [10](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)）；让 Copilot Studio 里的 Agent 也拿同一组存储过程当工具，还没做。权限按领域和文档来源控制、看不到某条证据的人回答里也不引用它，也还没做。
 - **把关的人是领域负责人。**建库时的筛选、复核时的裁决、风险备注的处理，都要落到具体领域的负责人手里，有处理时限；抽取人和复核人分开。
 - **维护界面做成"提交建议 → 负责人审批 → 写回"。**个人版里我直接改；企业版里一线的人和 Agent 只能提建议，负责人批准后才写回，修改记录记登录身份。
 - **按场景决定投不投。**不是每个领域都值得建 Claim 层。先拿真实问题按第三节的场景分一下，"会过时、会矛盾、要选型、要出处"的问题占得多、答错代价大的领域先做。
@@ -125,13 +125,13 @@ tags:
 - **实验还不够**：题目、标准答案和陷阱都出自作者本人的库；Claim 加文章这一路的检索参数，是在那 42 道题上调出来的，14 道复测题方向一致，但还太少；评分是模型给的，只抽查过一部分。下一步用客户的真实问题、加上人工评分再测一次，结果补进本文。
 - **按问题调整 Claim 与原文的比例**：问步骤、命令时少放 Claim、多放原文，单篇细节那一类应该能补回来。但不能靠几个关键词给问题分类，要先找到可靠的判断方式，再在同一批题上对照。
 - **风险备注写进 Claim 文件**：现在只在界面上现算；"可能互相转引""同一个模型抽取和复核"两类还没做。
-- **"提交建议 → 负责人审批"的企业版界面、数据库和登录身份**：要等小领域试点，结果写进后续讲企业版落地的一篇。
+- **"提交建议 → 负责人审批"的企业版**：路径已经通了——企业内应用里提交建议，负责人在本机预览、采纳后经写入接口写回正本，再同步进库。还差的是提交人用登录身份（现在是应用自己填的名字）、建议进数据库并按领域分给负责人，要等小领域试点。
 
 ## 相关阅读
 
 - [Enterprise Knowledge Center 系列 01：设计初衷与原则](Enterprise-Knowledge-Center系列01：设计初衷与原则.md)——规则必须能执行，使用端按本体检索的设想
 - [Enterprise Knowledge Center 系列 04：打分与演进](Enterprise-Knowledge-Center系列04：打分与演进.md)——等级怎么算，风险备注
-- [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)——这九步落到 Azure SQL 与 AI Search 之后的实现、评测与耗时
+- [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)——这六步拆成九步、落到 Azure SQL 与 AI Search 之后的实现、评测与耗时
 - [PKC 系列 03：Huabu 与知识库的研究工作台](../pkc/PKC系列03：Huabu与知识库的研究工作台.md)——从发现差距到拿到证据
 - [论文阅读：OG-RAG](../../paper/2026-12-14-OG-RAG.md)——用领域本体整理事实，整组检索
 - [论文阅读：OA-RAG](../../paper/2026-12-14-OA-RAG.md)——让 Agent 查 OWL 本体和推理结果

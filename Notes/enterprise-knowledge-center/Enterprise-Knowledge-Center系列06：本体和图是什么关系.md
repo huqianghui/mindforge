@@ -22,8 +22,8 @@ tags:
 > 6. **本文：本体和图是什么关系**（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 > 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
-> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（22 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
-> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成四次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（24 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成三次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
 
 图、知识图谱、本体、GraphRAG，这几个词经常混在一起用。我做 Mindforge 的时候，节点、边、Claim 都有了，还是会反复问自己：这算图还是算本体？多出来的那部分到底是什么？为什么不直接建一张 GraphRAG 的图？把这几个问题的答案写下来，后面讲 OWL 和 SHACL 的时候，才知道每个文件放在哪一层。
 
@@ -178,6 +178,8 @@ Mindforge 里，人的知识是图里的一等内容，分三种：
 | 查询 | SPARQL，属性路径（一步或多步、反向、或） | Cypher、GQL，量化路径 |
 
 Mindforge 的正本是 Markdown，RDF 是导出出来给标准工具用的。我需要的是"规则写成标准文件、外部工具不读我的代码也能用"，所以导出成 RDF；边要带依据，就把边做成对象。要是主要需求是高并发的路径遍历、边上挂很多属性，属性图会更顺手，规则就得自己在应用里实现。
+
+企业版落地时走的是第三条路：关系表。租户只放行了 SQL 的连接器，所以图和本体放进 Azure SQL——边是一张带代理键、起点类型终点三者唯一的表，关系类型的逻辑性质是另一张表里的列，沿关系走由存储过程做，标准文件的原文和版本号一起存档，推理和形状校验仍交给导出后的标准工具。取舍见 [08](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)、[09](Enterprise-Knowledge-Center系列09：知识怎么进库.md)。
 
 ## 八、怎么读 07 和后面的内容
 
