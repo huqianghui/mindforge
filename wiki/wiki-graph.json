@@ -2,12 +2,12 @@
   "generated_at": "2026-12-25",
   "stats": {
     "nodes": 207,
-    "links": 920,
+    "links": 921,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 362,
     "claim_links": 29,
-    "links_with_evidence": 265,
+    "links_with_evidence": 266,
     "categories": 16
   },
   "nodes": [
@@ -4916,9 +4916,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-registry",
+              "source": "ai-gateway",
               "relation_type": "uses",
-              "target": "ai-gateway"
+              "target": "agent-registry"
             }
           ],
           "relations": []
@@ -48624,7 +48624,13 @@
             }
           ],
           "review": "",
-          "about_relations": [],
+          "about_relations": [
+            {
+              "source": "entra-agent-id",
+              "relation_type": "is-a",
+              "target": "workload-identity"
+            }
+          ],
           "relations": []
         }
       ],
@@ -56743,17 +56749,6 @@
     },
     {
       "source": "agent-registry",
-      "target": "ai-gateway",
-      "relation_type": "uses",
-      "description": "开源注册中心没有认证授权，要藏在网关后面",
-      "evidence": [
-        "agent-registry-c02"
-      ],
-      "support": "有依据",
-      "approved": true
-    },
-    {
-      "source": "agent-registry",
       "target": "a2a-protocol",
       "relation_type": "uses",
       "description": "跨框架发现靠 Agent Card",
@@ -57170,6 +57165,17 @@
         "inference-routing-c09"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "ai-gateway",
+      "target": "agent-registry",
+      "relation_type": "uses",
+      "description": "网关路由要从注册中心取 agent 信息；开源注册中心没有认证授权，要藏在网关后面",
+      "evidence": [
+        "agent-registry-c02"
+      ],
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "ai-inference-asic",
@@ -58754,6 +58760,17 @@
       "relation_type": "constrains",
       "description": "治理面在 Entra Agent ID 与 Agent 365 汇合，三支柱组合方案的身份要按它设计",
       "support": "无依据",
+      "approved": true
+    },
+    {
+      "source": "entra-agent-id",
+      "target": "workload-identity",
+      "relation_type": "is-a",
+      "description": "agent 是一种新形态的工作负载，Agent ID 是它的工作负载身份",
+      "evidence": [
+        "workload-identity-c02"
+      ],
+      "support": "依据弱",
       "approved": true
     },
     {
