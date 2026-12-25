@@ -53,7 +53,7 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 - [[aca-sandboxes]] `contrasts` 本页：[[kata-containers-c05]]
 - [[aks-vs-aca-sandbox]] `uses` 本页：[[agent-sandbox-c02]]
 - 本页 `contrasts` [[aca-sandboxes]]：[[kata-containers-c05]]
-- 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c01]]
+- 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c01]]、[[agent-sandbox-c20]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

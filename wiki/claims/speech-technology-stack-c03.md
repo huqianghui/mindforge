@@ -9,6 +9,7 @@ tags:
 ### Claim: VAD barge-in 支持对自然对话体验至关重要
 - **ID**：speech-technology-stack-c03
 - **关于**：[[speech-technology-stack]]、[[voice-activity-detection]]
+- **关于关系**：[[voice-activity-detection]] `part-of` [[speech-technology-stack]]
 - **来源**：[[Voice-Live系列01：Agent实现架构]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-22
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:28｜迁移（第 2 批）｜证据类型 产品与服务→（删）；时效类别 （无）→理论与方法；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 9cc8096e
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→voice-activity-detection `part-of` spee…｜不变｜边 Claim 归位：论断说明 [[voice-activity-detection]] `part-of` [[speech-technology-stack]]（2026-12-25 用户确认按预判写回）｜校验 9c896a6a

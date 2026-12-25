@@ -9,6 +9,7 @@ tags:
 ### Claim: 混用时确定的部分交给确定的工具——Blender 出资产给 Remotion，视频模型逐镜生成再剪辑；未试的一种是把渲染出的关键帧当首尾帧交给视频模型
 - **ID**：video-production-route-selection-c04
 - **关于**：[[video-production-route-selection]]、[[video-generation-model]]
+- **关于关系**：[[video-production-route-selection]] `uses` [[video-generation-model]]
 - **来源**：[[世界模型系列06：视频的三种生产方式]]
 - **首次出现**：2026-11-29
 - **最近更新**：2026-12-02
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:04｜迁移（第 8 批）｜证据类型 实测经验→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 dd5d262e
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→video-production-route-selection `uses`…｜不变｜边 Claim 归位：论断说明 [[video-production-route-selection]] `uses` [[video-generation-model]]（2026-12-25 用户确认按预判写回）｜校验 f143556e

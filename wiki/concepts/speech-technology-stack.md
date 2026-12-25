@@ -49,6 +49,7 @@ related:
 
 - [[grapheme-to-phoneme]] `part-of` 本页：[[speech-technology-stack-c04]]
 - 本页 `produces` [[intelligent-dictation]]：[[speech-technology-stack-c07]]
+- [[voice-activity-detection]] `part-of` 本页：[[speech-technology-stack-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

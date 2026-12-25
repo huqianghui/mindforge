@@ -9,6 +9,7 @@ tags:
 ### Claim: 外层 Harness 框架 Skill 化收敛——复杂度没有消失，而是沉到宿主与模型两端
 - **ID**：harness-engineering-c18
 - **关于**：[[harness-engineering]]、[[agent-harness]]、[[skill-pattern]]
+- **关于关系**：[[harness-engineering]] `uses` [[skill-pattern]]
 - **来源**：[[Vibe-Coding系列14：Harness框架的Skill化收敛]]
 - **首次出现**：2026-08-20
 - **最近更新**：2026-11-22
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8d15934b
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→harness-engineering `uses` skill-pattern｜不变｜边 Claim 归位：论断说明 [[harness-engineering]] `uses` [[skill-pattern]]（2026-12-25 用户确认按预判写回）｜校验 2eb26965

@@ -9,6 +9,7 @@ tags:
 ### Claim: 池化沙箱不套用服务端的隔离运行时配置——Pool 模板漏写 runtimeClassName 就静默跑成 runc，且宽松 toleration 会让它混跑在 Kata 节点上
 - **ID**：agent-sandbox-c20
 - **关于**：[[agent-sandbox]]、[[kata-containers]]
+- **关于关系**：[[kata-containers]] `part-of` [[agent-sandbox]]
 - **来源**：[[AKS-Agent-Runtime系列03补充：沙箱后端agent-sandbox与OpenSandbox]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-15
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:35｜迁移（第 3 批）｜时效类别 （无）→实测经验；新增证据 本人实测/支持｜等级 （无）→已验证；置信度 0.85→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 3abaceb1
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→kata-containers `part-of` agent-sandbox｜不变｜边 Claim 归位：论断说明 [[kata-containers]] `part-of` [[agent-sandbox]]（2026-12-25 用户确认按预判写回）｜校验 e8da1f46

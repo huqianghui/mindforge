@@ -9,6 +9,7 @@ tags:
 ### Claim: 在 AKS 上自建 agent runtime 的理由只剩三类，前提是团队愿意长期维护控制面；A、C 类放 Foundry、只把 B 类放 AKS 的混合布局可共用同一租户与 agent 身份
 - **ID**：foundry-agent-type-selection-c12
 - **关于**：[[foundry-agent-type-selection]]、[[agent-runtime]]
+- **关于关系**：[[agent-runtime]] `grounds` [[foundry-agent-type-selection]]
 - **来源**：[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-13
 - **最近更新**：2026-11-29
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:16｜迁移（第 1 批）｜证据类型 实测经验→（删）；时效类别 （无）→产品与服务；新增证据 本人实测/旁证、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c9a6a952
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-runtime `grounds` foundry-agent-t…｜不变｜边 Claim 归位：论断说明 [[agent-runtime]] `grounds` [[foundry-agent-type-selection]]（2026-12-25 用户确认按预判写回）｜校验 95aebeef

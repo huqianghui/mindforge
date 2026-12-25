@@ -52,7 +52,7 @@ related:
 **说明本页关联的 Claim**
 
 - [[computer-use]] `grounds` 本页：[[model-harness-codesign-c15]]
-- 本页 `extends` [[agent-harness]]：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
+- 本页 `extends` [[agent-harness]]：[[model-harness-codesign-c01]]、[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c13]]、[[model-harness-codesign-c15]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

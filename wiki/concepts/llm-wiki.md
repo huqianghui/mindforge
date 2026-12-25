@@ -42,6 +42,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 - 本页 `contrasts` [[rag-architecture-comparison]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - 本页 `grounds` [[wiki-over-rag-for-personal-knowledge]]：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c04]]
 - [[personal-knowledge-compiler]] `implements` 本页：[[personal-knowledge-compiler-c02]]
 - [[rag-architecture-comparison]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 <!-- CLAIMS:END -->
@@ -57,6 +58,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 - [[rag-architecture-comparison]] — `contrasts` LLM Wiki 是"编译式"知识，RAG 是"检索式"知识
 - [[loop-engineering]] — `constrains` "什么值得进入 wiki 永远是人的判断"是外循环的硬闸门
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 这个决策的理论基础
+- [[rag-architecture-comparison]] — `is-a` LLM Wiki 是对比里的一种架构（编译式知识）
 
 ## 来源日记
 
@@ -66,3 +68,4 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 ## 修改记录
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 llm-wiki `grounds` wiki-over-rag-for-personal-knowledge｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 75bdffb7
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 llm-wiki `is-a` rag-architecture-comparison｜—｜新增关系 [[llm-wiki]] `is-a` [[rag-architecture-comparison]]：rag-architecture-comparison-c04 把 LLM Wiki 当对比里的一种架构；contrasts 边保留（llm-wiki-c03/c05 支撑）｜校验 da9af22b

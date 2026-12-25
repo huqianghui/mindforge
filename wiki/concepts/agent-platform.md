@@ -59,9 +59,10 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 **说明本页关联的 Claim**
 
+- [[agent-harness]] `part-of` 本页：[[agent-platform-c08]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c01]]
 - 本页 `uses` [[a2a-protocol]]：[[agent-platform-c04]]
-- [[ai-gateway]] `part-of` 本页：[[agent-platform-c02]]
+- [[ai-gateway]] `part-of` 本页：[[agent-platform-c02]]、[[agent-platform-c09]]
 - [[copilot-managed-runtime]] `implements` 本页：[[agent-platform-c01]]
 - [[copilot-studio]] `implements` 本页：[[agent-platform-c01]]
 - [[foundry-agent-service]] `implements` 本页：[[agent-platform-c01]]
@@ -81,7 +82,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - [[ai-gateway]] — `contrasts` 注册中心解决"找得到"，agent 网关解决"调得通、管得住"
 - [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
 - [[agent-framework]] — `contrasts` framework 不管注册与治理
-- [[agent-harness]] — `contrasts` 调用方不应关心 agent 背后是哪个 harness
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Platform 层
 
 ## 来源日记
@@ -102,3 +102,4 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-platform `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-platform `part-of` agent-infra-three-layers｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f50197d5
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 agent-platform `contrasts` agent-harness｜—｜退役关系 [[agent-platform]] `contrasts` [[agent-harness]]：改为 agent-harness part-of agent-platform（单侧声明）｜校验 e805a753

@@ -48,7 +48,8 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 **说明本页关联的 Claim**
 
 - [[end-of-turn-detection]] `extends` 本页：[[end-of-turn-detection-c02]]
-- 本页 `extends` [[turn-taking]]：[[speech-technology-stack-c09]]
+- 本页 `extends` [[turn-taking]]：[[speech-technology-stack-c09]]、[[turn-taking-c04]]
+- 本页 `part-of` [[speech-technology-stack]]：[[speech-technology-stack-c03]]
 - 本页 `produces` [[end-of-turn-detection]]：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
 <!-- CLAIMS:END -->
 

@@ -45,7 +45,7 @@ Agentic RAG 在基础 RAG 的检索前后加了一个会看问题的 Agent：判
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c09]]
-- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c12]]
+- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c05]]、[[rag-architecture-comparison-c12]]
 - [[graphrag]] `contrasts` 本页：[[graphrag-c09]]
 - [[pike-rag]] `extends` 本页：[[agentic-rag-c03]]
 <!-- CLAIMS:END -->

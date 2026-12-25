@@ -9,6 +9,7 @@ tags:
 ### Claim: 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"
 - **ID**：agent-session-control-plane-c05
 - **关于**：[[agent-session-control-plane]]、[[agent-harness]]
+- **关于关系**：[[agent-session-control-plane]] `uses` [[agent-harness]]
 - **来源**：[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-10
 - **最近更新**：2026-11-16
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:14｜迁移（第 7 批）｜证据类型 实测经验→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 46347724
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-session-control-plane `uses` agen…｜不变｜边 Claim 归位：论断说明 [[agent-session-control-plane]] `uses` [[agent-harness]]（2026-12-25 用户确认按预判写回）｜校验 d958fe65

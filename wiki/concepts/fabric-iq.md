@@ -66,9 +66,9 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[ontology-coverage-testing]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
-- 本页 `contrasts` [[owl]]：[[fabric-iq-c07]]
+- 本页 `contrasts` [[owl]]：[[fabric-iq-c07]]、[[owl-c09]]
 - 本页 `contrasts` [[semantic-layer]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
-- 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
+- 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c28]]
 - 本页 `part-of` [[microsoft-iq]]：[[microsoft-iq-c01]]、[[rag-architecture-comparison-c02]]
 - 本页 `uses` [[apache-ossie]]：[[fabric-iq-c07]]
 - [[ontology-coverage-testing]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]

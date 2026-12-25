@@ -40,6 +40,7 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 
 **说明本页关联的 Claim**
 
+- 本页 `grounds` [[reinforcement-learning]]：[[reinforcement-learning-c03]]
 - [[scaling-laws]] `implements` 本页：[[scaling-laws-c01]]
 <!-- CLAIMS:END -->
 
@@ -53,9 +54,14 @@ Rich Sutton 的元原则：利用计算的通用方法（search + learning）最
 
 - [[harness-engineering]] — `contrasts` Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战
 - [[forward-deployed-engineer]] — `grounds` Bitter Lesson 是 FDE 价值锚从操作知识迁移到三元能力的理论依据
+- [[reinforcement-learning]] — `grounds` Bitter Lesson 是 RL 方法论层面的依据，不是 RL 论文
 
 ## 来源日记
 
 - [[2026-03-21-The-Bitter-Lesson]] — 论文精读笔记
 - [[FDE职业进化论]] — 职业层投射：三元能力存活（2026-05-30）
 - [[FinOps系列02：数据飞轮与RSI]] — 金字塔四层与三层循环对齐、FLAN lesson、Bitterest lesson、资产折旧推论（2026-09-26）
+
+## 修改记录
+
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 bitter-lesson `grounds` reinforcement-learning｜—｜新增关系 [[bitter-lesson]] `grounds` [[reinforcement-learning]]：由 reinforcement-learning-c03 支撑，替代原反向边｜校验 f7e615f3

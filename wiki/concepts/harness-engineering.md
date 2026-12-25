@@ -63,10 +63,11 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 **说明本页关联的 Claim**
 
-- [[agent-harness]] `grounds` 本页：[[harness-engineering-c06]]、[[harness-engineering-c19]]
+- [[agent-harness]] `grounds` 本页：[[harness-engineering-c02]]、[[harness-engineering-c06]]、[[harness-engineering-c17]]、[[harness-engineering-c19]]
 - [[cascaded-pipeline]] `grounds` 本页：[[harness-engineering-c04]]
 - [[context-engineering]] `part-of` 本页：[[harness-engineering-c01]]
 - [[cybernetics-agent-design]] `grounds` 本页：[[harness-engineering-c10]]
+- 本页 `uses` [[skill-pattern]]：[[harness-engineering-c18]]
 - [[meta-harness]] `extends` 本页：[[meta-harness-c04]]
 <!-- CLAIMS:END -->
 
@@ -104,6 +105,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - [[reinforcement-learning]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[skill-runtime]] — `constrains` harness + runtime 共同决定 skill 声明的依赖是否被满足，scripts 层可移植性受 runtime 约束
 - [[agent-infra-three-layers]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次
+- [[skill-pattern]] — `uses` 外层 harness 框架正在 Skill 化收敛
 
 ## 来源日记
 
@@ -119,3 +121,7 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - [[2026-08-10-周一]] — Harness vs Agent Runtime 正交辨析（面向 model / 面向 infra、两个边界测试）；Copilot Studio 三 harness GA 与"选 harness 即选 runtime"（2026-08-10）
 - [[Agent基础设施系列04：Framework层与三层串联]] — harness 归属三类、何时选 framework / harness、harness 用法与选型表（2026-11-02）
 - [[Agentic-Engineering：质量与成本一体化]] — 学科与方法的关系、五个问题、Delegate → Review → Own
+
+## 修改记录
+
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 harness-engineering `uses` skill-pattern｜—｜新增关系 [[harness-engineering]] `uses` [[skill-pattern]]：由 harness-engineering-c18 支撑｜校验 32453c67

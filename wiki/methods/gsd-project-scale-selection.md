@@ -73,7 +73,7 @@ GSD 项目规模分级是一个决策框架，用于根据项目复杂度选择�
 
 **说明本页关联的 Claim**
 
-- 本页 `implements` [[framework-selection]]：[[gsd-project-scale-selection-c02]]
+- 本页 `implements` [[framework-selection]]：[[gsd-project-scale-selection-c02]]、[[gsd-project-scale-selection-c03]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

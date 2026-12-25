@@ -81,6 +81,10 @@ related_methods:
 **也关于本页的 Claim**（主页面在别处）
 
 - [[architecture-testing-c03]] 完整架构质量体系需要四层协作——从格式到约束到分析到 AI Review（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `implements` [[architecture-testing]]：[[architecture-testing-c03]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

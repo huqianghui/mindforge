@@ -9,6 +9,7 @@ tags:
 ### Claim: 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工
 - **ID**：rag-architecture-comparison-c05
 - **关于**：[[rag-architecture-comparison]]、[[agentic-rag]]
+- **关于关系**：[[agentic-rag]] `is-a` [[rag-architecture-comparison]]
 - **来源**：[[2026-05-28-AgenticRAG]]
 - **首次出现**：2026-05-28
 - **最近更新**：2026-12-21
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用；置信度 0.65→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 db8f36b6
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agentic-rag `is-a` rag-architecture-com…｜不变｜边 Claim 归位：论断说明 [[agentic-rag]] `is-a` [[rag-architecture-comparison]]（2026-12-25 用户确认按预判写回）｜校验 f173436d

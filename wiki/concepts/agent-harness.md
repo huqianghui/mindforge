@@ -129,10 +129,11 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - 本页 `contrasts` [[agent-framework]]：[[agent-harness-c02]]
 - 本页 `contrasts` [[agent-infra-three-layers]]：[[agent-infra-three-layers-c02]]
 - 本页 `contrasts` [[agent-runtime]]：[[agent-harness-c03]]
-- 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c06]]、[[harness-engineering-c19]]
+- 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c02]]、[[harness-engineering-c06]]、[[harness-engineering-c17]]、[[harness-engineering-c19]]
+- 本页 `part-of` [[agent-platform]]：[[agent-platform-c08]]
 - [[agent-infra-three-layers]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
 - [[agent-runtime]] `contrasts` 本页：[[agent-harness-c03]]
-- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]
+- [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]、[[agent-session-control-plane-c05]]、[[agent-session-control-plane-c13]]
 - [[copilot-studio]] `uses` 本页：[[agent-harness-c06]]
 - [[copilot-studio-harness-selection]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]
 - [[cybernetics-agent-design]] `grounds` 本页：[[cybernetics-agent-design-c08]]、[[cybernetics-agent-design-c10]]
@@ -140,9 +141,9 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[github-copilot]] `uses` 本页：[[github-copilot-c01]]、[[github-copilot-c03]]
 - [[harness-portability-spectrum]] `extends` 本页：[[harness-portability-spectrum-c02]]、[[harness-portability-spectrum-c06]]、[[harness-portability-spectrum-c08]]
 - [[loop-engineering]] `extends` 本页：[[loop-engineering-c04]]
-- [[meta-harness]] `extends` 本页：[[meta-harness-c01]]、[[meta-harness-c04]]
+- [[meta-harness]] `extends` 本页：[[meta-harness-c01]]、[[meta-harness-c02]]、[[meta-harness-c04]]
 - [[model-context-protocol]] `uses` 本页：[[model-context-protocol-c03]]
-- [[model-harness-codesign]] `extends` 本页：[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c15]]
+- [[model-harness-codesign]] `extends` 本页：[[model-harness-codesign-c01]]、[[model-harness-codesign-c02]]、[[model-harness-codesign-c04]]、[[model-harness-codesign-c11]]、[[model-harness-codesign-c13]]、[[model-harness-codesign-c15]]
 - [[online-learning]] `contrasts` 本页：[[online-learning-c01]]、[[online-learning-c02]]、[[online-learning-c03]]、[[online-learning-c04]]
 <!-- CLAIMS:END -->
 
@@ -161,7 +162,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-runtime]] — `contrasts` harness 面向模型，runtime 面向基础设施；runtime 把 harness 当可替换进程托管
 - [[agent-sandbox]] — `constrains` 多租户平台上 harness 自身也当不可信，整个放进沙箱免确认运行
 - [[agent-infra-three-layers]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
-- [[agent-platform]] — `contrasts` 调用方不应关心 agent 背后是哪个 harness
+- [[agent-platform]] — `part-of` harness 是完整 agent 方案七层里的一层
 
 ## 来源日记
 
@@ -180,3 +181,4 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `part-of` codex-desktop-architecture｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 21a5f123
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `part-of` claude-code-memory-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 62ae6d08
 - 2026-12-23 22:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-harness `extends` meta-harness｜—｜方向写反：按边上的说明（harness 优化被自动化为搜索问题），是 meta-harness 把 agent harness 延伸到自动搜索，不是反过来（2026-12-23 本体实验第二轮发现，用户裁决）｜校验 bb1989da
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 agent-harness `part-of` agent-platform；去掉关系 agent-harness `contrasts` agent-platform｜—｜改类型 contrasts → part-of，新增关系 [[agent-harness]] `part-of` [[agent-platform]]：agent-platform-c08 说 harness 是七层之一｜校验 e0781e16

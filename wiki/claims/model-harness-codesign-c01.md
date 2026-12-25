@@ -9,6 +9,7 @@ tags:
 ### Claim: Agent = Model + Harness——模型是引擎，harness 是整辆车
 - **ID**：model-harness-codesign-c01
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]
 - **来源**：[[Agent=Model+Harness]]
 - **首次出现**：2026-07-08
 - **最近更新**：2026-11-07
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 2fa6b99a
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→model-harness-codesign `extends` agent-…｜不变｜边 Claim 归位：论断说明 [[model-harness-codesign]] `extends` [[agent-harness]]（2026-12-25 用户确认按预判写回）｜校验 80798893

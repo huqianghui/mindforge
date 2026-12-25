@@ -66,8 +66,8 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 
 **说明本页关联的 Claim**
 
-- 本页 `part-of` [[agent-runtime]]：[[agent-runtime-c02]]
-- 本页 `uses` [[agent-harness]]：[[agent-session-control-plane-c03]]
+- 本页 `part-of` [[agent-runtime]]：[[agent-runtime-c02]]、[[agent-runtime-c06]]
+- 本页 `uses` [[agent-harness]]：[[agent-session-control-plane-c03]]、[[agent-session-control-plane-c05]]、[[agent-session-control-plane-c13]]
 - 本页 `uses` [[model-context-protocol]]：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
 <!-- CLAIMS:END -->
 

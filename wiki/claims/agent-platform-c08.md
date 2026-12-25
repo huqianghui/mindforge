@@ -9,6 +9,7 @@ tags:
 ### Claim: 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外
 - **ID**：agent-platform-c08
 - **关于**：[[agent-platform]]、[[agent-harness]]
+- **关于关系**：[[agent-harness]] `part-of` [[agent-platform]]
 - **来源**：[[Agent基础设施系列05：完整Agent方案的三条路线]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 b46922b2
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-harness `part-of` agent-platform｜不变｜边 Claim 归位：论断说明 [[agent-harness]] `part-of` [[agent-platform]]（2026-12-25 用户确认按预判写回）｜校验 383e7ad0

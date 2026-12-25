@@ -40,7 +40,7 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[openclaw-agent-gateway]]：[[hermes-agent-c05]]
-- 本页 `uses` [[skill-pattern]]：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]
+- 本页 `uses` [[skill-pattern]]：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]、[[hermes-agent-c04]]
 - [[openclaw-agent-gateway]] `contrasts` 本页：[[hermes-agent-c05]]
 <!-- CLAIMS:END -->
 

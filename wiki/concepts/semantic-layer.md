@@ -61,7 +61,7 @@ related:
 - [[apache-ossie]] `implements` 本页：[[apache-ossie-c01]]、[[semantic-layer-c05]]
 - [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 - 本页 `contrasts` [[fabric-iq]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
-- 本页 `part-of` [[enterprise-ontology]]：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
+- 本页 `part-of` [[enterprise-ontology]]：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]、[[enterprise-ontology-c27]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

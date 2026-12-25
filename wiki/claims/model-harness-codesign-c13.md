@@ -9,6 +9,7 @@ tags:
 ### Claim: 评测开始把 harness 当受控变量——同一个模型换通用 harness，成功率差十个点、成本差几倍；连评测适配层本身都能把成绩拉低一大截
 - **ID**：model-harness-codesign-c13
 - **关于**：[[model-harness-codesign]]、[[agent-harness]]
+- **关于关系**：[[model-harness-codesign]] `extends` [[agent-harness]]
 - **来源**：[Claw-SWE-Bench: A Benchmark for Evaluating OpenClaw-style Agent Harnesses on Coding Tasks](https://arxiv.org/abs/2606.12344)（v2）、[harness-hub/Qwen3.8-27B-pi-adapted 模型卡](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted)
 - **首次出现**：2026-11-23
 - **最近更新**：2026-11-23
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 实验论文/支持、第三方文章/支持｜等级 （无）→可用；置信度 0.7→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8e86e345
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→model-harness-codesign `extends` agent-…｜不变｜边 Claim 归位：论断说明 [[model-harness-codesign]] `extends` [[agent-harness]]（2026-12-25 用户确认按预判写回）｜校验 ddec14b1

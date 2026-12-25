@@ -68,8 +68,9 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 **说明本页关联的 Claim**
 
+- [[agent-registry]] `uses` 本页：[[agent-registry-c02]]
 - 本页 `contrasts` [[inference-routing]]：[[inference-routing-c09]]
-- 本页 `part-of` [[agent-platform]]：[[agent-platform-c02]]
+- 本页 `part-of` [[agent-platform]]：[[agent-platform-c02]]、[[agent-platform-c09]]
 - 本页 `uses` [[a2a-protocol]]：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]
 - 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - 本页 `uses` [[workload-identity]]：[[ai-gateway-c12]]

@@ -95,7 +95,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 
 **说明本页关联的 Claim**
 
-- 本页 `implements` [[openclaw-agent-gateway]]：[[openclaw-agent-gateway-c04]]、[[orchestrator-pattern-multi-agent-c01]]
+- 本页 `implements` [[openclaw-agent-gateway]]：[[openclaw-agent-gateway-c04]]、[[openclaw-agent-gateway-c05]]、[[orchestrator-pattern-multi-agent-c01]]、[[orchestrator-pattern-multi-agent-c02]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

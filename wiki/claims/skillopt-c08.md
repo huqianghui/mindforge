@@ -9,6 +9,7 @@ tags:
 ### Claim: SkillOpt × Dream-RSI 同构分工——procedural knowledge vs search behavior，真实 rollout vs 离线 replay
 - **ID**：skillopt-c08
 - **关于**：[[skillopt]]、[[recursive-self-improvement]]
+- **关于关系**：[[recursive-self-improvement]] `uses` [[skillopt]]
 - **来源**：[[2026-09-22-Dream-RSI]]
 - **首次出现**：2026-09-22
 - **最近更新**：2026-09-25
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:46｜迁移（第 4 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 86f77423
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→recursive-self-improvement `uses` skill…｜不变｜边 Claim 归位：论断说明 [[recursive-self-improvement]] `uses` [[skillopt]]（2026-12-25 用户确认按预判写回）｜校验 ee09ffb3

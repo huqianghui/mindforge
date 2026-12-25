@@ -58,6 +58,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 **说明本页关联的 Claim**
 
+- [[bitter-lesson]] `grounds` 本页：[[reinforcement-learning-c03]]
 - [[online-learning]] `contrasts` 本页：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `contrasts` [[online-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `contrasts` [[world-model]]：[[reinforcement-learning-c10]]
@@ -79,7 +80,6 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 ## 关联概念
 
-- [[bitter-lesson]] — `grounds` RL 是 Bitter Lesson 的经验来源（Search + Learning 统一）
 - [[agent-paradigms]] — `grounds` RL 的 trial-and-error 是 Agent 范式的理论起点
 - [[harness-engineering]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[rejection-sampling-finetuning]] — `contrasts` RAFT 用 reward 只过滤不进梯度，是"RL 的数据哲学 + SFT 的更新机制"，SFT 到顶后升级到 RL
@@ -100,3 +100,4 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 reinforcement-learning `grounds` rl-infra-framework-selection；去掉关系 reinforcement-learning `part-of` rl-infra-framework-selection｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 b4f9adbc
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 reinforcement-learning `extends` continual-self-improving-ai；去掉关系 reinforcement-learning `part-of` agent-lightning｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 6c7db8bd
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 reinforcement-learning `grounds` bitter-lesson｜—｜退役关系 [[reinforcement-learning]] `grounds` [[bitter-lesson]]：reinforcement-learning-c03 否定这个方向（Bitter Lesson 不是 RL 论文），改为 bitter-lesson grounds reinforcement-learning｜校验 ef247583

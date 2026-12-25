@@ -9,6 +9,7 @@ tags:
 ### Claim: Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace
 - **ID**：agent-runtime-c06
 - **关于**：[[agent-runtime]]、[[agent-session-control-plane]]
+- **关于关系**：[[agent-session-control-plane]] `part-of` [[agent-runtime]]
 - **来源**：[[Agent基础设施系列01：三层划分与自建路线]]、[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-29
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:31｜迁移（第 2 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 fd011844
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-session-control-plane `part-of` a…｜不变｜边 Claim 归位：论断说明 [[agent-session-control-plane]] `part-of` [[agent-runtime]]（2026-12-25 用户确认按预判写回）｜校验 4001ec9c

@@ -9,6 +9,7 @@ tags:
 ### Claim: 上下文能填满不代表应该填满——长会话有两种失败：上下文耗尽丢掉进度、模型高估完成度提前收工；对策是分层加载、按工作区裁剪 MCP、把插件开关当上下文开关
 - **ID**：context-engineering-c11
 - **关于**：[[context-engineering]]、[[model-context-protocol]]
+- **关于关系**：[[context-engineering]] `uses` [[model-context-protocol]]
 - **来源**：[[Agentic-Engineering：质量与成本一体化]]
 - **首次出现**：2026-05-31
 - **最近更新**：2026-11-24
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:13｜迁移（第 7 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 dead3ed5
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→context-engineering `uses` model-contex…｜不变｜边 Claim 归位：论断说明 [[context-engineering]] `uses` [[model-context-protocol]]（2026-12-25 用户确认按预判写回）｜校验 52ded17a

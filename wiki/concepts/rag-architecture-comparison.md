@@ -56,9 +56,10 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 **说明本页关联的 Claim**
 
-- [[agentic-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
+- [[agentic-rag]] `is-a` 本页：[[rag-architecture-comparison-c05]]、[[rag-architecture-comparison-c12]]
 - [[graphrag]] `is-a` 本页：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
 - [[llm-wiki]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
+- [[llm-wiki]] `is-a` 本页：[[rag-architecture-comparison-c04]]
 - [[og-rag]] `is-a` 本页：[[rag-architecture-comparison-c13]]
 - [[pike-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
 - 本页 `contrasts` [[llm-wiki]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]

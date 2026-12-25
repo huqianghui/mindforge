@@ -61,7 +61,8 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 **说明本页关联的 Claim**
 
 - [[foundry-agent-service]] `uses` 本页：[[foundry-agent-service-c05]]
-- [[hermes-agent]] `uses` 本页：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]
+- [[harness-engineering]] `uses` 本页：[[harness-engineering-c18]]
+- [[hermes-agent]] `uses` 本页：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]、[[hermes-agent-c04]]
 - [[presentation-preparation]] `implements` 本页：[[presentation-preparation-c02]]
 - 本页 `part-of` [[claude-code-extension-system]]：[[claude-code-extension-system-c01]]、[[claude-code-extension-system-c05]]
 <!-- CLAIMS:END -->
@@ -75,9 +76,12 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 
 - [[skill-runtime]] — `grounds` Skill Pattern 是 Skill Runtime 的认知架构基础
 - [[agent-paradigms]] — `contrasts` Agent Pattern 与 Skill Pattern 正交互补
-- [[harness-engineering]] — `grounds` Skill Pattern 是 Harness 设计的认知层
 - [[claude-code-extension-system]] — `part-of` Command 已并入 Skill，扩展体系是 Skill 加 Agent、Plugin 负责打包分发
 
 ## 来源日记
 
 - [[从Skill-Pattern到Agent-Runtime]] — Google 五种 Skill Pattern 全面解析
+
+## 修改记录
+
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 skill-pattern `grounds` harness-engineering｜—｜退役关系 [[skill-pattern]] `grounds` [[harness-engineering]]：harness-engineering-c18 说的是 harness 框架 Skill 化，方向应为 harness-engineering uses skill-pattern｜校验 21fe6a99

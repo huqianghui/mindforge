@@ -88,8 +88,8 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - [[agent-harness]] `contrasts` 本页：[[agent-harness-c03]]
 - 本页 `contrasts` [[agent-harness]]：[[agent-harness-c03]]
-- 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c01]]
-- [[agent-session-control-plane]] `part-of` 本页：[[agent-runtime-c02]]
+- 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c01]]、[[foundry-agent-type-selection-c08]]、[[foundry-agent-type-selection-c12]]
+- [[agent-session-control-plane]] `part-of` 本页：[[agent-runtime-c02]]、[[agent-runtime-c06]]
 - [[durable-execution]] `part-of` 本页：[[agent-runtime-c01]]
 - [[foundry-agent-service]] `implements` 本页：[[foundry-agent-service-c06]]
 - [[model-context-protocol]] `constrains` 本页：[[model-context-protocol-c03]]

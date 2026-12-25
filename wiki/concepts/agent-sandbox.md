@@ -80,7 +80,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[aks-vs-aca-sandbox]] `belongs-to` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
-- [[kata-containers]] `part-of` 本页：[[agent-sandbox-c01]]
+- [[kata-containers]] `part-of` 本页：[[agent-sandbox-c01]]、[[agent-sandbox-c20]]
 - [[relationship-based-access-control]] `constrains` 本页：[[relationship-based-access-control-c01]]
 <!-- CLAIMS:END -->
 

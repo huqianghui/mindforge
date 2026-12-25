@@ -41,11 +41,11 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 
 **说明本页关联的 Claim**
 
-- [[a2a-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[a2a-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 - [[a2ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
-- [[ag-ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[ag-ui-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 - 本页 `constrains` [[relationship-based-access-control]]：[[agent-protocol-stack-c03]]
-- [[model-context-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]
+- [[model-context-protocol]] `part-of` 本页：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

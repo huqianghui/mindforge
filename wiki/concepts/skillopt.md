@@ -56,7 +56,7 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 
 - [[automatic-prompt-optimization]] `contrasts` 本页：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c03]]
-- [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]、[[skillopt-c09]]
+- [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]、[[skillopt-c08]]、[[skillopt-c09]]
 - [[rejection-sampling-finetuning]] `contrasts` 本页：[[skillopt-c03]]
 - 本页 `contrasts` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - 本页 `contrasts` [[rejection-sampling-finetuning]]：[[skillopt-c03]]

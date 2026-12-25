@@ -85,7 +85,7 @@ related_methods: []
 
 - 本页 `produces` [[agent-lightning]]：[[rl-infra-framework-selection-c04]]
 - 本页 `produces` [[slime-rl-framework]]：[[rl-infra-framework-selection-c03]]
-- 本页 `produces` [[verl]]：[[rl-infra-framework-selection-c02]]
+- 本页 `produces` [[verl]]：[[rl-infra-framework-selection-c01]]、[[rl-infra-framework-selection-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

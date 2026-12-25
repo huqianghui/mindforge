@@ -51,7 +51,7 @@ Context Engineering 是从 Prompt Engineering 的正式演进——Prompt Engine
 **说明本页关联的 Claim**
 
 - 本页 `part-of` [[harness-engineering]]：[[harness-engineering-c01]]
-- 本页 `uses` [[model-context-protocol]]：[[context-engineering-c04]]
+- 本页 `uses` [[model-context-protocol]]：[[context-engineering-c04]]、[[context-engineering-c11]]
 - [[model-context-protocol]] `contrasts` 本页：[[context-engineering-c04]]、[[model-context-protocol-c02]]
 <!-- CLAIMS:END -->
 

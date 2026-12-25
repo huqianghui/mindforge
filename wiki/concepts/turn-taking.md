@@ -50,7 +50,7 @@ Turn-Taking（话轮转换）是语音 Agent 中"最被低估也最关键"的技
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[computer-use]]：[[turn-taking-c09]]
-- [[voice-activity-detection]] `extends` 本页：[[speech-technology-stack-c09]]
+- [[voice-activity-detection]] `extends` 本页：[[speech-technology-stack-c09]]、[[turn-taking-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

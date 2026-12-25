@@ -9,6 +9,7 @@ tags:
 ### Claim: 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟
 - **ID**：turn-taking-c04
 - **关于**：[[turn-taking]]、[[voice-activity-detection]]
+- **关于关系**：[[voice-activity-detection]] `extends` [[turn-taking]]
 - **来源**：[[Voice-Live系列03：数字人出场延迟优化]]
 - **首次出现**：2026-09-15
 - **最近更新**：2026-11-29
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜证据类型 实测经验→（删）；时效类别 （无）→实测经验；新增证据 本人实测/支持、官方文档/支持｜等级 （无）→已验证；置信度 0.8（生产 5 session×3 语音轮 + 直连对照 3 session×3 轮，24 轮零失败；WS 协议层脚本以 100ms 块实时节奏推流模拟真实麦克风）→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 a71ac76a
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→voice-activity-detection `extends` turn…｜不变｜边 Claim 归位：论断说明 [[voice-activity-detection]] `extends` [[turn-taking]]（2026-12-25 用户确认按预判写回）｜校验 a00d3437

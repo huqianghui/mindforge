@@ -9,6 +9,7 @@ tags:
 ### Claim: 选 harness 就是选行为语义——Copilot Studio 三 harness 并存；扩展机制"离模型越近越可移植"
 - **ID**：harness-engineering-c17
 - **关于**：[[harness-engineering]]、[[agent-harness]]、[[copilot-studio]]
+- **关于关系**：[[agent-harness]] `grounds` [[harness-engineering]]
 - **来源**：[[Foundry-Toolbox与Skills解析]]
 - **首次出现**：2026-07-30
 - **最近更新**：2026-12-21
@@ -26,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0ad6e8bf
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-harness `grounds` harness-enginee…｜不变｜边 Claim 归位：论断说明 [[agent-harness]] `grounds` [[harness-engineering]]（2026-12-25 用户确认按预判写回）｜校验 89516616

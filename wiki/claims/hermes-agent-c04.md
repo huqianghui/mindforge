@@ -9,6 +9,7 @@ tags:
 ### Claim: Hermes 的 Skill Validation（自动化质量检查）尚未完善（Issue #416）
 - **ID**：hermes-agent-c04
 - **关于**：[[hermes-agent]]、[[skill-pattern]]
+- **关于关系**：[[hermes-agent]] `uses` [[skill-pattern]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-05-07
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.7→0.75；状态 stale→active｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ed167599
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→hermes-agent `uses` skill-pattern｜不变｜边 Claim 归位：论断说明 [[hermes-agent]] `uses` [[skill-pattern]]（2026-12-25 用户确认按预判写回）｜校验 50f4975c

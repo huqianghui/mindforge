@@ -65,7 +65,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[ag-ui-protocol]]：[[ag-ui-protocol-c01]]
-- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 - [[ag-ui-protocol]] `contrasts` 本页：[[ag-ui-protocol-c01]]
 - [[agent-platform]] `uses` 本页：[[agent-platform-c04]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c05]]、[[ai-gateway-c09]]、[[ai-gateway-c13]]

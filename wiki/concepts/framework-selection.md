@@ -37,7 +37,7 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 
 **说明本页关联的 Claim**
 
-- [[gsd-project-scale-selection]] `implements` 本页：[[gsd-project-scale-selection-c02]]
+- [[gsd-project-scale-selection]] `implements` 本页：[[gsd-project-scale-selection-c02]]、[[gsd-project-scale-selection-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

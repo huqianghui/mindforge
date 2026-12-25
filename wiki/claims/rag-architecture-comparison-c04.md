@@ -9,6 +9,7 @@ tags:
 ### Claim: Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由
 - **ID**：rag-architecture-comparison-c04
 - **关于**：[[rag-architecture-comparison]]、[[llm-wiki]]
+- **关于关系**：[[llm-wiki]] `is-a` [[rag-architecture-comparison]]
 - **来源**：[[2026-04-12-周日]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-11-24
@@ -36,3 +37,4 @@ tags:
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/旁证、官方文档/旁证、推断/支持｜等级 （无）→待验证；置信度 0.4→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f5fa2b3d
 - 2026-12-23 13:07｜Claude Code（合并重复）｜引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 452c0e27
 - 2026-12-23 15:37｜Claude Code（用户授权）｜论断 Azure 企业级 LLM Wiki 架构——AI Search + Cosm…→Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、…；引文改写｜不变｜含义修订：标题改为复核时写下的现行结论，原论断留在引文里｜校验 9dd6f165
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→llm-wiki `is-a` rag-architecture-compar…｜不变｜边 Claim 归位：论断说明 [[llm-wiki]] `is-a` [[rag-architecture-comparison]]（2026-12-25 用户确认按预判写回）｜校验 be0961fd

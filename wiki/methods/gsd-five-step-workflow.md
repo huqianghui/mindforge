@@ -83,6 +83,10 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（可用 · active）
 - [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（可用 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `part-of` [[three-layer-plugin-architecture]]：[[gsd-five-step-workflow-c01]]
 <!-- CLAIMS:END -->
 
 ## 实践记录
@@ -95,7 +99,7 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 
 ## 关联概念
 
-- [[three-layer-plugin-architecture]] — `uses` 三层架构是此工作流的框架基础
+- [[three-layer-plugin-architecture]] — `part-of` GSD 是三层插件架构里的一层
 - [[framework-selection]] — `implements` 框架选型决定是否使用此工作流
 - [[ai-adoption-six-step-evolution]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变
 
@@ -112,3 +116,4 @@ GSD（Get Stuff Done）五步工作流是使用 GSD + Superpowers 进行 Vibe Co
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 gsd-five-step-workflow `part-of` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 154e8613
+- 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 gsd-five-step-workflow `part-of` three-layer-plugin-architecture；去掉关系 gsd-five-step-workflow `uses` three-layer-plugin-architecture｜—｜改类型 uses → part-of，新增关系 [[gsd-five-step-workflow]] `part-of` [[three-layer-plugin-architecture]]：gsd-five-step-workflow-c01｜校验 6a0b9e2c

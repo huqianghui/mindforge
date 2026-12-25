@@ -44,7 +44,8 @@ related:
 **说明本页关联的 Claim**
 
 - [[spatial-intelligence]] `part-of` 本页：[[embodied-ai-c02]]
-- [[world-model]] `part-of` 本页：[[world-model-c07]]
+- [[vision-language-action-model]] `part-of` 本页：[[embodied-ai-c05]]
+- [[world-model]] `part-of` 本页：[[embodied-ai-c05]]、[[world-model-c07]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

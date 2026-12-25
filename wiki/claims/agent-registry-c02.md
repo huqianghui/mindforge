@@ -9,6 +9,7 @@ tags:
 ### Claim: 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面
 - **ID**：agent-registry-c02
 - **关于**：[[agent-registry]]、[[ai-gateway]]
+- **关于关系**：[[agent-registry]] `uses` [[ai-gateway]]
 - **来源**：[[agentregistry的定位与部署实践]]
 - **首次出现**：2026-11-25
 - **最近更新**：2026-11-29
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→实测经验；新增证据 本人实测/支持｜等级 （无）→已验证；置信度 0.7→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 adb41617
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-registry `uses` ai-gateway｜不变｜边 Claim 归位：论断说明 [[agent-registry]] `uses` [[ai-gateway]]（2026-12-25 用户确认按预判写回）｜校验 db3a368e

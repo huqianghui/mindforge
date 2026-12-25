@@ -55,7 +55,7 @@ related:
 
 - 本页 `contrasts` [[world-model]]：[[world-model-c12]]、[[world-model-c13]]
 - [[video-model-test-plan]] `part-of` 本页：[[video-model-test-plan-c01]]
-- [[video-production-route-selection]] `uses` 本页：[[video-production-route-selection-c01]]
+- [[video-production-route-selection]] `uses` 本页：[[video-production-route-selection-c01]]、[[video-production-route-selection-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

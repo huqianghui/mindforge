@@ -9,6 +9,7 @@ tags:
 ### Claim: LLM 抽取的知识"对不对"可拆成五层——有据、忠实、合规、完整、真实；开放抽取天然能做到有据、可抽样测忠实，合规与完整没有本体就无从判断，真实只有数据和业务的负责人能回答——本体先要做的是让"错"有定义
 - **ID**：enterprise-ontology-c21
 - **关于**：[[enterprise-ontology]]、[[graphrag]]、[[ontology-coverage-testing]]
+- **关于关系**：[[enterprise-ontology]] `contrasts` [[graphrag]]
 - **来源**：[[RAG系列05：LLM抽取的知识怎么保证正确]]
 - **首次出现**：2026-12-08
 - **最近更新**：2026-12-09
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:51｜迁移（第 5 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 530db257
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→enterprise-ontology `contrasts` graphrag｜不变｜边 Claim 归位：论断说明 [[enterprise-ontology]] `contrasts` [[graphrag]]（2026-12-25 用户确认按预判写回）｜校验 717ef5eb

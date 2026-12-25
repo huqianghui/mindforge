@@ -1031,6 +1031,21 @@ if __name__ == "__main__":
         if "--list" in sys.argv:
             for e, v in sorted(sup.items(), key=lambda x: (x[1] != "无依据", x[0])):
                 print(f"{v}\t{e[0]} `{e[1]}` {e[2]}" + ("\t候选" if det[e] else ""))
+        if "--unattached" in sys.argv:
+            # 候选边 Claim（2026-12-25，/edge-claims）：「关于」≥2 个节点、没写「关于关系」、主节点与另一节点之间图上已有边。
+            # 这类 Claim 很可能是在说明那条边，却被当成节点 Claim 归档，边因此空着。只列出，是否挂上由人判断。
+            rows = []
+            for c in load_claims():
+                if len(c["about"]) < 2 or c["about_edges"] or status_value(c) == "outdated":
+                    continue
+                a = c["about"][0]
+                for b in c["about"][1:]:
+                    for e in det:
+                        if {e[0], e[2]} == {a, b}:
+                            rows.append((c["id"], e, sup.get(e, "无依据"), c["statement"]))
+            print(f"候选边 Claim {len(rows)} 条（涉及 {len({r[0] for r in rows})} 条 Claim、{len({r[1] for r in rows})} 条边）")
+            for cid, e, v, st in sorted(rows, key=lambda r: (r[2] != "无依据", r[0])):
+                print(f"{cid}\t{e[0]} `{e[1]}` {e[2]}\t边{v}\t{st[:90]}")
         sys.exit(0)
     if len(sys.argv) > 1 and sys.argv[1] == "calibrate":
         # claims.py calibrate [--current]：默认回溯口径；--current 用当前等级作对照

@@ -37,6 +37,10 @@ Architecture Testing（架构测试）是通过可执行的规则引擎对代码
 **也关于本页的 Claim**（主页面在别处）
 
 - [[harness-quality-gate-c02]] ArchUnit 是 Java 架构测试的标准工具，Python/JS 有对应替代（可用 · active）
+
+**说明本页关联的 Claim**
+
+- [[four-layer-architecture-quality-gate]] `implements` 本页：[[architecture-testing-c03]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

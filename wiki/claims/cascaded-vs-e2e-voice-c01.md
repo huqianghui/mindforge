@@ -9,6 +9,7 @@ tags:
 ### Claim: 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优
 - **ID**：cascaded-vs-e2e-voice-c01
 - **关于**：[[cascaded-vs-e2e-voice]]、[[voice-live-agent]]、[[cascaded-pipeline]]
+- **关于关系**：[[cascaded-vs-e2e-voice]] `produces` [[cascaded-pipeline]]
 - **来源**：[[2026-04-06-企业级实时语音Agent]]
 - **首次出现**：2026-04-13
 - **最近更新**：2026-11-07
@@ -39,3 +40,4 @@ tags:
 - 2026-12-23 11:42｜Claude Code（合并重复）｜关于 cascaded-vs-e2e-voice→cascaded-vs-e2e-voice、voice-live-…；新增证据 官方文档/支持、官方文档/支持、官方文档/支持；引文改写｜不变｜同一论断重复建了多条，按 extractor 规则并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 d7a8ff60
 - 2026-12-23 14:43｜人工（用户裁决，Claude Code 执行）｜关于 cascaded-vs-e2e-voice、voice-live-agent、…→cascaded-vs-e2e-voice、voice-live-agent、…｜不变｜同义词合并：节点 voice-cascaded-pipeline 并入 cascaded-pipeline，「关于」改指保留的节点｜校验 73879748
 - 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 986afc45
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→cascaded-vs-e2e-voice `produces` cascad…｜不变｜边 Claim 归位：论断说明 [[cascaded-vs-e2e-voice]] `produces` [[cascaded-pipeline]]（2026-12-25 用户确认按预判写回）｜校验 e5e525ab

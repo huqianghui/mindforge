@@ -72,7 +72,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 **说明本页关联的 Claim**
 
 - [[agentic-rag]] `contrasts` 本页：[[graphrag-c09]]
-- [[enterprise-ontology]] `contrasts` 本页：[[graphrag-c02]]
+- [[enterprise-ontology]] `contrasts` 本页：[[enterprise-ontology-c21]]、[[graphrag-c02]]
 - 本页 `contrasts` [[agentic-rag]]：[[graphrag-c09]]
 - 本页 `contrasts` [[enterprise-ontology]]：[[graphrag-c02]]
 - 本页 `contrasts` [[og-rag]]：[[og-rag-c05]]、[[og-rag-c07]]

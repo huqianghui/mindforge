@@ -48,6 +48,7 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 
 - [[computer-use]] `contrasts` 本页：[[computer-use-c25]]
 - 本页 `contrasts` [[computer-use]]：[[computer-use-c25]]
+- 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

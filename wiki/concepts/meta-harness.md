@@ -49,7 +49,7 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 
 **说明本页关联的 Claim**
 
-- 本页 `extends` [[agent-harness]]：[[meta-harness-c01]]、[[meta-harness-c04]]
+- 本页 `extends` [[agent-harness]]：[[meta-harness-c01]]、[[meta-harness-c02]]、[[meta-harness-c04]]
 - 本页 `extends` [[harness-engineering]]：[[meta-harness-c04]]
 - 本页 `implements` [[feedback-loop]]：[[feedback-loop-c02]]
 - 本页 `implements` [[generation-evaluation-separation]]：[[generation-evaluation-separation-c02]]

@@ -62,7 +62,7 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - 本页 `constrains` [[generation-evaluation-separation]]：[[cost-per-task-c03]]
 - 本页 `contrasts` [[data-flywheel]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[recursive-self-improvement-c03]]
-- 本页 `uses` [[skillopt]]：[[recursive-self-improvement-c03]]、[[skillopt-c09]]
+- 本页 `uses` [[skillopt]]：[[recursive-self-improvement-c03]]、[[skillopt-c08]]、[[skillopt-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

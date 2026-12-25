@@ -93,6 +93,7 @@ related:
 
 - 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c04]]
 - 本页 `implements` [[voice-live-agent]]：[[voice-live-agent-c01]]
+- [[cascaded-vs-e2e-voice]] `produces` 本页：[[cascaded-vs-e2e-voice-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

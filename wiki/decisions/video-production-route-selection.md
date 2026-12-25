@@ -75,7 +75,7 @@ related_methods:
 
 **说明本页关联的 Claim**
 
-- 本页 `uses` [[video-generation-model]]：[[video-production-route-selection-c01]]
+- 本页 `uses` [[video-generation-model]]：[[video-production-route-selection-c01]]、[[video-production-route-selection-c04]]
 <!-- CLAIMS:END -->
 
 ## 关联概念

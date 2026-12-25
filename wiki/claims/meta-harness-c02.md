@@ -9,6 +9,7 @@ tags:
 ### Claim: 实际存在两层 Harness——Platform Harness 和 User Harness
 - **ID**：meta-harness-c02
 - **关于**：[[meta-harness]]、[[agent-harness]]
+- **关于关系**：[[meta-harness]] `extends` [[agent-harness]]
 - **来源**：[[2026-04-16-Meta-Harness]]
 - **首次出现**：2026-04-16
 - **最近更新**：2026-04-16
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d3d563fe
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→meta-harness `extends` agent-harness｜不变｜边 Claim 归位：论断说明 [[meta-harness]] `extends` [[agent-harness]]（2026-12-25 用户确认按预判写回）｜校验 39ad4923

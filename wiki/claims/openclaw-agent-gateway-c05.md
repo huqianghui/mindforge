@@ -9,6 +9,7 @@ tags:
 ### Claim: 单个 Agent Node 内可通过 sessions_spawn 包含多个 Sub-Agent（嵌套最深 5 层）
 - **ID**：openclaw-agent-gateway-c05
 - **关于**：[[openclaw-agent-gateway]]、[[orchestrator-pattern-multi-agent]]
+- **关于关系**：[[orchestrator-pattern-multi-agent]] `implements` [[openclaw-agent-gateway]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-11-07
@@ -31,3 +32,4 @@ tags:
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c47bd8e4
 - 2026-12-23 15:37｜Claude Code（用户授权）｜引文改写｜不变｜引文里的「现行结论」标记改为「修订说明」：标题已与修订一致｜校验 d9db61e9
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→orchestrator-pattern-multi-agent `imple…｜不变｜边 Claim 归位：论断说明 [[orchestrator-pattern-multi-agent]] `implements` [[openclaw-agent-gateway]]（2026-12-25 用户确认按预判写回）｜校验 197c74b0

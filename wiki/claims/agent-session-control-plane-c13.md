@@ -9,6 +9,7 @@ tags:
 ### Claim: harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前
 - **ID**：agent-session-control-plane-c13
 - **关于**：[[agent-session-control-plane]]、[[agent-harness]]
+- **关于关系**：[[agent-session-control-plane]] `uses` [[agent-harness]]
 - **来源**：[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]
 - **首次出现**：2026-11-15
 - **最近更新**：2026-11-15
@@ -25,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:14｜迁移（第 7 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.6→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 620d4966
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-session-control-plane `uses` agen…｜不变｜边 Claim 归位：论断说明 [[agent-session-control-plane]] `uses` [[agent-harness]]（2026-12-25 用户确认按预判写回）｜校验 b782bad6

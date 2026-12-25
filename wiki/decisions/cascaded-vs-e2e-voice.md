@@ -69,6 +69,10 @@ related_methods: []
 - [[cascaded-vs-e2e-voice-c05]] "配置级切换"的另一面是宿主不可拆——Voice Live 会话必须配模型，模型是会话宿主（VAD / STT / TTS / avatar 都挂在模型会话上）；嘴型会话里它一句不生成只当宿主与保险丝；彻底不配模型要换成 Speech 服务的实时 TTS avatar 并自建 VAD / STT，即退回自建级联流水线（待验证 · stale）
 - [[cascaded-vs-e2e-voice-c06]] 本产品落在「混合式」而非「语音到语音」的真正原因是逐字念题必须走 Azure TTS——逐字念题不能押在模型的指令跟随上，靠 `pre_generated` 机制保证；realtime 宿主上文本驱动数字人已验证；此前"realtime 用不了"错在 EoU 实现而非路线本身（已验证 · stale）
 - [[cascaded-vs-e2e-voice-c07]] 语音 agent 的瓶颈已经从"听清"转到"该不该动"——要在感知和推理之外单设一层决策，决定执行、等待、追问还是不出声（待验证 · active）
+
+**说明本页关联的 Claim**
+
+- 本页 `produces` [[cascaded-pipeline]]：[[cascaded-vs-e2e-voice-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

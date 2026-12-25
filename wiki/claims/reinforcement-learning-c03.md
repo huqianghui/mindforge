@@ -9,6 +9,7 @@ tags:
 ### Claim: Bitter Lesson 不是 RL 论文而是 AI 方法论论文
 - **ID**：reinforcement-learning-c03
 - **关于**：[[reinforcement-learning]]、[[bitter-lesson]]
+- **关于关系**：[[bitter-lesson]] `grounds` [[reinforcement-learning]]
 - **来源**：[[2026-03-21-The-Bitter-Lesson]]
 - **首次出现**：2026-03-21
 - **最近更新**：2026-07-06
@@ -27,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、著作/支持｜等级 （无）→可用；置信度 0.9→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 1b00276e
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→bitter-lesson `grounds` reinforcement-l…｜不变｜边 Claim 归位：论断说明 [[bitter-lesson]] `grounds` [[reinforcement-learning]]（2026-12-25 用户确认按预判写回）｜校验 d98e1c9b

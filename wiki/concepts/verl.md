@@ -55,7 +55,7 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 **说明本页关联的 Claim**
 
 - [[agent-lightning]] `uses` 本页：[[agent-lightning-c06]]、[[agent-lightning-c09]]
-- [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c02]]
+- [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c01]]、[[rl-infra-framework-selection-c02]]
 - [[slime-rl-framework]] `contrasts` 本页：[[agent-lightning-c10]]、[[rl-infra-framework-selection-c03]]
 <!-- CLAIMS:END -->
 

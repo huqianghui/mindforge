@@ -9,6 +9,7 @@ tags:
 ### Claim: Hosted Agent 运行时经济学——Session/Conversation 双 ID 生命周期脱节、per-session 计费无摊薄、冷启动无 benchmark
 - **ID**：foundry-agent-type-selection-c08
 - **关于**：[[foundry-agent-type-selection]]、[[agent-runtime]]
+- **关于关系**：[[agent-runtime]] `grounds` [[foundry-agent-type-selection]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]
 - **首次出现**：2026-08-20
 - **最近更新**：2026-11-07
@@ -29,3 +30,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:16｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 本人实测/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0eda5e27
+- 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→agent-runtime `grounds` foundry-agent-t…｜不变｜边 Claim 归位：论断说明 [[agent-runtime]] `grounds` [[foundry-agent-type-selection]]（2026-12-25 用户确认按预判写回）｜校验 03a42fa3

@@ -52,7 +52,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - 本页 `contrasts` [[a2a-protocol]]：[[ag-ui-protocol-c01]]
 - 本页 `contrasts` [[a2ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
 - 本页 `contrasts` [[model-context-protocol]]：[[ag-ui-protocol-c01]]
-- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
+- 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 - 本页 `part-of` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c07]]
 - [[agent-framework]] `uses` 本页：[[agent-framework-c06]]
 <!-- CLAIMS:END -->

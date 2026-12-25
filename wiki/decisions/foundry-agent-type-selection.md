@@ -87,7 +87,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 **说明本页关联的 Claim**
 
-- [[agent-runtime]] `grounds` 本页：[[foundry-agent-type-selection-c01]]
+- [[agent-runtime]] `grounds` 本页：[[foundry-agent-type-selection-c01]]、[[foundry-agent-type-selection-c08]]、[[foundry-agent-type-selection-c12]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

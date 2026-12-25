@@ -32,6 +32,10 @@ GSD + Superpowers + gstack 构成三层插件架构，各有明确定位：GSD �
 
 - [[gsd-five-step-workflow-c01]] 三层定位——GSD/Superpowers/gstack（可用 · active）
 - [[gsd-five-step-workflow-c02]] 必须用 CLAUDE.md 声明式路由消除 skill 匹配歧义（可用 · active）
+
+**说明本页关联的 Claim**
+
+- [[gsd-five-step-workflow]] `part-of` 本页：[[gsd-five-step-workflow-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

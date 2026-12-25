@@ -77,15 +77,15 @@ related:
 
 **说明本页关联的 Claim**
 
-- [[apache-ossie]] `part-of` 本页：[[apache-ossie-c02]]
-- 本页 `contrasts` [[graphrag]]：[[graphrag-c02]]
+- [[apache-ossie]] `part-of` 本页：[[apache-ossie-c02]]、[[enterprise-ontology-c28]]
+- 本页 `contrasts` [[graphrag]]：[[enterprise-ontology-c21]]、[[graphrag-c02]]
 - 本页 `contrasts` [[pike-rag]]：[[enterprise-ontology-c23]]
 - 本页 `implements` [[ontology-philosophy]]：[[enterprise-ontology-c08]]
-- 本页 `uses` [[owl]]：[[enterprise-ontology-c26]]
-- [[fabric-iq]] `implements` 本页：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]
+- 本页 `uses` [[owl]]：[[enterprise-ontology-c26]]、[[enterprise-ontology-c28]]
+- [[fabric-iq]] `implements` 本页：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c28]]
 - [[graphrag]] `contrasts` 本页：[[graphrag-c02]]
 - [[pike-rag]] `contrasts` 本页：[[enterprise-ontology-c23]]
-- [[semantic-layer]] `part-of` 本页：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]
+- [[semantic-layer]] `part-of` 本页：[[enterprise-ontology-c15]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c25]]、[[enterprise-ontology-c26]]、[[enterprise-ontology-c27]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

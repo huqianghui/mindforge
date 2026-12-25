@@ -47,7 +47,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 - [[hermes-agent]] `contrasts` 本页：[[hermes-agent-c05]]
 - 本页 `contrasts` [[hermes-agent]]：[[hermes-agent-c05]]
 - [[openclaw-five-stage-gateway]] `implements` 本页：[[openclaw-five-stage-gateway-c02]]
-- [[orchestrator-pattern-multi-agent]] `implements` 本页：[[openclaw-agent-gateway-c04]]、[[orchestrator-pattern-multi-agent-c01]]
+- [[orchestrator-pattern-multi-agent]] `implements` 本页：[[openclaw-agent-gateway-c04]]、[[openclaw-agent-gateway-c05]]、[[orchestrator-pattern-multi-agent-c01]]、[[orchestrator-pattern-multi-agent-c02]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
