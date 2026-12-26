@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-26",
   "stats": {
     "nodes": 207,
     "links": 900,
@@ -16339,7 +16339,7 @@
           "first_seen": "2026-10-26",
           "last_updated": "2026-10-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "CLI → 平台 API（建应用记录、build、deploy、share）、git → 平台托管仓库、最终用户 → 应用；前两条决定能否发布，第三条决定谁能打开，都只用同一个 Entra 工作账号。治理靠事前策略（CA / DLP / 分享限制 / 可选部署审批）+ 事后可见。静态站点要改四处：Vite `base` 回根路径、hash 路由、内容同步成平台能接受的文件、站内链接改写成应用内路由。踩坑：Git Credential Manager 接管全局凭据、平台构建拒绝符号链接、`ms app deploy` 轮询超时不等于构建失败（先 `build-status`）。Preview，置信度打折。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
