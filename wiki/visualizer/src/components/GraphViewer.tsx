@@ -167,7 +167,7 @@ export default function GraphViewer({
         }}
         linkColor={linkColor}
         linkWidth={1}
-        // 候选边（无依据、未经人批准，_relations.md「候选边怎么演进」）画虚线；查询时 usp_expand 也不走它们
+        // 候选边（无依据、未经人批准，_relations.md「候选边怎么演进」）画虚线；企业版查询时也不走它们
         linkLineDash={(l: GraphLink) => (l.candidate ? [4, 3] : null)}
         linkDirectionalParticles={(l: GraphLink) => (l.candidate ? 0 : 2)}
         linkDirectionalParticleWidth={2}
