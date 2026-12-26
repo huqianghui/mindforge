@@ -22,8 +22,8 @@ tags:
 > 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 > 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
-> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（24 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
-> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成三次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（库里分哪几类数据、三条写入路径、怎么对账、同步为什么不留状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步在应用、SQL、检索服务之间怎么分，相关度与门槛，评测，慢在哪）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -49,7 +49,7 @@ tags:
 
 ## 二、和单独 RAG 比
 
-用例按客户的场景设：一份知识库沉淀的是一个从业者的经验，其他人来问。我按七类场景各出 6 道题，每题写明标准答案对应哪条 Claim 或哪段原文，以及"陷阱"是什么，比如一个已经被取代的旧结论。两组用同一个回答模型（gpt-6.1-terra）、同样的资料长度上限，由另一个模型（gpt-6.3-astra）对照标准答案评分。42 道题跑了两遍，另外又出了 14 道复测题。
+用例按客户的场景设：一份知识库沉淀的是一个从业者的经验，其他人来问。我按七类场景各出 6 道题，每题写明标准答案对应哪条 Claim 或哪段原文，以及"陷阱"是什么，比如一个已经被取代的旧结论。两组用同一个回答模型、同样的资料长度上限，由另一个模型对照标准答案评分。42 道题跑了两遍，另外又出了 14 道复测题。
 
 | | 单独 RAG | 知识本体 + 文章 |
 |---|---|---|

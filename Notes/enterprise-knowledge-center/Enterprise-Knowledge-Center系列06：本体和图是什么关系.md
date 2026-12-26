@@ -22,8 +22,8 @@ tags:
 > 6. **本文：本体和图是什么关系**（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 > 8. [Enterprise Knowledge Center 系列 08：企业级落地的架构与边界](Enterprise-Knowledge-Center系列08：企业级落地的架构与边界.md)（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
-> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（24 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
-> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成三次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（库里分哪几类数据、三条写入路径、怎么对账、同步为什么不留状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步在应用、SQL、检索服务之间怎么分，相关度与门槛，评测，慢在哪）
 
 图、知识图谱、本体、GraphRAG，这几个词经常混在一起用。我做 Mindforge 的时候，节点、边、Claim 都有了，还是会反复问自己：这算图还是算本体？多出来的那部分到底是什么？为什么不直接建一张 GraphRAG 的图？把这几个问题的答案写下来，后面讲 OWL 和 SHACL 的时候，才知道每个文件放在哪一层。
 
@@ -33,7 +33,7 @@ tags:
 
 **本体回答"这些事实属于哪些类，关系有什么性质"。**节点分概念、方法、决策三类，三类两两互斥；关系有十一种，"是一种"可以传递，"对比"是对称的，其余只算写下的那一步。
 
-知识图谱领域早就把这两层分开叫：**TBox**（terminology，类型层）放类和关系的定义，**ABox**（assertion，事实层）放具体的个体和它们之间的事实。在 Mindforge 里，`wiki/` 下的节点和 Claim 是 ABox，`ontology.ttl` 是 TBox。两层都可以写成三元组，存在同一张图里，但回答的问题不一样：ABox 里删掉一条边，只是少了一个事实；TBox 里把"组成"改成可传递，所有组成边推出来的东西都会跟着变。
+知识图谱领域早就把这两层分开叫：**TBox**（terminology，类型层）放类和关系的定义，**ABox**（assertion，事实层）放具体的个体和它们之间的事实。在 Mindforge 里，wiki 里的节点和 Claim 是 ABox，OWL 本体文件是 TBox。两层都可以写成三元组，存在同一张图里，但回答的问题不一样：ABox 里删掉一条边，只是少了一个事实；TBox 里把"组成"改成可传递，所有组成边推出来的东西都会跟着变。
 
 ## 二、本体是在图上加了什么
 
@@ -185,10 +185,10 @@ Mindforge 的正本是 Markdown，RDF 是导出出来给标准工具用的。我
 
 有了这几层，07 里每样东西的位置就清楚了：
 
-- `ontology.ttl` 是本体（TBox），交给推理机；
-- `shapes.ttl` 是形状，交给校验引擎；
+- OWL 本体是 TBox，交给推理机；
+- SHACL 形状交给校验引擎；
 - 导出的 RDF 数据是图（ABox），推理机补边、SHACL 引擎报违反、SPARQL 去查；
-- 两个标准文件都从 `_relations.md` 那张关系表生成，规则只有一个来源。
+- 两个标准文件都从同一张关系表生成，规则只有一个来源。
 
 企业版要接的领域本体（业务里有什么客户、产品、合同），也是这几层：领域本体管"业务里有什么"，知识本体管"关于这些东西说了什么、有多可信"，Claim 的"关于"指向领域本体里的对象，两边才接得起来。
 

@@ -1,6 +1,6 @@
 ---
 title: Enterprise Knowledge Center 系列 08：企业级落地的架构与边界
-description: 把前七篇的设计落到 Azure 上，第一阶段的架构定成三句话——原始内容留在原处（GitHub 或 SharePoint），图和本体进 Azure SQL Database，按意思找的检索进 Azure AI Search；应用包里只有代码，只连 SQL、只调存储过程，需要按意思找时由 SQL 用自己的托管标识去问 AI Search。真正决定架构的不是技术选型，而是租户放行了哪个 connector、管理 key 在运行时拦不拦得住。同步跑在正本旁边的 GitHub Actions 上，用 OIDC 换令牌，本机不留任何状态。
+description: 把前七篇的设计落到 Azure 上，第一阶段的架构定成三句话——原始内容留在原处（GitHub 或 SharePoint），图和本体进 Azure SQL Database，按意思找的检索进 Azure AI Search；应用包里只有代码，只连 SQL、只调存储过程，需要按意思找时由 SQL 用自己的托管标识去问 AI Search。真正决定架构的不是技术选型，而是租户放行了哪个 connector、管理 key 在运行时拦不拦得住。同步跑在 GitHub Actions 上，用 OIDC 换令牌，本机不留任何状态。
 created: 2026-12-24
 tags:
   - enterprise-knowledge-center
@@ -22,8 +22,8 @@ tags:
 > 6. [Enterprise Knowledge Center 系列 06：本体和图是什么关系](Enterprise-Knowledge-Center系列06：本体和图是什么关系.md)（图、本体、校验各管什么，为什么不只是 GraphRAG）
 > 7. [Enterprise Knowledge Center 系列 07：从图谱到本体](Enterprise-Knowledge-Center系列07：从图谱到本体.md)（把规则写成标准文件，让推理机、校验引擎和查询直接用）
 > 8. **本文：企业级落地的架构与边界**（正本留在原处、图和本体进 SQL、检索进 AI Search；app 只调存储过程，同步无状态）
-> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（24 张表怎么分、三条写入路径、怎么对账、同步怎么做到无状态）
-> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步落成三次存储过程调用、相关度与门槛、三组评测、耗时与调优抓手）
+> 9. [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)（库里分哪几类数据、三条写入路径、怎么对账、同步为什么不留状态）
+> 10. [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)（九步在应用、SQL、检索服务之间怎么分，相关度与门槛，评测，慢在哪）
 >
 > 个人版是怎么一路改过来的，见 [PKC 系列 01：从日记到知识库](../pkc/PKC系列01：从日记到知识库.md) 起的四篇。
 
@@ -39,7 +39,7 @@ tags:
 
 **SQL 只存图和本体，按意思找的都在 AI Search。**节点、关系、关系类型的逻辑性质、本体文件、Claim 及其证据和修改记录、来源文章的元数据进 Azure SQL Database；文章段落、Claim 和节点的检索投影进 Azure AI Search，关键词、向量、语义重排都在那边做。SQL 不存正文、不存向量、不建全文索引。分工只有一句话：本体查询、结构化查询、图查询走 SQL，按意思找走 AI Search。
 
-**应用里没有数据。**app 包里只有代码。图谱由存储过程从表现算，统计、时间轴、学习路径、周报这些派生数据由同步任务算好存进库里，app 整份读。同步也不靠哪台机器，跑在正本旁边的 GitHub Actions 上。
+**应用里没有数据。**app 包里只有代码。图谱由存储过程从表现算，统计、时间轴、学习路径、周报这些派生数据由同步任务算好存进库里，app 整份读。同步也不靠哪台机器，跑在 GitHub Actions 上。
 
 ## 二、架构与数据流
 
@@ -47,10 +47,10 @@ tags:
 
 九条数据流按编号说：
 
-1. 正本一有 push，同步任务就读最新提交。
+1. 同步任务每天读一次正本的最新提交。
 2. 图和本体解析后写进 SQL：同步时用正本的打分脚本复算每条 Claim 的等级，和 Markdown 里写的不一致就中止、不写库，规则只有一份实现。派生数据也在这一步算好写入。
-3. 公开文章切成段落、算好向量，直接推进 AI Search 的 `mf-chunks` 索引，不经过 SQL。
-4. Claim 和节点的检索投影由 AI Search 的 indexer 每五分钟从 SQL 的两张投影表拉变更，索引永远跟 SQL 一致。
+3. 公开文章切成段落、算好向量，直接推进 AI Search 的段落索引，不经过 SQL。
+4. Claim 和节点的检索投影由 AI Search 的 indexer 定时从 SQL 的投影拉变更，索引永远跟 SQL 一致。
 5. app 只有一个数据连接——SQL Server connector，用库内账号登录，而且只能执行存储过程。
 6. 存储过程需要按意思找时，用 SQL 服务器自己的托管标识去调 AI Search，只读。
 7. AI Search 的向量化器用托管标识调 Azure OpenAI 的嵌入模型，查询时把问题转成向量，调用方不用自己算。
@@ -75,13 +75,13 @@ AI Search 也有放行的 connector，一开始我是打算让 app 直接连它�
 
 还有一个附带的好处：AI Search connector 只给了三种检索动作（向量、自然语言向量、语义混合），没有普通关键词搜索；SQL 直接调 REST 接口，索引的全部查询能力都能用。
 
-## 五、无状态：同步跑在正本旁边
+## 五、无状态：同步不靠哪台机器
 
 原来的做法是本机一个定时任务，每晚检查正本有没有新提交，有就同步、构建、发布。这台机器关了就什么都不动，缓存文件也在它上面。企业级应用不该有这种机器。
 
-现在同步是正本仓库的 GitHub Actions 工作流：正本 push 到主分支且改了文章或 wiki 就跑，每晚兜底一次，也能手动触发。登录 Azure 用的是 OIDC 联合凭据：在应用注册上声明"这个仓库的主分支签发的令牌可以换我的令牌"，没有任何密钥要保存、要轮换。段落同步原来记在本机一个 JSON 文件里的状态，改成库里一张表；图和本体的同步本来就以正本的提交号为状态。三条写入路径顺序跑完约三分钟，重跑一次是零变化。
+现在同步是一个 GitHub Actions 工作流，每天跑一次，也能手动触发。它和正本分开放：正本是公开的，同步脚本、本体和企业版的设计放在一个私有仓库里，工作流从私有仓库出发去读公开的正本。登录 Azure 用的是 OIDC 联合凭据：在应用注册上声明"这个仓库的主分支签发的令牌可以换我的令牌"，没有任何密钥要保存、要轮换。段落同步原来记在本机一个文件里的状态，挪进了库里；图和本体的同步本来就以正本的提交号为状态。几分钟跑完，重跑一次是零变化。
 
-app 这边，包里原来还带着整张图谱 JSON 和几份派生数据，现在图谱由一个存储过程从表现算，派生数据由同步任务算好写进库里，app 包只剩 55 个文件、3 MB。代码只在改动时发布，内容变了不需要重新发布应用。
+app 这边，包里原来还带着整张图谱 JSON 和几份派生数据，现在图谱由一个存储过程从表现算，派生数据由同步任务算好写进库里，app 包里只剩代码，只有几 MB。代码只在改动时发布，内容变了不需要重新发布应用。
 
 ## 企业版还差什么
 
@@ -90,12 +90,11 @@ app 这边，包里原来还带着整张图谱 JSON 和几份派生数据，现�
 - **写入服务**。第一阶段数据库是只读副本，维护建议批准后仍由脚本写回 Markdown 再同步进来。第二阶段数据库成为写入端，写入服务要校验形状、算等级、记登录身份。
 - **Copilot Studio agent**。用同一个 SQL connector、同一组存储过程当工具，不另开 AI Search 连接。
 
-设计稿、实施记录、表和存储过程的完整定义都在 [mindforge-managed-app 仓库的 docs 目录](https://github.com/huqianghui/mindforge-managed-app/tree/main/docs)，Bicep 与 SQL 脚本在 [infra 目录](https://github.com/huqianghui/mindforge-managed-app/tree/main/infra)。
 
 ## 相关阅读
 
 - [Enterprise Knowledge Center 系列 01：设计初衷与原则](Enterprise-Knowledge-Center系列01：设计初衷与原则.md)——六条原则里"规则必须能执行""改动必须留审计"在这里落成表和权限
-- [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)——表怎么分、三条写入路径、对账
+- [Enterprise Knowledge Center 系列 09：知识怎么进库](Enterprise-Knowledge-Center系列09：知识怎么进库.md)——库里分哪几类数据、三条写入路径、对账
 - [Enterprise Knowledge Center 系列 10：问题怎么被回答](Enterprise-Knowledge-Center系列10：问题怎么被回答.md)——查询链路、评测、耗时与调优
 - [SQL Server connector 文档](https://learn.microsoft.com/en-us/connectors/sql/)
 - [Azure SQL indexer 文档](https://learn.microsoft.com/en-us/azure/search/search-how-to-index-sql-database)

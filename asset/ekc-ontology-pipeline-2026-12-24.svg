@@ -8,22 +8,22 @@
 
 <!-- 守门：check -->
 <rect x="60" y="112" width="1120" height="46" rx="8" fill="#fff7ed" stroke="#ea8a3a" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="84" y="141" font-size="15" fill="#9a4a12"><tspan font-weight="700">提交前的关卡（claims.py check）</tspan>：规则表改了、生成的文件没跟着重新生成，或节点里用了表外的关系类型，就拒绝提交</text>
+<text x="84" y="141" font-size="15" fill="#9a4a12"><tspan font-weight="700">提交前的关卡（校验脚本）</tspan>：规则表改了、生成的文件没跟着重新生成，或节点里用了表外的关系类型，就拒绝提交</text>
 
 <!-- 第二行：三个文件 -->
 <rect x="60" y="190" width="330" height="170" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
 <rect x="60" y="190" width="330" height="40" rx="12" fill="#ede9fe"/>
 <rect x="60" y="218" width="330" height="12" fill="#ede9fe"/>
-<text x="80" y="217" font-size="17" font-weight="700" fill="#5b21b6">ontology.ttl · OWL 本体</text>
+<text x="80" y="217" font-size="17" font-weight="700" fill="#5b21b6">OWL 本体</text>
 <text x="80" y="258" font-size="14" fill="#374151">有哪些类、哪些关系，关系有什么性质</text>
 <text x="80" y="284" font-size="14" fill="#374151">是一种：可传递；对比：对称</text>
 <text x="80" y="310" font-size="14" fill="#374151">三类节点两两互斥</text>
-<text x="80" y="342" font-size="13" fill="#6b7280">由 _relations.md 的关系表生成</text>
+<text x="80" y="342" font-size="13" fill="#6b7280">由关系表生成</text>
 
 <rect x="455" y="190" width="330" height="170" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
 <rect x="455" y="190" width="330" height="40" rx="12" fill="#ccfbf1"/>
 <rect x="455" y="218" width="330" height="12" fill="#ccfbf1"/>
-<text x="475" y="217" font-size="17" font-weight="700" fill="#115e59">data.ttl · RDF 数据</text>
+<text x="475" y="217" font-size="17" font-weight="700" fill="#115e59">RDF 数据</text>
 <text x="475" y="258" font-size="14" fill="#374151">207 个节点、870 条边、1317 条 Claim</text>
 <text x="475" y="284" font-size="14" fill="#374151">共 28,661 个三元组，导出约 1 秒</text>
 <text x="475" y="308" font-size="13" fill="#0f766e" font-family="Menlo, Consolas, monospace">n:kata-containers mf:partOf</text>
@@ -33,7 +33,7 @@
 <rect x="850" y="190" width="330" height="170" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
 <rect x="850" y="190" width="330" height="40" rx="12" fill="#ffedd5"/>
 <rect x="850" y="218" width="330" height="12" fill="#ffedd5"/>
-<text x="870" y="217" font-size="17" font-weight="700" fill="#9a3412">shapes.ttl · SHACL 形状</text>
+<text x="870" y="217" font-size="17" font-weight="700" fill="#9a3412">SHACL 形状</text>
 <text x="870" y="258" font-size="14" fill="#374151">数据必须长什么样</text>
 <text x="870" y="284" font-size="14" fill="#374151">等级只能三档、层级不成环</text>
 <text x="870" y="310" font-size="14" fill="#374151">决策不做组成的两端……</text>

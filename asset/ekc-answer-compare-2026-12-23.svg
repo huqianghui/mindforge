@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" width="1440" height="700" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="1440" height="700" fill="#f6f5f1"/>
 <text x="40" y="52" font-size="24" font-weight="700" fill="#1c1917">同一个问题，两种回答</text>
-<text x="40" y="86" font-size="16" fill="#57534e">问题：现在的 coding agent 框架有没有解决代码复用的问题？  回答原文摘录，同一个模型（gpt-6.1-terra）</text>
+<text x="40" y="86" font-size="16" fill="#57534e">问题：现在的 coding agent 框架有没有解决代码复用的问题？  回答原文摘录，同一个回答模型</text>
 <rect x="40" y="120" width="660" height="520" rx="14" fill="#ffffff" stroke="#9a3412" stroke-width="2"/>
 <rect x="40" y="120" width="660" height="56" rx="14" fill="#fff7ed"/>
 <rect x="40" y="160" width="660" height="16" fill="#fff7ed"/>

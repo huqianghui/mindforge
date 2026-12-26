@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 666" width="1240" height="666" font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="1240" height="666" fill="#ffffff"/>
 <text x="40" y="50" font-size="24" font-weight="700" fill="#191919">知识本体 + 文章，在哪些场景比单独 RAG 好</text>
-<text x="40" y="82" font-size="15" fill="#666666">每类 6 题、跑两遍合并（每点 12 题次）；回答模型 gpt-6.1-terra，评分模型 gpt-6.3-astra；2026-12-23</text>
+<text x="40" y="82" font-size="15" fill="#666666">每类 6 题、跑两遍合并（每点 12 题次）；回答与评分各用一个固定模型；2026-12-23</text>
 <circle cx="48" cy="116" r="7" fill="#84b9f3" stroke="#fff" stroke-width="2"/>
 <text x="62" y="121" font-size="15" fill="#191919">单独 RAG</text>
 <circle cx="198" cy="116" r="7" fill="#1757ac" stroke="#fff" stroke-width="2"/>
