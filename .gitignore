@@ -45,3 +45,12 @@ __pycache__/
 *.pyc
 
 .venv-rdf/
+
+# 本体与知识库脚本不公开（2026-12-26 起）：正本在私有仓库 mindforge-managed-app 的 kb/wiki/，
+# 这里是本地工作副本；post-commit 钩子自动收回私有仓库，新机器用那边的 scripts/kb.sh overlay 放回来。
+wiki/_relations.md
+wiki/_scoring.md
+wiki/_template_*.md
+wiki/*.ttl
+wiki/scripts/*
+!wiki/scripts/build-articles-search.py
