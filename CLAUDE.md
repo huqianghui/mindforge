@@ -184,7 +184,7 @@ When adding new knowledge to the vault:
 
 16. **检索、打分、过滤类参数不写死在代码里，默认值要和用户商量**（2026-12-25 用户要求："以后这些参数都这么处理，不能 hard coding 在代码中，也不和我商量"）——wiki 脚本里的阈值（如候选边 30 / 90 天）写进 `_relations.md` 或 `_scoring.md` 并说明，默认值在回复里列出来历并请用户确认。企业版应用的参数与提示词细则在私有仓库 mindforge-managed-app 的 CLAUDE.md，不写进本仓库。
 
-17. **企业版的设计、脚本、本体不进本仓库**（2026-12-26 用户要求：本仓库是个人版，企业版的设计、文档、脚本、本体只放在私有仓库 mindforge-managed-app）——本体与知识库脚本（`wiki/_relations.md`、`_scoring.md`、`_template_*.md`、`*.ttl`、`wiki/scripts/` 除 `build-articles-search.py`）已 gitignore，本地照常改，post-commit 钩子自动收回私有仓库的 `kb/wiki/`，pre-commit 钩子拦截误暂存；新机器从私有仓库 `scripts/kb.sh overlay` 放回来。文章（含 EKC 系列）是设计思路，可以公开；但不写企业版的代码路径、资源名、存储过程名和参数默认值。
+17. **企业版的设计、脚本、本体不进本仓库**（2026-12-26 用户要求：本仓库是个人版，企业版的设计、文档、脚本、本体只放在私有仓库 mindforge-managed-app）——本体与知识库脚本（`wiki/_relations.md`、`_scoring.md`、`_template_*.md`、`*.ttl`、`wiki/scripts/` 除 `build-articles-search.py`）已 gitignore，本地照常改，post-commit 钩子自动收回私有仓库的 `kb/wiki/`，pre-commit 钩子拦截误暂存；新机器从私有仓库 `scripts/kb.sh overlay` 放回来。文章（含 EKC 系列）是设计思路，可以公开；但**不写**：表名、列名与表结构，存储过程名与索引名，本体的具体写法（前缀、属性命名、OWL / SHACL 写法、规则与脚本的文件名），参数默认值、门槛、权重与公式系数，模型名、部署名、云资源与身份名，同步流水线的实现细节，指向私有仓库的链接；要讲到时用通用说法（"检索存储过程""沿关系展开的查询""段落索引"）。EKC 完整版在私有仓库的 docs/ekc/。私有仓库每天同步时会校验本仓库有没有泄漏这些内容。
 
 - **记忆提权**：Memory 中的行为规则（"必须/禁止"）应提权到 CLAUDE.md 或 Rules；背景知识留在 Memory。详见 `.claude/rules/memory-promotion.md`，使用 `/memory-review` 定期审查。
 
