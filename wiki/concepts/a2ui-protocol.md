@@ -1,7 +1,7 @@
 ---
 title: "A2UI Protocol"
 created: "2026-10-24"
-updated: "2026-11-16"
+updated: "2026-12-27"
 tags:
   - wiki
   - concept
@@ -31,11 +31,11 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[a2ui-protocol-c01]] A2UI 传界面描述而非界面代码——UI 灵活性由 Catalog 决定，安全审查重点从生成代码转到组件白名单与操作授权（待验证 · stale）
-- [[a2ui-protocol-c02]] 结构与数据分离——组件扁平列表 + id 引用便于流式与局部更新，Data Model 改动只发数据不动结构（可用 · stale）
-- [[a2ui-protocol-c03]] Renderer 是协议运行时而非组件库——有组件库 ≠ 有 A2UI Renderer，协议追求交互语义互操作而非像素一致（待验证 · stale）
-- [[a2ui-protocol-c04]] 展示 ≠ 授权——UI 的 Data Model 不是业务数据的权威来源，客户端回传的数据不可信（待验证 · stale）
-- [[a2ui-protocol-c05]] A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然（可用 · stale）
+- [[a2ui-protocol-c01]] A2UI 传界面描述而非界面代码——UI 灵活性由 Catalog 决定，安全审查重点从生成代码转到组件白名单与操作授权（可用 · active）
+- [[a2ui-protocol-c02]] 结构与数据分离——组件扁平列表 + id 引用便于流式与局部更新，Data Model 改动只发数据不动结构（可用 · active）
+- [[a2ui-protocol-c03]] Renderer 是协议运行时而非组件库——有组件库 ≠ 有 A2UI Renderer，协议追求交互语义互操作而非像素一致（可用 · active）
+- [[a2ui-protocol-c04]] 展示 ≠ 授权——UI 的 Data Model 不是业务数据的权威来源，客户端回传的数据不可信（可用 · active）
+- [[a2ui-protocol-c05]] A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -54,6 +54,7 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 ## 冲突与演进
 
 - 2026-10-24：建页（用户 AskUserQuestion 裁决）。深入定义只在 A2UI 协议解析一文，A2A 与 AG-UI 两文引用其定位，补全 MCP / A2A / AG-UI / A2UI 四协议拼图（与 08-04 AG-UI 破例单篇建页同理）。基于官方规范与文档整理，未经自建项目验证，置信度 0.7~0.8。版本快速演进（v1.0 Candidate），版本相关 Claim 需在官方 Renderer 支持 v1.0 后复核。
+- 2026-12-27：Loop⑥ 复核——5 条：确认 2（c03、c04），修订（细节）3（c01、c02、c05：按 2026-12 成为 Current 的 v1.0 更新函数执行位置、`createSurface` 的 `catalogId` 改为可选并可一条消息建完界面、传输通道状态）；结构与数据分离、传输无关等判断不变
 
 ## 关联概念
 

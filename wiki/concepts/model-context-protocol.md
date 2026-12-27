@@ -51,7 +51,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[agent-search-tools-c04]] agent 的外部工具栈可以分四层——检索层找最相关的信息、访问层去具体平台拿原始数据、描述层让 agent 知道工具怎么用、执行层跑命令；按"要什么"选层，而不是在 MCP 与 CLI 之间二选一（待验证 · active）
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（待验证 · stale）
 - [[ai-gateway-c04]] MCP 聚合有两面——多个 server 合成一个入口、按工具授权让 tools/list 只露出允许的；但任一目标起不来整个入口初始化失败（已验证 · active）
-- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（待验证 · stale）
+- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（可用 · active）
 - [[ai-native-design-tools-c01]] Pencil 通过 MCP 实现 AI 主导设计（可用 · active）
 - [[ai-native-design-tools-c04]] Figma 与 Pencil 是分工不是替代——团队协作、精细视觉和设计系统维护留在 Figma，AI 快速出原型和"设计到代码"交给 Pencil，Claude Code 同时连两边的 MCP 做设计资产的双向流转（待验证 · active）
 - [[azure-copilot-ecosystem-c05]] Azure Skills 三层架构——"脑"（Skills）+"眼"（MCP）+"手"（CLI）（可用 · active）

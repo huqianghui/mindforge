@@ -1,7 +1,7 @@
 ---
 title: "AI Gateway"
 created: "2026-11-15"
-updated: "2026-12-13"
+updated: "2026-12-27"
 tags:
   - wiki
   - concept
@@ -46,15 +46,15 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[ai-gateway-c03]] 按 token 限流在响应后结算——跨过阈值的那次请求照样放行，挡住的是下一次；token 限流管平均速度，不是硬上限（已验证 · active）
 - [[ai-gateway-c04]] MCP 聚合有两面——多个 server 合成一个入口、按工具授权让 tools/list 只露出允许的；但任一目标起不来整个入口初始化失败（已验证 · active）
 - [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（已验证 · active）
-- [[ai-gateway-c06]] 网关可以按出身分两类——从现有 API 网关加插件扩展（Kong、APIM、Higress、Envoy AI Gateway）与为 AI 流量新写（agentgateway、LiteLLM）；注册中心不在数据路径上（待验证 · stale）
+- [[ai-gateway-c06]] 网关可以按出身分两类——从现有 API 网关加插件扩展（Kong、APIM、Higress、Envoy AI Gateway）与为 AI 流量新写（agentgateway、LiteLLM）；注册中心不在数据路径上（可用 · active）
 - [[ai-gateway-c07]] LLM proxy 的配置要以 runtime 的 CRD 为唯一来源、单向投影过去——每个 Agent 一把 key、每个 Team 一个 proxy team；proxy 控制台只用来看用量、设 Team 总预算、发集群外的 key（待验证 · stale）
-- [[ai-gateway-c08]] 按 Agent 的月度美元预算同样是软上限——花费在响应后才知道，超了之后拒绝下一次，挡不住单次超支；对人不在时自主运行的常驻 agent 影响更大（待验证 · stale）
-- [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（待验证 · stale）
+- [[ai-gateway-c08]] 按 Agent 的月度美元预算同样是软上限——花费在响应后才知道，超了之后拒绝下一次，挡不住单次超支；对人不在时自主运行的常驻 agent 影响更大（可用 · active）
+- [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（可用 · active）
 - [[ai-gateway-c10]] 网关自身开销在往 Rust 核心迁——LiteLLM 只把格式转换、流式分块、token 计数这类纯数据处理放进 Rust，网络 I/O、鉴权、日志留在 Python，每请求网关开销从约 7.5ms 降到约 0.05ms（可用 · active）
-- [[ai-gateway-c11]] "网关"有两种定义——消费入口与网络边界：AI Gateway 只管改调了它端点的模型和工具流量，Agent Grid 在沙箱外截获已登记成员的全部流量，agent 调 agent 和直连外网也在里面（待验证 · stale）
-- [[ai-gateway-c12]] Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝（待验证 · stale）
-- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（待验证 · stale）
-- [[ai-gateway-c14]] Azure AI Gateway GA 后，后端不限于 Azure、身份与凭据留在网关、观测按 OTLP 导出；但网络隔离多数还在预览，按网关收固定月费意味着拆得越细越贵（待验证 · stale）
+- [[ai-gateway-c11]] "网关"有两种定义——消费入口与网络边界：AI Gateway 只管改调了它端点的模型和工具流量，Agent Grid 在沙箱外截获已登记成员的全部流量，agent 调 agent 和直连外网也在里面（可用 · active）
+- [[ai-gateway-c12]] Agent Grid 把 agent 当不可信的内部人、在沙箱外按身份管出站——短期 SPIFFE 证书走 mTLS，五类策略首条命中，对成员配了任一过滤策略其余流量即默认拒绝（可用 · active）
+- [[ai-gateway-c13]] agentgateway 是通用 HTTP 和 gRPC 数据面、原生支持 LLM、MCP、A2A 三类流量——跨在平台治理和运行时之间，不属于 agent runtime，也不做注册发现、托管和身份（可用 · active）
+- [[ai-gateway-c14]] Azure AI Gateway GA 后，后端不限于 Azure、身份与凭据留在网关、观测按 OTLP 导出；但网络隔离多数还在预览，按网关收固定月费意味着拆得越细越贵（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -84,6 +84,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 - 2026-11-15：候选自 11-15 harvest 提出（08 补充专文定义 + 07 / 10 / 04 使用 + 系列外 LiteLLM / APIM 用例），本次 `/extract-knowledge` 按三条门槛建页。产品对照只作 Claim 证据，不建产品页。
 - 出站网关的凭据注入、证书认身份等论断保留在 [[credential-out-of-sandbox]]，本页只讲角色划分与网关自身的行为。
+- 2026-12-27：Loop⑥ 复核——9 条：确认 5（c06、c09、c11、c12、c13），修订（细节）2（c08：LiteLLM 预算拒绝状态码与预算预留；c14：Azure AI Gateway 免费额度按订阅共享），待定 2（c02 双跳分工、c07 CRD 单向投影，都需要新的实测）
 
 ## 关联概念
 
