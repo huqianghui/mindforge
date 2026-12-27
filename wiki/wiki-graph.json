@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "stats": {
     "nodes": 207,
     "links": 900,
@@ -33,11 +33,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.66,
+      "avg_confidence": 0.71,
       "grade_counts": {
         "已验证": 2,
-        "可用": 3,
-        "待验证": 5
+        "可用": 5,
+        "待验证": 3
       },
       "claims": [
         {
@@ -79,15 +79,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-27",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "Skill 只声明\"我能做竞争分析\"，不规定 `analyze(a, b)` 参数，调用方仍发 Message、输入由 Agent 自己理解；Skill 供其他 Agent **选择**，而不只是调用——这是它与 OpenAPI operation 不等价的地方。`/.well-known/agent-card.json` 只是约定入口，调用方仍须先知道域名，企业规模下靠 Registry/Catalog（规范把 Well-Known、Registry、预配置地址并列为三种发现方式）。认证后才给的信息放 Extended Agent Card。依据为 1.0 官方规范。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-20",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -102,9 +102,16 @@
               "stance": "支持",
               "source": "[A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)",
               "note": "Agent Card 与 Skill 定义"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/)",
+              "note": "8.2 节并列 Well-Known URI、Registries/Catalogs、Direct Configuration 三种发现方式；AgentSkill 只有 id、name、description、tags、examples、输入输出模式，没有参数签名；Get Extended Agent Card 必须认证"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/)（8.2 发现机制、4.4.5 AgentSkill、13.3 Extended Agent Card 访问控制）",
           "about_relations": [],
           "relations": []
         },
@@ -116,15 +123,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-27",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "JSON-RPC `id` 标识一次调用，`task.id` 标识一个工作单元，`contextId` 串起同一段协作的多轮消息与多个任务。八个状态里两个中断态（`INPUT_REQUIRED` / `AUTH_REQUIRED`）是 REST 最难自然表达的：任务没失败，只是在等对方，带同一 `taskId` + `contextId` 再发 `SendMessage` 即续上。取结果有轮询 / 流式（SSE，推的是任务状态与产物更新，≠ 模型 token 流）/ 推送三种；推送只做提醒，回调端点必须白名单（否则即 SSRF），权威状态仍以 `GetTask` + 持久化 Task 记录为准。Message 管交流、Task 管工作、Artifact 是产出（可同时给人看的文本和给下游 Agent 的结构化数据）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-20",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -139,9 +146,16 @@
               "stance": "支持",
               "source": "[A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)",
               "note": "Task 生命周期与 ID"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/)",
+              "note": "阻塞调用等到终态或 INPUT_REQUIRED / AUTH_REQUIRED 两个中断态返回；3.4.1 contextId 把多个 Task 与 Message 归组；3.5.2 task 生命周期独立于任一条流；4.3 / 13.2 要求校验 webhook URL 防 SSRF、推荐白名单"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/)（3.4 多轮与 ID、3.5 更新投递、13.2 推送安全）",
           "about_relations": [],
           "relations": []
         },
@@ -172,7 +186,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-27 待定——依据：[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/) 只定义 Task 状态与“Opaque Execution”原则，对持久化执行、崩溃恢复和工作流引擎没有任何表述；规范不提不能当作支持，本轮没有找到正面说明这条边界的一手来源",
           "about_relations": [],
           "relations": []
         },
@@ -184,15 +198,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "规范（1.0）、六种语言官方 SDK、Inspector 与 TCK 已就绪；Registry 方面 Nacos 3.1+ 原生支持 A2A Agent Card（检索仍以名称匹配为主，按 Skill 标签检索在规划中），Consul / Eureka 需挂元数据或在其上建 Catalog；Gateway 基本是\"现有网关 + A2A 适配\"（SSE 长连接、`A2A-Version` / `tenant` / `traceparent` 透传、Task ID 入日志），\"能代理 HTTP ≠ 支持 A2A\"。因为没有标准 Registry API，即使都\"支持 A2A\"不同产品也不能互换，建议自定义 `registerAgent / searchAgents / resolveEndpoint` 等企业接口，具体实现关进适配器。",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "规范（1.0）、六种语言官方 SDK、Inspector 与 TCK 已就绪；Registry 方面 Nacos 3.1 起原生支持 A2A Agent Card，3.3 起升级为通用 Agent 资源管理（RAD 提供搜索、发现、订阅），可按名称子串、业务标签、调用协议筛选，但仍不对 Agent Card 里的 skills 做语义检索，Consul / Eureka 需挂元数据或在其上建 Catalog；Gateway 基本是\"现有网关 + A2A 适配\"（SSE 长连接、`A2A-Version` / `tenant` / `traceparent` 透传、Task ID 入日志），\"能代理 HTTP ≠ 支持 A2A\"。因为没有标准 Registry API，即使都\"支持 A2A\"不同产品也不能互换，建议自定义 `registerAgent / searchAgents / resolveEndpoint` 等企业接口，具体实现关进适配器。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -200,9 +214,30 @@
               "stance": "支持",
               "source": "[[企业级A2A方案：从微服务治理到Agent互操作层]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Agent 发现（A2A 官方）](https://a2a-protocol.org/latest/topics/agent-discovery/)",
+              "note": "“The current A2A specification does not prescribe a standard API for curated registries”"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2A 官方仓库 README](https://github.com/a2aproject/A2A)",
+              "note": "官方 SDK 为 Python、Go、JS、Java、.NET、Rust 六种；a2a-inspector、a2a-tck 仓库仍在维护"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Nacos Agent 管理](https://nacos.io/docs/next/manual/user/ai/agent-registry)",
+              "note": "3.3（2026-10-29 发布，当前 3.3.1）升级为 Agent 资源管理与 RAD；Search 的条件是名称子串、业务标签、协议，文档明确“不能等同于对 AgentCard 内任意 skills 或描述执行语义搜索”"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[Nacos Agent 管理](https://nacos.io/docs/next/manual/user/ai/agent-registry)（Nacos 3.3 的检索能力）、[Agent 发现（A2A 官方）](https://a2a-protocol.org/latest/topics/agent-discovery/)（无标准 Registry API）；判断不变",
           "about_relations": [],
           "relations": []
         },
@@ -214,15 +249,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-27",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "方法名 `message/send` → `SendMessage` 等；去掉 `kind` 改按 JSON 成员名区分；三种 Part 统一为 `text` / `data` / `url` / `raw` 四选一；枚举改为 `TASK_STATE_*` / `ROLE_*`；顶层 `url` 搬进有序列表 `supportedInterfaces[]`（每项自带 binding 与 `protocolVersion`，这也是向后兼容方案：同时暴露 1.0 与 0.3 两个 interface）；新增原生 `tenant`、Agent Card JWS 签名、Device Code 与 PKCE，移除 implicit / password 流。部分托管平台仍只支持 0.3 方法名，选型时须逐个确认对端版本。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-20",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -237,9 +272,16 @@
               "stance": "支持",
               "source": "[What's New in A2A Protocol v1.0](https://a2a-protocol.org/latest/whats-new-v1)",
               "note": "0.3 到 1.0 的破坏性改名"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[What's New in A2A Protocol v1.0](https://a2a-protocol.org/latest/whats-new-v1/)",
+              "note": "message/send→SendMessage 等改名、去掉 kind 改按成员名区分、枚举改 TASK_STATE_*、protocolVersion 移入 supportedInterfaces[] 每一项、新增 tenant、JWS 签名、Device Code 与 PKCE、移除 implicit / password 流，逐项一致；末句“部分托管平台只支持 0.3”本轮未逐个核对"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[What's New in A2A Protocol v1.0](https://a2a-protocol.org/latest/whats-new-v1/)",
           "about_relations": [],
           "relations": []
         },
@@ -251,15 +293,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "用户、调用方 Agent 的工作负载身份、实际访问后端的执行身份要分别授权；代表用户时用 OAuth 2.0 Token Exchange 拿受众收窄的新 Token，工具调用前在策略执行层重新授权——\"prompt 里写了不要访问其他部门数据\"不是安全边界。Catalog 检索坚持\"注册中心检索 + 权限过滤 + 语义匹配\"，不把几百张 Card 丢给 LLM 自由挑：技术上最合适的 Agent 不代表调用方有权使用。准入门禁三者分开验收：协议兼容（TCK）≠ 安全合规 ≠ 业务质量。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -267,9 +309,23 @@
               "stance": "支持",
               "source": "[[企业级A2A方案：从微服务治理到Agent互操作层]]",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/)",
+              "note": "第 7 节：身份在协议层处理、凭据带外获取、服务端对每个请求认证并按自身策略授权；13.1 要求每次操作都做授权并按调用方边界收窄结果"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Enterprise Implementation of A2A](https://a2a-protocol.org/latest/topics/enterprise-ready/)",
+              "note": "授权依据的身份可以是最终用户、客户端应用或两者；agent 访问后端前要做数据与操作级授权、最小权限。OAuth Token Exchange 是本条的实现建议，规范没有规定"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/) 第 7、13 节，[Enterprise Implementation of A2A](https://a2a-protocol.org/latest/topics/enterprise-ready/)",
           "about_relations": [],
           "relations": []
         },
@@ -415,11 +471,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.6,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 2,
-        "待验证": 3
+        "可用": 5,
+        "待验证": 0
       },
       "claims": [
         {
@@ -430,15 +486,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "三种做法对比：传统前端灵活性取决于预先实现的页面；LLM 生成 HTML/JS 灵活但往往需要执行任意代码、需额外沙箱；A2UI 协议禁止执行任意代码，同一份描述交给各端 Renderer。Action 是\"声明一个操作名 + 上下文\"，组件也只能调用客户端预注册的 `functionCall`，Agent 无法注入新脚本。价值在\"换成按团队聚合\"\"改成折线图\"这类**动态组合 UI** 的场景；永远只有一个固定 Dashboard 的应用，直接写组件最简单。",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "三种做法对比：传统前端灵活性取决于预先实现的页面；LLM 生成 HTML/JS 灵活但往往需要执行任意代码、需额外沙箱；A2UI 协议禁止执行任意代码，同一份描述交给各端 Renderer。Action 是\"声明一个操作名 + 上下文\"，组件也只能调用 Catalog 里预先登记的函数（v1.0 起函数可以在客户端执行，也可以经 `callAgentFunction` 交给 agent 执行，但都必须在 Catalog 中定义），Agent 无法注入新脚本。价值在\"换成按团队聚合\"\"改成折线图\"这类**动态组合 UI** 的场景；永远只有一个固定 Dashboard 的应用，直接写组件最简单。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -446,9 +502,23 @@
               "stance": "支持",
               "source": "[[A2UI协议解析]]",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)",
+              "note": "v1.0 为 Current（2026-12-15 更新）；函数是 Catalog 定义的抽象，“avoid sending raw executable code across the wire”，agent 只能调用 allowedCallers 允许的函数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Actions, Events and Functions](https://a2ui.org/concepts/actions-and-functions/)",
+              "note": "函数可在 renderer 本地执行，或经 callAgentFunction 在 agent 侧执行；v0.9.1 的 functionCall 只在 renderer 本地执行"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)、[Actions, Events and Functions](https://a2ui.org/concepts/actions-and-functions/)；按 v1.0 改函数的执行位置说明，判断不变",
           "about_relations": [],
           "relations": []
         },
@@ -460,15 +530,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-27",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "v0.9 消息：`createSurface`（强制 `catalogId`）、`updateComponents`、`updateDataModel`、`deleteSurface`，回传 `action`；v0.8 消息名完全不同（`beginRendering`、`surfaceUpdate`、`userAction`），不同版本示例不能混用。组件以邻接表形式下发，可逐个流式、局部更新而不必重发整棵树；用户输入只改本地 Data Model、不触发网络请求，直到 action 触发时 `context` 按 path 取值发回。Top 10 柱状图案例里\"只看上海团队\"只需再发 `updateDataModel`，图表就地刷新；排序切换这类纯展示交互留在前端，不必绕回 Agent。",
+          "status": "active",
+          "evidence": "v0.9 消息：`createSurface`（强制 `catalogId`）、`updateComponents`、`updateDataModel`、`deleteSurface`，回传 `action`；v0.8 消息名完全不同（`beginRendering`、`surfaceUpdate`、`userAction`），不同版本示例不能混用。当前版本 v1.0（2026-12 标为 Current）保留这四条消息，`createSurface` 的 `catalogId` 改为可选、作为该 Surface 的默认 Catalog，并允许一条消息带上组件和初始数据，另加 `callRendererFunction` / `callAgentFunction` 双向函数调用；组件仍是扁平列表加 id 引用。组件以邻接表形式下发，可逐个流式、局部更新而不必重发整棵树；用户输入只改本地 Data Model、不触发网络请求，直到 action 触发时 `context` 按 path 取值发回。Top 10 柱状图案例里\"只看上海团队\"只需再发 `updateDataModel`，图表就地刷新；排序切换这类纯展示交互留在前端，不必绕回 Agent。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-20",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -483,9 +553,23 @@
               "stance": "支持",
               "source": "[A2UI Protocol v0.9](https://a2ui.org/specification/v0.9-a2ui)",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)",
+              "note": "updateComponents 仍是“flat list … adjacency list”；updateDataModel 单独更新数据"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/)",
+              "note": "catalogId 在 createSurface 上保留为可选默认值；组件与初始数据可直接放进 createSurface；新增双向函数调用消息"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)、[A2UI v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/)；补 v1.0 的消息变化，结构与数据分离的判断不变",
           "about_relations": [],
           "relations": []
         },
@@ -497,15 +581,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "三层逻辑划分：Protocol Runtime（解析、校验、Surface 生命周期、按序增量更新）、Component Adapter（协议组件映射到框架组件、数据绑定、操作转 action）、View Library（企业 Design System 真正绘制）。官方 Web 实现把前两层共性抽成 `@a2ui/web_core`，React / Angular / Lit 复用——协议逻辑共享、UI 适配分开，减少 Renderer 间行为差异。已有 React 组件库的企业：选定协议版本 → 挑适合动态组合的组件定义自有 Catalog → 基于 web_core 写适配 → 建测试。A2UI 不要求重做组件，要求一层能理解协议的 Renderer。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -513,9 +597,16 @@
               "stance": "支持",
               "source": "[[A2UI协议解析]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI SDKs](https://a2ui.org/concepts/sdks/)",
+              "note": "官方 SDK 分 Core、Agent、Renderer 三层；TypeScript Core 包 `@a2ui/web_core` 支持 v0.8、v0.9.1、v1.0，Renderer SDK 覆盖 Flutter、React、Lit、Angular、SwiftUI、Jetpack Compose；社区 React、Ember 渲染器也基于 web_core"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[A2UI SDKs](https://a2ui.org/concepts/sdks/)、[A2UI 渲染器生态](https://a2ui.org/ecosystem/renderers/)",
           "about_relations": [],
           "relations": []
         },
@@ -527,15 +618,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "要分清三件事：Agent 能不能展示这个按钮、当前用户能不能看到它、当前用户能不能真正执行操作。点击按钮只证明用户触发了一个 UI 操作，\"按钮不显示\"也不能当授权机制；Data Model 里带回来的客户 ID 后端要重新校验。`sendDataModel` 开启后整个 Surface 数据模型随 action 发给 Agent 及中间编排层，不该让 Agent 看到的数据不要放进去。A2UI 限制了组件与交互能力，但不单独解决 Prompt Injection；Catalog 里若放了 `ExecuteCommand` 这类组件，协议也救不了。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -543,9 +634,16 @@
               "stance": "支持",
               "source": "[[A2UI协议解析]]",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)",
+              "note": "sendDataModel 为 true 时，renderer 在发给 agent 的每条消息元数据里带上整个 Surface 的数据模型（默认 false）；授权与回传数据校验是本条的设计推论，规范未单独规定"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)（createSurface 的 sendDataModel 说明）",
           "about_relations": [],
           "relations": []
         },
@@ -558,15 +656,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-27",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "传输状态：A2A（扩展，稳定）、AG-UI（稳定，CopilotKit 自动把 A2UI 消息转成 AG-UI 事件）、MCP（v1.0 定义了绑定）、REST（规划中）、WebSocket/SSE（提案）。常见误解\"A2UI 只管 Agent→UI、AG-UI 管 UI→Agent\"不准确：A2UI 自己就定义了 action 回传。两个易混边界：AG-UI 的 Tool Call 事件只是把调用过程**展示**给前端，≠ MCP；AG-UI 的应用状态 ≠ A2UI 的 Data Model，不要默认完全同步。类比：A2UI 类似 HTML，Renderer 类似浏览器，AG-UI 是面向 Agent 应用的事件通信协议。",
+          "status": "active",
+          "evidence": "传输状态：A2A（扩展，稳定）、AG-UI（稳定，CopilotKit 自动把 A2UI 消息转成 AG-UI 事件）、MCP（v1.0 定义了绑定）、也可以走 HTTP POST 这类请求响应通道或 WebSocket、gRPC、SSE 这类双向流通道（v1.0 规范把两类都写成可用的交互模式）。常见误解\"A2UI 只管 Agent→UI、AG-UI 管 UI→Agent\"不准确：A2UI 自己就定义了 action 回传。两个易混边界：AG-UI 的 Tool Call 事件只是把调用过程**展示**给前端，≠ MCP；AG-UI 的应用状态 ≠ A2UI 的 Data Model，不要默认完全同步。类比：A2UI 类似 HTML，Renderer 类似浏览器，AG-UI 是面向 Agent 应用的事件通信协议。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-20",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -581,9 +679,23 @@
               "stance": "支持",
               "source": "[A2UI Concepts Overview](https://a2ui.org/concepts/overview)",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)",
+              "note": "Transport bindings：A2UI 与传输无关，AG-UI 是“standard transport binding”，另有 A2A 扩展；Transport Interaction Patterns 写明请求响应与双向流两类通道都可承载；action 由 renderer 回传给 agent"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[A2UI v1.0 MCP Extension](https://a2ui.org/specification/v1.0-mcp-extension-specification/)",
+              "note": "MCP 绑定随 v1.0 发布"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[A2UI Protocol v1.0](https://a2ui.org/specification/v1.0-a2ui/)；REST、WebSocket/SSE 的状态按 v1.0 更新，判断不变",
           "about_relations": [
             {
               "source": "a2ui-protocol",
@@ -7521,11 +7633,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 14,
-      "avg_confidence": 0.6,
+      "avg_confidence": 0.73,
       "grade_counts": {
         "已验证": 3,
-        "可用": 1,
-        "待验证": 10
+        "可用": 8,
+        "待验证": 3
       },
       "claims": [
         {
@@ -7598,7 +7710,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-27 待定——依据：本条是设计推论（原文注明未做双跳实测），各网关官方文档只能证明单个产品的能力，证明不了“按会话身份在哪一跳被认出来”的分工；需要双跳实测才能下结论",
           "about_relations": [],
           "relations": []
         },
@@ -7728,15 +7840,15 @@
           ],
           "source": "AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "前一类沿用已有网关的运维、计费与门户，MCP / A2A 能力看版本与授权；后一类为 MCP、A2A 这类有状态双向流协议从头设计。Nacos 是注册中心，托管 AgentCard 与 MCP server 元数据，提供搜索、发现、订阅，请求不经过它——解决\"找得到\"，AI 网关解决\"调得通、管得住\"；阿里生态里与之配对的网关是 Higress。能力来自各项目文档，除 agentgateway 外未实测，版本间变化快。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7751,9 +7863,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Nacos Agent 管理](https://nacos.io/docs/next/manual/user/ai/agent-registry)",
+              "note": "“实际的消息、任务和流式调用由 Agent 应用及其协议客户端完成”，注册中心不在数据路径上"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)",
+              "note": "对比“Traditional API gateways … such as Envoy, were built … for RESTful microservices”，agentgateway 为 MCP 这类有状态协议设计"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[Nacos Agent 管理](https://nacos.io/docs/next/manual/user/ai/agent-registry)、[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)",
           "about_relations": [],
           "relations": []
         },
@@ -7783,7 +7909,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-27 待定——依据：[LiteLLM Virtual Keys](https://docs.litellm.ai/docs/proxy/virtual_keys) 只能印证 key 挂单个 team_id；operator 单向投影、控制台改动被调和覆盖等是自建 runtime 的行为，本轮没有新的实测，无法复核",
           "about_relations": [],
           "relations": []
         },
@@ -7795,15 +7921,15 @@
           ],
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "与上面\"token 限流在响应后结算\"是同一机制在美元维度上的表现：放行还是 402（预算用完）/ 429（超限流）由 key 上的规则决定。常驻 agent 可能在人下线后跑满一整晚，单次与夜间的超支都挡不住。Team 总预算只能在 LiteLLM 控制台手工设，CRD 里没有声明式写法。要硬上限，仍需请求进来时先做预算检查或把 max_tokens 纳入策略。",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "与上面\"token 限流在响应后结算\"是同一机制在美元维度上的表现：放行还是拒绝由 key 上的规则决定，超限流返回 429；预算用完的状态码随版本变化，当前官方文档默认 422 `budget_exceeded`、路由层预算返回 429。LiteLLM 新增的预算预留（budget reservation）会先扣住请求的估算花费，能减少并发超支，官方说明仍不是硬上限。常驻 agent 可能在人下线后跑满一整晚，单次与夜间的超支都挡不住。Team 总预算只能在 LiteLLM 控制台手工设，CRD 里没有声明式写法。要硬上限，仍需请求进来时先做预算检查或把 max_tokens 纳入策略。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7818,9 +7944,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Budgets and spend limits（LiteLLM）](https://docs.litellm.ai/docs/proxy/users)",
+              "note": "调用前按数据库里已记的花费检查预算，超了才拒绝；budget reservation“reduces concurrent overspend without making the cap a hard ceiling”"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[Budgets and spend limits（LiteLLM）](https://docs.litellm.ai/docs/proxy/users)；更新状态码与预算预留说明，软上限的判断不变",
           "about_relations": [],
           "relations": []
         },
@@ -7833,15 +7966,15 @@
           ],
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "LiteLLM 的 Agents 模块用 A2A Agent Card 登记外部 agent，客户端按 A2A 调 LiteLLM 再转发，按 agent 记用量、提供 kill switch、可绑定 Entra 应用身份——对应三种角色里的 agent 网关。常驻实现的 Agent 是一个 Pod + HOME 盘 + 一把 key，对外是 Web 界面和 OpenAI 兼容接口；集群上查到 operator 不往注册表写任何东西、注册数为 0，ingress 也没暴露 A2A 端点。手工登记会出现两份互不知道对方的 Agent 清单；Guardrails、MCP 网关、Tool Policies 同样按\"能力复用、配置来源仍是 CRD\"接入。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7849,9 +7982,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Agent Gateway (A2A Protocol)（LiteLLM）](https://docs.litellm.ai/docs/a2a)",
+              "note": "按 A2A 登记并调用 agent，控制哪些 team / key 能调、按 agent 记花费，可通过 Agent Identity 接 Okta 或 Microsoft Entra；集群内 operator 不写注册表是本人观察，本轮未重测"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[Agent Gateway (A2A Protocol)（LiteLLM）](https://docs.litellm.ai/docs/a2a)",
           "about_relations": [
             {
               "source": "ai-gateway",
@@ -7906,15 +8046,15 @@
           ],
           "source": "Agent基础设施系列06：Fleet-Management与Agent-Platform的区别",
           "first_seen": "2026-11-26",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "网关又可按管到哪层分 LLM、AI、Agent 三档；A2A 放不放进网关，取决于把网关当成消费入口还是网络边界。提示词注入最危险的后果恰恰是让 agent 连它不该连的地方，绕开消费入口的流量只有网络边界能管。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7929,9 +8069,23 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列08：Agent-Grid的网络层管控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
+              "note": "在沙箱外截获已登记成员的流量，agent 无法绕开；未登记的工作负载不受影响"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "旁证",
+              "source": "[Azure AI Gateway is now generally available](https://techcommunity.microsoft.com/blog/integrationsonazureblog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644)",
+              "note": "AI Gateway 管的是应用按别名调它的模型与工具调用"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
           "about_relations": [],
           "relations": []
         },
@@ -7944,15 +8098,15 @@
           ],
           "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
           "first_seen": "2026-11-26",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "五类：FQDN、URL、MCP 工具、TLS 检查、Prompt Shields，不改 agent 代码也不装 sidecar。limited preview 边界：只支持 ACI 沙箱组和 AKS（不支持 Foundry hosted agent、ACA、Copilot Studio），每个 grid 最多 100 个成员，工作负载身份还没接 Entra Agent ID；第一次配很容易把模型调用一起断掉。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7960,9 +8114,23 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列08：Agent-Grid的网络层管控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[What is Azure Agent Grid?（Limitations）](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
+              "note": "仍为 limited preview；SPIFFE 短期 X.509 证书 + mTLS；只支持 ACI 沙箱组（公网 IP）与 AKS，不支持 Foundry hosted agent、ACA、Copilot Studio；每 grid 100 成员；工作负载身份未接 Entra Agent ID"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[配置 Azure Agent Grid](https://learn.microsoft.com/zh-cn/azure/agent-grid/configure-agent-grid)",
+              "note": "五类策略；第一条适用的策略起决定作用；成员适用 FQDN、URL 或 MCP 策略时其余流量默认拒绝"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)、[配置 Azure Agent Grid](https://learn.microsoft.com/zh-cn/azure/agent-grid/configure-agent-grid)",
           "about_relations": [
             {
               "source": "ai-gateway",
@@ -7983,15 +8151,15 @@
           ],
           "source": "agentgateway的定位与扩展机制",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "维护者明确把注册发现交给 agentregistry、托管交给 kagent。内置不够时有七类扩展点，协议大多沿用 Envoy 的 ext_authz、ext_proc 和限流服务，另有 HTTP 回调式内容防护与模型选择、按 MCP 语义处理工具调用的 ExtMCP；扩展失败时一律默认拒绝。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7999,9 +8167,30 @@
               "stance": "支持",
               "source": "[[agentgateway的定位与扩展机制]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)",
+              "note": "“a general-purpose HTTP and gRPC data plane”，同一代理承载 LLM、MCP、A2A 流量"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[agentgateway FAQs](https://agentgateway.dev/docs/standalone/latest/documentation/faqs/)",
+              "note": "agentgateway 假设 MCP server 与 agent 已存在，开发与运行交给 kagent"
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Agent Registry and Discovery（agentgateway#2254）](https://github.com/agentgateway/agentgateway/issues/2254)",
+              "note": "维护者：注册发现放在 aregistry.ai 这类上层项目；七类扩展点本轮未逐项重核"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 确认——依据：[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)、[agentgateway FAQs](https://agentgateway.dev/docs/standalone/latest/documentation/faqs/)",
           "about_relations": [
             {
               "source": "ai-gateway",
@@ -8024,15 +8213,15 @@
           ],
           "source": "Agent基础设施系列05：完整Agent方案的三条路线",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "后端可以是 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 或任意 OpenAI 兼容端点，对外提供 OpenAI 兼容与 Anthropic Messages 两种格式；工具调用支持 OBO；成本上限是估算花费达到预算后拒绝新请求，和其他网关一样是软上限。入站 Private Link、VNet 集成是预览，GA 时可用的是 IP 过滤与托管身份；每网关每月前 10,000 次请求免费，之后 500 美元每月含 1,000 万次，2027-01-01 起实际收费，GA 区域列表里没有中国区。",
+          "last_updated": "2026-12-27",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "后端可以是 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 或任意 OpenAI 兼容端点，对外提供 OpenAI 兼容与 Anthropic Messages 两种格式；工具调用支持 OBO；成本上限是估算花费达到预算后拒绝新请求，和其他网关一样是软上限。入站 Private Link、VNet 集成是预览，GA 时可用的是 IP 过滤与托管身份；每个订阅每月前 10,000 次请求免费（订阅内所有网关共享），之后 500 美元每月含 1,000 万次，2027-01-01 起实际收费，GA 区域列表里没有中国区。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-27",
           "evidence_items": [
             {
               "kind": "推断",
@@ -8040,9 +8229,16 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列05：完整Agent方案的三条路线]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-27",
+              "stance": "支持",
+              "source": "[Azure AI Gateway is now generally available](https://techcommunity.microsoft.com/blog/integrationsonazureblog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644)",
+              "note": "后端列表、OpenAI 兼容与 Anthropic Messages、OBO、OTLP 导出一致；Private Link 与 VNet 集成仍标 preview；17 个区域无中国区；超 1 万次后每网关每月 500 美元含 1000 万次，2027-01-01 起收费；免费额度在价格表脚注写明按订阅、所有网关共享（开头一句写的是 per gateway，以脚注为准）"
             }
           ],
-          "review": "",
+          "review": "2026-12-27 修订（细节）——依据：[Azure AI Gateway is now generally available](https://techcommunity.microsoft.com/blog/integrationsonazureblog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644)；免费额度改为按订阅共享，按网关收月费的判断不变",
           "about_relations": [],
           "relations": []
         }
@@ -16370,7 +16566,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-10-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "宿主播放器（`play.managedapps.cloud.microsoft`，持有 token）→ 加载器 iframe（`…powerplatformusercontent.com/_platform/app/loader`，公开空壳）→ 应用 iframe。宿主校验 apiId 与连接的 runtimeUrl 后才注入凭据转发；应用文件本身在认证后面（未登录 401）。由此推出：不能嵌网页聊天（`frame-src 'self'`）、不能直连外部 API、不能用 Web Worker、依赖必须打包；应用能访问的外部世界就是 `ms.config.json` 里登记的 Connector。\"向内用 iframe 关住应用、向外用 CSP 不让应用开口子\"方向相反、目的相同。`host-mediated-sandbox` 通用模式未单独建页（HOLD）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -16413,7 +16609,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-10-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "`getUser` 只给三个字段，`getContext()` 只有 appId、environmentId、sessionId；DataClient 不抛异常要查 `success`；`ms app add data-source` 一条命令做三件事（在租户建连接、改 `ms.config.json`、生成强类型代码，两者都要入库）。本地用 `ms app dev` 接宿主，纯 Vite 下要降级。知识库应用的洞察、建议、统计、演进四页零 Connector：同步脚本一次写出五个静态 JSON，前端只做筛选聚合，建议页是以数据自身日期为基准的固定阈值纯函数规则——所有数字在 deploy 时固定，页面须标明生成时间与来源版本。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -16450,7 +16646,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-11-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "检索在浏览器里做（英文词 + 中文二元组、idf × 字段权重），提示词约定 SOURCES + 行内 `[n]` + `RELATED:` 行由应用解析。Work IQ：以用户身份调 M365 Copilot，回答要剥六层包装，首次授权约 74 秒、之后 15~20 秒，要求每人有 Copilot 许可证，提示词里的网址会被抽成 grounding 文件（要去掉）。Azure OpenAI：只能用 API Key 共享连接（Entra 连接报 AADSTS50011），部署名是每次调用的参数，同问题 4.6 秒、快 3~5 倍，成为默认后端。Copilot Studio agent：Connector 回调式、Work IQ `agentId` 被忽略，四种 harness 都调不到（详见 [[copilot-studio]]）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -16508,7 +16704,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-10-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "Dataverse 原计划被租户 DLP 挡住：`ms app add data-source` 跳过全部写入动作，SDK 通用写入返回 404。App state 是实验性同源接口，不经 Connector、不受 DLP，按用户隔离由平台强制，但不加 `x-ms-ownership: perUser` 就是全员共享（A 的进度会被 B 覆盖）；本地 dev 不提供接口只能部署后验证；PUT 是整条覆盖，前端本机先写、云端去抖写。连带后果：App state 写得进去但触发不了 workflow，能触发 workflow 的 Dataverse 又写不进去——\"应用写表、workflow 调 agent\"的异步方案卡在存储上。不要手工把被屏蔽的动作补回数据源描述（等于绕过 DLP）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -16894,7 +17090,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-10-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "所以解决方案、发布者前缀、安全角色、导出导入都是现成的；创建时的 Solution 决定前缀，schema name 是唯一逻辑名、创建后不能改。模型、指令、Web Search 存在 `<schema>.gpt.default` 这一行的 `data` 列（YAML，显示名 GPT Chat Latest 存为 `modelNameHint: GPT56Chat`）；Allow ungrounded 存在 `bots.configuration` 的 `aISettings.useModelKnowledge`。两次实测：浏览器自动化往指令编辑器粘贴/键入，YAML 变成上百到上千个按字符编号的键（`0: k`、`1: i`…），模型字段变 `{}`；直接 PATCH `data` 修好。延伸做法：把指令、topic、开关放进独立仓库，经 Dataverse Web API 写入，门户只看不改（agent-as-code）。例外：Copilot Chat 声明式 agent 不在 `bot` 表里（见下）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -22674,7 +22870,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-11-07",
           "confidence": 0.5,
-          "status": "active",
+          "status": "stale",
           "evidence": "时间线：2026-03 Agent Service GA（带私网、Voice Live 与评测）；6 月 Toolboxes、Memory 进 Preview，发布到 Teams / M365 Copilot；7–8 月 Hosted Agent、Voice Live 集成、Toolboxes GA；Workflows 定于 2026-12-01 退役，托管的可视化编排这条路 Foundry 不走了。10 月底 Microsoft Copilot harness in Foundry 公开预览：agent 定义里 `harness.type` 设为 `microsoft_copilot_preview`，Microsoft 运行 agent loop 和沙箱，开发者声明式提供 skills、工具和指令，可用 azd 部署、定义与代码同进版本库——介于 Prompt Agent（全托管、黑盒 planner）和 Hosted Agent（自带框架）之间，用的是 GitHub Copilot / Copilot Studio 同一套 harness。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -53917,7 +54113,7 @@
           "first_seen": "2026-10-27",
           "last_updated": "2026-10-29",
           "confidence": 0.75,
-          "status": "active",
+          "status": "stale",
           "evidence": "官方判断原则是一条从轻到重的光谱：任务长度、执行路径能否提前写清、上下文有界还是大文件大数据、对可预测性的要求、延迟与费用承受度。迁移 = 重新架构（先定义任务、边界、评估标准，再把 topics / flows / 变量映射到 instructions、skills、tools、workflows、memory）。判断示例：企业内部\"基于知识库文章带引用回答\"→ Standard。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -57445,7 +57641,7 @@
       "evidence": [
         "ai-gateway-c12"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "ai-gateway",
