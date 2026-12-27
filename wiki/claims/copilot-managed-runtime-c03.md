@@ -16,7 +16,7 @@ tags:
 - **最近核实**：2026-10-27
 - **等级**：已验证
 - **置信度**：0.9
-- **状态**：active
+- **状态**：stale
 - **时效类别**：产品与服务
 - **证据**：
   - 本人实测｜2026-10-27｜支持｜[[Copilot-Managed-Runtime系列03：宿主沙箱与安全边界]]｜n=3（未登录访问 / 与 /content/manifest.json 返回 401，/_platform/app/loader 返回 200）
@@ -28,3 +28,4 @@ tags:
 
 - 2026-12-23 11:15｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 本人实测/支持、推断/支持｜等级 （无）→已验证；置信度 0.8→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c193f0db
 - 2026-12-25 14:23｜/edge-claims｜关于 copilot-managed-runtime→copilot-managed-runtime、credential-out-…；关于关系 （无）→copilot-managed-runtime `contrasts` cre…｜不变｜边 Claim 归位：宿主中介沙箱是另一种隔离与出口方案（2026-12-25 第三轮，用户确认准则）｜校验 0045ae64
+- 2026-12-27 19:23｜claims.py score｜只重算派生字段｜状态 active→stale｜按 wiki/_scoring.md 重算派生字段｜校验 2b5ff07e

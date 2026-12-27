@@ -38,10 +38,10 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[copilot-managed-runtime-c01]] Managed Runtime 是企业内部交互应用的托管层——平台承担身份、分享与治理，代价是没有自有域名、后端只能靠 Connector、需额外许可（待验证 · stale）
 - [[copilot-managed-runtime-c02]] 平台把"发布"和"扩散"分开管——新应用默认私有、无需管理员审批是设计；三条认证链路各管一段，凭据都不进仓库（已验证 · stale）
-- [[copilot-managed-runtime-c03]] 宿主中介沙箱——应用被装进两层 iframe、放在独立 usercontent 子域名下，CSP 把 fetch / 外部 iframe / Worker / CDN 全部限制为 self，唯一出口是交给宿主的 JSON-RPC `http/send`（已验证 · active）
-- [[copilot-managed-runtime-c04]] SDK 不直接发请求而是经宿主调 Connector——只在宿主里可用，宿主外调用既不返回也不报错；能在构建期算的不放运行期（已验证 · active）
-- [[copilot-managed-runtime-c05]] 在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议（已验证 · active）
-- [[copilot-managed-runtime-c06]] 只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse——App state 默认全员共享，必须手改 schema 加 perUser（已验证 · active）
+- [[copilot-managed-runtime-c03]] 宿主中介沙箱——应用被装进两层 iframe、放在独立 usercontent 子域名下，CSP 把 fetch / 外部 iframe / Worker / CDN 全部限制为 self，唯一出口是交给宿主的 JSON-RPC `http/send`（已验证 · stale）
+- [[copilot-managed-runtime-c04]] SDK 不直接发请求而是经宿主调 Connector——只在宿主里可用，宿主外调用既不返回也不报错；能在构建期算的不放运行期（已验证 · stale）
+- [[copilot-managed-runtime-c05]] 在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议（已验证 · stale）
+- [[copilot-managed-runtime-c06]] 只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse——App state 默认全员共享，必须手改 schema 加 perUser（已验证 · stale）
 - [[copilot-managed-runtime-c07]] 每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关"状态正常但其实不通"（已验证 · active）
 - [[copilot-managed-runtime-c08]] 判断一个功能要不要放进 managed app，只问它是否需要知道"你是谁"，或需要一把不能放进前端的凭据（待验证 · active）
 - [[copilot-managed-runtime-c09]] 平台按路径缓存应用的静态文件——带内容哈希的代码会换新，固定路径的内容文件不会；内容 URL 要带内容同步版本号（已验证 · active）

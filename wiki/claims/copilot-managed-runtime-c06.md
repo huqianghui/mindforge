@@ -15,7 +15,7 @@ tags:
 - **最近核实**：2026-10-27
 - **等级**：已验证
 - **置信度**：0.9
-- **状态**：active
+- **状态**：stale
 - **时效类别**：产品与服务
 - **证据**：
   - 本人实测｜2026-10-27｜支持｜[[Copilot-Managed-Runtime系列08：用App-state保存用户数据]]｜步骤：ms app add data-source 输出"Skipped 22 of 45 actions"，SDK 通用写入返回 404；App state 未加 perUser 时跨用户可见
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:15｜迁移（第 1 批）｜时效类别 （无）→产品与服务；新增证据 本人实测/支持、推断/支持｜等级 （无）→已验证；置信度 0.75→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 4e0af1c3
+- 2026-12-27 19:23｜claims.py score｜只重算派生字段｜状态 active→stale｜按 wiki/_scoring.md 重算派生字段｜校验 9a78f457
