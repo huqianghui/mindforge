@@ -47,19 +47,19 @@ related:
 - [[enterprise-ontology-c05]] DDD 是"蓝图思维"，Palantir Ontology 超越纯数据建模（可用 · active）
 - [[enterprise-ontology-c06]] Ontology 为 AI/ML 模型提供结构化语义基础（待验证 · active）
 - [[enterprise-ontology-c07]] Fabric IQ Graph 是 LPG 图数据库引擎——Ontology 定义语义、ontology agent 负责路由、Graph 执行关系计算（可用 · active）
-- [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（待验证 · stale）
-- [[enterprise-ontology-c09]] 本体在 AI 平台里承担三件事——把 LLM 的回答锚定在定义好的实体与关系上、把已有业务流程变成 AI 可调用的工具、把 AI 决策带着人工审核与审计写回业务系统（待验证 · stale）
-- [[enterprise-ontology-c10]] Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端（待验证 · stale）
+- [[enterprise-ontology-c08]] Palantir Ontology 的四类构件分语义层与动力层——Object Type、Link Type、Interface 描述"有什么、怎么关联、有什么共性"，Action Type 与 Function 描述"能做什么、怎么变"；能读也能写，是它与 BI 语义层的根本区别（可用 · active）
+- [[enterprise-ontology-c09]] 本体在 AI 平台里承担三件事——把 LLM 的回答锚定在定义好的实体与关系上、把已有业务流程变成 AI 可调用的工具、把 AI 决策带着人工审核与审计写回业务系统（可用 · active）
+- [[enterprise-ontology-c10]] Palantir 与 Fabric IQ 都用本体，但定位不同——前者是企业操作系统的核心抽象、读写统一，后者是数据平台的语义统一层、偏重读端（可用 · active）
 - [[enterprise-ontology-c11]] 本体、DDD、Data Mesh 回答的是三个不同问题——DDD 教你怎么正确描述一个领域，Data Mesh 决定谁拥有数据、谁对质量负责，本体管数据如何被理解和操作；三者互补而不是替代（待验证 · active）
 - [[enterprise-ontology-c12]] 从数据到业务的落地是三步——把表重塑成对象与链接、让全组织对同一个对象说同一种语言、定义可执行的操作形成"决策再录入"的闭环；统一语言靠数据、逻辑、操作三层的活模型，而不是一份数据字典（待验证 · active）
-- [[enterprise-ontology-c13]] 本体不是买来就能用的产品，而是要深度实施的方案——派驻前线部署工程师手工梳理每个对象类型和关系，AI 能辅助但业务理解靠人；全组织共享后还要解决变更冲突、版本发布与权限隔离（待验证 · stale）
-- [[enterprise-ontology-c14]] 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连（待验证 · stale）
+- [[enterprise-ontology-c13]] 本体不是买来就能用的产品，而是要深度实施的方案——派驻前线部署工程师手工梳理每个对象类型和关系，AI 能辅助但业务理解靠人；全组织共享后还要解决变更冲突、版本发布与权限隔离（可用 · active）
+- [[enterprise-ontology-c14]] 存储这一层，本体的关系和第三范式没有本质区别——Palantir 的 link type 一对一、一对多用外键支撑，多对多用 join table 数据集；Fabric IQ 建关系时可指定一张 mapping table，不指定就用两边实体表的列直接连（可用 · active）
 - [[enterprise-ontology-c15]] 本体和第三范式的差别在"意思写在哪里"——本体在意思上更严（类有定义和层级，关系有名字、定义、方向和约束），真正松开的是和物理存储的绑定；本体是一层按业务含义组织、与存储解耦、映射回底层数据、让下游共用一套理解的语义层（待验证 · active）
 - [[enterprise-ontology-c16]] 关系要分两层维护——定义层由领域专家像代码一样评审、版本化，变化慢；实例层大多自动产生，来源有四种：从结构化数据映射、从文档抽取、由规则推出、专家手工补（待验证 · active）
 - [[enterprise-ontology-c17]] 统一 ID 是本体的前提，不是本体的产物——把 ERP 的客户和 CRM 的客户认成同一个是主数据管理和实体解析的工作，没有本体也能做；本体需要它并给它一个明确位置（待验证 · active）
 - [[enterprise-ontology-c18]] 加一种关系的物理成本两边差不多，真正的差别是改完以后下游能不能共用同一套定义；数据早就在、只差一次声明时，本体确实更省事（待验证 · active）
 - [[enterprise-ontology-c19]] 本体里的东西按执行方式分五条路——实体、属性和固定步数的关系翻译成源系统查询（OBDA，如 Ontop 把 SPARQL 改写成 SQL）；传递与不定步数路径走递归 SQL 或图引擎；约束只能写成校验查询（如 SHACL）、不能据此推理；同一实体交给主数据管理事先做掉；自然语言规则交给模型（待验证 · active）
-- [[enterprise-ontology-c20]] 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标（待验证 · stale）
+- [[enterprise-ontology-c20]] 语义模型回答"怎么算"，本体回答"是什么"——度量值是查询时按筛选条件现算的统计口径，不是实体属性；Fabric IQ 能从语义模型生成本体，但不重新实现 DAX，度量值挂到实体上成为指标（可用 · active）
 - [[enterprise-ontology-c21]] LLM 抽取的知识"对不对"可拆成五层——有据、忠实、合规、完整、真实；开放抽取天然能做到有据、可抽样测忠实，合规与完整没有本体就无从判断，真实只有数据和业务的负责人能回答——本体先要做的是让"错"有定义（待验证 · active）
 - [[enterprise-ontology-c22]] 结构化主数据是最便宜的"标准答案"——ERP、PIM、物料主数据里的含量、代码、别名、上市日期，可以直接和文档抽取的同一事实对账；对账的前提是实体先挂上标准 ID（待验证 · active）
 - [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（待验证 · active）
@@ -67,7 +67,7 @@ related:
 - [[enterprise-ontology-c25]] OntologyBench 按 Palantir Foundry 与 Apache Ossie 把企业本体定义成三层——O 本体层（实体、关系、继承、约束，与存储无关）、S 语义层（文件怎么解析、粒度、连接与基数、指标公式、单位与哨兵值）、M 映射层（哪列识别哪个实体、承担哪个角色）；最容易混的是"关系"与"连接"，定义放在哪和谁来执行也是两件事（可用 · active）
 - [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（待验证 · active）
 - [[enterprise-ontology-c27]] 映射是本体和数据之间独立的一层，而且要分两步——语义模型的 `source` / `expression` 做"物理列 → 分析字段"，映射才做"分析模型里的记录或字段 → 本体里的对象、身份和角色"；开放标准是 R2RML / RML（Ossie 另有映射文档），开源实现如 Ontop 把 SPARQL 改写成 SQL、RMLMapper，Fabric IQ 里对应数据绑定（backing table、列映射、junction table）；几个来源各有内部键时还要一步对照或实体解析（待验证 · active）
-- [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（待验证 · stale）
+- [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -91,6 +91,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 7 条：确认 5（c08 四类构件、c09 AIP 三件事、c14 存储层与第三范式、c20 DAX 归语义模型、c28 四处约束的执行者）、修订 2（c10 Fabric 本体与 Operations agent 仍在预览、规则不执行；c13 冲突处理改为分支提案与合并检查、补 AI FDE）
 - 2026-12-16：/extract-knowledge 收入 Ontology 系列 04：新增 3 条（四层分工与何时需要哪层、映射分两步、同叫约束执行者不同）。新建子页 [[semantic-layer]]（解除 12-06 HOLD：structural-gaps 第 1 节 `semantic-layer` 标签 3 篇无页；关系记为 `part-of` 并写明狭义上并列、不恢复「语义层」别名）与 [[apache-ossie]]（12-15 harvest 倾向 HOLD，本次判为 OWL 同级的开放标准建页）；Ossie 版本碎片与转换器版图两条线索落到后者。
 - 2026-12-15：/extract-knowledge 收入 LLMs4OL 与 OntologyBench 笔记：新增 1 条（三层企业本体）。OWL 三条（开放世界语义、译名、OWL 2 QL 边界）移到新建的 [[owl]]（structural-gaps 名词缺口），内容不变；"五条执行路线"讲企业本体落到执行层，留在本页。新建子页 [[owl]]、[[ontology-learning]]，方法 [[llm-ontology-construction]]。
 - 2026-12-09：/extract-knowledge 收入 RAG 系列 05：新增 4 条（正确性五层与"让错有定义"、主数据对账、专家三处投入与 PIKE 对接、答案层正确与未解问题）。"正确性五层"不单独建页（仅 1 篇，作者自述为判断），记入 HOLD。
