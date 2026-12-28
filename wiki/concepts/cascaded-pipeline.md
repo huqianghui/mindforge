@@ -81,7 +81,7 @@ related:
 - [[cascaded-pipeline-c01]] 级联流水线是实时交互系统的本质结构（待验证 · active）
 - [[cascaded-pipeline-c02]] 判断模块化的标准——能否单独替换（待验证 · active）
 - [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（待验证 · active）
-- [[voice-cascaded-pipeline-c03]] Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机（待验证 · stale）
+- [[voice-cascaded-pipeline-c03]] Dialog Manager 是被 Voice Live 默认配置折叠掉的一层——应答门控把它重新展开为显式状态机（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -98,6 +98,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c03）
 - 2026-04-06：论文论证级联流水线是企业场景的长期架构选择。
 - 2026-04-11：补充模块化判断标准。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 3
