@@ -15493,7 +15493,7 @@
       "id": "context-explosion",
       "type": "concept",
       "title": "Context Explosion",
-      "summary": "Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpec）面临的核心 scaling 问题。根因是一个错误的隐含假设：context = state。GSD 的规划与状态文档随计划增多而变长（执行层每个任务是全新的 subagent 上下文；项目已迁到 GSD Core，子 agent 只拿紧凑上下文，剩下的风险是主协调会话上下文增长，2026-11-24 复核）；Superpowers 在大功能时主协调会话的上下文也会爆炸；OpenSpec 的 Delta 模式只是将一次性爆 context 变成多次局部爆。正确做法是 state 外部存储 + context 按需投影（projection）。",
+      "summary": "Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpec）面临的核心 scaling 问题。早期版本的根因是把 context 当 state——规划与状态文档整体读进主会话；GSD 迁到 GSD Core 后已改成重活放进全新上下文的 subagent、STATE.md / CONTEXT.md 跨会话保存（2026-12-28 复核）。GSD 的规划与状态文档随计划增多而变长（执行层每个任务是全新的 subagent 上下文；项目已迁到 GSD Core，子 agent 只拿紧凑上下文，剩下的风险是主协调会话上下文增长，2026-11-24 复核）；Superpowers 在大功能时主协调会话的上下文也会爆炸；OpenSpec 的 Delta 模式只是将一次性爆 context 变成多次局部爆。正确做法是 state 外部存储 + context 按需投影（projection）。",
       "tags": [
         "wiki",
         "concept",
@@ -15700,15 +15700,15 @@
           ],
           "source": "Vibe-Coding系列05：大项目落地困局",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "正确做法应是 state 外部存储 + context 按需投影（projection）。",
+          "status": "outdated",
+          "evidence": "正确做法应是 state 外部存储 + context 按需投影（projection）。 **退役说明（2026-12-28）**：GSD 原仓库已归档、以 GSD Core 继续，后者把重活放进全新上下文的 subagent、用 STATE.md / CONTEXT.md 跨会话保存状态，已经是\"state 外存 + context 按需投影\"，\"所有框架都把 context 当 state\"不再成立。正确做法这层意思见 [[context-projection]]；GSD 一侧剩下的问题（主协调会话上下文增长）见 [[context-explosion-c02]]。Superpowers、OpenSpec 本轮未单独核对。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade_why": "有未处理的反对证据",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -15716,9 +15716,16 @@
               "stance": "支持",
               "source": "[[Vibe-Coding系列05：大项目落地困局|Vibe Coding系列05]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[GSD Core README](https://github.com/open-gsd/gsd-core)",
+              "note": "原句：running all heavy research, planning, and execution work in fresh-context subagents while keeping your main session lean；structured artifacts like STATE.md and CONTEXT.md survive session boundaries"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过：wiki/ paper/ Notes/ 中同主题页与来源文章 git log，2026-04 后仅有标题精简/链接格式类改动，无反向结论）",
+          "review": "2026-12-28 退役——依据：[GSD Core README](https://github.com/open-gsd/gsd-core)",
           "about_relations": [],
           "relations": []
         },
@@ -33971,7 +33978,7 @@
       "id": "oh-my-claude-code",
       "type": "concept",
       "title": "oh-my-claude-code (OMC)",
-      "summary": "oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是\"不是让一个 Claude 扮演不同角色，而是让多个 Agent（包括不同模型）真正并行协作\"。与 Superpowers/gstack/GSD 的\"结构化 prompt + workflow 模板在同一实例切换角色\"本质不同。其 Domain 车道和 Autopilot 全自动执行是最独特的设计。",
+      "summary": "oh-my-claude-code（OMC）是一个多 Agent 编排框架，核心命题是\"不是让一个 Claude 扮演不同角色，而是让多个 Agent（包括不同模型）真正并行协作\"。与 Superpowers/gstack/GSD 的\"结构化 prompt + workflow 模板在同一实例切换角色\"本质不同。agent 目录按车道分组，Domain Specialists 一组把测试策略、质量、设计、文档等领域判断写进角色提示；当前主流程是 plan → execute → review → verify，另有 team、autopilot、ralph 等可直接调用的流程（2026-12-28 复核）。",
       "tags": [
         "wiki",
         "concept",
@@ -34033,21 +34040,21 @@
         },
         {
           "id": "oh-my-claude-code-c02",
-          "statement": "Domain 车道是 OMC 最独特的设计",
+          "statement": "OMC 把专职 agent 分车道编入目录，Domain Specialists 一组把测试策略、质量、设计、文档、依赖评估等领域判断写进角色提示",
           "about": [
             "oh-my-claude-code"
           ],
           "source": "Vibe-Coding系列10：oh-my-claude-code",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-04-13",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "解决\"AI 缺的不是编码能力而是专业判断标准\"的问题，其他框架都没有系统化的领域判断注入机制。",
+          "status": "active",
+          "evidence": "**原论断**：Domain 车道是 OMC 最独特的设计 **修订说明（2026-12-28 修订）**：车道分组仍在，但它是 agent 目录的组织方式，不是 OMC 的主流程（现为 plan → execute → review → verify，另有 team、autopilot、ralph 等可直接调用的流程）。原来\"最独特\"\"其他框架都没有系统化的领域判断注入\"两句没有依据，去掉；原来正文里\"AI 缺的是专业判断标准\"这层用意由专职角色提示承担。 以下为原记录： 解决\"AI 缺的不是编码能力而是专业判断标准\"的问题，其他框架都没有系统化的领域判断注入机制。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -34055,9 +34062,16 @@
               "stance": "支持",
               "source": "[[Vibe-Coding系列10：oh-my-claude-code|Vibe Coding系列10]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[oh-my-claudecode AGENTS.md](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/AGENTS.md)",
+              "note": "agent 目录分 Build/Analysis Lane、Review Lane、Domain Specialists、Product Lane、Coordination；Domain Specialists 为 dependency-expert、test-engineer、quality-strategist、designer、writer、qa-tester、git-master、researcher；仓库 CLAUDE.md 以 plan → execute → review → verify 为 Tier-0 主流程"
             }
           ],
-          "review": "2026-11-07 待定——依据：本轮未在 OMC 官方资料里查到「Domain 车道」；仓库 README 现以 teams-first 与 role agents 为主",
+          "review": "2026-12-28 修订——依据：[oh-my-claudecode AGENTS.md](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/AGENTS.md)",
           "about_relations": [],
           "relations": []
         },
@@ -41711,11 +41725,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.65,
       "grade_counts": {
         "已验证": 0,
-        "可用": 5,
-        "待验证": 5
+        "可用": 6,
+        "待验证": 4
       },
       "claims": [
         {
@@ -41814,15 +41828,15 @@
           ],
           "source": "RTK系列01：Rust-Token-Killer简介",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-04-15",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "RTK 的架构启示：AI Agent 的工具调用链可以像 Web 中间件一样插入处理层。这种模式可以扩展到安全审计（拦截危险命令）、缓存（重复查询去重）、可观测性（记录所有工具调用）等场景。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "RTK 的架构启示：AI Agent 的工具调用链可以像 Web 中间件一样插入处理层。这种模式可以扩展到安全审计（拦截危险命令）、缓存（重复查询去重）、可观测性（记录所有工具调用）等场景。 2026-12-28 复核补充：RTK 后来加了 pipeline——一个小文件声明一个处理步骤，可以改写命令、把内容发给声明的模型，按需加上或撤掉，在同一套 hook 上叠处理层，比 4 月写这条时更接近\"中间件\"。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -41844,9 +41858,16 @@
               "stance": "支持",
               "source": "[[2026-04-15-周三]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
+              "note": "原句：The hook rewrites shell commands；A pipeline can rewrite commands and send content to the models it declares（一个文件一个处理步骤，可加可撤）；另有 RTK Proxy 守护进程。仓库本身不用\"中间件\"一词，支持的是机制"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过 中间件范式：wiki/concepts/rtk-token-compression.md）",
+          "review": "2026-12-28 确认——依据：[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
           "about_relations": [],
           "relations": []
         },
@@ -45793,11 +45814,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.67,
       "grade_counts": {
         "已验证": 0,
-        "可用": 3,
-        "待验证": 3
+        "可用": 4,
+        "待验证": 2
       },
       "claims": [
         {
@@ -45808,15 +45829,15 @@
           ],
           "source": "2026-04-11-周六",
           "first_seen": "2026-04-11",
-          "last_updated": "2026-04-12",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Testcontainers 按需启动 Docker 容器（数据库、消息队列、云服务模拟等），测试完自动销毁。常用模块：PostgreSQL、MySQL、Redis、Kafka、LocalStack（AWS 模拟）、MongoDB 等。相比传统 mock/嵌入式数据库方案，提供更接近生产环境的测试保真度。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -45831,9 +45852,16 @@
               "stance": "支持",
               "source": "[[2026-04-12-周日]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Testcontainers Getting Started](https://testcontainers.com/getting-started/)",
+              "note": "原句：write tests that depend on the same services you use in production without mocks or in-memory services；内存替代品 may not have all the features of your production service（厂商自述，立场偏向自己）"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
+          "review": "2026-12-28 确认——依据：[Testcontainers Getting Started](https://testcontainers.com/getting-started/)",
           "about_relations": [],
           "relations": []
         },
