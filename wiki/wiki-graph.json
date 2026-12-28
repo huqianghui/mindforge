@@ -2,12 +2,12 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 899,
+    "links": 896,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
     "claim_links": 31,
-    "links_with_evidence": 306,
+    "links_with_evidence": 304,
     "categories": 16
   },
   "nodes": [
@@ -2177,9 +2177,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "agent-framework",
-              "relation_type": "produces",
-              "target": "agent-harness"
+              "source": "agent-harness",
+              "relation_type": "uses",
+              "target": "agent-framework"
             }
           ],
           "relations": []
@@ -2389,13 +2389,8 @@
           "about_relations": [
             {
               "source": "agent-harness",
-              "relation_type": "contrasts",
+              "relation_type": "uses",
               "target": "agent-framework"
-            },
-            {
-              "source": "agent-framework",
-              "relation_type": "produces",
-              "target": "agent-harness"
             }
           ],
           "relations": []
@@ -15149,11 +15144,6 @@
               "source": "context-engineering",
               "relation_type": "uses",
               "target": "model-context-protocol"
-            },
-            {
-              "source": "model-context-protocol",
-              "relation_type": "contrasts",
-              "target": "context-engineering"
             }
           ],
           "relations": []
@@ -31774,9 +31764,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "model-context-protocol",
-              "relation_type": "contrasts",
-              "target": "context-engineering"
+              "source": "context-engineering",
+              "relation_type": "uses",
+              "target": "model-context-protocol"
             }
           ],
           "relations": []
@@ -56852,17 +56842,6 @@
     },
     {
       "source": "agent-framework",
-      "target": "agent-harness",
-      "relation_type": "produces",
-      "description": "用 framework 搭出来的成品就是 harness；Claude Agent SDK、OpenAI Agents SDK 是从成品 harness 抽出来的库，形态是 framework",
-      "evidence": [
-        "agent-framework-c04",
-        "agent-harness-c02"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "agent-framework",
       "target": "agent-runtime",
       "relation_type": "contrasts",
       "description": "逻辑 vs 设施：framework 定义状态与恢复，runtime 让它可靠",
@@ -56887,14 +56866,6 @@
       ],
       "support": "依据弱",
       "approved": true
-    },
-    {
-      "source": "agent-framework",
-      "target": "durable-execution",
-      "relation_type": "uses",
-      "description": "framework 的 checkpoint 只解决\"能存能读\"，持久执行补上故障检测与重放（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "agent-framework",
@@ -56955,12 +56926,14 @@
     {
       "source": "agent-harness",
       "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "framework 是开发期材料，harness 是运行期成品",
+      "relation_type": "uses",
+      "description": "harness 是用 framework 搭出来的运行期成品，framework 是开发期的工具包",
       "evidence": [
+        "agent-framework-c04",
         "agent-harness-c02"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "agent-harness",
@@ -58605,7 +58578,8 @@
       "description": "MCP 本身的定义与 runtime 落点",
       "evidence": [
         "context-engineering-c04",
-        "context-engineering-c11"
+        "context-engineering-c11",
+        "model-context-protocol-c02"
       ],
       "support": "依据弱"
     },
@@ -59273,10 +59247,10 @@
     {
       "source": "durable-execution",
       "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "framework 的 checkpoint 只定义存什么，持久执行补故障检测与重放（候选）",
+      "relation_type": "extends",
+      "description": "framework 的 checkpoint 只定义存什么，持久执行在其上补故障检测与重放",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "durable-execution",
@@ -60949,17 +60923,6 @@
       ],
       "support": "依据弱",
       "approved": true
-    },
-    {
-      "source": "model-context-protocol",
-      "target": "context-engineering",
-      "relation_type": "contrasts",
-      "description": "学科与协议：CE 决定放什么进上下文，MCP 规定怎么接进来",
-      "evidence": [
-        "context-engineering-c04",
-        "model-context-protocol-c02"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "model-context-protocol",
