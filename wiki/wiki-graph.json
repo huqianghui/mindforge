@@ -51142,7 +51142,7 @@
       "id": "orchestrator-pattern-multi-agent",
       "type": "method",
       "title": "Orchestrator Pattern (Multi-Agent)",
-      "summary": "Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过指定一个 Orchestrator Agent（编排者）来分解任务、spawn 子 Agent 并行执行、收集结果后综合输出。关键设计决策是**Gateway 不参与任务编排**——编排逻辑完全由一个普通 Agent Node 通过 `sessions_spawn` 工具实现。这种\"编排者也是 Agent\"的设计使系统保持灵活性，避免了将编排逻辑硬编码在基础设施层。",
+      "summary": "Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过指定一个 Orchestrator Agent（编排者）来分解任务、spawn 子 Agent 并行执行、收集结果后综合输出。关键设计决策是**Gateway 不参与任务编排**——任务分解与调度决策完全由一个普通 agent 会话通过 `sessions_spawn` 工具实现；Gateway 负责路由与会话登记，并执行可调用的 agent 清单、并发与子 agent 数上限、超时（2026-12-28 复核）。这种\"编排者也是 Agent\"的设计使系统保持灵活性，避免了将编排逻辑硬编码在基础设施层。",
       "tags": [
         "wiki",
         "method",
@@ -51160,11 +51160,11 @@
       "method_type": "architecture-pattern",
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 2,
-        "待验证": 1
+        "可用": 3,
+        "待验证": 0
       },
       "claims": [
         {
@@ -51176,15 +51176,15 @@
           ],
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
-          "last_updated": "2026-05-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Gateway 是纯通讯层（消息路由 + 心跳 + WebSocket），不做任何任务分解或调度决策。编排逻辑由用户指定的 Orchestrator Agent（一个普通 Node）通过 sessions_spawn 工具实现。来源：OpenClaw 官方 Sub-agents 文档 + Meta Intelligence 技术分析。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "任务分解与调度决策都在编排 agent：用户指定的 Orchestrator Agent（一个普通 agent 会话）通过 sessions_spawn 启动子 agent，子 agent 完成后结果推回父会话，由父 agent 汇总并决定是否向用户更新。Gateway 负责消息路由、会话登记，并在 spawn 时执行可调用的 agent 清单、并发与子 agent 数上限、超时（2026-12-28 复核：原写\"纯通讯层、不做任何调度\"，Gateway 其实执行这些约束；原写\"一个普通 Node\"，OpenClaw 的 Node 是接入的设备）。来源：OpenClaw 官方 Sub-agents 文档 + Meta Intelligence 技术分析。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -51192,9 +51192,23 @@
               "stance": "支持",
               "source": "[[Hermes-Agent与OpenClaw对比]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenClaw Sub-agents](https://docs.openclaw.ai/tools/subagents)",
+              "note": "agent 用 sessions_spawn 启动后台子 agent，完成结果以内部事件推回父会话，由父 / 请求者 agent 决定是否向用户更新；文档专设一页给 building an orchestrator（depth caps、announce chain）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[OpenClaw Configuration — sessions and subagents](https://docs.openclaw.ai/gateway/config-tools/sessions-and-subagents)",
+              "note": "Gateway 侧执行 allowAgents、maxConcurrent（默认每会话 8）、maxChildrenPerAgent（默认 5）、runTimeoutSeconds；Gateway 保留子 agent 与请求轮次的关联——不是纯通讯层"
             }
           ],
-          "review": "2026-11-07 待定——依据：官方 sub-agent 与 nesting 文档只描述 agent 侧编排，没有直接论述 Gateway 是否参与编排，本轮查不到能下结论的原文",
+          "review": "2026-12-28 修订——依据：[OpenClaw Sub-agents](https://docs.openclaw.ai/tools/subagents)、[OpenClaw Configuration — sessions and subagents](https://docs.openclaw.ai/gateway/config-tools/sessions-and-subagents)",
           "about_relations": [
             {
               "source": "orchestrator-pattern-multi-agent",
@@ -55400,31 +55414,31 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 2,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.62,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 2
+        "可用": 1,
+        "待验证": 1
       },
       "claims": [
         {
           "id": "prompt-optimization-tool-selection-c01",
-          "statement": "纯 prompt 调优首选 DSPy，不推荐 agent-lightning",
+          "statement": "纯 prompt 调优首选 DSPy（MIPROv2 / GEPA）；agent-lightning v1.0 已移除 APO、只做基于 verl 的 RL 训练，\"一套 reward 同时走 prompt 优化和 RL\"只在 0.x 分支成立",
           "about": [
             "prompt-optimization-tool-selection",
             "agent-lightning"
           ],
           "source": "Prompt优化系列01：工具选型",
           "first_seen": "2026-06-24",
-          "last_updated": "2026-06-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "如果主要目标是 prompt 调优、寻找最优 prompt 且明确不碰权重微调，首选 DSPy。agent-lightning 的差异化价值是 method-agnostic（APO↔RL↔SFT 可换）+ RL 级 rollout 基础设施——只做 prompt 优化时这两个最大卖点完全用不上，等于付出\"装一个偏 RL 训练框架\"的复杂度却拿不到值钱的部分。agent-lightning 只在一种情况值得提前押注：客户预期会从 prompt 调优走向权重微调，需要\"一套 reward / rollout 复用到多种优化方法\"。一句话：只做 prompt → DSPy；既调 prompt 又要 RL 微调 → agent-lightning。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：纯 prompt 调优首选 DSPy，不推荐 agent-lightning **修订说明（2026-12-28 修订）**：前半句更强了：DSPy 官方文档写明只做指令优化就用 MIPROv2（0-shot 配置），另有 GEPA。后半句\"既调 prompt 又要 RL 微调 → agent-lightning（method-agnostic，APO↔RL↔SFT 可换）\"只对 0.x 成立：v1.0 是重写版本，只有基于 verl 的 RL 训练与 API Gateway / Rollout Controller，main 分支已无 APO。预期要走到 RL 的客户，现在的路径是先用 DSPy 调 prompt，需要 RL 时再上 agent-lightning v1.0；想一套 reward 连贯过渡只能停在 0.x。 以下为原记录： 如果主要目标是 prompt 调优、寻找最优 prompt 且明确不碰权重微调，首选 DSPy。agent-lightning 的差异化价值是 method-agnostic（APO↔RL↔SFT 可换）+ RL 级 rollout 基础设施——只做 prompt 优化时这两个最大卖点完全用不上，等于付出\"装一个偏 RL 训练框架\"的复杂度却拿不到值钱的部分。agent-lightning 只在一种情况值得提前押注：客户预期会从 prompt 调优走向权重微调，需要\"一套 reward / rollout 复用到多种优化方法\"。一句话：只做 prompt → DSPy；既调 prompt 又要 RL 微调 → agent-lightning。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -55432,9 +55446,23 @@
               "stance": "支持",
               "source": "[[Prompt优化系列01：工具选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[DSPy Optimizers](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/learn/optimization/optimizers.md)",
+              "note": "原句：If you prefer to do instruction optimization only (i.e. you want to keep your prompt 0-shot), use MIPROv2 configured for 0-shot optimization；另有 GEPA，BootstrapFinetune 可把 prompt 程序蒸馏成权重更新（DSPy 3.5.1）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agent Lightning v1.0 documentation](https://microsoft.github.io/agent-lightning/stable/)",
+              "note": "原句：Agent Lightning v1.0 is a completely redesigned and reimplemented version；配置只有 Trainer（verl）、API Gateway、Controller；v1.0.4 的 main 分支代码树无 APO，APO 只在 v0.x 分支 agentlightning/algorithm/apo"
             }
           ],
-          "review": "2026-11-07 待定——依据：本轮未对 DSPy 与 agent-lightning 最新版本能力做一手核查（只检索了 prompt-optimizer），无法下结论",
+          "review": "2026-12-28 修订——依据：[DSPy Optimizers](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/learn/optimization/optimizers.md)、[Agent Lightning v1.0 documentation](https://microsoft.github.io/agent-lightning/stable/)",
           "about_relations": [
             {
               "source": "agent-lightning",
@@ -57165,7 +57193,7 @@
       "evidence": [
         "prompt-optimization-tool-selection-c01"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
