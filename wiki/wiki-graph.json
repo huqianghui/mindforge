@@ -6,7 +6,7 @@
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
-    "claim_links": 31,
+    "claim_links": 32,
     "links_with_evidence": 301,
     "categories": 16
   },
@@ -29862,14 +29862,14 @@
         },
         {
           "id": "llm-wiki-c03",
-          "statement": "LLM Wiki 的知识复利效应优于传统 RAG",
+          "statement": "在个人长期积累、知识以概念与关联为主的场景下，LLM Wiki 把编译结果和好的回答写回库里，知识随时间累积（复利）；传统 RAG 每次从原始碎片重新检索，不留积累",
           "about": [
             "llm-wiki",
             "rag-architecture-comparison"
           ],
           "source": "2026-04-12-周日",
           "first_seen": "2026-04-12",
-          "last_updated": "2026-04-15",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
           "status": "active",
           "evidence": "传统 RAG 的 chunk 质量依赖分块策略，每次查询从原始文档重新检索碎片。LLM Wiki 的文章由 LLM 编译保证质量（已综合、交叉引用），好的回答可写回 wiki 形成自增长循环——Karpathy 所说的 \"the wiki compounds over time\"。",
@@ -29894,7 +29894,7 @@
               "note": ""
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道系列01：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验",
+          "review": "2026-11-07 长效——依据：库内无矛盾（查过 'wiki compounds'、知识复利：wiki/concepts/llm-wiki.md，Notes/AI/AI-coporation/与AI相处之道系列01：从工具到认知伙伴.md 同向）；注：'优于'为定性判断，无对照实验；2026-12-28 改写去掉'优于'，只说有无积累，并限定场景（RAG 加记忆写回也能有积累，不在此列）",
           "about_relations": [
             {
               "source": "llm-wiki",
@@ -38410,13 +38410,13 @@
         },
         {
           "id": "rag-architecture-comparison-c06",
-          "statement": "消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限",
+          "statement": "在 AgenticRAG 论文的 BRIGHT 消融里（知识已在索引、不训练），多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限",
           "about": [
             "rag-architecture-comparison"
           ],
           "source": "2026-05-28-AgenticRAG",
           "first_seen": "2026-05-28",
-          "last_updated": "2026-11-24",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
           "evidence": "消融结果（BRIGHT，R@1）：只允许一次 Search 时 8.41%，是 5.9 倍差距的来源；禁用多子查询 44.84%，召回不降但工具调用多 29%（并行子查询是\"用更少轮次覆盖更多\"）；禁用语义 Find 46.34%，影响很小；禁用 Summarize 43.34%，对精度没有影响，但长文档、多跳推理时不压缩会溢出 128K 上下文。代价是 token 开销 2.6~7.8 倍，换 5.9 倍召回，作者判断 ROI 为正。落地建议：简单问题仍走单次 RAG（快且便宜），复杂问题走 agentic 流程；先实现多轮检索，再加并行子查询；设迭代上限（论文是 15 轮）并监控 token。定位上它是 ReAct（自主调工具）、PlanRAG（子任务规划）、Self-RAG（自反思）的融合，区别是零训练、兼容企业搜索；Search-R1 这类要用 RL 训检索策略。Summarize 这一步就是 agent 的上下文压缩，适用条件见 [[context-engineering]]。",
@@ -38443,7 +38443,14 @@
           ],
           "review": "",
           "about_relations": [],
-          "relations": []
+          "relations": [
+            {
+              "type": "qualifies",
+              "label": "限定",
+              "target": "rag-architecture-comparison-c05",
+              "description": "只在知识加工不变时成立；条款被切断、术语对不上这类失败要靠改知识加工（原为冲突 #13）"
+            }
+          ]
         },
         {
           "id": "rag-architecture-comparison-c07",
@@ -64404,6 +64411,13 @@
       "relation_type": "supports",
       "label": "支持",
       "description": "OWL 2 QL 的改写边界是\"确定性部分做严到全覆盖\"的依据"
+    },
+    {
+      "source": "rag-architecture-comparison-c06",
+      "target": "rag-architecture-comparison-c05",
+      "relation_type": "qualifies",
+      "label": "限定",
+      "description": "只在知识加工不变时成立；条款被切断、术语对不上这类失败要靠改知识加工（原为冲突 #13）"
     },
     {
       "source": "rag-architecture-comparison-c12",
