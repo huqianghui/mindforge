@@ -25,7 +25,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[testcontainers-c01]] Testcontainers 用真实容器替代 mock 是集成测试的更好方案（待验证 · stale）
+- [[testcontainers-c01]] Testcontainers 用真实容器替代 mock 是集成测试的更好方案（可用 · active）
 - [[testcontainers-c02]] Java 版 Testcontainers 最成熟，JUnit 4/5 原生集成（可用 · active）
 - [[testcontainers-c03]] Testcontainers Cloud 可作为替代运行时，Harness CI 的 DinD 配置尚缺一手证据（可用 · active）
 - [[testcontainers-c04]] docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同（待验证 · stale）
@@ -46,6 +46,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——确认 1（真实依赖替代 mock，官方 Getting Started；改为理论与方法类；上次 2026-11-07 长效，依据只是库内无矛盾）
 - 2026-04-23：从初始调研升级为深度实践认知。明确了 docker-compose vs Testcontainers 的本质差异（静态 vs 动态环境），以及 Testcontainers 在测试金字塔中的定位。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 3、确认 1
 

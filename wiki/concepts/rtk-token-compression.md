@@ -31,7 +31,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[rtk-token-compression-c01]] RTK 通过 CLI 代理实现透明 token 压缩（可用 · active）
 - [[rtk-token-compression-c02]] RTK 的策略引擎基于 TOML 配置实现可扩展压缩（可用 · stale）
-- [[rtk-token-compression-c03]] RTK 代表 Agent 工具链中"中间件"范式（待验证 · stale）
+- [[rtk-token-compression-c03]] RTK 代表 Agent 工具链中"中间件"范式（可用 · active）
 - [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（可用 · active）
 - [[rtk-token-compression-c05]] RTK 四大过滤策略实现确定性压缩（可用 · active）
 - [[rtk-token-compression-c06]] 插在 agent 与工具之间的中间件，失败时必须退化成透传——RTK 三层回退：元命令报错、TOML 过滤器匹配、无匹配则无缓冲原样透传，退出码完整保留，"rtk 任意命令"永远是安全前缀（可用 · stale）
@@ -52,6 +52,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——确认 1（中间件范式：README 的 hook 改写命令与可插拔 pipeline；上次 2026-11-07 长效）
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：RTK 01 +2（为什么压缩率高、为 LLM 设计输出）、RTK 03 +1（过滤器自动推断规则）。
 （暂无）
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 3、待定 1、长效 1
