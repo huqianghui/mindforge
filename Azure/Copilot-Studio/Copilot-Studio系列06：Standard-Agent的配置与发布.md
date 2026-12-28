@@ -1,7 +1,7 @@
 ---
 title: Copilot Studio 系列 06：Standard Agent 的配置与发布
 created: 2026-10-28
-description: 以一个给知识库应用做问答后端的 Standard agent 为例，走完配置、测试与发布；模型、指令、Web Search 都存在 Dataverse 里同一行 botcomponent 的 YAML 中，程序化修改要直接改这段 YAML，模拟键入会把指令写成上千个按字符编号的键；测试面板走的是生成式回答流程，输出格式只部分生效；发布前必须先有渠道，Microsoft 认证下只剩 M365 系渠道，勾选在 Microsoft 365 Copilot 中可用后 agent 才有 titleId，人可以在 M365 Copilot 和 Teams 里直接用它；把 titleId 当 agentId 经 Work IQ 传入实测被忽略，浏览器里的应用调不到这个 agent
+description: 以一个给知识库应用做问答后端的 Standard agent 为例，走完配置、测试与发布；模型、指令、Web Search 都存在 Dataverse 里同一行 botcomponent 的 YAML 中，程序化修改要直接改这段 YAML，模拟键入会把指令写成上千个按字符编号的键；测试面板走的是生成式回答流程，输出格式只部分生效；发布前必须先有渠道，Microsoft 认证下只剩 M365 系渠道，勾选在 Microsoft 365 Copilot 中可用决定它能否在 M365 Copilot 里用（不勾只在 Teams 里），勾选后才有 titleId；把 titleId 当 agentId 经 Work IQ 传入实测被忽略，浏览器里的应用调不到这个 agent
 tags: [copilot-studio, standard-harness, agent, publish, channels, microsoft-365-copilot, dataverse, web-search, bing-grounding, work-iq]
 ---
 
@@ -9,6 +9,8 @@ tags: [copilot-studio, standard-harness, agent, publish, channels, microsoft-365
 
 > [!IMPORTANT]
 > **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+>
+> **2026-12-28 复核更正**：本篇写"勾选 Make agent available in Microsoft 365 Copilot 后，人才能在 M365 Copilot 和 Teams 里直接用它"，读起来像 Teams 也要靠这个勾。官方文档 [Connect and configure an agent for Teams and Microsoft Copilot](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams) 写明：不勾选时 agent 只在 Teams 里可用，这个勾只决定能不能在 M365 Copilot 里用。勾选后才有 titleId 是当时的实测，不勾时有没有 titleId 没有单独测过。下文三处已加标注。
 
 > [!IMPORTANT]
 > 资料截至 2026-10-28，来自在一个企业租户的开发者环境里实际建、改、发布一个 Standard agent 的记录。门户界面、可选模型和渠道策略都在快速变化，且受租户管理员设置影响，动手前以自己环境里看到的为准。
@@ -24,7 +26,7 @@ tags: [copilot-studio, standard-harness, agent, publish, channels, microsoft-365
 - **知识源和 Web Search 怎么配，取决于资料从哪来。** 资料由应用检索后写进消息时，agent 不必挂知识源；Web Search 可以开着当兜底，前提是指令要求"标明来自公开网络"。
 - **测试面板不等于真实调用。** 测试面板里直接提问，走的是 Copilot Studio 自带的生成式回答流程，指令里的输出格式只部分生效；以真实调用路径的结果为准。
 - **没有渠道就不能发布。** Publish 按钮在配置好至少一个渠道之前是灰的；认证方式又决定了能选哪些渠道——Microsoft 认证下只剩 M365 系。
-- **勾选 "Make agent available in Microsoft 365 Copilot"**，agent 才成为 M365 Copilot 里的 agent，才有一个 `T_…` 形式的 **titleId**，人才能在 M365 Copilot 和 Teams 里直接用它。
+- **勾选 "Make agent available in Microsoft 365 Copilot"**，agent 才成为 M365 Copilot 里的 agent，才有一个 `T_…` 形式的 **titleId**，人才能在 M365 Copilot 里直接用它（2026-12-28 更正：不勾也能在 Teams 里用，这个勾只决定 M365 Copilot）。
 - **发布之后，程序仍然调不到它。** Copilot Studio Connector 的动作是回调式，浏览器收不到；把 titleId 当 `agentId` 经 Work IQ 传入，调用成功但被忽略，回答来自 M365 Copilot 本体（[系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)）。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ---
@@ -141,7 +143,7 @@ aISettings:
 
 ![添加 Microsoft 365 and Microsoft Teams 渠道：默认勾选在 Microsoft 365 Copilot 中可用|900](../../asset/copilot-studio-add-teams-channel-2026-10-28.png)
 
-面板里默认勾选了 **"Make agent available in Microsoft 365 Copilot"**——保留它。勾上之后，agent 发布到 M365 Copilot 的 Agent Store，成为 M365 Copilot 里的一个 agent，用户可以在 M365 Copilot 网页、Teams 里直接打开它。（当初保留它还有一个理由：以为程序能经 Work IQ 的 `agentId` 调到它，复测证明不行。）
+面板里默认勾选了 **"Make agent available in Microsoft 365 Copilot"**——保留它。勾上之后，agent 发布到 M365 Copilot 的 Agent Store，成为 M365 Copilot 里的一个 agent，用户可以在 M365 Copilot 网页里直接打开它（2026-12-28 更正：Teams 里不勾也能用）。（当初保留它还有一个理由：以为程序能经 Work IQ 的 `agentId` 调到它，复测证明不行。）
 
 几处实际遇到的情况：
 

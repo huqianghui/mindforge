@@ -1,7 +1,7 @@
 ---
 title: Copilot Studio 系列 02：Connector 与连接
 created: 2026-10-27
-description: Connector 是 Power Platform 给 API 套的标准外壳，连接是某人对它的一次登录、保存凭据；app、agent、workflow 共用同一个连接池和同一套 DLP，区别在谁的身份去调、以什么形式调；企业租户九成 Connector 被阻止，选型先查允许列表；自定义 Connector 是接入自有后端的正规途径，但常被 DLP 拦下；API key 类共享连接在 managed app 里须声明 allowedActions 白名单
+description: Connector 是 Power Platform 给 API 套的标准外壳，连接是某人对它的一次登录、保存凭据；app、agent、workflow 共用同一个连接池和同一套 DLP，区别在谁的身份去调、以什么形式调；企业租户里多数 Connector 被阻止（实测租户九成以上），选型先查允许列表；自定义 Connector 是接入自有后端的正规途径，但常被 DLP 拦下；API key 类共享连接在 managed app 里须声明 allowedActions 白名单
 tags: [copilot-studio, power-platform, connector, connection, dlp, custom-connector, oauth, entra-id, managed-apps, mcp]
 ---
 
@@ -9,6 +9,8 @@ tags: [copilot-studio, power-platform, connector, connection, dlp, custom-connec
 
 > [!IMPORTANT]
 > 本文的租户统计、Connector 是否被阻止都是一个企业租户在 2026-10 的实测结果，换个租户会完全不同；**动手前先在自己的租户里跑一遍 `ms connector list`**。
+>
+> **2026-12-28 复核更正**：文中"企业租户九成以上 Connector 被阻止"是这一个租户的计数（第三节：1393 个里 1266 个被阻止），不是企业租户的普遍比例，官方没有这类数字。可以确定的是多数企业租户会用 DLP 拦掉相当一部分 Connector，而且策略按环境实时生效，同一个 Connector 换个环境也可能被拦（[Authenticate and govern agent integrations](https://learn.microsoft.com/en-us/training/modules/design-enterprise-integration-strategies-agents-copilot-studio/4-authenticate-govern-integrations)）。下文两处已改为"这个租户"。
 
 [系列 01](Copilot-Studio系列01：产品全景与环境.md) 讲了 Connector 属于 Power Platform 的地基层。本篇把它拆开：它是什么、和"连接"有什么区别、app / agent / workflow 各自怎么用、想接自己的 API 怎么办。
 
@@ -18,7 +20,7 @@ tags: [copilot-studio, power-platform, connector, connection, dlp, custom-connec
 - **app、agent、workflow 用的是同一个连接池。** 能不能用上，还要满足 Connector 类型一致、同环境、连接健康、身份模式四个条件。
 - **三种用法最关键的差别是身份**：managed app 默认用当前用户自己的连接（API key 类共享连接例外，见 2.1）；agent 可选作者身份或用户身份；workflow 通常用建流程的人的连接。
 - **共享连接要配白名单。** API key 类连接（如 Azure OpenAI）是共享的，managed app 部署时必须声明 `allowedActions`，只放行用到的动作；连接显示 Connected 也不代表参数填对了。
-- **企业租户里九成以上的 Connector 被 DLP 阻止**，选型第一步是 `ms connector list --only-allowed`；第零步是"这件事能不能不用 Connector"。
+- **企业租户里多数 Connector 被 DLP 阻止**（实测的这个租户九成以上，2026-12-28 更正原写的"企业租户九成以上"），选型第一步是 `ms connector list --only-allowed`；第零步是"这件事能不能不用 Connector"。
 - **自定义 Connector 是接自己后端的正规途径**，但在管得严的企业租户里常被阻止，实验要换一个自己有管理员权限的租户。
 
 ---
