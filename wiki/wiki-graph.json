@@ -2,7 +2,7 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 891,
+    "links": 881,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
@@ -56701,14 +56701,6 @@
     },
     {
       "source": "advantage-function",
-      "target": "online-learning",
-      "relation_type": "grounds",
-      "description": "\"算不算 advantage\"是判断一个方法在做 RL 机器（而非 harness）的技术命门（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "advantage-function",
       "target": "process-reward-model",
       "relation_type": "contrasts",
       "description": "advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一\"步骤级信号\"问题的两种解法（候选）",
@@ -56730,6 +56722,12 @@
     {
       "source": "advantage-function",
       "target": "verl",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "advantage-function",
+      "target": "online-learning",
       "relation_type": "untyped",
       "description": ""
     },
@@ -56886,19 +56884,17 @@
     },
     {
       "source": "agent-framework",
-      "target": "framework-selection",
-      "relation_type": "contrasts",
-      "description": "同名不同物：Vibe Coding 方法论框架（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "agent-framework",
       "target": "agent-protocol-stack",
       "relation_type": "contrasts",
       "description": "协议之后 framework 可互换",
       "support": "无依据",
       "approved": true
+    },
+    {
+      "source": "agent-framework",
+      "target": "framework-selection",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-harness",
@@ -56986,14 +56982,6 @@
     },
     {
       "source": "agent-infra-three-layers",
-      "target": "harness-portability-spectrum",
-      "relation_type": "contrasts",
-      "description": "前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "agent-infra-three-layers",
       "target": "foundry-agent-type-selection",
       "relation_type": "grounds",
       "description": "Prompt / Hosted 的分水岭正是 Runtime 层归属",
@@ -57017,6 +57005,12 @@
       "description": "Runtime ↔ Platform 接口的身份一环（候选）",
       "support": "无依据",
       "candidate": true
+    },
+    {
+      "source": "agent-infra-three-layers",
+      "target": "harness-portability-spectrum",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-lightning",
@@ -57158,18 +57152,8 @@
     {
       "source": "agent-paradigms",
       "target": "harness-engineering",
-      "relation_type": "uses",
-      "description": "Harness 提供范式切换的系统级支撑（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "agent-paradigms",
-      "target": "skill-pattern",
-      "relation_type": "contrasts",
-      "description": "Agent Pattern 与 Skill Pattern 正交互补（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-platform",
@@ -57571,10 +57555,8 @@
     {
       "source": "agent-zero",
       "target": "cybernetics-agent-design",
-      "relation_type": "grounds",
-      "description": "Hermes 与 cybernetics 方向最契合，Agent Zero 缺乏负反馈约束（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-zero",
@@ -57824,10 +57806,8 @@
     {
       "source": "ai-writing-fingerprint",
       "target": "presentation",
-      "relation_type": "contrasts",
-      "description": "同属表达：演讲关心听众跟不跟得上结构，书面关心读起来是不是人在说话（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "apache-ossie",
@@ -58001,19 +57981,17 @@
     },
     {
       "source": "azure-copilot-ecosystem",
-      "target": "skill-hub-ecosystem",
-      "relation_type": "contrasts",
-      "description": "Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "azure-copilot-ecosystem",
       "target": "microsoft-ai-ecosystem",
       "relation_type": "part-of",
       "description": "微软 AI 生态里 Azure 自带的 Copilot 一层：Copilot Agents、Azure Skills、Azure MCP Server",
       "support": "无依据",
       "approved": true
+    },
+    {
+      "source": "azure-copilot-ecosystem",
+      "target": "skill-hub-ecosystem",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "bitter-lesson",
@@ -58286,14 +58264,6 @@
     },
     {
       "source": "claude-code-memory-system",
-      "target": "terminal-multiplexer-for-ai",
-      "relation_type": "uses",
-      "description": "tmux 持久会话与 Session 记忆互补（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "claude-code-memory-system",
       "target": "global-workspace-llm",
       "relation_type": "contrasts",
       "description": "外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的\"状态保持\"（候选）",
@@ -58319,6 +58289,12 @@
     {
       "source": "claude-code-memory-system",
       "target": "claude-code-extension-system",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "claude-code-memory-system",
+      "target": "terminal-multiplexer-for-ai",
       "relation_type": "untyped",
       "description": ""
     },
@@ -58555,9 +58531,9 @@
       "source": "conjugate-transformation",
       "target": "harness-engineering",
       "relation_type": "grounds",
-      "description": "表示层设计是 Harness 工程的关键环节（候选）",
+      "description": "表示层设计是 Harness 工程的关键环节",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "conjugate-transformation",
@@ -59744,14 +59720,6 @@
     },
     {
       "source": "framework-selection",
-      "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "同名不同物：Vibe Coding 方法论框架（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "framework-selection",
       "target": "spec-driven-vs-methodology-framework",
       "relation_type": "grounds",
       "description": "这个框架取舍的概念基础",
@@ -60186,14 +60154,6 @@
       "approved": true
     },
     {
-      "source": "harness-portability-spectrum",
-      "target": "agent-infra-three-layers",
-      "relation_type": "contrasts",
-      "description": "前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
       "source": "harness-quality-gate",
       "target": "generation-evaluation-separation",
       "relation_type": "implements",
@@ -60338,14 +60298,6 @@
       "target": "skillopt",
       "relation_type": "uses",
       "description": "AI 这一侧把纠错变成能验证的技能改动（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "human-ai-collaboration",
-      "target": "claude-code-memory-system",
-      "relation_type": "uses",
-      "description": "偏好与规则放在哪一层、强制力多大（候选）",
       "support": "无依据",
       "candidate": true
     },
@@ -60684,14 +60636,6 @@
     },
     {
       "source": "loop-engineering",
-      "target": "agent-paradigms",
-      "relation_type": "uses",
-      "description": "cron=workflow（预定义路径）、dynamic workflow=agent（模型自主控制流），对应 Anthropic 的 workflow/agent 二分（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "loop-engineering",
       "target": "personal-knowledge-compiler",
       "relation_type": "produces",
       "description": "把 PKC 改造成外循环系统是 Loop Engineering 的一次落地实践",
@@ -60724,6 +60668,12 @@
       ],
       "support": "依据弱",
       "approved": true
+    },
+    {
+      "source": "loop-engineering",
+      "target": "agent-paradigms",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "mcp-vs-cli",
@@ -61531,14 +61481,6 @@
       "candidate": true
     },
     {
-      "source": "presentation",
-      "target": "ai-writing-fingerprint",
-      "relation_type": "contrasts",
-      "description": "同属表达：书面一侧关心读起来是不是人在说话（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
       "source": "process-reward-model",
       "target": "reinforcement-learning",
       "relation_type": "part-of",
@@ -61744,14 +61686,6 @@
     },
     {
       "source": "reinforcement-learning",
-      "target": "agent-paradigms",
-      "relation_type": "grounds",
-      "description": "RL 的 trial-and-error 是 Agent 范式的理论起点（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "reinforcement-learning",
       "target": "harness-engineering",
       "relation_type": "contrasts",
       "description": "Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿",
@@ -61810,6 +61744,12 @@
       "description": "Agent RL 是系统问题而非算法问题，这是 RL 基建选型的理论根基",
       "support": "无依据",
       "approved": true
+    },
+    {
+      "source": "reinforcement-learning",
+      "target": "agent-paradigms",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "reinforcement-learning",
@@ -62134,10 +62074,8 @@
     {
       "source": "scaling-laws",
       "target": "reinforcement-learning",
-      "relation_type": "grounds",
-      "description": "RL 中 search + learning 的算力扩展遵循 Scaling Laws（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "semantic-layer",
@@ -62192,14 +62130,6 @@
     },
     {
       "source": "skill-hub-ecosystem",
-      "target": "azure-copilot-ecosystem",
-      "relation_type": "contrasts",
-      "description": "Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "skill-hub-ecosystem",
       "target": "claude-code-extension-system",
       "relation_type": "untyped",
       "description": ""
@@ -62214,14 +62144,6 @@
     },
     {
       "source": "skill-pattern",
-      "target": "agent-paradigms",
-      "relation_type": "contrasts",
-      "description": "Agent Pattern 与 Skill Pattern 正交互补（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "skill-pattern",
       "target": "claude-code-extension-system",
       "relation_type": "part-of",
       "description": "Command 已并入 Skill，扩展体系是 Skill 加 Agent、Plugin 负责打包分发",
@@ -62230,6 +62152,14 @@
         "claude-code-extension-system-c05"
       ],
       "support": "有依据"
+    },
+    {
+      "source": "skill-pattern",
+      "target": "agent-paradigms",
+      "relation_type": "part-of",
+      "description": "Skill 模式是 agent 认知架构里封装单项能力的那一层，与 ReAct 等整体范式正交、可同时用",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "skill-runtime",
@@ -62889,22 +62819,20 @@
     {
       "source": "ai-adoption-six-step-evolution",
       "target": "one-person-team",
-      "relation_type": "grounds",
-      "description": "六步进化的最终状态对应 One Person Team 概念（候选）",
+      "relation_type": "produces",
+      "description": "走完六步进化后的工作形态就是 One Person Team",
       "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "ai-adoption-six-step-evolution",
-      "target": "gsd-five-step-workflow",
-      "relation_type": "contrasts",
-      "description": "GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变（候选）",
-      "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "ai-adoption-six-step-evolution",
       "target": "ai-native-five-layer-pipeline",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "ai-adoption-six-step-evolution",
+      "target": "gsd-five-step-workflow",
       "relation_type": "untyped",
       "description": ""
     },
@@ -62943,10 +62871,8 @@
     {
       "source": "ai-native-five-layer-pipeline",
       "target": "cybernetics-harness-design-sheet",
-      "relation_type": "contrasts",
-      "description": "五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "code-reuse-four-layer-defense",
@@ -62984,19 +62910,9 @@
     },
     {
       "source": "cybernetics-harness-design-sheet",
-      "target": "ai-native-five-layer-pipeline",
-      "relation_type": "contrasts",
-      "description": "五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "cybernetics-harness-design-sheet",
       "target": "regulation-first-design",
-      "relation_type": "contrasts",
-      "description": "本表检查单个 agent 的五层设计，那页按调节回路组织项目 harness（候选）",
-      "support": "无依据",
-      "candidate": true
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "decision-policy-executor-split",
@@ -63146,14 +63062,6 @@
     },
     {
       "source": "gsd-five-step-workflow",
-      "target": "ai-adoption-six-step-evolution",
-      "relation_type": "contrasts",
-      "description": "GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "gsd-five-step-workflow",
       "target": "ai-native-five-layer-pipeline",
       "relation_type": "part-of",
       "description": "五层 Pipeline 是更宏观的流程，GSD 五步对应其 Step 3",
@@ -63296,19 +63204,17 @@
     },
     {
       "source": "ontology-coverage-testing",
-      "target": "rag-staged-rollout",
-      "relation_type": "contrasts",
-      "description": "同为\"按类型统计、不看平均分\"：本体按关系路径统计覆盖，RAG 按问题类型 A/B（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "ontology-coverage-testing",
       "target": "llm-ontology-construction",
       "relation_type": "contrasts",
       "description": "同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移（候选）",
       "support": "无依据",
       "candidate": true
+    },
+    {
+      "source": "ontology-coverage-testing",
+      "target": "rag-staged-rollout",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "openclaw-five-stage-gateway",
@@ -63520,14 +63426,6 @@
       "approved": true
     },
     {
-      "source": "rag-staged-rollout",
-      "target": "ontology-coverage-testing",
-      "relation_type": "contrasts",
-      "description": "同为\"按类型统计、不看平均分\"：RAG 按问题类型 A/B，本体按关系路径统计覆盖（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
       "source": "regulation-first-design",
       "target": "cybernetics-agent-design",
       "relation_type": "implements",
@@ -63552,14 +63450,6 @@
       "description": "用调节回路的顺序搭 harness：先定被调节量，再按回路搭",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "regulation-first-design",
-      "target": "cybernetics-harness-design-sheet",
-      "relation_type": "contrasts",
-      "description": "那张表按控制论五层检查单个 agent 的设计，本方法按调节回路组织项目的 harness（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "reward-design-three-inputs",
@@ -63859,14 +63749,6 @@
     },
     {
       "source": "copilot-studio-harness-selection",
-      "target": "agent-platform",
-      "relation_type": "uses",
-      "description": "托管 platform 上的不可逆选择（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "copilot-studio-harness-selection",
       "target": "copilot-studio",
       "relation_type": "belongs-to",
       "description": "Copilot Studio 里建 agent 时的 harness 选型：定义在同一处、执行在三套服务里、建后不能互转",
@@ -63880,6 +63762,12 @@
       "description": "同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线",
       "support": "无依据",
       "approved": true
+    },
+    {
+      "source": "copilot-studio-harness-selection",
+      "target": "agent-platform",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "copilot-studio-harness-selection",
