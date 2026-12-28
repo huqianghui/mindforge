@@ -37,7 +37,7 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[hermes-agent-c05]] Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比（待验证 · stale）
+- [[hermes-agent-c05]] Hermes 与 OpenClaw 都是每台主机一个常驻 gateway 进程；Hermes 用一个 AIAgent 类服务所有入口、每条消息带上会话历史新建实例，OpenClaw 的 Node 是接入的设备、提供设备能力（可用 · active）
 - [[openclaw-five-stage-gateway-c02]] 生产 Agent 网关需要五个递进阶段（待验证 · active）
 - [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（待验证 · stale）
 - [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（可用 · active）
@@ -52,13 +52,13 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 
 ## 冲突与演进
 
-（暂无）
+- 2026-12-28：/revalidate——hermes-agent-c05 修订（OpenClaw 的 Node 是接入设备，不是执行面）；关联说明同步
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 2、确认 3
 
 ## 关联概念
 
 - [[agent-loop-architecture]] — `uses` Agent 网关的核心仍是 Agent Loop
-- [[hermes-agent]] — `contrasts` 单体自主进程 vs Gateway+Node 分布式架构
+- [[hermes-agent]] — `contrasts` 两个自托管 agent 产品二选一：都是每台主机一个常驻 gateway，OpenClaw 另有设备 Node 接入
 - [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
 - [[ai-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
 

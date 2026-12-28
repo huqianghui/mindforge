@@ -28,9 +28,9 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 - [[testcontainers-c01]] Testcontainers 用真实容器替代 mock 是集成测试的更好方案（可用 · active）
 - [[testcontainers-c02]] Java 版 Testcontainers 最成熟，JUnit 4/5 原生集成（可用 · active）
 - [[testcontainers-c03]] Testcontainers Cloud 可作为替代运行时，Harness CI 的 DinD 配置尚缺一手证据（可用 · active）
-- [[testcontainers-c04]] docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同（待验证 · stale）
+- [[testcontainers-c04]] docker-compose 是静态环境，Testcontainers 是动态环境——设计目标不同（可用 · active）
 - [[testcontainers-c05]] Testcontainers 已被 Docker 收购（AtomicJar），支持约 10 种语言，成为容器化集成测试事实标准（可用 · active）
-- [[testcontainers-c06]] 推荐测试分层：Unit(mock) → Integration(Testcontainers) → E2E(Playwright+TC)（待验证 · stale）
+- [[testcontainers-c06]] 推荐测试分层：Unit(mock) → Integration(Testcontainers) → E2E(Playwright+TC)（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -46,6 +46,7 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——修订 1（compose 静态 vs TC 动态：补 Compose 模块限定，随机端口按官方文档确认）、确认 1（测试分层：Azurite / WireMock 官方模块与录制回放）；两条改为理论与方法类；上次均为 2026-11-07 长效
 - 2026-12-28：/revalidate——确认 1（真实依赖替代 mock，官方 Getting Started；改为理论与方法类；上次 2026-11-07 长效，依据只是库内无矛盾）
 - 2026-04-23：从初始调研升级为深度实践认知。明确了 docker-compose vs Testcontainers 的本质差异（静态 vs 动态环境），以及 Testcontainers 在测试金字塔中的定位。
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 3、确认 1

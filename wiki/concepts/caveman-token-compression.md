@@ -35,7 +35,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 - [[caveman-token-compression-c01]] Caveman 输出压缩零额外 API 调用，平均节省 65% output tokens（可用 · active）
 - [[caveman-token-compression-c02]] Caveman 六档压缩级别覆盖从温和到极致的场景（可用 · active）
 - [[caveman-token-compression-c03]] Auto-Clarity 安全阀在高风险场景自动恢复详细输出（可用 · active）
-- [[caveman-token-compression-c04]] Caveman 通过三重防线解决长对话中的风格回退问题（待验证 · stale）
+- [[caveman-token-compression-c04]] Caveman 通过三重防线解决长对话中的风格回退问题（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -50,6 +50,7 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——修订 1（三重防线：状态层改为按会话的 mode 文件，补 SessionStart / SubagentStart 与 reinforce 开关；上次 2026-11-07 待定、12-06 Loop⑥ 已查到需修订）
 - 2026-04-30：首次系统研究。官方宣称 75% 节省与独立测试 13%--21% 存在差异——取决于基线是否已有简洁指令。
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 2、待定 2
 - 2026-12-06：/loop-revalidate（Loop⑥）——确认 1（Auto-Clarity 按官方 SKILL.md，0.7→0.8）；"三重防线"状态文件一层已改为按会话的 `.caveman-sessions/<id>.mode`、`.caveman-active` 只作旧版镜像，需修订，因待审区积压未提，仍为 stale
