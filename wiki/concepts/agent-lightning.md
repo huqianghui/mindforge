@@ -61,7 +61,6 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - 本页 `uses` [[verl]]：[[agent-lightning-c06]]、[[agent-lightning-c09]]
 - [[automatic-prompt-optimization]] `part-of` 本页：[[agent-lightning-c05]]、[[agent-lightning-c06]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c04]]
-- [[slime-rl-framework]] `contrasts` 本页：[[agent-lightning-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -84,7 +83,6 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - [[sft-rejection-sampling-hands-on]] — `produces` 三级阶梯第二级（SFT）的动手实战流程页
 - [[verl]] — `uses` VERL 是 agent-lightning RL 级唯一内置后端，二者是架构锁定关系
 - [[slime-rl-framework]] — `contrasts` Slime 的 Data Buffer 数据流与 agent-lightning 的 store 飞轮同构，比所绑的 VERL 更近（但不同层）
-- [[skillopt]] — `contrasts` 权重级（policy/θ，需 GPU）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加
 - [[environment-agnostic]] — `implements` 
 - [[prompt-optimization-tool-selection]] — `constrains` 差异化价值（method-agnostic + RL rollout）决定了它只在「将走向权重微调」时才该选
 - [[method-agnostic]] — `implements` 控制平面解耦、算法槽位可替换，落实 method-agnostic 设计原则
@@ -113,3 +111,4 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-lightning `implements` bitter-lesson｜—｜改为候选 [[agent-lightning]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `produces` [[sft-rejection-sampling-hands-on]]｜—｜批准关系 [[agent-lightning]] `produces` [[sft-rejection-sampling-hands-on]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-lightning]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[agent-lightning]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 59375aa7
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-lightning `contrasts` skillopt｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 2459c889

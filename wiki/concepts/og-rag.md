@@ -51,8 +51,6 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 **说明本页关联的 Claim**
 
 - [[graphrag]] `contrasts` 本页：[[og-rag-c05]]、[[og-rag-c07]]
-- 本页 `contrasts` [[graphrag]]：[[og-rag-c05]]、[[og-rag-c07]]
-- 本页 `contrasts` [[pike-rag]]：[[og-rag-c07]]
 - 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c13]]
 - [[ontology-learning]] `contrasts` 本页：[[ontology-learning-c09]]
 - [[pike-rag]] `contrasts` 本页：[[og-rag-c07]]
@@ -66,8 +64,6 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 
 - [[rag-architecture-comparison]] — `is-a` 一种重做知识加工、由本体事先定结构的 RAG
 - [[enterprise-ontology]] — `uses` 本体在这里只当抽取模板：规定一条事实由哪些字段组成
-- [[graphrag]] — `contrasts` 结构由人定 vs LLM 通用抽取；整组事实召回 vs 实体邻域与社区报告
-- [[pike-rag]] — `contrasts` 同为对 GraphRAG 短板的回应：人用本体定结构 vs LLM 从语料归纳结构；彼此无引用
 - [[oa-rag]] — `contrasts` 用本体整理文档事实、一次检索 vs Agent 多轮查询 OWL 本体与推理结果
 
 ## 来源日记
@@ -81,3 +77,4 @@ OG-RAG（Ontology-Grounded Retrieval-Augmented Generation）是微软研究院 2
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 og-rag `is-a` rag-architecture-comparison；去掉关系 og-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 97b598bd
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[og-rag]] `contrasts` [[oa-rag]]｜—｜批准关系 [[og-rag]] `contrasts` [[oa-rag]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 97b598bd
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[og-rag]] `uses` [[enterprise-ontology]]｜—｜批准关系 [[og-rag]] `uses` [[enterprise-ontology]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 97b598bd
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 og-rag `contrasts` graphrag；去掉关系 og-rag `contrasts` pike-rag｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 88bac1c7

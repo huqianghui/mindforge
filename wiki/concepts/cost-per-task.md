@@ -60,10 +60,9 @@ related:
 - [[confidence-calibration]] `grounds` 本页：[[confidence-calibration-c04]]、[[harness-quality-gate-c04]]
 - 本页 `grounds` [[azure-copilot-ecosystem]]：[[azure-copilot-ecosystem-c09]]
 - 本页 `grounds` [[hybrid-inference-framework-selection]]：[[hybrid-inference-framework-selection-c04]]
-- 本页 `uses` [[llm-serving]]：[[llm-serving-c04]]
+- 本页 `grounds` [[llm-serving]]：[[llm-serving-c04]]
 - 本页 `uses` [[reward-design-three-inputs]]：[[reward-design-three-inputs-c07]]
 - [[generation-evaluation-separation]] `grounds` 本页：[[cost-per-task-c03]]
-- [[llm-serving]] `grounds` 本页：[[llm-serving-c04]]
 - [[system-one-model]] `addresses` 本页：[[cost-per-task-c06]]
 <!-- CLAIMS:END -->
 
@@ -77,7 +76,7 @@ related:
 
 ## 关联概念
 
-- [[llm-serving]] — `uses` 推理成本归因最终落到每成功任务成本
+- [[llm-serving]] — `grounds` 推理服务的选型与成本归因，最终要比到每成功任务成本
 - [[model-routing]] — `constrains` 路由只优化第一项、只对左栏任务有效；切换模型须算缓存总账而非比单价
 - [[three-layer-token-optimization]] — `constrains` token 压缩手段的适用边界：右栏任务第三项主导，压第一项过头会让第三项涨回来
 - [[hybrid-inference-framework-selection]] — `grounds` 该决策页"选型口径升级为每成功任务成本"Claim 的理论展开（三项公式 + 分桶）
@@ -102,3 +101,4 @@ related:
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 cost-per-task `extends` bitter-lesson；去掉关系 cost-per-task `extends` generation-evaluation-separation｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 bbf3cff3
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[cost-per-task]] `constrains` [[model-routing]]｜—｜批准关系 [[cost-per-task]] `constrains` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bbf3cff3
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[cost-per-task]] `constrains` [[three-layer-token-optimization]]｜—｜批准关系 [[cost-per-task]] `constrains` [[three-layer-token-optimization]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 bbf3cff3
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜新增关系 cost-per-task `grounds` llm-serving；去掉关系 cost-per-task `uses` llm-serving｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 74a820a5

@@ -41,7 +41,6 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 
 - [[ephemeral-environment]] `contrasts` 本页：[[ephemeral-environment-c01]]
 - [[four-layer-test-environment-strategy]] `uses` 本页：[[four-layer-test-environment-strategy-c01]]
-- 本页 `contrasts` [[ephemeral-environment]]：[[ephemeral-environment-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -54,7 +53,6 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 ## 关联概念
 
 - [[harness-quality-gate]] — `part-of` Testcontainers 是 Harness 质量门禁第 4 层（CI 编译与集成测试）的核心工具
-- [[ephemeral-environment]] — `contrasts` Testcontainers 解决测试级隔离，Ephemeral Environment 解决 PR 级隔离
 - [[contract-testing]] — `contrasts` Testcontainers 验证真实依赖协作，契约测试验证接口一致性，两者互补
 
 ## 来源日记
@@ -67,3 +65,4 @@ Testcontainers 是一个用真实 Docker 容器替代 mock 进行集成测试的
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 testcontainers `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 30ec9b2d
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[testcontainers]] `contrasts` [[contract-testing]]｜—｜批准关系 [[testcontainers]] `contrasts` [[contract-testing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 30ec9b2d
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 testcontainers `contrasts` ephemeral-environment｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 9ae09632

@@ -54,10 +54,8 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 
 **说明本页关联的 Claim**
 
-- [[automatic-prompt-optimization]] `contrasts` 本页：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c03]]
 - [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]、[[skillopt-c08]]、[[skillopt-c09]]
-- [[rejection-sampling-finetuning]] `contrasts` 本页：[[skillopt-c03]]
 - 本页 `contrasts` [[automatic-prompt-optimization]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - 本页 `contrasts` [[rejection-sampling-finetuning]]：[[skillopt-c03]]
 - 本页 `implements` [[environment-agnostic]]：[[skillopt-c04]]
@@ -79,7 +77,6 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 - [[reinforcement-learning]] — `contrasts` SkillOpt 把分数当选择/门控信号（accept/reject 改文本），RL 把 reward 当梯度信号（advantage 更新权重）——离散筛选 vs 连续参数更新
 - [[skill-runtime]] — `uses` skill 是"执行前塞进 agent context 的自然语言"，SkillOpt 优化的正是这层可复用外部状态（候选）
 - [[agent-lightning]] — `contrasts` 权重级（policy/θ，需 GPU/可训练模型）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加（先 RL 练强原生能力，再用 SkillOpt 配可迁移 playbook）
-- [[method-agnostic]] — `contrasts` environment-agnostic 是 method-agnostic 的环境侧孪生（换环境 vs 换算法）（候选）
 - [[environment-agnostic]] — `implements` SkillOpt 的 EnvAdapter 契约（build_train_env/build_eval_env/rollout/get_task_types）是该设计原则的实现——trainer 不认识任何 benchmark，接新任务只写 adapter
 
 ## 来源日记
@@ -99,3 +96,4 @@ SkillOpt 把 **agent skill 当作 frozen agent 的可训练外部状态 `s`**（
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skillopt `contrasts` method-agnostic｜—｜改为候选 [[skillopt]] `contrasts` [[method-agnostic]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c5063691
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[skillopt]] `contrasts` [[reinforcement-learning]]｜—｜批准关系 [[skillopt]] `contrasts` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c5063691
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skillopt `uses` skill-runtime｜—｜改为候选 [[skillopt]] `uses` [[skill-runtime]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1201358e
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉候选 skillopt `contrasts` method-agnostic｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 4072783a

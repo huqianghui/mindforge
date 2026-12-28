@@ -9,7 +9,7 @@ tags:
 ### Claim: "桌面上的流式感知加动作"在 Skydive 之前分散在三个互不往来的社区——流式视频理解做"边看边说"、GUI agent 做"看懂界面"、机器人 VLA 做"边做边想"；GUI agent 停在回合制，主因是基准是回合制的
 - **ID**：computer-use-c25
 - **关于**：[[computer-use]]、[[vision-language-action-model]]
-- **关于关系**：[[computer-use]] `contrasts` [[vision-language-action-model]]；[[vision-language-action-model]] `contrasts` [[computer-use]]
+- **关于关系**：[[vision-language-action-model]] `contrasts` [[computer-use]]
 - **来源**：[[Computer-Use与Browser-Use系列10：从轮询到流式]]
 - **首次出现**：2026-12-16
 - **最近更新**：2026-12-18
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:48｜迁移（第 4 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.4→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e548bb3b
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 computer-use `contrasts` vision-languag…→vision-language-action-model `contrasts…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 fd6ac09f

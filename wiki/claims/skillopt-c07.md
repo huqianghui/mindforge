@@ -9,7 +9,7 @@ tags:
 ### Claim: 机制稳 ≠ 效果赢——100 任务无污染配对对决：SkillOpt 增益未泛化（gate 过拟合 val）、APO 边缘胜出、任务天花板 soft ≤ +0.02
 - **ID**：skillopt-c07
 - **关于**：[[skillopt]]、[[automatic-prompt-optimization]]
-- **关于关系**：[[skillopt]] `contrasts` [[automatic-prompt-optimization]]；[[automatic-prompt-optimization]] `contrasts` [[skillopt]]
+- **关于关系**：[[skillopt]] `contrasts` [[automatic-prompt-optimization]]
 - **来源**：[[SkillOpt系列03：提示词调优实战]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-11-07
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:46｜迁移（第 4 批）｜证据类型 实测经验→（删）；时效类别 （无）→实测经验；新增证据 本人实测/支持｜等级 （无）→已验证；置信度 0.85→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 2e2a2eca
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 skillopt `contrasts` automatic-prompt-o…→skillopt `contrasts` automatic-prompt-o…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 1e26cf27

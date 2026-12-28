@@ -9,7 +9,7 @@ tags:
 ### Claim: Harness 面向 model，Agent Runtime 面向 infra——runtime 是同心圆外侧的正交承载层
 - **ID**：agent-harness-c03
 - **关于**：[[agent-harness]]、[[agent-runtime]]
-- **关于关系**：[[agent-harness]] `contrasts` [[agent-runtime]]；[[agent-runtime]] `contrasts` [[agent-harness]]
+- **关于关系**：[[agent-harness]] `contrasts` [[agent-runtime]]
 - **来源**：[[2026-08-10-周一]]
 - **首次出现**：2026-08-10
 - **最近更新**：2026-08-10
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 95d18722
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 agent-harness `contrasts` agent-runtime…→agent-harness `contrasts` agent-runtime｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 49452888

@@ -106,10 +106,9 @@ related:
 
 ## 关联概念
 
-- [[voice-live-agent]] — `implements` Voice Live Agent 基于级联流水线构建
+- [[voice-live-agent]] — `implements` Voice Live 挂级联类模型时就是级联流水线；也可挂 realtime 端到端或混合式
 - [[speech-technology-stack]] — `implements` 把语音三层栈按独立模块流式串联起来的组织方式
 - [[turn-taking]] — `uses` Turn Detection 是级联流水线的关键环节
-- [[voice-activity-detection]] — `uses` VAD 是 Speech In 一步的关键子技术
 - [[harness-engineering]] — `grounds` 级联失败驱动了 Harness Engineering 的出现
 - [[realtime-protocol-selection]] — `constrains` 级联管线的延迟目标约束协议选择
 
@@ -126,3 +125,4 @@ related:
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[cascaded-pipeline]] `constrains` [[realtime-protocol-selection]]｜—｜批准关系 [[cascaded-pipeline]] `constrains` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 56acb210
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜去掉关系 cascaded-pipeline `contrasts` hybrid-linear-attention-architecture｜—｜退役关系 [[cascaded-pipeline]] `contrasts` [[hybrid-linear-attention-architecture]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6cba2238
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[cascaded-pipeline]] `uses` [[turn-taking]]｜—｜批准关系 [[cascaded-pipeline]] `uses` [[turn-taking]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6cba2238
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 cascaded-pipeline `uses` voice-activity-detection｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 097f4c9f

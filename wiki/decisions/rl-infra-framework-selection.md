@@ -99,7 +99,7 @@ related_methods: []
 
 - [[verl]] — `produces` 本决策的默认选择，Agent RL 的事实标准分布式基础设施
 - [[slime-rl-framework]] — `produces` 本决策在规模/backend 对齐时的迁移目标（数据流路线）
-- [[agent-lightning]] — `produces` agent-lightning 架构锁定 VERL，约束了上层可选的 RL 后端
+- [[agent-lightning]] — `produces` 选型结论：在 agent-lightning 上跑 agent RL，训练器基于 verl（rllm 另有 tinker、fireworks 后端）
 
 ## 来源
 

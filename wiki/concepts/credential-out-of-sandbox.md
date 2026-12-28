@@ -56,7 +56,7 @@ related:
 
 - [[aca-sandboxes]] `implements` 本页：[[credential-out-of-sandbox-c08]]
 - [[actor-snapshot-scheduling]] `constrains` 本页：[[actor-snapshot-scheduling-c04]]
-- [[copilot-managed-runtime]] `contrasts` 本页：[[copilot-managed-runtime-c03]]
+- [[copilot-managed-runtime]] `implements` 本页：[[copilot-managed-runtime-c03]]
 - 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c05]]
 <!-- CLAIMS:END -->
 
@@ -77,7 +77,6 @@ related:
 - [[workload-identity]] — `uses` 网关只认连接上的证书（SAN）、不认请求头
 - [[agent-runtime]] — `part-of` agent runtime 治理平面的凭据注入
 - [[agent-sandbox]] — `part-of` 沙箱三件事中"门怎么管"一件的核心做法
-- [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
 - [[entra-agent-id]] — `uses` 下游身份是平台、用户还是 agent 自己，由令牌服务按会话换取
 - [[relationship-based-access-control]] — `uses` "授权通过"由关系判断给出
 - [[resident-vs-session-agent-runtime]] — `constrains` 令牌不进沙箱是两种运行形态共同的底线
@@ -105,3 +104,4 @@ related:
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[credential-out-of-sandbox]] `uses` [[entra-agent-id]]｜—｜批准关系 [[credential-out-of-sandbox]] `uses` [[entra-agent-id]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8582c238
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[credential-out-of-sandbox]] `uses` [[relationship-based-access-control]]｜—｜批准关系 [[credential-out-of-sandbox]] `uses` [[relationship-based-access-control]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8582c238
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[credential-out-of-sandbox]] `uses` [[workload-identity]]｜—｜批准关系 [[credential-out-of-sandbox]] `uses` [[workload-identity]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8582c238
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 credential-out-of-sandbox `contrasts` copilot-managed-runtime｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 e070ff58

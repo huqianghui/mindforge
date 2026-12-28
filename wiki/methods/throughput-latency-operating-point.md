@@ -106,7 +106,6 @@ related:
 
 ## 关联概念
 
-- [[llm-serving]] — `part-of` 读推理服务各层性能数字的方法
 - [[ai-inference-asic]] — `grounds` 方法首次成形于 Jalapeño benchmark 解读，该页保留硬件场景的详版 Claim
 - [[hybrid-linear-attention-architecture]] — `grounds` 内核级 vs 端到端读数为混合注意力的商用数字解读提供口径框架（候选）
 
@@ -121,3 +120,4 @@ related:
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 throughput-latency-operating-point `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 29c2af04
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 throughput-latency-operating-point `grounds` hybrid-linear-attention-architecture｜—｜改为候选 [[throughput-latency-operating-point]] `grounds` [[hybrid-linear-attention-architecture]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 70abfc0d
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 throughput-latency-operating-point `part-of` llm-serving｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 4b3ed0eb

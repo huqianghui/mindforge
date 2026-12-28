@@ -9,7 +9,7 @@ tags:
 ### Claim: 经典 RL 把「策略改进」与「参数更新」焊死，JitRL 证明二者可拆开
 - **ID**：reinforcement-learning-c08
 - **关于**：[[reinforcement-learning]]、[[online-learning]]
-- **关于关系**：[[reinforcement-learning]] `contrasts` [[online-learning]]；[[online-learning]] `contrasts` [[reinforcement-learning]]
+- **关于关系**：[[online-learning]] `contrasts` [[reinforcement-learning]]
 - **来源**：[[2026-07-06-CL-RL全景与JitRL]]
 - **首次出现**：2026-07-07
 - **最近更新**：2026-07-07
@@ -29,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用；置信度 0.85→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e02a28ee
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 reinforcement-learning `contrasts` onli…→online-learning `contrasts` reinforceme…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 28896d92

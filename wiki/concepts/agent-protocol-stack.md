@@ -56,7 +56,6 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 ## 关联概念
 
 - [[agent-runtime]] — `part-of` runtime 对外、对下的协议面
-- [[agent-framework]] — `contrasts` 协议之后 framework 可互换
 - [[relationship-based-access-control]] — `constrains` 授权在协议之外
 
 ## 来源日记
@@ -71,3 +70,4 @@ agent 对外要连三个方向，每个方向一个协议：向下连工具与�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 agent-protocol-stack `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d51b827c
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-protocol-stack]] `contrasts` [[agent-framework]]｜—｜批准关系 [[agent-protocol-stack]] `contrasts` [[agent-framework]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d51b827c
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-protocol-stack `contrasts` agent-framework｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 dca3b4af

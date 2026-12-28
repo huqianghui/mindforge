@@ -9,7 +9,7 @@ tags:
 ### Claim: "算法"内核还是一行 sorted——与 APO 对称，区别只在下游消费
 - **ID**：rejection-sampling-finetuning-c02
 - **关于**：[[rejection-sampling-finetuning]]、[[automatic-prompt-optimization]]
-- **关于关系**：[[rejection-sampling-finetuning]] `contrasts` [[automatic-prompt-optimization]]；[[automatic-prompt-optimization]] `contrasts` [[rejection-sampling-finetuning]]
+- **关于关系**：[[automatic-prompt-optimization]] `contrasts` [[rejection-sampling-finetuning]]
 - **来源**：[[Agent-Lightning系列05：SFT路线剖析]]
 - **首次出现**：2026-06-26
 - **最近更新**：2026-07-06
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:01｜迁移（第 6 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.9→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f4a15641
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 rejection-sampling-finetuning `contrast…→automatic-prompt-optimization `contrast…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 f0af5001

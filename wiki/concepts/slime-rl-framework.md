@@ -46,7 +46,6 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 
 - [[agent-lightning]] `contrasts` 本页：[[agent-lightning-c10]]
 - [[rl-infra-framework-selection]] `produces` 本页：[[rl-infra-framework-selection-c03]]
-- 本页 `contrasts` [[agent-lightning]]：[[agent-lightning-c10]]
 - 本页 `contrasts` [[verl]]：[[agent-lightning-c10]]、[[rl-infra-framework-selection-c03]]
 - 本页 `uses` [[distributed-training-parallelism]]：[[slime-rl-framework-c02]]
 <!-- CLAIMS:END -->
@@ -60,7 +59,6 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 
 - [[verl]] — `contrasts` 同档 RL 框架两条路线：Slime 数据流系统（Training-Buffer-Rollout）vs VERL 调度系统（Controller+Workers）
 - [[reinforcement-learning]] — `implements` Slime 是面向 RL Scaling 的大模型 RL 工业实现
-- [[agent-lightning]] — `contrasts` agent-lightning 的 store 飞轮与 Slime 的 Data Buffer 数据流哲学同构，比其实际绑定的 VERL 更近
 - [[distributed-training-parallelism]] — `uses` 强绑定 Megatron（TP/PP/EP/MoE）做训练后端
 - [[prefix-caching]] — `uses` rollout 强绑定 SGLang，倚重其 RadixAttention 前缀复用
 
@@ -74,3 +72,4 @@ Slime 的核心哲学是一句话：**训练（training）与采样（rollout）
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[slime-rl-framework]] `implements` [[reinforcement-learning]]｜—｜批准关系 [[slime-rl-framework]] `implements` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef55a11c
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 slime-rl-framework `uses` prefix-caching｜—｜改为候选 [[slime-rl-framework]] `uses` [[prefix-caching]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 cd2b47ac
 - 2026-12-28 10:43｜人工（/edge-claims 确认）｜批准关系 slime-rl-framework `uses` prefix-caching｜—｜批准关系 [[slime-rl-framework]] `uses` [[prefix-caching]]：rollout 绑定 SGLang 的前缀复用，工具依赖成立（2026-12-28 /evolve-wiki 逐条确认）｜校验 ef55a11c
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 slime-rl-framework `contrasts` agent-lightning｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 df20577b

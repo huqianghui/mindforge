@@ -71,17 +71,12 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 **说明本页关联的 Claim**
 
-- [[agentic-rag]] `contrasts` 本页：[[graphrag-c09]]
 - [[enterprise-ontology]] `contrasts` 本页：[[enterprise-ontology-c21]]、[[graphrag-c02]]
 - 本页 `contrasts` [[agentic-rag]]：[[graphrag-c09]]
-- 本页 `contrasts` [[enterprise-ontology]]：[[graphrag-c02]]
 - 本页 `contrasts` [[og-rag]]：[[og-rag-c05]]、[[og-rag-c07]]
 - 本页 `contrasts` [[personal-knowledge-compiler]]：[[personal-knowledge-compiler-c07]]
-- 本页 `contrasts` [[pike-rag]]：[[graphrag-c03]]、[[pike-rag-c06]]
 - 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c10]]、[[rag-architecture-comparison-c12]]
 - 本页 `part-of` [[rag-staged-rollout]]：[[rag-staged-rollout-c01]]
-- [[og-rag]] `contrasts` 本页：[[og-rag-c05]]、[[og-rag-c07]]
-- [[personal-knowledge-compiler]] `contrasts` 本页：[[personal-knowledge-compiler-c07]]
 - [[pike-rag]] `contrasts` 本页：[[graphrag-c03]]、[[pike-rag-c06]]
 <!-- CLAIMS:END -->
 
@@ -95,9 +90,7 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 
 - [[rag-architecture-comparison]] — `is-a` 一种在图上检索的 RAG，与向量 RAG、AgenticRAG 并列
 - [[graph-engineering]] — `implements` graph engineering 含义③（知识图）最常见的工程形态
-- [[enterprise-ontology]] — `contrasts` 有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填
 - [[personal-knowledge-compiler]] — `contrasts` 模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图
-- [[pike-rag]] — `contrasts` 都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写"知识怎么被找到"、答案短而确定
 - [[og-rag]] — `contrasts` LLM 通用抽取、关系无类型 vs 本体事先定字段、整组召回事实；OG-RAG 拿本页默认抽取做基线
 - [[agentic-rag]] — `contrasts` 改知识 vs 改查询；作者推荐把 GraphRAG 作为 Agentic RAG 之下处理全局型问题的工具
 
@@ -120,3 +113,4 @@ GraphRAG 是在检索增强生成里引入"实体—关系图"的一类做法：
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 graphrag `is-a` rag-architecture-comparison；去掉关系 graphrag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 73cd53ed
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 graphrag `uses` ontology-coverage-testing｜—｜退役关系 [[graphrag]] `uses` [[ontology-coverage-testing]]：GraphRAG 不使用本体覆盖测试；enterprise-ontology-c21 讲的是本体与开放抽取的差别，已挂在 contrasts 边上（2026-12-25 第三轮）｜校验 774df4e9
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[graphrag]] `implements` [[graph-engineering]]｜—｜批准关系 [[graphrag]] `implements` [[graph-engineering]]：GraphRAG 是图工程的一种实现（2026-12-25 第三轮）｜校验 774df4e9
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 graphrag `contrasts` enterprise-ontology；去掉关系 graphrag `contrasts` pike-rag｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 f3b8ff82

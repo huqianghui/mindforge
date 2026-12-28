@@ -52,7 +52,6 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 
 - [[aca-sandboxes]] `contrasts` 本页：[[kata-containers-c05]]
 - [[aks-vs-aca-sandbox]] `uses` 本页：[[agent-sandbox-c02]]
-- 本页 `contrasts` [[aca-sandboxes]]：[[kata-containers-c05]]
 - 本页 `part-of` [[agent-sandbox]]：[[agent-sandbox-c01]]、[[agent-sandbox-c20]]
 <!-- CLAIMS:END -->
 
@@ -64,7 +63,6 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 ## 关联概念
 
 - [[agent-sandbox]] — `part-of` 执行平面里的隔离原语
-- [[aca-sandboxes]] — `contrasts` 同一个 VMM，一个是 Kubernetes 管 VM，一个是沙箱系统直接管 microVM
 - [[harness-terminal-sandbox]] — `contrasts` VM 级边界 vs 本机上的策略级限制
 
 ## 来源日记
@@ -78,3 +76,4 @@ AKS 把它做成了内置的 **Pod Sandboxing**：节点池加 `--workload-runti
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 kata-containers `part-of` agent-sandbox｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 48815eef
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[kata-containers]] `contrasts` [[harness-terminal-sandbox]]｜—｜批准关系 [[kata-containers]] `contrasts` [[harness-terminal-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 48815eef
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 kata-containers `contrasts` aca-sandboxes｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 2ada62b9

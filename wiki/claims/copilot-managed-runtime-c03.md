@@ -9,7 +9,7 @@ tags:
 ### Claim: 宿主中介沙箱——应用被装进两层 iframe、放在独立 usercontent 子域名下，CSP 把 fetch / 外部 iframe / Worker / CDN 全部限制为 self，唯一出口是交给宿主的 JSON-RPC `http/send`
 - **ID**：copilot-managed-runtime-c03
 - **关于**：[[copilot-managed-runtime]]、[[credential-out-of-sandbox]]
-- **关于关系**：[[copilot-managed-runtime]] `contrasts` [[credential-out-of-sandbox]]
+- **关于关系**：[[copilot-managed-runtime]] `implements` [[credential-out-of-sandbox]]
 - **来源**：[[Copilot-Managed-Runtime系列03：宿主沙箱与安全边界]]、[[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-12-28
@@ -33,3 +33,4 @@ tags:
 - 2026-12-25 14:23｜/edge-claims｜关于 copilot-managed-runtime→copilot-managed-runtime、credential-out-…；关于关系 （无）→copilot-managed-runtime `contrasts` cre…｜不变｜边 Claim 归位：宿主中介沙箱是另一种隔离与出口方案（2026-12-25 第三轮，用户确认准则）｜校验 0045ae64
 - 2026-12-27 19:23｜claims.py score｜只重算派生字段｜状态 active→stale｜按 wiki/_scoring.md 重算派生字段｜校验 2b5ff07e
 - 2026-12-28 14:13｜/revalidate｜最近更新 2026-10-29→2026-12-28；复核 （无）→2026-12-28 修订——依据：[Configure Content Se…；新增证据 官方文档/支持、官方文档/支持；引文改写｜状态 stale→active｜修订：默认 CSP 与沙箱 iframe 由官方文档确认；补限定：这是默认策略，管理员可在环境组里放宽 CSP（如允许 Application Insights），"唯一出口"只在默认策略下成立｜校验 5fd681f2
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜关于关系 copilot-managed-runtime `contrasts` cre…→copilot-managed-runtime `implements` cr…｜不变｜关联清理后改挂到保留的边｜校验 735510b1

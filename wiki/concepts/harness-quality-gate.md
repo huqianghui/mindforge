@@ -116,8 +116,6 @@ Harness 工程质量门禁体系是通过 pre-commit hook + Harness CI pipeline 
 ## 关联概念
 
 - [[generation-evaluation-separation]] — `implements` 分离原则在"放行与否"这一步的工程化：开发期由 Lint / 架构测试 / AI Review 判，运行时由带 confidence 阈值的决策层判
-- [[testcontainers]] — `uses` Step 4 集成测试的核心工具
-- [[cybernetics-harness-design-sheet]] — `contrasts` 质量门禁关注运行时检查，Design Sheet 关注设计时检查
 - [[fitness-functions]] — `implements` 架构验证、性能测试等自动检查落实适应度函数的理念
 
 ## 来源日记
@@ -133,3 +131,4 @@ Harness 工程质量门禁体系是通过 pre-commit hook + Harness CI pipeline 
 - 2026-12-23 14:51｜人工（用户裁决，Claude Code 执行）｜新增关系 harness-quality-gate `contrasts` cybernetics-harness-design-sheet；新增关系 harness-quality-gate `part-of` ai-native-five-layer-pipeline；新增关系 harness-quality-gate `uses` testcontainers｜—｜同义词合并：harness-five-dimension-quality-gate 是 04-13 引入方法类时照着复制出的同一件事，并入 harness-quality-gate；它的 implements harness-engineering 是被名字带偏的错边，不迁入｜校验 d7940c68
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 harness-quality-gate `implements` fitness-functions；新增关系 harness-quality-gate `implements` generation-evaluation-separation；去掉关系 harness-quality-gate `extends` generation-evaluation-separation；去掉关系 harness-quality-gate `part-of` ai-native-five-layer-pipeline｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ffd96b07
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 harness-quality-gate `contrasts` harness-engineering｜—｜退役关系 [[harness-quality-gate]] `contrasts` [[harness-engineering]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 80d755f1
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 harness-quality-gate `contrasts` cybernetics-harness-design-sheet；去掉关系 harness-quality-gate `uses` testcontainers｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 d61b78a1

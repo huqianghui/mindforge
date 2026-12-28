@@ -87,7 +87,6 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 **说明本页关联的 Claim**
 
 - [[agent-harness]] `contrasts` 本页：[[agent-harness-c03]]
-- 本页 `contrasts` [[agent-harness]]：[[agent-harness-c03]]
 - 本页 `contrasts` [[agent-platform]]：[[agent-platform-c02]]
 - 本页 `grounds` [[foundry-agent-type-selection]]：[[foundry-agent-type-selection-c01]]、[[foundry-agent-type-selection-c08]]、[[foundry-agent-type-selection-c12]]
 - [[agent-sandbox]] `part-of` 本页：[[agent-platform-c02]]
@@ -114,8 +113,6 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 - [[a2a-protocol]] — `uses` agent 调 agent 的协议面，在 runtime 里落成子会话（候选）
 - [[entra-agent-id]] — `uses` agent 身份：runtime 里 agent 以谁的身份行事
-- [[agent-harness]] — `contrasts` harness 面向模型、runtime 面向基础设施
-- [[agent-framework]] — `contrasts` 逻辑 vs 设施
 - [[agent-platform]] — `contrasts` runtime 在数据路径上执行，platform 管台账与合规
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Runtime 层
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 runtime 归属
@@ -148,3 +145,4 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `contrasts` [[llm-serving]]｜—｜批准关系 [[agent-runtime]] `contrasts` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `contrasts` [[skill-runtime]]｜—｜批准关系 [[agent-runtime]] `contrasts` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-runtime]] `uses` [[agent-memory-lifecycle]]｜—｜批准关系 [[agent-runtime]] `uses` [[agent-memory-lifecycle]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 60b7ee33
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-runtime `contrasts` agent-framework；去掉关系 agent-runtime `contrasts` agent-harness｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 b460ec26

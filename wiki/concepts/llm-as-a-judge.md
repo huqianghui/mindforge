@@ -48,7 +48,6 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 **说明本页关联的 Claim**
 
 - [[end-of-turn-detection]] `contrasts` 本页：[[llm-as-a-judge-c06]]
-- 本页 `contrasts` [[end-of-turn-detection]]：[[llm-as-a-judge-c06]]
 - 本页 `contrasts` [[system-one-model]]：[[llm-as-a-judge-c07]]
 - 本页 `grounds` [[reward-design-three-inputs]]：[[llm-as-a-judge-c04]]
 - [[rubric]] `constrains` 本页：[[rubric-c03]]
@@ -67,9 +66,7 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 - [[generation-evaluation-separation]] — `implements` judge（评估者）与被评估的生成者分离是该原则在评估层的体现；judge ≠ policy 是 reward hacking 第一道防线
 - [[reward-design-three-inputs]] — `grounds` Reliability 偏差清单为该方法的 σ_noise 测量与降噪决策（拆分 judge、多次取中位数、≥85% 盲选一致率）提供依据
 - [[automatic-prompt-optimization]] — `constrains` judge 噪声直接决定 APO beam search 排序的可信度，是摆动的第一大原因
-- [[end-of-turn-detection]] — `contrasts` EOU 小模型（几十 ms、不知任务）与 LLM judge（几百 ms、知道任务）叠放不替代
 - [[system-one-model]] — `contrasts` 两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）
-- [[video-model-test-plan]] — `constrains` 视频复测里机器评审只能给相对偏好，可用性门槛要由人工定
 
 ## 来源日记
 
@@ -84,3 +81,4 @@ LLM-as-a-Judge 是用通用 LLM 充当评估裁判的方法，2024 年后成为�
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `constrains` [[automatic-prompt-optimization]]｜—｜批准关系 [[llm-as-a-judge]] `constrains` [[automatic-prompt-optimization]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `constrains` [[video-model-test-plan]]｜—｜批准关系 [[llm-as-a-judge]] `constrains` [[video-model-test-plan]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-as-a-judge]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[llm-as-a-judge]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 aaeaaa62
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 llm-as-a-judge `constrains` video-model-test-plan；去掉关系 llm-as-a-judge `contrasts` end-of-turn-detection｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 d82949c7

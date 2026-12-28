@@ -103,7 +103,6 @@ related_methods:
 **说明本页关联的 Claim**
 
 - [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
-- 本页 `contrasts` [[fabric-iq]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
 <!-- CLAIMS:END -->
 
 ## 实践记录
@@ -113,12 +112,10 @@ related_methods:
 ## 关联概念
 
 - [[enterprise-ontology]] — `part-of` 本体落地时的验证环节：把"能不能全覆盖"变成逐项可核对的清单
-- [[fabric-iq]] — `contrasts` 平台兜住统一语义与透明，覆盖测试大半要自己补
 
 ## 关联方法
 
 - [[video-model-test-plan]] — `contrasts` 同为"先定测试方案再比方案"：视频模型按自己的素材定题，本体按关系路径定题（候选）
-- [[llm-ontology-construction]] — `contrasts` 同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移（候选）
 
 ## 来源
 
@@ -137,3 +134,4 @@ related_methods:
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 ontology-coverage-testing `contrasts` rag-staged-rollout｜—｜改为候选 [[ontology-coverage-testing]] `contrasts` [[rag-staged-rollout]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1637c368
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 ontology-coverage-testing `contrasts` video-model-test-plan｜—｜改为候选 [[ontology-coverage-testing]] `contrasts` [[video-model-test-plan]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6f08083c
 - 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 ontology-coverage-testing `contrasts` rag-staged-rollout｜—｜退役 [[ontology-coverage-testing]] `contrasts` [[rag-staged-rollout]]：不是二选一，用户判断层面不同：共享"按类型统计"原则是相似，测的对象不同（2026-12-28 /evolve-wiki 逐条确认）｜校验 f39e095a
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 ontology-coverage-testing `contrasts` fabric-iq；去掉候选 ontology-coverage-testing `contrasts` llm-ontology-construction｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 6c949c37

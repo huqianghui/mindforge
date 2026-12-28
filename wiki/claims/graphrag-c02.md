@@ -9,7 +9,7 @@ tags:
 ### Claim: 本体与 GraphRAG 的图是"有栏目没内容"与"有内容没栏目"——知识图谱领域本有类型层与事实层之分（TBox / ABox），GraphRAG 为省掉专家建模有意把 schema 做弱
 - **ID**：graphrag-c02
 - **关于**：[[graphrag]]、[[enterprise-ontology]]
-- **关于关系**：[[graphrag]] `contrasts` [[enterprise-ontology]]；[[enterprise-ontology]] `contrasts` [[graphrag]]
+- **关于关系**：[[enterprise-ontology]] `contrasts` [[graphrag]]
 - **来源**：[[GraphRAG系列01：GraphRAG的图和本体的图]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 理论→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.65→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e0cc5ac2
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 graphrag `contrasts` enterprise-ontolog…→enterprise-ontology `contrasts` graphrag｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 19113c86

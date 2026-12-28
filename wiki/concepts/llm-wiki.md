@@ -43,7 +43,6 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 - 本页 `contrasts` [[rag-architecture-comparison]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - 本页 `grounds` [[wiki-over-rag-for-personal-knowledge]]：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
 - [[personal-knowledge-compiler]] `implements` 本页：[[personal-knowledge-compiler-c02]]
-- [[rag-architecture-comparison]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

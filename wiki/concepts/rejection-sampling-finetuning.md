@@ -61,8 +61,6 @@ related:
 **说明本页关联的 Claim**
 
 - [[automatic-prompt-optimization]] `contrasts` 本页：[[rejection-sampling-finetuning-c02]]
-- 本页 `contrasts` [[automatic-prompt-optimization]]：[[rejection-sampling-finetuning-c02]]
-- 本页 `contrasts` [[skillopt]]：[[skillopt-c03]]
 - [[sft-rejection-sampling-hands-on]] `implements` 本页：[[sft-rejection-sampling-hands-on-c03]]
 - [[skillopt]] `contrasts` 本页：[[skillopt-c03]]
 <!-- CLAIMS:END -->
@@ -78,13 +76,10 @@ related:
 
 ## 关联概念
 
-- [[automatic-prompt-optimization]] — `contrasts` 同属 agent-lightning method-agnostic 阶梯，APO 用 reward 排序选 prompt（不动权重）、本方法用 reward 筛轨迹做微调（改权重），sorted 内核对称
 - [[reinforcement-learning]] — `contrasts` RAFT 是"RL 的数据哲学 + SFT 的更新机制"，reward 只过滤不进梯度；SFT 飞轮到顶/要压榨负例/reward 有程度/难题 0 正样本时该升级到 RL
 - [[continual-self-improving-ai]] — `implements` 自蒸馏/ReST 是模型自举式持续自我提升的具体训练机制
 - [[generation-evaluation-separation]] — `uses` grader（评分）与 model（生成）分离，reward 作为独立裁判筛选自产轨迹
 - [[bitter-lesson]] — `implements` 用采样+算力换训练数据、自动 reward 替代人工标注，呼应算力终将胜出（候选）
-- [[skillopt]] — `contrasts` 同属拒绝采样谱系"打分筛选、只留改进"，RAFT 筛样本、SkillOpt 筛编辑
-- [[prompt-optimization-tool-selection]] — `contrasts` "是否走向权重微调（SFT/RL）"是该决策的关键前提（候选）
 - [[rlvr]] — `contrasts` 同一数据哲学，RLVR 用策略梯度更新、RAFT 用 SFT 更新；CodingDINO 的单次保留率是两者共同的"内化"证据
 
 ## 来源日记
@@ -106,3 +101,4 @@ related:
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[rlvr]]｜—｜批准关系 [[rejection-sampling-finetuning]] `contrasts` [[rlvr]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `implements` [[continual-self-improving-ai]]｜—｜批准关系 [[rejection-sampling-finetuning]] `implements` [[continual-self-improving-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[rejection-sampling-finetuning]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[rejection-sampling-finetuning]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c4ffe2d1
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 rejection-sampling-finetuning `contrasts` automatic-prompt-optimization；去掉候选 rejection-sampling-finetuning `contrasts` prompt-optimization-tool-selection；去掉关系 rejection-sampling-finetuning `contrasts` skillopt｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 b7c36dda

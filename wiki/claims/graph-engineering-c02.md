@@ -9,7 +9,7 @@ tags:
 ### Claim: 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到接近零，图默认是任务级的，值得复用的再存下来
 - **ID**：graph-engineering-c02
 - **关于**：[[graph-engineering]]、[[agent-framework]]
-- **关于关系**：[[graph-engineering]] `contrasts` [[agent-framework]]；[[agent-framework]] `contrasts` [[graph-engineering]]
+- **关于关系**：[[agent-framework]] `contrasts` [[graph-engineering]]
 - **来源**：[[Graph-Engineering的三重含义]]
 - **首次出现**：2026-08-07
 - **最近更新**：2026-12-28
@@ -36,3 +36,4 @@ tags:
 
 - 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d738a35b
 - 2026-12-28 16:40｜/revalidate｜论断 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍…→与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍…；最近更新 2026-08-16→2026-12-28；复核 2026-11-07 待定——依据：Steinberger 推文、词源与 Cl…→2026-12-28 修订——依据：[Dynamic workflows](h…；新增证据 官方文档/支持、官方文档/限定；引文改写｜等级 待验证→可用；置信度 0.5→0.75；状态 stale→active｜修订：Claude Code 官方文档确认"Claude 为任务现写脚本、运行时执行"，作者变成模型成立；但文档把 workflow 定位为"计划放进代码、可保存复用"，且触发判据是规模而非"可重复"，"随用随弃""仅任务级"需收窄。｜校验 192a217b
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 graph-engineering `contrasts` agent-fra…→agent-framework `contrasts` graph-engin…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 4954e63e

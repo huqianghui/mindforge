@@ -49,7 +49,6 @@ Skill Runtime 是解决 Context 爆炸问题的范式方案：从 document-centr
 
 ## 关联概念
 
-- [[agent-runtime]] — `contrasts` 同名不同物：skill 脚本的执行环境
 - [[context-explosion]] — `addresses` Skill Runtime 是 Context 爆炸的解法方向
 - [[context-projection]] — `implements` Skill Runtime 的 Selection Layer 实现上下文投影
 - [[cybernetics-agent-design]] — `contrasts` 控制论框架中 Skill Runtime 对应缺位的 L5 状态观测层（候选）
@@ -65,3 +64,4 @@ Skill Runtime 是解决 Context 爆炸问题的范式方案：从 document-centr
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[skill-runtime]] `addresses` [[context-explosion]]｜—｜批准关系 [[skill-runtime]] `addresses` [[context-explosion]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 99791c5b
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[skill-runtime]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[skill-runtime]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 99791c5b
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skill-runtime `contrasts` cybernetics-agent-design｜—｜改为候选 [[skill-runtime]] `contrasts` [[cybernetics-agent-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c425d1cc
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 skill-runtime `contrasts` agent-runtime｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 823b46eb

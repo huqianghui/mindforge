@@ -9,7 +9,7 @@ tags:
 ### Claim: Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住
 - **ID**：fabric-iq-c06
 - **关于**：[[fabric-iq]]、[[ontology-coverage-testing]]
-- **关于关系**：[[fabric-iq]] `contrasts` [[ontology-coverage-testing]]；[[ontology-coverage-testing]] `contrasts` [[fabric-iq]]
+- **关于关系**：[[fabric-iq]] `contrasts` [[ontology-coverage-testing]]
 - **来源**：[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-28
@@ -32,3 +32,4 @@ tags:
 
 - 2026-12-23 11:31｜迁移（第 2 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 8f8454ba
 - 2026-12-28 15:50｜/revalidate｜最近更新 2026-12-06→2026-12-28；复核 （无）→2026-12-28 修订——依据：[Define Business Rule…；新增证据 官方文档/支持、官方文档/支持、官方文档/支持、官方文档/支持；引文改写｜等级 待验证→可用；置信度 0.5→0.75；状态 stale→active｜修订：规则是自然语言定义、本体不对数据执行，核到并更强了；旧体验 2027-01-31 退役在 Learn 原文核到，可去掉"未找到原文出处"；但新版体验没有 Activator 集成，正文"Activator 或数据管道"要改写。｜校验 3750f80d
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 fabric-iq `contrasts` ontology-coverage…→fabric-iq `contrasts` ontology-coverage…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 6b95c58a

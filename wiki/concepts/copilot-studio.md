@@ -76,9 +76,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 - 本页 `uses` [[agent-harness]]：[[agent-harness-c06]]
 - 本页 `uses` [[copilot-managed-runtime]]：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]
 - 本页 `uses` [[entra-agent-id]]：[[entra-agent-id-c14]]
-- [[foundry-agent-service]] `contrasts` 本页：[[foundry-agent-service-c04]]
 - [[microsoft-ai-pillars-selection]] `uses` 本页：[[microsoft-ai-pillars-selection-c02]]、[[microsoft-ai-pillars-selection-c04]]
-- [[voice-agent-build-approach]] `contrasts` 本页：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

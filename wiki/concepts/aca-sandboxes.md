@@ -49,11 +49,9 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 
 **说明本页关联的 Claim**
 
-- 本页 `contrasts` [[harness-terminal-sandbox]]：[[aca-sandboxes-c07]]
 - 本页 `contrasts` [[kata-containers]]：[[kata-containers-c05]]
 - 本页 `implements` [[credential-out-of-sandbox]]：[[credential-out-of-sandbox-c08]]
 - [[harness-terminal-sandbox]] `contrasts` 本页：[[aca-sandboxes-c07]]
-- [[kata-containers]] `contrasts` 本页：[[kata-containers-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -67,7 +65,6 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 - [[agent-sandbox]] — `implements` 自己掌控的云上沙箱，每沙箱一台 microVM
 - [[kata-containers]] — `contrasts` 同一个 Cloud Hypervisor，ACA 直接管 microVM，Kata 交给 Kubernetes 管
 - [[credential-out-of-sandbox]] — `implements` 出站代理 Transform 从组 secret 注入凭据
-- [[harness-terminal-sandbox]] — `contrasts` 套在里面会起不来
 
 ## 来源日记
 
@@ -80,3 +77,4 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 ## 修改记录
 
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜批准关系 [[aca-sandboxes]] `implements` [[agent-sandbox]]｜—｜批准关系 [[aca-sandboxes]] `implements` [[agent-sandbox]]：产品实现概念，关系成立，暂无 Claim（2026-12-25 用户确认）｜校验 f9891b5f
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 aca-sandboxes `contrasts` harness-terminal-sandbox｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 68b8ed34

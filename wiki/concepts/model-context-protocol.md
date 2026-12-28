@@ -97,7 +97,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 ## 关联概念
 
 - [[agent-protocol-stack]] — `part-of` 协议栈里向下连工具与数据的那一层
-- [[agent-runtime]] — `constrains` 暂停后 MCP 连接要重建
+- [[agent-runtime]] — `constrains` 沙箱暂停会断开 MCP 长连接与 stdio 子进程，恢复时要重建（2026-07-28 规范起协议本身无状态）
 - [[agent-harness]] — `uses` harness 是 MCP 客户端
 
 ## 来源日记

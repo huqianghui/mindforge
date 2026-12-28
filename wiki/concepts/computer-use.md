@@ -67,7 +67,6 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 **说明本页关联的 Claim**
 
 - [[codex-desktop-architecture]] `uses` 本页：[[codex-desktop-architecture-c03]]
-- 本页 `contrasts` [[vision-language-action-model]]：[[computer-use-c25]]
 - 本页 `extends` [[agent-loop-architecture]]：[[computer-use-c03]]
 - 本页 `grounds` [[model-harness-codesign]]：[[model-harness-codesign-c15]]
 - 本页 `uses` [[system-one-model]]：[[computer-use-c16]]
@@ -98,7 +97,6 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - [[skill-runtime]] — `grounds` "Skill 可见但 runtime 缺失"是 skill 声明与执行环境分离的又一实证（与 scripts 断层同构）
 - [[harness-portability-spectrum]] — `grounds` Skill 跨 CLI/App 可发现但 runtime 不可移植，是可移植性分层的第 3 处独立论证
 - [[system-one-model]] — `uses` action loop 里"选下一步动作"这一判断可交给 typed 决策模型（DOM 元素编号表 → Choice），执行与验收仍在执行器
-- [[vision-language-action-model]] — `contrasts` 同为"模型操作世界"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号
 
 ## 来源日记
 
@@ -120,3 +118,4 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[computer-use]] `grounds` [[harness-portability-spectrum]]｜—｜批准关系 [[computer-use]] `grounds` [[harness-portability-spectrum]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 72b4c1a3
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[computer-use]] `grounds` [[skill-runtime]]｜—｜批准关系 [[computer-use]] `grounds` [[skill-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 72b4c1a3
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 computer-use `contrasts` vision-language-action-model｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 572613b7

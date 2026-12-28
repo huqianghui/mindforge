@@ -110,7 +110,6 @@ related:
 
 - [[graph-engineering]] `grounds` 本页：[[personal-knowledge-compiler-c06]]
 - [[graphrag]] `contrasts` 本页：[[personal-knowledge-compiler-c07]]
-- 本页 `contrasts` [[graphrag]]：[[personal-knowledge-compiler-c07]]
 - 本页 `implements` [[llm-wiki]]：[[personal-knowledge-compiler-c02]]
 - 本页 `uses` [[feedback-loop]]：[[feedback-loop-c03]]
 <!-- CLAIMS:END -->
@@ -138,8 +137,6 @@ related:
 ## 关联概念
 
 - [[llm-wiki]] — `implements` PKC 是 LLM Wiki 的实践方法论
-- [[notion-as-ai-layer]] — `contrasts` Notion 在知识管理中的替代方案
-- [[graphrag]] — `contrasts` 九类关系各带描述、自己写出来的图 vs 模型抽取、关系无类型的图
 - [[context-engineering]] — `uses` 研究现场按一小块图给 Agent 上下文，边界清楚胜过多
 - [[feedback-loop]] — `uses` 日记到 wiki 的循环是知识管理的反馈闭环
 
@@ -158,3 +155,4 @@ related:
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜新增关系 personal-knowledge-compiler `uses` feedback-loop｜—｜新增关系 [[personal-knowledge-compiler]] `uses` [[feedback-loop]]：替代原反向边；由 feedback-loop-c03 支撑（2026-12-25 第三轮）｜校验 638a47d8
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[personal-knowledge-compiler]] `contrasts` [[notion-as-ai-layer]]｜—｜批准关系 [[personal-knowledge-compiler]] `contrasts` [[notion-as-ai-layer]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 638a47d8
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 personal-knowledge-compiler `contrasts` spatial-intelligence｜—｜退役关系 [[personal-knowledge-compiler]] `contrasts` [[spatial-intelligence]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fd8f334a
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 personal-knowledge-compiler `contrasts` graphrag；去掉关系 personal-knowledge-compiler `contrasts` notion-as-ai-layer｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 9f9a583f

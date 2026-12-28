@@ -57,8 +57,6 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 ## 关联概念
 
 - [[model-context-protocol]] — `part-of` MCP 的子话题：与 CLI 怎么取舍、context 膨胀与 tool search
-- [[opencli]] — `contrasts` OpenCLI 为 CLI 路线提供标准化接口描述
-- [[rtk-token-compression]] — `contrasts` RTK 选择 CLI 代理而非 MCP 协议，体现两条工具集成路线的不同取舍（候选）
 
 ## 来源日记
 
@@ -75,3 +73,4 @@ MCP 和 CLI 是 AI Agent 工具集成的两条路线。MCP 的优势是跨应用
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 mcp-vs-cli `contrasts` ag-ui-protocol｜—｜退役关系 [[mcp-vs-cli]] `contrasts` [[ag-ui-protocol]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f27ee5e
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[mcp-vs-cli]] `contrasts` [[opencli]]｜—｜批准关系 [[mcp-vs-cli]] `contrasts` [[opencli]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f27ee5e
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 mcp-vs-cli `contrasts` rtk-token-compression｜—｜改为候选 [[mcp-vs-cli]] `contrasts` [[rtk-token-compression]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 525d7a39
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 mcp-vs-cli `contrasts` opencli；去掉候选 mcp-vs-cli `contrasts` rtk-token-compression｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 9f320d1c

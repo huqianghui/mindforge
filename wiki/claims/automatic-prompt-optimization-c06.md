@@ -9,7 +9,7 @@ tags:
 ### Claim: APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件
 - **ID**：automatic-prompt-optimization-c06
 - **关于**：[[automatic-prompt-optimization]]、[[skillopt]]
-- **关于关系**：[[automatic-prompt-optimization]] `contrasts` [[skillopt]]；[[skillopt]] `contrasts` [[automatic-prompt-optimization]]
+- **关于关系**：[[skillopt]] `contrasts` [[automatic-prompt-optimization]]
 - **来源**：[[SkillOpt系列04：APO与SkillOpt联合展望]]
 - **首次出现**：2026-07-15
 - **最近更新**：2026-07-15
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 f594fada
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 automatic-prompt-optimization `contrast…→skillopt `contrasts` automatic-prompt-o…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 f2283d25

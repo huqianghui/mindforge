@@ -9,7 +9,7 @@ tags:
 ### Claim: Hermes 与 OpenClaw 都是每台主机一个常驻 gateway 进程；Hermes 用一个 AIAgent 类服务所有入口、每条消息带上会话历史新建实例，OpenClaw 的 Node 是接入的设备、提供设备能力
 - **ID**：hermes-agent-c05
 - **关于**：[[hermes-agent]]、[[openclaw-agent-gateway]]
-- **关于关系**：[[hermes-agent]] `contrasts` [[openclaw-agent-gateway]]；[[openclaw-agent-gateway]] `contrasts` [[hermes-agent]]
+- **关于关系**：[[hermes-agent]] `contrasts` [[openclaw-agent-gateway]]
 - **来源**：[[Hermes-Agent与OpenClaw对比]]
 - **首次出现**：2026-05-07
 - **最近更新**：2026-12-28
@@ -38,3 +38,4 @@ tags:
 - 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 34115779
 - 2026-12-28 11:29｜/revalidate｜论断 Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+…→Hermes 与 OpenClaw 都是每台主机一个常驻 gateway 进程…；最近更新 2026-05-07→2026-12-28；复核 2026-11-07 待定——依据：Hermes 单体架构/15+ 平台/SQ…→2026-12-28 修订——依据：[OpenClaw Gateway arc…；新增证据 官方文档/反对、官方文档/支持；引文改写｜状态 stale→conflicting｜修订：两边都是每台主机一个常驻 gateway 进程，"单体 vs 分布式"不成立；OpenClaw 的 Node 是接入设备不是执行面；平台数 15+ 改 25+｜校验 a909c8ae
 - 2026-12-28 11:30｜/revalidate｜新增证据 官方文档/支持；证据说明改动 推断 2026-05-07（标失效）；证据说明改动 官方文档 2026-12-28（标失效）｜等级 待验证→可用；置信度 0.5→0.75；状态 conflicting→active｜修订：OpenClaw 文档反对的是旧标题，标失效后改记为对新标题的支持；旧推断证据标失效｜校验 32334fad
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 hermes-agent `contrasts` openclaw-agent…→hermes-agent `contrasts` openclaw-agent…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 943096c2

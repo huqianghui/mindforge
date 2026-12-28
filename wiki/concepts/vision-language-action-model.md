@@ -46,7 +46,6 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 
 **说明本页关联的 Claim**
 
-- [[computer-use]] `contrasts` 本页：[[computer-use-c25]]
 - [[diffusion-model]] `grounds` 本页：[[vision-language-action-model-c02]]
 - 本页 `contrasts` [[computer-use]]：[[computer-use-c25]]
 - 本页 `contrasts` [[world-model]]：[[embodied-ai-c05]]
@@ -61,7 +60,6 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 ## 关联概念
 
 - [[embodied-ai]] — `part-of` 具身智能五条主线的行动层
-- [[action-chunking]] — `uses` 动作块是 VLA 输出的基本单位（块内并行去噪、块间闭环重规划）
 - [[computer-use]] — `contrasts` 同为"模型操作世界"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号；桌面是没有物理与传感器噪声的具身环境，流式 computer use 与 VLA 同为"连续感知、连续动作"，延迟约束差一到两个数量级
 - [[world-model]] — `contrasts` 信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果
 
@@ -76,3 +74,4 @@ VLA（Vision-Language-Action）模型在 VLM 骨干上接动作输出，让同�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 vision-language-action-model `part-of` embodied-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 fe2999c9
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[vision-language-action-model]] `uses` [[action-chunking]]｜—｜批准关系 [[vision-language-action-model]] `uses` [[action-chunking]]：VLA 策略按动作块输出（2026-12-25 第三轮）｜校验 fe2999c9
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 vision-language-action-model `uses` action-chunking｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 d67c03c7

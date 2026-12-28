@@ -9,7 +9,7 @@ tags:
 ### Claim: Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 对 Prompt 与 Hosted 两类 agent 接法不同，Copilot Studio 调 Foundry agent 要经 connected agent 且须开 Activity 协议，治理在 Entra Agent ID 与 Agent 365 汇合
 - **ID**：foundry-agent-service-c04
 - **关于**：[[foundry-agent-service]]、[[copilot-studio]]、[[foundry-agent-type-selection]]
-- **关于关系**：[[foundry-agent-service]] `contrasts` [[copilot-studio]]；[[copilot-studio]] `contrasts` [[foundry-agent-service]]；[[copilot-studio]] `contrasts` [[foundry-agent-type-selection]]
+- **关于关系**：[[copilot-studio]] `contrasts` [[foundry-agent-service]]；[[copilot-studio]] `contrasts` [[foundry-agent-type-selection]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Foundry-Agent三种形态对比与选型]]、[[Entra-Agent-ID的双层身份模型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-12-28
@@ -42,3 +42,4 @@ tags:
 - 2026-12-25 14:23｜/edge-claims｜关于 foundry-agent-service、copilot-studio→foundry-agent-service、copilot-studio、fo…；关于关系 foundry-agent-service `contrasts` copil…→foundry-agent-service `contrasts` copil…｜不变｜边 Claim 归位：两个支柱的硬约束集中在接缝上（2026-12-25 第三轮，用户确认准则）｜校验 9a4d1767
 - 2026-12-28 16:26｜/revalidate｜论断 Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 的…→Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 对…；最近更新 2026-11-07→2026-12-28；复核 （无）→2026-12-28 修订——依据：[Use Voice Live with …；新增证据 官方文档/反对、官方文档/支持、官方文档/支持；引文改写｜状态 stale→conflicting｜修订：Voice Live 一半已被官方推翻（Voice Live 现可直连 Hosted Agent 的 Responses 与 Invocations 协议，另有 conversation engine 与 invocations_ws 桥接），"agent_id 直连 Hosted 无文档支持"与"只认 Prompt Agent"不再成立；Copilot Studio 的 connected agent 与 Foundry 发布到 M365 的部分仍成立，且多了前置条件（Foundry agent 须开 Activity 协议）。｜校验 0a84080c
 - 2026-12-28 16:29｜/revalidate｜新增证据 官方文档/支持；证据说明改动 官方文档 2026-12-28（标失效）｜等级 待验证→可用；置信度 0.5→0.75；状态 conflicting→active｜修正：反对证据针对的是修订前的旧标题，标失效并改记为支持新标题｜校验 9c3f9e7b
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 foundry-agent-service `contrasts` copil…→copilot-studio `contrasts` foundry-agen…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 ae6b9a01

@@ -52,7 +52,6 @@ related:
 
 - [[agent-framework]] `part-of` 本页：[[agent-framework-c06]]
 - [[agent-harness]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
-- 本页 `contrasts` [[agent-harness]]：[[agent-infra-three-layers-c02]]
 - 本页 `grounds` [[foundry-agent-type-selection]]：[[agent-infra-three-layers-c01]]
 - [[agent-platform]] `part-of` 本页：[[agent-infra-three-layers-c01]]
 - [[durable-execution]] `part-of` 本页：[[durable-execution-c01]]
@@ -67,7 +66,6 @@ related:
 
 ## 关联概念
 
-- [[agent-harness]] — `contrasts` harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程
 - [[harness-engineering]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次（候选）
 - [[foundry-agent-type-selection]] — `grounds` Prompt / Hosted 的分水岭正是 Runtime 层归属
 - [[copilot-studio-harness-selection]] — `grounds` Copilot Studio 的各个 harness 落在锁定矩阵的不同格
@@ -93,3 +91,4 @@ related:
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-infra-three-layers]] `grounds` [[copilot-studio-harness-selection]]｜—｜批准关系 [[agent-infra-three-layers]] `grounds` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 747bb88a
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-infra-three-layers `uses` entra-agent-id｜—｜改为候选 [[agent-infra-three-layers]] `uses` [[entra-agent-id]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 52898733
 - 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 agent-infra-three-layers `contrasts` harness-portability-spectrum｜—｜退役 [[agent-infra-three-layers]] `contrasts` [[harness-portability-spectrum]]：不是二选一，用户判断层面不同：同一问题（harness 能否搬）的两个切面；原两侧各写一次（2026-12-28 /evolve-wiki 逐条确认）｜校验 4577a168
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-infra-three-layers `contrasts` agent-harness｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 57f7c2df

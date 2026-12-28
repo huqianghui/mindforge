@@ -9,7 +9,7 @@ tags:
 ### Claim: 数据飞轮与 RSI 不是并列概念而是同一循环的两个视角，用三个维度拉开——人在不在环里、积累的是什么、时间常数
 - **ID**：data-flywheel-c01
 - **关于**：[[data-flywheel]]、[[recursive-self-improvement]]
-- **关于关系**：[[data-flywheel]] `contrasts` [[recursive-self-improvement]]；[[recursive-self-improvement]] `contrasts` [[data-flywheel]]
+- **关于关系**：[[data-flywheel]] `contrasts` [[recursive-self-improvement]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-25
 - **最近更新**：2026-09-28
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 ec2029a8
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 data-flywheel `contrasts` recursive-sel…→data-flywheel `contrasts` recursive-sel…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 05099a2c

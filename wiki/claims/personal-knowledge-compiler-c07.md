@@ -9,7 +9,7 @@ tags:
 ### Claim: 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零
 - **ID**：personal-knowledge-compiler-c07
 - **关于**：[[personal-knowledge-compiler]]、[[graphrag]]
-- **关于关系**：[[personal-knowledge-compiler]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[personal-knowledge-compiler]]
+- **关于关系**：[[graphrag]] `contrasts` [[personal-knowledge-compiler]]
 - **来源**：[[Graph-Engineering的三重含义]]
 - **首次出现**：2026-08-07
 - **最近更新**：2026-08-16
@@ -28,3 +28,4 @@ tags:
 
 - 2026-12-23 11:54｜迁移（第 5 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 1256875b
 - 2026-12-28 10:05｜人工（用户裁决，Claude Code 执行）｜只重算派生字段｜状态 active→outdated｜冲突 #14 裁决（2026-12-28）：用户判断"wikilink 已是 80% 的 GraphRAG 索引"有问题，要求删除；按 ID 不删文件的规则改为 outdated 退役。80% 是外部博文判断、本库没实测，且与 graphrag-c07 / c15、personal-knowledge-compiler-c12 的类型漂移、实体对不齐、边只来自已想到的联系相反｜校验 6301f771
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 personal-knowledge-compiler `contrasts`…→graphrag `contrasts` personal-knowledge…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 3fcf56de

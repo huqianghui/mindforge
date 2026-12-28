@@ -64,7 +64,6 @@ related:
 - [[cybernetics-agent-design]] — `implements` Kubernetes controller 是控制论反馈闭环在软件工程里的实现形态
 - [[negative-feedback]] — `uses` 每一路都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
 - [[feedback-loop]] — `is-a` 反馈闭环在运维与平台工程中的具体形态：持续对比期望状态并消除偏差
-- [[agent-session-control-plane]] — `constrains` 会话层自己的回收只覆盖有记录的资源，必须另配从外往里的对账
 
 ## 来源日记
 
@@ -80,3 +79,4 @@ related:
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 reconciliation-loop `is-a` feedback-loop；去掉关系 reconciliation-loop `part-of` agent-runtime；去掉关系 reconciliation-loop `part-of` feedback-loop｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 702aec7a
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reconciliation-loop]] `constrains` [[agent-session-control-plane]]｜—｜批准关系 [[reconciliation-loop]] `constrains` [[agent-session-control-plane]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 702aec7a
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reconciliation-loop]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[reconciliation-loop]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 702aec7a
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 reconciliation-loop `constrains` agent-session-control-plane｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 167dd526

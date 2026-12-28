@@ -9,7 +9,7 @@ tags:
 ### Claim: environment-agnostic 是 method-agnostic 的环境侧孪生
 - **ID**：method-agnostic-c06
 - **关于**：[[method-agnostic]]、[[environment-agnostic]]
-- **关于关系**：[[method-agnostic]] `contrasts` [[environment-agnostic]]；[[environment-agnostic]] `contrasts` [[method-agnostic]]
+- **关于关系**：[[environment-agnostic]] `contrasts` [[method-agnostic]]
 - **来源**：[[skillopt]]
 - **首次出现**：2026-07-01
 - **最近更新**：2026-07-02
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:00｜迁移（第 8 批）｜首次出现 2026-07→2026-07-01；证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5｜按 wiki/_scoring.md 整理证据项；「首次出现」原只写到月份，按 git 中首次出现补为 2026-07-01｜校验 3a2e2f65
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 method-agnostic `contrasts` environment…→environment-agnostic `contrasts` method…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 9b68ff91

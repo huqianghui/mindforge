@@ -77,7 +77,6 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[actor-snapshot-scheduling]] `part-of` 本页：[[actor-snapshot-scheduling-c01]]、[[agent-sandbox-c18]]
 - [[agent-harness]] `constrains` 本页：[[agent-sandbox-c09]]
 - [[agent-in-sandbox-remote-control]] `implements` 本页：[[agent-sandbox-c25]]、[[agent-sandbox-c25]]
-- 本页 `contrasts` [[harness-terminal-sandbox]]：[[agent-sandbox-c24]]
 - 本页 `part-of` [[agent-runtime]]：[[agent-platform-c02]]
 - [[aks-vs-aca-sandbox]] `belongs-to` 本页：[[aks-vs-aca-sandbox-c01]]
 - [[credential-out-of-sandbox]] `part-of` 本页：[[agent-sandbox-c05]]
@@ -106,10 +105,8 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 - [[agent-runtime]] — `part-of` 执行平面：本页是 agent runtime 的隔离原语与沙箱编排两个子层
 - [[agent-infra-three-layers]] — `part-of` Runtime 层的隔离原语与沙箱编排子层
-- [[copilot-managed-runtime]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
 - [[ai-gateway]] — `uses` 出站只剩一条路，路上的判断在网关
 - [[reconciliation-loop]] — `uses` agent 网络策略由 operator 按平台登记调和生成，登记只在启动时读
-- [[harness-terminal-sandbox]] — `contrasts` 本机上的策略级终端沙箱，不是 VM
 
 ## 来源日记
 
@@ -140,3 +137,4 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]｜—｜批准关系 [[agent-sandbox]] `uses` [[ai-gateway]]：沙箱出站经网关（2026-12-25 第三轮）｜校验 c49eda16
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `contrasts` [[copilot-managed-runtime]]｜—｜批准关系 [[agent-sandbox]] `contrasts` [[copilot-managed-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c49eda16
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-sandbox]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-sandbox]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c49eda16
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-sandbox `contrasts` copilot-managed-runtime；去掉关系 agent-sandbox `contrasts` harness-terminal-sandbox｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 02b66068

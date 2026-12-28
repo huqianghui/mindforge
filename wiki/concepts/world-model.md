@@ -59,9 +59,7 @@ related:
 - [[spatial-intelligence]] `grounds` 本页：[[spatial-intelligence-c01]]
 - [[video-generation-model]] `contrasts` 本页：[[world-model-c12]]、[[world-model-c13]]
 - [[vision-language-action-model]] `contrasts` 本页：[[embodied-ai-c05]]
-- 本页 `contrasts` [[reinforcement-learning]]：[[reinforcement-learning-c10]]
 - 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c05]]、[[world-model-c07]]
-- 本页 `uses` [[spatial-intelligence]]：[[spatial-intelligence-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -72,9 +70,6 @@ related:
 ## 关联概念
 
 - [[embodied-ai]] — `part-of` 具身智能五条主线的认知层
-- [[reinforcement-learning]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
-- [[vision-language-action-model]] — `contrasts` 信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果
-- [[spatial-intelligence]] — `uses` 空间智能分层栈的重建层为世界模型提供状态 s_t，世界模型层管状态转移
 
 ## 来源日记
 
@@ -90,3 +85,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 world-model `part-of` embodied-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 fb479eb1
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 world-model `contrasts` reinforcement-learning；去掉关系 world-model `contrasts` vision-language-action-model；去掉关系 world-model `uses` spatial-intelligence｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 cac2567f

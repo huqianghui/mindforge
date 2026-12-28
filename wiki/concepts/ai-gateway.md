@@ -74,7 +74,6 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - 本页 `uses` [[agent-registry]]：[[agent-registry-c02]]
 - 本页 `uses` [[model-context-protocol]]：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - 本页 `uses` [[workload-identity]]：[[ai-gateway-c12]]
-- [[inference-routing]] `contrasts` 本页：[[inference-routing-c09]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -96,7 +95,6 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[agent-platform]] — `part-of` agent 网关是自建 agent platform 的统一入口
 - [[relationship-based-access-control]] — `uses` 网关的授权回调交给关系型授权决策点
 - [[a2a-protocol]] — `uses` agent 网关代理 A2A 调用、改写 Agent Card
-- [[agent-sandbox]] — `constrains` 沙箱网络策略只放行到网关，网关才是"出站唯一一条路"上的判断点
 - [[openclaw-agent-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
 - [[llm-serving]] — `contrasts` 网关认会话与限流，推理服务负责生成
 - [[inference-routing]] — `contrasts` 推理路由在自托管副本之间选 Pod；托管端点（Azure OpenAI、Foundry）不在它的范围内，归 AI 网关 / APIM
@@ -126,3 +124,4 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]｜—｜批准关系 [[ai-gateway]] `contrasts` [[openclaw-agent-gateway]]：通用网关与 OpenClaw 网关的对比（2026-12-25 第三轮）｜校验 127293f1
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `contrasts` [[llm-serving]]｜—｜批准关系 [[ai-gateway]] `contrasts` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 127293f1
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-gateway]] `uses` [[relationship-based-access-control]]｜—｜批准关系 [[ai-gateway]] `uses` [[relationship-based-access-control]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 127293f1
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 ai-gateway `constrains` agent-sandbox｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 8f257cb0

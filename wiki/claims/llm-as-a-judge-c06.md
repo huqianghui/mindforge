@@ -9,7 +9,7 @@ tags:
 ### Claim: judge 的时延与知识边界决定其在实时链路中的位置——EOU 洗触发、judge 做决策；视频域新实例：物理合理性判官
 - **ID**：llm-as-a-judge-c06
 - **关于**：[[llm-as-a-judge]]、[[end-of-turn-detection]]
-- **关于关系**：[[llm-as-a-judge]] `contrasts` [[end-of-turn-detection]]；[[end-of-turn-detection]] `contrasts` [[llm-as-a-judge]]
+- **关于关系**：[[end-of-turn-detection]] `contrasts` [[llm-as-a-judge]]
 - **来源**：[[Voice-Live系列08：应答门控]]、[[世界模型系列05：像素路线与Cosmos]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:03｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e846a4c2
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 llm-as-a-judge `contrasts` end-of-turn-…→end-of-turn-detection `contrasts` llm-a…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 0d3a5f25

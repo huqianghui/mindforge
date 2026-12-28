@@ -57,9 +57,6 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 **说明本页关联的 Claim**
 
 - [[enterprise-ontology]] `contrasts` 本页：[[enterprise-ontology-c23]]
-- [[graphrag]] `contrasts` 本页：[[graphrag-c03]]、[[pike-rag-c06]]
-- [[og-rag]] `contrasts` 本页：[[og-rag-c07]]
-- 本页 `contrasts` [[enterprise-ontology]]：[[enterprise-ontology-c23]]
 - 本页 `contrasts` [[graphrag]]：[[graphrag-c03]]、[[pike-rag-c06]]
 - 本页 `contrasts` [[og-rag]]：[[og-rag-c07]]
 - 本页 `extends` [[agentic-rag]]：[[agentic-rag-c03]]
@@ -77,7 +74,6 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 - [[graphrag]] — `contrasts` 都重做第 ① 环：PIKE 写"知识怎么被找到"、答案短而确定；GraphRAG 写整体结构、答案是综述式
 - [[og-rag]] — `contrasts` 同为对 GraphRAG 短板的回应：LLM 从语料归纳结构 vs 人用本体定结构；论文与代码互不引用
 - [[agentic-rag]] — `extends` 在线分解与 agentic 多跳同源，增量在分解对着原子问题库提
-- [[enterprise-ontology]] — `contrasts` 有链接的文本，还不是知识图谱；本体补实体节点、类型化的边和实体消解
 
 ## 关联方法
 
@@ -94,3 +90,4 @@ PIKE-RAG（sPecIalized KnowledgE and Rationale Augmented Generation）是微软�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 pike-rag `is-a` rag-architecture-comparison；去掉关系 pike-rag `part-of` rag-architecture-comparison｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27459e4d
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 pike-rag `part-of` rag-staged-rollout｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 27459e4d
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 pike-rag `contrasts` enterprise-ontology｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 3e1c2998

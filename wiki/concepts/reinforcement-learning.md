@@ -60,10 +60,8 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 - [[bitter-lesson]] `grounds` 本页：[[reinforcement-learning-c03]]
 - [[online-learning]] `contrasts` 本页：[[online-learning-c05]]、[[reinforcement-learning-c08]]
-- 本页 `contrasts` [[online-learning]]：[[online-learning-c05]]、[[reinforcement-learning-c08]]
 - 本页 `contrasts` [[world-model]]：[[reinforcement-learning-c10]]
 - [[rlvr]] `is-a` 本页：[[reinforcement-learning-c04]]、[[reinforcement-learning-c12]]
-- [[world-model]] `contrasts` 本页：[[reinforcement-learning-c10]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -80,11 +78,7 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 ## 关联概念
 
-- [[harness-engineering]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
-- [[rejection-sampling-finetuning]] — `contrasts` RAFT 用 reward 只过滤不进梯度，是"RL 的数据哲学 + SFT 的更新机制"，SFT 到顶后升级到 RL
 - [[automatic-prompt-optimization]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯
-- [[online-learning]] — `contrasts` RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient
-- [[skillopt]] — `contrasts` SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）
 - [[world-model]] — `contrasts` 共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）
 - [[rl-infra-framework-selection]] — `grounds` Agent RL 是系统问题而非算法问题，这是 RL 基建选型的理论根基
 
@@ -106,3 +100,4 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reinforcement-learning]] `contrasts` [[skillopt]]｜—｜批准关系 [[reinforcement-learning]] `contrasts` [[skillopt]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef247583
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 reinforcement-learning `grounds` agent-paradigms｜—｜改为候选 [[reinforcement-learning]] `grounds` [[agent-paradigms]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 98549bd3
 - 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 reinforcement-learning `grounds` agent-paradigms｜—｜退役 [[reinforcement-learning]] `grounds` [[agent-paradigms]]：RL 的 agent 会改参数，ReAct 类范式是推理时的循环结构，两个 agent 不是一回事（2026-12-28 /evolve-wiki 逐条确认）｜校验 4307a725
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 reinforcement-learning `contrasts` harness-engineering；去掉关系 reinforcement-learning `contrasts` online-learning；去掉关系 reinforcement-learning `contrasts` rejection-sampling-finetuning；去掉关系 reinforcement-learning `contrasts` skillopt｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 5191b90b

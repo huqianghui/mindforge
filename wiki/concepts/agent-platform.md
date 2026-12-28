@@ -83,7 +83,6 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - [[agent-protocol-stack]] — `uses` 发现与注册依赖 A2A 卡片
 - [[a2a-protocol]] — `uses` 跨框架发现靠 Agent Card；能被发现不等于能被调用
 - [[reconciliation-loop]] — `uses` controller 周期复查 skills 包 digest（agent 定义的调和）
-- [[agent-framework]] — `contrasts` framework 不管注册与治理
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Platform 层
 
 ## 来源日记
@@ -110,3 +109,4 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `contrasts` [[agent-framework]]｜—｜批准关系 [[agent-platform]] `contrasts` [[agent-framework]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `uses` [[agent-protocol-stack]]｜—｜批准关系 [[agent-platform]] `uses` [[agent-protocol-stack]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-platform]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-platform]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f5971d38
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 agent-platform `contrasts` agent-framework｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 681ad63e

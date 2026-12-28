@@ -52,7 +52,6 @@ related:
 
 - 本页 `contrasts` [[recursive-self-improvement]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 - 本页 `uses` [[prompt-optimization-maturity-ladder]]：[[prompt-optimization-maturity-ladder-c05]]
-- [[recursive-self-improvement]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

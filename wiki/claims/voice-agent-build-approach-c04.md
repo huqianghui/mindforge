@@ -9,7 +9,7 @@ tags:
 ### Claim: 电话入口单独看底座——有 D365 Contact Center、要标准 IVR 走 Copilot Studio 语音 agent，要自定义体验、模型或数据驻留走 Voice Live + ACS
 - **ID**：voice-agent-build-approach-c04
 - **关于**：[[voice-agent-build-approach]]、[[copilot-studio]]
-- **关于关系**：[[voice-agent-build-approach]] `contrasts` [[copilot-studio]]；[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
+- **关于关系**：[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-12-28
@@ -32,3 +32,4 @@ tags:
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 99f0575d
 - 2026-12-28 16:04｜/revalidate｜最近更新 2026-11-08→2026-12-28；复核 （无）→2026-12-28 修订——依据：[Use interactive voic…；新增证据 官方文档/支持、官方文档/支持、官方文档/支持、官方文档/限定；引文改写｜等级 待验证→可用；置信度 0.5→0.75；状态 stale→active｜修订：Copilot Studio 一侧（标准 harness、DTMF、转接、答录机检测、GPT-Realtime 在 Global Standard 下可能跨地域处理）与 Voice Live + ACS + Call Center Accelerator 一侧都核到；但"第三条路"已不止 Hosted Agent：Foundry 语音 agent 本身有官方电话通道（Teams Phone 扩展、Twilio，SIP 为预览），正文应写成 Foundry 语音 agent 的电话集成。｜校验 dc94889e
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 voice-agent-build-approach `contrasts` …→copilot-studio `contrasts` voice-agent-…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 83b1ee0b

@@ -102,7 +102,6 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 ## 关联概念
 
 - [[personal-knowledge-compiler]] — `part-of` 研究阶段的一部分：预测与改判两栏随研究简报单独保存
-- [[ai-skill-formation]] — `addresses` 针对"用 Agent 久了判断会不会变差"这个问题给出计量办法
 - [[confidence-calibration]] — `uses` 记几成把握、按类型看命中率，是把校准的思路用在自己的判断上
 - [[critical-thinking]] — `uses` 预测—取证—改判对应六层思考里的推演与反思
 
@@ -119,3 +118,4 @@ wiki 里的 Claim 衡量的是知识库对不对，衡量不了另一件事：�
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[judgment-ledger]] `addresses` [[ai-skill-formation]]｜—｜批准关系 [[judgment-ledger]] `addresses` [[ai-skill-formation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 946b65bd
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[judgment-ledger]] `uses` [[confidence-calibration]]｜—｜批准关系 [[judgment-ledger]] `uses` [[confidence-calibration]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 946b65bd
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[judgment-ledger]] `uses` [[critical-thinking]]｜—｜批准关系 [[judgment-ledger]] `uses` [[critical-thinking]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 946b65bd
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 judgment-ledger `addresses` ai-skill-formation｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 cecbdb33

@@ -36,7 +36,6 @@ Ephemeral Environment（临时环境）是一种按需创建、用完销毁的�
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[testcontainers]]：[[ephemeral-environment-c01]]
-- [[testcontainers]] `contrasts` 本页：[[ephemeral-environment-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

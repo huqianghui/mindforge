@@ -47,7 +47,6 @@ End-of-Turn / End-of-Utterance（EOU）检测回答"**这句话说完了没**"�
 
 - 本页 `contrasts` [[llm-as-a-judge]]：[[llm-as-a-judge-c06]]
 - 本页 `extends` [[voice-activity-detection]]：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
-- [[llm-as-a-judge]] `contrasts` 本页：[[llm-as-a-judge-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

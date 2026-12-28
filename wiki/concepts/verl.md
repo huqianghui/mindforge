@@ -70,7 +70,6 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 ## 关联概念
 
 - [[reinforcement-learning]] — `implements` VERL 是 LLM RL（PPO/GRPO/RLHF/RLVR）的工业级分布式实现
-- [[slime-rl-framework]] — `contrasts` 同档 RL 框架两条路线：VERL 是调度系统（Controller+Workers），Slime 是数据流系统
 - [[distributed-training-parallelism]] — `uses` VERL 训练后端可在 FSDP / Megatron 间二选一，推理用 vLLM / SGLang
 - [[prefix-caching]] — `uses` Server mode 下 rollout 用 vLLM/SGLang serving，受益于前缀缓存
 - [[method-agnostic]] — `contrasts` VERL 在 RL 引擎内部实现"算法可插拔"，是 method-agnostic 同一原则在更低一层的表达（候选）
@@ -89,3 +88,4 @@ VERL 的设计目标可一句话概括：**让 GPU 利用率最大化，哪怕�
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[verl]] `implements` [[reinforcement-learning]]｜—｜批准关系 [[verl]] `implements` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 427f7e47
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 verl `uses` prefix-caching｜—｜改为候选 [[verl]] `uses` [[prefix-caching]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 601f8157
 - 2026-12-28 10:43｜人工（/edge-claims 确认）｜批准关系 verl `uses` prefix-caching｜—｜批准关系 [[verl]] `uses` [[prefix-caching]]：GRPO 类算法每个 prompt 采样多条，rollout 吞吐依赖推理引擎的前缀缓存（2026-12-28 /evolve-wiki 逐条确认）｜校验 427f7e47
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 verl `contrasts` slime-rl-framework｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 1805cebc

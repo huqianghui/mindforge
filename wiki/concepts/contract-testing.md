@@ -37,7 +37,6 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 
 ## 关联概念
 
-- [[testcontainers]] — `contrasts` 契约测试验证接口契约，Testcontainers 验证真实依赖协作，两者互补
 - [[harness-quality-gate]] — `part-of` 契约测试是质量门禁测试层的一部分
 
 ## 来源日记
@@ -48,3 +47,4 @@ Contract Testing（契约测试）是验证微服务间 API 接口是否一致�
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 contract-testing `part-of` harness-quality-gate｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 8f1237b3
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[contract-testing]] `contrasts` [[testcontainers]]｜—｜批准关系 [[contract-testing]] `contrasts` [[testcontainers]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8f1237b3
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 contract-testing `contrasts` testcontainers｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 83ad72e8

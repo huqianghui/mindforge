@@ -43,7 +43,6 @@ related:
 - 本页 `constrains` [[programmatic-video]]：[[compute-locus-spectrum-c09]]
 - 本页 `contrasts` [[frame-driven-rendering]]：[[clock-driven-rendering-c04]]
 - 本页 `extends` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
-- [[frame-driven-rendering]] `contrasts` 本页：[[clock-driven-rendering-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

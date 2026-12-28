@@ -9,7 +9,7 @@ tags:
 ### Claim: A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然
 - **ID**：a2ui-protocol-c05
 - **关于**：[[a2ui-protocol]]、[[ag-ui-protocol]]
-- **关于关系**：[[a2ui-protocol]] `contrasts` [[ag-ui-protocol]]；[[ag-ui-protocol]] `contrasts` [[a2ui-protocol]]
+- **关于关系**：[[a2ui-protocol]] `contrasts` [[ag-ui-protocol]]
 - **来源**：[[A2UI协议解析]]
 - **首次出现**：2026-10-20
 - **最近更新**：2026-12-27
@@ -31,3 +31,4 @@ tags:
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、规范/支持｜等级 （无）→可用；置信度 0.7→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 949c5979
 - 2026-12-27 19:31｜Loop⑥｜最近更新 2026-10-24→2026-12-27；复核 （无）→2026-12-27 修订（细节）——依据：[A2UI Protocol v1…；新增证据 规范/支持、规范/支持；引文改写｜状态 stale→active｜修订（细节）：按官方规范与文档复核（2026-12-27）｜校验 863ad1a7
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 a2ui-protocol `contrasts` ag-ui-protoco…→a2ui-protocol `contrasts` ag-ui-protocol｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 cb4a9a13

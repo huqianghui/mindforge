@@ -40,7 +40,6 @@ Environment-agnostic 指训练/优化框架把"任务环境"完全隔离到单�
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[method-agnostic]]：[[method-agnostic-c06]]
-- [[method-agnostic]] `contrasts` 本页：[[method-agnostic-c06]]
 - [[skillopt]] `implements` 本页：[[skillopt-c04]]
 <!-- CLAIMS:END -->
 

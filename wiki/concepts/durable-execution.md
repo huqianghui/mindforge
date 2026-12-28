@@ -58,7 +58,6 @@ related:
 - [[agent-runtime]] — `part-of` agent runtime 的持久执行子层
 - [[agent-framework]] — `extends` framework 的 checkpoint 只定义存什么，持久执行在其上补故障检测与重放
 - [[agent-infra-three-layers]] — `part-of` Runtime 层四个子层中的持久执行子层
-- [[actor-snapshot-scheduling]] — `contrasts` 前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度（候选）
 
 ## 来源日记
 
@@ -75,3 +74,4 @@ related:
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 durable-execution `contrasts` actor-snapshot-scheduling｜—｜改为候选 [[durable-execution]] `contrasts` [[actor-snapshot-scheduling]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2daa23a9
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 durable-execution `contrasts` agent-framework｜—｜改为候选 [[durable-execution]] `contrasts` [[agent-framework]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a81c382c
 - 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜新增关系 durable-execution `extends` agent-framework；去掉候选 durable-execution `contrasts` agent-framework｜—｜冲突检测边层面问题裁决（2026-12-28）：持久执行在 framework 的 checkpoint 上往前推了一步，contrasts（候选）改为 extends，用户批准｜校验 97984c14
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉候选 durable-execution `contrasts` actor-snapshot-scheduling｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 5c906863

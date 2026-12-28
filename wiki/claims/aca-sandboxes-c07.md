@@ -9,7 +9,7 @@ tags:
 ### Claim: 沙箱里可以跑 code tunnel，把这台 microVM 接进 VS Code Agents window 当远程主机；但 harness 的终端沙箱在里面因缺 /dev/net/tun 起不来，要关掉
 - **ID**：aca-sandboxes-c07
 - **关于**：[[aca-sandboxes]]、[[harness-terminal-sandbox]]
-- **关于关系**：[[aca-sandboxes]] `contrasts` [[harness-terminal-sandbox]]；[[harness-terminal-sandbox]] `contrasts` [[aca-sandboxes]]
+- **关于关系**：[[harness-terminal-sandbox]] `contrasts` [[aca-sandboxes]]
 - **来源**：[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]
 - **首次出现**：2026-11-28
 - **最近更新**：2026-11-29
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:31｜迁移（第 2 批）｜时效类别 （无）→实测经验；新增证据 本人实测/支持｜等级 （无）→已验证；置信度 0.7→0.9｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e7e5af35
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 aca-sandboxes `contrasts` harness-termi…→harness-terminal-sandbox `contrasts` ac…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 9829d003

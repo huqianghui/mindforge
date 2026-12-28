@@ -71,7 +71,6 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[feedback-loop]] — `implements` Meta-Harness 是反馈闭环的自动化形式
 - [[generation-evaluation-separation]] — `implements` proposer 生成候选 harness、在评估任务上实际运行打分，评估不来自 proposer 自评
 - [[model-harness-codesign]] — `contrasts` 选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness（候选）
-- [[agent-session-control-plane]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层（候选）
 - [[agent-harness]] — `extends` 把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象
 
 ## 来源日记
@@ -92,3 +91,4 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]｜—｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
 - 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 meta-harness `implements` bitter-lesson｜—｜退役 [[meta-harness]] `implements` [[bitter-lesson]]：用户裁决改为 bitter-lesson grounds meta-harness（2026-12-28 /evolve-wiki 逐条确认）｜校验 be13025b
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉候选 meta-harness `contrasts` agent-session-control-plane｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 0024725c

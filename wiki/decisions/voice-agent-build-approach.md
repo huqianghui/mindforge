@@ -94,14 +94,12 @@ related_methods:
 **说明本页关联的 Claim**
 
 - [[copilot-studio]] `contrasts` 本页：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
-- 本页 `contrasts` [[copilot-studio]]：[[voice-agent-build-approach-c04]]、[[voice-agent-build-approach-c05]]
 <!-- CLAIMS:END -->
 
 ## 关联概念
 
 - [[voice-live-agent]] — `uses` 三种构建方式都建在 Voice Live 之上
 - [[foundry-agent-service]] — `uses` 选项 A、B 是 Foundry 的两类 agent
-- [[copilot-studio]] — `contrasts` 电话与数字人入口下 Copilot Studio 的能力边界
 
 ## 关联方法
 
@@ -128,3 +126,4 @@ related_methods:
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[foundry-agent-service]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[foundry-agent-service]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[voice-live-agent]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[voice-live-agent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[voice-agent-build-approach]] `uses` [[weak-network-adaptive-degradation]]｜—｜批准关系 [[voice-agent-build-approach]] `uses` [[weak-network-adaptive-degradation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 220a616f
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 voice-agent-build-approach `contrasts` copilot-studio｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 5d7fba3a

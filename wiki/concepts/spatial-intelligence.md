@@ -41,7 +41,6 @@ related:
 
 - 本页 `grounds` [[world-model]]：[[spatial-intelligence-c01]]
 - 本页 `part-of` [[embodied-ai]]：[[embodied-ai-c02]]
-- [[world-model]] `uses` 本页：[[spatial-intelligence-c01]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

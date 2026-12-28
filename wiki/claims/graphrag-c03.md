@@ -9,7 +9,7 @@ tags:
 ### Claim: PIKE-RAG 的核心不是实体关系图，而是多层异构图、用原子问题做索引和按知识拆解任务；问题按难度分 L1~L4，同一个问题属于哪一类会随知识库里有什么而变
 - **ID**：graphrag-c03
 - **关于**：[[graphrag]]、[[pike-rag]]
-- **关于关系**：[[graphrag]] `contrasts` [[pike-rag]]；[[pike-rag]] `contrasts` [[graphrag]]
+- **关于关系**：[[pike-rag]] `contrasts` [[graphrag]]
 - **来源**：[[GraphRAG系列01：GraphRAG的图和本体的图]]
 - **首次出现**：2026-12-03
 - **最近更新**：2026-12-06
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 实验论文→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 c5adcf39
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 graphrag `contrasts` pike-rag；pike-rag …→pike-rag `contrasts` graphrag｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 0be855f4

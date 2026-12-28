@@ -59,9 +59,8 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 
 **说明本页关联的 Claim**
 
-- [[cost-per-task]] `uses` 本页：[[llm-serving-c04]]
+- [[cost-per-task]] `grounds` 本页：[[llm-serving-c04]]
 - [[hybrid-inference-framework-selection]] `belongs-to` 本页：[[hybrid-inference-framework-selection-c01]]、[[llm-serving-c04]]
-- 本页 `grounds` [[cost-per-task]]：[[llm-serving-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -74,9 +73,6 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 
 - [[throughput-latency-operating-point]] — `uses` 读各层性能数字的方法
 - [[model-routing]] — `constrains` 缓存不跨模型共享，限制了上层的路由粒度
-- [[cost-per-task]] — `grounds` 最终比的是每成功任务成本
-- [[agent-runtime]] — `contrasts` runtime 里的模型网关在前，推理服务在网关后面
-- [[ai-gateway]] — `contrasts` 网关认会话与限流，推理服务负责生成
 - [[ai-inference-asic]] — `uses` 推理服务的硬件层可以用推理 ASIC，也可以换成 GPU
 
 ## 来源日记
@@ -95,3 +91,4 @@ LLM 推理服务回答"一个模型怎么以可接受的延迟和成本被大量
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[llm-serving]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `contrasts` [[ai-gateway]]｜—｜批准关系 [[llm-serving]] `contrasts` [[ai-gateway]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[llm-serving]] `uses` [[throughput-latency-operating-point]]｜—｜批准关系 [[llm-serving]] `uses` [[throughput-latency-operating-point]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 68794e5e
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 llm-serving `contrasts` agent-runtime；去掉关系 llm-serving `contrasts` ai-gateway；去掉关系 llm-serving `grounds` cost-per-task｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 3560c57b

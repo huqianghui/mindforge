@@ -67,12 +67,10 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[rejection-sampling-finetuning]]：[[rejection-sampling-finetuning-c02]]
-- 本页 `contrasts` [[skillopt]]：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 - 本页 `part-of` [[agent-lightning]]：[[agent-lightning-c05]]、[[agent-lightning-c06]]
 - [[prompt-optimization-maturity-ladder]] `uses` 本页：[[automatic-prompt-optimization-c08]]
 - [[prompt-optimization-tool-selection]] `uses` 本页：[[prompt-optimization-tool-selection-c03]]
 - [[recursive-self-improvement]] `uses` 本页：[[recursive-self-improvement-c03]]
-- [[rejection-sampling-finetuning]] `contrasts` 本页：[[rejection-sampling-finetuning-c02]]
 - [[skillopt]] `contrasts` 本页：[[automatic-prompt-optimization-c06]]、[[skillopt-c06]]、[[skillopt-c07]]
 <!-- CLAIMS:END -->
 
@@ -93,9 +91,7 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 - [[agent-lightning]] — `part-of` APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民，v0.x 口径；v1.0 主线已移除），三级阶梯第一级
 - [[rejection-sampling-finetuning]] — `contrasts` 同属 agent-lightning method-agnostic 阶梯，APO 用 reward 排序选 prompt（不动权重）、RAFT 用 reward 筛轨迹做微调（改权重），共享同一份 grader
-- [[skillopt]] — `contrasts` 同为文本空间优化，但 APO 优化一次性 prompt、无优化器纪律；SkillOpt 优化持久 skill artifact 且带 validation gate/bounded LR/rejected buffer/slow-meta 四块纪律
 - [[generation-evaluation-separation]] — `uses` Judge 打分与 Critic 诊断/生成分离，是生成-评估分离原则的体现
-- [[reinforcement-learning]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号进 policy gradient
 - [[bitter-lesson]] — `implements` APO 是"用算力换 prompt 质量"的搜索方法，呼应算力终将胜出（候选）
 - [[rl-infra-framework-selection]] — `constrains` 从 APO 升级到 RL 时，APO 摆动的根源（评估噪声）会原样带进 RL，选 agent-lightning 还是 rllm 之前先把 reward / eval 做稳
 
@@ -119,3 +115,4 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[automatic-prompt-optimization]] `contrasts` [[reinforcement-learning]]｜—｜批准关系 [[automatic-prompt-optimization]] `contrasts` [[reinforcement-learning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 28905b71
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 automatic-prompt-optimization `implements` bitter-lesson｜—｜改为候选 [[automatic-prompt-optimization]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b27a5a2f
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[automatic-prompt-optimization]] `uses` [[generation-evaluation-separation]]｜—｜批准关系 [[automatic-prompt-optimization]] `uses` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 b27a5a2f
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 automatic-prompt-optimization `contrasts` reinforcement-learning；去掉关系 automatic-prompt-optimization `contrasts` skillopt｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 7c8b0a25

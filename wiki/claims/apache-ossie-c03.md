@@ -9,7 +9,7 @@ tags:
 ### Claim: Ossie 的约束建立在函数依赖与逻辑表达式上——`ManyToOne` 表示"至多一个"（每个订单至多一个下单日，多张订单可同一天下单），要求"每个都有"得另加存在性约束 `requires`；三元以上关系表示前 n−1 个角色决定第 n 个；官方验证器会提示 `requires` 和 `derived_by` 里的表达式不做语法检查，这类表达式跨工具怎么执行曾在规范仓库专门讨论
 - **ID**：apache-ossie-c03
 - **关于**：[[apache-ossie]]、[[owl]]
-- **关于关系**：[[apache-ossie]] `contrasts` [[owl]]；[[owl]] `contrasts` [[apache-ossie]]
+- **关于关系**：[[apache-ossie]] `contrasts` [[owl]]
 - **来源**：[[Ontology系列04：语义模型、本体、映射和图]]
 - **首次出现**：2026-12-15
 - **最近更新**：2026-12-16
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 13:07｜迁移（第 9 批）｜证据类型 开放规范 + 实测经验（验证器提示）→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、规范/支持｜等级 （无）→可用；置信度 0.7→0.75｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 fed26db9
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 apache-ossie `contrasts` owl；owl `contr…→apache-ossie `contrasts` owl｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 a075929b

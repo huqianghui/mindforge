@@ -93,8 +93,6 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 
 ## 关联概念
 
-- [[caveman-token-compression]] — `uses` Layer 3 输出层优化工具
-- [[rtk-token-compression]] — `uses` Layer 2 中间层优化工具
 - [[context-engineering]] — `implements` 三层优化是 Context Engineering 的成本控制实践
 - [[harness-engineering]] — `part-of` Token 优化是 Harness 工程的效率环节
 
@@ -114,3 +112,4 @@ AI Coding Agent 的 token 消耗来自三个方向：LLM 回复（output）、�
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[three-layer-token-optimization]] `implements` [[context-engineering]]｜—｜批准关系 [[three-layer-token-optimization]] `implements` [[context-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f385e641
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[three-layer-token-optimization]] `uses` [[caveman-token-compression]]｜—｜批准关系 [[three-layer-token-optimization]] `uses` [[caveman-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f385e641
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[three-layer-token-optimization]] `uses` [[rtk-token-compression]]｜—｜批准关系 [[three-layer-token-optimization]] `uses` [[rtk-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f385e641
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 three-layer-token-optimization `uses` caveman-token-compression；去掉关系 three-layer-token-optimization `uses` rtk-token-compression｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 a8be6a28

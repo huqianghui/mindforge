@@ -67,7 +67,6 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[llm-wiki]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - [[og-rag]] `is-a` 本页：[[rag-architecture-comparison-c13]]
 - [[pike-rag]] `is-a` 本页：[[rag-architecture-comparison-c12]]
-- 本页 `contrasts` [[llm-wiki]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - 本页 `contrasts` [[wiki-over-rag-for-personal-knowledge]]：[[wiki-over-rag-for-personal-knowledge-c03]]
 - [[rag-staged-rollout]] `implements` 本页：[[rag-staged-rollout-c01]]
 <!-- CLAIMS:END -->
@@ -87,7 +86,6 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 ## 关联概念
 
-- [[llm-wiki]] — `contrasts` LLM Wiki 是"编译式"知识而非"检索式"知识
 - [[wiki-over-rag-for-personal-knowledge]] — `contrasts` 该决策从个人知识管理角度论证 Wiki 优于 RAG 的选型逻辑
 - [[context-engineering]] — `part-of` RAG 是上下文供应链里"即时检索"那一段；agentic 检索里的 Summarize 就是上下文压缩
 
@@ -108,3 +106,4 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 rag-architecture-comparison `part-of` context-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f6ba3459
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 rag-architecture-comparison `contrasts` llm-wiki｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 029143ad

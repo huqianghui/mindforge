@@ -59,7 +59,6 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 - [[agentic-rag]] — `is-a` 一种 Agentic RAG：查询对象换成本体服务，能形式推理的交给推理机
 - [[owl]] — `uses` Whelk 推理机预算 OWL EL 推理闭包、存成 RDF 三元组供 SPARQL 查询
 - [[react-paradigm]] — `uses` 三段式里的第二段是标准 ReAct 循环
-- [[og-rag]] — `contrasts` 多轮查询本体本身与推理结果 vs 用本体整理文档事实、一次检索
 - [[enterprise-ontology]] — `uses` 依赖现成的领域本体；企业落地前要先建模
 
 ## 来源日记
@@ -72,3 +71,4 @@ OA-RAG（Ontology-based Agentic RAG）是曼彻斯特大学与 SNOMED Internatio
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜新增关系 oa-rag `is-a` agentic-rag；去掉关系 oa-rag `extends` agentic-rag｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 f04794e6
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oa-rag]] `contrasts` [[og-rag]]｜—｜批准关系 [[oa-rag]] `contrasts` [[og-rag]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f04794e6
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[oa-rag]] `uses` [[enterprise-ontology]]｜—｜批准关系 [[oa-rag]] `uses` [[enterprise-ontology]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f04794e6
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 oa-rag `contrasts` og-rag｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 3fb6adb8

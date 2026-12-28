@@ -43,8 +43,6 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 **说明本页关联的 Claim**
 
-- [[aca-sandboxes]] `contrasts` 本页：[[aca-sandboxes-c07]]
-- [[agent-sandbox]] `contrasts` 本页：[[agent-sandbox-c24]]
 - 本页 `contrasts` [[aca-sandboxes]]：[[aca-sandboxes-c07]]
 - 本页 `contrasts` [[agent-sandbox]]：[[agent-sandbox-c24]]
 - 本页 `part-of` [[agent-harness]]：[[agent-sandbox-c24]]
@@ -59,7 +57,6 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 - [[agent-harness]] — `part-of` harness 自带的终端沙箱：本机上的策略级执行约束
 - [[agent-sandbox]] — `contrasts` 本机上的策略级限制 vs VM 级边界
-- [[kata-containers]] — `contrasts` 不是虚拟机
 - [[aca-sandboxes]] — `contrasts` 在 microVM 里套一层会起不来
 
 ## 来源日记
@@ -72,3 +69,4 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 harness-terminal-sandbox `part-of` agent-harness｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 d1b73c44
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-terminal-sandbox]] `contrasts` [[kata-containers]]｜—｜批准关系 [[harness-terminal-sandbox]] `contrasts` [[kata-containers]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d1b73c44
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 harness-terminal-sandbox `contrasts` kata-containers｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 cba8de9a

@@ -41,7 +41,6 @@ related:
 **说明本页关联的 Claim**
 
 - [[clock-driven-rendering]] `contrasts` 本页：[[clock-driven-rendering-c04]]
-- 本页 `contrasts` [[clock-driven-rendering]]：[[clock-driven-rendering-c04]]
 - 本页 `extends` [[compute-locus-spectrum]]：[[compute-locus-spectrum-c09]]
 - [[programmatic-video]] `uses` 本页：[[compute-locus-spectrum-c09]]
 <!-- CLAIMS:END -->
@@ -52,7 +51,6 @@ related:
 
 ## 关联概念
 
-- [[clock-driven-rendering]] — `contrasts` 同一个"给定时间点算画面"的库，时间点由外部帧号指定还是取自系统时钟；离线要每帧正确、实时要时长正确
 - [[compute-locus-spectrum]] — `extends` 为计算位置光谱补上"时间源"这一维：同在本地 GPU 涂像素，实时播放用时钟、离线导出用帧号
 
 ## 来源日记
@@ -66,3 +64,4 @@ related:
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 frame-driven-rendering `extends` compute-locus-spectrum｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 ee116624
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 frame-driven-rendering `contrasts` clock-driven-rendering｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 3234306b

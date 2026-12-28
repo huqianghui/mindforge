@@ -131,8 +131,6 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - 本页 `grounds` [[harness-engineering]]：[[harness-engineering-c02]]、[[harness-engineering-c06]]、[[harness-engineering-c17]]、[[harness-engineering-c19]]
 - 本页 `part-of` [[agent-platform]]：[[agent-platform-c08]]
 - 本页 `uses` [[agent-framework]]：[[agent-framework-c04]]、[[agent-harness-c02]]
-- [[agent-infra-three-layers]] `contrasts` 本页：[[agent-infra-three-layers-c02]]
-- [[agent-runtime]] `contrasts` 本页：[[agent-harness-c03]]
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c03]]、[[agent-session-control-plane-c05]]、[[agent-session-control-plane-c13]]
 - [[copilot-studio]] `uses` 本页：[[agent-harness-c06]]
 - [[copilot-studio-harness-selection]] `uses` 本页：[[copilot-studio-harness-selection-c01]]、[[copilot-studio-harness-selection-c02]]、[[copilot-studio-harness-selection-c03]]、[[copilot-studio-harness-selection-c04]]

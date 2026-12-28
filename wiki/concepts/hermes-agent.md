@@ -41,7 +41,6 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 
 - 本页 `contrasts` [[openclaw-agent-gateway]]：[[hermes-agent-c05]]
 - 本页 `uses` [[skill-pattern]]：[[hermes-agent-c01]]、[[hermes-agent-c02]]、[[hermes-agent-c03]]、[[hermes-agent-c04]]
-- [[openclaw-agent-gateway]] `contrasts` 本页：[[hermes-agent-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -53,7 +52,6 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 
 - [[continual-self-improving-ai]] — `implements` Hermes 是持续自我改进 AI 理念的工程实现
 - [[openclaw-agent-gateway]] — `contrasts` 两个自托管 agent 产品二选一：都是常驻 gateway，Hermes 单个 AIAgent 类服务所有入口，OpenClaw 另接入设备 Node
-- [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
 - [[orchestrator-pattern-multi-agent]] — `contrasts` Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern（候选）
 - [[skill-pattern]] — `uses` 复杂任务、错误恢复、用户纠正等事件触发自动生成 skill
 
@@ -67,3 +65,4 @@ Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜批准关系 [[hermes-agent]] `contrasts` [[agent-zero]]｜—｜批准关系 [[hermes-agent]] `contrasts` [[agent-zero]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 53aa8087
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜改回候选 hermes-agent `contrasts` orchestrator-pattern-multi-agent｜—｜改为候选 [[hermes-agent]] `contrasts` [[orchestrator-pattern-multi-agent]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1c9acae0
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜批准关系 [[hermes-agent]] `implements` [[continual-self-improving-ai]]｜—｜批准关系 [[hermes-agent]] `implements` [[continual-self-improving-ai]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1c9acae0
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 hermes-agent `contrasts` agent-zero｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 af3a6dee

@@ -45,7 +45,6 @@ Caveman 的创新在于三个层面：(1) "人设 + 结构化规则"比简单的
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[rtk-token-compression]]：[[rtk-token-compression-c04]]
-- [[rtk-token-compression]] `contrasts` 本页：[[rtk-token-compression-c04]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

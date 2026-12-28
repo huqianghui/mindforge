@@ -96,14 +96,12 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 
 ## 关联概念
 
-- [[bitter-lesson]] — `contrasts` Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战
-- [[one-person-team]] — `produces` Harness Engineering 是实现一人团队的技术基础
+- [[one-person-team]] — `grounds` Harness Engineering 是实现一人团队的技术基础
 - [[rtk-token-compression]] — `uses` Token 压缩是 Harness 工程的一个环节（候选）
-- [[cybernetics-harness-design-sheet]] — `produces` 控制论 Design Sheet 是 Harness 设计流程的前置检查工具
+- [[cybernetics-harness-design-sheet]] — `uses` 控制论 Design Sheet 是 Harness 设计流程的前置检查工具
 - [[online-learning]] — `contrasts` Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness
 - [[reinforcement-learning]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[skill-runtime]] — `constrains` harness + runtime 共同决定 skill 声明的依赖是否被满足，scripts 层可移植性受 runtime 约束
-- [[agent-infra-three-layers]] — `contrasts` harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次（候选）
 - [[skill-pattern]] — `uses` 外层 harness 框架正在 Skill 化收敛
 
 ## 来源日记
@@ -133,3 +131,4 @@ Harness Engineering（驾驭工程）是 Prompt Engineering 和 Context Engineer
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `produces` [[cybernetics-harness-design-sheet]]｜—｜批准关系 [[harness-engineering]] `produces` [[cybernetics-harness-design-sheet]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-engineering]] `produces` [[one-person-team]]｜—｜批准关系 [[harness-engineering]] `produces` [[one-person-team]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 31cf987e
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-engineering `uses` rtk-token-compression｜—｜改为候选 [[harness-engineering]] `uses` [[rtk-token-compression]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1d110190
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜新增关系 harness-engineering `grounds` one-person-team；新增关系 harness-engineering `uses` cybernetics-harness-design-sheet；去掉候选 harness-engineering `contrasts` agent-infra-three-layers；去掉关系 harness-engineering `contrasts` bitter-lesson；去掉关系 harness-engineering `produces` cybernetics-harness-design-sheet；去掉关系 harness-engineering `produces` one-person-team｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 0424edc0

@@ -54,7 +54,6 @@ related:
 
 ## 关联概念
 
-- [[enterprise-ontology]] — `grounds` 哲学本体论在企业数据平台中的工程应用
 - [[owl]] — `grounds` 计算机本体论把"关于存在的追问"收窄成某个领域的形式化规范，OWL 是写这份规范的语言
 
 ## 来源日记
@@ -66,3 +65,4 @@ related:
 
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]｜—｜批准关系 [[ontology-philosophy]] `grounds` [[enterprise-ontology]]：本体论是企业本体的认知前提（2026-12-25 第三轮）｜校验 64baa2f6
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[ontology-philosophy]] `grounds` [[owl]]｜—｜批准关系 [[ontology-philosophy]] `grounds` [[owl]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 64baa2f6
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 ontology-philosophy `grounds` enterprise-ontology｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 cbac812a

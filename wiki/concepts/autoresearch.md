@@ -42,7 +42,6 @@ AutoResearch（Karpathy 提出）不是"AI 做研究"，而是在受控搜索空
 
 - [[agent-loop-architecture]] — `uses` AutoResearch 的循环结构本质上是特化的 Agent Loop
 - [[bitter-lesson]] — `implements` AutoResearch 体现了 Bitter Lesson 的"计算胜过人工知识"原则（候选）
-- [[loop-engineering]] — `contrasts` AutoResearch 是 Loop Engineering 外循环里可插拔的"单任务执行内核"之一，区别于 Ralph Loop 在于 selection 机制
 
 ## 来源日记
 
@@ -53,3 +52,4 @@ AutoResearch（Karpathy 提出）不是"AI 做研究"，而是在受控搜索空
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[autoresearch]] `contrasts` [[loop-engineering]]｜—｜批准关系 [[autoresearch]] `contrasts` [[loop-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9f30b757
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 autoresearch `implements` bitter-lesson｜—｜改为候选 [[autoresearch]] `implements` [[bitter-lesson]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0076116a
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[autoresearch]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[autoresearch]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0076116a
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 autoresearch `contrasts` loop-engineering｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 876df5aa

@@ -9,7 +9,7 @@ tags:
 ### Claim: 实验里上下文召回明显高于 RAG、RAPTOR、GraphRAG，但题目、标准答案和评分都由 LLM 生成，农业数据是专有的，GraphRAG 用默认抽取提示词，而且没有消融——测到的是"本体指导抽取 + 超边检索"整条管线的效果，超边本身贡献多少不知道
 - **ID**：og-rag-c05
 - **关于**：[[og-rag]]、[[graphrag]]
-- **关于关系**：[[og-rag]] `contrasts` [[graphrag]]；[[graphrag]] `contrasts` [[og-rag]]
+- **关于关系**：[[graphrag]] `contrasts` [[og-rag]]
 - **来源**：[[2026-12-14-OG-RAG]]
 - **首次出现**：2026-12-14
 - **最近更新**：2026-12-15
@@ -28,3 +28,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:52｜迁移（第 5 批）｜证据类型 实验论文→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、实验论文/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 13345e5f
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 og-rag `contrasts` graphrag；graphrag `c…→graphrag `contrasts` og-rag｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 d523b5f0

@@ -52,7 +52,6 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 **说明本页关联的 Claim**
 
 - [[ai-gateway]] `contrasts` 本页：[[inference-routing-c09]]
-- 本页 `contrasts` [[ai-gateway]]：[[inference-routing-c09]]
 - 本页 `uses` [[prefix-caching]]：[[prefix-caching-c13]]
 <!-- CLAIMS:END -->
 
@@ -65,7 +64,6 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 
 - [[llm-serving]] — `part-of` 多副本推理服务的流量入口一层：在引擎之前决定请求落到哪个副本
 - [[prefix-caching]] — `uses` EPP 的前缀缓存亲和打分，让共享前缀的请求回到持有缓存的副本
-- [[ai-gateway]] — `contrasts` 推理路由在自托管副本之间选 Pod，AI 网关在模型与供应商之间选端点、管会话与限流
 - [[model-routing]] — `contrasts` 模型路由选用哪个模型，推理路由在同一模型的副本之间选落点
 - [[throughput-latency-operating-point]] — `uses` benchmark 读数要看负载档位与分位数
 
@@ -79,3 +77,4 @@ Inference Routing 指 Kubernetes 社区 Gateway API Inference Extension 定义�
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 inference-routing `part-of` llm-serving｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9c0cf1b7
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[inference-routing]] `contrasts` [[model-routing]]｜—｜批准关系 [[inference-routing]] `contrasts` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c0cf1b7
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[inference-routing]] `uses` [[throughput-latency-operating-point]]｜—｜批准关系 [[inference-routing]] `uses` [[throughput-latency-operating-point]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9c0cf1b7
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 inference-routing `contrasts` ai-gateway｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 a6980ab5

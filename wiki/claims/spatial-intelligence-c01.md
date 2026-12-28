@@ -9,7 +9,7 @@ tags:
 ### Claim: 空间智能分层栈——重建层回答"世界现在什么样"，世界模型层回答"动作之下会怎么变"，两层常被混为一谈
 - **ID**：spatial-intelligence-c01
 - **关于**：[[spatial-intelligence]]、[[world-model]]
-- **关于关系**：[[spatial-intelligence]] `grounds` [[world-model]]；[[world-model]] `uses` [[spatial-intelligence]]
+- **关于关系**：[[spatial-intelligence]] `grounds` [[world-model]]
 - **来源**：[[空间智能系列01：3D感知重建与世界模型]]
 - **首次出现**：2026-09-17
 - **最近更新**：2026-09-25
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:05｜迁移（第 6 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0229f3d2
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜关于关系 spatial-intelligence `grounds` world-mo…→spatial-intelligence `grounds` world-mo…｜不变｜关联清理后改挂到保留的边｜校验 46d11450

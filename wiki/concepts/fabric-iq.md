@@ -67,11 +67,9 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 
 - 本页 `contrasts` [[ontology-coverage-testing]]：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
 - 本页 `contrasts` [[owl]]：[[fabric-iq-c07]]、[[owl-c09]]
-- 本页 `contrasts` [[semantic-layer]]：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 - 本页 `implements` [[enterprise-ontology]]：[[enterprise-ontology-c02]]、[[enterprise-ontology-c07]]、[[enterprise-ontology-c10]]、[[enterprise-ontology-c14]]、[[enterprise-ontology-c20]]、[[enterprise-ontology-c28]]
 - 本页 `part-of` [[microsoft-iq]]：[[microsoft-iq-c01]]、[[rag-architecture-comparison-c02]]
 - 本页 `uses` [[apache-ossie]]：[[fabric-iq-c07]]
-- [[ontology-coverage-testing]] `contrasts` 本页：[[fabric-iq-c06]]、[[ontology-coverage-testing-c03]]
 - [[semantic-layer]] `contrasts` 本页：[[fabric-iq-c08]]、[[semantic-layer-c06]]
 <!-- CLAIMS:END -->
 
@@ -89,7 +87,6 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[graphrag]] — `contrasts` 本体这一侧有栏目没内容；GraphRAG 的抽取若要受约束，栏目从这里来
 - [[microsoft-iq]] — `part-of` Microsoft IQ 四块里管业务实体与数据的那一块（"Fabric IQ provides context on business entities and data"）
 - [[apache-ossie]] — `uses` 语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集；Microsoft 转换器把 Power BI 语义模型与 Ossie 0.3.0.dev0 双向互转
-- [[semantic-layer]] — `contrasts` Power BI 语义模型管口径（DAX 度量），本体管实体与关系；从语义模型生成本体时度量变指标、公式仍归源模型
 - [[owl]] — `contrasts` Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份
 
 ## 来源日记
@@ -106,3 +103,4 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 
 - 2026-12-23 22:26｜人工（用户裁决，Claude Code 执行）｜新增关系 fabric-iq `part-of` microsoft-iq；去掉关系 fabric-iq `part-of` rag-architecture-comparison｜—｜用户裁决：Fabric IQ 是 Microsoft IQ（agent 上下文层）的一部分，不是 RAG 的组成部分；官方 Fabric IQ 概览页原文为依据｜校验 deff809d
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[fabric-iq]] `contrasts` [[graphrag]]｜—｜批准关系 [[fabric-iq]] `contrasts` [[graphrag]]：本体产品与无 schema 图的对比（2026-12-25 第三轮）｜校验 deff809d
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 fabric-iq `contrasts` semantic-layer｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 88c03804

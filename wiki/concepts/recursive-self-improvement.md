@@ -60,7 +60,6 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 
 - [[data-flywheel]] `contrasts` 本页：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 - 本页 `constrains` [[generation-evaluation-separation]]：[[cost-per-task-c03]]
-- 本页 `contrasts` [[data-flywheel]]：[[data-flywheel-c01]]、[[data-flywheel-c02]]、[[recursive-self-improvement-c08]]
 - 本页 `uses` [[automatic-prompt-optimization]]：[[recursive-self-improvement-c03]]
 - 本页 `uses` [[skillopt]]：[[recursive-self-improvement-c03]]、[[skillopt-c08]]、[[skillopt-c09]]
 <!-- CLAIMS:END -->
@@ -75,7 +74,6 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 - [[continual-self-improving-ai]] — `extends` RSI 在持续学习之上再加一层：被持续改进的不只是模型或 skill，还有改进机制本身
 - [[skillopt]] — `uses` SkillOpt 是 skill 层固定机制自我改进（L3）的代表，其门控与有界步长是改进路径的训练纪律
 - [[automatic-prompt-optimization]] — `uses` APO 是 prompt 层固定机制自我改进（L3）的代表
-- [[data-flywheel]] — `contrasts` 飞轮默认人在环、积累数据与资本、季度级；RSI 目标人不在环、积累能力本身、小时到天级
 - [[generation-evaluation-separation]] — `constrains` 评估门控必须独立于优化目标，否则系统可以通过改变计分方式制造提升
 
 ## 来源日记
@@ -91,3 +89,4 @@ RSI 指系统把经验和反馈变成**对自身的持久修改**，并且这些
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 recursive-self-improvement `extends` harness-engineering｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a28c61ab
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 recursive-self-improvement `extends` continual-self-improving-ai｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 a28c61ab
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 recursive-self-improvement `contrasts` data-flywheel｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 20e7406d

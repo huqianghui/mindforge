@@ -9,7 +9,7 @@ tags:
 ### Claim: 每种选择都在三层上定死了几格——锁定看两个维度：harness 自己搭还是现成的、runtime 自己运营还是平台托管
 - **ID**：agent-infra-three-layers-c02
 - **关于**：[[agent-infra-three-layers]]、[[agent-harness]]
-- **关于关系**：[[agent-infra-three-layers]] `contrasts` [[agent-harness]]；[[agent-harness]] `contrasts` [[agent-infra-three-layers]]
+- **关于关系**：[[agent-harness]] `contrasts` [[agent-infra-three-layers]]
 - **来源**：[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-02
 - **最近更新**：2026-11-04
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:14｜迁移（第 7 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 9be7e279
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 agent-infra-three-layers `contrasts` ag…→agent-harness `contrasts` agent-infra-t…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 66aaeb73

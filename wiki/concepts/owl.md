@@ -58,7 +58,6 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 - [[enterprise-ontology]] `uses` 本页：[[enterprise-ontology-c26]]、[[enterprise-ontology-c28]]
 - [[fabric-iq]] `contrasts` 本页：[[fabric-iq-c07]]、[[owl-c09]]
 - [[oa-rag]] `uses` 本页：[[oa-rag-c07]]
-- 本页 `contrasts` [[apache-ossie]]：[[apache-ossie-c01]]、[[apache-ossie-c03]]、[[apache-ossie-c06]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -69,7 +68,6 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 
 ## 关联概念
 
-- [[apache-ossie]] — `contrasts` OWL 是逻辑语言、开放世界、键与基数参与推理；Ossie 是交换格式、约束是函数依赖与表达式、由接收方执行；经 LinkML 互转会丢推导规则与映射
 
 （[[oa-rag]] 以 `uses` 指向本页：用 Whelk 物化推论、SPARQL 查询；[[ontology-philosophy]] 以 `grounds` 指向本页。）
 
@@ -86,3 +84,4 @@ OWL 2 按计算代价划出几个子集（profile）：QL 为了"一定能改写
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 owl `part-of` enterprise-ontology｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 39572a5f
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 owl `contrasts` apache-ossie｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 da39a3ee

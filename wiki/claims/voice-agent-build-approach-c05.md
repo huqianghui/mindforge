@@ -9,7 +9,7 @@ tags:
 ### Claim: Copilot Studio 没有内置数字人——只能自建前端拼"转写 → agent → avatar"三段，适合展示、不适合产品级体验
 - **ID**：voice-agent-build-approach-c05
 - **关于**：[[voice-agent-build-approach]]、[[copilot-studio]]
-- **关于关系**：[[voice-agent-build-approach]] `contrasts` [[copilot-studio]]；[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
+- **关于关系**：[[copilot-studio]] `contrasts` [[voice-agent-build-approach]]
 - **来源**：[[Foundry-Agent与Copilot-Studio的选型]]、[[Voice-Live系列05：两类数字人头像]]
 - **首次出现**：2026-10-27
 - **最近更新**：2026-12-28
@@ -34,3 +34,4 @@ tags:
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6e7b1c18
 - 2026-12-28 16:04｜/revalidate｜最近更新 2026-11-08→2026-12-28；复核 （无）→2026-12-28 确认——依据：[Text to speech avata…；新增证据 官方文档/支持、官方文档/支持；引文改写｜等级 待验证→可用；置信度 0.5→0.75；状态 stale→active｜确认：正面部分核到——数字人是 Azure Speech 的能力，Copilot Studio 自定义应用经 Direct Line 通信，Foundry 语音 agent 配置里有 avatar；但"Copilot Studio 没有内置数字人"是否定性论断，我搜了官方 Learn 与 Tech Community 没有找到 Copilot Studio 提供内置 avatar 的文档，但缺失不能证明不存在，且没有读到"匿名访客只能走 Direct Line 且只适用 Standard"的原文。｜校验 2dbc2c80
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 voice-agent-build-approach `contrasts` …→copilot-studio `contrasts` voice-agent-…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 dd6b4db9

@@ -65,7 +65,6 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里面向开发者与代码平台的那一支
 - [[agent-memory-lifecycle]] — `implements` Copilot Memory 与 Dreaming 是该页记忆生命周期机制的产品实现（候选）
-- [[copilot-studio]] — `contrasts` 同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent
 - [[harness-engineering]] — `implements` VS Code、CLI、app 统一到同一个 harness，harness 决定 agent 表现
 - [[model-routing]] — `implements` Fusion 按 effort 档在多模型间路由（Single / Cascade / Critique）
 - [[agent-sandbox]] — `uses` 云沙箱（托管隔离 micro-VM、关闭存快照）是 session 的默认执行环境
@@ -86,3 +85,4 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `implements` [[harness-engineering]]｜—｜批准关系 [[github-copilot]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `implements` [[model-routing]]｜—｜批准关系 [[github-copilot]] `implements` [[model-routing]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[github-copilot]] `uses` [[agent-sandbox]]｜—｜批准关系 [[github-copilot]] `uses` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7699c4df
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 github-copilot `contrasts` copilot-studio｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 8d72092a

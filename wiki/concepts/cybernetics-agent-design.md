@@ -71,7 +71,6 @@ related:
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` 控制论是 Harness Engineering 的理论根基
-- [[skill-runtime]] — `contrasts` Skill Runtime 对应控制论中缺位的 L5 状态观测层（候选）
 - [[agent-harness]] — `grounds` 调节可观测的系统与驾驭不完全可控的力量之分：harness 是柔性控制，要多层防线叠加
 
 ## 来源日记
@@ -82,3 +81,4 @@ related:
 ## 修改记录
 
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-agent-design `contrasts` skill-runtime｜—｜改为候选 [[cybernetics-agent-design]] `contrasts` [[skill-runtime]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6b225552
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉候选 cybernetics-agent-design `contrasts` skill-runtime｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 bb2a15f0

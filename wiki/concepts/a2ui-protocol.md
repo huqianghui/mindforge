@@ -48,7 +48,6 @@ A2UI（Agent-to-User Interface，Google 发起）让 Agent 用**声明式 JSON �
 - 本页 `contrasts` [[a2a-protocol]]：[[agent-protocol-stack-c01]]
 - 本页 `contrasts` [[ag-ui-protocol]]：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]
-- [[ag-ui-protocol]] `contrasts` 本页：[[a2ui-protocol-c05]]、[[ag-ui-protocol-c05]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进

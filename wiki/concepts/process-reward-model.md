@@ -54,7 +54,6 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 - [[reinforcement-learning]] — `part-of` PRM/ORM 是 RL reward 信号设计的基础分类
 - [[rejection-sampling-finetuning]] — `uses` 拒绝采样按 reward 筛轨迹，用 ORM 筛结果、用 PRM 可同时筛过程（"过程和结果都好的轨迹才进训练集"）（候选）
 - [[generation-evaluation-separation]] — `implements` PRM 把评估从"终点验收"细化到"逐步评估"，是评估侧的粒度升级
-- [[advantage-function]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法（候选）
 
 ## 关联方法
 
@@ -71,3 +70,4 @@ Reward 设计的一个基础分野：**ORM（Outcome Reward Model）给最终结
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 process-reward-model `contrasts` advantage-function｜—｜改为候选 [[process-reward-model]] `contrasts` [[advantage-function]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 600632fc
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[process-reward-model]] `implements` [[generation-evaluation-separation]]｜—｜批准关系 [[process-reward-model]] `implements` [[generation-evaluation-separation]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 600632fc
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 process-reward-model `uses` rejection-sampling-finetuning｜—｜改为候选 [[process-reward-model]] `uses` [[rejection-sampling-finetuning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0592826e
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉候选 process-reward-model `contrasts` advantage-function｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 3280f76a

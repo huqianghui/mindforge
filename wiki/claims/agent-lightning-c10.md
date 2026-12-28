@@ -9,7 +9,7 @@ tags:
 ### Claim: 数据流飞轮在哲学上与 Slime 同构，反比所绑的 VERL 更近
 - **ID**：agent-lightning-c10
 - **关于**：[[agent-lightning]]、[[slime-rl-framework]]、[[verl]]
-- **关于关系**：[[agent-lightning]] `contrasts` [[slime-rl-framework]]；[[slime-rl-framework]] `contrasts` [[agent-lightning]]；[[slime-rl-framework]] `contrasts` [[verl]]
+- **关于关系**：[[agent-lightning]] `contrasts` [[slime-rl-framework]]；[[slime-rl-framework]] `contrasts` [[verl]]
 - **来源**：[[Slime与VERL架构对比]]
 - **首次出现**：2026-06-29
 - **最近更新**：2026-06-29
@@ -29,3 +29,4 @@ tags:
 
 - 2026-12-23 12:01｜迁移（第 6 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 官方文档/支持、推断/支持｜等级 （无）→可用｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 0ac64db3
 - 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 agent-lightning `contrasts` slime-rl-fr…→agent-lightning `contrasts` slime-rl-fr…｜不变｜补「关于关系」：这条 Claim 说明了 slime-rl-framework contrasts verl｜校验 9bc7eba1
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 agent-lightning `contrasts` slime-rl-fr…→agent-lightning `contrasts` slime-rl-fr…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 cb97f733

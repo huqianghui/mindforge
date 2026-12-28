@@ -127,8 +127,6 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 ## 关联概念
 
 - [[agent-platform]] — `belongs-to` 在 Foundry 这个托管 agent platform 上的类型选择
-- [[copilot-studio]] — `contrasts` Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层
-- [[copilot-studio-harness-selection]] — `contrasts` 同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线
 - [[a2a-protocol]] — `uses` Workflow Agent 退役后，跨 agent 编排下沉到 Hosted Agent 内的 harness，agent 之间经 A2A 互调
 
 ## 关联方法
@@ -150,3 +148,4 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 foundry-agent-type-selection `part-of` agent-platform｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 9a44a37d
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜新增关系 foundry-agent-type-selection `belongs-to` agent-platform；去掉关系 foundry-agent-type-selection `part-of` agent-platform｜—｜决策归属改用 belongs-to：决策不是概念的组成部分，单独成一种不传递的关系（用户裁决 2026-12-23）｜校验 48cb485f
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[foundry-agent-type-selection]] `contrasts` [[copilot-studio-harness-selection]]｜—｜批准关系 [[foundry-agent-type-selection]] `contrasts` [[copilot-studio-harness-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 48cb485f
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 foundry-agent-type-selection `contrasts` copilot-studio；去掉关系 foundry-agent-type-selection `contrasts` copilot-studio-harness-selection｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 167f639d

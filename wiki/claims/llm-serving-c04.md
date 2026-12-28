@@ -9,7 +9,7 @@ tags:
 ### Claim: 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本
 - **ID**：llm-serving-c04
 - **关于**：[[llm-serving]]、[[hybrid-inference-framework-selection]]、[[cost-per-task]]
-- **关于关系**：[[hybrid-inference-framework-selection]] `belongs-to` [[llm-serving]]；[[llm-serving]] `grounds` [[cost-per-task]]；[[cost-per-task]] `uses` [[llm-serving]]
+- **关于关系**：[[hybrid-inference-framework-selection]] `belongs-to` [[llm-serving]]；[[cost-per-task]] `grounds` [[llm-serving]]
 - **来源**：[[SGLang与vLLM的基因之争]]、[[线性注意力时代的推理架构系列03：vLLM与SGLang]]、[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-12-28
@@ -32,3 +32,4 @@ tags:
 - 2026-12-23 12:04｜迁移（第 6 批）｜证据类型 产品与服务→（删）；时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 e12a3d3b
 - 2026-12-23 23:06｜人工（用户裁决，Claude Code 执行）｜关于关系 hybrid-inference-framework-selection `p…→hybrid-inference-framework-selection `b…｜不变｜关于关系随边改为 belongs-to｜校验 7b9344f8
 - 2026-12-28 16:48｜/revalidate｜最近更新 2026-11-16→2026-12-28；复核 （无）→2026-12-28 修订——依据：[vLLM Automatic Prefi…；新增证据 官方文档/限定；引文改写｜状态 stale→active｜修订：vLLM 官方文档现在已有专门的 "Hybrid Mamba models" 前缀缓存章节，且 vLLM #43587 在 2026-09 的复现里已在 0.29.0 上部分修复；"vLLM 在追"这个快照应更新为"已提供 Hybrid 前缀缓存，差距在收窄"，"SGLang 先发"仍是历史事实。｜校验 f34db5e7
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜关于关系 hybrid-inference-framework-selection `b…→hybrid-inference-framework-selection `b…｜不变｜关联清理后改挂到保留的边｜校验 a4215c30

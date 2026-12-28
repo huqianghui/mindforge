@@ -66,9 +66,7 @@ related:
 
 ## 关联概念
 
-- [[llm-serving]] — `uses` 路由粒度受推理服务的缓存约束
 - [[rtk-token-compression]] — `contrasts` RTK 压缩工具输出（减 token 数量），模型路由降 token 单价，两条正交轴可叠加
-- [[caveman-token-compression]] — `contrasts` Caveman 压缩 LLM 输出（减 token 数量），模型路由不动内容只换便宜模型执行
 - [[three-layer-token-optimization]] — `extends` 三层压缩（compact/RTK/Caveman）之外的第四正交轴；叠加路由后成本可从 ~78% 压缩进一步降到约 12%
 - [[mcp-vs-cli]] — `uses` CodexSaver 以 MCP Server 形态实现路由，因此平台无关，是 MCP 集成路线的典型应用（候选）
 - [[claude-code-agent-subagent]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制（候选）
@@ -91,3 +89,4 @@ related:
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-routing]] `contrasts` [[rtk-token-compression]]｜—｜批准关系 [[model-routing]] `contrasts` [[rtk-token-compression]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8fb0ceca
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[model-routing]] `uses` [[llm-serving]]｜—｜批准关系 [[model-routing]] `uses` [[llm-serving]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8fb0ceca
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 model-routing `uses` mcp-vs-cli｜—｜改为候选 [[model-routing]] `uses` [[mcp-vs-cli]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 feeef979
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 model-routing `contrasts` caveman-token-compression；去掉关系 model-routing `uses` llm-serving｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 4a911f1d

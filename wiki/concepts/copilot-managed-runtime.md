@@ -57,8 +57,8 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 
 **说明本页关联的 Claim**
 
-- 本页 `contrasts` [[credential-out-of-sandbox]]：[[copilot-managed-runtime-c03]]
 - 本页 `implements` [[agent-platform]]：[[agent-platform-c01]]
+- 本页 `implements` [[credential-out-of-sandbox]]：[[copilot-managed-runtime-c03]]
 - 本页 `part-of` [[microsoft-ai-ecosystem]]：[[azure-copilot-ecosystem-c10]]
 - [[copilot-studio]] `uses` 本页：[[copilot-managed-runtime-c11]]、[[copilot-studio-c06]]
 <!-- CLAIMS:END -->
@@ -78,8 +78,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - [[microsoft-ai-ecosystem]] — `part-of` 微软 AI 生态里 Microsoft 365 侧的应用托管这一层
 - [[copilot-studio-harness-selection]] — `constrains` 应用只能经 Connector 出站，"能否被应用同步调用"因此成为区分 harness 的一维：Standard 经 Copilot Studio connector 可以（填占位 notificationUrl），Microsoft Copilot harness 不行（2026-12-28 复测更正）
 - [[generation-evaluation-separation]] — `uses` "调用成功 ≠ agent 接手"的判定沿用指纹 + 对照的验证纪律（候选）
-- [[agent-sandbox]] — `contrasts` 同为"沙箱只有一个受控出口"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据
-- [[credential-out-of-sandbox]] — `contrasts` 同为"沙箱只有一个受控出口"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主
+- [[credential-out-of-sandbox]] — `implements` 用浏览器宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）实现"凭据不进沙箱、只在受控出口注入"
 - [[agent-runtime]] — `implements` 托管运行时是 agent runtime 的一种实现
 
 ## 来源日记
@@ -110,3 +109,4 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜去掉关系 copilot-managed-runtime `contrasts` agent-runtime｜—｜退役关系 [[copilot-managed-runtime]] `contrasts` [[agent-runtime]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e3bde646
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜批准关系 [[copilot-managed-runtime]] `contrasts` [[agent-sandbox]]｜—｜批准关系 [[copilot-managed-runtime]] `contrasts` [[agent-sandbox]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e3bde646
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 copilot-managed-runtime `uses` generation-evaluation-separation｜—｜改为候选 [[copilot-managed-runtime]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f6a66a13
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜新增关系 copilot-managed-runtime `implements` credential-out-of-sandbox；去掉关系 copilot-managed-runtime `contrasts` agent-sandbox；去掉关系 copilot-managed-runtime `contrasts` credential-out-of-sandbox｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 f7bd02ec

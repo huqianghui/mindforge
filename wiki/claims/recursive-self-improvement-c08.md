@@ -9,7 +9,7 @@ tags:
 ### Claim: RSI = Recursive Self-Improvement（用改进后的能力再改进自己），不是 recurrent 也不指"递归超级智能"；它是数据飞轮去掉人之后的样子，进内圈的判据是"写得出验证器"
 - **ID**：recursive-self-improvement-c08
 - **关于**：[[recursive-self-improvement]]、[[data-flywheel]]
-- **关于关系**：[[recursive-self-improvement]] `contrasts` [[data-flywheel]]；[[data-flywheel]] `contrasts` [[recursive-self-improvement]]
+- **关于关系**：[[data-flywheel]] `contrasts` [[recursive-self-improvement]]
 - **来源**：[[FinOps系列02：数据飞轮与RSI]]
 - **首次出现**：2026-09-25
 - **最近更新**：2026-09-28
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 12:58｜迁移（第 8 批）｜时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 cf67f753
+- 2026-12-28 19:26｜人工（/evolve-wiki 边裁决）｜关于关系 recursive-self-improvement `contrasts` …→data-flywheel `contrasts` recursive-sel…｜不变｜contrasts 只留一侧后，关于关系改写为保留那一侧的方向｜校验 ffd223ec

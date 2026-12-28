@@ -45,7 +45,6 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 **说明本页关联的 Claim**
 
 - [[hermes-agent]] `contrasts` 本页：[[hermes-agent-c05]]
-- 本页 `contrasts` [[hermes-agent]]：[[hermes-agent-c05]]
 - [[openclaw-five-stage-gateway]] `implements` 本页：[[openclaw-five-stage-gateway-c02]]
 - [[orchestrator-pattern-multi-agent]] `implements` 本页：[[openclaw-agent-gateway-c04]]、[[openclaw-agent-gateway-c05]]、[[orchestrator-pattern-multi-agent-c01]]、[[orchestrator-pattern-multi-agent-c02]]
 <!-- CLAIMS:END -->
@@ -58,9 +57,6 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 ## 关联概念
 
 - [[agent-loop-architecture]] — `uses` Agent 网关的核心仍是 Agent Loop
-- [[hermes-agent]] — `contrasts` 两个自托管 agent 产品二选一：都是每台主机一个常驻 gateway，OpenClaw 另有设备 Node 接入
-- [[agent-zero]] — `contrasts` 三种 Agent 哲学光谱中的极端自主端
-- [[ai-gateway]] — `contrasts` 同叫"agent 网关"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面
 
 ## 关联方法
 
@@ -76,3 +72,4 @@ OpenClaw / claw0 是一个教学级 Agent 网关架构，揭示了生产级 Agen
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[openclaw-agent-gateway]] `contrasts` [[ai-gateway]]｜—｜批准关系 [[openclaw-agent-gateway]] `contrasts` [[ai-gateway]]：同上（双向）（2026-12-25 第三轮）｜校验 8c85deb3
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[openclaw-agent-gateway]] `contrasts` [[agent-zero]]｜—｜批准关系 [[openclaw-agent-gateway]] `contrasts` [[agent-zero]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8c85deb3
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[openclaw-agent-gateway]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[openclaw-agent-gateway]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8c85deb3
+- 2026-12-28 19:25｜人工（/evolve-wiki 边裁决）｜去掉关系 openclaw-agent-gateway `contrasts` agent-zero；去掉关系 openclaw-agent-gateway `contrasts` ai-gateway；去掉关系 openclaw-agent-gateway `contrasts` hermes-agent｜—｜关联清理：contrasts 只留一侧、镜像边去重、凭据外置改 implements、过时说明与 produces 类型修正｜校验 6b3e7b1f
