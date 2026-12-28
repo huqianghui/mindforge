@@ -66,7 +66,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 - [[agent-runtime-c03]] 先问两个问题再决定要不要沙箱平台——执行不执行模型生成的代码、Runtime 要不要自主可控（待验证 · active）
 - [[agent-runtime-c04]] 逐请求授权是突发流量下最先撑不住的一环——常态 p50 约 105 毫秒、大头是身份解析不是 OpenFGA；100 并发时决策点撞上超时返回 503，限流一次 429 都没触发（已验证 · active）
 - [[agent-runtime-c05]] Kubernetes 原生机制守底线、L7 组件做判断——RBAC 只在 API server 上看主体与动词、NetworkPolicy 只认 IP 与端口；会话、终端用户、资源动作、模型和不可信的决策要另外补，社区组件提供底座、agent 语义这一层要自己写（待验证 · active）
-- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（待验证 · stale）
+- [[agent-runtime-c06]] Hosted Agent 替你做的每一项，自建都有开源对应；多承担的是运维——控制面升级、节点容量与预热池、会话数据库、冷启动调优、身份映射、网关策略、按 agent 归集 trace（可用 · active）
 - [[agent-runtime-c07]] 同叫"暂停"，三种后端留下的东西不同——Substrate 留内存与文件、OpenSandbox + BatchSandbox 留整个 rootfs、agent-sandbox 只留 PVC；有状态连接在哪一种之后都要重建，重连归控制面（已验证 · active）
 - [[agent-runtime-c08]] 常驻实现在"能装什么、能花多少"上做得扎实，出站逐请求授权、高风险动作审批、容量配额、跨日志追溯四块，Portal 与 LiteLLM 两个控制台都没有（待验证 · active）
 - [[agent-runtime-c09]] 自建 runtime 交给别人部署时，最先坏的是"手工做过、仓库里没有"的东西——值按三类放：平台约定留在代码、环境值进配置、集群事实部署时现查（已验证 · active）
@@ -99,6 +99,7 @@ Agent Runtime 回答"agent 在哪跑、怎么隔离、怎么扩缩、崩了怎�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c06）
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"交接时最先坏的是手工做过的事、值分三类"与"operator 代管的 Helm 升级被自身滚动打断"两条；期望状态与调和范围两条归 [[reconciliation-loop]]，入站报错定位归 [[agent-sandbox]]，沙箱 agent 的委托连接授权归 [[credential-out-of-sandbox]]。
 
 - 2026-11-18：/extract-knowledge 收入系列 12、13。两种自建形态（会话调度、常驻实例）都已做过初步实验，形态选择单独建决策页 [[resident-vs-session-agent-runtime]]（harvest 原建议先作 Claim 注入，因两种形态均已实测而改为建页）；本页摘要补两种形态，新增治理覆盖一条。

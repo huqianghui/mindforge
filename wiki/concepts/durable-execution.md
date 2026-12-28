@@ -34,7 +34,7 @@ related:
 - [[durable-execution-c01]] 持久执行是 Runtime 的独立一维——每步状态写外部存储、崩溃后断点重放；framework checkpoint 只解决能存能读，故障检测、自动重放、多副本调度要 runtime 提供（待验证 · active）
 - [[durable-execution-c02]] 结果不确定时按副作用分流——执行中被杀整轮重发（编码 harness 重跑即可能重复副作用），checkpoint 中被杀则等原快照完成、不重发（待验证 · active）
 - [[durable-execution-c03]] 高可用最后比的是故障时少重做，不只是接管快——编码 harness 一轮重做是让模型从头再来，checkpoint 勤一点重做范围就小（待验证 · active）
-- [[durable-execution-c04]] 启动时的"围栏"只在单主时安全——多副本下要改成按 lease 判断，只接管 lease 已过期的会话（待验证 · stale）
+- [[durable-execution-c04]] 启动时的"围栏"只在单主时安全——多副本下要改成按 lease 判断，只接管 lease 已过期的会话（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -48,6 +48,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c04）
 - 2026-11-04：HOLD，仅 Agent 基础设施系列 01 一个小节（Dapr Workflow）+ 04 一句"状态存储外置"，作 [[agent-infra-three-layers]] Claim 收入。复核阈值：PoC 成文或另一篇深入讲 checkpoint 与重放差别。
 - 2026-11-14：AKS Agent Runtime 系列 05 两次杀控制面实验与系列 06 三副本接管实验命中阈值，用户裁决建页。[[agent-infra-three-layers]] 的"Runtime 四子层"Claim 保留，持久执行的展开归口本页。
 - 尚无 Temporal / LangGraph checkpointer 的实测对照，"通用实现"一句是背景知识，不是本页证据。

@@ -35,7 +35,7 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（待验证 · stale）
+- [[reconciliation-loop-c01]] 事件路径负责"及时"、定时扫描负责"全"——可靠性来自两路都读当前状态再比对修正；修复要幂等，调节器只自动修它能安全修的，其余交给人（可用 · active）
 - [[reconciliation-loop-c02]] 回收要两个方向——会话层从状态库往外只能清有记录的，状态库没有记录的沙箱与删记录后的快照镜像都会泄漏；补一个从外往里的对账器两者合起来才完整（已验证 · active）
 - [[reconciliation-loop-c03]] 对账删除要刻意保守——只认归属标签齐全的资源、安全期长于"操作超时"、删前按 ID 重读、旧 tag 只摘不删 manifest、先跑几天报告模式再开删除（待验证 · active）
 - [[reconciliation-loop-c04]] 快照仓库是回收里增长最快又最没人看的部分——每次 checkpoint 或暂停多一个 tag，要单独定每会话保留几个、会话删除连仓库删、配 untagged manifest 保留策略（已验证 · active）
@@ -51,6 +51,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c01）
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"完整部署是一次调和"和"启动时读的配置不在调和范围里"两条，分别对应期望状态的定义与调和范围的边界。
 
 - 2026-10-26 / 10-29：标签守护一文单篇单实现，`reconciliation-loop` HOLD，作 [[feedback-loop]] Claim 收入。复核阈值：第二个独立的调和实现。

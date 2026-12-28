@@ -43,7 +43,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 - [[entra-agent-id-c10]] Entra 会给租户里任何应用签发以你的 API 为 audience 的 app-only 令牌——未分配任何角色也照样签发，只校验 aud 的 API 谁都能调，必须同时看 scp 或 roles（已验证 · active）
 - [[entra-agent-id-c11]] OBO 换出的令牌不比用户令牌活得久；用户令牌过期后旧令牌不能再做 OBO，只能靠 OBO 时拿到的 refresh token 续——refresh token 成了控制面里最敏感的数据（已验证 · active）
 - [[entra-agent-id-c12]] Agent ID 两步换令牌在 AKS 上用联合凭据跑通、无 secret；agent identity 代表用户的 OBO 卡在同意（AADSTS65001）——技术链路无障碍，卡的是授权治理（已验证 · active）
-- [[entra-agent-id-c13]] blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本（待验证 · stale）
+- [[entra-agent-id-c13]] blueprint 与 tenant 有两个互相独立的维度——能用在哪些 tenant（single / multitenant），以及每个 tenant 里派生几个 Agent ID（single / multi-instance）；instance 指身份实例，不是运行副本（可用 · active）
 - [[entra-agent-id-c14]] 微软自己的产品用法不同——Copilot Studio 用一个微软发布的全局 blueprint 派生所有 agent，Foundry 给每个 prompt agent 和 hosted agent 配独立 blueprint 与默认实例身份，hosted agent 发布成 Autopilot 时一个 blueprint 才真正雇用多个实例身份（可用 · active）
 - [[entra-agent-id-c15]] blueprint 按信任边界拆，换版本、加工具都不换；身份、用户委托、业务审批是三层，不能混（待验证 · active）
 - [[entra-agent-id-c16]] Agent 365 SDK 不绑定 Copilot Studio，跑在 AWS、用 LangGraph 写的 agent 也能接——但遥测要求租户里至少一个用户有 E7 或 Agent 365 许可，否则被静默丢弃、请求照样返回 200（可用 · active）
@@ -52,7 +52,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 **也关于本页的 Claim**（主页面在别处）
 
 - [[foundry-agent-service-c06]] Hosted Agents 已包了自建 agent runtime 里最费劲的几块——每会话 VM 沙箱、空闲释放与带状态恢复、会话与对话分开、部署即建 agent identity、按用户隔离会话（可用 · active）
-- [[workload-identity-c02]] SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent（待验证 · stale）
+- [[workload-identity-c02]] SPIFFE / SPIRE 是 agent 工作负载身份的主流底座之一——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent，AWS 走自有身份目录（可用 · active）
 
 **说明本页关联的 Claim**
 
@@ -64,6 +64,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c13）
 - 2026-11-29：/extract-knowledge 收入系列 05、07——新增实例模式两维度、微软产品用法、三层不混、Agent 365 SDK 前提、开源身份积木五条；第 2 条 Claim（无自有凭据、FIC-only）补"适用于 multi-instance"的范围，不改结论。
 
 - 2026-11-24：/revalidate 写回 11-22 loop-revalidate 提议（用户裁决）："实测偏差"一条修订为"文档已跟上实测"，同页"publish 建专属对"的创建时序一并改为现行结论，旧时序保留作历史；摘要补一句。

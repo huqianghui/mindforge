@@ -31,8 +31,8 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[workload-identity-c01]] 同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联（待验证 · stale）
-- [[workload-identity-c02]] SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent（待验证 · stale）
+- [[workload-identity-c01]] 同一个 agent 在网络层和资源层被两套身份识别——网络层的策略写在 SPIFFE 工作负载身份上，目的地授权看 Entra Agent ID 签的 token；Agent Grid 预览期两者没有关联（可用 · active）
+- [[workload-identity-c02]] SPIFFE / SPIRE 是 agent 工作负载身份的主流底座之一——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent，AWS 走自有身份目录（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -48,6 +48,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 2 条：确认 1（c01）、降级 1（c02）
 - 2026-11-29：新建（harvest 11-26 建议 🟡，本次裁决建页）。已有的相关 Claim 不搬动、只作关联：出站网关凭证书 SAN 认身份见 [[credential-out-of-sandbox]]，Agent Substrate 每 actor 一张 SPIFFE 证书见 [[entra-agent-id]]，Agent Grid 的策略模型见 [[ai-gateway]]。
 
 ## 关联概念
