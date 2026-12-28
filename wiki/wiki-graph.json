@@ -2,12 +2,12 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 896,
+    "links": 892,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
     "claim_links": 31,
-    "links_with_evidence": 304,
+    "links_with_evidence": 301,
     "categories": 16
   },
   "nodes": [
@@ -19774,11 +19774,6 @@
               "source": "end-of-turn-detection",
               "relation_type": "extends",
               "target": "voice-activity-detection"
-            },
-            {
-              "source": "voice-activity-detection",
-              "relation_type": "produces",
-              "target": "end-of-turn-detection"
             }
           ],
           "relations": []
@@ -32796,11 +32791,6 @@
               "target": "model-routing"
             },
             {
-              "source": "system-one-model",
-              "relation_type": "produces",
-              "target": "decision-policy-executor-split"
-            },
-            {
               "source": "decision-policy-executor-split",
               "relation_type": "implements",
               "target": "system-one-model"
@@ -39401,11 +39391,6 @@
           ],
           "review": "2026-12-21 合并——并入重复 Claim feedback-loop-c04（已删除），保留本条",
           "about_relations": [
-            {
-              "source": "feedback-loop",
-              "relation_type": "uses",
-              "target": "negative-feedback"
-            },
             {
               "source": "reconciliation-loop",
               "relation_type": "uses",
@@ -47866,9 +47851,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "voice-activity-detection",
-              "relation_type": "produces",
-              "target": "end-of-turn-detection"
+              "source": "end-of-turn-detection",
+              "relation_type": "extends",
+              "target": "voice-activity-detection"
             }
           ],
           "relations": []
@@ -47991,9 +47976,9 @@
           "review": "",
           "about_relations": [
             {
-              "source": "voice-activity-detection",
-              "relation_type": "produces",
-              "target": "end-of-turn-detection"
+              "source": "end-of-turn-detection",
+              "relation_type": "extends",
+              "target": "voice-activity-detection"
             }
           ],
           "relations": []
@@ -59301,9 +59286,11 @@
       "relation_type": "extends",
       "description": "VAD 判\"声音停了\"，EOU 在其上判\"话说完了\"",
       "evidence": [
-        "end-of-turn-detection-c02"
+        "end-of-turn-detection-c02",
+        "voice-activity-detection-c05",
+        "voice-activity-detection-c08"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -59563,16 +59550,6 @@
       "description": "分离的评估环节是闭环的关键节点（候选）",
       "support": "无依据",
       "candidate": true
-    },
-    {
-      "source": "feedback-loop",
-      "target": "negative-feedback",
-      "relation_type": "uses",
-      "description": "标签守护的两路调和都以\"读当前状态 → 比对 → 修偏差\"的负反馈为单元",
-      "evidence": [
-        "reconciliation-loop-c01"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "forward-deployed-engineer",
@@ -62463,14 +62440,6 @@
     },
     {
       "source": "speech-technology-stack",
-      "target": "viseme",
-      "relation_type": "produces",
-      "description": "Speech Out/TTS 环节输出 viseme 时间轴驱动下游口型渲染",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "speech-technology-stack",
       "target": "voice-live-agent",
       "relation_type": "part-of",
       "description": "语音技术栈服务于 Voice Live Agent",
@@ -62527,16 +62496,6 @@
       "description": "判断层压低成本里的第一项和时间；成功率与错误成本仍靠验收器、门控与人工确认",
       "evidence": [
         "cost-per-task-c06"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "system-one-model",
-      "target": "decision-policy-executor-split",
-      "relation_type": "produces",
-      "description": "两个实践共同提炼的\"typed 判断 / 确定性策略 / 执行\"三分模式由本概念派生",
-      "evidence": [
-        "model-routing-c05"
       ],
       "support": "依据弱"
     },
@@ -62756,18 +62715,6 @@
         "embodied-ai-c05"
       ],
       "support": "依据弱"
-    },
-    {
-      "source": "voice-activity-detection",
-      "target": "end-of-turn-detection",
-      "relation_type": "produces",
-      "description": "VAD 判停信号是 EOU 完整性判断的触发输入（VAD 判\"声音停了\"，EOU 判\"话说完了\"）",
-      "evidence": [
-        "end-of-turn-detection-c02",
-        "voice-activity-detection-c05",
-        "voice-activity-detection-c08"
-      ],
-      "support": "有依据"
     },
     {
       "source": "voice-activity-detection",
