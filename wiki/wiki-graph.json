@@ -22443,11 +22443,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 8,
-      "avg_confidence": 0.72,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 7,
-        "待验证": 1
+        "可用": 8,
+        "待验证": 0
       },
       "claims": [
         {
@@ -22658,15 +22658,15 @@
           ],
           "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "按 [[ontology-coverage-testing]] 的六项做法逐项对照：覆盖清单要自己做，尤其标出继承、语义模型绑定、多底表这些会掉队的元素；绑定覆盖检查（孤儿、基数）平台只校验定义和能否进图，其余全靠自己；按关系路径的测试题平台只有 agent 自出题自测；硬规则检查全部自己做（Activator 或数据管道）；生成的查询每次都展示，但能否导出统计文档没写；多跳两条路对照平台有物化图和 GQL，对照测试要自己做。以上功能目前都是 preview，旧版体验据文章 2027-01-31 退役（本次未找到原文出处）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "按 [[ontology-coverage-testing]] 的六项做法逐项对照：覆盖清单要自己做，尤其标出继承、语义模型绑定、多底表这些会掉队的元素；绑定覆盖检查（孤儿、基数）平台只校验定义和能否进图，其余全靠自己；按关系路径的测试题平台只有 agent 自出题自测；硬规则检查全部自己做（本体里的规则只是自然语言定义、不对数据执行，新版体验也没有 Activator 集成，要在底表上另用 Activator 或数据管道实现）；生成的查询每次都展示，但能否导出统计文档没写；多跳两条路对照平台有物化图和 GQL，对照测试要自己做。以上功能目前都是 preview，旧版体验按 Microsoft Learn 本体概览页将于 2027-01-31 退役。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -22674,9 +22674,37 @@
               "stance": "支持",
               "source": "[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Define Business Rules (Preview)](https://learn.microsoft.com/is-is/fabric/iq/ontology/how-to-use-rules)",
+              "note": "业务规则只是自然语言定义，本体不对数据运行规则、不执行动作；新版体验无 Activator 集成"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What Is Ontology (Preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)",
+              "note": "功能为预览；旧体验 2027-01-31 退役"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Troubleshoot Ontology (Preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)",
+              "note": "已知问题：数据 agent 不支持用语义模型做绑定的本体；重复关系名会导致自然语言查询出错"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use the Ontology Agent (Preview)](https://learn.microsoft.com/en-us/Fabric/iq/ontology/how-to-use-ontology-agent)",
+              "note": "agent 每次展示执行的查询；存在 GraphModel 时用 GQL 做关系遍历"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Define Business Rules (Preview)](https://learn.microsoft.com/is-is/fabric/iq/ontology/how-to-use-rules)、[What Is Ontology (Preview)?](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview)、[Troubleshoot Ontology (Preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/resources-troubleshooting)",
           "about_relations": [
             {
               "source": "fabric-iq",
@@ -24415,11 +24443,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.78,
       "grade_counts": {
         "已验证": 1,
-        "可用": 4,
-        "待验证": 1
+        "可用": 5,
+        "待验证": 0
       },
       "claims": [
         {
@@ -24431,15 +24459,15 @@
           ],
           "source": "GitHub-Copilot系列01：产品全景与竞争格局",
           "first_seen": "2026-11-03",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "五个入口（Copilot app、CLI、IDE、github.com / Mobile、Slack / Teams）共享同一份 session 列表；VS Code、CLI、app 统一到同一个 Copilot harness；工具在本地沙箱、远程 Agent Host、GitHub 云沙箱（默认，托管隔离 micro-VM，关闭存快照）或 Actions 里执行；产出回到 PR，被 GHE 策略、模型策略 API、MDM 与 usage metrics 管住。二次开发三层：定制（skills / custom agents / MCP / plugin）→ 用 SDK 嵌进自己的程序（服务器到服务器认证让后台服务可用）→ 用托管 harness 做业务 agent（GitHub Copilot SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry）。竞争：Codex 与 Claude Code 是模型厂商自做 harness、共调出行业参照；Copilot 的 agent 本来就在 PR 里，身份、设备、审计不用另起；Cursor 强在编辑器体验。选型先问代码托管在哪、身份与设备管理用什么——是 GitHub + Entra / Intune 则 Copilot 基本是默认。短板：变化太快、执行位置多致排查多一层、预览功能多（产品 GA 不等于功能 GA）、GHES 不可用。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "五个入口（Copilot app、CLI、IDE、github.com / Mobile、Slack / Teams）共享同一份 session 列表；VS Code、CLI、app 统一到同一个 Copilot harness；工具在本地沙箱、远程 Agent Host、GitHub 云沙箱（默认，托管隔离 micro-VM，关闭存快照）或 Actions 里执行；产出回到 PR，被 GHE 策略、模型策略 API、MDM 与 usage metrics 管住。二次开发三层：定制（skills / custom agents / MCP / plugin）→ 用 SDK 嵌进自己的程序（服务器到服务器认证让后台服务可用）→ 用托管 harness 做业务 agent（GitHub Copilot SDK 改名 Microsoft Copilot SDK，harness 以 `microsoft_copilot_preview` 进入 Foundry）。竞争：Codex 与 Claude Code 是模型厂商自做 harness、共调出行业参照；Copilot 的 agent 本来就在 PR 里，身份、设备、审计不用另起；Cursor 强在编辑器体验。选型先问代码托管在哪、身份与设备管理用什么——是 GitHub + Entra / Intune 则 Copilot 基本是默认。短板：变化太快、执行位置多致排查多一层、预览功能多（产品 GA 不等于功能 GA）、GHES 上没有完整的云端体验（许可与策略仍在 GitHub.com 或 GHE.com 上配置，云会话不支持 GHES；Copilot CLI 自 GHES 3.22.3 起可在断网环境使用，Copilot app 可登录 GHES 访问仓库）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -24447,9 +24475,44 @@
               "stance": "支持",
               "source": "[[GitHub-Copilot系列01：产品全景与竞争格局]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[About cloud sandboxes for GitHub Copilot](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes)",
+              "note": "云沙箱与 Actions 两种托管执行位置，云沙箱默认；停止时存快照；本机会话不用云沙箱"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GitHub Copilot app](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/github-copilot-app)",
+              "note": "Copilot app 面向所有 Copilot 计划，可本地沙箱或云沙箱"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[About GitHub Copilot on GitHub Enterprise Server 3.22](https://docs.github.com/en/enterprise-server@3.22/copilot/copilot-on-ghes/about-copilot-on-ghes)",
+              "note": "GHES 本身不集成 Copilot，许可与策略在 GitHub.com / GHE.com 配置；Copilot CLI 断网模式自 GHES 3.22.3 GA"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[GitHub Copilot weekly releases — November 9](https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9)",
+              "note": "Copilot app 可用 GHES 仓库、议题与 PR（GA），云会话不支持 GHES"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GitHub Copilot SDK is becoming Microsoft Copilot SDK](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk)",
+              "note": "SDK 改名为 Microsoft Copilot SDK，是 Microsoft Copilot harness 的编程接口；v2.0.0 起包名与命名空间已改"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[About cloud sandboxes for GitHub Copilot](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes)、[GitHub Copilot app](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/github-copilot-app)、[About GitHub Copilot on GitHub Enterprise Server 3.22](https://docs.github.com/en/enterprise-server@3.22/copilot/copilot-on-ghes/about-copilot-on-ghes)",
           "about_relations": [
             {
               "source": "github-copilot",
@@ -24702,11 +24765,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.7,
+      "avg_confidence": 0.78,
       "grade_counts": {
         "已验证": 3,
-        "可用": 0,
-        "待验证": 3
+        "可用": 2,
+        "待验证": 1
       },
       "claims": [
         {
@@ -24717,15 +24780,15 @@
           ],
           "source": "Global-Secure-Access：微软SSE的设计与实时媒体问题",
           "first_seen": "2026-10-14",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "官方已知限制：Internet Access \"UDP isn't supported on this platform yet\"；Windows/macOS 上 QUIC 不支持、UDP 80/443 不能隧道；iOS 端\"播放高质量视频偶尔会卡顿\"。Microsoft 365 网络连接原则要求延迟敏感流量（含 Teams 媒体 UDP 3478~3481）绕过代理与 VPN。危险区是**半接管**：Internet Access 全量接管后 DNS 已被接管（实测所有测试域名都解析成 `6.6.0.0/16` 合成 IP），UDP 却处理不好。另两条容易被忽略的行为：IPv6 不进隧道；被隧道流量的源 IP 变成 GSA 边缘节点（STUN 返回的公网地址就是 GSA 出口段）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "官方已知限制：Internet Access \"UDP isn't supported on this platform yet\"；Windows/macOS 上 QUIC 不支持、UDP 80/443 不能隧道；iOS 端\"播放高质量视频偶尔会卡顿\"。Microsoft 365 网络连接原则要求延迟敏感流量（含 Teams 媒体 UDP 3478~3481）绕过代理与 VPN。危险区是**半接管**：Internet Access 全量接管后 DNS 已被接管（实测所有测试域名都解析成 `6.6.0.0/16` 合成 IP），UDP 却处理不好（默认获取策略只覆盖 TCP 80/443；自定义获取策略可按需获取任意端口的 UDP，通配目的地仍是预览，QUIC 端到端转发不支持）。另两条容易被忽略的行为：IPv6 不进隧道；被隧道流量的源 IP 变成 GSA 边缘节点（STUN 返回的公网地址就是 GSA 出口段）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -24733,9 +24796,23 @@
               "stance": "支持",
               "source": "[[Global-Secure-Access：微软SSE的设计与实时媒体问题]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Known Limitations for Global Secure Access](https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations)",
+              "note": "Internet Access 不支持 QUIC，UDP 80/443 不能隧道；Windows 客户端 UDP 尚不支持、不支持 IPv6；iOS 高质量视频偶发停顿"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How to manage the Internet Access profile](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-internet-access-profile)",
+              "note": "默认获取策略仅 TCP 80/443；自定义获取可按需获取任意端口 UDP（通配目的地为预览）；QUIC 端到端转发仍不支持"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Known Limitations for Global Secure Access](https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations)、[How to manage the Internet Access profile](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-internet-access-profile)",
           "about_relations": [],
           "relations": []
         },
@@ -24747,15 +24824,15 @@
           ],
           "source": "Global-Secure-Access：微软SSE的设计与实时媒体问题",
           "first_seen": "2026-10-14",
-          "last_updated": "2026-10-24",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "macOS 透明代理按\"一个 socket 一条流\"交给扩展，GSA 扩展为每条流 connect 一个只对首个目标的 socket，数据报自带的目标地址被忽略（客户端日志实测）。三点理由判为实现局限：UDP 正确粒度是五元组而非 socket；刻意的安全措施应丢弃而不是把发给 B 的数据送给 A；文档本身承认 UDP 不完整。受影响：WebRTC 类浏览器应用、依赖 NAT 穿越的 P2P、mesh VPN（被接管时）；不受影响：所有 TCP、一 socket 只对一台服务器的 UDP、基于 HTTP 自适应流的视频点播与直播——所以\"看视频没问题、开视频会议有问题\"。WebRTC 按 RFC 8445 拒收非请求地址的回包，是第一时间暴露问题的那一方；多数 UDP 程序不校验，数据可能被送错对端而未察觉。策略里判为 bypass 的 UDP 流仍由扩展自建 socket 发出、照样钉死，只配 bypass 不一定解决。对 ICE 的具体影响见 [[ice-nat-traversal]]。仅 macOS 客户端一例，Windows（LWF 驱动）未测。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "2026-10-14",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -24770,9 +24847,16 @@
               "stance": "支持",
               "source": "[[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Known Limitations for Global Secure Access](https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations)",
+              "note": "官方只承认 UDP 支持不完整、客户端仅隧道 socket 发出的流量，未说明 UDP socket 与对端的绑定行为"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 待定——依据：官方只承认 UDP 支持不完整，不写 socket 绑定首个对端这类实现细节；10-14 实测后未复测，需用新版 macOS 客户端复测",
           "about_relations": [],
           "relations": []
         },
@@ -24814,15 +24898,15 @@
           ],
           "source": "Global-Secure-Access：微软SSE的设计与实时媒体问题",
           "first_seen": "2026-10-21",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Private Endpoint 解析链：`xxx.openai.azure.com` CNAME 到 `xxx.privatelink.openai.azure.com`，在链接了 Private DNS Zone 的 VNet 里解析为私网地址。本机解析器只是 stub，查询交给递归 DNS 后由递归 DNS 跟完整条 CNAME 链只回最终结果，本机没有机会再查一次 `privatelink` 名字，所以入口父域名（`openai.azure.com`、`cognitiveservices.azure.com`、`search.windows.net`、`azurewebsites.net` 等）也要交给 VNet 里的 connector。客户端无法事先区分某个主机是私有还是公网资源，通道一断，Azure OpenAI、AI Services、Search、App Service 一整类服务同时解析失败。部署建议：后缀尽量收窄到具体主机名，开放用户单独关闭 Private Access 的权限或明确的申请流程。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -24830,9 +24914,23 @@
               "stance": "支持",
               "source": "[[Global-Secure-Access：微软SSE的设计与实时媒体问题]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-private-link-with-private-access)",
+              "note": "官方示例用资源的公网形态 FQDN 建应用段，由 connector 在 VNet 内解析"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Cross-tenant Secure Access to Apps by Using Private Endpoints](https://learn.microsoft.com/en-us/azure/architecture/guide/networking/cross-tenant-secure-access-private-endpoints)",
+              "note": "公网 DNS 里入口名 CNAME 到 privatelink 名，经链接了私有 DNS 区域的解析器才得到私网地址"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[How to access an Azure Storage account behind Azure Private Link using Microsoft Entra Private Access](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-use-private-link-with-private-access)、[Cross-tenant Secure Access to Apps by Using Private Endpoints](https://learn.microsoft.com/en-us/azure/architecture/guide/networking/cross-tenant-secure-access-private-endpoints)",
           "about_relations": [],
           "relations": []
         },
@@ -31906,11 +32004,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.63,
+      "avg_confidence": 0.8,
       "grade_counts": {
         "已验证": 1,
-        "可用": 0,
-        "待验证": 2
+        "可用": 2,
+        "待验证": 0
       },
       "claims": [
         {
@@ -31923,15 +32021,15 @@
           ],
           "source": "FinOps系列01：从token价格到任务花费",
           "first_seen": "2026-09-26",
-          "last_updated": "2026-09-28",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "2026-06-16 Copilot Cowork GA 转按量：M365 Copilot 席位 $30/用户/月不变覆盖 Chat 与应用内辅助；Cowork 任务执行在席位之上按 Copilot Credit 计量，每任务 credit 由模型使用/上下文检索/工具调用/运行时长四项决定，轻中重三档参考区间，管理员可设支出策略；GitHub Copilot 同年按量（理由：有用户一周跑几百个任务，固定席位价无法承受 agent 反复调用）；第三档 Autopilot 报道称与 Code 一同按量，待核实。两层意义：供给方定价确认了阶段分界（人是否逐条在环）；Credits 计量的是任务消耗的算力，失败与重试同样计费——客户从 Cowork 起为\"尝试\"付钱而非为\"完成\"付钱，成功任务数要使用方自己补，使用方 FinOps 由此从可选变必需（[[cost-per-task]]）。分发策略：新版 Copilot 应用把 Chat/Cowork/Search/Library/Agents 收进一个入口，形态上是消费级 agent 产品（聊天起手、单一入口、习惯养成），用 Office 企业用户基础先在 Copilot 层建习惯再向 Autopilot 延伸——C 端天然落左栏（RLHF 舒适区），B 端价值在右栏，所以这条策略解决采用不解决价值证明，ROI 责任推到 Cowork/Autopilot 档。三类使用洞见（GitHub Copilot / Copilot Studio / AI Foundry）都只给公式第一项，Cowork Credits 是唯一原生 task 粒度数据源。背景数字\"Office 商业账户 4.5 亿 / Copilot 付费渗透 <7%\"为二手数据未核实。（Computerworld 报道核订） 2026-12-23 合并重复 Claim：cost-per-task-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "2026-06-16 Copilot Cowork GA 转按量：M365 Copilot 席位 $30/用户/月不变覆盖 Chat 与应用内辅助；Cowork 任务执行在席位之上按 Copilot Credit 计量，每任务 credit 由模型使用/上下文检索/工具调用/运行时长四项决定，轻中重三档参考区间，管理员可设支出策略；GitHub Copilot 同年按量（2026-06-01 起以 GitHub AI Credits 按 token 用量计量，代码补全不计；理由：有用户一周跑几百个任务，固定席位价无法承受 agent 反复调用）；第三档 Autopilot 与 Code 一同按量（Microsoft Learn 的 Copilot 许可对比表把 Cowork、Code、Autopilot 都列在按量计费一栏）。两层意义：供给方定价确认了阶段分界（人是否逐条在环）；Credits 计量的是任务消耗的算力，失败与重试同样计费——客户从 Cowork 起为\"尝试\"付钱而非为\"完成\"付钱，成功任务数要使用方自己补，使用方 FinOps 由此从可选变必需（[[cost-per-task]]）。分发策略：新版 Copilot 应用把 Chat/Cowork/Search/Library/Agents 收进一个入口，形态上是消费级 agent 产品（聊天起手、单一入口、习惯养成），用 Office 企业用户基础先在 Copilot 层建习惯再向 Autopilot 延伸——C 端天然落左栏（RLHF 舒适区），B 端价值在右栏，所以这条策略解决采用不解决价值证明，ROI 责任推到 Cowork/Autopilot 档。三类使用洞见（GitHub Copilot / Copilot Studio / AI Foundry）都只给公式第一项，Cowork Credits 是唯一原生 task 粒度数据源。背景数字\"Office 商业账户 4.5 亿 / Copilot 付费渗透 <7%\"为二手数据未核实。（Computerworld 报道核订） 2026-12-23 合并重复 Claim：cost-per-task-c05 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源（computerworld.com）",
-          "last_verified": "2026-09-26",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -31946,9 +32044,37 @@
               "stance": "支持",
               "source": "[Microsoft launches Copilot Cowork with usage-based pricing](https://www.computerworld.com/article/4186190/microsoft-launches-copilot-cowork-with-usage-based-pricing.html)",
               "note": "只支撑定价分档"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Copilot Cowork is now generally available](https://www.microsoft.com/en-us/microsoft-365/blog/2026/06/16/copilot-cowork-is-now-generally-available)",
+              "note": "USL 席位为固定月费；Cowork 按 Copilot Credits 计，每任务由模型、上下文检索、工具调用、运行时长四项决定，观察到轻中重三类任务"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Microsoft Copilot overview](https://learn.microsoft.com/sr-latn-rs/copilot/overview)",
+              "note": "许可对比表把 Cowork、Code、Autopilot 列入\"按量计费能力\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GitHub Copilot is moving to usage-based billing](https://github.blog/2026-04-27-github-copilot-is-moving-to-usage-based-billing)",
+              "note": "2026-06-01 起 GitHub AI Credits 取代 premium request，按 token 计量"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Copilot Credits Guide, December 2026](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/ai/CopilotCreditsGuide.pdf)",
+              "note": "Copilot Credits 是跨 Cowork、Copilot Studio、Work IQ API 的通用计量单位，按量 $0.01 / credit"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Copilot Cowork is now generally available](https://www.microsoft.com/en-us/microsoft-365/blog/2026/06/16/copilot-cowork-is-now-generally-available)、[Microsoft Copilot overview](https://learn.microsoft.com/sr-latn-rs/copilot/overview)、[GitHub Copilot is moving to usage-based billing](https://github.blog/2026-04-27-github-copilot-is-moving-to-usage-based-billing)",
           "about_relations": [
             {
               "source": "cost-per-task",
@@ -32038,7 +32164,7 @@
         },
         {
           "id": "azure-copilot-ecosystem-c11",
-          "statement": "微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队",
+          "statement": "微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness，身份都落在 Entra（Copilot Studio 创建 agent 时自动得到 Agent ID，Foundry agent 发布为 Agent Application 时得到专属服务主体），选型是分层组合而不是站队",
           "about": [
             "microsoft-ai-ecosystem",
             "github-copilot",
@@ -32047,15 +32173,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-11-07",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "三者的构建者、计费和治理各不相同：[[github-copilot]] 面向开发者，入口是 IDE / CLI / app / github.com，底座是 GitHub Enterprise 的策略与度量，按席位加 AI credits；[[copilot-studio]] 面向业务制作者与 fusion team，地基是 Power Platform 环境、Dataverse、Connector、DLP，按 Copilot Credits；[[foundry-agent-service]] 面向专业开发者，地基是 Azure 订阅、RBAC、私网，按量计费。把它们连起来的有两样：同一套 Copilot harness（GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness），以及治理面的 Entra Agent ID 与 Agent 365。大企业里三者常同时存在、分属不同团队，选型的重点是接缝处走哪条官方支持的路。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队 **修订说明（2026-12-28 修订）**：原标题写三支柱\"共享 Copilot harness 与 Entra Agent ID\"。共享 harness 成立；但只核到 Copilot Studio 创建 agent 时自动获得 Entra Agent ID，Foundry agent 是发布为 Agent Application 时得到专属服务主体，GitHub Copilot 一侧没有查到。改为\"身份都落在 Entra\"，各自的获得方式分开写。 以下为原记录： 三者的构建者、计费和治理各不相同：[[github-copilot]] 面向开发者，入口是 IDE / CLI / app / github.com，底座是 GitHub Enterprise 的策略与度量，按席位加 AI credits；[[copilot-studio]] 面向业务制作者与 fusion team，地基是 Power Platform 环境、Dataverse、Connector、DLP，按 Copilot Credits；[[foundry-agent-service]] 面向专业开发者，地基是 Azure 订阅、RBAC、私网，按量计费。把它们连起来的有两样：同一套 Copilot harness（GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness），以及治理面的 Entra 身份与 Agent 365（Copilot Studio agent 创建即自动获得 Entra Agent ID，Foundry agent 发布为 Agent Application 时获得专属服务主体，Foundry 与第三方 agent 需显式登记到 Agent 365）。大企业里三者常同时存在、分属不同团队，选型的重点是接缝处走哪条官方支持的路。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -32077,9 +32203,37 @@
               "stance": "支持",
               "source": "[[Copilot-Studio系列03：四种Harness对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[The GitHub Copilot harness is now the Microsoft Copilot harness](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness)",
+              "note": "同一套 harness 在多个 Copilot 体验间共享，Copilot Studio 一侧改名 Microsoft Copilot harness"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use the Microsoft Copilot harness with prompt agents](https://learn.microsoft.com/en-za/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?pivots=portal)",
+              "note": "Foundry 提示 agent 创建时可选该 harness，定义里是 microsoft_copilot_preview，仍为公开预览"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GitHub Copilot SDK is becoming Microsoft Copilot SDK](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk)",
+              "note": "SDK 是 Microsoft Copilot harness 的编程接口，跨微软与 GitHub 产品共享"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Explore governance and identity for agents](https://learn.microsoft.com/en-in/training/modules/build-solutions-microsoft-agent-platform/6-explore-governance-identity)",
+              "note": "Copilot Studio agent 创建即得 Entra Agent ID；Foundry agent 发布为 Agent Application 时得专属服务主体；Agent 365 统一登记治理，Foundry 与第三方 agent 需显式注册"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[The GitHub Copilot harness is now the Microsoft Copilot harness](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness)、[Use the Microsoft Copilot harness with prompt agents](https://learn.microsoft.com/en-za/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?pivots=portal)、[GitHub Copilot SDK is becoming Microsoft Copilot SDK](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk)",
           "about_relations": [
             {
               "source": "foundry-agent-service",
@@ -54920,15 +55074,15 @@
           ],
           "source": "Copilot-Studio系列03：四种Harness对比与选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "官方判断原则是一条从轻到重的光谱：任务长度、执行路径能否提前写清、上下文有界还是大文件大数据、对可预测性的要求、延迟与费用承受度。迁移 = 重新架构（先定义任务、边界、评估标准，再把 topics / flows / 变量映射到 instructions、skills、tools、workflows、memory）。判断示例：企业内部\"基于知识库文章带引用回答\"→ Standard。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-10-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -54950,9 +55104,30 @@
               "stance": "支持",
               "source": "[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)",
               "note": "官方按任务重量从轻到重的选择原则"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)",
+              "note": "Standard 适合定义明确、规则化、要可预测答案的场景；Microsoft Copilot harness 适合长任务、多工具、文件、端到端业务流程"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How the Microsoft Copilot harness helps agents complete complex tasks](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/how-the-microsoft-copilot-harness-in-copilot-studio-helps-agents-finish-the-job)",
+              "note": "Standard 仍适合秒级响应的对话式 agent，Microsoft Copilot harness 面向更长更复杂的工作；原名 GitHub Copilot harness"
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]",
+              "note": "步骤：在 managed app 里经 Copilot Studio Connector 的 ExecuteCopilotAsyncV2 调用，标准 harness 已发布 agent 填占位 notificationUrl 可同步返回；Microsoft Copilot harness 的 agent 该动作不支持，故前台 Standard 与后台重 harness 只能经共享数据、不能直接同步调用解耦"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)、[How the Microsoft Copilot harness helps agents complete complex tasks](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/how-the-microsoft-copilot-harness-in-copilot-studio-helps-agents-finish-the-job)、[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]",
           "about_relations": [
             {
               "source": "copilot-studio-harness-selection",
@@ -55884,11 +56059,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 7,
-      "avg_confidence": 0.56,
+      "avg_confidence": 0.63,
       "grade_counts": {
         "已验证": 1,
-        "可用": 0,
-        "待验证": 6
+        "可用": 2,
+        "待验证": 4
       },
       "claims": [
         {
@@ -56019,15 +56194,15 @@
           ],
           "source": "foundry-agent-type-selection",
           "first_seen": "2026-11-08",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "不需要自定义 planner、官方工具够用、治理是刚需 → Copilot Studio 的 harness 或 Foundry Prompt Agent；要 skills、托管执行、文件、子 agent 但不想自己持有 harness → Prompt Agent + Microsoft Copilot harness（公开预览）；出现长期记忆、显式状态机、复杂多 agent、审批节点、跨模型路由、自定义 planner 任一信号 → Hosted Agent。Copilot Studio 内部的重活（自主拆解、沙箱执行、读写 Office 文件）放 Microsoft Copilot harness（原 GitHub Copilot harness）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56042,9 +56217,30 @@
               "stance": "支持",
               "source": "[[Foundry-Agent与Copilot-Studio的选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Prompt agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)",
+              "note": "不自写编排用 Prompt Agent；可选 Microsoft Copilot harness（预览）；需自带框架、中间件、运行环境时改用 Hosted Agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Microsoft Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)",
+              "note": "Prompt 最省事，Hosted 控制最多"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)",
+              "note": "Copilot Studio 内重活用 Microsoft Copilot harness"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Prompt agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)、[What is Microsoft Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)、[Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)",
           "about_relations": [
             {
               "source": "microsoft-ai-pillars-selection",
@@ -56093,15 +56289,15 @@
           ],
           "source": "github-copilot",
           "first_seen": "2026-11-03",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "代码在 GitHub、身份与设备用 Entra / Intune 时，Copilot 基本是开发者侧的默认选项：agent 本来就在 PR 里，身份、设备、审计不用另起。它和另外两个支柱通过同一套 Copilot harness 相连——Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness 都是同一套，所以\"用 GitHub Copilot 的 harness 做业务 agent\"的现实路径是 Foundry 托管 harness，而不是让业务用户用 GitHub Copilot。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "代码在 GitHub、身份与设备用 Entra / Intune 时，Copilot 基本是开发者侧的默认选项：agent 本来就在 PR 里，身份、设备、审计不用另起。它和另外两个支柱通过同一套 Copilot harness 相连——Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness 都是同一套，所以\"用 GitHub Copilot 的 harness 做业务 agent\"的现实路径是 Foundry 托管 harness，而不是让业务用户用 GitHub Copilot。代码托管在 GHES 时要多问一句：许可与策略仍在 GitHub.com 或 GHE.com 上配置，云会话不支持 GHES，Copilot CLI 自 GHES 3.22.3 起可在断网环境使用。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56116,9 +56312,30 @@
               "stance": "支持",
               "source": "[[GitHub-Copilot系列01：产品全景与竞争格局]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[About GitHub Copilot on GitHub Enterprise Server 3.22](https://docs.github.com/en/enterprise-server@3.22/copilot/copilot-on-ghes/about-copilot-on-ghes)",
+              "note": "代码在 GHES 时，Copilot 许可与策略仍须在 GitHub.com 或 GHE.com 配置"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[The GitHub Copilot harness is now the Microsoft Copilot harness](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness)",
+              "note": "Copilot Studio 的 harness 与 GitHub Copilot 同源，改名后跨微软产品共享"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use the Microsoft Copilot harness with prompt agents](https://learn.microsoft.com/en-za/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?pivots=portal)",
+              "note": "Foundry 以 microsoft_copilot_preview 托管同一套 harness"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[About GitHub Copilot on GitHub Enterprise Server 3.22](https://docs.github.com/en/enterprise-server@3.22/copilot/copilot-on-ghes/about-copilot-on-ghes)、[The GitHub Copilot harness is now the Microsoft Copilot harness](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness)、[Use the Microsoft Copilot harness with prompt agents](https://learn.microsoft.com/en-za/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?pivots=portal)",
           "about_relations": [
             {
               "source": "microsoft-ai-pillars-selection",
@@ -59806,7 +60023,7 @@
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "copilot-studio",
@@ -59889,7 +60106,7 @@
       "evidence": [
         "azure-copilot-ecosystem-c09"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "cost-per-task",
@@ -60395,7 +60612,7 @@
         "fabric-iq-c06",
         "ontology-coverage-testing-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "fabric-iq",
@@ -60529,7 +60746,7 @@
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -60550,7 +60767,7 @@
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "foundry-agent-service",
@@ -60685,7 +60902,7 @@
       "evidence": [
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -60701,7 +60918,7 @@
       "target": "copilot-studio",
       "relation_type": "contrasts",
       "description": "同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent",
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "github-copilot",
@@ -64109,7 +64326,7 @@
         "fabric-iq-c06",
         "ontology-coverage-testing-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "ontology-coverage-testing",
@@ -64765,7 +64982,7 @@
         "microsoft-ai-pillars-selection-c02",
         "microsoft-ai-pillars-selection-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "microsoft-ai-pillars-selection",
@@ -64783,7 +65000,7 @@
       "evidence": [
         "microsoft-ai-pillars-selection-c06"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "microsoft-ai-pillars-selection",
