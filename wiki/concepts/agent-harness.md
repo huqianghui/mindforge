@@ -74,7 +74,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[context-projection-c02]] Selection Layer 是当前 Harness 工具生态的最大瓶颈（待验证 · active）
 - [[copilot-studio-c06]] 浏览器里的 managed app 能同步调标准 harness 的已发布 agent（ExecuteCopilotAsyncV2 + 占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用、Copilot Chat 未测；反方向——人在 Teams / M365 Copilot 里直接问 agent——仍是常规用法（已验证 · active）
 - [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——官方现列 Microsoft Copilot、Customer Conversation、Standard 三种（可用 · active）
-- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（可用 · stale）
+- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（可用 · active）
 - [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"又是区分 harness 的一维——标准 harness 经 Copilot Studio Connector 的 ExecuteCopilotAsyncV2 能同步拿回答（占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用；10-28 的"对所有 harness 都是否"是漏填参数的误判（已验证 · active）
 - [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（待验证 · active）
 - [[cybernetics-agent-design-c08]] Cybernetics 与 Kubernetes 同出"舵手"，Harness 出自"马具"——前者讲调节一个可观测的系统，后者讲利用一股不完全可控的力量；所以 harness 是柔性控制，要多层防线叠加（待验证 · active）
@@ -86,7 +86,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（可用 · active）
 - [[foundry-agent-type-selection-c11]] 按"loop 归谁"分三类 agent——B 类（基于现成编码 harness）在作者眼里像 A、在运行时眼里像 C；真正的成本分界在 A 与 B 之间，Foundry 的 Prompt ≈ A、Hosted ≈ C，B 没有直接对应（待验证 · active）
 - [[generation-evaluation-separation-c02]] Guides 与 Sensors 的前馈/反馈分法里，Sensors 是分离原则在 harness 控制面的落点；Meta-Harness 的"proposer 生成、评估集打分"是同一分离（可用 · active）
-- [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（待验证 · stale）
+- [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（可用 · active）
 - [[github-copilot-c03]] 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品（可用 · active）
 - [[harness-engineering-c01]] Harness Engineering 是 Prompt Engineering 和 Context Engineering 的超集（待验证 · active）
 - [[harness-engineering-c02]] 三家公司独立演化出同一套 Harness 设计范式（待验证 · active）
@@ -109,7 +109,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[meta-harness-c04]] Harness 优化本质上是一个搜索问题（可用 · active）
 - [[meta-harness-c05]] Meta-Harness 落地存在三种路径（可用 · active）
 - [[meta-harness-c06]] 全量评测体制溶解"哪些改动敏感"的判断题——门禁从守护 harness 变为驱动 harness（待验证 · active）
-- [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（待验证 · stale）
+- [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（可用 · active）
 - [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（待验证 · active）
 - [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（待验证 · stale）
 - [[model-harness-codesign-c01]] Agent = Model + Harness——模型是引擎，harness 是整辆车（可用 · active）

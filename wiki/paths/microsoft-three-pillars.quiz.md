@@ -35,7 +35,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：把三个支柱连起来的是哪两样东西？
 
-**答**：一是同一套 Copilot harness——GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness；二是治理面的 Entra Agent ID 与 Agent 365。
+**答**：一是同一套 Copilot harness——GitHub Copilot 的 agent loop、Copilot Studio 的 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry 的 `microsoft_copilot_preview` 托管 harness；二是治理面的 Entra 身份与 Agent 365（Copilot Studio 创建 agent 时自动得到 Entra Agent ID，Foundry agent 发布为 Agent Application 时得到专属服务主体）。
 
 **出处**：[[microsoft-ai-ecosystem]]（Claim「微软 AI 技术栈有三个支柱」）
 

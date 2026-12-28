@@ -38,7 +38,7 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 - ⚠️ 讲三支柱的 c09~c11 三条是 stale（待验证、只有推断），结论仍可读；2026-12-23 起它们的主节点改为 [[microsoft-ai-ecosystem]]，ID 前缀仍是 azure-copilot-ecosystem
 - **算会**：
   - 能说出三个产品各自面向谁、怎么计费、治理建在什么地基上（GitHub Enterprise / Power Platform / Azure 订阅）
-  - 能说出把三者连起来的两样东西：同一套 Copilot harness，治理面的 Entra Agent ID 与 Agent 365
+  - 能说出把三者连起来的两样东西：同一套 Copilot harness，治理面的 Entra 身份与 Agent 365
   - 能解释为什么"Copilot Studio 和 Foundry 选哪个"是个错问题——两者不在同一层，真实问题是每一层用谁
 
 ## 第 2 站 · 底座：harness 与三层划分

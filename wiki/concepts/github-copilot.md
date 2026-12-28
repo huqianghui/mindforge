@@ -34,7 +34,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（待验证 · stale）
+- [[github-copilot-c01]] GitHub Copilot 已是四层系统而非编辑器插件——入口、harness、执行位置、治理；竞争上 Codex / Claude Code 强在 agent 本身，Copilot 强在 agent 之外的代码平台（可用 · active）
 - [[github-copilot-c02]] Fusion 让用户选 effort 而不是选模型——内部按任务走 Single / Cascade / Critique，代价是同一提示两次可能走不同的模型组合，调试变难（可用 · active）
 - [[github-copilot-c03]] 二次开发分三层——定制 Copilot、用 SDK 嵌进自己的程序、用托管 harness 做与编码无关的业务 agent；同一个 harness 成了可复用的产品（可用 · active）
 - [[github-copilot-c04]] 团队级自动化有两条路——Automations 是产品内配置的功能，Agentic Workflows 是进仓库、走 PR、编译成 Actions YAML 的代码（可用 · active）
@@ -43,8 +43,8 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[azure-copilot-ecosystem-c11]] 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness 与 Entra Agent ID，选型是分层组合而不是站队（待验证 · stale）
-- [[microsoft-ai-pillars-selection-c06]] GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么（待验证 · stale）
+- [[azure-copilot-ecosystem-c11]] 微软 AI 技术栈有三个支柱——GitHub Copilot（开发者与代码平台）、Copilot Studio（Power Platform 上的 SaaS 构建）、Foundry Agent Service（Azure 上的 PaaS 运行时）；三者共享 Copilot harness，身份都落在 Entra（Copilot Studio 创建 agent 时自动得到 Agent ID，Foundry agent 发布为 Agent Application 时得到专属服务主体），选型是分层组合而不是站队（可用 · active）
+- [[microsoft-ai-pillars-selection-c06]] GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么（可用 · active）
 
 **说明本页关联的 Claim**
 
@@ -57,6 +57,7 @@ GitHub Copilot 已经从 IDE 补全插件变成一套平台：入口有 IDE、CL
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c01）
 - 2026-11-04：系列 01、02 首次提取时按"产品名不单独建页"先例未建页，论断分散注入 [[azure-copilot-ecosystem]]、[[agent-memory-lifecycle]]、[[harness-engineering]]、[[model-routing]]、[[recursive-self-improvement]] 等页。
 - 2026-11-07：用户指出图谱中缺 GitHub Copilot 节点，与 [[copilot-studio]]（8 篇系列建产品页）口径不一致；系列已到 3 篇，按同一口径建页。两条 Claim 从 [[azure-copilot-ecosystem]] 迁入，系列 01 补 4 条；记忆机制的通用论断仍留在 [[agent-memory-lifecycle]]，不重复。
 

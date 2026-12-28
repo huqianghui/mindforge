@@ -40,7 +40,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[fabric-iq-c03]] 继承能建模但不能多态查询——查父类型不会自动返回派生类型的实例，经 MCP 查询也一样；层级多的本体要专门设计"按父类提问"的测试题（可用 · active）
 - [[fabric-iq-c04]] 图执行是可选层、按需物化——每个本体都能生成一个只有 schema 的图结构，物化是按映射把 delta 表的行写成节点和边；要求实体设主键、只收 lakehouse 或镜像库的 delta 表，绑定语义模型、无绑定或多底表的实体进不了图，源数据变了要手动或定时刷新（可用 · active）
 - [[fabric-iq-c05]] 改本体先出提案再写入——默认 Plan 模式只发现、起草、校验、查询和预览，切到 Act 才写；补丁保留稳定 ID，命名版本可整体恢复，但不能单独撤销 agent 的某一步（可用 · active）
-- [[fabric-iq-c06]] Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住（待验证 · stale）
+- [[fabric-iq-c06]] Fabric IQ 解决的是统一语义与过程透明，不是正确性保证——规则执行、数据约束校验、多态查询、覆盖测试四块要在 PoC 里自己补，不能默认平台已兜住（可用 · active）
 - [[fabric-iq-c07]] 新版本体的键只能是单值、一张表只能有一种绑定用途——`keyProperty` 只能写一个属性（规范写明 scalar and singular），复合身份要在上游生成稳定键；同一张表不能既是某个实体的 backing table、又是关系的 junction table，否则报 `BackingTableBoundMoreThanOnce`；要在关系上保留属性（如分摊金额），就把中间表做成实体，用两条有向关系连两端（可用 · active）
 - [[fabric-iq-c08]] 从语义模型一键生成本体的边界——表变实体类型、列变属性、已定义的关系变关系类型、DAX 度量变本体指标（公式仍由源模型维护）；生成后要手动复核实体键（尤其多键场景）、给关系类型绑定数据、重命名、整体复查，时序属性不自动建；"下单客户还是付款客户"这类角色歧义生成器不知道，要人确认；语义视图（预览）的 YAML 基于 Ossie 0.2.0.dev0 子集，发布后生成只读的 Direct Lake 语义模型执行 DAX，目前不能从这种生成的模型再建本体（可用 · active）
 
@@ -77,6 +77,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c06）
 - 2026-12-16：/extract-knowledge 收入 Ontology 系列 04：新增 2 条（单值键与绑定用途、从语义模型生成本体的边界与语义视图）。规则只存不执行、`list_ontology_rules` 只读在 04 再次出现，与已有 Claim 一致，未重复收入。
 
 - 2026-12-06：/extract-knowledge 建页（Ontology 系列 02、03）。Fabric IQ 原是 [[enterprise-ontology]] 的 alias；新版文档与 2026-03 旧版文章多处对不上（规则接 Activator、Graph 自动生成），且 5 篇文章围绕它展开，按 2b 作为 enterprise-ontology 的实例单独建页，alias 从 enterprise-ontology 移到本页。旧版 Claim 留在原页，已修订"Graph 自动生成"一条并给"可推理、可行动"一条加新版限定。

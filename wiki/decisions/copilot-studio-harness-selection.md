@@ -80,7 +80,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——官方现列 Microsoft Copilot、Customer Conversation、Standard 三种（可用 · active）
-- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（可用 · stale）
+- [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（可用 · active）
 - [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"又是区分 harness 的一维——标准 harness 经 Copilot Studio Connector 的 ExecuteCopilotAsyncV2 能同步拿回答（占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用；10-28 的"对所有 harness 都是否"是漏填参数的误判（已验证 · active）
 - [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（待验证 · active）
 
@@ -91,6 +91,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c02）
 - 2026-12-28：/revalidate——copilot-studio-harness-selection-c03 修订：能否被应用同步调用重新区分 harness（Standard 可以，Microsoft Copilot harness 不行）；劣势、放弃理由、验证证据同步
 - 2026-11-24：/revalidate——按官方 harnesses-overview 修订：现列三种 harness（Microsoft Copilot、Customer Conversation、Standard），背景加现行口径说明，"New agent 默认 harness"一条修订；四种口径下的选项与实测保留作记录。
 - 2026-11-24：按用户要求统一口径——背景、选项、决策结论、验证状态与三条 Claim 标题改为三种 harness：GitHub Copilot 改称 Microsoft Copilot harness（职责对应），Copilot Chat 移出现行选项并保留 2026-10 的记录；2026-10 实测结论注明当时是四种。
