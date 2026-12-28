@@ -2440,11 +2440,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.59,
+      "avg_confidence": 0.61,
       "grade_counts": {
         "已验证": 1,
-        "可用": 2,
-        "待验证": 7
+        "可用": 3,
+        "待验证": 6
       },
       "claims": [
         {
@@ -2703,15 +2703,15 @@
           ],
           "source": "Agent-Harness五平台对比",
           "first_seen": "2026-08-31",
-          "last_updated": "2026-09-04",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "把别家 harness 纳入自己编排的两条对称路线：**dsh 在 loop 内挂**——sub-agent seam 有五个 provider（in-process spawn、fork、ACP、Codex、Claude Code），把整个外部 harness 挂为 sub-agent 是配置项而非改代码，dsh 的定位因此更像\"编排层/胶水\"而非直接竞品；**OpenHands 在 loop 外包**——经 ACP 把 Claude Code/Codex/Gemini CLI 接为后端 agent，用自己的编排、持久化、自动化外壳包住别家 harness（订阅额度 session 启动时注入，云端跑完为止）。选平台的核心判据由此明确：不是功能清单，而是\"你要对 harness 拥有多大控制权、控制发生在哪一层\"——loop 内（能力件级）还是 loop 外（架构层级）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "把别家 harness 纳入自己编排的两条对称路线：**dsh 在 loop 内挂**——sub-agent seam 有六个 provider（in-process spawn、fork、ACP、Codex、Claude Code、dsh-sdk 即另起一个 Harness 子进程），把整个外部 harness 挂为 sub-agent 是配置项而非改代码，dsh 的定位因此更像\"编排层/胶水\"而非直接竞品；**OpenHands 在 loop 外包**——经 ACP 把 Claude Code/Codex/Gemini CLI 接为后端 agent，用自己的编排、持久化、自动化外壳包住别家 harness（订阅额度 session 启动时注入，云端跑完为止）。选平台的核心判据由此明确：不是功能清单，而是\"你要对 harness 拥有多大控制权、控制发生在哪一层\"——loop 内（能力件级）还是 loop 外（架构层级）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -2719,9 +2719,23 @@
               "stance": "支持",
               "source": "[[Agent-Harness五平台对比]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[DeepSeek Harness subagent 包族 README](https://github.com/deepseek-ai/deepseek-harness/blob/main/packages/subagent/README.md)",
+              "note": "六个 provider：spawn/fork in-process、ACP、Codex、Claude Code、dsh-sdk，外部 harness 作为子 agent 是 provider 选择"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenHands ACP 博客](https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp)",
+              "note": "ACPAgent 把执行委托给 ACP server，云端注入订阅凭据并跑完为止"
             }
           ],
-          "review": "2026-11-07 待定——依据：dsh 与 OpenHands ACP 能力为产品细节，本轮未查",
+          "review": "2026-12-28 修订——依据：[DeepSeek Harness subagent 包族 README](https://github.com/deepseek-ai/deepseek-harness/blob/main/packages/subagent/README.md)、[OpenHands ACP 博客](https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp)",
           "about_relations": [],
           "relations": []
         },
@@ -3967,11 +3981,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 9,
-      "avg_confidence": 0.69,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 7,
-        "待验证": 2
+        "可用": 9,
+        "待验证": 0
       },
       "claims": [
         {
@@ -4167,15 +4181,15 @@
           ],
           "source": "GitHub-Copilot系列02：Memory、Dreaming与自我改进",
           "first_seen": "2026-11-03",
-          "last_updated": "2026-11-04",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Copilot Memory + Dreaming：存 GitHub 后端、仓库事实团队共享、citations + 投票校验、90 天未强化过期、Dreaming 开 PR 提权，但票数与内部字段不可见、无 diff。Claude Code auto memory：本机文件、按项目个人、无系统校验、无自动过期、可读可 diff。本库的记忆治理（memory-review + 提权）：本机文件 + 进 git 的规则文件，agent 写人审，定期人工审查时删除，全部可 diff。两边各有对方做不到的：Copilot 胜在共享与遗忘，文件方案胜在可见与可回滚。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Copilot Memory + Dreaming：存 GitHub 后端、仓库事实团队共享、citations + 投票校验、默认 90 天未强化过期（可配 7 到 180 天）；Dreaming（公开预览）对记忆本身自动增删改、无逐条审批，只有签入的指令与 skill 才开 PR 由人合并；票数与内部字段不可见、记忆无 diff。Claude Code auto memory：本机文件、按 git 仓库划分（各 worktree 共用）、无系统校验、无自动过期（只记录写入时间戳 modified）、可读可 diff。本库的记忆治理（memory-review + 提权）：本机文件 + 进 git 的规则文件，agent 写人审，定期人工审查时删除，全部可 diff。两边各有对方做不到的：Copilot 胜在共享与遗忘，文件方案胜在可见与可回滚。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4190,9 +4204,30 @@
               "stance": "支持",
               "source": "[[Harness实践：从Memory失效到记忆治理]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory)",
+              "note": "默认 90 天未强化过期（7 到 180 天可配）、使用前核对 citations、内部投票"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[About GitHub Copilot Dreaming](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming)",
+              "note": "公开预览；记忆自动增删改无逐条审批，仅签入的指令与 skill 走 PR"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How Claude remembers your project](https://code.claude.com/docs/en/memory.md)",
+              "note": "auto memory 为本机 markdown、不自动过期，仅记录 modified 时间戳"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory)、[About GitHub Copilot Dreaming](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming)、[How Claude remembers your project](https://code.claude.com/docs/en/memory.md)",
           "about_relations": [],
           "relations": []
         },
@@ -4285,15 +4320,15 @@
           ],
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "第二个实现样本：AKS 上一套常驻 agent 实现，私有记忆是平台预装的 skill，放在每个 agent 私有的 HOME 盘上，规矩写在注入沙箱、只读挂载的 AGENTS.md 里。五条：① 先查再答，工具调用失败自动记一笔；② 存结论不存原文——事实、偏好、决定和自己的建议，每条注明来源和日期，观察与推断分开记，不存对话原文、凭据、工具原始输出；写入事务式、带版本，可溯源、修正、遗忘；③ 记忆里的结论哪怕是别的 agent 引用来的，也永远不当作用户授权；④ 重复失败整理成小的、可测试的\"方法候选\"，一次只改一个方法，与现有做法对比、在后续任务里试用，通过固定检查才采用，方法得分同样不授予权限、不调度工作、不批准外部动作；⑤ 共享会话、外发消息、附件、转交任务默认不带私有记忆。第 3 条最关键：会话调度里会话一删什么都不剩，不存在拿记忆跳审批的问题；记忆能跨任务存在时就必须写成硬规则。与 GitHub Copilot 的\"使用前核对\"互相印证：两个独立实现都要求记忆在使用时重新被当前证据证明。团队 Skills 走另一条路——提交、评审、封版发布、绑定 Team、只读挂载、可撤回回滚。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4301,9 +4336,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory)",
+              "note": "记忆使用前核对 citations，不视为永久为真"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[About GitHub Copilot Memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory)",
           "about_relations": [],
           "relations": []
         }
@@ -10539,15 +10581,15 @@
           ],
           "source": "POML深度解析",
           "first_seen": "2026-07-14",
-          "last_updated": "2026-07-14",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "agent-lightning APO 的两个核心 LLM 角色的元提示词不是硬编码字符串，而是随包分发的 `.poml` 文件（`agentlightning/algorithm/apo/prompts/`）：`text_gradient_variant01~03.poml`（3 个 critic 变体）+ `apply_edit_variant01~02.poml`（2 个 editor 变体），每轮迭代 `random.choice` 抽取。POML（微软开源提示词标记语言，\"HTML+CSS\"范式）的卖点在此全部用上：`<cp for>` 循环按结构块嵌入多条 rollout 实验、`<object data>` 挂深层 JSON traces、`whiteSpace=\"pre\"` 保护被优化 prompt 的原始格式不被模板系统污染（格式本身可能就是被优化的变量——直击 format sensitivity）。另一层面：APO 优化对象 `PromptTemplate` 的 `engine` 字段把 `poml` 与 `jinja`/`f-string` 并列为一等公民（但 `format()` 尚只实现 f-string 路径，声明先行、实现跟进）。哲学上 DSPy 认为人不该写 prompt（prompt 是编译产物）、POML 认为人要像写 HTML 一样写 prompt——两条路线在 agent-lightning 里合流：被优化的 prompt 和优化器自己的 meta-prompt 都可以是 POML。**POML 是表示层（管写得好维护），APO 是优化层（管写得效果好），正交互补**。",
+          "status": "active",
+          "evidence": "agent-lightning 0.x（核对至 v0.3.0；v1.0 重构后 APO 已不在主线，旧版保留在 v0.x 分支）APO 的两个核心 LLM 角色的元提示词不是硬编码字符串，而是随包分发的 `.poml` 文件（`agentlightning/algorithm/apo/prompts/`）：`text_gradient_variant01~03.poml`（3 个 critic 变体）+ `apply_edit_variant01~02.poml`（2 个 editor 变体），每轮迭代 `random.choice` 抽取。POML（微软开源提示词标记语言，\"HTML+CSS\"范式）的卖点在此全部用上：`<cp for>` 循环按结构块嵌入多条 rollout 实验、`<object data>` 挂深层 JSON traces、`whiteSpace=\"pre\"` 保护被优化 prompt 的原始格式不被模板系统污染（格式本身可能就是被优化的变量——直击 format sensitivity）。另一层面：APO 优化对象 `PromptTemplate` 的 `engine` 字段把 `poml` 与 `jinja`/`f-string` 并列为一等公民（但 `format()` 尚只实现 f-string 路径，声明先行、实现跟进）。哲学上 DSPy 认为人不该写 prompt（prompt 是编译产物）、POML 认为人要像写 HTML 一样写 prompt——两条路线在 agent-lightning 里合流：被优化的 prompt 和优化器自己的 meta-prompt 都可以是 POML。**POML 是表示层（管写得好维护），APO 是优化层（管写得效果好），正交互补**。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -10555,9 +10597,23 @@
               "stance": "支持",
               "source": "[[POML深度解析]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-lightning v0.3.0 源码 apo.py 与 prompts/*.poml](https://github.com/microsoft/agent-lightning/tree/v0.3.0/agentlightning/algorithm/apo)",
+              "note": "3 个 critic + 2 个 editor 的 .poml 变体、random.choice 抽取、poml.poml 渲染均核到"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-lightning v1.0.4 README](https://github.com/microsoft/agent-lightning/blob/v1.0.4/README.md)",
+              "note": "v1.0 完全重构，旧版见 v0.x 分支；v1.0.4 文件树无 APO"
             }
           ],
-          "review": "2026-11-07 待定——依据：依据：POML 元提示词为 agent-lightning 0.x 源码事实，v1.0 官方文档未查到对应说明",
+          "review": "2026-12-28 修订——依据：[agent-lightning v0.3.0 源码 apo.py 与 prompts/*.poml](https://github.com/microsoft/agent-lightning/tree/v0.3.0/agentlightning/algorithm/apo)、[agent-lightning v1.0.4 README](https://github.com/microsoft/agent-lightning/blob/v1.0.4/README.md)",
           "about_relations": [],
           "relations": []
         },
@@ -10708,15 +10764,15 @@
           ],
           "source": "Agent-Lightning系列01：用APO做Prompt-Tuning",
           "first_seen": "2026-06-24",
-          "last_updated": "2026-11-24",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "第一轮 8 个候选里 3 个 `Statuses` 全是 failed、reward 全 None，原因是 agent 用 `str.format` 渲染模板，候选里引入了不存在的占位符（`{needs_mode}`）或字面花括号（JSON 输出示例），渲染直接抛 KeyError，rollout 标 failed，求平均时按 0 算，污染统计。能跑通的候选都是用自然语言描述 JSON 字段、不写裸花括号。第二轮给 edit model 换了严格模板后仍有两个候选崩溃：一个带正则 `^\\d{4}-…`（`{4}` 被当成位置参数），一个带整段 JSON 示例——都是 gradient model（gpt-5-mini）在批评里写的原话，edit model 忠实照抄。所以约束要两端都加：gradient 模板和 edit 模板都禁止正则、JSON 示例和新变量；再加渲染护栏，渲染失败直接返回 0 分短路。护栏生效后坏候选 29 条只花 2 秒（真实候选约 28 秒），不再污染统计，只浪费搜索预算。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-06-24",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -10724,9 +10780,16 @@
               "stance": "支持",
               "source": "[[Agent-Lightning系列01：用APO做Prompt-Tuning]]",
               "note": "步骤：APO 跑出 reward=None，定位到候选模板渲染失败"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-lightning v0.3.0 apo.py](https://github.com/microsoft/agent-lightning/blob/v0.3.0/agentlightning/algorithm/apo/apo.py)",
+              "note": "候选模板以 engine=\"f-string\" 构造；该实现仅存在于 v0.x"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[[Agent-Lightning系列01：用APO做Prompt-Tuning]] 的实跑记录未被后续推翻；APO 在 v0.x 分支仍在，v1.0 主线移除不影响结论；未重跑",
           "about_relations": [],
           "relations": []
         },
@@ -10768,15 +10831,15 @@
           ],
           "source": "Agent-Lightning系列01：用APO做Prompt-Tuning",
           "first_seen": "2026-06-24",
-          "last_updated": "2026-11-24",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "第一轮存活的候选都在\"过度工程化\"：输出 top-3 的 JSON、加打分公式，而 grader 要的是精确选中一个房间，啰嗦的输出反而让 judge 更难对上 `expected_choice`，分数下降，最优始终是种子。种子基线本身不弱（0.655），小数据集加高噪声下空间有限。修法是改 gradient 模板，让批评的方向对齐 reward（精确单选、简洁优先），而不是一味堆细节；或者换一个\"啰嗦输出无害\"的 grader。这是 reward 设计决定优化方向的一个具体样子。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-06-24",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -10786,7 +10849,7 @@
               "note": "步骤：多轮 APO 后 prompt 越改越详细，分数未随之提升"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[[Agent-Lightning系列01：用APO做Prompt-Tuning]] 仍记录存活候选过度工程化、基线 0.655 未被超越，库内无推翻；n=29 单次运行，未重跑",
           "about_relations": [],
           "relations": []
         }
@@ -13109,21 +13172,21 @@
         },
         {
           "id": "claude-code-memory-system-c06",
-          "statement": "压缩之后不是所有指令都还在——根目录 CLAUDE.md、用户级 CLAUDE.md、MEMORY.md 索引与无 paths 的 rules 从磁盘重新注入；子目录 CLAUDE.md、带 paths 的 rules、skill 描述列表会丢，必须长期生效的规则不能放在后者",
+          "statement": "压缩之后不是所有指令都还在——根目录 CLAUDE.md、MEMORY.md 索引与无 paths 的 rules 从磁盘重新注入；子目录 CLAUDE.md、带 paths 的 rules 会丢到下次按需重载，必须长期生效的规则不能放在后者",
           "about": [
             "claude-code-memory-system"
           ],
           "source": "Claude-Code系列05：六层记忆体系",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "加载策略：CLAUDE.md 全文常驻、`@import` 启动时全量展开（最多 5 层）；MEMORY.md 只加载前 200 行 / 25KB，主题文件不加载，由模型用 Read 按需读；skill 启动时只加载一行描述（合计约 450 tokens），调用时才展开全文。压缩时：根目录与用户级 CLAUDE.md、MEMORY.md 索引、无 `paths:` 的 rules 从磁盘重新注入；子目录 CLAUDE.md 与带 `paths:` 的 rules 丢失，下次读到匹配文件才重载；skill 描述列表丢失；已调用的 skill 正文重新注入但有上限（每个 5K、合计 25K，最旧的先丢）。多层 CLAUDE.md 是拼接而不是语义合并——确定性优于智能性，代价是没有去重、没有条件加载。产品行为会随版本变化，具体数字以官方文档为准。",
+          "status": "active",
+          "evidence": "**原论断**：压缩之后不是所有指令都还在——根目录 CLAUDE.md、用户级 CLAUDE.md、MEMORY.md 索引与无 paths 的 rules 从磁盘重新注入；子目录 CLAUDE.md、带 paths 的 rules、skill 描述列表会丢，必须长期生效的规则不能放在后者 **修订说明（2026-12-28 修订）**：原来把 skill 描述列表归入\"压缩后丢失\"并作为不要依赖的对象；官方现在说它会重建重载，只剩子目录 CLAUDE.md 与带 paths 的 rules 是按需重载；同时去掉未核到的\"用户级\"说法。 以下为原记录： 加载策略：CLAUDE.md 全文常驻、`@import` 启动时全量展开（最多 4 跳）；MEMORY.md 只加载前 200 行 / 25KB，主题文件不加载，由模型用 Read 按需读；skill 启动时只加载一行描述（合计约 450 tokens），调用时才展开全文。压缩时：根目录 CLAUDE.md、MEMORY.md 索引、无 `paths:` 的 rules 从磁盘重新注入（用户级 CLAUDE.md 官方文档未明说）；子目录 CLAUDE.md 与带 `paths:` 的 rules 丢失，下次读到匹配文件才重载；skill 描述列表早期版本丢失，v2.1.304 起由当前 skills 重建后重载；已调用的 skill 正文重新注入但有上限（每个 5K、合计 25K，最旧的先丢）。多层 CLAUDE.md 是拼接而不是语义合并——确定性优于智能性，代价是没有去重、没有条件加载。产品行为会随版本变化，具体数字以官方文档为准。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-04-13",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -13138,9 +13201,30 @@
               "stance": "支持",
               "source": "[code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory)",
               "note": "压缩后重新加载哪些记忆"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Explore the context window](https://code.claude.com/docs/en/context-window.md#what-survives-compaction)",
+              "note": "skill 描述列表重建重载（v2.1.304+）；子目录 CLAUDE.md 与带 paths 的 rules 按需重载；项目根 CLAUDE.md、无 paths 的 rules、auto memory 从磁盘重载"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How Claude remembers your project](https://code.claude.com/docs/en/memory.md#import-additional-files)",
+              "note": "import 最大深度四跳"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Skills](https://code.claude.com/docs/en/skills.md)",
+              "note": "调用过的 skill 每个保留前 5,000 token，合计 25,000，最旧的先丢"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Explore the context window](https://code.claude.com/docs/en/context-window.md#what-survives-compaction)、[How Claude remembers your project](https://code.claude.com/docs/en/memory.md#import-additional-files)、[Skills](https://code.claude.com/docs/en/skills.md)",
           "about_relations": [],
           "relations": []
         },
@@ -13152,15 +13236,15 @@
           ],
           "source": "Claude-Code系列05：六层记忆体系",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "亲历案例：Memory 里写着\"认证网页用 Playwright、不要先试 WebFetch\"，模型仍按默认策略先试 tavily、再试 WebFetch、最后才用 Playwright，浪费两次。根因不在加载机制而在 framing：模型按\"MUST follow\"与\"may or may not be relevant\"自动设定优先级，Memory 规则与默认行为冲突时默认行为胜出。由此得出两类信息的放法——行为规则（遇到 X 必须做 Y）需要强约束，放 CLAUDE.md / rules，绝对禁止类再评估 hook；背景知识（用户画像、项目上下文、资源指针）只需被了解，留在 Memory。提权触发：反馈含\"必须 / 不要 / 禁止\"、Memory 规则被违反过一次、用户说\"绝对不要\"。本库的记忆提权协议即源于此。",
+          "status": "active",
+          "evidence": "亲历案例：Memory 里写着\"认证网页用 Playwright、不要先试 WebFetch\"，模型仍按默认策略先试 tavily、再试 WebFetch、最后才用 Playwright，浪费两次。根因不在加载机制而在 framing：CLAUDE.md 的包装文字是\"MUST follow\"类强措辞，Memory 没有这层强调（早期版本里是\"may or may not be relevant\"，措辞随版本变化），模型按此自动设定优先级，Memory 规则与默认行为冲突时默认行为胜出。官方文档也只把 CLAUDE.md 定位为上下文而非强制配置，绝对禁止类要靠 hook 或权限设置。由此得出两类信息的放法——行为规则（遇到 X 必须做 Y）需要强约束，放 CLAUDE.md / rules，绝对禁止类再评估 hook；背景知识（用户画像、项目上下文、资源指针）只需被了解，留在 Memory。提权触发：反馈含\"必须 / 不要 / 禁止\"、Memory 规则被违反过一次、用户说\"绝对不要\"。本库的记忆提权协议即源于此。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-04-13",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -13168,9 +13252,16 @@
               "stance": "支持",
               "source": "[[Claude-Code系列05：六层记忆体系]]",
               "note": "步骤：同一条行为规则写在 Memory 里仍被多次违反，提到 CLAUDE.md 后才稳定遵守"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How Claude remembers your project](https://code.claude.com/docs/en/memory.md)",
+              "note": "CLAUDE.md 是上下文而非强制配置；强制靠 managed settings / hook"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[How Claude remembers your project](https://code.claude.com/docs/en/memory.md)",
           "about_relations": [],
           "relations": []
         }
@@ -14314,11 +14405,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 25,
-      "avg_confidence": 0.72,
+      "avg_confidence": 0.74,
       "grade_counts": {
         "已验证": 11,
-        "可用": 4,
-        "待验证": 10
+        "可用": 6,
+        "待验证": 8
       },
       "claims": [
         {
@@ -14909,15 +15000,15 @@
           ],
           "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
-          "last_updated": "2026-09-28",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "三层分清：API（`POST /v1/systemone`，不接受截图，不能替换 Codex 通用模型）/ skill 指导（官方 `typesafe-ai` skill 装了不等于每步 UI 决策都经过 Jev）/ UI 执行器（`browser-use/jev-ultrafast` 读 DOM 一次选动作与目标；`awlevin/typesafe-computer-use` OCR + 辅助功能树；skill 名字本身不提供互斥，执行器才需要锁）。\"事后询问\"（Codex 已决定再让 Jev 判一次）纯增加请求只会更慢，\"接管循环\"才是提速来源。两个新 skill `jev-browser` / `jev-desktop`：允许自动选择、执行前告知、低置信度交回、`receipt.json`/`result.json` + 独立 `verified_success`（不直接接受模型 DONE）；任务文件只放目标与验收不放凭据；互斥分层——两 Jev 入口全机锁（程序强制）/ 与系统工具 `native-begin`/`native-end` 预约（协作式）/ OS 级不存在不能宣称。路由规则：网页纯视觉/canvas/iframe/跨站点长流程→系统 Browser（Jev 不看截图、跨 origin 停止交回）；macOS 应用→系统 Computer Use（jev-desktop 待 Accessibility 权限修复后重测）；付款/删除/不可撤销提交→任一执行器都走人工确认（错误成本主导与判断模型无关，见 [[cost-per-task]]）；用户点名最高优先级。桌面无成绩原因：系统侧 ScreenCaptureKit -3811 两次、Jev Desktop 缺 Accessibility 权限（22.4 s 是启动失败耗时非成绩），未改权限未重启掩盖。confidence 不是正确率，`min_confidence: 0.4` 未用结果标签校准（[[confidence-calibration]]）。升级为优先选择还差四个实验：桌面复测、难任务集、三臂对照加 Codex 原生批量规划、writer 优化两组同步。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "三层分清：API（`POST /v1/systemone`，不接受截图，不能替换 Codex 通用模型）/ skill 指导（官方 `typesafe-ai` skill 装了不等于每步 UI 决策都经过 Jev）/ UI 执行器（`browser-use/jev-ultrafast` 读 DOM 一次选动作与目标——该仓库已并入 Browser Use 的 ultrafast 模式、仅留作最初实验；`awlevin/typesafe-computer-use` OCR + 辅助功能树；skill 名字本身不提供互斥，执行器才需要锁）。\"事后询问\"（Codex 已决定再让 Jev 判一次）纯增加请求只会更慢，\"接管循环\"才是提速来源。两个新 skill `jev-browser` / `jev-desktop`：允许自动选择、执行前告知、低置信度交回、`receipt.json`/`result.json` + 独立 `verified_success`（不直接接受模型 DONE）；任务文件只放目标与验收不放凭据；互斥分层——两 Jev 入口全机锁（程序强制）/ 与系统工具 `native-begin`/`native-end` 预约（协作式）/ OS 级不存在不能宣称。路由规则：网页纯视觉/canvas/iframe/跨站点长流程→系统 Browser（Jev 不看截图、跨 origin 停止交回）；macOS 应用→系统 Computer Use（jev-desktop 待 Accessibility 权限修复后重测）；付款/删除/不可撤销提交→任一执行器都走人工确认（错误成本主导与判断模型无关，见 [[cost-per-task]]）；用户点名最高优先级。桌面无成绩原因：系统侧 ScreenCaptureKit -3811 两次、Jev Desktop 缺 Accessibility 权限（22.4 s 是启动失败耗时非成绩），未改权限未重启掩盖。confidence 不是正确率，`min_confidence: 0.4` 未用结果标签校准（[[confidence-calibration]]）。升级为优先选择还差四个实验：桌面复测、难任务集、三臂对照加 Codex 原生批量规划、writer 优化两组同步。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -14925,9 +15016,23 @@
               "stance": "支持",
               "source": "[[Computer-Use与Browser-Use系列08：Jev与Codex实践]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[browser-use/jev-ultrafast README](https://github.com/browser-use/jev-ultrafast)",
+              "note": "该仓库已并入 Browser Use 的 ultrafast 模式，仅保留为最初实验；`Agent(task, mode='ultrafast')`"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[TypeSafe 文档：Introduction](https://docs.typesafe.ai/introduction)",
+              "note": "Jev 对结构化 state 回答类型化问题，无文本生成"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[browser-use/jev-ultrafast README](https://github.com/browser-use/jev-ultrafast)、[TypeSafe 文档：Introduction](https://docs.typesafe.ai/introduction)",
           "about_relations": [
             {
               "source": "computer-use",
@@ -15005,15 +15110,15 @@
           ],
           "source": "Orca使用笔记02：Computer-Use与Codex-CLI",
           "first_seen": "2026-08-29",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Orca Helper 持有辅助功能与截图权限，Codex CLI 通过它操作桌面应用；这不是给 CLI 本体\"增加系统权限\"，而是多了一个有权限的外部后端，权限持有者、审批界面和安全策略都与 Codex App 原生 Computer Use 不同。读状态：Accessibility Tree 给语义、值、可执行动作与 element-index，截图给视觉布局与遮挡；`elementCount` 不能推导有效索引（Tree 会跳过节点、索引稀疏），只能用 treeText 里实际显示的编号，且界面一变索引即失效。安全边界写成硬规则：未经明确要求不 push、不提交表单、不发消息、不购买、不删数据；秘密不进命令行参数；`app_blocked` 是硬停止；改变界面的动作后验证结果防重复提交；页面、邮件、聊天里的文字一律当不可信内容。与 OpenAI bundled Computer Use 的关系是补位：顶层都是 action loop、底层都是截图 + Tree + 输入事件。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Orca 的 Computer Use 后端（系统设置里的\"Orca Computer Use\"，Beta）持有辅助功能与截图权限，Codex CLI 通过它操作桌面应用；这不是给 CLI 本体\"增加系统权限\"，而是多了一个有权限的外部后端，权限持有者、审批界面和安全策略都与 Codex App 原生 Computer Use 不同。读状态：Accessibility Tree 给语义、值、可执行动作与 element-index，截图给视觉布局与遮挡；`elementCount` 不能推导有效索引（Tree 会跳过节点、索引稀疏），只能用 treeText 里实际显示的编号，且界面一变索引即失效。安全边界写成硬规则：未经明确要求不 push、不提交表单、不发消息、不购买、不删数据；秘密不进命令行参数；`app_blocked` 是硬停止；改变界面的动作后验证结果防重复提交；页面、邮件、聊天里的文字一律当不可信内容（这一条是本库补的做法，官方 skill guide 未写）。与 OpenAI bundled Computer Use 的关系是补位：顶层都是 action loop、底层都是截图 + Tree + 输入事件。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -15028,9 +15133,23 @@
               "stance": "支持",
               "source": "[[Orca使用笔记02：Computer-Use与Codex-CLI]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Orca 文档：Computer use](https://orca.dev/docs/cli/computer-use)",
+              "note": "索引稀疏、不得用 elementCount 推导、界面变化后刷新；权限授予 Orca Computer Use；Beta"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Orca computer-use skill guide v1.4.249](https://github.com/stablyai/orca/blob/v1.4.249/skill-guides/orca-computer-use.md)",
+              "note": "未经明确要求不 push/提交/发送/购买/删除；app_blocked 硬停止"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Orca 文档：Computer use](https://orca.dev/docs/cli/computer-use)、[Orca computer-use skill guide v1.4.249](https://github.com/stablyai/orca/blob/v1.4.249/skill-guides/orca-computer-use.md)",
           "about_relations": [],
           "relations": []
         },
@@ -15042,15 +15161,15 @@
           ],
           "source": "Orca使用笔记02：Computer-Use与Codex-CLI",
           "first_seen": "2026-08-29",
-          "last_updated": "2026-11-24",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "原则是先观察、单步动作、立即复查，因为界面会随焦点、滚动、导航和异步渲染变化，用旧状态连续盲操作很容易点错。读状态时 Accessibility Tree 给控件语义、值、frame、可执行动作和元素索引，截图用来确认布局、遮挡和 Tree 没暴露的信息；元素数量不能用来推导有效索引，Tree 会跳过节点，索引是稀疏的，只能用文本里真实出现的编号。写入时文本框暴露 value 就优先 set-value，provider 能读回新值时给出\"已验证的写入\"；合成键盘可能只报\"未验证\"，动作返回成功不代表文字落进了目标字段，必须看返回状态。不要猜辅助动作的名字，只用元素列出的那几个。坐标兜底时用的是当前窗口的局部坐标，截图缩放不为 1 时要先换算。敏感文字不要出现在 shell 历史里（从标准输入传），而且部分平台的动作内容会经过临时文件，除非用户明确要求，不代输密码和令牌。",
+          "status": "active",
+          "evidence": "原则是先观察、单步动作、立即复查，因为界面会随焦点、滚动、导航和异步渲染变化，用旧状态连续盲操作很容易点错。读状态时 Accessibility Tree 给控件语义、值、frame、可执行动作和元素索引，截图用来确认布局、遮挡和 Tree 没暴露的信息；元素数量不能用来推导有效索引，Tree 会跳过节点，索引是稀疏的，只能用文本里真实出现的编号。写入时文本框暴露 value 就优先 set-value，provider 能读回新值时给出\"已验证的写入\"；合成键盘输入（synthetic input）报\"未验证\"，经辅助功能读回的写入才可能报\"已验证\"，动作返回成功不代表文字落进了目标字段，必须看返回状态。不要猜辅助动作的名字，只用元素列出的那几个。坐标兜底时用的是当前窗口的局部坐标，截图缩放不为 1 时要先换算。敏感文字不要出现在 shell 历史里（从标准输入传），而且部分平台的动作内容会经过临时文件，除非用户明确要求，不代输密码和令牌。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-08-29",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -15058,9 +15177,23 @@
               "stance": "支持",
               "source": "[[Orca使用笔记02：Computer-Use与Codex-CLI]]",
               "note": "步骤：Orca 下合成键盘输入报\"未验证\"，能读回值的写入才报已验证"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Orca computer-use skill guide v1.4.249](https://github.com/stablyai/orca/blob/v1.4.249/skill-guides/orca-computer-use.md)",
+              "note": "verified=读回值；unverified（synthetic input / accessibility action unasserted / suspected noop）；窗口局部坐标与 scale 换算"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Orca issue 33511](https://github.com/stablyai/orca/issues/33511)",
+              "note": "macOS 上经辅助功能路径的 type-text 可被标 verified，所以\"合成键盘只报未验证\"是针对合成输入路径"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Orca computer-use skill guide v1.4.249](https://github.com/stablyai/orca/blob/v1.4.249/skill-guides/orca-computer-use.md)、[Orca issue 33511](https://github.com/stablyai/orca/issues/33511)",
           "about_relations": [],
           "relations": []
         },
@@ -16153,11 +16286,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.54,
+      "avg_confidence": 0.58,
       "grade_counts": {
         "已验证": 0,
-        "可用": 1,
-        "待验证": 5
+        "可用": 2,
+        "待验证": 4
       },
       "claims": [
         {
@@ -16375,21 +16508,21 @@
         },
         {
           "id": "context-explosion-c06",
-          "statement": "CoT 软回溯是推理模型烧 token 与\"陷在错误框架出不来\"的机制根源",
+          "statement": "CoT 软回溯是推理模型烧 token 与\"陷在错误框架出不来\"的一种机制解释（推断）",
           "about": [
             "context-explosion"
           ],
           "source": "2026-09-22-Dream-RSI",
           "first_seen": "2026-09-22",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "推理模型的思维链只能软回溯：说\"等等，前面不对\"之后，错误 token 仍留在 context 里继续作为条件分布的一部分，只能靠注意力压低权重、无法像真搜索那样硬回溯（把状态弹出、换分支重来）——搜索状态存在 context window 而非外部结构。这是 CoT 越长越烧 token、且容易陷在错误框架里出不来的机制解释；\"CoT 把网络深度换成序列长度\"——上下文膨胀在推理模型上的新形态。（论文初读，置信度留低）",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：CoT 软回溯是推理模型烧 token 与\"陷在错误框架出不来\"的机制根源 **修订说明（2026-12-28 修订）**：原标题称 CoT 软回溯是推理模型烧 token 与陷在错误框架里的\"机制根源\"。复核时发现来源论文 Dream-RSI 全文并没有这个论述，是读论文时自己加的类比；已有文献对推理模型冗长还给出别的成因，所以只能算\"一种机制解释\"，标为推断。 以下为原记录： 推理模型的思维链只能软回溯：说\"等等，前面不对\"之后，错误 token 仍留在 context 里继续作为条件分布的一部分，只能靠注意力压低权重、无法像真搜索那样硬回溯（把状态弹出、换分支重来）——搜索状态存在 context window 而非外部结构。这是对\"CoT 越长越烧 token、且容易陷在错误框架里出不来\"的一种机制解释，属读论文时自己的类比推断，Dream-RSI 论文本身未论述；已有文献对推理模型冗长另给出别的成因（RL 降低前向推理的信息密度、反向 CoT 训练带来冗余验证），所以软回溯只是成因之一，不是唯一根源。\"CoT 把网络深度换成序列长度\"——上下文膨胀在推理模型上的新形态。（推断，置信度留低）",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -16397,9 +16530,23 @@
               "stance": "支持",
               "source": "[[2026-09-22-Dream-RSI]]",
               "note": ""
+            },
+            {
+              "kind": "实验论文",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[CoThink（arXiv 2505.22017）](https://arxiv.org/html/2505.22017v1)",
+              "note": "支持修订后的新标题（原记为反对旧标题）：推理模型冗长的两个成因是 RL 降低前向推理的信息密度和反向 CoT 训练带来的冗余验证，不是软回溯"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[[2026-09-22-Dream-RSI]]",
+              "note": "软回溯是读论文时的类比分析，论文本身未论述"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 降级——依据：[CoThink（arXiv 2505.22017）](https://arxiv.org/html/2505.22017v1)、[[2026-09-22-Dream-RSI]]",
           "about_relations": [],
           "relations": []
         }
@@ -24565,11 +24712,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 16,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.64,
       "grade_counts": {
         "已验证": 3,
-        "可用": 3,
-        "待验证": 10
+        "可用": 4,
+        "待验证": 9
       },
       "claims": [
         {
@@ -25157,15 +25304,15 @@
           ],
           "source": "GPT-6.3-Astra升级背后的后训练逻辑",
           "first_seen": "2026-12-16",
-          "last_updated": "2026-12-18",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "OpenAI 马自达博客的原话（2026-12-18 全文核对）：\"generating new designs becomes faster and less costly, and the bottleneck shifts to evaluating those designs through high-fidelity physics simulations\"。agent 团队并行探索得越多，仿真时间越成为瓶颈；换成代理模型提速后，代理的准确性与适用范围又成了新瓶颈，且可能被钻空子。博客给出的研究方向是让 agent 学会何时信近似预测、何时花钱跑高保真仿真。和 [[model-harness-codesign]] 新增的\"harness 价值往评估侧移\"是同一判断在两个层面：训练侧（验证器决定后训练能力边界，见 [[rlvr]]）与使用侧（评估决定 agent 能被放手多远）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -25173,9 +25320,16 @@
               "stance": "支持",
               "source": "[[GPT-6.3-Astra升级背后的后训练逻辑]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra)",
+              "note": "生成变快变便宜后瓶颈转到高保真仿真评估；代理模型的准确性与适用域成为新瓶颈，且可能被钻空子"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[How Mazda and OpenAI are rethinking automotive design with Astra](https://openai.com/index/mazda-openai-automotive-design-astra)",
           "about_relations": [],
           "relations": []
         }
@@ -27937,21 +28091,21 @@
         },
         {
           "id": "harness-portability-spectrum-c05",
-          "statement": "\"搬家工具\"成为产品类目——切换成本真实存在但正在被工程化消解，可流动的只有可移植层",
+          "statement": "\"搬家工具\"成为产品类目——切换成本真实存在但正在被工程化消解，越靠近模型的资产越容易搬",
           "about": [
             "harness-portability-spectrum"
           ],
           "source": "Agent-Harness五平台对比",
           "first_seen": "2026-08-31",
-          "last_updated": "2026-09-04",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "2026 年市场侧实证：dsh-movein 一键迁移 Claude Code/Codex/OpenCode 配置、Codex 官方提供 Claude Code 配置一键导入、Goose 直连任何为 Claude Desktop 写的 MCP server——\"搬家工具\"本身成了产品类目，说明切换成本真实存在、且正在被工程化消解。但消解是分层的：**skill/MCP 资产在五家间基本可流动，hook/plugin/subagent 配置仍锁死在各自 harness**——市场行为精确复现了\"离模型越近越可移植\"的分层线。资产沉淀策略由此获得市场侧背书：优先投资可移植层。",
+          "status": "active",
+          "evidence": "**原论断**：\"搬家工具\"成为产品类目——切换成本真实存在但正在被工程化消解，可流动的只有可移植层 **修订说明（2026-12-28 修订）**：原来说可流动的只有 skill/MCP、hook/plugin/subagent 锁死；现在官方迁移接口已列出 hooks、subagents、plugins，只是不是 1:1，所以改成\"分层仍在，但不是锁死\"。 以下为原记录： 2026 年市场侧实证：dsh-movein（第三方）预览加选择性迁移 Claude Code/Codex/OpenCode 配置、Codex 官方提供 Claude Code 配置检测与导入、Goose 直连任何为 Claude Desktop 写的 MCP server——\"搬家工具\"本身成了产品类目，说明切换成本真实存在、且正在被工程化消解。但消解是分层的：**skill/MCP 资产基本可直接流动；hook、subagent、plugin 现在也有官方或第三方导入路径（Codex 官方导入已覆盖 hooks、subagents、plugins），但只是部分对应，语义不一一对齐、需要人工复核**——可移植程度仍随\"离模型越近越高\"递减，只是线从\"锁死\"变成了\"能搬但要逐项核对\"。资产沉淀策略由此获得市场侧背书：优先投资可移植层。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -27959,9 +28113,30 @@
               "stance": "支持",
               "source": "[[Agent-Harness五平台对比]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Codex App Server：externalAgentConfig](https://developers.openai.com/codex/app-server)",
+              "note": "官方导入支持 skills、MCP、subagents、hooks、plugins、commands、sessions 等九类"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[openai/skills migrate-to-codex differences](https://github.com/openai/skills/blob/main/skills/.curated/migrate-to-codex/references/differences.md)",
+              "note": "hooks 部分转换、plugins 仅报告需手工、skill 的若干字段无对应"
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[dsh-movein compat.md](https://github.com/sjh9714/dsh-movein/blob/main/docs/compat.md)",
+              "note": "第三方迁移工具，预览加选择性应用；子 agent 转换、PreToolUse/PostToolUse 桥接，其余 hook 与权限需手工"
             }
           ],
-          "review": "2026-11-07 待定——依据：dsh-movein/Codex 导入/Goose 的市场事实本轮未查",
+          "review": "2026-12-28 修订——依据：[Codex App Server：externalAgentConfig](https://developers.openai.com/codex/app-server)、[openai/skills migrate-to-codex differences](https://github.com/openai/skills/blob/main/skills/.curated/migrate-to-codex/references/differences.md)、[dsh-movein compat.md](https://github.com/sjh9714/dsh-movein/blob/main/docs/compat.md)",
           "about_relations": [],
           "relations": []
         },
@@ -39838,11 +40013,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 13,
-      "avg_confidence": 0.6,
+      "avg_confidence": 0.62,
       "grade_counts": {
         "已验证": 0,
-        "可用": 5,
-        "待验证": 8
+        "可用": 6,
+        "待验证": 7
       },
       "claims": [
         {
@@ -40106,22 +40281,22 @@
         },
         {
           "id": "rag-architecture-comparison-c07",
-          "statement": "Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补",
+          "statement": "Azure AI Search 的 Agentic Retrieval 以查询规划与并行子查询为核心——文档内深读与中途压缩要自己补，有界多轮规划已在预览中出现",
           "about": [
             "rag-architecture-comparison",
             "agentic-rag"
           ],
           "source": "2026-05-28-AgenticRAG",
           "first_seen": "2026-05-28",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "按 2026-05 读论文时的对照：LLM 查询规划（问题拆解）和多子查询并行检索是 Agentic Retrieval 原生内置的；Find / Open 这种文档内动态定位与翻页要用 Function Calling 加 Blob 读取自己做（产品返回的是段落）；Summarize 只有对话历史摘要，没有任务中途压缩；\"最多 15 轮\"的有界循环要靠外部编排（Copilot agent 或 Semantic Kernel）。论文与产品可以看作同一方向的研究与产品两条线，产品先落地了召回侧。这是产品功能对照，Agentic Retrieval 之后的版本可能已补上部分能力，引用前要按官方文档复核。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补 **修订说明（2026-12-28 修订）**：原来说产品只落地了查询规划和并行子查询，有界循环要外部补；现在官方文档显示预览的 Microsoft Retriever 1 已有多轮后续规划与迭代、运行时限，所以\"有界循环\"一项不再成立，另两项（文档内深读、中途压缩）保留为\"未读到官方支持\"。 以下为原记录： 按 2026-05 读论文时的对照：LLM 查询规划（问题拆解）和多子查询并行检索是 Agentic Retrieval 原生内置的；Find / Open 这种文档内动态定位与翻页要用 Function Calling 加 Blob 读取自己做（产品返回的是段落）；Summarize 只有对话历史摘要，没有任务中途压缩；\"最多 15 轮\"的有界循环，2026-05 读论文时要靠外部编排（Copilot agent 或 Semantic Kernel）；2026-12 起预览中的 Microsoft Retriever 1 已有多轮后续规划、迭代上限和运行时限（maxRuntimeInSeconds），GA 的 low / medium 档位是否多轮未核。论文与产品可以看作同一方向的研究与产品两条线，产品先落地了召回侧。这是产品功能对照，该产品现名 Foundry IQ（Azure AI Search）的 agentic retrieval，REST 2026-10-01 已 GA，另有预览的 Microsoft Retriever 1；2026-12-28 核对时补上了有界多轮规划（预览），文档内翻页与任务中途压缩未在官方页面读到。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -40129,9 +40304,23 @@
               "stance": "支持",
               "source": "[[2026-05-28-AgenticRAG]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Agentic Retrieval Overview](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview)",
+              "note": "更名 Foundry IQ（Azure AI Search）；REST 2026-10-01 为 GA；查询规划与并行子查询仍是核心"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use Microsoft Retriever 1](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-use-microsoft-retriever)",
+              "note": "支持修订后的新标题（原记为反对旧标题）：预览功能已含多轮后续规划、迭代上限与 maxRuntimeInSeconds 运行时限，\"有界循环要靠外部编排\"不再绝对"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Agentic Retrieval Overview](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview)、[Use Microsoft Retriever 1](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-use-microsoft-retriever)",
           "about_relations": [],
           "relations": []
         },
@@ -54735,15 +54924,15 @@
           ],
           "source": "Agent-Lightning系列06：SFT实战",
           "first_seen": "2026-06-26",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "train_loss 0.0151→0.0069 只是「模型对自己筛出的正确轨迹拟合多好」——这些本就是它分布内能复现的东西，loss 低到接近过拟合是自然的。loss 低 ≠ 没见过的题答得更对。唯一真实能力指标是 holdout 上的 pass@1/pass@8。盯 loss 只为确认训练没崩（不 NaN、不剧震）。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-06-26",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -54753,7 +54942,7 @@
               "note": "步骤：SFT 后 train_loss 下降但评测分数未提升"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 SFT（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
+          "review": "2026-12-28 确认——依据：[[Agent-Lightning系列06：SFT实战]] 的本人实测（loss 0.0151→0.0069、能力另看 holdout），与产品版本无关；未重跑",
           "about_relations": [],
           "relations": []
         },
@@ -59037,21 +59226,21 @@
         },
         {
           "id": "wiki-over-rag-for-personal-knowledge-c04",
-          "statement": "独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图",
+          "statement": "基准里图在复杂推理和上下文摘要上占优、简单事实查找没有明显优势；\"混合永远更好\"与\"时间推理图占优\"未获论文支持",
           "about": [
             "wiki-over-rag-for-personal-knowledge"
           ],
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
-          "last_updated": "2026-08-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "独立评测数字（GraphRAG-Bench arXiv 2506.05690 等）：图赢的三样——multi-hop 推理 53.4% vs 42.9%、时间推理（Mem0 图变体 58.1 vs OpenAI memory 21.7，全领域最悬殊）、跨语料综合 64.4% vs 51.3%；图不赢的——简单事实查找纯向量 60.9% vs 最好的图方法 60.1%，图只添冗余上下文，且成本端 Microsoft GraphRAG 全局查询烧 331,375 token/query 对向量 RAG 的 880（HippoRAG 2 做到 1,008 证明高效可能）。实践共识：**按问题类型路由——查找用向量、因果链用图，混合永远赢过纯图**（HippoRAG 2 是标杆：赢 multi-hop 同时简单问题不退化）。一句话：\"向量检索找到听起来像你问题的东西，图找到与你答案相连的东西\"——因为决策类知识活在结构里（决策记录、它取代的东西、触发它的事故，三条各自与问题不相似）。这为本决策\"LLM Wiki 为主 + qmd 为辅\"补上独立基准支撑：qmd（向量+BM25）管查找、wiki typed edges 管因果链，恰是路由共识的个人版。两个评测警示：LightRAG 自家基准大胜、独立评测崩到 6.6 F1（对照 HippoRAG 2 的 59.8）——永远不要相信只被作者自己评测过的系统；Mem0 自家论文里图变体在 multi-hop 反输非图变体——图是工具不是信仰。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "active",
+          "evidence": "**原论断**：独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图 **修订说明（2026-12-28 修订）**：原来把几个来源的数字合成\"独立基准划清图与向量胜负域\"，并断言\"混合永远赢过纯图\"。现在核到：复杂推理与摘要上图方法在 GraphRAG-Bench 里确实更高；简单查找依数据集而异；时间推理那条是 Mem0 自家评测、差距不来自图；\"混合永远赢\"没有依据，所以降级。 以下为原记录： GraphRAG-Bench（arXiv 2506.05690，Novel 数据集）里图赢的两样——复杂推理 53.4% vs 42.9%（HippoRAG2 对向量加重排）、上下文摘要 64.4% vs 51.3%（MS-GraphRAG）；图不赢的——简单事实查找，Novel 上纯向量 60.9% 略高于 HippoRAG2 的 60.1%（Medical 数据集上 HippoRAG2 66.3% 反而略高于向量 64.7%，所以只是\"没有明显优势\"）。时间推理的 58.1 对 21.7 出自 Mem0 自家论文（LoCoMo），差距主要是 Mem0 系统对 OpenAI 记忆，Mem0 非图版本已有 55.5，图只多 2.6 分，不能算图的胜场，也不是独立评测，图只添冗余上下文，且成本端 Microsoft GraphRAG 全局查询烧 331,375 token/query 对向量 RAG 的 880（HippoRAG 2 做到 1,008 证明高效可能）。实践共识（所读论文未直接检验混合方案）：**按问题类型路由——查找用向量、因果链用图，混合通常好过纯图**（HippoRAG 2 是标杆：赢 multi-hop 同时简单问题不退化）。一句话：\"向量检索找到听起来像你问题的东西，图找到与你答案相连的东西\"——因为决策类知识活在结构里（决策记录、它取代的东西、触发它的事故，三条各自与问题不相似）。这为本决策\"LLM Wiki 为主 + qmd 为辅\"补上独立基准支撑：qmd（向量+BM25）管查找、wiki typed edges 管因果链，恰是路由共识的个人版。两个评测警示：LightRAG 自家基准大胜，在竞品 HippoRAG 2 论文的对比表里只有 6.6（对照 HippoRAG 2 的 59.8），而 GraphRAG-Bench 里 LightRAG 事实检索 ACC 58.6 并不差，说明对比设置影响很大——评测者是否中立要先看——永远不要相信只被作者自己评测过的系统；Mem0 自家论文里图变体在 multi-hop 反输非图变体（J 47.2 对 51.2）——图是工具不是信仰。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "可用",
           "grade_why": "3 个独立来源：arxiv:2501.13956、arxiv:2502.14802、arxiv:2506.05690",
-          "last_verified": "2026-08-07",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -59080,9 +59269,30 @@
               "stance": "支持",
               "source": "[Zep / Graphiti（arXiv 2501.13956）](https://arxiv.org/abs/2501.13956)",
               "note": "待确认是否读过全文"
+            },
+            {
+              "kind": "实验论文",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[GraphRAG-Bench（arXiv 2506.05690）](https://arxiv.org/abs/2506.05690)",
+              "note": "表 3：复杂推理图方法领先（HippoRAG2 53.38 对 42.93）、上下文摘要 MS-GraphRAG 64.40 对 51.30；事实检索 Novel 上向量 60.92 略高于 HippoRAG2 60.14，Medical 上 HippoRAG2 66.28 高于 64.73；MS-GraphRAG(global) 平均 331,375 token 对向量 879"
+            },
+            {
+              "kind": "实验论文",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Mem0（arXiv 2504.19413）](https://arxiv.org/abs/2504.19413)",
+              "note": "自家评测：Temporal 列 Mem0g 58.13、Mem0 55.51、OpenAI 21.71，大差距来自 Mem0 系统对 OpenAI 记忆，图只多 2.6 分；Multi-Hop 列图变体反低于非图变体"
+            },
+            {
+              "kind": "实验论文",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[HippoRAG 2（arXiv 2502.14802）](https://arxiv.org/abs/2502.14802)",
+              "note": "竞品作者的对比表，LightRAG 末列 6.6 对 HippoRAG 2 的 59.8，不是中立评测"
             }
           ],
-          "review": "2026-11-07 待定——依据：“图赢 multi-hop/时间推理/跨语料，混合永远赢过纯图”依赖具体基准，本轮未检索原论文，无法下结论",
+          "review": "2026-12-28 降级——依据：[GraphRAG-Bench（arXiv 2506.05690）](https://arxiv.org/abs/2506.05690)、[Mem0（arXiv 2504.19413）](https://arxiv.org/abs/2504.19413)、[HippoRAG 2（arXiv 2502.14802）](https://arxiv.org/abs/2502.14802)",
           "about_relations": [],
           "relations": []
         }
@@ -61074,7 +61284,7 @@
       "evidence": [
         "computer-use-c16"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "computer-use",
