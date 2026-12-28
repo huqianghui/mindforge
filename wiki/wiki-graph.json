@@ -3280,15 +3280,15 @@
           ],
           "source": "Agent-Lightning系列02：框架全景",
           "first_seen": "2026-06-25",
-          "last_updated": "2026-06-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "由轻到重：APO（只改 prompt，推理级，受限基座已有能力）→ SFT（拒绝采样只学正样本，16GB LoRA 可跑，把 pass@k 压成 pass@1）→ RL（正负样本+探索，40GB+，能探出新策略）。SFT 不是可有可无的过渡：① APO 改不动「能不能做对」只改「怎么说」，到顶后动权重最便宜入口是 SFT；② RL 几乎总要 SFT warmup，跳过直接 RL 冷启动易崩；③ reward 干净且 pass@k>0 时 SFT 性价比最优。其「只学正样本不探索」的限制恰是它便宜稳的来源——是 tradeoff 不是缺陷。",
+          "evidence": "由轻到重：APO（只改 prompt，推理级，受限基座已有能力）→ SFT（拒绝采样只学正样本，16GB LoRA 可跑，把 pass@k 压成 pass@1）→ RL（正负样本+探索，40GB+，能探出新策略）。SFT 不是可有可无的过渡：① APO 改不动「能不能做对」只改「怎么说」，到顶后动权重最便宜入口是 SFT；② RL 几乎总要 SFT warmup，跳过直接 RL 冷启动易崩；③ reward 干净且 pass@k>0 时 SFT 性价比最优。其「只学正样本不探索」的限制恰是它便宜稳的来源——是 tradeoff 不是缺陷。 2026-12-28 版本限定：APO、SFT 示例与 RL 同在一个框架里是 agent-lightning v0.x（核对至 v0.3.0）的口径，v1.0 主线已移除 APO；\"先改 prompt、再 SFT、再 RL\"作为优化顺序的方法阶梯仍成立，只是不再全是同一框架的内置功能。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -3296,9 +3296,16 @@
               "stance": "支持",
               "source": "[[Agent-Lightning系列02：框架全景]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-lightning 仓库](https://github.com/microsoft/agent-lightning)",
+              "note": "v1.0 主线已无 APO 与 prompts 目录，旧版保留在 v0.x 分支；SFT 官方示例也在 v0.x"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：APO SFT RL 阶梯 / 拒绝采样",
+          "review": "2026-12-28 修订——依据：automatic-prompt-optimization-c05 / c10 的 12-28 复核依据",
           "about_relations": [
             {
               "source": "automatic-prompt-optimization",
@@ -8217,7 +8224,7 @@
       "id": "ai-gateway",
       "type": "concept",
       "title": "AI Gateway",
-      "summary": "AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量的数据面。和普通 API 网关相比，它要认识三类协议：模型调用（OpenAI / Anthropic / Responses 等格式）、工具调用（MCP，有状态、双向流）和 agent 之间的调用（A2A）。在 agent runtime 里，同一类组件按**调用方**分成三种角色：agent 网关（注册、发现与调用转发，面向渠道和其他 agent）、模型网关或 LLM proxy（模型路由、协议转换、按 token 限流，面向沙箱里的 harness）、出站网关（访问外部资源时的逐请求授权与凭据注入，面向沙箱里的 harness 和它生成的代码）。\n\n这个概念容易被产品名带偏：agentgateway 名字里带\"agent\"，实际三种角色都能做，参考实现只用了模型网关与出站网关；LiteLLM、APIM 的 AI 网关又以模型网关为主。判断该怎么部署，看的是\"会话身份在哪一跳能被认出来\"，而不是某个产品的功能清单。出站网关的凭据注入细节归口 [[credential-out-of-sandbox]]，网关背后的授权决策归口 [[relationship-based-access-control]]。",
+      "summary": "AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量的数据面。和普通 API 网关相比，它要认识三类协议：模型调用（OpenAI / Anthropic / Responses 等格式）、工具调用（MCP，长连接、流式双向；2026-07-28 规范起协议本身无状态）和 agent 之间的调用（A2A）。在 agent runtime 里，同一类组件按**调用方**分成三种角色：agent 网关（注册、发现与调用转发，面向渠道和其他 agent）、模型网关或 LLM proxy（模型路由、协议转换、按 token 限流，面向沙箱里的 harness）、出站网关（访问外部资源时的逐请求授权与凭据注入，面向沙箱里的 harness 和它生成的代码）。\n\n这个概念容易被产品名带偏：agentgateway 名字里带\"agent\"，实际三种角色都能做，参考实现只用了模型网关与出站网关；LiteLLM、APIM 的 AI 网关又以模型网关为主。判断该怎么部署，看的是\"会话身份在哪一跳能被认出来\"，而不是某个产品的功能清单。出站网关的凭据注入细节归口 [[credential-out-of-sandbox]]，网关背后的授权决策归口 [[relationship-based-access-control]]。",
       "tags": [
         "wiki",
         "concept",
@@ -8458,15 +8465,15 @@
           ],
           "source": "AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-12-27",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "前一类沿用已有网关的运维、计费与门户，MCP / A2A 能力看版本与授权；后一类为 MCP、A2A 这类有状态双向流协议从头设计。Nacos 是注册中心，托管 AgentCard 与 MCP server 元数据，提供搜索、发现、订阅，请求不经过它——解决\"找得到\"，AI 网关解决\"调得通、管得住\"；阿里生态里与之配对的网关是 Higress。能力来自各项目文档，除 agentgateway 外未实测，版本间变化快。",
+          "evidence": "前一类沿用已有网关的运维、计费与门户，MCP / A2A 能力看版本与授权；后一类为 MCP、A2A 这类长连接、流式双向的协议从头设计（MCP 在 2025-11-25 及之前的规范里有协议级会话，2026-07-28 版改为无状态）。Nacos 是注册中心，托管 AgentCard 与 MCP server 元数据，提供搜索、发现、订阅，请求不经过它——解决\"找得到\"，AI 网关解决\"调得通、管得住\"；阿里生态里与之配对的网关是 Higress。能力来自各项目文档，除 agentgateway 外未实测，版本间变化快。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-12-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -8495,9 +8502,16 @@
               "stance": "支持",
               "source": "[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)",
               "note": "对比“Traditional API gateways … such as Envoy, were built … for RESTful microservices”，agentgateway 为 MCP 这类有状态协议设计"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[MCP Spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)",
+              "note": "2026-07-28 版去掉 initialize 握手与协议级会话，改为无状态；2025-11-25 及之前为有状态连接"
             }
           ],
-          "review": "2026-12-27 确认——依据：[Nacos Agent 管理](https://nacos.io/docs/next/manual/user/ai/agent-registry)、[agentgateway Introduction](https://agentgateway.dev/docs/standalone/latest/documentation/about/introduction/)",
+          "review": "2026-12-28 修订——依据：[MCP Spec 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)",
           "about_relations": [],
           "relations": []
         },
@@ -18333,7 +18347,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "门户地址带 `agentBackend=cosmos`，在 `bot` 表里查不到；配置页里没有选模型的地方；从 New agent 下拉选 Microsoft Copilot agent 会在新标签页打开不同编辑器。和 Standard 一样有 titleId，只能由人在 M365 Copilot 里经链接直接用，程序调不到。",
+          "evidence": "门户地址带 `agentBackend=cosmos`，在 `bot` 表里查不到；配置页里没有选模型的地方；从 New agent 下拉选 Microsoft Copilot agent 会在新标签页打开不同编辑器。和 Standard 一样有 titleId；但它只跑在 M365 Copilot 里，只能由人经链接直接用，Copilot Studio Connector 调不到它（Standard 的已发布 agent 则可以经 Connector 同步调用）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
@@ -18362,7 +18376,7 @@
               "note": "Declarative agents：Use Copilot's orchestrator and foundation model. No additional hosting is required；Customization：Limited to Copilot's orchestrator and models"
             }
           ],
-          "review": "2026-12-28 确认——依据：[Agents for Microsoft 365 Copilot（声明式与自定义引擎对比）](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/decision-guide)",
+          "review": "2026-12-28 修订——依据：copilot-studio-c06 / copilot-studio-harness-selection-c03 的 12-28 复测依据",
           "about_relations": [],
           "relations": []
         }
@@ -18697,7 +18711,7 @@
       "id": "credential-out-of-sandbox",
       "type": "concept",
       "title": "Credential Out of Sandbox",
-      "summary": "凭据不进沙箱是 agent 沙箱\"门怎么管\"的核心做法：沙箱里的代码（harness、模型生成的脚本）拿不到任何原始密钥，也拿不到\"读取密钥\"所用的身份；它访问外部资源只能走沙箱外的一条出站路，由可信的中介组件认出请求来自哪个会话、判定能不能放行，放行之后才把真实凭据加到请求上。harness 需要的 API key 只是一个占位符。\n\n前提是把沙箱里的一切当作不可信：harness 读的是模型输出、网页、仓库 README，随时可能被 prompt injection 劫持，所以请求里的任何头都可能是它自己写的。这一思路已在四个平台独立出现：Copilot Managed Runtime 的宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）、OpenSandbox Credential Vault、Agent Substrate 的 `atenet-egress`、AKS 上 agentgateway + 凭据代理。凭据并没有从系统里消失，只是被移到了可信计算基里，授权规则仍要按资源和动作收窄。",
+      "summary": "凭据不进沙箱是 agent 沙箱\"门怎么管\"的核心做法：沙箱里的代码（harness、模型生成的脚本）拿不到任何原始密钥，也拿不到\"读取密钥\"所用的身份；它访问外部资源只能走沙箱外的一条出站路，由可信的中介组件认出请求来自哪个会话、判定能不能放行，放行之后才把真实凭据加到请求上。harness 需要的 API key 只是一个占位符。\n\n前提是把沙箱里的一切当作不可信：harness 读的是模型输出、网页、仓库 README，随时可能被 prompt injection 劫持，所以请求里的任何头都可能是它自己写的。这一思路已在多个平台独立出现（2026-12-28 起计入 ACA Sandboxes 的出站代理）：Copilot Managed Runtime 的宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）、OpenSandbox Credential Vault、Agent Substrate 的 `atenet-egress`、AKS 上 agentgateway + 凭据代理。凭据并没有从系统里消失，只是被移到了可信计算基里，授权规则仍要按资源和动作收窄。",
       "tags": [
         "wiki",
         "concept",
@@ -21171,15 +21185,15 @@
           ],
           "source": "Fabric-IQ本体管理实操",
           "first_seen": "2026-04-13",
-          "last_updated": "2026-12-06",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "**原论断**：Ontology 将数据从\"可查询\"升级为\"可理解、可推理、可行动\" **修订说明（2026-12-06 修订）**：\"可理解\"成立；\"可推理、可行动\"在 Fabric IQ 新版里不由本体本身提供——规则只存不执行、不执行动作，推理靠读到规则的 agent，行动要另配 operations agent 或 Activator。Palantir 的 Action Type 才是本体自带的\"可行动\"。详见 [[fabric-iq]]。 以下为原记录： 超越传统数据仓库的真正价值主张。",
+          "evidence": "**原论断**：Ontology 将数据从\"可查询\"升级为\"可理解、可推理、可行动\" **修订说明（2026-12-06 修订）**：\"可理解\"成立；\"可推理、可行动\"在 Fabric IQ 新版里不由本体本身提供——规则只存不执行、不执行动作，推理靠读到规则的 agent，行动要另配 operations agent 或 Activator。Palantir 的 Action Type 才是本体自带的\"可行动\"。详见 [[fabric-iq]]。 以下为原记录： 超越传统数据仓库的真正价值主张。 2026-12-28 口径统一：新版本体体验与 Activator 没有集成，行动要在底表上另配 Activator 或数据管道，或经 operations agent（预览）推荐动作并触发 Power Automate。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-11-07",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "官方文档",
@@ -21196,7 +21210,7 @@
               "note": ""
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（查过 enterprise-ontology、Fabric IQ、Palantir）；2026-12-06 修订——依据：Fabric IQ 新版 Define business rules 文档 https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules ：\"Ontology doesn't run the rule against data or execute actions\"",
+          "review": "2026-12-28 修订——依据：fabric-iq-c06 与 enterprise-ontology-c10 的 12-28 复核依据（Fabric 本体业务规则文档：The ontology new experience doesn't provide Activator integration）",
           "about_relations": [],
           "relations": []
         },
@@ -21478,7 +21492,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "按 2026-03 的对照：Palantir 读写统一（Action Type），AIP 深度集成，可写回操作系统，平台封闭、通过 OSDK 对外，客户偏政府、国防和大型企业；Fabric IQ 偏重为分析和 agent 提供语义，Copilot 与 agent 通过本体取上下文，写回能力较弱（2026-12-28 复核：本体与 Operations agent 都还在预览；agent 能推荐动作、经 Activator / Power Automate 触发外部流程；业务规则平台不执行，新版本体体验也没有接 Activator），生态开放、与 Power BI 和 Notebook 集成，面向更广的企业用户。这是产品对照，Fabric IQ 的动作能力在之后的版本里可能已经变化，引用前按官方文档复核。",
+          "evidence": "按 2026-03 的对照：Palantir 读写统一（Action Type），AIP 深度集成，可写回操作系统，平台封闭、通过 OSDK 对外，客户偏政府、国防和大型企业；Fabric IQ 偏重为分析和 agent 提供语义，Copilot 与 agent 通过本体取上下文，写回能力较弱（2026-12-28 复核：本体与 Operations agent 都还在预览；Operations agent 能推荐动作、经 Activator / Power Automate 触发外部流程，但这是 agent 自己的通道，新版本体体验本身没有接 Activator；业务规则平台不执行），生态开放、与 Power BI 和 Notebook 集成，面向更广的企业用户。这是产品对照，Fabric IQ 的动作能力在之后的版本里可能已经变化，引用前按官方文档复核。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
@@ -21514,7 +21528,7 @@
               "note": "Ontology (preview)；定位为给人、应用与 agent 的共享业务语言与上下文"
             }
           ],
-          "review": "2026-12-28 修订——依据：[Fabric 本体 Operations agent 文档](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-create-operations-agent)、[Fabric 本体业务规则文档](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-rules)",
+          "review": "2026-12-28 修订——依据：Fabric 本体业务规则文档与 Operations agent 文档的 12-28 复核依据",
           "about_relations": [
             {
               "source": "fabric-iq",
@@ -33388,7 +33402,7 @@
       "id": "model-context-protocol",
       "type": "concept",
       "title": "Model Context Protocol",
-      "summary": "MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月发布，2025 年 OpenAI、Google、Microsoft 相继支持，现在和 A2A 同属一个基金会。它把\"N 个 AI 应用各自对接 M 个工具\"的 N×M 问题变成 M+N——工具方写一个 MCP server，应用方内置一个 MCP client。角色分 Host（用户直接用的应用）、Client（Host 里与某个 server 保持一对一有状态连接的组件）、Server（包装后端系统的轻量进程），消息用 JSON-RPC 2.0，本地走 stdio、远程走 HTTP 流式传输。\n\n本页讲 MCP 本身，以及它在 agent runtime 里的落点。MCP 与 CLI 怎么取舍、context 膨胀与 tool search 归 [[mcp-vs-cli]]；MCP 和 Context Engineering 的关系（学科与协议）归 [[context-engineering]]；网关上的 MCP 聚合与按工具授权归 [[ai-gateway]]；MCP 在协议栈里和 A2A、AG-UI、A2UI 的分工见 [[agent-protocol-stack]]。",
+      "summary": "MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月发布，2025 年 OpenAI、Google、Microsoft 相继支持，现在和 A2A 同属一个基金会。它把\"N 个 AI 应用各自对接 M 个工具\"的 N×M 问题变成 M+N——工具方写一个 MCP server，应用方内置一个 MCP client。角色分 Host（用户直接用的应用）、Client（Host 里与某个 server 一一对应的组件；2025-11-25 及之前的规范是有状态连接，2026-07-28 版改为无状态）、Server（包装后端系统的轻量进程），消息用 JSON-RPC 2.0，本地走 stdio、远程走 HTTP 流式传输。\n\n本页讲 MCP 本身，以及它在 agent runtime 里的落点。MCP 与 CLI 怎么取舍、context 膨胀与 tool search 归 [[mcp-vs-cli]]；MCP 和 Context Engineering 的关系（学科与协议）归 [[context-engineering]]；网关上的 MCP 聚合与按工具授权归 [[ai-gateway]]；MCP 在协议栈里和 A2A、AG-UI、A2UI 的分工见 [[agent-protocol-stack]]。",
       "tags": [
         "wiki",
         "concept",
@@ -50751,7 +50765,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "四条路线（级联/混合/S2S/全双工）中，gpt-realtime 配 azure-custom voice 即滑入混合式（Speech-LLM + Azure TTS），解锁 viseme/avatar；纯 openai 原生音色锁死纯语音——数字人的 viseme 闸门由 voice 配置决定。GPT-Live-1（全双工）把判停/打断/附和原生化，吃掉平台\"轮次机器\"。产品组问答五点：① GPT-Live-1×avatar 是结构性难题（viseme 控制面缺失，\"换嘴\"退路对全双工不成立）；② gpt-live-1 当时尚未上线 Voice Live（2026-12-28 复核：已上线，走单独的 `/voice-live/live/sessions` 入口、原样透传 GPT-Live 事件，只能用内置音色、不支持自定义音色，文档未提 avatar——第 ① 点因此坐实；Voice Live 清单仍有 gpt-realtime 2.1 / 1.5，OpenAI 侧 `gpt-realtime` 本体 2027-01-20 下线）；③ \"prompt agent + gpt-live-1\"走 Voice Live 可行；④ 中文轮次判断产品组自己打问号需实测；⑤ **更正记录：\"Agent 选不到 gpt-realtime\"确认是 bug 且已于 2026-09 修复，非解耦设计**——此前系列02 曾按\"解耦设计结果\"解读，已原地更正；本页解耦/三模式/会话绑定三条 Claim 不以\"bug=设计\"为核心论断、不受影响；Agent+gpt-realtime 组合当前可用，为选型光谱左端新增可用组合点。（2026-12-28 复核删去原\"落地量化\"一句：价格未按当前核实；\"按并发会话数限流\"与现行配额文档不符——Voice Live 没有单独的并发会话配额。） 2026-10-05 补充（Voice Live 系列15 §5.1）：`session.voice` 是**会话级**开关，还决定逐字念题这一帧交给谁念。两条路线配置逐字段比对只差 EoU 检测器，`voice` 等其余字段相同，发送的 `pre_generated_assistant_message` 帧也相同，分叉全在服务端：voice 为 Azure 音色时两条路线都走 Azure TTS 出声；voice **缺失**时级联被 Azure 自动补 `azure-standard` 照样念、毫无症状，realtime 则音频归模型、没有 TTS 可用，把这帧渲染成 `response.text.delta`，无 audio 事件、不切说话态、**error 帧为 0**——一个只在 realtime 上暴露的静默失效点，症状来自 voice 却容易被归因到模型。修法不在发送侧而在检测侧：校验 Azure 回显 `session.updated` 里 voice 生效成了什么。两种规制互斥，而且是**协议层硬限制**：同一会话中途 `session.update` 把音色从 Azure 家族改成 OpenAI 家族被拒（`invalid_request_error`，`param=voice`，\"Cannot update voice from AzureVoice to OpenAIVoice\"），被拒后会话保持原音色、后续念题与模型轮都是同一个 Azure TTS 声音；构造不出\"念题一个声、回答一个声\"，数字人永远只有一条音频源、一条 viseme 流。反方向（开场模型音色、中途改 Azure）未测，按错误信息推测同样被拒。",
+          "evidence": "四条路线（级联/混合/S2S/全双工）中，gpt-realtime 配 azure-custom voice 即滑入混合式（Speech-LLM + Azure TTS），解锁 viseme/avatar；纯 openai 原生音色锁死纯语音——数字人的 viseme 闸门由 voice 配置决定。GPT-Live-1（全双工）把判停/打断/附和原生化，吃掉平台\"轮次机器\"。产品组问答五点：① GPT-Live-1×avatar 是结构性难题（viseme 控制面缺失，\"换嘴\"退路对全双工不成立）；② gpt-live-1 当时尚未上线 Voice Live（2026-12-28 复核：已上线，走单独的 `/voice-live/live/sessions` 入口、原样透传 GPT-Live 事件，只能用内置音色、不支持自定义音色，文档未提 avatar——第 ① 点因此坐实；Voice Live 清单仍有 gpt-realtime 2.1 / 1.5，OpenAI 侧 `gpt-realtime` 本体 2027-01-20 下线）；③ \"prompt agent + gpt-live-1\"走 Voice Live 可行；④ 中文轮次判断产品组自己打问号需实测；⑤ **更正记录：\"Agent 选不到 gpt-realtime\"确认是 bug 且已于 2026-09 修复，非解耦设计**——此前系列02 曾按\"解耦设计结果\"解读，已原地更正；本页解耦/三模式/会话绑定三条 Claim 不以\"bug=设计\"为核心论断、不受影响；Agent+gpt-realtime 组合当前可用，为选型光谱左端新增可用组合点。（2026-12-28 复核删去原\"落地量化\"一句：价格未按当前核实；\"按并发会话数限流\"与现行配额文档不符——Voice Live 没有单独的并发会话配额。） 2026-10-05 补充（Voice Live 系列15 §5.1）：`session.voice` 是**会话级**开关，还决定逐字念题这一帧交给谁念。两条路线配置逐字段比对只差 EoU 检测器，`voice` 等其余字段相同，发送的 `pre_generated_assistant_message` 帧也相同，分叉全在服务端：voice 为 Azure 音色时两条路线都走 Azure TTS 出声；voice **缺失**时级联被 Azure 自动补 `azure-standard` 照样念、毫无症状，realtime 则音频归模型、没有 TTS 可用，把这帧渲染成 `response.text.delta`，无 audio 事件、不切说话态、**error 帧为 0**——一个只在 realtime 上暴露的静默失效点，症状来自 voice 却容易被归因到模型。修法不在发送侧而在检测侧：校验 Azure 回显 `session.updated` 里 voice 生效成了什么。两种规制互斥，而且是**协议层硬限制**：同一会话中途 `session.update` 把音色从 Azure 家族改成 OpenAI 家族被拒（`invalid_request_error`，`param=voice`，\"Cannot update voice from AzureVoice to OpenAIVoice\"），被拒后会话保持原音色、后续念题与模型轮都是同一个 Azure TTS 声音；构造不出\"念题一个声、回答一个声\"，数字人永远只有一条音频源、一条 viseme 流。反方向（开场模型音色、中途改 Azure）未测，按错误信息推测同样被拒。 2026-12-28 型号更替：GPT-Live-1 已标为弃用、2027-06-01 下线，官方迁移目标是 GPT-Live-1.1；1.1 是否已在 Voice Live 托管清单里本轮未核。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
@@ -50780,7 +50794,7 @@
               "note": "模型清单仍有 gpt-realtime-2.1 / 1.5 / gpt-realtime，注明 Supports Azure text to speech voices, including custom voice；另据 [OpenAI Deprecations](https://developers.openai.com/api/docs/deprecations)，OpenAI 侧 gpt-realtime 本体 2027-01-20 下线、替代 gpt-realtime-2.1"
             }
           ],
-          "review": "2026-12-28 修订——依据：[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)、[Voice Live API overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live)",
+          "review": "2026-12-28 修订——依据：turn-taking-c05 的 12-28 复核依据（Use GPT-Live in a voice agent：GPT-Live-1 deprecated，迁移到 GPT-Live-1.1）",
           "about_relations": [],
           "relations": []
         },
@@ -51101,7 +51115,7 @@
         },
         {
           "id": "voice-live-agent-c23",
-          "statement": "给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile 且架构上是级联；\"not supported in this region\" 与 \"Bring Your Own Model\" 是两扇门而非矛盾",
+          "statement": "给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile、架构由 agent 侧所选模型决定；\"not supported in this region\" 与 \"Bring Your Own Model\" 是两扇门而非矛盾",
           "about": [
             "voice-live-agent"
           ],
@@ -51110,7 +51124,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "三条路径是三组互斥的连接参数：① 原生 `model=<name>`，Azure 预部署全托管，清单是全局\"支持\"清单、开通按 region，文档领先 rollout（两次探测相隔 12 天就有模型从拒到收），能不能用要对目标资源实测；② BYOM `model=<你的 deployment>` + `profile`，模型在自己的 Foundry 资源里（普通 Speech 资源不支持，跨资源加 `foundry-resource-override`，chat / anthropic 模式需 managed identity 有 deployment 权限），**不查** region 清单；③ Agent 三件套（`agent_name` / `agent_version` / `project_name`），大脑与编排配在 Foundry 侧。**profile 不是配置档案而是集成模式**：它只作用在\"想\"这一步，选 Voice Live 用哪套上游协议调你的 deployment——`byom-azure-openai-realtime` 音频直通，`byom-foundry-openai-responses`（支持 Responses 的文本模型，官方推荐）、`byom-azure-openai-chat-completion` 与 `byom-foundry-anthropic-messages` 级联；GPT-Live 另走 `/voice-live/live/sessions`，用 `byom-azure-openai-live` 直通（2026-12-28 复核补齐）（Voice Live 保留 STT / TTS / avatar，只把\"想\"以文本交出去）；协议定了音频路径就定了，\"原生 Realtime vs 级联\"的取舍在 BYOM 里变成一个 profile 开关。不能从部署名推断（名字是任意字符串、直通还是级联是主动架构选择、跨厂商协议是硬差异），现在已经有了 Responses profile，但它统一不掉另外几条（realtime 被**传输物理**隔开——要双向流式音频 WebSocket 而非 request/response；anthropic 被**厂商边界**隔开），所以 profile 短期不会消失。决定性证据：原生路径被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个；同名同资源原生拒、BYOM 通；BYOM 建连不校验部署名，但校验 profile 与协议匹配。方法学：`invalid_model` 区分不了\"region 没开\"与\"名字不存在\"，结论只写到证据能支持的那一步。",
+          "evidence": "**原论断**：给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile 且架构上是级联；\"not supported in this region\" 与 \"Bring Your Own Model\" 是两扇门而非矛盾 **修订说明（2026-12-28 修订）**：原标题写\"Agent 三件套无 profile 且架构上是级联\"。官方 Configure a voice agent 写明语音 agent 的架构按所选模型取 realtime 或级联；普通 Prompt Agent 经三件套连接时是否有 realtime 未实测。改为\"由 agent 侧所选模型决定\"（/detect-conflict 冲突 #9）。 以下为原记录： 三条路径是三组互斥的连接参数：① 原生 `model=<name>`，Azure 预部署全托管，清单是全局\"支持\"清单、开通按 region，文档领先 rollout（两次探测相隔 12 天就有模型从拒到收），能不能用要对目标资源实测；② BYOM `model=<你的 deployment>` + `profile`，模型在自己的 Foundry 资源里（普通 Speech 资源不支持，跨资源加 `foundry-resource-override`，chat / anthropic 模式需 managed identity 有 deployment 权限），**不查** region 清单；③ Agent 三件套（`agent_name` / `agent_version` / `project_name`），大脑与编排配在 Foundry 侧。**profile 不是配置档案而是集成模式**：它只作用在\"想\"这一步，选 Voice Live 用哪套上游协议调你的 deployment——`byom-azure-openai-realtime` 音频直通，`byom-foundry-openai-responses`（支持 Responses 的文本模型，官方推荐）、`byom-azure-openai-chat-completion` 与 `byom-foundry-anthropic-messages` 级联；GPT-Live 另走 `/voice-live/live/sessions`，用 `byom-azure-openai-live` 直通（2026-12-28 复核补齐）（Voice Live 保留 STT / TTS / avatar，只把\"想\"以文本交出去）；协议定了音频路径就定了，\"原生 Realtime vs 级联\"的取舍在 BYOM 里变成一个 profile 开关。不能从部署名推断（名字是任意字符串、直通还是级联是主动架构选择、跨厂商协议是硬差异），现在已经有了 Responses profile，但它统一不掉另外几条（realtime 被**传输物理**隔开——要双向流式音频 WebSocket 而非 request/response；anthropic 被**厂商边界**隔开），所以 profile 短期不会消失。决定性证据：原生路径被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个；同名同资源原生拒、BYOM 通；BYOM 建连不校验部署名，但校验 profile 与协议匹配。方法学：`invalid_model` 区分不了\"region 没开\"与\"名字不存在\"，结论只写到证据能支持的那一步。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
@@ -51137,9 +51151,16 @@
               "stance": "支持",
               "source": "[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)",
               "note": "GPT-Live 自己的 BYOM：profile=byom-azure-openai-live，走 /voice-live/live/sessions"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+              "note": "原句：The service derives the architecture, real-time or cascaded, from the model you select（kind: voice 的语音 agent）"
             }
           ],
-          "review": "2026-12-28 修订——依据：[Bring Your Own Model with Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-bring-your-own-model)、[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)",
+          "review": "2026-12-28 修订——依据：[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
           "about_relations": [],
           "relations": []
         },
@@ -54888,7 +54909,7 @@
       "claims": [
         {
           "id": "sft-rejection-sampling-hands-on-c01",
-          "statement": "留用样本数 80→86 是自举飞轮转动的直接实证",
+          "statement": "在改成 reward>0 阈值过滤的本地版本上，留用样本数 80→86 是自举飞轮转动的实证；官方示例按比例切时这个数不能当信号",
           "about": [
             "sft-rejection-sampling-hands-on"
           ],
@@ -54897,7 +54918,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。 2026-12-28 复核限定：这组 80 → 86 来自本地改成 `reward > 0` 阈值过滤的副本；官方示例按 reward 排序后切前 50%，那样留用数只随 triplet 总数变，不能当飞轮信号。要在官方示例上看飞轮，应看 reward > 0 的 triplet 数或 holdout 准确率。",
+          "evidence": "**原论断**：留用样本数 80→86 是自举飞轮转动的直接实证 **修订说明（2026-12-28 修订）**：原标题\"留用样本数 80→86 是自举飞轮转动的直接实证\"没写条件。12-28 复核核到官方 sft_algorithm.py 各版本都是按 reward 排序取前 50%，这组数字来自本地改成阈值过滤的副本；标题补上条件，与正文限定一致（/detect-conflict 冲突 #3）。 以下为原记录： 同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。 2026-12-28 复核限定：这组 80 → 86 来自本地改成 `reward > 0` 阈值过滤的副本；官方示例按 reward 排序后切前 50%，那样留用数只随 triplet 总数变，不能当飞轮信号。要在官方示例上看飞轮，应看 reward > 0 的 triplet 数或 holdout 准确率。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
@@ -56267,15 +56288,15 @@
           ],
           "source": "Voice-Live系列02：解耦Agent-Service后的架构演进",
           "first_seen": "2026-07-19",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "Voice Live API 同时支持原生 Realtime（端到端多模态）与级联（任意 LLM + Azure Speech STT/TTS）两条路线，且统一在同一 WebSocket 协议后——切换只是改 `model` 配置，不是重构架构。这弱化了本决策\"选定一条架构路线\"的前提：在 Voice Live 之上，级联 vs 端到端从一次性架构决策降级为可逐会话调整的配置项，\"分层用模型\"（简单问答用 Realtime、复杂推理走级联+Agent）成为新的可行解。",
+          "evidence": "Voice Live API 同时支持原生 Realtime（端到端多模态）与级联（任意 LLM + Azure Speech STT/TTS）两条路线，且统一在同一 WebSocket 协议后——切换只是改 `model` 配置，不是重构架构。这弱化了本决策\"选定一条架构路线\"的前提：在 Voice Live 之上，级联 vs 端到端从一次性架构决策降级为可逐会话调整的配置项，\"分层用模型\"（简单问答用 Realtime、复杂推理走级联+Agent）成为新的可行解。 2026-12-28 范围限定：同一入口、改 model 就能切换，对 realtime 与级联类模型成立；托管 GPT-Live 走独立的 live 入口（/voice-live/live/sessions、session.start），切过去是换路由，不只是改配置。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-11-07",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "官方文档",
@@ -56290,9 +56311,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列02：解耦Agent-Service后的架构演进]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Use GPT-Live in Voice Live](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-gpt-live)",
+              "note": "失效：链接地址写错（应为 how-to-voice-live-gpt-live），改记为下一条；原说明：托管 GPT-Live（预览）走独立的 live 路由与 session.start 事件，只支持内置 GPT-Live 音色"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)",
+              "note": "原句：Send session.start as the first event；The model is selected in session.start, not in the URL；audio.output.voice 只支持内置 GPT-Live 音色，Custom voices aren't supported"
             }
           ],
-          "review": "2026-11-07 确认——依据：依据：Voice Live how-to https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to ——“The endpoint is the same for all models. The only difference is the required model query parameter”，与原文“统一在同一协议、切换只改 model 配置”一致；interim response 文档注明…",
+          "review": "2026-12-28 修订——依据：cascaded-vs-e2e-voice-c04 的 12-28 复核依据",
           "about_relations": [],
           "relations": []
         },
@@ -56358,7 +56393,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "GPT-Live-1（原生全双工）触发了本决策页的前提重评估触发器，但方向不是\"该切端到端了\"，而是坐标系更换：把\"对话层半双工/全双工\"与\"推理层委派\"拆成两个独立配置维度。S2S 与混合式的真开关是 `voice` 配置字段而非模型选择——数字人的 viseme 闸门约束\"谁来出声\"（TTS 必在链路 → 数字人必落混合式/级联式，对 video/photo 两类头像均成立；另注：托管 GPT-Live（gpt-live-1，预览）在官方文档里走独立的 live 路由与 `session.start` 事件，只支持内置 GPT-Live 音色、不支持自定义音色，换到它是换协议路由，而不只是改 `voice` 字段），不约束\"头怎么动\"。副作用补充：配置级切换的同时**控制面归属翻转**——级联（文本）模型下 `modalities: audio` 是假的（音频由 Azure TTS 合成，韵律控制面在 `voice.rate` 等 Speech 层参数而非 LLM 提示词）、转写主链路/旁路随模型翻转；且级联式在 Voice Live 内有协议层约束：没有直达 TTS 的事件，文本进 TTS 的唯一入口是 response。 2026-10-08 补充（Voice Live 系列14 第三、六节）：上一条「region 可用性才是真分水岭」获机制化解释与实测扣合——\"not supported in this region\" 只从**原生路径**抛出，原生清单是全局支持清单、开通按 region 且文档领先 rollout；同资源探测里原生被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个，同名走 BYOM 即通（BYOM 不查 region 清单）。所以\"配了不可用模型\"的出路不止换 region 可用模型，还可以走 BYOM；部署检查项应改为\"对目标资源实测 ACCEPTED\"而非查文档清单。三条路径细节见 [[voice-live-agent]]。",
+          "evidence": "GPT-Live-1（原生全双工）触发了本决策页的前提重评估触发器，但方向不是\"该切端到端了\"，而是坐标系更换：把\"对话层半双工/全双工\"与\"推理层委派\"拆成两个独立配置维度。S2S 与混合式的真开关是 `voice` 配置字段而非模型选择——数字人的 viseme 闸门约束\"谁来出声\"（TTS 必在链路 → 数字人必落混合式/级联式，对 video/photo 两类头像均成立；另注：托管 GPT-Live（gpt-live-1，预览）在官方文档里走独立的 live 路由与 `session.start` 事件，只支持内置 GPT-Live 音色、不支持自定义音色，换到它是换协议路由，而不只是改 `voice` 字段），不约束\"头怎么动\"。副作用补充：配置级切换的同时**控制面归属翻转**——级联（文本）模型下 `modalities: audio` 是假的（音频由 Azure TTS 合成，韵律控制面在 `voice.rate` 等 Speech 层参数而非 LLM 提示词）、转写主链路/旁路随模型翻转；且级联式在 Voice Live 内有协议层约束：没有直达 TTS 的事件，文本进 TTS 的唯一入口是 response。 2026-10-08 补充（Voice Live 系列14 第三、六节）：上一条「region 可用性才是真分水岭」获机制化解释与实测扣合——\"not supported in this region\" 只从**原生路径**抛出，原生清单是全局支持清单、开通按 region 且文档领先 rollout；同资源探测里原生被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个，同名走 BYOM 即通（BYOM 不查 region 清单）。所以\"配了不可用模型\"的出路不止换 region 可用模型，还可以走 BYOM；部署检查项应改为\"对目标资源实测 ACCEPTED\"而非查文档清单。三条路径细节见 [[voice-live-agent]]。 2026-12-28 型号更替：GPT-Live-1 已标为弃用、2027-06-01 下线，官方迁移目标是 GPT-Live-1.1；1.1 是否已在 Voice Live 托管清单里本轮未核。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
@@ -56401,7 +56436,7 @@
               "note": "region 表明确不覆盖 BYOM 与 agent"
             }
           ],
-          "review": "2026-12-28 修订——依据：[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)、[Voice Live region support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions?tabs=voice-live)",
+          "review": "2026-12-28 修订——依据：turn-taking-c05 的 12-28 复核依据（Use GPT-Live in a voice agent：GPT-Live-1 deprecated，迁移到 GPT-Live-1.1）",
           "about_relations": [],
           "relations": [
             {
@@ -56933,22 +56968,22 @@
         },
         {
           "id": "foundry-agent-type-selection-c03",
-          "statement": "Voice Live 与两类 Agent 的组合方向相反",
+          "statement": "Voice Live 与两类 Agent 的接法不同——Prompt Agent 按 agent 绑定（语音在外），Hosted Agent 可经 Responses / Invocations 协议直连，也可用 invocations_ws 把语音放进容器",
           "about": [
             "foundry-agent-type-selection",
             "voice-live-agent"
           ],
           "source": "Foundry-Agent三种形态对比与选型",
           "first_seen": "2026-07-19",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "Prompt Agent 组合语音：Voice Live 在外持有语音层，通过 `agent_id` 把 Agent 挂进来（语音在外，Agent 在内）。Hosted Agent 组合语音：走 `/invocations_ws` 协议，语音处理进容器（语音在内）。用 Voice Live `agent_id` 直连 Hosted Agent 属未定义行为，官方未支持。 **2026-11-07 修订**：Prompt Agent 经 `agent_id` + 项目参数接 Voice Live 的路径仍在，可指定 agent 版本、可跨 Foundry 资源连接；官方现在建议新语音场景优先用 Foundry voice agents（preview，Prompt Agent 打开语音模式，自带电话与语音链路 tracing）。Hosted 一侧仍走 `invocations_ws`，`agent_id` 直连 Hosted 仍无文档。",
+          "evidence": "**原论断**：Voice Live 与两类 Agent 的组合方向相反 **修订说明（2026-12-28 修订）**：原标题\"组合方向相反\"、正文\"agent_id 直连 Hosted 属未定义行为\"。官方现已写明 Voice Live 可直连 Hosted Agent 的两种协议，\"语音在外 / 在内\"不再是两类 agent 的唯一区别，改为\"接法不同\"；与 foundry-agent-service-c04 口径一致（/detect-conflict 冲突 #1）。 以下为原记录： Prompt Agent 组合语音：Voice Live 在外持有语音层，通过 `agent_id` 把 Agent 挂进来（语音在外，Agent 在内）。Hosted Agent 组合语音：走 `/invocations_ws` 协议，语音处理进容器（语音在内）。用 Voice Live `agent_id` 直连 Hosted Agent 属未定义行为，官方未支持。 **2026-11-07 修订**：Prompt Agent 经 `agent_id` + 项目参数接 Voice Live 的路径仍在，可指定 agent 版本、可跨 Foundry 资源连接；官方现在建议新语音场景优先用 Foundry voice agents（preview，Prompt Agent 打开语音模式，自带电话与语音链路 tracing）。Hosted 一侧仍走 `invocations_ws`，`agent_id` 直连 Hosted 仍无文档。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-11-07",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "官方文档",
@@ -56963,9 +56998,16 @@
               "stance": "支持",
               "source": "[[Foundry-Agent三种形态对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "原句：Hosted agents support two protocols — Responses and Invocations. Voice Live works with both"
             }
           ],
-          "review": "2026-11-07 修订——依据：[Quickstart: Voice Live with Foundry Agent Service](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-agents-quickstart)",
+          "review": "2026-12-28 修订——依据：[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
           "about_relations": [
             {
               "source": "voice-live-agent",
@@ -60727,7 +60769,7 @@
       "source": "automatic-prompt-optimization",
       "target": "agent-lightning",
       "relation_type": "part-of",
-      "description": "APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民），三级阶梯第一级",
+      "description": "APO 是 agent-lightning `algorithm/` 槽位的内置算法（一等公民，v0.x 口径；v1.0 主线已移除），三级阶梯第一级",
       "evidence": [
         "agent-lightning-c05",
         "agent-lightning-c06"
@@ -66954,7 +66996,7 @@
       "source": "voice-agent-build-approach",
       "target": "cascaded-pipeline",
       "relation_type": "uses",
-      "description": "选项 A、B 在架构上都是级联",
+      "description": "选项 B 的受管语音包装、以及选项 A 选了级联类模型时是级联（选项 A 的架构随所选模型）",
       "support": "无依据",
       "approved": true
     },
