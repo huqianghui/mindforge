@@ -269,7 +269,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：发布、渠道、认证三者是什么依赖关系？
 
-**答**：发布依赖渠道、渠道依赖认证：用 Microsoft 认证时只剩 M365 系渠道；勾选"在 M365 Copilot 中可用"后 agent 才有 titleId，人才能在 Teams 和 M365 Copilot 里直接用。
+**答**：发布依赖渠道、渠道依赖认证：用 Microsoft 认证时只剩 Teams、SharePoint、M365 Copilot 这类微软渠道；勾选"在 M365 Copilot 中可用"决定 agent 能否在 M365 Copilot 里用（不勾只在 Teams 里），勾选后才有用来拼对话链接的 titleId。
 
 **出处**：[[copilot-studio]]
 

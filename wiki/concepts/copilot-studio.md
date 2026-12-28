@@ -39,16 +39,16 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[copilot-studio-c01]] Power Platform 是地基和管理平面，Copilot Studio 是盖在上面的一个产品——agent、workflow、app 共享地基，不共享运行时（待验证 · stale）
-- [[copilot-studio-c02]] 环境是租户内的隔离容器——开发者环境不活动会先禁用再删除；环境所在区域会影响功能可用性，抢先体验区不适合放给别人用的 agent（待验证 · stale）
-- [[copilot-studio-c03]] 一个连接池、三种用法——app、agent、workflow 共用连接与 DLP，区别在用谁的身份调；企业租户多数 Connector 被阻止，选型先查允许列表（待验证 · stale）
-- [[copilot-studio-c04]] agent 没有自己的数据库——它是环境 Dataverse 里 `bot` 表的一行，指令、topic、知识文件是 `botcomponent` 行；程序化修改要直接改这些行，模拟键入会把 YAML 写坏（已验证 · stale）
-- [[copilot-studio-c05]] 发布依赖渠道、渠道依赖认证——Microsoft 认证下只剩 M365 系渠道；勾选"在 M365 Copilot 中可用"后 agent 才有 titleId，人才能在 Teams 和 M365 Copilot 里直接用它（已验证 · stale）
+- [[copilot-studio-c01]] Power Platform 是地基和管理平面，Copilot Studio 是盖在上面的一个产品——agent、workflow、app 共享地基，不共享运行时（可用 · active）
+- [[copilot-studio-c02]] 环境是租户内的隔离容器——开发者环境不活动会先禁用再删除；环境所在区域会影响功能可用性，抢先体验区不适合放给别人用的 agent（可用 · active）
+- [[copilot-studio-c03]] 一个连接池、三种用法——app、agent、workflow 共用连接与 DLP，区别在用谁的身份调；企业租户多数 Connector 被阻止，选型先查允许列表（可用 · active）
+- [[copilot-studio-c04]] agent 没有自己的数据库——它是环境 Dataverse 里 `bot` 表的一行，指令、topic、知识文件是 `botcomponent` 行；程序化修改要直接改这些行，模拟键入会把 YAML 写坏（已验证 · active）
+- [[copilot-studio-c05]] 发布依赖渠道、渠道依赖认证——Microsoft 认证下只剩 Teams、SharePoint、M365 Copilot 这类微软渠道；勾选"在 M365 Copilot 中可用"决定它能否在 M365 Copilot 里用（不勾只在 Teams 里），实测勾选后才有用来拼对话链接的 titleId（已验证 · active）
 - [[copilot-studio-c06]] 浏览器里的 managed app 能同步调标准 harness 的已发布 agent（ExecuteCopilotAsyncV2 + 占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用、Copilot Chat 未测；反方向——人在 Teams / M365 Copilot 里直接问 agent——仍是常规用法（已验证 · active）
-- [[copilot-studio-c07]] 判断回答确实来自某个 agent，要用只有 agent 指令才会产生的指纹，问不带格式要求的裸问题，并设"直接用 agent""不经过 agent"两组对照；挂了知识源的 agent，拒答测试题要先确认不在资料里（已验证 · stale）
+- [[copilot-studio-c07]] 判断回答确实来自某个 agent，要用只有 agent 指令才会产生的指纹，问不带格式要求的裸问题，并设"直接用 agent""不经过 agent"两组对照；挂了知识源的 agent，拒答测试题要先确认不在资料里（已验证 · active）
 - [[copilot-studio-c08]] 知识库 agent 要关掉 Allow ungrounded 与 Web Search，并把拒答句写进 Fallback topic——检索为空时不走生成，指令里的拒答句不会出现（已验证 · active）
 - [[copilot-studio-c09]] 上传文件类知识源一次提交几百个会在服务端留下空内容行——每批约 45 个，以 `filedata_name` 是否有值判断真的传完（已验证 · active）
-- [[copilot-studio-c10]] Copilot Chat 声明式 agent 不是"轻量版 Standard"——它不在 Dataverse `bot` 表里、由 M365 Copilot 编排器执行、不能选模型（已验证 · stale）
+- [[copilot-studio-c10]] Copilot Chat 声明式 agent 不是"轻量版 Standard"——它不在 Dataverse `bot` 表里、由 M365 Copilot 编排器执行、不能选模型（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -83,6 +83,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 7 条：确认 5（c01 地基与共享连接、c03 连接与 DLP 去掉"约九成"、c04 bot / botcomponent 表、c07 指纹对照改为实测经验、c10 声明式 agent 用 Copilot 编排器）、修订 2（c02 补环境清理时间线与早期发布环境现名；c05 含义：勾选"在 M365 Copilot 中可用"只决定 M365 Copilot，不勾也能在 Teams 里用）
 - 2026-12-28：/revalidate——c06 修订：managed app 能同步调标准 harness 的已发布 agent（2026-12-28 对照复测推翻 10-27"四种都调不到"）；摘要同步
 - 2026-10-26~28：harvest 三轮把 `copilot-studio` 列为边界候选（条件①③满足，②不满足——是产品不是基础技术概念），建议与 `copilot-managed-runtime` 一并裁决。
 - 2026-10-28：系列内部自我更正——CS03 / CS05 / CS06 原"Standard 能被应用调用""titleId 可当 agentId"结论被 CS07 的对照实验推翻，已在原文更正；本页只收更正后的结论。
