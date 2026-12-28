@@ -40,7 +40,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[rag-architecture-comparison-c03]] 知识图谱是个人与企业 RAG 的关键差距（待验证 · active）
 - [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · outdated）
 - [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（可用 · active）
-- [[rag-architecture-comparison-c06]] 消融说明多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（可用 · active）
+- [[rag-architecture-comparison-c06]] 在 AgenticRAG 论文的 BRIGHT 消融里（知识已在索引、不训练），多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（可用 · active）
 - [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（待验证 · stale）
 - [[rag-architecture-comparison-c08]] RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量（待验证 · active）
 - [[rag-architecture-comparison-c09]] RAG、微调、长上下文分工不同——RAG 注入事实（可追溯、改文档即生效），微调改行为（风格、格式、术语用法、做题套路），长上下文适合文档少、一次性的任务；三者常叠加（待验证 · active）
@@ -53,7 +53,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 - [[continual-self-improving-ai-c03]] EntiGraph + RAG 优于纯 RAG（可用 · active）
 - [[enterprise-ontology-c23]] 专家定栏目、LLM 往栏目里填——专家时间只花在三处：定 5~10 个实体类型与关系（从主数据表或 LLM 草稿删改）、裁决栏目外的候选池、给出黄金集与分层抽样判卷标准；与 PIKE-RAG 的关系是"本体做骨架、PIKE 供血"（待验证 · active）
-- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（待验证 · active）
+- [[llm-wiki-c03]] 在个人长期积累、知识以概念与关联为主的场景下，LLM Wiki 把编译结果和好的回答写回库里，知识随时间累积（复利）；传统 RAG 每次从原始碎片重新检索，不留积累（待验证 · active）
 - [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（待验证 · active）
 - [[rag-staged-rollout-c01]] 路由比替换划算——一个客户案例里，全部问题混评时 GraphRAG 不优于基线 RAG，只把它擅长的全局型、关联型问题和基线得分偏低的问题交给它，两类都有提升（已验证 · active）
 - [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）

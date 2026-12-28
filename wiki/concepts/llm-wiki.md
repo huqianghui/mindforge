@@ -28,7 +28,7 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[llm-wiki-c02]] OmniRAG 是 RAG 侧的一种混合检索路由思路，不与 LLM Wiki 绑定（待验证 · active）
-- [[llm-wiki-c03]] LLM Wiki 的知识复利效应优于传统 RAG（待验证 · active）
+- [[llm-wiki-c03]] 在个人长期积累、知识以概念与关联为主的场景下，LLM Wiki 把编译结果和好的回答写回库里，知识随时间累积（复利）；传统 RAG 每次从原始碎片重新检索，不留积累（待验证 · active）
 - [[llm-wiki-c04]] 个人知识编译实践的核心流程是 Obsidian 日记 → OMC 编排 → Wiki 概念页（待验证 · active）
 - [[llm-wiki-c05]] LLM Wiki 模型——"RAG = search, LLM Wiki = writing a book"（待验证 · active）
 
