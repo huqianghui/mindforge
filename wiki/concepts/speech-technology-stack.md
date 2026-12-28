@@ -35,10 +35,10 @@ related:
 - [[speech-technology-stack-c06]] Semantic VAD 是 Azure 的独立能力，不是 GPT-4o 的内部能力；"Turn-Taking Policy 接口壳"的说法没有官方依据（可用 · active）
 - [[speech-technology-stack-c07]] 语音输入产品经历三代范式演进——从准确转录到智能听写（待验证 · active）
 - [[speech-technology-stack-c08]] 音量包络驱动是"简化口型同步"与"精细口型同步"的分界——只认音量不认发音（已验证 · active）
-- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）
-- [[speech-technology-stack-c10]] AEC 的参考信号从哪来是数字人场景的隐藏维度——服务端默认参考失配，需 Live-Reference AEC（可用 · stale）
-- [[speech-technology-stack-c11]] 采样率与编解码按方向分——上行为机器听（识别器原生 16 kHz，8 kHz 以内信息足够），下行为人听（TTS 24 kHz 保 8~12 kHz 亮度）；Voice Live 输入默认 24 kHz 是协议继承，级联配置降 16 kHz 省三分之一上行且转写无差异；WS 上行只收 pcm16 / G.711 无 Opus，Opus 48 kHz 只是时钟标签（已验证 · stale）
-- [[speech-technology-stack-c12]] Speech Out 层的"声"与 LLM 层的"字"是两套控制面——语速、表现力 / 情绪、发音走 `session.voice` 会话级参数而非逐句 SSML；旋钮不等于生效要靠回显断言；`voice.type` 与模型是硬约束，配错静默失败（已验证 · stale）
+- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · active）
+- [[speech-technology-stack-c10]] AEC 的参考信号从哪来是数字人场景的隐藏维度——服务端默认参考失配，需 Live-Reference AEC（可用 · active）
+- [[speech-technology-stack-c11]] 采样率与编解码按方向分——上行为机器听（识别器原生 16 kHz，8 kHz 以内信息足够），下行为人听（TTS 24 kHz 保 8~12 kHz 亮度）；Voice Live 输入默认 24 kHz 是协议继承，级联配置降 16 kHz 省三分之一上行且转写无差异；WS 上行只收 pcm16 / G.711 无 Opus，Opus 48 kHz 只是时钟标签（已验证 · active）
+- [[speech-technology-stack-c12]] Speech Out 层的"声"与 LLM 层的"字"是两套控制面——语速、表现力 / 情绪、发音走 `session.voice` 会话级参数而非逐句 SSML；旋钮不等于生效要靠回显断言；`voice.type` 与模型是硬约束，配错静默失败（已验证 · active）
 - [[speech-technology-stack-c13]] Opus 是编码格式而非 WebRTC 专属，"只有 WebRTC 能用 Opus"是 Voice Live WS 接口限制——WS 输入只收 pcm16 / G.711；只想省带宽可只在浏览器到后端一段用 Opus，想消除卡顿则必须换 WebRTC（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
@@ -54,6 +54,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 4 条：修订 4（c09 c10 c11 c12）
 - 2026-09-12：注入音量包络口型同步 Claim（Blender 系列04 实测）——Speech Out 层新增"音频信号直接驱动动画"的实现档与简化/精细分界判据，页面 active 证据回填。
 - 2026-10-02：注入 Voice Live 系列01 4.5.1 + 系列12 §四（采样率与编解码按方向分：上行为机器、下行为人；24 kHz 协议继承、16 kHz 实测无损、WS 不收 Opus、Opus 48k 时钟标签）与系列09（`session.voice` 会话级参数 vs 逐句 SSML、旋钮不等于生效、`voice.type` 硬约束）两条 Claim——Speech In 的采样率层与 Speech Out 的发音控制体系（G2P / Lexicon）04 月 Claims 获生产级续证。
 - 2026-10-11：注入 Voice Live 系列16 §七 Opus Claim——澄清"Opus 只有 WebRTC 能用"是 Voice Live WS 接口限制而非编码与传输绑定，补"省带宽首段 Opus / 消卡顿必须 WebRTC"方向判据。

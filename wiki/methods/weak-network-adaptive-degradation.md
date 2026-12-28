@@ -108,7 +108,7 @@ related_methods:
 - [[weak-network-adaptive-degradation-c02]] 自适应救不了 1080p——抖动缓冲预算（369 ms）小于 RTT（609 ms）时 NACK 重传永远迟到，P 帧依赖让整个 GOP 报废，0 fps 却仍吃约 1 Mbps；起作用的单位是每帧 RTP 包数而非像素或带宽；`freezeCount` 为 0 是假象（已验证 · active）
 - [[weak-network-adaptive-degradation-c03]] 胖视频饿死同车音频——3% 丢包下 1080p 死前原始补偿率 31%，关掉视频轨后 2.5%、RTT 876→534 ms，对照组两轮复现；关画面买的是带宽与可解码性而不是每轮延迟；纯音频不等于不死（已验证 · active）
 - [[weak-network-adaptive-degradation-c04]] 两条 Azure 硬约束决定降级必须不对称——`session.avatar.connect` 每会话只接受一次（中途不可重协商，开关画面都要重建会话约 5 秒）、avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；另有同时活跃最多 5 个的并发上限）；关画面立即、开画面冷却 60 秒且失败门槛翻倍（已验证 · active）
-- [[weak-network-adaptive-degradation-c05]] 触发信号——主触发免阈值（字节涨帧不涨），音频补偿率不做全局阈值（健康基线随数字人差一个数量级），次触发关闭、未来形状是与"视频在吃带宽"的合取且等真实案例；两个都差先关画面（待验证 · stale）
+- [[weak-network-adaptive-degradation-c05]] 触发信号——主触发免阈值（字节涨帧不涨），音频补偿率不做全局阈值（健康基线随数字人差一个数量级），次触发关闭、未来形状是与"视频在吃带宽"的合取且等真实案例；两个都差先关画面（可用 · active）
 - [[weak-network-adaptive-degradation-c06]] 麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则 WebRTC 下发无画无声，兜底改为 avatar 经 WebSocket 下发或放弃 avatar（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
@@ -148,6 +148,10 @@ related_methods:
 - [[Voice-Live系列11：自建TURN中继]] — Azure 只下发 UDP TURN 的部署含义
 - [[2026-09-30-周三]] — 落地回填、实测回填与客户网络基线三段的当日记录
 - [[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]] — E′ 级（端口语义被改）识别与 WS 下发兜底实测
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c05）
 
 ## 修改记录
 

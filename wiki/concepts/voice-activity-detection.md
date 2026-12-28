@@ -42,7 +42,7 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 - [[end-of-turn-detection-c02]] azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项（可用 · active）
 - [[speech-technology-stack-c03]] VAD barge-in 支持对自然对话体验至关重要（可用 · active）
 - [[speech-technology-stack-c06]] Semantic VAD 是 Azure 的独立能力，不是 GPT-4o 的内部能力；"Turn-Taking Policy 接口壳"的说法没有官方依据（可用 · active）
-- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · stale）
+- [[speech-technology-stack-c09]] 检测器与策略开关的分离在 Voice Live schema 中显式化——"Semantic VAD 是 Turn-Taking Policy 接口壳"的生产级续证（可用 · active）
 - [[turn-taking-c04]] 对话轮次延迟的首个生产实测分解——VAD 静音判定窗是每轮最大单项，话轮判停是决策参数而非技术延迟（已验证 · active）
 
 **说明本页关联的 Claim**
