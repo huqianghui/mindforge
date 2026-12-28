@@ -37,7 +37,7 @@ viseme 是语音驱动动画领域的基础单位，跨 TTS、数字人、3D 动
 **也关于本页的 Claim**（主页面在别处）
 
 - [[compute-locus-spectrum-c04]] 跨位面组合形态——云端语音 API 的 viseme 事件流驱动本地渲染载体，时间轴是两个位面的耦合接口（可用 · active）
-- [[voice-live-agent-c12]] 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器（待验证 · stale）
+- [[voice-live-agent-c12]] 数字人 avatar=云端神经视频合成 + viseme 时间轴 + WebRTC 推流——浏览器退化为显示器（可用 · active）
 
 **说明本页关联的 Claim**
 
