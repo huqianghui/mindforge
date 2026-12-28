@@ -114,7 +114,7 @@ signals:
   - 能说出 TRL、OpenRLHF、VERL 是抽象层谱系而不是替代关系，以及 agent RL 为什么几乎必然选 VERL 类架构
   - 能说出 VERL 最大的瓶颈在 rollout，以及 Slime 用数据 buffer 解耦训练与采样的思路
   - 能说出 FSDP 切存储、TP / PP 切计算的区别
-  - 能说出 agent-lightning 与 rllm 收敛稳定性差异为什么要在算法配方层找，而不是在基础设施层（两者 RL 内核都是 VERL，尚未实跑对照）
+  - 能说出 agent-lightning 与 rllm 收敛稳定性差异为什么要在算法配方层找，而不是在基础设施层（同为 verl 后端时两者训练内核一致；rllm 另有 tinker、fireworks 后端，默认走 tinker；尚未实跑对照）
 
 ## 第 9 站 · 实跑：calc_x 跑通 VERL
 

@@ -84,7 +84,7 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[video-model-test-plan-c01]] 视频模型的成本要按抽卡率折算成"每条可用视频的成本"再比，时间只用端到端——单价与推理时间都会误导选型（待验证 · stale）
+- [[video-model-test-plan-c01]] 视频模型的成本要按抽卡率折算成"每条可用视频的成本"再比，时间只用端到端——单价与推理时间都会误导选型（可用 · active）
 - [[video-model-test-plan-c02]] 一个配置只跑一条，看到的是一次样本——要判断改动有没有用，同批必须带"原请求逐字节重抽"对照（已验证 · active）
 - [[video-model-test-plan-c03]] 抽帧密度决定结论——半秒一帧的评审漏掉了原片里落在两个采样点之间的高踢，动作类验收要回到原始帧率（已验证 · active）
 - [[video-model-test-plan-c04]] 台词转写逐词命中，不等于画面里的人在说——对白要分开记"说没说对、嘴看不看得见、看得见时对不对得上、声音与环境配不配"，被遮住的那段只能记为不可判断（已验证 · active）
@@ -136,6 +136,10 @@ related_methods: []
 - [[Media-Generation系列02：五个视频模型对比]] — 参数、价格、速度口径
 - [[Media-Generation系列05：用关键帧纠错重拍长镜头]] — 纠错重拍五步、原请求重抽对照、抽帧密度与口型的验收教训
 - [[Media-Generation系列06：只改文字还是只改画面]] — 四种做法对照、踩点测试与随机基线、对白四项分开记、人工与机器分歧
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c01）
 
 ## 修改记录
 

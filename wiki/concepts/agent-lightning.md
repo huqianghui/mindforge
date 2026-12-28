@@ -51,7 +51,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[prompt-optimization-tool-selection-c01]] 纯 prompt 调优首选 DSPy（MIPROv2 / GEPA）；agent-lightning v1.0 已移除 APO、只做基于 verl 的 RL 训练，"一套 reward 同时走 prompt 优化和 RL"只在 0.x 分支成立（可用 · active）
-- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（待验证 · stale）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 在同为 verl 后端时训练内核一致，收敛稳定性的差异在算法配方层而非基础设施（可用 · active）
 
 **说明本页关联的 Claim**
 

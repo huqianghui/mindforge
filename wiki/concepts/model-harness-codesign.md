@@ -40,7 +40,7 @@ related:
 - [[model-harness-codesign-c05]] MCP 把工具异构的接入成本转换为治理成本，而治理恰是第一方占优的领域（待验证 · active）
 - [[model-harness-codesign-c06]] 垂直一体化与水平生态将长期共存——多模型路线的生态位是选择权、路由红利与评测护城河（待验证 · active）
 - [[model-harness-codesign-c07]] 多 agent 编排的路线对垒是"显式图 vs 隐式图"——图的运维才是护城河，历史经验站在显式一边（可用 · active）
-- [[model-harness-codesign-c08]] co-design 下沉到硅层——模型+软件栈+芯片同司联合优化；服务端工具全家桶是第一方绑定的隐性福利（待验证 · stale）
+- [[model-harness-codesign-c08]] co-design 下沉到硅层——模型+软件栈+芯片同司联合优化；服务端工具全家桶是第一方绑定的隐性福利（可用 · active）
 - [[model-harness-codesign-c09]] 搜索挂载点决定覆盖面——挂推理 API 随模型走、挂应用入口只随入口走；能力归属跟请求落点走、不跟产品形态走（可用 · active）
 - [[model-harness-codesign-c10]] 多模型阵营内部按"可分解程度"再分层——插件化/自改源码/SDK 分层/协议标准化四种"可拆"实现（可用 · active）
 - [[model-harness-codesign-c11]] Codex 的 harness 是按模型条目实例化的——Model/Harness 边界不是一条线而是一张按模型索引的表，co-design 证据从论断层升级到字段层（可用 · active）
@@ -57,6 +57,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c08）
 - 2026-11-23：知识差距分析 2026-11-23 落实，新增"harness 当受控变量"一条（Claw-SWE-Bench v2 已读全文，pi-adapted 读模型卡原文）。
 
 - 2026-07-08：《Agent=Model+Harness》文章从 VS Code 博客的第一手证据推出"第一方绑定可能是结构性最优组合"的推论，并列出五个反方论点自我制衡。

@@ -36,7 +36,7 @@ related:
 - [[prefix-caching-c01]] prefix caching 成立的两条隐含假设（待验证 · active）
 - [[prefix-caching-c02]] 线性注意力的循环状态破坏 prefix caching 的三条假设（可用 · active）
 - [[prefix-caching-c03]] Hybrid 难点在同时管两套异构缓存，对齐策略牺牲短请求命中（待验证 · active）
-- [[prefix-caching-c04]] 多模态"图像在前"是独立叠加的命中率杀手（待验证 · stale）
+- [[prefix-caching-c04]] 多模态请求把图像放在最前，会让前缀缓存命中率大幅下降（待验证 · active）
 - [[prefix-caching-c05]] speculative decoding 与 prefix caching 在 Hybrid 上争用同一套状态存档能力（可用 · active）
 - [[prefix-caching-c06]] 缓存经济学首次有跨厂商价格实证——缓存命中价是独立竞争维度，prompt 结构越稳定越占优（可用 · active）
 - [[prefix-caching-c07]] GPT-5.6 把 prompt caching 变为一等机制——控制权/计费/报告三换轨，128N 是报告取整口径而非放置规则（已验证 · active）
@@ -44,8 +44,8 @@ related:
 - [[prefix-caching-c09]] 单机缓存+智能路由是规模化服务的工程选择——命中本质是概率事件，15 RPM 是溢出经验阈值非硬限（可用 · active）
 - [[prefix-caching-c10]] 隐式断点的结构敏感性与 API 层分叉——"共享前缀≠缓存前缀"的多模态实测复刻，API 是缓存能力差异的独立变量（已验证 · active）
 - [[prefix-caching-c11]] 推理基建判据跨域成立——VLA 的 prefill/decode 类比与视频 token 自回归的 KV cache 继承（待验证 · active）
-- [[prefix-caching-c12]] 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来（待验证 · stale）
-- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（待验证 · stale）
+- [[prefix-caching-c12]] 缓存不跨模型共享是模型路由的硬约束——切换模型要算历史读取的总账，任务级绑定与最小保持时间由此而来（待验证 · active）
+- [[prefix-caching-c13]] agent 负载下前缀缓存要靠编排层守住——Dynamo 这类分布式编排按会话把请求送到持有 KV 的 worker、按优先级排队、把关键前缀钉住不被 LRU 驱逐；agent 侧要随请求带上延迟敏感度、预估输出长度与缓存控制提示（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -61,6 +61,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 3 条：修订 3（c04 c12 c13）
 - 2026-12-13：Dynamo 那条补适用范围——AGC 推理网关上前缀缓存亲和尚无验证数据（[[inference-routing]]）。
 - 2026-09-16：注入 Prompt Cache 系列01~03 四条 Claims（两代框架三换轨/写入计费经济学/单机缓存+智能路由/结构敏感性与 API 层分叉）——页面从推理引擎层扩展到服务化封装层，C 类 83% stale 获最强 active 回填；摘要补服务层一段。
 - 2026-09-04：注入六层降本文 Claim——缓存经济学获得首个跨厂商价格实证维度（此前 Claims 聚焦命中率机制，本条补商业面）。页面脱离 stale（08-21 曾跨线）。

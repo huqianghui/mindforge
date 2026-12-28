@@ -79,7 +79,7 @@ related_methods: []
 - [[rl-infra-framework-selection-c01]] 三框架是抽象层谱系而非替代关系——TRL 算法工具 / OpenRLHF 工程框架 / VERL 基础设施（待验证 · active）
 - [[rl-infra-framework-selection-c02]] Agent RL 几乎必然选 VERL 类架构——被本质决定而非偏好（可用 · active）
 - [[rl-infra-framework-selection-c03]] VERL→Slime 迁移取决于三个信号——规模/MoE、瓶颈定位、架构同构性（可用 · active）
-- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施（待验证 · stale）
+- [[rl-infra-framework-selection-c04]] agent-lightning 与 rllm 在同为 verl 后端时训练内核一致，收敛稳定性的差异在算法配方层而非基础设施（可用 · active）
 
 **说明本页关联的 Claim**
 
@@ -90,6 +90,7 @@ related_methods: []
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c04）
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 1、待定 1、确认 1
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（VERL 架构锁定，agent-lightning v1.0.4 README）
 

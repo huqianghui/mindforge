@@ -73,7 +73,7 @@ related:
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（待验证 · stale）
+- [[llm-serving-c04]] 引擎选型要带日期、带负载形态——按部署规模分档，Hybrid 与 agent 这类前缀复用重的负载 SGLang 先发；读 benchmark 先辨工作点和分母，最后落到每成功任务成本（待验证 · active）
 
 **说明本页关联的 Claim**
 
