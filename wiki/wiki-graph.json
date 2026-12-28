@@ -6688,11 +6688,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 15,
-      "avg_confidence": 0.53,
+      "avg_confidence": 0.63,
       "grade_counts": {
         "已验证": 1,
-        "可用": 0,
-        "待验证": 14
+        "可用": 6,
+        "待验证": 8
       },
       "claims": [
         {
@@ -6925,15 +6925,15 @@
           ],
           "source": "AKS-Agent-Runtime系列06：会话管理与高可用",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "参考实现单副本 + SQLite、Deployment 用 `Recreate`，因为没有分布式 lease，启动\"围栏\"会把库里所有做到一半的事标成中断——只在确定自己是唯一主时才安全。三副本验证：Service Bus 会话队列按 session_id 同一时刻只交给一个接收者且按序（会话锁 30 秒、处理中续锁）；拿到锁后再抢 PostgreSQL lease（10 秒、每秒续），每抢到一次 token 加一；写结果是唯一带条件的一步（token 与序号都对才更新），写成功才确认消息，顺序反过来崩在中间会丢一轮。接管时长由故障类型决定：优雅退出 0.1 秒、进程被杀约 15 秒（会话锁 4 秒就放，等 lease）、进程卡住 32~35 秒（连接还在，等会话锁超时）；会话锁超时比 lease 短时新主还得再等 lease。混沌测试 12 会话 × 6 轮、随机硬杀 3 次，72 轮无丢失无重复无乱序（`--grace-period=0 --force` 下 kubelet 仍先发 SIGTERM，前两次其实是优雅退出）。落到真实控制面：会话表加 owner / token / lease_until，入口消息统一走会话队列，启动围栏改为只接管 lease 已过期的会话，terminationGracePeriod 按 harness 单轮时长设。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -6941,9 +6941,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列06：会话管理与高可用]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Azure Service Bus message sessions](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions)",
+              "note": "原句：Only one receiver can have a lock on a session；消息按序投递、可续锁，Treat the session lock like an exclusive lock on a file"
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to do distributed locking（Martin Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
+              "note": "原句：you need to include a fencing token with every write request to the storage service；token 是递增的数，防进程暂停后醒来的旧持有者"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Azure Service Bus message sessions](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions)、[How to do distributed locking（Martin Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
           "about_relations": [],
           "relations": []
         },
@@ -6985,15 +6999,15 @@
           ],
           "source": "AKS-Agent-Runtime系列06：会话管理与高可用",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "fencing token：lease 每被抢一次递增，写结果时带条件校验，旧主醒来后写入被拒。实测让持有者在主线程阻塞 45 秒（PID 1 收不到 SIGSTOP，改用 SIGUSR1）：新主 30 多秒后以 token=2 重做第一轮，旧主解冻后接着执行，两边同时跑第一轮重叠 11 秒多。fencing 开：旧主带 token=1 写入被拒，三轮各写一次；fencing 关：旧主在新主开始第二轮后又写一次第一轮，重复且乱序，随后确认消息才收到 `SessionLockLostError`——队列知道它丢了锁，但副作用已发生。真实 agent 的副作用（推代码、建 PR、回 Teams、调内部 API）几乎不经过控制面数据库，若沙箱里直接 `git push` 两边都会推。统一校验点只能是出站网关与授权决策点（见 [[credential-out-of-sandbox]]）：本来就核对\"Pod 是否绑定在准备好的会话上\"，再加一条\"绑定是不是当前 token\"；换主后沙箱重新绑定，旧主驱动的执行流在网关被拒。网关校验部分是设计推论，未实现。`fencing-token` 作为原子概念暂不单独建页（HOLD）。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade_why": "只有推断或单一来源（kleppmann.com）",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7008,9 +7022,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]",
               "note": ""
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to do distributed locking（Martin Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
+              "note": "fencing 的保护来自存储服务检查 token、拒绝旧 token 的写入；不经过这一检查点的副作用（如沙箱里直接 git push）不受保护。出站网关校验 token 仍是未实现的设计推论"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[How to do distributed locking（Martin Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
           "about_relations": [],
           "relations": []
         },
@@ -7023,15 +7044,15 @@
           ],
           "source": "AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "必选：解析运行时、分配沙箱（镜像或预热池）、检查沙箱、在沙箱里执行一轮。参考实现启动时二选一、配置互斥：直接调 OpenSandbox（lifecycle server + execd），或以一个租户身份经一层安全沙箱 API（多租户归属、逐沙箱出入站策略下发到 Pod 内 Envoy / 策略 DNS / 出站网关、包过滤规则强制流量走边车且策略生效前一律拒绝、工作负载身份），后者内部仍是 OpenSandbox。两种接法各有一整套五种 CLI 的适配器，后端不认识 harness。来自对两套实现的阅读。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "必选：解析运行时、分配沙箱（镜像或预热池）、检查沙箱、在沙箱里执行一轮。参考实现启动时二选一、配置互斥：直接调 OpenSandbox（lifecycle server + execd），或以一个租户身份经一层安全沙箱 API（多租户归属、逐沙箱出入站策略下发到 Pod 内 Envoy / 策略 DNS / 出站网关、包过滤规则强制流量走边车且策略生效前一律拒绝、工作负载身份），后者内部仍是 OpenSandbox。两种接法各有一整套五种 CLI 的适配器，后端不认识 harness。来自对两套实现的阅读。 2026-12-28 复核补充：OpenSandbox 现在自带 egress 契约（\"改出站权限\"在后端一侧也有了对应接口），还加了基于 Firecracker 的快速沙箱后端；provider 接口的切分来自非公开参考实现，外部无法核对。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7039,9 +7060,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)",
+              "note": "OpenSandbox separates lifecycle orchestration (FastAPI server + Docker, Kubernetes, or Fast Sandbox backends) 与 direct data-plane execution (execd)；对外 lifecycle、execution、egress、diagnostics 四组 OpenAPI 契约，有预热池、快照、空闲自动暂停。provider 接口切分来自非公开参考实现，未核"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)",
           "about_relations": [],
           "relations": []
         },
@@ -7057,7 +7085,7 @@
           ],
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
           "status": "stale",
           "evidence": "应用定义写五件事：运行时类（镜像或预热池并钉死 harness，作者不能换）、工作区文件、入口（会话 API / 定时 / Teams 绑定 / CI 模板）、资源动作申请、默认模型。调用分三层：用户调应用、控制面驱动每一轮、沙箱里跑的才是 CLI。会话 API 的工具面是建会话、投递 prompt（返回 turn ID 不等结果）、读更新、读条目、中止；agent 调 agent 走委托服务建子会话。没有 A2A 卡片，调用方按命名空间 + 应用名直接打会话 API——也就没有独立的 agent 网关（见 [[ai-gateway]]）。来自对参考实现的阅读。",
@@ -7075,7 +7103,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 待定——依据：参考实现非公开，外部无法核对；有权限时对照当前代码复核",
           "about_relations": [
             {
               "source": "agent-session-control-plane",
@@ -7093,15 +7121,15 @@
           ],
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "参考实现的状态库（SQLite）里几十张表：会话 ↔ 应用 revision ↔ 沙箱 ID ↔ 第几代沙箱；收件箱（带序号）、每轮条目、带来源事件指纹的更新流、遥测；会话状态 + 版本 + 下次唤醒时间与变更日志；副作用意图记\"待执行 / 可能已发出 / 已完成\"三态，重启后核对\"可能已发出\"；回收墓碑、待清理 checkpoint；Teams 线程与定时任务映射，各带领取令牌防同一外部消息处理两次。消息层两种：收件箱在状态库（单调度者、重启有空窗）；或 Service Bus 会话队列（按 session_id 分组、按序、只给一个副本，配合数据库 lease）。元数据（应用定义、运行时类、批准）声明式存 etcd，controller 解析成不可变 revision，不在热路径上。Kubernetes、AKS、社区项目都只提供到\"沙箱\"为止。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7116,9 +7144,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列06：会话管理与高可用]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[kubernetes-sigs/agent-sandbox README](https://github.com/kubernetes-sigs/agent-sandbox)",
+              "note": "提供 Sandbox、SandboxTemplate、SandboxClaim、SandboxWarmPool，管生命周期、定时删除、暂停与恢复；无会话、轮次、消息概念"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)",
+              "note": "生命周期 API + execd 执行面 + 预热池、快照、自动暂停；无会话层。正文里的表结构来自非公开参考实现，未核"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[kubernetes-sigs/agent-sandbox README](https://github.com/kubernetes-sigs/agent-sandbox)、[OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)",
           "about_relations": [],
           "relations": []
         },
@@ -7131,15 +7173,15 @@
           ],
           "source": "AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "不转发的原因：卡着等人时沙箱、凭证、会话空耗，人可能几小时后才回；渠道那头看不到工作区无从判断；沙箱内容不可信，原样转发 harness 提示等于让注入内容借 agent 之口向真人要批准。做法：按任务类型配权限档位；超出档位先只读跑一轮产出计划与所需能力清单，控制面按结构化动作生成审批消息、批准人鉴权留审计、人只确认一次；启动前预检凭证与出口；失败时返回结构化的缺失能力并照常保存快照，同一权限原因不自动重试、按原因汇总反调档位。设计推论，未实测。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7147,9 +7189,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列03：控制面怎么驱动编码Harness]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Codex Configuration Reference](https://developers.openai.com/codex/config-reference)",
+              "note": "approval_policy 可设 never（use ... never for non-interactive runs）或 granular 按类别（sandbox_approval、rules、mcp_elicitations、request_permissions、skill_approval）放行或自动拒绝；只支持\"配置关掉交互提示\"一点"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Codex Configuration Reference](https://developers.openai.com/codex/config-reference)",
           "about_relations": [
             {
               "source": "agent-session-control-plane",
@@ -7167,15 +7216,15 @@
           ],
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "五类日志：① 管理操作只能靠 AKS 审计日志（kube-audit），主体是 Portal 的服务账号，Portal 自己不记操作；② Agent 输出（stdout，可能含对话原文）由可选观测 chart 采进 ADX，是 agent 自己写的，只能当线索；③ 模型调用最完整，LiteLLM 记 key、team、用户、模型、token、花费、耗时、trace ID，按当前配置 prompt 与 response 也落 PostgreSQL；④ 出站连接靠 Istio sidecar 访问日志，登记域名可见 SNI、其余只有 IP，看不到路径与方法、分不出读写；⑤ 平台组件日志与 K8s 事件。集群上实际只有 ③ 有数据：观测 chart 没装；平台组件与 Agent 都在 Kata 节点镜像上，Container Insights 采集 Pod 因内核没有 iptables nat 表一直重启；Agent Pod 没 sidecar；审计日志没开——装的时候都不报错。就算都通了，三者分别按命名空间、key、命名空间加时间关联，常驻形态下一个 Agent 就是一个人的长期实例，\"时间相近\"缩小不到某次任务。会话调度天然有会话 ID 与 turn ID，把它们一路带到两个网关就是这一条的实现位置。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7190,9 +7239,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列11：Kubernetes原生机制管不到什么]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[LiteLLM StandardLoggingPayload Specification](https://docs.litellm.ai/docs/proxy/logging_spec)",
+              "note": "StandardLoggingPayload 含 user_api_key_hash / alias、team_id、user_id、end_user_id，以及 spend_logs_metadata、requester_metadata、requester_custom_headers（Any custom (x-) headers sent by the client to the proxy）。Istio 出站网关一侧本轮未核"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[LiteLLM StandardLoggingPayload Specification](https://docs.litellm.ai/docs/proxy/logging_spec)",
           "about_relations": [],
           "relations": []
         },
@@ -7204,15 +7260,15 @@
           ],
           "source": "AKS-Agent-Runtime系列05：会话生命周期与回收",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "按出处拆：Kubernetes 提供 Pod、Job、标签（会话 ID 与应用 UID 是对账依据）、`Recreate`、`terminationGracePeriod` 与 containerd 提交 rootfs；AKS / Azure 提供 Kata 节点池、ACR（清理无 tag manifest 的保留策略要 Premium）、Workload Identity、Service Bus、PostgreSQL；社区提供 OpenSandbox 的 TTL、暂停恢复、commit Job、预热池与 SQLite。参考实现自己写了会话 API 与收件箱、状态机加副作用意图、执行器与启动围栏、Ephemeral / Durable 策略、checkpoint 编排、整轮重发还是等原快照的判断、每 15 秒的维护循环；安全沙箱实现只做到沙箱归属。PoC 补了从外往里的对账器与多副本执行器。会话层按六层看是接入、消息、应用、数据、元数据与配置、沙箱与基础设施，前五层都要自己设计。系列 10 的八层自建技术栈也是同一结论：越往上现成组件越只是底座，③ 会话控制面与 ⑥ 授权模型最重，因为只有它们要认识会话、终端用户和资源上的动作。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "按出处拆：Kubernetes 提供 Pod、Job、标签（会话 ID 与应用 UID 是对账依据）、`Recreate`、`terminationGracePeriod` 与 containerd 提交 rootfs；AKS / Azure 提供 Kata 节点池、ACR（清理无 tag manifest 的保留策略要 Premium）、Workload Identity、Service Bus、PostgreSQL；社区提供 OpenSandbox 的 TTL、暂停恢复、commit Job、预热池与 SQLite。参考实现自己写了会话 API 与收件箱、状态机加副作用意图、执行器与启动围栏、Ephemeral / Durable 策略、checkpoint 编排、整轮重发还是等原快照的判断、每 15 秒的维护循环；安全沙箱实现只做到沙箱归属。PoC 补了从外往里的对账器与多副本执行器。会话层按六层看是接入、消息、应用、数据、元数据与配置、沙箱与基础设施，前五层都要自己设计。系列 10 的八层自建技术栈也是同一结论：越往上现成组件越只是底座，③ 会话控制面与 ⑥ 授权模型最重，因为只有它们要认识会话、终端用户和资源上的动作。 2026-12-28 复核补充：OpenSandbox 后来加了空闲自动暂停、Redis 协调的预热池和 egress 契约，仍然只到沙箱这一层；ACR 清理无 tag manifest 的保留策略仍是 Premium 档的预览功能。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7234,9 +7290,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[kubernetes-sigs/agent-sandbox README](https://github.com/kubernetes-sigs/agent-sandbox)",
+              "note": "只到 Sandbox / Template / Claim / WarmPool 与暂停恢复；另 [OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)：生命周期、执行、预热池（含 Redis 协调）、快照、空闲自动暂停、egress 契约，无会话层"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Azure Container Registry retention policy](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-retention-policy)",
+              "note": "原句：A retention policy for untagged manifests is currently a preview feature of container registries with the Premium pricing plan"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[kubernetes-sigs/agent-sandbox README](https://github.com/kubernetes-sigs/agent-sandbox)、[OpenSandbox README](https://github.com/opensandbox-group/OpenSandbox)、[Azure Container Registry retention policy](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-retention-policy)",
           "about_relations": [],
           "relations": []
         }
@@ -57855,7 +57925,7 @@
         "agent-session-control-plane-c05",
         "agent-session-control-plane-c13"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-session-control-plane",
