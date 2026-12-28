@@ -11297,11 +11297,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.56,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 4
+        "可用": 1,
+        "待验证": 3
       },
       "claims": [
         {
@@ -11403,15 +11403,15 @@
           ],
           "source": "Voice-Live系列08：应答门控",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "级联流水线 ASR→NLU→DM→NLG→TTS 中的 Dialog Manager 层，在 Voice Live `create_response=true` 默认配置下被折叠成一个布尔开关（VAD 判停即开轮）。应答门控是把 DM 重新展开：EOU（说完了没）→ LLM judge（答完了没）→ 跨轮状态规则（要不要致谢）→ 分档内容源（说什么），配两段式提交状态机（LISTENING→PENDING→COMPLETE）。十三步完整流程在 Voice Live 事件流上的三段对应：门控段（VAD→EOU→judge→提交→竞态复查，全在应用侧）、开轮生成段（组装约束→response.create→推理→TTS/viseme）、播出段（播放→打断→response.done→acked 复位）——级联流水线各层与 Realtime 事件的映射表。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -11419,9 +11419,16 @@
               "stance": "支持",
               "source": "[[Voice-Live系列08：应答门控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "create_response 默认 true，判停后自动开轮；可关"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
           "about_relations": [],
           "relations": []
         }
@@ -20054,11 +20061,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.63,
+      "avg_confidence": 0.68,
       "grade_counts": {
         "已验证": 1,
-        "可用": 1,
-        "待验证": 3
+        "可用": 2,
+        "待验证": 2
       },
       "claims": [
         {
@@ -20100,15 +20107,15 @@
           ],
           "source": "Voice-Live系列08：应答门控",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Azure `azure_semantic_vad` 的官方定义是\"用语义语音模型判断用户开始与停止说话，在噪音环境下更稳健\"——解决的是**起止检测的噪音鲁棒性**；\"这句话完整了没\"是另配的子对象 `end_of_utterance_detection`。只开 `azure_semantic_vad` 不配 EOU 块，停顿仍按 `silence_duration_ms` 一刀切。对照 OpenAI `semantic_vad`（模型内置、仅 gpt-realtime、`eagerness` 参数）——名似层异。另：API 默认不开 EOU 而官方 Agent quickstart 开着（`azure_semantic_vad` + `semantic_detection_v1_multilingual`）——\"推荐配置≠默认值\"；默认不开的三条推断理由（与 Realtime API 默认一致/语言覆盖有限/短指令场景 timeout 不利）系文章自标推断（置信度 0.6）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -20116,9 +20123,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列08：应答门控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "azure_semantic_vad 定义为噪音下更稳健的起止检测；end_of_utterance_detection 为可选子对象"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "semantic_vad 仅 gpt-realtime / gpt-realtime-mini，eagerness 仅限 semantic_vad；azure_semantic_vad 适用所有模型"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)、[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
           "about_relations": [
             {
               "source": "end-of-turn-detection",
@@ -20166,15 +20187,15 @@
           ],
           "source": "Voice-Live系列08：应答门控",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "EOU 不是独立 session 字段，三种 VAD 类型都能挂。`threshold_level`：low/medium/high/default（default=medium；官方原话 \"With a lower setting the probability the sentence is complete will be higher\"——low 手快、high 保守）；`model` 二选一：`semantic_detection_v1` 仅英语、multilingual 十种语言，其他语言被忽略等于没配。字段名坑：早期 preview（2025-05-01）写 `threshold: 0.01`/`timeout: 2`（浮点/秒），GA 2026-04-10 是 `threshold_level`/`timeout_ms`——配错服务端可能静默忽略，按 api-version 对照 API Reference。Agent 模式可预置于 metadata `microsoft.voice-live.configuration`。生效核验：`session.updated` 回显 EOU 子对象 + `speech_stopped`→下一次 `speech_started` <3s 比例（误判完成率）下降。（官方 API Reference 原文核对）",
+          "status": "active",
+          "evidence": "EOU 不是独立 session 字段，三种 VAD 类型都能挂。`threshold_level`：low/medium/high/default（default=medium；官方原话 \"With a lower setting the probability the sentence is complete will be higher\"——low 手快、high 保守）；文本型 `model` 二选一：`semantic_detection_v1` 仅英语、multilingual 十种语言，其他语言被忽略等于没配；2026-06-01-preview 另增音频型 `smart_end_of_turn_detection`（同样用 `threshold_level` 与 `timeout_ms`）。字段名坑：早期 preview（2025-05-01）写 `threshold: 0.01`/`timeout: 2`（浮点/秒，官方旧版文档页已下线，本条按早期经验保留），2025-10-01 及之后的版本是 `threshold_level`/`timeout_ms`——配错服务端可能静默忽略，按 api-version 对照 API Reference。Agent 模式可预置于 metadata `microsoft.voice-live.configuration`。生效核验：`session.updated` 回显 EOU 子对象 + `speech_stopped`→下一次 `speech_started` <3s 比例（误判完成率）下降。（官方 API Reference 原文核对）",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-09-24",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -20189,9 +20210,30 @@
               "stance": "支持",
               "source": "[Voice Live API reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
               "note": "turn_detection 内的 EOU 字段"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "RealtimeEOUDetection：threshold_level 四档、timeout_ms 默认 1000、model 两种及语言范围"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "新增 model=smart_end_of_turn_detection（音频型），EOU 不再只有两个文本型 model"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API Reference 2025-10-01](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2025-10-01)",
+              "note": "2025-10-01 版已是 threshold_level / timeout_ms，字段改名早于 2026-04-10"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)、[Voice Live API Reference 2025-10-01](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2025-10-01)",
           "about_relations": [],
           "relations": []
         },
@@ -20203,15 +20245,15 @@
           ],
           "source": "Voice-Live系列15：realtime模型与数字人",
           "first_seen": "2026-10-05",
-          "last_updated": "2026-10-08",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "realtime 在生产会话形状下被拒，报文明说 \"Text-based end-of-utterance detection requires a local speech recognizer and is only supported on cascaded pipelines\"——SDK 里 EoU 是两个类，此前用的是只有级联才有的文本型。同一会话只换 EoU：原生 `gpt-realtime-2.1` / `1.5` 与 BYOM realtime profile 文本型拒、音频型收；原生 chat 模型与 BYOM chat profile 两种都收。分段对照（20 ms 帧实时喂、模型固定 chat）：文本型声称的\"更干净、更少碎片\"优势没有出现，带 1.2 s 停顿的输入两边都切两段、转写逐字相同；音频型默认晚约 0.3～0.5 s，`timeout_ms` 1000 即持平（−0.16～+0.20 s），**700 反而合并成一段并推迟到 9 s、行为变质——不是越小越快**。坑：中文素材用 macOS `say` 合成两边都不干净，换成产品实际用的 Azure TTS 合成后持平，素材问题会伪装成被测对象的差异。决策：统一到音频型 @1000 ms、删掉文本型分支与为它存在的管线开关。本页首条 Claim\"音频原生是新增不是替换\"在 Azure 上获得具体形态：两种实现并存，但可达性让音频型成为默认。方法学：从一次失败推\"realtime 不可能\"是本轮连错三次的同一毛病，正确做法是把 SDK 同类型列全各测一次。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "active",
+          "evidence": "realtime 在生产会话形状下被拒，报文明说 \"Text-based end-of-utterance detection requires a local speech recognizer and is only supported on cascaded pipelines\"——SDK 里 EoU 是两个类，此前用的是只有级联才有的文本型。同一会话只换 EoU：原生 `gpt-realtime-2.1` / `1.5` 与 BYOM realtime profile 文本型拒、音频型收；原生 chat 模型与 BYOM chat profile 两种都收。分段对照（20 ms 帧实时喂、模型固定 chat）：文本型声称的\"更干净、更少碎片\"优势没有出现，带 1.2 s 停顿的输入两边都切两段、转写逐字相同；音频型默认晚约 0.3～0.5 s，`timeout_ms` 1000 即持平（−0.16～+0.20 s），**700 反而合并成一段并推迟到 9 s、行为变质——不是越小越快**。坑：中文素材用 macOS `say` 合成两边都不干净，换成产品实际用的 Azure TTS 合成后持平，素材问题会伪装成被测对象的差异。决策：统一到音频型 @1000 ms、删掉文本型分支与为它存在的管线开关。本页首条 Claim\"音频原生是新增不是替换\"在 Azure 上获得具体形态：两种实现并存，但可达性让音频型成为默认。方法学：从一次失败推\"realtime 不可能\"是本轮连错三次的同一毛病，正确做法是把 SDK 同类型列全各测一次。 2026-12-28 复核补充：音频型 `smart_end_of_turn_detection` 自 2026-06-01-preview 起出现在 Voice Live API Reference，2026-04-10 版里没有；文本型与音频型的划分官方有定义，可达性与分段等价性仍只来自上面的实测。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-05",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -20219,9 +20261,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列15：realtime模型与数字人]]",
               "note": "n=5（五组合可达性矩阵 + 分段对照，每种配置 1 次）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "音频型 smart_end_of_turn_detection 直接作用于输入音频流，与文本型 RealtimeEOUDetection 并列"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "音频型在 2026-06-01-preview 才新增，2026-04-10 版 Reference 无此项"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
           "about_relations": [],
           "relations": []
         }
@@ -46962,11 +47018,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 9,
-      "avg_confidence": 0.59,
+      "avg_confidence": 0.67,
       "grade_counts": {
         "已验证": 2,
-        "可用": 0,
-        "待验证": 7
+        "可用": 3,
+        "待验证": 4
       },
       "claims": [
         {
@@ -47111,15 +47167,15 @@
           ],
           "source": "Voice-Live系列04：GPT-Live-1对数字人方案的影响",
           "first_seen": "2026-09-19",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "传输层（WebSocket/WebRTC/RTP）本来就是全双工的；半双工的根源在模型/对话层的轮次状态机——系统只有\"听\"和\"说\"两个状态。GPT-Live-1 把判停、打断、附和原生化为模型能力（Full Duplex Bench 比 GPT-Realtime-2.1 高约 30 个百分点），是\"端到端架构将 Turn-Taking 内化为模型能力\"论断在全双工方向的最新证据层；对数字人场景 AEC 从可选变必选。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "传输层（WebSocket/WebRTC/RTP）本来就是全双工的；半双工的根源在模型/对话层的轮次状态机——系统只有\"听\"和\"说\"两个状态。GPT-Live 系列（首发为 GPT-Live-1，已标为弃用并迁往 GPT-Live-1.1）把判停、打断、附和原生化为模型能力（OpenAI 自报 Full Duplex Bench 比 GPT-Realtime-2.1 高 30 个百分点），是\"端到端架构将 Turn-Taking 内化为模型能力\"论断在全双工方向的最新证据层；对数字人场景 AEC 从可选变必选。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -47127,9 +47183,30 @@
               "stance": "支持",
               "source": "[[Voice-Live系列04：GPT-Live-1对数字人方案的影响]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use GPT-Live in a voice agent (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/gpt-live-integration)",
+              "note": "realtime 协议为 turn-based 且可配置 turn detection，Live 协议为 full duplex"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenAI GPT-Live-1 发布文章](https://openai.com/index/introducing-gpt-live-1-in-the-api)",
+              "note": "Full Duplex Bench 比 GPT-Realtime-2.1 高 30 个百分点；GPT-Live-1 非 turn-based 但原生支持 turn detection"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[GPT-Live-1 Model](https://developers.openai.com/api/docs/models/gpt-live-1)",
+              "note": "gpt-live-1 已 Deprecated，2027-06-01 下线，迁移到 gpt-live-1.1"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Use GPT-Live in a voice agent (preview)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/gpt-live-integration)、[OpenAI GPT-Live-1 发布文章](https://openai.com/index/introducing-gpt-live-1-in-the-api)、[GPT-Live-1 Model](https://developers.openai.com/api/docs/models/gpt-live-1)",
           "about_relations": [],
           "relations": []
         },
@@ -47141,15 +47218,15 @@
           ],
           "source": "Voice-Live系列08：应答门控",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "\"Turn-Taking≠端点检测\"的最强续证：把一个布尔开关拆成四问——说完了没（EOU 模型/Speech 层/几十 ms）、答完了没（LLM judge/应用层/几百 ms~1s 且知道任务）、要不要致谢（跨轮状态规则/零时延）、说什么（分档内容源+代码校验）；混在一起就退回布尔开关。判停（VAD）→开轮（create_response）→生成（LLM）是三个独立决策点，Voice Live 把判停与开轮在协议上拆开。两段式提交状态机（LISTENING→PENDING→COMPLETE）：T1 试探性预生成不出声、T2 确认后播出、之间用户开口即丢弃，阈值按说话人 95 分位自适应——\"把判断延迟藏进用户自己的停顿里\"是延迟工程治体感的第三实例（与 VL03 思考过渡语、interim_response 同族）。度量与演进：误判完成率（COMPLETE 后 3s 内 speech_started 比例）/完成延迟/致谢重复率三指标，事件流回放到不同阈值组合画曲线选拐点（与 LiveKit eot-bench 同思路）；演进顺序：规则+两段式 → EOU+拉长 silence（1200~1500ms）→ LLM judge → 音频原生模型——\"话轮判停是决策参数而非技术延迟\"的度量方法补充。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -47157,9 +47234,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列08：应答门控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "create_response 与判停（turn_detection 类型）是独立字段，默认 true"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+              "note": "关掉 turn_detection 后由客户端触发每次 response；interim_response 填补等待"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)、[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
           "about_relations": [],
           "relations": []
         },
@@ -47171,15 +47262,15 @@
           ],
           "source": "Voice-Live系列09：脚本朗读的机制化",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "`pre_generated_assistant_message` 读题\"算不算一个 turn\"要按三种\"轮\"分开看：作**生成轮次（response）**算——仍是一次 `response.create`，事件流照常、同一时刻只能有一个活跃 response 的约束照常、\"`response.created` 次数等于读题次数\"的验证标准照常，只是模型推理空转、`input_tokens` 为 0；作**对话历史里的 assistant 轮**算——以一条 `role: assistant` 的 message item 落进 conversation，与模型自己生成的回答无区别；作**语音轮（`turn_detection` 里的 turn）**不算——那个 turn 指用户这一段话的起止。中途把整段内容交给模型时历史主线是完整的（system item、每次读出的题目与 nudge、候选人每段转写），不在历史里的有四类：per-turn `instructions`（只在那一个 response 内生效）、后端 judge 的判断过程（只有被说出的 nudge 进了历史）、被打断截掉的部分（`auto_truncate` 截到用户实际听到的位置，`pre_generated` 被打断同样如此）、重连之前的一切（新会话历史清零，要延续得用 `conversation.item.create` 回放）。一个实际风险：**历史完整正是 prompt 约束读法漂掉的原因**——到中后段这段历史看起来就是一场进行中的面试，模型一旦拿到自由轮次第一反应很可能是出下一题或致谢；切回自由轮次时要在 `response.create` 上带明确的 per-turn `instructions`（模型模式）或先塞一条 system item 说明\"接下来是自由问答，不要再出题\"（两种模式都可），不要指望它从历史里自己读懂阶段切换。这是本页\"Turn-Taking ≠ 端点检测\"的又一层：端点之外的\"轮\"本身就不是一个对象。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -47187,9 +47278,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列09：脚本朗读的机制化]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "pre_generated_assistant_message 是 response.create 参数，绕过模型文本推理，消息进入对话历史"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "Turn detection 指检测用户何时开始和停止说话"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)、[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
           "about_relations": [],
           "relations": []
         },
@@ -47201,15 +47306,15 @@
           ],
           "source": "Voice-Live系列06：轮次控制的五道关卡",
           "first_seen": "2026-10-03",
-          "last_updated": "2026-10-04",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "实测时序：`response.done status=completed` 后 10 ms 候选人开口触发 `speech_started`，随后连续说 5.1 秒 Azure 没有任何事件。根因是**投递与播放的时间尺度不同**——Azure 在 783 ms 内投递了 4275 ms 的音频，候选人开口时服务端眼里早已没有\"正在进行的 response\"，要截断的内容全在**客户端播放队列**里，服务端碰不到。所以「取消正在播的 response」这一判起动作在 WS PCM 路上不成立。限定范围：数字人在场时音频走 WebRTC 音轨、RTP 由 Azure 持续推送可随时停，机制不同，原结论在那条路上很可能成立但未测（有形象时不发 `response.audio.delta`，实验做不出来）。产品侧后果是「候选人插话要不要掐掉已排队音频」变成纯客户端决定，该项目选择不掐（重叠最多约 4 秒，听两个声音比漏半道题可接受）。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "active",
+          "evidence": "实测时序：`response.done status=completed` 后 10 ms 候选人开口触发 `speech_started`，随后连续说 5.1 秒 Azure 没有任何事件。根因是**投递与播放的时间尺度不同**——Azure 在 783 ms 内投递了 4275 ms 的音频，候选人开口时服务端眼里早已没有\"正在进行的 response\"，要截断的内容全在**客户端播放队列**里，服务端碰不到。所以「取消正在播的 response」这一判起动作在 WS PCM 路上不成立。限定范围：数字人在场时音频走 WebRTC 音轨、RTP 由 Azure 持续推送可随时停，机制不同；官方 Reference 注明 `output_audio_buffer.clear` 目前只在 avatar 模式支持（清除服务端已排队的音频与视频），说明这条路上服务端确有可截断的队列，本条结论在那条路上不一定成立，仍未实测（有形象时不发 `response.audio.delta`，实验做不出来）。产品侧后果是「候选人插话要不要掐掉已排队音频」变成纯客户端决定，该项目选择不掐（重叠最多约 4 秒，听两个声音比漏半道题可接受）。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-03",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -47224,9 +47329,23 @@
               "stance": "限定",
               "source": "作者判断",
               "note": "只对 WS PCM 下行成立，数字人 WebRTC 音轨未测"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "官方客户端在 speech_started 时跳过客户端已排队的播放音频"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
+              "note": "output_audio_buffer.clear 仅 avatar 模式支持，服务端有待播队列的是数字人路径"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)、[Voice Live API Reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
           "about_relations": [],
           "relations": []
         },
@@ -48628,15 +48747,15 @@
           ],
           "source": "2026-04-27-噪声环境下的VAD与语义端点检测",
           "first_seen": "2026-04-27",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
+          "status": "active",
           "evidence": "Semantic VAD 本质只判断\"用户这一轮说话什么时候结束\"，不决定\"要不要打断 AI\"。打断 = VAD 事件（speech_started）+ Interrupt Controller + 流式 TTS 控制。eagerness 参数只调 end-of-turn 阈值，不控制打断行为。 2026-09-25 范围限定（Voice Live 系列08）：本条对象是 **OpenAI `semantic_vad`**（模型内置、仅 gpt-realtime），成立；Azure `azure_semantic_vad` 是另一回事——官方定义为\"噪音下更稳健的起止检测\"，完整性判断（EOU）是另配的 `end_of_utterance_detection` 子对象，见对照 Claim 与 [[end-of-turn-detection]]。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-04-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -48651,9 +48770,16 @@
               "stance": "支持",
               "source": "[developers.openai.com/api/docs/guides/realtime-vad](https://developers.openai.com/api/docs/guides/realtime-vad)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenAI Voice activity detection (VAD)](https://developers.openai.com/api/docs/guides/realtime-vad)",
+              "note": "semantic_vad 是判断用户说完的语义分类器；eagerness 调最大等待超时；interrupt_response 独立"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[OpenAI Voice activity detection (VAD)](https://developers.openai.com/api/docs/guides/realtime-vad)",
           "about_relations": [
             {
               "source": "end-of-turn-detection",
@@ -48732,15 +48858,15 @@
           ],
           "source": "Voice-Live系列06：轮次控制的五道关卡",
           "first_seen": "2026-09-23",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "Voice Live 实际有三种 VAD 归属两层：OpenAI `semantic_vad`（模型内置、仅 gpt-realtime、`eagerness`）与 Azure `azure_semantic_vad(_multilingual)`（Azure Speech 层、全模型可用）名似层异；只开 `azure_semantic_vad` 不配 EOU 块，停顿仍按 `silence_duration_ms` 一刀切。打断与开轮相互独立：`interrupt_response` 与 `create_response` 是两个正交的编排层开关——不需要为\"应用全权控制开轮\"关掉整个 VAD。反向实例（VL07 生产复现）：`interrupt_response=true` 下任何被判为语音的声音（含数字人回声）都会打断播报并开新一段用户发言、再触发一次开轮——\"完整打断需 6 组件协同\"的反向印证：打断链路每一环都可能被噪音/回声劫持，数字人场景需 Live-Reference AEC 治源头。",
+          "status": "active",
+          "evidence": "Voice Live 实际有三种 VAD 归属两层：OpenAI `semantic_vad`（模型内置、仅 gpt-realtime、`eagerness`）与 Azure `azure_semantic_vad(_multilingual)`（Azure Speech 层、全模型可用）名似层异；只开 `azure_semantic_vad` 不配 EOU 块，停顿仍按 `silence_duration_ms` 一刀切。打断与开轮相互独立：`interrupt_response` 与 `create_response` 是两个正交的编排层开关（Voice Live 文档注明 `interrupt_response` 只在 `azure_semantic_vad` 与 `azure_semantic_vad_multilingual` 类型下可用）——不需要为\"应用全权控制开轮\"关掉整个 VAD。反向实例（VL07 生产复现）：`interrupt_response=true` 下任何被判为语音的声音（含数字人回声）都会打断播报并开新一段用户发言、再触发一次开轮——\"完整打断需 6 组件协同\"的反向印证：打断链路每一环都可能被噪音/回声劫持，数字人场景需 Live-Reference AEC 治源头。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-09-23",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -48776,9 +48902,23 @@
               "stance": "支持",
               "source": "[learn.microsoft.com/en-us/azure/ai-services/speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "azure_semantic_vad 适用所有模型；create_response / interrupt_response 为独立字段"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "interrupt_response 仅 azure_semantic_vad 类型可用（server_vad 与 semantic_vad 下不可用）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
           "about_relations": [
             {
               "source": "end-of-turn-detection",
@@ -57243,11 +57383,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 6,
-      "avg_confidence": 0.54,
+      "avg_confidence": 0.71,
       "grade_counts": {
         "已验证": 0,
-        "可用": 1,
-        "待验证": 5
+        "可用": 5,
+        "待验证": 1
       },
       "claims": [
         {
@@ -57258,15 +57398,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Foundry 语音 agent：Prompt Agent 打开 Voice mode，配置存在 agent metadata 里，几乎零代码，但大脑在 agent 侧、会话 `instructions` 不可用、架构是级联。Hosted + Voice Live：自己的代码在容器里调 Voice Live、暴露 `invocations_ws`，planner 与模型自控，但重连与续传要自己做。直接调 Voice Live API：自己的后端建会话，每一轮都能介入，代价是轮次控制成了一门工程。Voice Live 本身被官方画成 \"Voice Live API / Agent Platform\"，所有路线都能把推理和工具委派给 Foundry agent 或自带后端。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Foundry 语音 agent：在 Foundry 里建 `kind: voice` 的语音 agent（或给 Prompt Agent 打开 Voice mode 并把配置存进 agent metadata），几乎零代码，提示词、轮次检测等配置存在 agent 定义里；架构（realtime 或级联）由所选模型决定。经 Voice Live 连接 agent 时，指令在 agent 侧而不是会话代码里。Hosted + Voice Live：自己的代码跑在托管容器里，要么暴露 `invocations_ws` 自己处理原始音频，要么只收发文本与对话控制事件、由受管语音包装交给 Voice Live 做识别与合成；planner 与模型自控，但重连与续传要自己做。直接调 Voice Live API：自己的后端建会话，每一轮都能介入，代价是轮次控制成了一门工程。Voice Live 本身被官方画成 \"Voice Live API / Agent Platform\"，所有路线都能把推理和工具委派给 Foundry agent 或自带后端。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57281,9 +57421,30 @@
               "stance": "支持",
               "source": "[[Voice-Live系列14：模型接入的三条路径]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+              "note": "Foundry 语音 agent 是 kind=voice 的专用定义，架构（realtime 或级联）由所选模型决定，含 instructions、turn_detection 等"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Build a voice agent with hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent)",
+              "note": "Hosted 路线：容器内 invocations_ws 原始音频；或托管文本 agent 加受管语音包装"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
+              "note": "Voice Live 连接用 model 或 agent-name / agent-project-name 二选一"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)、[Build a voice agent with hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/build-voice-agent)、[Voice Live API Reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
           "about_relations": [],
           "relations": []
         },
@@ -57295,15 +57456,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-08",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "托管的语音 agent 适合\"一个能对话的 agent 加上声音\"；一旦业务要求控制每一轮——什么时候开口、说哪句原文、何时打断、网络差时怎么降级——就需要会话在自己手里。客户在 POC 阶段通常觉得托管够用，进入真实业务才发现要控制每一轮；答案是\"可能需要\"时，前期就按直接调 API 设计会话层，比后期迁出便宜得多。一个数字人面试案例：会话全部走 model 模式，Voice Live 只当\"一张嘴\"，追问由会话外的 judge 决定。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "active",
+          "evidence": "托管的语音 agent 适合\"一个能对话的 agent 加上声音\"；一旦业务要求控制每一轮——什么时候开口、说哪句原文、何时打断、网络差时怎么降级——就需要会话在自己手里（Foundry 语音 agent 虽可关闭服务端轮次检测、由客户端触发每次回答，但说哪句原文、网络降级这类控制仍要自己的会话层）。客户在 POC 阶段通常觉得托管够用，进入真实业务才发现要控制每一轮；答案是\"可能需要\"时，前期就按直接调 API 设计会话层，比后期迁出便宜得多。一个数字人面试案例：会话全部走 model 模式，Voice Live 只当\"一张嘴\"，追问由会话外的 judge 决定。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57318,9 +57479,16 @@
               "stance": "支持",
               "source": "[[Voice-Live系列14：模型接入的三条路径]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+              "note": "Foundry 语音 agent 可关闭服务端 turn detection，由客户端触发每次 response，逐轮控制在托管路线上也部分可行"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 待定——依据：[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
           "about_relations": [],
           "relations": []
         },
@@ -57332,15 +57500,15 @@
           ],
           "source": "Voice-Live系列14：模型接入的三条路径",
           "first_seen": "2026-10-05",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "直接调 Voice Live API 时，原生 `model=`、BYOM、agent 绑定按会话选，不是全产品统一一种。agent 的价值等于交给它的内容决定权：应用开轮 + 现成文本逐字读的会话里，挂 agent 反而丢 per-turn instructions、多一圈 runtime，应走 model 模式；需要追问、内容无法预写、多 persona 共享同一大脑的会话，才挂 agent。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57348,9 +57516,16 @@
               "stance": "支持",
               "source": "[[Voice-Live系列14：模型接入的三条路径]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API Reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
+              "note": "model 与 agent-name / agent-project-name 是每个连接的二选一参数，同一资源下可按会话选"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API Reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
           "about_relations": [],
           "relations": []
         },
@@ -57363,15 +57538,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Copilot Studio 一侧：DTMF、转人工、答录机检测、上下文交给坐席现成，但只在 Standard harness 上、与 D365 绑得紧、可调的轮次参数少，gpt-realtime 在 Global Standard 下的处理地域要先过合规。Voice Live 一侧：semantic VAD、降噪与回声消除、自定义音色、模型三档或 BYOM，有 Call Center Voice Agent Accelerator 模板起步，但 IVR 菜单、转人工、录音要基于 ACS Call Automation 自己写。Hosted Agent 现在也有官方的 Telephony integration 文档，可作为第三条路评估。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Copilot Studio 一侧：DTMF、转人工、答录机检测、上下文交给坐席现成，但只在 Standard harness 上、与 D365 绑得紧、可调的轮次参数少，gpt-realtime 在 Global Standard 下的处理地域要先过合规。Voice Live 一侧：semantic VAD、降噪与回声消除、自定义音色、模型三档或 BYOM，有 Call Center Voice Agent Accelerator 模板起步，但 IVR 菜单、转人工、录音要基于 ACS Call Automation 自己写。Foundry 语音 agent 现在也有官方的电话通道（Teams Phone 扩展、Twilio，SIP 为预览），可作为第三条路评估。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57379,9 +57554,37 @@
               "stance": "支持",
               "source": "[[Foundry-Agent与Copilot-Studio的选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use interactive voice response in your agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/voice-agents-tools-knowledge-mcp)",
+              "note": "Copilot Studio 语音 agent 在标准 harness 上，支持 DTMF、转接、上下文变量"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Real-time agents overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-realtime-voice-agents)",
+              "note": "GPT-Realtime 在 Global Standard 下可能跨地理处理数据"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use the Call Center Voice Agent Accelerator](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-telephony)",
+              "note": "Voice Live + ACS Call Automation 的呼叫中心模板"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Integrate telephony channels with a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/voice-agent-telephony-channels)",
+              "note": "Foundry 语音 agent 自带电话通道（Teams Phone 扩展、Twilio；SIP 预览）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Use interactive voice response in your agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/voice-agents-tools-knowledge-mcp)、[Real-time agents overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-realtime-voice-agents)、[Use the Call Center Voice Agent Accelerator](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-telephony)",
           "about_relations": [
             {
               "source": "voice-agent-build-approach",
@@ -57405,15 +57608,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "数字人（照片级 avatar 的实时视频加口型）是 Azure Speech 的能力，入口是 Voice Live 会话里的 avatar 或 Speech SDK 的实时 avatar API。给 Copilot Studio agent 做数字人：前端用 Speech SDK 转写，文本经 Direct Line（Standard）或 M365 Agents SDK 发给 agent，回复交给实时 avatar 合成。代价：三段各一跳、延迟最高；没有 Voice Live 内置的轮次能力；回复整段返回；接不进 Voice Live 的 agent 绑定；匿名访客只能走 Direct Line 且只适用 Standard。数字人本身就是产品时，走 Voice Live + Foundry Prompt Agent。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "数字人（照片级 avatar 的实时视频加口型）是 Azure Speech 的能力，入口是 Voice Live 会话里的 avatar 或 Speech SDK 的实时 avatar API。给 Copilot Studio agent 做数字人：前端用 Speech SDK 转写，文本经 Direct Line（Standard）或 M365 Agents SDK 发给 agent，回复交给实时 avatar 合成。代价：三段各一跳、延迟最高；没有 Voice Live 内置的轮次能力；回复整段返回；接不进 Voice Live 的 agent 绑定；匿名访客只能走 Direct Line 且只适用 Standard。数字人本身就是产品时，走 Voice Live + Foundry Prompt Agent。 2026-12-28 复核补充：Foundry 语音 agent 的配置里已经直接支持 avatar；官方文档里没有找到 Copilot Studio 提供内置数字人的说明。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57428,9 +57631,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列05：两类数字人头像]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Text to speech avatar overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/what-is-text-to-speech-avatar)",
+              "note": "数字人（TTS avatar）是 Azure Speech 的能力"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+              "note": "Foundry 语音 agent 在配置里可直接启用 avatar（Voice Live + Foundry agent 路径）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Text to speech avatar overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/what-is-text-to-speech-avatar)、[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
           "about_relations": [
             {
               "source": "voice-agent-build-approach",
@@ -60044,7 +60261,7 @@
         "voice-agent-build-approach-c04",
         "voice-agent-build-approach-c05"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "copilot-studio",
@@ -65233,7 +65450,7 @@
         "voice-agent-build-approach-c04",
         "voice-agent-build-approach-c05"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "voice-agent-build-approach",
