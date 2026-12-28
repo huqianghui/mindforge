@@ -96,15 +96,12 @@
 <text x="1112" y="492" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">问答（/wiki-query），</text>
 <text x="1112" y="516" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">可按等级、状态筛</text>
 <circle cx="1101" cy="535" r="2.6" fill="#d08c2b"/>
-<text x="1112" y="540" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">方案助手：待验证、stale 的</text>
-<text x="1112" y="564" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">依据单列「用之前先核实」</text>
+<text x="1112" y="540" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">学习路径与题库</text>
+<circle cx="1101" cy="559" r="2.6" fill="#d08c2b"/>
+<text x="1112" y="564" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">周报，网站的洞察与建议</text>
 <circle cx="1101" cy="583" r="2.6" fill="#d08c2b"/>
-<text x="1112" y="588" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">学习路径与题库</text>
-<circle cx="1101" cy="607" r="2.6" fill="#d08c2b"/>
-<text x="1112" y="612" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">周报，网站的洞察与建议</text>
-<circle cx="1101" cy="631" r="2.6" fill="#d08c2b"/>
-<text x="1112" y="636" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">边按依据显示：有依据 /</text>
-<text x="1112" y="660" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">依据弱 / 无依据</text>
+<text x="1112" y="588" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">边按依据显示：有依据 /</text>
+<text x="1112" y="612" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">依据弱 / 无依据</text>
 <rect x="600" y="760" width="480" height="230" rx="14" fill="#fff" stroke="#7b5ea7" stroke-width="2" filter="url(#sh)"/>
 <path d="M600 774 a14 14 0 0 1 14 -14 h452 a14 14 0 0 1 14 14 v32 h-480 z" fill="#7b5ea7"/>
 <text x="616" y="791" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">⑥  反馈：带回新证据</text>
@@ -115,12 +112,10 @@
 <text x="622" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
 <text x="640" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">含义修订、降级、退役：次日 /daily-review 逐条裁决</text>
 <circle cx="621" cy="899" r="2.6" fill="#7b5ea7"/>
-<text x="632" y="904" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">方案实践回写（/solution-backfill）</text>
-<circle cx="621" cy="923" r="2.6" fill="#7b5ea7"/>
-<text x="632" y="928" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">冲突检测（/detect-conflict）</text>
-<circle cx="622" cy="947" r="10" fill="#d1495b"/>
-<text x="622" y="952" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
-<text x="640" y="952" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">人工审定：写明依据，算亲历</text>
+<text x="632" y="904" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">冲突检测（/detect-conflict）</text>
+<circle cx="622" cy="923" r="10" fill="#d1495b"/>
+<text x="622" y="928" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
+<text x="640" y="928" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">人工审定：写明依据，算亲历</text>
 <circle cx="855" cy="545" r="128" fill="#fff" stroke="#d9d2c3" stroke-width="2" stroke-dasharray="4 6"/>
 <text x="855" y="511" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#4f6d7a" font-weight="700" text-anchor="middle">LLM 只记证据</text>
 <text x="855" y="551" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" fill="#2a9d8f" font-weight="700" text-anchor="middle">脚本算等级</text>
