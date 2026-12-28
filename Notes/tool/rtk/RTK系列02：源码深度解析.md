@@ -17,6 +17,9 @@ tags:
 > 2. **本文：RTK 源码深度解析**（架构与实现）
 > 3. [RTK 系列 03：个性化优化引擎](RTK系列03：个性化优化引擎.md)（个人功能增强）
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**：文中"59 个内置过滤器"是写作时的数量。过滤器数量随版本变化，2026-12-26 主干 `src/filters` 下已有 62 个，下文三处已加标注；TOML 管道的设计本身没有变。
+
 [上一篇](RTK系列01：Rust-Token-Killer简介.md)从用户视角介绍了 RTK 的核心理念与使用方法。本文将深入 RTK 的 55K 行 Rust 源码，从系统架构、过滤策略、TOML DSL 引擎、安全机制到分析系统，全面解构这个 CLI Token 压缩工具的工程实现。
 
 ---
@@ -261,7 +264,7 @@ enum ParseState { Header, TestProgress, Failures, Summary }
 
 ### 策略 J：TOML DSL 管道（可变节省）
 
-59 个内置 TOML 过滤器的声明式 8 阶段管道。详见下一节。
+59 个（写作时；2026-12 主干 62 个）内置 TOML 过滤器的声明式 8 阶段管道。详见下一节。
 
 ### 令牌节省策略矩阵
 
@@ -347,7 +350,7 @@ on_empty = "terraform plan: ok"
 
 阶段 3 的 `match_output` 是**短路机制**——如果命令输出匹配预定义的成功模式（如 "No changes"），直接返回一条简短消息，跳过后续所有阶段。这是测试通过、构建成功等场景下实现 90%+ 压缩率的关键。
 
-### 5.5 59 个内置过滤器
+### 5.5 内置过滤器（写作时 59 个，2026-12 主干 62 个）
 
 涵盖构建（gcc、make、gradle、swift-build）、代码检查（biome、shellcheck、hadolint）、基础设施（terraform、helm、gcloud、ansible）、包管理器（brew、bundle、composer、poetry）、任务运行器（just、turbo、nx）、系统（df、du、ps、ping）等 7 个类别。
 
@@ -545,7 +548,7 @@ fn filter_output(input: &str) -> String
 |------|------|
 | **安全第一** | 三层回退永不阻塞、过滤器降级透传、SHA-256 完整性校验、TOCTOU 防护 |
 | **可观测性内建** | SQLite 追踪每条命令、gain/cost/session/discover 四维分析 |
-| **声明式扩展** | TOML DSL 8 阶段管道、59 个内置过滤器、零 Rust 代码添加支持 |
+| **声明式扩展** | TOML DSL 8 阶段管道、59 个（2026-12 主干 62 个）内置过滤器、零 Rust 代码添加支持 |
 | **一致性约束** | `run_filtered()` 强制统一签名、`automod` 自动发现、模块结构约定 |
 | **信息论思维** | 10 种专用过滤策略、Failure Focus、成功短路——最大化每 token 信息密度 |
 
