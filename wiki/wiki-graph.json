@@ -39626,11 +39626,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 12,
-      "avg_confidence": 0.66,
+      "avg_confidence": 0.68,
       "grade_counts": {
         "已验证": 3,
-        "可用": 3,
-        "待验证": 6
+        "可用": 4,
+        "待验证": 5
       },
       "claims": [
         {
@@ -39865,15 +39865,15 @@
           ],
           "source": "Voice-Live系列01：Agent实现架构",
           "first_seen": "2026-09-19",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "\"双通道两条路径职责严格解耦\"的术语精确化：avatar 模式下全部输出（音频+视频）统一走 WebRTC 保证 AV 同步，WS 只承载上行麦克风与控制面；**媒体面始终 browser↔Azure 直连、控制面始终经后端**——uplink 音频 WebRTC 化后，后端是收缩为\"纯控制面\"而非被绕过（弱网收益判断依据）。传输层对两类数字人头像完全相同（同一 ICE/SDP 握手、H.264）：系列03 的 ICE 门控与预热占位策略对 photo 头像直接复用，photo 逐帧生成发生在 Azure 侧 GPU、不引入客户端时序新环节。代价面（VL07 生产实证）：音频播放路径分叉（WS audio delta vs WebRTC 视频流音轨）导致服务端 AEC 参考信号失配——双通道架构的副作用，需 Live-Reference AEC 补偿。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "\"双通道两条路径职责严格解耦\"的术语精确化：avatar 模式下默认（`output_protocol` 缺省为 webrtc）全部输出（音频+视频）统一走 WebRTC 保证 AV 同步（也可显式改成 websocket 下发，见本页 c12），WS 只承载上行麦克风与控制面；**媒体面始终 browser↔Azure 直连、控制面始终经后端**——uplink 音频 WebRTC 化后，后端是收缩为\"纯控制面\"而非被绕过（弱网收益判断依据）。传输层对两类数字人头像完全相同（同一 ICE/SDP 握手、H.264）：系列03 的 ICE 门控与预热占位策略对 photo 头像直接复用，photo 逐帧生成发生在 Azure 侧 GPU、不引入客户端时序新环节。代价面（VL07 生产实证）：音频播放路径分叉（WS audio delta vs WebRTC 视频流音轨）导致服务端 AEC 参考信号失配——双通道架构的副作用，需 Live-Reference AEC 补偿。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -39895,9 +39895,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列07：重复致谢排查]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "默认 AEC 参考为服务端内部音频，假设客户端即时播放"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "avatar 输出协议可选 websocket / webrtc，默认 webrtc"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)、[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
           "about_relations": [],
           "relations": []
         },
@@ -39910,15 +39924,15 @@
           ],
           "source": "Voice-Live系列10：ICE、STUN与TURN",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "WebSocket 没有配对问题不是因为更聪明，而是它**放弃了对等**：一方必须是公网可达服务器，连接方向固定（客户端发起，NAT 天然允许出向 TCP + 回包）、地址已知（DNS 名），\"双工\"建在这条单向发起的连接之上——HTTP / gRPC / MQTT 全都如此。WebRTC 为 peer-to-peer 媒体设计，两端都可能在 NAT 后、谁也不能\"被连\"、走哪条路取决于双方 NAT 类型，所以必须 ICE（收集候选 → 交换 → 同时互发探测打洞 → 选胜出者）；它走 UDP 又让 NAT 映射更短命、规则更杂。Azure 数字人\"一端明明是服务器\"却仍要 ICE，是因为 WebRTC 没有\"跳过 ICE\"的模式——媒体服务器公网可达、能直连就直连，同时给一台 TURN 保底（企业网对 UDP 极不友好），走 TURN 并回落 TCP/443 时做的事本质上和 WebSocket 一模一样（客户端出向连已知地址、媒体在隧道里双向走），但协议机器照走，ICE 的必要成本只有几百毫秒加一次到中继的往返。对本页选型框架的续证：\"防火墙严格限 UDP → 只用 WebSocket\"这条 05 月条件在 Azure 数字人上成立得更硬——Azure 默认下发的 `ice_servers` 只有 `turn:…:3478` UDP、没有 `?transport=tcp` 候选，客户端也不能自加（凭据是 Azure 的），Chromium 禁用非代理 UDP 时 avatar 连接 60 秒从未 connected；UDP 封死则既无画面也无声音，唯一兜底是重建不带 avatar 的会话让音频以 PCM 回到 WebSocket（可用 `output_audio_format` 的 `pcm16_16000hz` / G.711 变体压码率）。〔**2026-10-16 更正**：\"唯一兜底\"已不成立——系列17 实测 avatar 设 `output_protocol: websocket` 后数字人音视频经 WS 下发、无 ICE，数字人在 UDP 不可用时也能保留，见下一条 Claim。〕媒体面 / 控制面续证：ICE 候选类型本身即是客户网络的分段测点——只有 host 候选 = UDP 门没过；srflx↔srflx = 直连；含 relay = 中继且 RTT 多一跳；选中候选对的 `currentRoundTripTime` 才是到媒体服务器的真实 RTT（无固定域名、不能事先 ping），到中继的 STUN RTT 不代表区域 RTT（本机 80 ms vs 区域 TCP 建连 252 ms）。",
+          "status": "active",
+          "evidence": "WebSocket 没有配对问题不是因为更聪明，而是它**放弃了对等**：一方必须是公网可达服务器，连接方向固定（客户端发起，NAT 天然允许出向 TCP + 回包）、地址已知（DNS 名），\"双工\"建在这条单向发起的连接之上——HTTP / gRPC / MQTT 全都如此。WebRTC 为 peer-to-peer 媒体设计，两端都可能在 NAT 后、谁也不能\"被连\"、走哪条路取决于双方 NAT 类型，所以必须 ICE（收集候选 → 交换 → 同时互发探测打洞 → 选胜出者）；它走 UDP 又让 NAT 映射更短命、规则更杂。Azure 数字人\"一端明明是服务器\"却仍要 ICE，是因为 WebRTC 没有\"跳过 ICE\"的模式——媒体服务器公网可达、能直连就直连，同时给一台 TURN 保底（企业网对 UDP 极不友好），走 TURN 并回落 TCP/443 时做的事本质上和 WebSocket 一模一样（客户端出向连已知地址、媒体在隧道里双向走），但协议机器照走，ICE 的必要成本只有几百毫秒加一次到中继的往返。对本页选型框架的续证：\"防火墙严格限 UDP → 只用 WebSocket\"这条 05 月条件在 Azure 数字人上在 Azure 默认中继下成立得更硬——默认下发的 `ice_servers` 只有 `turn:…:3478` UDP、没有 `?transport=tcp` 候选，客户端不能往 Azure 那份列表里追加（凭据是 Azure 的）；但 avatar 配置的 `ice_servers` 是可选字段，传入自建 TURN（含 `turns:` 443/TCP）即可替换，所以\"UDP 严格受限\"并非只剩 WebSocket 一条路，自建 TURN 与数字人 WebSocket 下发都可选（见系列 11、本页 c12），Chromium 禁用非代理 UDP 时 avatar 连接 60 秒从未 connected；UDP 封死则既无画面也无声音，唯一兜底是重建不带 avatar 的会话让音频以 PCM 回到 WebSocket（可用 `output_audio_format` 的 `pcm16_16000hz` / G.711 变体压码率）。〔**2026-10-16 更正**：\"唯一兜底\"已不成立——系列17 实测 avatar 设 `output_protocol: websocket` 后数字人音视频经 WS 下发、无 ICE，数字人在 UDP 不可用时也能保留，见下一条 Claim。〕媒体面 / 控制面续证：ICE 候选类型本身即是客户网络的分段测点——只有 host 候选 = UDP 门没过；srflx↔srflx = 直连；含 relay = 中继且 RTT 多一跳；选中候选对的 `currentRoundTripTime` 才是到媒体服务器的真实 RTT（无固定域名、不能事先 ping），到中继的 STUN RTT 不代表区域 RTT（本机 80 ms vs 区域 TCP 建连 252 ms）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-09-30",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -39940,9 +39954,30 @@
               "stance": "支持",
               "source": "[RFC 8445 ICE](https://www.rfc-editor.org/rfc/rfc8445)",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[RFC 8656 TURN](https://www.rfc-editor.org/rfc/rfc8656)",
+              "note": "TURN 客户端到服务器可用 UDP、TCP、TLS over TCP"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "avatar.ice_servers 可选，可指定自己的 ICE 服务器"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Real-time synthesis for text to speech avatar](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/real-time-synthesis-avatar)",
+              "note": "默认中继的防火墙规则列出 UDP 3478 与 TCP 443"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 降级——依据：[RFC 8656 TURN](https://www.rfc-editor.org/rfc/rfc8656)、[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)、[Real-time synthesis for text to speech avatar](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/real-time-synthesis-avatar)",
           "about_relations": [
             {
               "source": "ice-nat-traversal",
@@ -39960,15 +39995,15 @@
           ],
           "source": "Voice-Live系列10：ICE、STUN与TURN",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "RTP（RFC 3550）是承载音视频本身的应用层协议，不负责送达（那是 UDP 的事），负责\"让对方知道这段字节是什么、该什么时候播\"：12 字节起的头含 sequence number（发现丢包与乱序，只\"发现\"不自动重传）、timestamp（采样时钟，抖动缓冲靠它对齐）、payload type（Opus / H.264 / VP8）、SSRC（区分同连接的音频轨与视频轨）、marker（一帧最后一个包）；成对的 RTCP 由接收端周期报告丢包率 / 抖动 / RTT，发送端据此调码率或触发关键帧，NACK 与 PLI 也是 RTCP 消息；WebRTC 默认 RTP/RTCP 复用同一 UDP 端口并强制 DTLS-SRTP。本页 05 月\"WebSocket 传音频五缺陷\"Claim 的机制续证：WS 那条管道把 PCM 字节直接放进 WebSocket 帧，没有 RTP 头、没有时间戳对齐与丢包恢复，全靠 TCP 保序，抖动直接变成延迟累积；数字人那条 WebRTC 管道里音视频都是 RTP 包（这也是 avatar 模式下 WS 上看不到 `response.audio.delta` 的原因）。\"丢了就丢了\"的准确说法是**放弃\"全部到达且有序\"换\"到了的立刻能用\"**：抖动缓冲吸收乱序与抖动、FEC 用冗余包就地恢复、按需 NACK 只对来得及的帧请求重传，要避开的是 TCP 队头阻塞。**弱网失效链**（系列12 实测）：接收端抖动缓冲目标是 Chrome 按到达抖动、帧大小波动与 RTT 运行时算出的（实测约 369 ms，取向低延迟），服务端没有任何对应参数；RTT 609 ms > 369 ms 时 NACK 重传回来已过播放时刻、整帧丢弃，H.264 P 帧依赖前帧则整个 GOP 不可解——1080p 一帧 5 个以上 RTP 包（载荷约 1200 字节）丢一个即死、0 fps 却仍吃约 1 Mbps，512×512 一帧 1~2 包照播；REMB 码率自适应只改\"每秒多少比特\"这一个旋钮，不改分辨率 / 帧率 / GOP / 抖动缓冲，所以**自适应回答的是\"管子够不够粗\"，1080p 遇到的是\"信拆成几页寄、丢一页补寄来不及\"**。音频与视频同一条传输时胖视频把管道占满、音频包跟着丢和迟到（3% 丢包下 31% 原始补偿率，关视频轨后 2.5%）。编解码侧：Opus 在 RTP / SDP 里永远写 48000（RFC 7587 时钟标签），内部按内容选带宽档（NB 8k / WB 16k / SWB 24k / FB 48k），\"Opus 48 kHz\"与\"该不该用 16 kHz\"不是同一个问题；值得质疑的是协商成立体声约 130 kbps（人头是单声道源，常规语音 Opus 24~48 kbps），浏览器可在 offer fmtp 请求 `stereo=0` / `useinbandfec=1` / `maxaveragebitrate`，发送端通常尊重——与被忽略的 `b=AS` 不是同一机制。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-09-30",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -39997,9 +40032,30 @@
               "stance": "支持",
               "source": "[RFC 4585 RTCP Feedback](https://www.rfc-editor.org/rfc/rfc4585)",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[RFC 7587 Opus RTP](https://www.rfc-editor.org/rfc/rfc7587)",
+              "note": "rtpmap 时钟恒 48000、声道数写 2；stereo / useinbandfec / maxaveragebitrate 为 fmtp 参数"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[RFC 8834 WebRTC 媒体传输](https://www.rfc-editor.org/rfc/rfc8834)",
+              "note": "RTP/RTCP 复用须在信令中协商，强制 SRTP/SRTCP"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API with WebRTC](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-webrtc)",
+              "note": "WebRTC 丢包不等重传，WebSocket 的 TCP 会等重传"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[RFC 7587 Opus RTP](https://www.rfc-editor.org/rfc/rfc7587)、[RFC 8834 WebRTC 媒体传输](https://www.rfc-editor.org/rfc/rfc8834)、[Voice Live API with WebRTC](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-webrtc)",
           "about_relations": [],
           "relations": []
         },
@@ -40041,15 +40097,15 @@
           ],
           "source": "Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析",
           "first_seen": "2026-10-14",
-          "last_updated": "2026-10-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "实测：`session.updated` 回显 `ice_servers: null`、`output_protocol: \"websocket\"`；下行事件 `response.video.delta`（`codec: \"h264\"`），delta 是 base64 编码的**分片 MP4**（开头 `ftyp iso5`），可直接拼接；视频 h264 1920×1080 25 fps 约 2.16 Mbps，音频 AAC 16 kHz 单声道约 17 kbps **与视频在同一个 MP4 里**、没有单独的 `response.audio.delta`；拼接后时长与经过时间一致，首个分片在会话建立后约 0.9 秒到达。代价：base64 + JSON 包装让原始约 6.7 MB 变约 8.7 MB（+30%，1080p 线路上约 2.8 Mbps，可配合降分辨率/码率）；TCP 丢包有队头阻塞，没有 WebRTC 的抖动缓冲、NACK、FEC 与发送端码率自适应；播放改用 `MediaSource` + `SourceBuffer` 追加 fMP4，声音也从这一路出来，现有 WebRTC 音轨链路要改。对本页选型框架的意义：WebRTC 的价值（弱网韧性、按实时速度推送）依然成立，所以**默认走 WebRTC、建连失败才降级到 WS 下发**，而不是反过来；\"限 UDP → 只用 WS\"这条条件的适用对象从纯语音扩展到数字人。为什么 WS 在企业安全客户端下不受影响：TCP 一条连接只对一个对端，本来就是一对一，端口语义被改也碰不到它（见 [[ice-nat-traversal]] 的端口钉死 Claim）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-14",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -40064,9 +40120,23 @@
               "stance": "限定",
               "source": "作者判断",
               "note": "弱网表现、端到端延迟、打断停止速度未测"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "avatar.output_protocol 可选 websocket / webrtc，默认 webrtc"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
+              "note": "response.video.delta 事件，codec 为 h264，delta 为 base64"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)、[Voice Live API reference 2026-04-10](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-04-10)",
           "about_relations": [],
           "relations": [
             {
@@ -46020,15 +46090,15 @@
           ],
           "source": "Voice-Live系列06：轮次控制的五道关卡",
           "first_seen": "2026-09-23",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "`turn_detection` 是跨层混合对象：检测器参数（`threshold`/`prefix_padding_ms`/`silence_duration_ms`/`end_of_utterance_detection`）归 Speech 层，行为策略开关（`create_response`/`interrupt_response`/`auto_truncate`）归编排层——`server_vad` 下行为开关确实只有 `create_response` 一个。这把本页\"Semantic VAD 本质是 Turn-Taking Policy 的接口壳\"（04-30）从分析推断升级为产品 schema 层面的显式分离证据。注意本页三层技术栈（Speech In / Core / Speech Out，功能流水线切分）与 VL06 三层归属（Speech 层/编排层/LLM 层，控制权切分）是不同切分轴，互为 extends 不冲突。",
+          "status": "active",
+          "evidence": "`turn_detection` 是跨层混合对象：检测器参数（`threshold`/`prefix_padding_ms`/`silence_duration_ms`/`end_of_utterance_detection`）归 Speech 层，行为策略开关（`create_response`/`interrupt_response`/`auto_truncate`）归编排层——`server_vad` 在官方 schema 里同时列出 `create_response`、`interrupt_response`、`auto_truncate` 三个行为开关；其中 `interrupt_response` 在音频走 WebSocket PCM 的路径上实测为空转（见系列 06），所以实际可用的只有 `create_response`。这把本页\"Semantic VAD 本质是 Turn-Taking Policy 的接口壳\"（04-30）从分析推断升级为产品 schema 层面的显式分离证据。注意本页三层技术栈（Speech In / Core / Speech Out，功能流水线切分）与 VL06 三层归属（Speech 层/编排层/LLM 层，控制权切分）是不同切分轴，互为 extends 不冲突。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-09-23",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -46043,9 +46113,16 @@
               "stance": "支持",
               "source": "[Voice Live API reference 2026-06-01-preview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-06-01-preview)",
               "note": "schema 里检测器与策略开关分开"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "turn_detection 对象里检测器参数与 create_response / interrupt_response / auto_truncate 分列"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
           "about_relations": [
             {
               "source": "voice-activity-detection",
@@ -46063,15 +46140,15 @@
           ],
           "source": "Voice-Live系列07：重复致谢排查",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "`server_echo_cancellation` 默认用服务端自发音频作参考、并假设客户端即时播放（播放延迟 >2s 质量下降）；带 avatar 时用户实际听到的是 WebRTC 视频流音轨而非 WebSocket audio delta——路径与时序都对不上，导致数字人语音被麦克风拾回、转写成\"复述自己的话\"再触发开轮。修法：Live-Reference AEC（`reference_source: client` + `channels: 2`，客户端把实际播放的音频作第二声道上传作参考）。它是\"听\"关的 Speech 层参数，与编排层修法（线性轮次）正交可同时做——本页\"音频前处理链 AEC→ANS→AGC→VAD 严格顺序\"Claim 补上\"参考信号来源\"维度。",
+          "status": "active",
+          "evidence": "`server_echo_cancellation` 默认用服务端自发音频作参考、并假设客户端即时播放（播放延迟 >2s 质量下降）；带 avatar 时用户实际听到的是 WebRTC 视频流音轨而非 WebSocket audio delta——路径与时序都对不上，导致数字人语音被麦克风拾回、转写成\"复述自己的话\"再触发开轮。修法：Live-Reference AEC（`reference_source: client` + `channels: 2`，客户端把实际播放的音频作第二声道上传作参考；how-to 页称 API 2026-07-15 起可用，参考页仍标预览并要求 `client_ec_reference` 功能开关）。它是\"听\"关的 Speech 层参数，与编排层修法（线性轮次）正交可同时做——本页\"音频前处理链 AEC→ANS→AGC→VAD 严格顺序\"Claim 补上\"参考信号来源\"维度。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-09-24",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -46086,9 +46163,23 @@
               "stance": "支持",
               "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
               "note": "server_echo_cancellation 默认假设收到即播放；数字人音频走 WebRTC 音轨，推出参考失配"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "默认参考为服务端内部音频，播放延迟超 2 秒质量受影响；client + 2 声道为 Live-Reference AEC"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "该能力在参考页标预览、需 client_ec_reference 功能开关；与 how-to 页\"2026-07-15 起可用\"表述不一致"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)、[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
           "about_relations": [],
           "relations": []
         },
@@ -46100,15 +46191,15 @@
           ],
           "source": "Voice-Live系列01：Agent实现架构",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "采样率意义由奈奎斯特定理决定（可记录最高频率 = 采样率一半）：8 kHz 电话发闷 / 16 kHz 语音识别行业标准与 Azure 语音默认 / 24 kHz 当前上行与 Azure 合成输出率 / 44.1 kHz CD。人声元音与音高在 1 kHz 以下，区分 s / f / sh / th 的关键信息在 8 kHz 以内，8 kHz 以上基本只剩\"空气感\"——对音乐有用、对认字没用。**Voice Live 输入默认 24 kHz 是 Realtime 协议继承**（`pcm16` 在协议里定义上就是 24 kHz，输入输出同一枚举）而非语音工程选择；级联配置下 24 kHz 上行到 Azure 就被降到 16 kHz 送进识别器，多传的那段 Azure 自己丢掉；`input_audio_sampling_rate` 只接受 16000 / 24000，默认值照顾协议兼容、开关留给知道自己在做什么的人。降到 16 kHz：原始 384→256 kbps、含 base64 与 JSON 封装实测 540~680→约 360~450 kbps；不受影响的有转写准确率（识别器本来就是 16 kHz 管线）、VAD 与断句、服务端降噪与回声消除（16 kHz 是这些模块的标准工作率）、数字人声音（下行另一条路）；顺带少一次重采样（浏览器麦克风原生多为 48 kHz）。**两边必须同时改**（`getUserMedia` 约束 + 采集 `AudioContext` + 后端 `input_audio_sampling_rate: 16000`，只改一边声音变调变速转写直接废），播放侧 24 kHz 不动，会话中途不可改；A/B 实测两档词错误率均 0.0%、整句逐字一致。**为什么只降采样不压缩**：WebSocket 本身与压缩无关，限制在应用层协议——Voice Live 的 WS 事件协议只收 `pcm16` / `g711_ulaw` / `g711_alaw`，没有 Opus（Opus 只在 WebRTC 音频轨里，而 WebRTC 模式目前不支持 avatar）；G.711 是 8 kHz 窄带 8 位压扩 64 kbps 电话音质，识别准确率有可感知下降；`input_audio_buffer.append` 只收 base64 字符串，任何格式都再付 33% 编码开销。四种上行格式代价：pcm16@24k 384 / 512 kbps（协议默认，高频被丢弃）、pcm16@16k 256 / 341（识别器原生带宽理论无损）、G.711 64 / 85（上行极窄的最后一档）、Opus 24~32（WS 不支持）。**下行方向相反**：avatar 连接里的音频是 WebRTC 音频轨、强制 Opus（压缩后大小由码率决定而非采样率，24~32 kbps 已远超电话清晰度）；RFC 7587 规定 Opus 在 RTP / SDP 里永远写 48000，内部按内容自动选带宽档（NB / WB / SWB / FB），Azure TTS 24 kHz 源进 Opus 最多用到超宽带档——\"Opus 48 kHz\"与\"该不该用 16 kHz\"不是同一个问题；下行是给人听的，人耳对 8~12 kHz 敏感、那段决定合成语音是否发闷，这是微软把 TTS 定在 24 kHz 的原因，\"24 降 16\"只改上行 PCM 那条。真正值得质疑的是下行协商成立体声约 130 kbps（人头是单声道源，没有信息增益只让码率翻倍）。下行走 WS 的兜底会话里 `output_audio_format` 有 `pcm16_16000hz` / `pcm16_8000hz` 变体，可把 384 压到 256 / 128 kbps，代价是人耳可感的音质下降。原生音频模型（`gpt-realtime` 一支）在 24 kHz 上训练，换到它时输入降 16 kHz 的结论要重新评估。",
+          "status": "active",
+          "evidence": "采样率意义由奈奎斯特定理决定（可记录最高频率 = 采样率一半）：8 kHz 电话发闷 / 16 kHz 语音识别行业标准与 Azure 语音默认 / 24 kHz 当前上行与 Azure 合成输出率 / 44.1 kHz CD。人声元音与音高在 1 kHz 以下，区分 s / f / sh / th 的关键信息在 8 kHz 以内，8 kHz 以上基本只剩\"空气感\"——对音乐有用、对认字没用。**Voice Live 输入默认 24 kHz 是 Realtime 协议继承**（`pcm16` 在协议里定义上就是 24 kHz，输入输出同一枚举）而非语音工程选择；级联配置下 24 kHz 上行到 Azure 就被降到 16 kHz 送进识别器，多传的那段 Azure 自己丢掉；`input_audio_sampling_rate` 只接受 16000 / 24000，默认值照顾协议兼容、开关留给知道自己在做什么的人。降到 16 kHz：原始 384→256 kbps、含 base64 与 JSON 封装实测 540~680→约 360~450 kbps；不受影响的有转写准确率（识别器本来就是 16 kHz 管线）、VAD 与断句、服务端降噪与回声消除（16 kHz 是这些模块的标准工作率）、数字人声音（下行另一条路）；顺带少一次重采样（浏览器麦克风原生多为 48 kHz）。**两边必须同时改**（`getUserMedia` 约束 + 采集 `AudioContext` + 后端 `input_audio_sampling_rate: 16000`，只改一边声音变调变速转写直接废），播放侧 24 kHz 不动，会话中途不可改；A/B 实测两档词错误率均 0.0%、整句逐字一致。**为什么只降采样不压缩**：WebSocket 本身与压缩无关，限制在应用层协议——Voice Live 的 WS 事件协议只收 `pcm16` / `g711_ulaw` / `g711_alaw`，没有 Opus（Opus 只在 WebRTC 音频轨里；Voice Live 现已提供音频 WebRTC 传输（预览，官方文档注明 sideband 控制下暂不支持 avatar 配置），数字人的音视频仍走自己的 `session.avatar.connect` WebRTC 连接）；G.711 是 8 kHz 窄带 8 位压扩 64 kbps 电话音质，识别准确率有可感知下降；`input_audio_buffer.append` 只收 base64 字符串，任何格式都再付 33% 编码开销。四种上行格式代价：pcm16@24k 384 / 512 kbps（协议默认，高频被丢弃）、pcm16@16k 256 / 341（识别器原生带宽理论无损）、G.711 64 / 85（上行极窄的最后一档）、Opus 24~32（WS 不支持）。**下行方向相反**：avatar 连接里的音频是 WebRTC 音频轨、强制 Opus（压缩后大小由码率决定而非采样率，24~32 kbps 已远超电话清晰度）；RFC 7587 规定 Opus 在 RTP / SDP 里永远写 48000，内部按内容自动选带宽档（NB / WB / SWB / FB），Azure TTS 24 kHz 源进 Opus 最多用到超宽带档——\"Opus 48 kHz\"与\"该不该用 16 kHz\"不是同一个问题；下行是给人听的，人耳对 8~12 kHz 敏感、那段决定合成语音是否发闷，这是微软把 TTS 定在 24 kHz 的原因，\"24 降 16\"只改上行 PCM 那条。真正值得质疑的是下行协商成立体声约 130 kbps（人头是单声道源，没有信息增益只让码率翻倍）。下行走 WS 的兜底会话里 `output_audio_format` 有 `pcm16_16000hz` / `pcm16_8000hz` 变体，可把 384 压到 256 / 128 kbps，代价是人耳可感的音质下降。原生音频模型（`gpt-realtime` 一支）在 24 kHz 上训练，换到它时输入降 16 kHz 的结论要重新评估。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-09-30",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -46123,9 +46214,30 @@
               "stance": "支持",
               "source": "[[Voice-Live系列12：数字人弱网表现]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)",
+              "note": "输入采样率仅 16000 / 24000，默认 24000，会话中不可改"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[RFC 7587](https://www.rfc-editor.org/rfc/rfc7587)",
+              "note": "Opus 的 rtpmap 时钟恒为 48000"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Voice Live API with WebRTC](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-webrtc)",
+              "note": "Voice Live 已提供音频 WebRTC 传输（预览）；sideband 控制下不支持 avatar 配置"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[How to use the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to)、[RFC 7587](https://www.rfc-editor.org/rfc/rfc7587)、[Voice Live API with WebRTC](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-webrtc)",
           "about_relations": [],
           "relations": []
         },
@@ -46137,15 +46249,15 @@
           ],
           "source": "Voice-Live系列09：脚本朗读的机制化",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "prompt 只能影响模型生成出来的字；读题走 `pre_generated` 时连字都不是模型生成的，prompt 对\"语气\"毫无作用。语音层由会话的 `voice` 对象控制（`session.update`）：`name` 选声音（600 多种神经语音，HD 语音更有表现力）、`temperature` 0~1 表现力 / 情绪起伏（HD 语音生效，即 FAQ 里的 voice temperature）、`rate` \"0.5\"~\"1.5\" 语速（字符串）、`style` 说话风格、`prosody`（pitch / rate / volume 的 SSML 式值如 `+10%` / `-2st` / `-6dB`，2026-04-10 及之后 API 参考）、`custom_lexicon_url`（发音词典，格式同 SSML lexicon，\"SLA\"\"OKR\"这类缩写怎么念——与本页 G2P / Lexicon Claim 的机制同源）、`custom_text_normalization_url`（数字日期读法）。两个限制：**它们是会话级参数不是逐句 SSML**——`pre_generated` 文本是纯文本，文档未声明支持内联 `<speak>` / `<prosody>`，\"这题读慢一点\"的路径是在两次读题之间 `session.update` 改 voice（切换延迟待 live 验证）；**情绪不能像 SSML `express-as` 逐句指定**，只能靠 `temperature` + `style` + 选一个本身有情绪特征的声音。系列04\"输出表现力上限是 Azure TTS（HD Voice / Custom Voice + SSML）\"的上限说法不变，但在 Voice Live 会话内触达它的手段是 `voice` 参数。实践教训：管理端的语音温度 / 语速旋钮只被旧的构建器用到、实际会话构建器只传 `name` 与 `type`——\"以为在控制，其实那条路径根本没接上\"，只有抓 WS 帧断言 `session.updated` 回显的 `voice.temperature` / `voice.rate` 才知道生效没有；接上之后原本\"无害\"的输入范围（温度 0~2、语速 0.5~2）要重审，超范围会让 `session.update` 被拒、整条语音通道 \"Voice unavailable\"。**`voice.type` 与模型是硬约束**：`azure-realtime` 只配 `azure-realtime-native`；`gpt-realtime` 配 `openai` / `azure-standard` / `azure-platform` / `azure-custom` / `custom` / `azure-personal` / `avatar-voice-sync`（不含 native）；配错报 `invalid_voice_type`，失败形态是 `rtc.call.error` 回来而 SDP answer / PeerConnection / 出向音频全正常只是永远无回复，排查判据必须用业务信号。",
+          "status": "active",
+          "evidence": "prompt 只能影响模型生成出来的字；读题走 `pre_generated` 时连字都不是模型生成的，prompt 对\"语气\"毫无作用。语音层由会话的 `voice` 对象控制（`session.update`）：`name` 选声音（600 多种神经语音，HD 语音更有表现力）、`temperature` 0~1 表现力 / 情绪起伏（HD 语音生效，即 FAQ 里的 voice temperature）、`rate` \"0.5\"~\"1.5\" 语速（字符串）、`style` 说话风格、`pitch` / `rate` / `volume`（voice 对象上的平铺字段，取值遵循 SSML prosody 规则，如 `+10%` / `-2st` / `-6dB`，2026-01-01-preview 及之后的 API 参考已列出）、`custom_lexicon_url`（发音词典，格式同 SSML lexicon，\"SLA\"\"OKR\"这类缩写怎么念——与本页 G2P / Lexicon Claim 的机制同源）、`custom_text_normalization_url`（数字日期读法）。两个限制：**它们是会话级参数不是逐句 SSML**——`pre_generated` 文本是纯文本，文档未声明支持内联 `<speak>` / `<prosody>`，\"这题读慢一点\"的路径是在两次读题之间 `session.update` 改 voice（切换延迟待 live 验证）；**情绪不能像 SSML `express-as` 逐句指定**，只能靠 `temperature` + `style` + 选一个本身有情绪特征的声音。系列04\"输出表现力上限是 Azure TTS（HD Voice / Custom Voice + SSML）\"的上限说法不变，但在 Voice Live 会话内触达它的手段是 `voice` 参数。实践教训：管理端的语音温度 / 语速旋钮只被旧的构建器用到、实际会话构建器只传 `name` 与 `type`——\"以为在控制，其实那条路径根本没接上\"，只有抓 WS 帧断言 `session.updated` 回显的 `voice.temperature` / `voice.rate` 才知道生效没有；接上之后原本\"无害\"的输入范围（温度 0~2、语速 0.5~2）要重审，超范围会让 `session.update` 被拒、整条语音通道 \"Voice unavailable\"。**`voice.type` 与模型是硬约束**：`azure-realtime` 只配 `azure-realtime-native`；`gpt-realtime` 配 `openai` / `azure-standard` / `azure-platform` / `azure-custom` / `custom` / `azure-personal` / `avatar-voice-sync`（不含 native）；配错报 `invalid_voice_type`，失败形态是 `rtc.call.error` 回来而 SDP answer / PeerConnection / 出向音频全正常只是永远无回复，排查判据必须用业务信号。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-09-30",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -46153,9 +46265,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列09：脚本朗读的机制化]]",
               "note": "步骤：SDK 与 API 参考核对后回显断言实测；voice.type 允许清单取自 Azure 报错原文"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "Azure 标准音色支持 temperature / rate / pitch / volume / style / custom_lexicon_url / custom_text_normalization_url"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "azure-realtime 只接受 azure-realtime-native 音色，反向亦然"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
           "about_relations": [],
           "relations": []
         },
@@ -54401,11 +54527,11 @@
       "method_type": "layered-strategy",
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.83,
+      "avg_confidence": 0.88,
       "grade_counts": {
         "已验证": 5,
-        "可用": 0,
-        "待验证": 1
+        "可用": 1,
+        "待验证": 0
       },
       "claims": [
         {
@@ -54536,15 +54662,15 @@
           ],
           "source": "Voice-Live系列12：数字人弱网表现",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "原设计 P0 用音频 `concealedSamples` 增速连续两窗超 10% 触发——落地标定推翻了它：两个数字人并排跑纯音频看可听补偿率（只统计有声段），1080p 视频数字人健康 0.3~0.5% / 限速 21.9%，照片数字人健康 8~19.3% / 限速 16.9%（照片数字人健康基线为何这么高尚未深究）。指标本身不是没用（1080p 上两个分布差约 45 倍，任何居中阈值都干净），问题是**基线随数字人变化而阈值是全局的**，候选值 0.15 正落在照片数字人的健康区间里。所以次触发保持关闭、只留主触发，代价为零：真正需要保护的场景是 1080p 丢包下解不出帧，那里主触发本来就开火；照片数字人一帧 1~2 包总共几百 kbps，关它的画面对声音几乎没帮助——次触发唯一能\"额外\"生效的场合恰是它最不可靠也最没价值的场合。若要加回来不按数字人配两套阈值（每加一个形象就要重测的表），改成合取：声音受损 **并且** 视频字节增速高于一个与形象无关的绝对值——照片数字人永远达不到\"视频在吃带宽\"天然沉默，1080p 才允许声音信号说话，一条全局规则两边都对。启用前提是出现真实案例\"画面能解码、声音却单独变差\"，六轮数据里没有这种组合（1080p 丢包时画面先崩、声音损伤同时发生，画面信号足够代表）。牺牲顺序：所有冷却检查都只在\"切到视频\"分支上，关画面走另一条没有等待的路。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -54552,9 +54678,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列12：数字人弱网表现]]",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[W3C WebRTC Statistics](https://www.w3.org/TR/webrtc-stats/)",
+              "note": "concealedSamples 与 totalSamplesReceived 是标准入站音频统计"
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Voice-Live系列12：数字人弱网表现]]",
+              "note": "失效：误标为本人实测——这一项只是复读了 12-21 更正后的文章，没有重测，不算实测证据"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[W3C WebRTC Statistics](https://www.w3.org/TR/webrtc-stats/)、[[Voice-Live系列12：数字人弱网表现]]",
           "about_relations": [],
           "relations": []
         },
@@ -54793,11 +54933,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 7,
-      "avg_confidence": 0.69,
+      "avg_confidence": 0.76,
       "grade_counts": {
         "已验证": 2,
-        "可用": 2,
-        "待验证": 3
+        "可用": 4,
+        "待验证": 1
       },
       "claims": [
         {
@@ -54969,15 +55109,15 @@
           ],
           "source": "Voice-Live系列04：GPT-Live-1对数字人方案的影响",
           "first_seen": "2026-09-19",
-          "last_updated": "2026-09-25",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "GPT-Live-1（原生全双工）触发了本决策页的前提重评估触发器，但方向不是\"该切端到端了\"，而是坐标系更换：把\"对话层半双工/全双工\"与\"推理层委派\"拆成两个独立配置维度。S2S 与混合式的真开关是 `voice` 配置字段而非模型选择——数字人的 viseme 闸门约束\"谁来出声\"（TTS 必在链路 → 数字人必落混合式/级联式，对 video/photo 两类头像均成立），不约束\"头怎么动\"。副作用补充：配置级切换的同时**控制面归属翻转**——级联（文本）模型下 `modalities: audio` 是假的（音频由 Azure TTS 合成，韵律控制面在 `voice.rate` 等 Speech 层参数而非 LLM 提示词）、转写主链路/旁路随模型翻转；且级联式在 Voice Live 内有协议层约束：没有直达 TTS 的事件，文本进 TTS 的唯一入口是 response。 2026-10-08 补充（Voice Live 系列14 第三、六节）：上一条「region 可用性才是真分水岭」获机制化解释与实测扣合——\"not supported in this region\" 只从**原生路径**抛出，原生清单是全局支持清单、开通按 region 且文档领先 rollout；同资源探测里原生被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个，同名走 BYOM 即通（BYOM 不查 region 清单）。所以\"配了不可用模型\"的出路不止换 region 可用模型，还可以走 BYOM；部署检查项应改为\"对目标资源实测 ACCEPTED\"而非查文档清单。三条路径细节见 [[voice-live-agent]]。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "GPT-Live-1（原生全双工）触发了本决策页的前提重评估触发器，但方向不是\"该切端到端了\"，而是坐标系更换：把\"对话层半双工/全双工\"与\"推理层委派\"拆成两个独立配置维度。S2S 与混合式的真开关是 `voice` 配置字段而非模型选择——数字人的 viseme 闸门约束\"谁来出声\"（TTS 必在链路 → 数字人必落混合式/级联式，对 video/photo 两类头像均成立；另注：托管 GPT-Live（gpt-live-1，预览）在官方文档里走独立的 live 路由与 `session.start` 事件，只支持内置 GPT-Live 音色、不支持自定义音色，换到它是换协议路由，而不只是改 `voice` 字段），不约束\"头怎么动\"。副作用补充：配置级切换的同时**控制面归属翻转**——级联（文本）模型下 `modalities: audio` 是假的（音频由 Azure TTS 合成，韵律控制面在 `voice.rate` 等 Speech 层参数而非 LLM 提示词）、转写主链路/旁路随模型翻转；且级联式在 Voice Live 内有协议层约束：没有直达 TTS 的事件，文本进 TTS 的唯一入口是 response。 2026-10-08 补充（Voice Live 系列14 第三、六节）：上一条「region 可用性才是真分水岭」获机制化解释与实测扣合——\"not supported in this region\" 只从**原生路径**抛出，原生清单是全局支持清单、开通按 region 且文档领先 rollout；同资源探测里原生被拒的三个模型恰是文档点名\"支持但未预部署、请走 BYOM\"的三个，同名走 BYOM 即通（BYOM 不查 region 清单）。所以\"配了不可用模型\"的出路不止换 region 可用模型，还可以走 BYOM；部署检查项应改为\"对目标资源实测 ACCEPTED\"而非查文档清单。三条路径细节见 [[voice-live-agent]]。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "2026-09-19",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -54999,9 +55139,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列06：轮次控制的五道关卡]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)",
+              "note": "托管 GPT-Live 走独立 live 路由与 session.start 事件，仅内置音色、不支持自定义音色，预览"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live region support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions?tabs=voice-live)",
+              "note": "region 表明确不覆盖 BYOM 与 agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Use GPT-Live with the Voice Live API](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-gpt-live)、[Voice Live region support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions?tabs=voice-live)",
           "about_relations": [],
           "relations": [
             {
@@ -55020,15 +55174,15 @@
           ],
           "source": "Voice-Live系列09：脚本朗读的机制化",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "本决策 07-21 Claim 说 Voice Live 把级联与端到端统一在同一 API 后、切换成本降到配置级；系列09 补上这枚硬币的另一面：**会话身份就是\"一个模型 + 一组语音能力\"**，建连 URL 必须带 `model=<区域原生模型>`（swedencentral 上如 gpt-5-mini / gpt-4o / gpt-4.1-mini，自己部署的 deployment 名不算——\"region 可用性才是真分水岭\"在模型字段上的另一面）或 `agent_name`，没有\"纯 TTS 会话\"这种类型。所以即使应用一次都不让模型\"想\"（读题全走 `pre_generated`），会话也要有个模型坐在那里——它是会话的**宿主**，不是应用在用的功能。在嘴型会话里它只剩三件事：当宿主（承载 VAD / STT / TTS / avatar）、当保险丝（reader prompt 作 system item 注入，万一哪条代码路径误发裸 `response.create` 也按\"只读稿、不追问\"行事）、真正用到它的只剩编辑器 Playground。对照系列06 控制权矩阵\"应用开轮 + 应用给现成文本\"这一行会话内模型价值为零的判断没变，变的是\"零价值但拆不掉\"的原因：不是\"文本必须经它复述\"，而是\"会话必须有个宿主\"。**想彻底不配模型，可以，但换产品**：Azure Speech 服务的实时 TTS avatar（Speech SDK avatar synthesis，WebRTC 出音视频）是纯 TTS 加数字人、不涉及任何 LLM，代价是听（STT + VAD）要自己另接 Speech 的识别服务、轮次管理自己写——这就回到了系列01 的级联流水线，dialog manager、句子缓冲、打断都要自己拼；一条连接变多条，延迟与状态同步自理；已踩平的 Voice Live 坑（首读被 avatar 握手切掉、cancel-then-speak、重连状态）要在新管线上重来一遍。对\"题库驱动 + 需要听候选人 + 偶尔 judge 出声\"的场景，留在 Voice Live、把模型当宿主更省：读题走 TTS、模型输入成本归零、架构不变；系列06 7.3\"省掉模型这 0.6 s 不值这个改动\"的账不用算了——推理开销已被 `pre_generated` 省掉且不用换产品。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -55036,9 +55190,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列09：脚本朗读的机制化]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "连接必须指定 model 或 agent；pre_generated 绕过模型文本生成"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Real-time synthesis for text to speech avatar](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/real-time-synthesis-avatar)",
+              "note": "Speech 实时数字人经 WebRTC 下发，是独立于 Voice Live 的路径"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)、[Real-time synthesis for text to speech avatar](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/real-time-synthesis-avatar)",
           "about_relations": [],
           "relations": []
         },
@@ -55050,15 +55218,15 @@
           ],
           "source": "Voice-Live系列15：realtime模型与数字人",
           "first_seen": "2026-10-05",
-          "last_updated": "2026-10-08",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "数字人是平台级输出，四条路线都能挂，但口型由谁驱动取决于\"说\"落在哪——只有 Azure TTS 产 viseme 时间轴。题库文本经 `pre_generated_assistant_message` 走 Azure TTS，在级联与 realtime 宿主上都逐字一致（realtime 宿主耗时 1.4 s 对级联 1.8 s，指示性）。让模型自己念则取决于指令跟随：assistant item 方式两个受测模型都 0/3（把题目当对话输入去回答）；`response.instructions` 要求逐字念，`gpt-realtime-2.1` 1/3、`gpt-5-mini` 3/3——这是两个具体模型各 3 次的指令跟随样本，**不推广为\"realtime 类比 chat 类更易念错\"**，换模型或版本结论可能变。决策含义与模型无关：逐字念题是硬需求，不能寄托在任何模型的指令跟随上，所以留在 `pre_generated`（零推理、3/3）；只要走 Azure TTS 数字人就顺带成立，因此 realtime 配 Azure 音色的混合式可行、纯语音到语音（声音归模型）不合适。此前判断 realtime 不可用，是生产会话用了只在级联可用的文本型 EoU，换音频型后 realtime 整列可达（见 [[end-of-turn-detection]]）。组合原则：speech in 由模型定、speech out 由 `voice` 的家族定、建会话那一刻定死。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-05",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -55073,9 +55241,23 @@
               "stance": "支持",
               "source": "[[Voice-Live系列14：模型接入的三条路径]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live)",
+              "note": "gpt-realtime 系列可配 Azure TTS 音色"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
+              "note": "pre_generated 绕过模型推理"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Voice Live API overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live)、[Voice Live API reference 2026-07-15](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-api-reference-2026-07-15)",
           "about_relations": [],
           "relations": []
         },
