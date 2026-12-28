@@ -41963,11 +41963,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.65,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 6,
-        "待验证": 4
+        "可用": 10,
+        "待验证": 0
       },
       "claims": [
         {
@@ -42022,15 +42022,15 @@
           ],
           "source": "RTK系列02：源码深度解析",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-04-15",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "59 个 TOML 配置文件定义了针对不同命令（git diff、cargo test、npm install 等）的压缩策略，包括行过滤、正则替换、重复折叠、截断等操作。用户可通过 Session 数据分析实际 token 消耗，定制个性化压缩规则。",
+          "status": "active",
+          "evidence": "每类命令一个 TOML 过滤器（几十个，覆盖 git diff、cargo test、npm install 等；数量随版本变，2026-12-28 复核去掉具体个数）定义压缩策略，每个过滤器带内联测试、用 `rtk verify` 跑，包括行过滤、正则替换、重复折叠、截断等操作。用户可通过 Session 数据分析实际 token 消耗，定制个性化压缩规则。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-04-15",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42052,9 +42052,16 @@
               "stance": "支持",
               "source": "[github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)",
+              "note": "src/filters 下按命令各一个 TOML 过滤器（2026-12-26 主干 62 个）；[rtk verify 实现](https://github.com/rtk-ai/rtk/blob/main/src/hooks/verify_cmd.rs) 注释：Runs TOML filter inline tests to make sure filter rules work correctly；README：every filter has to cut at least 20% to ship"
             }
           ],
-          "review": "2026-11-07 待定——依据：官方仓库 README 未取到 '59 个 TOML 配置文件' 的计数，数字易变",
+          "review": "2026-12-28 修订——依据：[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)、[rtk verify 实现](https://github.com/rtk-ai/rtk/blob/main/src/hooks/verify_cmd.rs)",
           "about_relations": [],
           "relations": []
         },
@@ -42210,15 +42217,15 @@
           ],
           "source": "RTK系列02：源码深度解析",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "Clap 解析失败时：① 命令属于 RTK 自身元命令（gain、discover、learn、init、config）→ 展示参数错误；② 在 TOML 过滤器注册表里找到匹配 → 执行原命令、走 8 阶段 TOML 管道、按 `rtk:toml` 记追踪；③ 都没有 → `Stdio::inherit()` 流式透传，只记计时（0 token）供 `rtk gain --history` 分析。设计含义：压缩器出错的代价必须是\"少省一点 token\"，而不是\"agent 的命令跑不了\"——agent 无法判断工具层是不是自己出的错，任何阻塞都会被它当成任务失败去重试或绕路。hook 安装与安全检查也按同一原则：解析失败静默记录、不打断命令。",
+          "status": "active",
+          "evidence": "Clap 解析失败时：① 命令属于 RTK 自身元命令（gain、discover、learn、init、config）→ 展示参数错误；② 在 TOML 过滤器注册表里找到匹配 → 执行原命令、走 8 阶段 TOML 管道、按 `rtk:toml` 记追踪；③ 都没有 → `Stdio::inherit()` 流式透传，只记计时（0 token）供 `rtk gain --history` 分析。设计含义：压缩器出错的代价必须是\"少省一点 token\"，而不是\"agent 的命令跑不了\"——agent 无法判断工具层是不是自己出的错，任何阻塞都会被它当成任务失败去重试或绕路。hook 安装与安全检查也按同一原则：解析失败静默记录、不打断命令。 2026-12-28 复核补充：README 把这条写成了产品承诺——\"Never blocks\"，过滤器失败就给原始输出、退出码原样传回；另加了 `rtk bypass`，不过滤直接跑一条命令、照样记进 `rtk gain`。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-04-15",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42233,29 +42240,36 @@
               "stance": "支持",
               "source": "[github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
+              "note": "原句：Never blocks. If a filter fails, you get the raw output, and the command's exit code is passed through unchanged；rtk bypass 不过滤直接运行、仍计入 rtk gain。三层回退的具体分支顺序为 2026-04 读源码结论，本轮未重读"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
           "about_relations": [],
           "relations": []
         },
         {
           "id": "rtk-token-compression-c07",
-          "statement": "通用过滤器有天花板，个性化优化要从真实会话历史里找——RTK 读 Claude Code 的 session 记录，按 discover → optimize → verify → gain 闭环生成、验证、度量过滤器",
+          "statement": "通用过滤器有天花板，个性化优化要从真实会话历史里找——上游 RTK 提供 discover（找漏压的命令）、learn（CLI 纠错）、verify（过滤器内联测试）、gain（度量），自动生成过滤器的 optimize 是基于它做的个人增强、不在上游主干",
           "about": [
             "rtk-token-compression"
           ],
           "source": "RTK系列03：个性化优化引擎",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "通用过滤器覆盖常见命令、节省 60~90%，但有四个盲区：未覆盖的命令（每天跑几十次的 `terraform plan` 全量透传）、对个人过于保守的配置（`head_lines=50` 而输出常年不到 25 行）、反复出现的 CLI 拼写错误、文本过滤器压不动的结构化 JSON 输出。`rtk optimize` 用四个分析器扫会话历史，生成过滤器与配置建议并应用；`rtk verify` 校验生成的过滤器、`rtk gain` 度量实际节省。这是把\"工具层的调优\"做成一个有度量的反馈闭环（见 [[feedback-loop]]），而不是靠人去猜哪些命令值得压。文章描述的是设计与实现，节省数字为项目自述。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：通用过滤器有天花板，个性化优化要从真实会话历史里找——RTK 读 Claude Code 的 session 记录，按 discover → optimize → verify → gain 闭环生成、验证、度量过滤器 **修订说明（2026-12-28 修订）**：原标题写成\"RTK 读 session 记录、按 discover → optimize → verify → gain 闭环生成过滤器\"，像是 RTK 自带的能力；来源文章系列 03 写明 optimize 是个人功能增强方向，上游主干没有这个命令。上游现在的四件事：discover 估算漏压命令、learn 找 CLI 纠错、verify 跑过滤器内联测试、gain 度量。 以下为原记录： 通用过滤器覆盖常见命令、节省 60~90%，但有四个盲区：未覆盖的命令（每天跑几十次的 `terraform plan` 全量透传）、对个人过于保守的配置（`head_lines=50` 而输出常年不到 25 行）、反复出现的 CLI 拼写错误、文本过滤器压不动的结构化 JSON 输出。`rtk optimize` 用四个分析器扫会话历史，生成过滤器与配置建议并应用；`rtk verify` 校验生成的过滤器、`rtk gain` 度量实际节省。这是把\"工具层的调优\"做成一个有度量的反馈闭环（见 [[feedback-loop]]），而不是靠人去猜哪些命令值得压。文章描述的是设计与实现，节省数字为项目自述。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42263,9 +42277,30 @@
               "stance": "支持",
               "source": "[[RTK系列03：个性化优化引擎]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk discover 文档](https://github.com/rtk-ai/rtk/blob/main/docs/guide/analytics/discover.md)",
+              "note": "rtk discover analyzes your Claude Code command history to identify commands that ran without RTK filtering, and estimates how much bash output RTK would have removed"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk learn 模块说明](https://github.com/rtk-ai/rtk/blob/main/src/learn/README.md)",
+              "note": "rtk learn 分析 Claude Code 会话历史，找先失败后被纠正的 CLI 错误（UnknownFlag、WrongPath 等）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)",
+              "note": "主干代码树没有 optimize 命令；verify（跑 TOML 过滤器内联测试）与 gain（度量）在。来源文章系列 03 第 20 行写明 optimize 是个人功能增强方向"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[rtk discover 文档](https://github.com/rtk-ai/rtk/blob/main/docs/guide/analytics/discover.md)、[rtk learn 模块说明](https://github.com/rtk-ai/rtk/blob/main/src/learn/README.md)、[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)",
           "about_relations": [],
           "relations": []
         },
@@ -42277,15 +42312,15 @@
           ],
           "source": "RTK系列01：Rust-Token-Killer简介",
           "first_seen": "2026-04-14",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "人需要、LLM 不需要的东西：ANSI 颜色、\"use git add…\"这类操作提示、进度条、详细的权限位与时间戳、每一个通过的测试用例。过滤器做的是\"人类可读格式\"到\"LLM 可用格式\"的转换，两种格式信息密度差距大，所以压缩率高。它不做通用文本压缩，而是给 100 多种命令各写领域过滤器，类似专用编解码之于 gzip：`git status` 的过滤器知道\"Changes not staged\"是噪声，`git diff` 的过滤器知道 hunk header 有用。测试输出用\"失败才展开\"：262 个用例全部通过时 `cargo test` 从 4823 token 降到 11 token。项目自述的 2900 多条真实命令统计里，30 分钟内常见命令合计从约 9.9 万 token 降到约 2.3 万（−77%）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "人需要、LLM 不需要的东西：ANSI 颜色、\"use git add…\"这类操作提示、进度条、详细的权限位与时间戳、每一个通过的测试用例。过滤器做的是\"人类可读格式\"到\"LLM 可用格式\"的转换，两种格式信息密度差距大，所以压缩率高。它不做通用文本压缩，而是给 100 多种命令各写领域过滤器，类似专用编解码之于 gzip：`git status` 的过滤器知道\"Changes not staged\"是噪声，`git diff` 的过滤器知道 hunk header 有用。测试输出用\"失败才展开\"：262 个用例全部通过时 `cargo test` 从 4823 token 降到 11 token。项目自述的 2900 多条真实命令统计里，30 分钟内常见命令合计从约 9.9 万 token 降到约 2.3 万（−77%）。 2026-12-28 复核补充：这些节省数字是 `rtk gain` 按字节数除以 4 估算的（RTK 不带 tokenizer），省的是 bash 输出；bash 输出只是输入 token 的一部分，折到总输入 token 和费用时会被稀释，官方说明页专门讲了这一点。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42293,9 +42328,23 @@
               "stance": "支持",
               "source": "[[RTK系列01：Rust-Token-Killer简介]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
+              "note": "100+ commands，written against real command output, and every filter has to cut at least 20% to ship"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[How RTK Savings Work](https://github.com/rtk-ai/rtk/blob/main/docs/guide/resources/savings-explained.md)",
+              "note": "RTK cuts up to 90% of the bash output；rtk gain estimates tokens as bytes / 4，RTK ships no tokenizer；the reduction dilutes at every step——bash 输出只是输入 token 的一部分，90% 的输出削减不等于账单少 90%"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)、[How RTK Savings Work](https://github.com/rtk-ai/rtk/blob/main/docs/guide/resources/savings-explained.md)",
           "about_relations": [],
           "relations": []
         },
@@ -42307,15 +42356,15 @@
           ],
           "source": "RTK系列01：Rust-Token-Killer简介",
           "first_seen": "2026-04-14",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "三个推断：一是随着 LLM 成为命令行输出的主要消费者，工具会需要 `--llm` 或紧凑输出模式、agent 框架会内置输出压缩中间件，透明代理（agent 以为自己在跑 `git status`，实际经过改写，零侵入、可卸载）是过渡期的桥梁；二是作为每条命令的代理，启动延迟要在 10 毫秒以内、单一二进制、内存几兆，所以 agent 基础设施层倾向用 Rust、Go 这类系统语言，而 agent 逻辑层不必；三是内置 `gain` 实时统计每条命令省了多少，看不见的浪费不会被优化。前两条是趋势判断，没有验证；这也是 [[context-engineering]] 在命令行这一层的做法——提高每个 token 的信息密度，而不是塞更多信息。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "三个推断：一是随着 LLM 成为命令行输出的主要消费者，工具会需要 `--llm` 或紧凑输出模式、agent 框架会内置输出压缩中间件，透明代理（agent 以为自己在跑 `git status`，实际经过改写，零侵入、可卸载）是过渡期的桥梁；二是作为每条命令的代理，启动延迟要很低（项目自述每条命令 25 毫秒以内，2026-12-28 复核更正原写的\"10 毫秒以内\"）、单一二进制、内存几兆，所以 agent 基础设施层倾向用 Rust、Go 这类系统语言，而 agent 逻辑层不必；三是内置 `gain` 实时统计每条命令省了多少，看不见的浪费不会被优化。前两条是趋势判断，没有验证；这也是 [[context-engineering]] 在命令行这一层的做法——提高每个 token 的信息密度，而不是塞更多信息。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42323,29 +42372,36 @@
               "stance": "支持",
               "source": "[[RTK系列01：Rust-Token-Killer简介]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
+              "note": "Single Rust binary, zero dependencies；under 25 ms per command；rtk gain 内置度量。\"工具会出 --llm 模式、代理层是过渡\"的趋势判断仍未验证"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[rtk-ai/rtk README](https://github.com/rtk-ai/rtk)",
           "about_relations": [],
           "relations": []
         },
         {
           "id": "rtk-token-compression-c10",
-          "statement": "过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器",
+          "statement": "基于 RTK 的个人增强 rtk optimize 的设计：过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器",
           "about": [
             "rtk-token-compression"
           ],
           "source": "RTK系列03：个性化优化引擎",
           "first_seen": "2026-04-15",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "四个分析器各管一类盲区。未覆盖命令检测：拆开复合命令，统计没有过滤器的高频命令，按平均输出长度和每月次数估算可省的 token，影响分数取 `sqrt(次数 × 平均输出字符 / 1000)`、上限 100。过滤器自动生成：对样本统计空行、时间戳、进度条、分隔线四类噪声的命中率，超过 60% 的加入剔除规则；在 80% 以上短输出里出现的通用短语（success、ok、done、0 errors）生成成功短路规则，这是 90% 以上压缩率的关键；渲染出 TOML 加内联测试后做语法解析，解析失败退回最小过滤器。配置调优：平均节省不到 30% 的命令里，带 `--json` 一类结构化输出的建议直接排除（文本过滤压不动），其余建议检查规则；按 30 天输出百分位，平均不到 50 token 却设了 500 字符透传上限的，建议调低。CLI 纠错：从会话里找反复出现的拼写错误生成纠正规则。这些是设计与实现描述，效果数字未实测。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器 **修订说明（2026-12-28 修订）**：原标题没写主语，读起来像 RTK 自带的能力。这是系列 03 里自己设计的 `rtk optimize`，上游 RTK 主干没有这个命令；阈值与公式都是设计，效果数字未实测。它是一份设计，不随产品版本过期，时效类别改为理论与方法。 以下为原记录： 四个分析器各管一类盲区。未覆盖命令检测：拆开复合命令，统计没有过滤器的高频命令，按平均输出长度和每月次数估算可省的 token，影响分数取 `sqrt(次数 × 平均输出字符 / 1000)`、上限 100。过滤器自动生成：对样本统计空行、时间戳、进度条、分隔线四类噪声的命中率，超过 60% 的加入剔除规则；在 80% 以上短输出里出现的通用短语（success、ok、done、0 errors）生成成功短路规则，这是 90% 以上压缩率的关键；渲染出 TOML 加内联测试后做语法解析，解析失败退回最小过滤器。配置调优：平均节省不到 30% 的命令里，带 `--json` 一类结构化输出的建议直接排除（文本过滤压不动），其余建议检查规则；按 30 天输出百分位，平均不到 50 token 却设了 500 字符透传上限的，建议调低。CLI 纠错：从会话里找反复出现的拼写错误生成纠正规则。这些是设计与实现描述，效果数字未实测。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -42353,9 +42409,16 @@
               "stance": "支持",
               "source": "[[RTK系列03：个性化优化引擎]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)",
+              "note": "上游主干没有 optimize 命令，相关能力只有 discover（估算漏压命令）与 learn（CLI 纠错）；60% / 80% 阈值与影响分数公式来自系列 03 自己的设计"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[rtk-ai/rtk 主干代码树](https://github.com/rtk-ai/rtk/tree/main)",
           "about_relations": [],
           "relations": []
         }
