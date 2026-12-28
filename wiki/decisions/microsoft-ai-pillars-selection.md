@@ -32,7 +32,7 @@ related_methods: []
 ### 选项 A: Copilot Studio
 
 - **优势**：业务团队与 fusion team 自己就能建和改；1000+ Connector、DLP、环境现成；员工在 M365 Copilot / Teams 里直接用；有 M365 Copilot 许可的内部用户用 Standard agent 可豁免 Credits（以租户计费设置为准）
-- **劣势**：运行时是黑盒；harness 建后不能互转；浏览器里的 managed app 同步调不到任何 harness 的 agent；按 Copilot Credits 计费，Microsoft Copilot harness（原 GitHub Copilot harness）不豁免；ALM 走 Solutions，与工程团队的 Git 流程是两套
+- **劣势**：运行时是黑盒；harness 建后不能互转；浏览器里的 managed app 只能同步调 Standard harness 的 agent（要填占位 notificationUrl，2026-12-28 复测）；按 Copilot Credits 计费，Microsoft Copilot harness（原 GitHub Copilot harness）不豁免；ALM 走 Solutions，与工程团队的 Git 流程是两套
 - **适用条件**：最终用户是员工、入口在 M365 / Teams、由业务团队长期维护、需要大量企业系统连接
 
 ### 选项 B: Foundry Prompt Agent（含 Prompt Agent + Microsoft Copilot harness）
@@ -79,7 +79,7 @@ related_methods: []
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[microsoft-ai-pillars-selection-c01]] 三支柱不在同一层，选型第一刀按用户入口切——入口决定哪些产品根本不在候选里（待验证 · active）
 - [[microsoft-ai-pillars-selection-c02]] 谁来长期维护就选谁的平台——业务团队维护选 Copilot Studio，平台团队维护选 Foundry（待验证 · active）
-- [[microsoft-ai-pillars-selection-c03]] 接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路（待验证 · stale）
+- [[microsoft-ai-pillars-selection-c03]] 接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路（已验证 · active）
 - [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（待验证 · stale）
 - [[microsoft-ai-pillars-selection-c05]] 最常见的是三种组合——员工 + 客户双侧、重活下沉到 Foundry、同一个 agent 两个入口（待验证 · active）
 - [[microsoft-ai-pillars-selection-c06]] GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么（待验证 · stale）
@@ -106,6 +106,10 @@ related_methods: []
 
 - [[Foundry-Agent与Copilot-Studio的选型]] — 分层、技术差异、硬约束、可任选场景、决策树、前期决策清单
 - [[GitHub-Copilot系列01：产品全景与竞争格局]] — GitHub Copilot 的定位与选型问题
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——c03 修订：managed app 只能同步调标准 harness 的 agent（2026-12-28 复测）；劣势同步
 
 ## 修改记录
 

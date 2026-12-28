@@ -39,7 +39,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 ### 选项 A: Standard
 
 - **优势**：按 topics / 触发条件 / 分支走，可预测、低延迟；渠道最全；可选模型（OpenAI、Anthropic 两族）；Agents 列表标注"包含在 M365 Copilot 许可内、无额外 Credits"；Power Automate 能经 Copilot Studio Connector 调它；可挂上传文件、SharePoint 等知识源
-- **劣势**：不擅长长任务、多步拆解与文件产出；浏览器里的 managed app 仍调不到它（Connector 动作回调式，Work IQ `agentId` 被忽略）
+- **劣势**：不擅长长任务、多步拆解与文件产出；浏览器里的 managed app 调不到它（Copilot Studio connector 官方不支持 Microsoft Copilot harness，Work IQ `agentId` 被忽略）
 - **适用条件**：一问一答、路径能写清、上下文有边界、要快要稳要费用可控——如知识库问答（本库 Teams 知识库 agent 即此类）
 
 ### 选项 B: Microsoft Copilot harness（原 GitHub Copilot harness）
@@ -62,7 +62,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 - **选择**：按**任务的重量**选，并先过一条调用入口的硬约束。短、能写清、要快要稳 → Standard（默认）；长、多步、多产出 → Microsoft Copilot harness；对外语音与聊天客服 → Customer Conversation。组合用法：Microsoft Copilot harness 定时在后台做重活、结果写进数据表，Standard 在前台高并发回答，两者经共享数据解耦。
 - **理由**：harness 决定的是能力、计费与调用入口三件事，而它们都随"任务重量"同向变化——越重越自主、越贵、越难被程序调用。能用的 Standard agent 不必迁移。
-- **放弃理由**：不以"能否被应用同步调用"作区分维度——2026-10-28 实测，从浏览器里的 managed app 当时的四种 harness 都同步调不到，这一维对所有选项都是否；要从应用里用 agent，只能经 workflow 异步中转，或者反过来让人在 Teams / M365 Copilot 里直接用 agent。
+- **放弃理由**：要从应用里同步调用 agent，只有 Standard 可选——经 Copilot Studio connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl`（2026-12-28 对照复测确认；10-28 的"四种都调不到"是漏填该参数的误判）；Microsoft Copilot harness 只能经 workflow 异步中转，或让人在 Teams / M365 Copilot 里直接用。
 - **前提假设**：渠道、计费与调用入口变化很快（2026-11 官方已把 harness 从四种调整为三种）；Microsoft Copilot harness 的 MCP / A2A 暴露若 GA，或 Work IQ `agentId` 开始生效，"调用入口"一维需要复核。
 
 ## 影响范围
@@ -74,14 +74,14 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 - **验证方式**：官方文档 + 门户实操 + 从 managed app 调用的对照实验
 - **当前状态**：部分验证
-- **验证证据**：Standard 已在本库两个 agent 上实测（应用问答后端尝试失败；Teams 知识库 agent 发布可用）；2026-10 的四种 harness 从浏览器调不到经 CS07 / MR10 复测确认，口径改为三种后未重新实测；GitHub Copilot（现 Microsoft Copilot）harness 的"想太多"、计费与 Customer Conversation 的渠道限制来自官方文档与菜单标注，未在本库实测
+- **验证证据**：Standard 已在本库两个 agent 上实测（Teams 知识库 agent 发布可用；2026-12-28 一次性测试应用里经 Copilot Studio connector 同步调用成功，10-28 的"调不到"是漏填 notificationUrl）；Microsoft Copilot harness 不能经 connector 调用来自官方文档；GitHub Copilot（现 Microsoft Copilot）harness 的"想太多"、计费与 Customer Conversation 的渠道限制来自官方文档与菜单标注，未在本库实测
 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[copilot-studio-harness-selection-c01]] harness 建后不能互转，是建 agent 时唯一的不可逆选择——官方现列 Microsoft Copilot、Customer Conversation、Standard 三种（可用 · active）
 - [[copilot-studio-harness-selection-c02]] 按任务重量选——简单任务用重 harness 会"想太多"，能用的 Standard 不必迁移；重活放 Microsoft Copilot harness（原 GitHub Copilot harness）在后台跑，经共享数据与前台 Standard 解耦（可用 · stale）
-- [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）（已验证 · stale）
+- [[copilot-studio-harness-selection-c03]] "能否被应用同步调用"又是区分 harness 的一维——标准 harness 经 Copilot Studio Connector 的 ExecuteCopilotAsyncV2 能同步拿回答（占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用；10-28 的"对所有 harness 都是否"是漏填参数的误判（已验证 · active）
 - [[copilot-studio-harness-selection-c04]] 各 harness 放进"harness 自己搭还是现成 × runtime 自己运营还是托管"矩阵并不在同一格——Microsoft Copilot harness（原 GitHub Copilot harness）是现成 harness + 平台托管沙箱；2026-10 列出的 Copilot Chat 严格说不是独立 harness，官方现已不单列（待验证 · active）
 
 **说明本页关联的 Claim**
@@ -91,6 +91,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——copilot-studio-harness-selection-c03 修订：能否被应用同步调用重新区分 harness（Standard 可以，Microsoft Copilot harness 不行）；劣势、放弃理由、验证证据同步
 - 2026-11-24：/revalidate——按官方 harnesses-overview 修订：现列三种 harness（Microsoft Copilot、Customer Conversation、Standard），背景加现行口径说明，"New agent 默认 harness"一条修订；四种口径下的选项与实测保留作记录。
 - 2026-11-24：按用户要求统一口径——背景、选项、决策结论、验证状态与三条 Claim 标题改为三种 harness：GitHub Copilot 改称 Microsoft Copilot harness（职责对应），Copilot Chat 移出现行选项并保留 2026-10 的记录；2026-10 实测结论注明当时是四种。
 
@@ -110,7 +111,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 - [[Copilot-Studio系列07：如何确认是Agent在回答]] — Copilot Chat 声明式 agent 对照
 - [[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]] — Standard 知识库 agent 的完整落地
 - [[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]] — GitHub Copilot harness 三层被堵
-- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]] — 四种 harness 都调不到
+- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]] — 当时判为四种 harness 都调不到；2026-12-28 对照复测更正：漏填 notificationUrl，Standard 可以同步调用
 - [[Foundry-Agent与Copilot-Studio的选型]] — 与 Foundry Agent 的层级对比
 - [[Agent基础设施系列04：Framework层与三层串联]] — 四种 harness 在三层锁定矩阵中的位置（2026-11-02）
 

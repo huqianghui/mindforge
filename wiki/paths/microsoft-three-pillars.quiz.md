@@ -337,7 +337,7 @@ path_id: "microsoft-three-pillars"
 
 **问**："managed app 里可以直接 fetch 调 Azure OpenAI 的 REST API。"对吗？
 
-**答**：不对。应用在宿主中介沙箱里，CSP 把 fetch 限制为 self，调 AI 只能经 Connector——Azure OpenAI Connector 与 Work IQ Copilot MCP 走得通，Copilot Studio agent 走不通。
+**答**：不对。应用在宿主中介沙箱里，CSP 把 fetch 限制为 self，调 AI 只能经 Connector——Azure OpenAI Connector、Work IQ Copilot MCP、Copilot Studio Connector 都走得通；调标准 harness 的已发布 agent 要在 `ExecuteCopilotAsyncV2` 里填占位 `notificationUrl`（2026-12-28 复测更正：原答案写"Copilot Studio agent 走不通"）。
 
 **出处**：[[copilot-managed-runtime]]
 
@@ -487,9 +487,9 @@ path_id: "microsoft-three-pillars"
 
 **问**：三支柱之间的硬约束集中在哪几处接缝？
 
-**答**：三处：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent（2026-10 实测四种都是否，只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。选型文章初版写过"managed app 同步调用只能用 Standard"，后来实测推翻，原文已改正。
+**答**：三处：浏览器里的 managed app 只能同步调 Standard harness 的 Copilot Studio agent（`ExecuteCopilotAsyncV2` 填占位 `notificationUrl`，2026-12-28 复测更正了 2026-10 "四种都调不到"的结论），Microsoft Copilot harness 只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。选型文章初版写过"managed app 同步调用只能用 Standard"，后来实测推翻，原文已改正。
 
-**出处**：[[copilot-studio-harness-selection]]（Claim「能否被应用同步调用对所有 harness 都是否」）、[[copilot-studio]]（Claim「浏览器里的 managed app 同步调不到任何 harness 的 agent」）、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
+**出处**：[[copilot-studio-harness-selection]]（Claim「能否被应用同步调用又是区分 harness 的一维」）、[[copilot-studio]]（Claim「浏览器里的 managed app 能同步调标准 harness 的已发布 agent」）、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
 
 ### Q4 · 辨析
 
