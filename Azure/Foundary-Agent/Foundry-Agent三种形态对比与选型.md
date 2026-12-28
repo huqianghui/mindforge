@@ -16,6 +16,9 @@ description: 全面对比 Microsoft Foundry 中的 Agent 类型——Prompt Agen
 
 # Foundry Agent 三种形态对比与选型
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**："Voice Live 的 agent 绑定只认 Prompt Agent、指向 Hosted Agent 属未定义行为"已不成立。官方 [Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration) 写明 "Hosted agents support two protocols — Responses and Invocations. Voice Live works with both"：Responses 协议的 Hosted Agent 可以用 agent 名与 project 名直接连，Invocations 协议的按兼容写法改造后也能接，客户端都用 Entra（DefaultAzureCredential）认证。容器内用 `invocations_ws` 自带语音管线的路径仍然有效，只是不再是唯一选择。下文"为什么 agent_id 调不通 Hosted Agent"一节保留作当时记录。
+
 > 在 Microsoft Foundry 里建 Agent 时，Prompt Agent、Hosted Agent、Workflow Agent 到底差在哪？什么场景该用哪个？
 > 姊妹篇（语音入口视角）：[Voice Live 系列 02：解耦 Agent Service 后的架构演进](../VoiceLive/Voice-Live系列02：解耦Agent-Service后的架构演进.md)。
 
@@ -237,6 +240,8 @@ Client → invocations_ws（平台透明代理，原始字节转发）→ 你的
 - 级联（STT→LLM→TTS）和 speech-to-speech（gpt-realtime）两种管线都可以在容器内跑。
 
 ### 为什么 agent_id 调不通 Hosted Agent
+
+> 2026-12-28 更正：这一节的结论已过时，Voice Live 现在可以直连 Responses 与 Invocations 两种协议的 Hosted Agent，见文首更正说明。
 
 机制上就不兼容：Voice Live agent 模式的服务端编排依赖**托管运行时的 thread/run**——而 Hosted Agent 没有托管运行时，它的调用面只有 `/responses`、`/invocations`、`/invocations_ws` 三种容器协议。即使 Hosted Agent 暴露了 OpenAI 兼容的 `/responses`，当前官方文档没有任何"Voice Live agent 绑定指向 hosted agent"的支持路径，属未定义行为。
 

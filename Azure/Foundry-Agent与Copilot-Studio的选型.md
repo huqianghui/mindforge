@@ -9,6 +9,8 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 
 > [!IMPORTANT]
 > **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+>
+> **2026-12-28 复核更正（第二处）**："Voice Live 的 agent 绑定只认 Prompt Agent"已不成立。官方 [Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration) 写明 Hosted Agent 的 Responses 与 Invocations 两种协议 Voice Live 都能接，客户端用 Entra 认证；所以 Voice Live 这道接缝现在按 Prompt / Hosted 分两种接法。下文两处已加标注。
 
 > [!IMPORTANT]
 > 资料截至 2026-10-27。Copilot Studio 的新界面、GitHub Copilot harness 的多数渠道、real-time voice 的数字消息渠道仍是 Preview；下一个大的发布窗口是 2026-11-17 的 Ignite。文中的事实都标了出处，"判断"类的内容单独标出。初版写的"managed app 要同步调用 agent 只能用 Standard harness"，后来实测四种 harness 都调不到，结论先行、第五节和第八节第 9 题已按实测改正，细节见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
@@ -21,7 +23,7 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 - **第一刀按用户入口分。** 员工在 M365 Copilot / Teams 里用 → 先看 Copilot Studio；打电话进来 → Copilot Studio 语音或 Voice Live；网页、App、数字人 → 语音与形象走 Azure Speech（Voice Live 或实时 avatar API），大脑仍可以是任意一边；自有产品的后端、外部客户 → Foundry。
 - **语音 agent 有三种构建方式**：Foundry 语音 agent（Prompt Agent 打开 Voice mode）、Hosted Agent + Voice Live、直接调 Voice Live API。真实项目多数要逐轮控制，最终落在直接调 API。
 - **第二刀看大脑要不要自己控制。** 不需要 → Copilot Studio 的 harness 或 Foundry Prompt Agent；需要自定义 planner、长期记忆、非微软模型 → Foundry Hosted Agent。
-- **硬约束集中在三处接缝上**：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent，语音和 Direct Line 等渠道只在 Standard harness 上；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人的渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
+- **硬约束集中在三处接缝上**：浏览器里的 managed app 同步调不到任何 harness 的 Copilot Studio agent，语音和 Direct Line 等渠道只在 Standard harness 上；Voice Live 的 agent 绑定只认 Prompt Agent（2026-12-28 更正：Hosted Agent 的 Responses 与 Invocations 协议现在也能接）；Copilot Studio 没有内置数字人，数字人的渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 - **2026 年的方向是汇合**：Foundry 先把运行时做到 GA（Hosted Agent 已于 7–8 月 GA），Copilot Studio 在 Q4 开始借用 Foundry 的模型与 agent，治理面汇到 Entra Agent ID 和 Agent 365。选型越来越像"分层组合"，而不是平台站队。
 
 ---
@@ -110,7 +112,7 @@ tags: [copilot-studio, foundry, agent-service, voice-live-api, voice-agent, host
 | harness **创建后不能互转**，新建默认是 GitHub Copilot harness | 选错只能重建；要 Standard 得从 New agent 下拉菜单的 "Other ways to build" 里选 | [CS 03](Copilot-Studio/Copilot-Studio系列03：四种Harness对比与选型.md) |
 | GitHub Copilot harness 暂不支持 SharePoint、Direct Line、WhatsApp、联络中心等渠道 | 这些渠道只能用 Standard | GitHub Copilot harness 渠道文档 |
 | Copilot Studio 挂 Foundry agent：主 agent 必须是 GitHub Copilot harness；Foundry agent 要开启 Activity 协议与 `BotServiceRbac`；只支持新版 portal 的 agent | 旧版 portal 的 agent 返回 `404 - Version not found` | Add a Foundry agent as a connected agent |
-| Voice Live 的 **agent 绑定只认 Prompt Agent**，必须 Entra 认证，session `instructions` 不可用 | 指向 Hosted Agent 属未定义行为；用 key 认证连不上 | [Foundry 三形态 六](Foundary-Agent/Foundry-Agent三种形态对比与选型.md) |
+| Voice Live 的 **agent 绑定只认 Prompt Agent**，必须 Entra 认证，session `instructions` 不可用（2026-12-28 更正：Hosted Agent 现在也能接，见文首） | 原写"指向 Hosted Agent 属未定义行为"已过时；用 key 认证连不上 | [Foundry 三形态 六](Foundary-Agent/Foundry-Agent三种形态对比与选型.md) |
 | **数字人的渲染**只能来自 Azure Speech avatar（Voice Live 内置，或独立的实时 avatar API） | Copilot Studio 没有内置数字人，语音能力只面向电话；要数字人必须自建前端（见 6.6） | Text to speech avatar 文档、[Voice Live 系列 05](VoiceLive/Voice-Live系列05：两类数字人头像.md) |
 | Hosted Agent 的语音走 `invocations_ws`：平台没有托管 WebRTC、TURN、PSTN，单连接约 30 分钟回收 | 这些都要客户端和容器自己实现 | [Foundry 三形态 六](Foundary-Agent/Foundry-Agent三种形态对比与选型.md) |
 | Foundry **Workflows 2026-12-01 退役** | 不得新建生产依赖，存量迁往 Agent Framework | Foundry workflow 文档 |
