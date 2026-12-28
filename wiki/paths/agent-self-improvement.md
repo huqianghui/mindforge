@@ -43,7 +43,7 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 - **读**：[[automatic-prompt-optimization]]、[[prompt-optimization-maturity-ladder]]、[[prompt-optimization-tool-selection]]、[[Agent-Lightning系列04补充：APO算法深解]]
 - **前置**：第 1 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[automatic-prompt-optimization]] 1/12、[[prompt-optimization-tool-selection]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）
+- **⚠️ stale**：[[automatic-prompt-optimization]] 3/12（[[prompt-optimization-tool-selection]] 2026-12-28 复核后清零：agent-lightning v1.0 已移除 APO；其余读物全部 active，读时以各 Claim 的复核行为准）
 - **算会**：
   - 能解释 APO 是"文本梯度 + beam search"：critic 写、editor 改，以及选 beam search 的首要理由是评估成本
   - 能说出 L0 vibe check、L1 LLM-judge、L2 数据闭环的分层依据：回路由谁闭合
@@ -66,7 +66,7 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 - **读**：[[meta-harness]]、[[autoresearch]]、[[hermes-agent]]
 - **前置**：第 1 站
 - **用时**：约 2 小时
-- **⚠️ stale**：[[hermes-agent]] 2/5（其余读物全部 active，读时以各 Claim 的复核行为准）
+- **⚠️ stale**：无（2026-12-28 复核后 [[hermes-agent]] 清零；与 OpenClaw 的对比已改为"都是常驻 gateway"）
 - **算会**：
   - 能说出 Meta-Harness 的两层 harness（Platform 与 User），以及完整执行 trace 为什么是不可替代的诊断信号
   - 能说出 AutoResearch 是"受控搜索空间中的自动化爬坡"，它和 Ralph Loop 的核心区别在选择机制
@@ -119,6 +119,6 @@ agent 怎样把经验变成对自身的持久修改？这条路径讲"不改权�
 
 ## 这条路径暴露的缺口
 
-- **stale 余量**：2026-12-13 复核后 [[skillopt]]、[[continual-self-improving-ai]] 已清零，剩 [[automatic-prompt-optimization]] 1、[[prompt-optimization-tool-selection]] 1、[[hermes-agent]] 2，都已查到需修订的证据，等「🔁 待审复核」积压清空后提议
+- **stale 余量**：2026-12-13 复核后 [[skillopt]]、[[continual-self-improving-ai]] 已清零，剩 [[automatic-prompt-optimization]] 1、[[prompt-optimization-tool-selection]] 1、[[hermes-agent]] 2，都已查到需修订的证据，等「🔁 待审复核」积压清空后提议；2026-12-28 /revalidate 后 [[prompt-optimization-tool-selection]]、[[hermes-agent]] 清零，[[automatic-prompt-optimization]] 现为 3
 - **缺概念页**：Harness²（递归 harness 优化）还没有独立页，目前只在知识差距报告里
 - **决策页**：[[prompt-optimization-tool-selection]] 需要补上"SkillOpt vs Harness² 类方法"的对照

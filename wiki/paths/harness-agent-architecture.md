@@ -112,7 +112,7 @@ agent 的智能来自模型，可靠性来自 harness。这条路径从 30 行�
 - **读**：[[claude-code-agent-subagent]]、[[orchestrator-pattern-multi-agent]]、[[oh-my-claude-code]]
 - **前置**：第 3 站
 - **用时**：约 1.5 小时
-- **⚠️ stale**：[[orchestrator-pattern-multi-agent]] 1/3、[[oh-my-claude-code]] 1/4（其余读物全部 active，读时以各 Claim 的复核行为准）
+- **⚠️ stale**：无（2026-12-28 复核后 [[orchestrator-pattern-multi-agent]]、[[oh-my-claude-code]] 清零；读时以各 Claim 的复核行为准）
 - **算会**：
   - 能解释"进程隔离即上下文隔离"，以及 subagent 与主 session 的上下文为什么完全隔离
   - 能说出 orchestrator 模式里协调者负责什么、子 agent 负责什么，以及子 agent 只读记忆的设计理由（见 [[agent-memory-lifecycle]]）

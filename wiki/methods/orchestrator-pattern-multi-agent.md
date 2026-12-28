@@ -26,11 +26,11 @@ related_methods:
 
 ## 摘要
 
-Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过指定一个 Orchestrator Agent（编排者）来分解任务、spawn 子 Agent 并行执行、收集结果后综合输出。关键设计决策是**Gateway 不参与任务编排**——编排逻辑完全由一个普通 Agent Node 通过 `sessions_spawn` 工具实现。这种"编排者也是 Agent"的设计使系统保持灵活性，避免了将编排逻辑硬编码在基础设施层。
+Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过指定一个 Orchestrator Agent（编排者）来分解任务、spawn 子 Agent 并行执行、收集结果后综合输出。关键设计决策是**Gateway 不参与任务编排**——任务分解与调度决策完全由一个普通 agent 会话通过 `sessions_spawn` 工具实现；Gateway 负责路由与会话登记，并执行可调用的 agent 清单、并发与子 agent 数上限、超时（2026-12-28 复核）。这种"编排者也是 Agent"的设计使系统保持灵活性，避免了将编排逻辑硬编码在基础设施层。
 
 ## 适用条件
 
-- **前置依赖**：OpenClaw Gateway + 至少 2 个 Agent Node；或任何支持 Agent 内 spawn 子 Agent 的框架
+- **前置依赖**：OpenClaw Gateway + 至少 2 个 agent（编排者与子 agent 都是 agent 会话；OpenClaw 的 Node 是接入的设备，不是执行节点）；或任何支持 Agent 内 spawn 子 Agent 的框架
 - **适用场景**：任务可分解为多个独立子任务并行执行；需要不同专业化 Agent 协作；需要成本优化（主 Agent 用强模型，子 Agent 用轻模型）
 - **不适用场景**：任务是严格串行的（无法并行化）；单 Agent 已足够处理；延迟敏感场景（spawn 有开销）
 
@@ -84,7 +84,7 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（待验证 · stale）
+- [[orchestrator-pattern-multi-agent-c01]] OpenClaw Gateway 不参与任务编排，编排完全由 Orchestrator Agent 负责（可用 · active）
 - [[orchestrator-pattern-multi-agent-c02]] OpenClaw 支持嵌套 Sub-Agent（默认最深 5 层，可用 maxSpawnDepth 收紧）（可用 · active）
 - [[orchestrator-pattern-multi-agent-c03]] sessions_spawn 是非阻塞调用，立即返回 accepted 状态（可用 · active）
 
@@ -115,6 +115,10 @@ Orchestrator Pattern 是 OpenClaw 多 Agent 协作的核心架构模式：通过
 ## 来源
 
 - [[Hermes-Agent与OpenClaw对比]] — Hermes Agent vs OpenClaw 深度技术对比文章
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——修订 1（Gateway 不参与编排：决策在 agent 确认；Gateway 执行可调用清单、并发与子 agent 上限、超时；编排者是 agent 会话不是 Node；上次 2026-11-07 待定）；摘要与适用条件同步
 
 ## 修改记录
 
