@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1230" viewBox="0 0 1400 1230">
 <defs>
 <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.10"/></filter>
 <marker id="ar-6c7a89" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6c7a89"/></marker>
@@ -9,7 +9,7 @@
 <marker id="ar-7b5ea7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b5ea7"/></marker>
 <marker id="ar-8d6e63" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8d6e63"/></marker>
 </defs>
-<rect width="1400" height="1180" fill="#faf7f0"/>
+<rect width="1400" height="1230" fill="#faf7f0"/>
 <text x="40" y="58" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="28" fill="#2b2d33" font-weight="700" text-anchor="start">Mindforge 的知识怎样循环维护</text>
 <text x="40" y="90" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15" fill="#5b6070" font-weight="400" text-anchor="start">一条结论从写进来，到被用、被复核、被改，走的都是同一个关口；等级每次由脚本按证据重算，规则见 wiki/_scoring.md</text>
 <circle cx="1088" cy="52" r="10" fill="#d1495b"/>
@@ -109,11 +109,11 @@
 <path d="M600 774 a14 14 0 0 1 14 -14 h452 a14 14 0 0 1 14 14 v32 h-480 z" fill="#7b5ea7"/>
 <text x="616" y="791" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" fill="#fff" font-weight="700" text-anchor="start">⑥  反馈：带回新证据</text>
 <circle cx="621" cy="827" r="2.6" fill="#7b5ea7"/>
-<text x="632" y="832" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">周日 19:23 复核 stale（/loop-revalidate）：</text>
+<text x="632" y="832" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">每晚 22:40 复核 stale（/loop-revalidate）：</text>
 <text x="632" y="856" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="400" text-anchor="start">确认、细节修订、待定自动写回</text>
 <circle cx="622" cy="875" r="10" fill="#d1495b"/>
 <text x="622" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">人</text>
-<text x="640" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">含义修订、降级、退役由人裁决</text>
+<text x="640" y="880" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#d1495b" font-weight="700" text-anchor="start">含义修订、降级、退役：次日 /daily-review 逐条裁决</text>
 <circle cx="621" cy="899" r="2.6" fill="#7b5ea7"/>
 <text x="632" y="904" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2b2d33" font-weight="400" text-anchor="start">方案实践回写（/solution-backfill）</text>
 <circle cx="621" cy="923" r="2.6" fill="#7b5ea7"/>
@@ -137,38 +137,66 @@
 <text x="590" y="940" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7b5ea7" font-weight="700" text-anchor="end">新证据走同一个关口</text>
 <path d="M1100 175 L1124 175" fill="none" stroke="#8d6e63" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar-8d6e63)"/>
 <path d="M1130 330 L1106 330" fill="none" stroke="#8d6e63" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar-8d6e63)"/>
-<text x="40" y="1024" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" fill="#2b2d33" font-weight="700" text-anchor="start">运行节奏（cron 定时，也可手动跑同名命令）</text>
-<rect x="40" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<text x="40" y="1024" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="17" fill="#2b2d33" font-weight="700" text-anchor="start">运行节奏（夜里 cron 定时准备，白天人来审；也可手动跑同名命令）</text>
+<text x="1360" y="1024" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="end">另外：每次提交都对账 + 校验</text>
+<rect x="40" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="52" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周一</text>
-<rect x="50" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="58" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="230" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="50" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="58" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="50" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="58" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="50" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="58" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="230" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="242" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周二</text>
-<rect x="240" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="248" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="420" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="240" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="248" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="240" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="248" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="240" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="248" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="420" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="432" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周三</text>
-<rect x="430" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="438" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="610" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="430" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="438" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="430" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="438" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="430" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="438" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="610" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="622" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周四</text>
-<rect x="620" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="628" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="800" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="620" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="628" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="620" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="628" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="620" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="628" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="800" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="812" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周五</text>
-<rect x="810" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="818" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="990" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="810" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="818" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="810" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="818" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="810" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="818" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="990" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="1002" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周六</text>
-<rect x="1000" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="1008" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<rect x="1180" y="1040" width="182" height="118" rx="8" fill="#fff" stroke="#e2dccd"/>
+<rect x="1000" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="1008" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="1000" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="1008" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="1000" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="1008" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<rect x="1180" y="1040" width="182" height="176" rx="8" fill="#fff" stroke="#e2dccd"/>
 <text x="1192" y="1064" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#5b6070" font-weight="700" text-anchor="start">周日</text>
-<rect x="1190" y="1076" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
-<text x="1198" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
-<text x="1002" y="1122" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="start">21:09 图谱保鲜</text>
-<text x="1002" y="1144" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#3d5a80" font-weight="400" text-anchor="start">/loop-hygiene</text>
-<text x="1192" y="1122" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7b5ea7" font-weight="700" text-anchor="start">19:23 复核  20:13 周报</text>
-<text x="1192" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#8d6e63" font-weight="700" text-anchor="start">每月第一期附校准</text>
-<text x="52" y="1128" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="start">另外：每次提交都对账 + 校验</text>
+<rect x="1190" y="1076" width="162" height="22" rx="5" fill="#b7791f" fill-opacity="0.16"/>
+<text x="1198" y="1092" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#b7791f" font-weight="700" text-anchor="start">白天 /daily-review</text>
+<rect x="1190" y="1102" width="162" height="22" rx="5" fill="#6c7a89" fill-opacity="0.16"/>
+<text x="1198" y="1118" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6c7a89" font-weight="700" text-anchor="start">22:07 收割</text>
+<rect x="1190" y="1128" width="162" height="22" rx="5" fill="#7b5ea7" fill-opacity="0.16"/>
+<text x="1198" y="1144" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7b5ea7" font-weight="700" text-anchor="start">22:40 复核</text>
+<text x="1002" y="1176" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#3d5a80" font-weight="700" text-anchor="start">21:09 图谱保鲜</text>
+<text x="1002" y="1198" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#3d5a80" font-weight="400" text-anchor="start">/loop-hygiene</text>
+<text x="1192" y="1176" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" fill="#7b5ea7" font-weight="700" text-anchor="start">20:13 周报</text>
+<text x="1192" y="1198" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" fill="#8d6e63" font-weight="700" text-anchor="start">每月第一期附校准</text>
 </svg>

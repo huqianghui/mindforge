@@ -7,7 +7,7 @@ This vault captures reading notes, technical deep-dives, and reflections from an
 
 ## 知识怎样循环维护 / How Knowledge Stays Current
 
-<img width="1400" alt="Mindforge 知识维护循环：素材与提取接入写入关口，脚本按证据算等级，使用中发现的问题经复核、实践回写、冲突检测和人工审定带回新证据；底部是每周运行节奏" src="asset/mindforge-knowledge-loop-2026-12-23.svg" />
+<img width="1400" alt="Mindforge 知识维护循环：素材与提取接入写入关口，脚本按证据算等级，使用中发现的问题经复核、实践回写、冲突检测和人工审定带回新证据；底部是运行节奏：夜里定时准备，白天用 /daily-review 审" src="asset/mindforge-knowledge-loop-2026-12-23.svg" />
 
 wiki 里的每条结论（Claim）都挂着一组证据项。LLM 负责把证据记下来；等级（待验证 / 可用 / 已验证）由脚本每次按证据重新计算；改变结论含义的修订、新增的关系和打分规则的调整，都由人来决定。所有写入只走 `wiki/scripts/claims.py` 这一个关口，每次改动都留修改记录。规则见 [wiki/_scoring.md](wiki/_scoring.md) 和 [wiki/_relations.md](wiki/_relations.md)。
 
@@ -126,8 +126,32 @@ qmd get qmd://mindforge/wiki/index.md  # 直接取文档
 
 「问答」页签另有**方案**模式：输入一个客户场景（入口、维护者、要不要逐轮控制、约束），从决策页和相关论断里给出入口 → 大脑 → 语音 → 治理的分层方案，每层引用依据，stale、复核待定或待验证的依据单列"用之前先核实"，并列出要向客户确认的问题；目前覆盖微软三支柱与语音。方案按登录用户保存，事后可回填实际结果（客户选了什么、行得通的、踩的坑），导出后由 `/solution-backfill` 脱敏写回决策节点的实践记录，并给被引用的 Claim 追加实践证据。
 
-### 5. 维护命令（Claude Code skills）
+### 5. 日常怎么维护
 
+夜里由后台循环把要审的东西准备好，白天人花二十分钟左右审一轮；看整体结构的事按周、按月做。
+
+**每天：跑一次 `/daily-review`**
+
+1. 在 Claude Code 里输入 `/daily-review`。避开 22:00 到 23:30，那段时间夜间循环在写 wiki。
+2. 先看到今天各段有几条，再按顺序一条一条问：
+   - 复核待审：前一晚复核提出的含义修订、降级、退役
+   - 冲突：互相矛盾的 Claim
+   - 边：没有 Claim 支撑的关系，先审候选边，再给已批准的边补内容，每天一批
+   - 提取候选：新文章里值得建节点的概念，每天几条
+3. 每条都带判断需要的上下文：两端节点是什么、原文怎么写、预判和依据、另一种读法。选一个选项即可；不同意就选「Other」写自己的判断，比如"类型应该是 part-of""Claim 改成……"，或者写"先给我看原句"。
+4. 每答完一批就写回：经 `claims.py` 改 Claim 和边、留修改记录，从待审队列移除，校验，commit & push。不用自己改文件。
+5. 中途说"今天到这"，剩下的明天接着审，第二天的条数不叠加；说"剩下按预判"，剩余条目按预判处理。临时多审一点可以加参数，比如 `/daily-review edges 50`。
+6. 审完给出一份结果：各段裁决数、边的统计前后对比、还剩多少待审。
+
+事后想看改了什么：某条 Claim 或某个节点看文件末尾的「修改记录」，某一天的改动看 `git log` 里的 `/daily-review` 提交。审的时候纠正过的口径会写进对应命令的判定准则，之后的预判按新口径来。每天的条数等参数在 `wiki/_scoring.md`「复核节奏」，想调直接改或者在会话里说。
+
+**每周**：看周日的周报（新文章、wiki 变化、复核结果、热点），按需跑 `/evolve-wiki` 做摘要与关联整理。
+
+**每月**：跑 `/knowledge-gap` 看知识差距，看校准结果（各等级被修订的比例），刷新改动多的学习路径（`/learning-path`）。关系类型和打分规则不定期改，同一类修正反复出现时，再回到 `_relations.md` / `_scoring.md` 改规则。
+
+### 6. 维护命令（Claude Code skills）
+
+- `/daily-review`：每日审核——复核待审 → 冲突 → 边 → 提取候选，一条一条问、边问边写回
 - `/extract-knowledge`：从日记和文章中提取知识
 - `/evolve-wiki`：演进维护——按证据重算等级与状态（`claims.py score --write`）、生成摘要、检查关联类型
 - `/revalidate`：按证据复核 stale——按时效类别去找当前证据，结论落成追加或标记证据项（确认 / 细节修订 / 含义修订 / 降级 / 退役 / 待定），改知识本身的结论先经人工裁决
@@ -140,10 +164,11 @@ qmd get qmd://mindforge/wiki/index.md  # 直接取文档
 
 后台循环（cron 定时无人值守运行；每个循环本身就是一个命令，也可以随时手动触发）：
 
-- 每天：收割新文章——`/loop-harvest`
-- 周六：图谱保鲜——`/loop-hygiene`
-- 周日：复核一批 stale——`/loop-revalidate`（优先产品与服务类；确认、细节修订、待定自动写回，含义修订 / 降级 / 退役留待人工裁决）
-- 周日：周度复盘与热点雷达——`/loop-weekly`
+- 每天 22:07：收割新文章——`/loop-harvest`
+- 每天 22:40：复核一小批 stale——`/loop-revalidate`（优先产品与服务类；确认、细节修订、待定自动写回，含义修订 / 降级 / 退役留到第二天 `/daily-review` 裁决）
+- 周六 21:09：图谱保鲜——`/loop-hygiene`（全库扫描、冲突检测）
+- 周日 20:13：周度复盘与热点雷达——`/loop-weekly`
+- 每小时：补跑检查——机器合盖睡眠错过的循环醒来后补上
 
 想按 cron 的方式跑（带运行日志和失败自检），用 `.claude/loops/run-loop.sh <命令名>`，例如 `.claude/loops/run-loop.sh loop-weekly`；`touch .claude/loops/.loop-disabled` 可暂停全部循环。
 
