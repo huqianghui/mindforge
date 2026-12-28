@@ -35,14 +35,14 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 - [[ag-ui-protocol-c02]] 三层设计——协议 / 传输（有意不绑定）/ SDK；关心 Client 而非 View Library（可用 · active）
 - [[ag-ui-protocol-c03]] Frontend SDK 生态缺口已部分补上——useAgent 类 hook 仅 CopilotKit 提供，仍缺中立的 `@ag-ui/react`（可用 · active）
 - [[ag-ui-protocol-c04]] Voice Agent 本质也是一种 UI——interrupt/partial transcript/barge-in 可放进 AG-UI Event Flow（可用 · active）
-- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（待验证 · stale）
+- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[a2ui-protocol-c05]] A2UI 与传输无关，AG-UI 是最常见的承载——装了 AG-UI ≠ 有 A2UI Renderer，反之亦然（可用 · active）
 - [[agent-framework-c06]] framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写（可用 · active）
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（待验证 · active）
-- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（待验证 · stale）
+- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（可用 · active）
 - [[azure-copilot-ecosystem-c07]] AG-UI 是 Foundry "custom protocols" 之一——Microsoft Agent Framework 已宣布支持（可用 · active）
 
 **说明本页关联的 Claim**
@@ -59,6 +59,7 @@ AG-UI（Agent-User Interaction Protocol）标准化 **Agent Backend 与 Frontend
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c05）
 - 2026-08-04：建页。单来源专文但内容完整（定位/分层/生态），且用户明确"为后续 AG-UI 开发做准备"——工程准备型页面。置信度 0.7~0.75（基于官方文档 + ChatGPT 讨论整理，未经自建项目验证）。
 - 2026-09-12：evolve-wiki 例行复核——"Voice Agent 本质也是一种 UI"Claim 直接引用 Foundry 官方文档原话，按官方文档置信度下限规则 0.7→0.8。
 - 2026-10-24：A2A 与 A2UI 独立建页，补"第四块拼图"Claim 与两条 `contrasts` 关联（A2UI 承载关系、AG-UI ≠ MCP、应用状态 ≠ Data Model 两个边界）。

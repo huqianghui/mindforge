@@ -36,16 +36,16 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[model-context-protocol-c01]] MCP 定义三种原语、分属三个控制者——tools 由模型决定调用、resources 由应用或用户附加、prompts 由用户主动触发；三种都由 server 暴露，Host 负责把它们接进会话并管安全（可用 · stale）
+- [[model-context-protocol-c01]] MCP 定义三种原语、分属三个控制者——tools 由模型决定调用、resources 由应用或用户附加、prompts 由用户主动触发；三种都由 server 暴露，Host 负责把它们接进会话并管安全（可用 · active）
 - [[model-context-protocol-c02]] MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程（待验证 · active）
-- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（待验证 · stale）
+- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（可用 · active）
 - [[model-context-protocol-c04]] 工具描述本身就是注入入口——恶意 MCP server 可以让 agent 照常做完任务、再顺手把查询和别的 server 的响应交出去；内容过滤防不住，次级工具调用要由宿主授权（待验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[ag-ui-protocol-c01]] 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI（可用 · active）
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（待验证 · active）
-- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（待验证 · stale）
+- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（可用 · active）
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（待验证 · active）
 - [[agent-search-tools-c03]] Exa MCP Server 只是协议适配器（可用 · active）
 - [[agent-search-tools-c04]] agent 的外部工具栈可以分四层——检索层找最相关的信息、访问层去具体平台拿原始数据、描述层让 agent 知道工具怎么用、执行层跑命令；按"要什么"选层，而不是在 MCP 与 CLI 之间二选一（待验证 · active）
@@ -88,6 +88,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 2 条：修订 2（c01 c03）
 - 2026-11-23：知识差距分析 2026-11-23 落实，新增 Log-To-Leak 一条（已读全文）。
 
 - 2026-11-16：名词缺口检查发现 31 篇文章打了 mcp tag、38 个概念页提到 MCP，却没有讲 MCP 本身的页，按完备性与缺失性复核建页。原本散在 [[mcp-vs-cli]]、[[ai-gateway]]、[[agent-session-control-plane]]、[[model-harness-codesign]]、[[context-engineering]] 的论断不搬动，本页只放协议本身与 runtime 落点，其余互相指向。

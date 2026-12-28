@@ -57,7 +57,7 @@ Fabric IQ 是 Microsoft Fabric 里的本体（ontology）产品，是 [[enterpri
 - [[enterprise-ontology-c26]] 同一组数据分四问、落在四层上——"报表算几笔"是语义模型（粒度与口径）、"这笔付款对应哪张订单"是本体与映射（身份、角色、关系；哪列识别哪个对象）、"分摊了多少"是 OWL 的三元关系与身份推理、"从订单走到发票"是实例图（明确的边、先物化）；口径不统一先做语义模型，多来源多标识、角色歧义或多应用复用时本体与映射才有价值，多跳路径再看图，规则要执行先问由谁执行（待验证 · active）
 - [[enterprise-ontology-c28]] 同叫"约束"，四处执行者各不相同——OWL 公理参与开放世界推理（`hasKey` 合并同键对象、单值属性两个不同值才不一致，缺一条链接不报错）；SHACL 是封闭世界校验（`sh:minCount 1` 列出缺填记录）；Ossie 的 `requires` / `derived_by` 是交换时带着的表达式，由接收方决定怎么执行；Fabric IQ 的业务规则是给 Agent 读的自然语言，平台不执行；数据库 `UNIQUE` 则是写入时拒绝——三家写法不同，是因为 OWL 2 是逻辑语言、Ossie 是交换格式、Fabric IQ 是产品（可用 · active）
 - [[microsoft-iq-c01]] Microsoft IQ 是给 agent 供上下文的一层，分四块——Work IQ 管人怎么工作、Fabric IQ 管业务实体与数据、Foundry IQ 管制度与权威文档、Web IQ 管外部信息（可用 · active）
-- [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（待验证 · stale）
+- [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（可用 · active）
 - [[owl-c08]] 开放世界下公理的存在性不等于数据的完整性——本体声明"每笔支付都关联某个订单"（`someValuesFrom`），数据里缺了这条链接，推理机并不报错，因为这个值可以存在、只是还没写出来；要列出缺填的记录，在 RDF 上用 SHACL 的 `sh:minCount 1`，在源数据上写一条 SQL 校验（已验证 · active）
 - [[owl-c09]] OWL 的属性只有二元——"付款、发票、金额"这样的三元关系按 W3C 多元关系模式引入一个中间类（`PaymentAllocation`），用三条属性表达三个角色，再用 `hasKey` 声明复合身份；OWL 2 适合做 O 层（形式语义、一致性检查、推隐含关系），它不管指标口径（仍由 SQL、DAX 或语义模型定义），也不管数据从哪来（关系表到 RDF 的映射另配，如 W3C 的 R2RML）（可用 · active）
 - [[rag-architecture-comparison-c02]] Fabric IQ 与 Foundry IQ 互补（可用 · active）

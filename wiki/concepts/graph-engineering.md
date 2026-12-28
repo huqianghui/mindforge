@@ -28,13 +28,13 @@ related:
 
 ## 摘要
 
-Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 万浏览的推爆火）是一个**一词三义**的伞形概念：① 编排图（把多 agent 系统设计成显式图——LangGraph/AutoGen 的既有地盘，不新）；② 循环之图（自我改进循环互相监督约束的网络——Carlos Perez 的定义，[[loop-engineering]] 的自然延伸）；③ 图结构知识与记忆（类型化节点 + 类型化边，agent 可遍历——名词新、实质有十年积累）。真正的增量有三：**图的作者从开发者变成模型本身**（画图成本坍缩到零，图从软件资产变成随用随弃的中间产物）、**设计单位从单循环升级为带锚点的循环网络**、**知识层的 typed edges + 时间演替**。何时用有明确判据：任务有 3+ 个互相独立的验证步骤 + 复杂条件路由才上图；单轮通过率 <50% 时图比循环更贵。
+Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 万浏览的推爆火）是一个**一词三义**的伞形概念：① 编排图（把多 agent 系统设计成显式图——LangGraph/AutoGen 的既有地盘，不新）；② 循环之图（自我改进循环互相监督约束的网络——Carlos Perez 的定义，[[loop-engineering]] 的自然延伸）；③ 图结构知识与记忆（类型化节点 + 类型化边，agent 可遍历——名词新、实质有十年积累）。真正的增量有三：**图的作者从开发者变成模型本身**（画图成本坍缩到接近零，图默认按任务现写，值得复用的再存成脚本）、**设计单位从单循环升级为带锚点的循环网络**、**知识层的 typed edges + 时间演替**。何时用有明确判据：任务有 3+ 个互相独立的验证步骤 + 复杂条件路由才上图；单轮通过率 <50% 时图比循环更贵。
 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[graph-engineering-c01]] graph engineering 一词裂成三个互相竞争的含义，只有"知识图"含义有十年研究与独立基准背书（可用 · active）
-- [[graph-engineering-c02]] 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级（待验证 · stale）
+- [[graph-engineering-c02]] 与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到接近零，图默认是任务级的，值得复用的再存下来（可用 · active）
 - [[graph-engineering-c03]] 何时上图的判据——3+ 个独立验证步骤 + 复杂条件路由；治理五要点以可观测性为不可妥协项（待验证 · active）
 - [[graph-engineering-c04]] 成本红线与失败模式的量化边界（归口详见 loop-engineering / wiki-over-rag 两页）（待验证 · active）
 - [[graph-engineering-c05]] "知识图谱"工具要先分清在哪一层——显示器（Obsidian Graph View，线只表示"有一个链接"）、数据生成器（autograph-obsidian，按论文关键词共现造文件）、生成 + 显示（类型化边 + Claim 的 wiki 图谱）；能拿来比的只有数据层（待验证 · active）
@@ -53,6 +53,7 @@ Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 �
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c02）
 - 2026-12-06：含义③（知识图）的 GraphRAG 一支建 [[graphrag]] 子页；漂移复核 2 条（来源文章补 Galaxy View，结论不变）。
 - 2026-08-07：《Graph Engineering全景解析》成文，三含义拆分 + 考据（含伪造内容甄别）。
 - 2026-08-16：建页（用户裁决突破单篇门槛：与 loop-engineering 直接衔接 + 全文即深度专文）。本页定位为三含义的伞形索引页，量化论断已分散注入 loop-engineering / model-harness-codesign / personal-knowledge-compiler / wiki-over-rag 四页，本页不重复收录，以第 4 条 Claim 作路由。typed-edges 原子概念挂候选等第 2 篇引用。

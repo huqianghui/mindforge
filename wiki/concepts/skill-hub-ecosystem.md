@@ -29,13 +29,14 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[skill-hub-ecosystem-c01]] ClawHub 是 OpenClaw 的 Skill 注册中心——规模数千至上万，且有恶意 skill 风险（可用 · active）
 - [[skill-hub-ecosystem-c02]] gstack、Superpowers、Compound Engineering 分工不重叠——Superpowers 管"怎么想"（方法论流程），gstack 管"做不做、动得了"（产品决策与浏览器、QA、发布），CE 管"记住"（每次把经验写回知识库）；先选一个主框架，再叠加（待验证 · active）
-- [[skill-hub-ecosystem-c03]] 企业级 skill hub 的护城河是独占数据，不是架构——表现层、编排层、执行层三层谁都能搭，Accio Work 的差异来自平台自有的交易、搜索与排序数据，外部 agent 操作同样的页面也拿不到（待验证 · stale）
+- [[skill-hub-ecosystem-c03]] 企业级 skill hub 的护城河是独占数据，不是架构——表现层、编排层、执行层三层谁都能搭，Accio Work 的差异来自平台自有的交易、搜索与排序数据，外部 agent 操作同样的页面也拿不到（可用 · active）
 - [[skill-hub-ecosystem-c04]] 企业 skill hub 适合"显式启用、隐式调用"——用户决定 agent 能干什么、agent 决定当前该用哪个；skill 按业务场景而不是按 API 封装，执行可以是任意自动化流程（待验证 · active）
 - [[skill-hub-ecosystem-c05]] 在通用底座上做行业方案，没有独占数据时护城河只剩一个——行业 know-how 封装进 skill 的深度；"能连上业务系统"不是价值，"连上之后自动做出有用的事"才是（待验证 · active）
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c03）
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Accio Work +2（显式启用隐式调用、没有独占数据时的护城河）。
 - 2026-11-16：完备性补抽 [[Accio-Work：阿里跨境AI-Agent工作台解读]]，新增 1 条 Claim。
 - 2026-11-16：完备性补抽两篇外部参考，三大框架一条由 0.3 stale 修订为 0.5 active，范围收窄为 gstack / Superpowers / CE，Hermes 移出。

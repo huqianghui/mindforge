@@ -40,7 +40,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - [[a2a-protocol-c01]] A2A 补的是语义层，协议层与治理层复用微服务——它是互操作层而非新基础设施（待验证 · active）
 - [[a2a-protocol-c02]] Agent Card 描述"能做什么"而非"有哪些 endpoint"——Skill 不是函数签名，Well-Known URI 不是发现算法（可用 · active）
 - [[a2a-protocol-c03]] Task 的意义是生命周期与发起它的 HTTP 请求解耦——三个 ID 不能混，`GetTask` 是权威状态来源（可用 · active）
-- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（待验证 · stale）
+- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（可用 · active）
 - [[a2a-protocol-c05]] 协议层已成型、中间件层还在拼装——官方无统一 Registry API，企业应自定义一层薄 Registry 抽象防锁定（可用 · active）
 - [[a2a-protocol-c06]] 读旧资料必看 0.3→1.0 的破坏性改名——0.3 客户端解析不了 1.0 的 Agent Card（可用 · active）
 - [[a2a-protocol-c07]] 跨 Agent 调用至少三种身份——不得把用户 Token 原样转给下一个 Agent，发现能力与授权能力必须分开（可用 · active）
@@ -51,11 +51,11 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[ag-ui-protocol-c01]] 三大协议分工——MCP 向下连工具、A2A 横向连 Agent、AG-UI 向上连 UI（可用 · active）
-- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（待验证 · stale）
+- [[ag-ui-protocol-c05]] 第四块拼图是 A2UI——A2UI 描述"画什么"，AG-UI 处理"怎么交互"并承载 A2UI 载荷；动态 UI 场景 AG-UI + A2UI 先行，跨系统调独立 Agent 再引入 A2A（可用 · active）
 - [[agent-framework-c06]] framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写（可用 · active）
 - [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（可用 · active）
 - [[agent-protocol-stack-c01]] 四个协议按连接方向分工——MCP 向下连工具与数据、A2A 横向连 agent、AG-UI 向上传事件流、A2UI 让 agent 描述界面；可以嵌套，被委派的 agent 内部再用 MCP 调工具（待验证 · active）
-- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（待验证 · stale）
+- [[agent-protocol-stack-c02]] 协议面之下要适配到 runtime 的会话模型——A2A 的 task 与 message、MCP 的工具调用、AG-UI 的事件流最后都要落到同一套会话 API 上，这层适配开源项目替不了（可用 · active）
 - [[agent-protocol-stack-c03]] 四个协议都只管连接与格式、不管授权——A2A 卡片只写怎么认证、A2UI 回传的数据不可信、MCP 工具要在网关上按工具授权；"能连上""能看到""能渲染"都不等于"能做"（待验证 · active）
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（待验证 · outdated）
 - [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（已验证 · active）
@@ -79,6 +79,7 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c04）
 - 2026-10-24：建页。来源为企业级 A2A 方案专文（按 1.0 官方规范拆解），A2UI 协议解析与 AG-UI 协议解析两文均引用其定位，[[ag-ui-protocol]] 与 [[foundry-agent-type-selection]] 早已提及 A2A 但 wiki 无归口页。未经自建项目验证，置信度 0.7~0.8（规范性条目 0.8，企业落地建议 0.7）。
 - 2026-11-14：AKS Agent Runtime 系列 07 首次在自建 PoC 上生成并校验 1.x 卡片，注入两条（发现≠调用、supportedInterfaces）。
 - 2026-12-27：Loop⑥ 复核——6 条：确认 4（c02、c03、c06、c07，依据 A2A 1.0.0 规范、v1.0 变更说明与企业部署文档），修订（细节）1（c05：Nacos 3.3 起升级为 Agent 资源管理与 RAD，可按名称、业务标签、协议筛选，仍不按 skills 语义检索），待定 1（c04：规范对持久化执行没有表述）

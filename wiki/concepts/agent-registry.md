@@ -32,13 +32,13 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[agent-registry-c01]] agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署（待验证 · stale）
+- [[agent-registry-c01]] agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，部署经运行时适配器（Kagent 等）完成；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署（可用 · active）
 - [[agent-registry-c02]] 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面（已验证 · active）
 - [[agent-registry-c03]] 在 AKS 上把 agentregistry、kagent、agentgateway 接到一起有版本锁——kagent 要钉在 0.10.7、controller 端口改到 80，部署状态一直停在 Progressing，Model 只接受 bedrock（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（待验证 · stale）
+- [[a2a-protocol-c04]] A2A Task 不是工作流引擎，Agent Registry 不是服务实例发现——两组最容易混的边界（可用 · active）
 - [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（可用 · active）
 
 **说明本页关联的 Claim**
@@ -50,6 +50,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c01）
 - 2026-11-29：新建。注册与发现原有的四条 Claim（发现分三层、注册中心二选一、不可变 revision、OCI 供应链）仍留在 [[agent-platform]]，本页收 agentregistry 这一实现。
 
 ## 关联概念

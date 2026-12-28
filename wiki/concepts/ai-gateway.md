@@ -42,12 +42,12 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[ai-gateway-c01]] 按调用方分三种角色——agent 网关、模型网关、出站网关的调用方、信任边界、授权模型、故障影响都不同，宜同一项目分三套部署（待验证 · active）
-- [[ai-gateway-c02]] 和 LLM proxy 的配合按"会话身份在哪一跳能被认出来"决定——前一跳管谁能调，后一跳管怎么调，两边不重复做协议转换和同层限流（待验证 · stale）
+- [[ai-gateway-c02]] 和 LLM proxy 的配合按"会话身份在哪一跳能被认出来"决定——前一跳管谁能调，后一跳管怎么调，两边不重复做协议转换和同层限流（待验证 · active）
 - [[ai-gateway-c03]] 按 token 限流在响应后结算——跨过阈值的那次请求照样放行，挡住的是下一次；token 限流管平均速度，不是硬上限（已验证 · active）
 - [[ai-gateway-c04]] MCP 聚合有两面——多个 server 合成一个入口、按工具授权让 tools/list 只露出允许的；但任一目标起不来整个入口初始化失败（已验证 · active）
 - [[ai-gateway-c05]] A2A 代理改写卡片地址可能只改一半，外部令牌默认透传——用作 agent 网关时，卡片要从源头只写网关地址、外部令牌在网关终结（已验证 · active）
 - [[ai-gateway-c06]] 网关可以按出身分两类——从现有 API 网关加插件扩展（Kong、APIM、Higress、Envoy AI Gateway）与为 AI 流量新写（agentgateway、LiteLLM）；注册中心不在数据路径上（可用 · active）
-- [[ai-gateway-c07]] LLM proxy 的配置要以 runtime 的 CRD 为唯一来源、单向投影过去——每个 Agent 一把 key、每个 Team 一个 proxy team；proxy 控制台只用来看用量、设 Team 总预算、发集群外的 key（待验证 · stale）
+- [[ai-gateway-c07]] LLM proxy 的配置要以 runtime 的 CRD 为唯一来源、单向投影过去——每个 Agent 一把 key、每个 Team 一个 proxy team；proxy 控制台只用来看用量、设 Team 总预算、发集群外的 key（可用 · active）
 - [[ai-gateway-c08]] 按 Agent 的月度美元预算同样是软上限——花费在响应后才知道，超了之后拒绝下一次，挡不住单次超支；对人不在时自主运行的常驻 agent 影响更大（可用 · active）
 - [[ai-gateway-c09]] LiteLLM 的 Agents 是 A2A 注册表加调用代理，不是 runtime 里跑着的 agent 工作负载——要用就从 CRD 同步过去，不在控制台手工登记（可用 · active）
 - [[ai-gateway-c10]] 网关自身开销在往 Rust 核心迁——LiteLLM 只把格式转换、流式分块、token 计数这类纯数据处理放进 Rust，网络 I/O、鉴权、日志留在 Python，每请求网关开销从约 7.5ms 降到约 0.05ms（可用 · active）
@@ -63,7 +63,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 - [[agent-registry-c02]] 开源版 agentregistry 没有认证和授权，什么都放行——只能藏在网关后面（已验证 · active）
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（待验证 · outdated）
 - [[inference-routing-c09]] 推理路由只管 Kubernetes 上自托管的多副本模型——路由到 Azure OpenAI、Foundry 这类托管端点不在范围内，归 AI Gateway / APIM；只有一两个副本或模型全在云上，用不上 EPP（待验证 · stale）
-- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（待验证 · stale）
+- [[model-context-protocol-c03]] 在 agent runtime 里 MCP 有三个落点——编码 harness 本身是 MCP 客户端，所以平台把会话 API 包成 MCP 工具；网关聚合多个 server 时一个起不来会拖垮整个入口；沙箱暂停会断开 MCP 连接，要由控制面在恢复时重建（可用 · active）
 - [[model-context-protocol-c04]] 工具描述本身就是注入入口——恶意 MCP server 可以让 agent 照常做完任务、再顺手把查询和别的 server 的响应交出去；内容过滤防不住，次级工具调用要由宿主授权（待验证 · active）
 
 **说明本页关联的 Claim**
@@ -79,6 +79,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 2 条：待定 1（c02）、修订 1（c07）
 - 2026-12-13：与新建的 [[inference-routing]] 划清分工：AGC 推理网关只管 Kubernetes 上自托管模型，托管端点归本页。
 - 2026-11-18：收入系列 12、13——LiteLLM 作为常驻实现的模型网关，新增 CRD 单向投影、月度预算软上限、Agents 模块定位三条；另从 Rust 学习系列 01 收入"网关热路径迁到 Rust 核心"一条（该文的所有权内容 HOLD，见 LOOP_STATE）。
 

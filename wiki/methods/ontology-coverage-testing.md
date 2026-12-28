@@ -92,7 +92,7 @@ related_methods:
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[ontology-coverage-testing-c01]] 模型生成查询这部分无法证明覆盖了所有分支，只能测出来、管起来——确定性部分做严到全覆盖，不确定部分用测试集和线上记录衡量（待验证 · active）
 - [[ontology-coverage-testing-c02]] 只看平均准确率会掩盖没走到的分支——题目要按关系路径设计、统计"哪些关系和路径从没被测到"，才算这个场景下的分支覆盖率（待验证 · active）
-- [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（待验证 · stale）
+- [[ontology-coverage-testing-c03]] 平台自带的"自测"只能算冒烟测试——Fabric IQ 发布后 agent 自己出题、自己用查询回答，题目是模型出的、没有标准答案，覆盖测试的六项里大半要自己补（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -125,6 +125,10 @@ related_methods:
 - [[Ontology系列02：本体能翻译成多少SQL]] — 六项做法的完整定义
 - [[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]] — 六项做法逐项对照 Fabric IQ
 - [[GraphRAG系列02：LazyGraphRAG与本体先行]] — 四组对比验证沿用路径覆盖
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c03）
 
 ## 修改记录
 
