@@ -16492,11 +16492,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 12,
-      "avg_confidence": 0.77,
+      "avg_confidence": 0.83,
       "grade_counts": {
         "已验证": 8,
-        "可用": 0,
-        "待验证": 4
+        "可用": 3,
+        "待验证": 1
       },
       "claims": [
         {
@@ -16507,15 +16507,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列01：托管环境对比与选型",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-10-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "选型分界：公开站点 → GitHub Pages / Static Web Apps；内容协作 → SharePoint；企业内部交互应用 → Managed Runtime；自有后端与容器 → App Service / Container Apps；复杂场景常是\"Managed Runtime 前端 + Azure 后端\"的组合。两个最容易踩的坑：有 M365 不等于能免费运行（需 Power Apps Premium 或 Managed Application Copilot Credits）；个人 GitHub 仓库不能直接绑定（只支持 GitHub Enterprise Cloud 组织仓库或平台托管仓库）。七维对比与决策树单篇来源，`internal-app-hosting-selection` 决策页未建（HOLD），表格留在原文。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -16523,9 +16523,23 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Copilot Managed Runtime licensing FAQ](https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-faq)",
+              "note": "运行应用需要 A Power Apps Premium license 或 Inclusion in a spending policy that includes Copilot Managed Runtime（每次 API 调用 0.1 Copilot Credit）；随 Microsoft 365 / Dynamics 365 附带的 Power Apps 使用权不覆盖 Managed Runtime 应用"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)",
+              "note": "Teams that use GitHub Enterprise Cloud can keep their source, reviews, and repository policies in GitHub；另 [Copilot Managed Runtime architecture](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture)：仓库 can be platform-provisioned or an external GitHub repository。\"没有自有域名\"本轮未找到官方原话（运行地址固定为 play.managedapps.cloud.microsoft/apps/<app-id>）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Copilot Managed Runtime licensing FAQ](https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-faq)、[What is Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)",
           "about_relations": [],
           "relations": []
         },
@@ -16537,15 +16551,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列02：实战部署与权限解析",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "CLI → 平台 API（建应用记录、build、deploy、share）、git → 平台托管仓库、最终用户 → 应用；前两条决定能否发布，第三条决定谁能打开，都只用同一个 Entra 工作账号。治理靠事前策略（CA / DLP / 分享限制 / 可选部署审批）+ 事后可见。静态站点要改四处：Vite `base` 回根路径、hash 路由、内容同步成平台能接受的文件、站内链接改写成应用内路由。踩坑：Git Credential Manager 接管全局凭据、平台构建拒绝符号链接、`ms app deploy` 轮询超时不等于构建失败（先 `build-status`）。Preview，置信度打折。",
+          "status": "active",
+          "evidence": "CLI → 平台 API（建应用记录、build、deploy、share）、git → 平台托管仓库、最终用户 → 应用；前两条决定能否发布，第三条决定谁能打开，都只用同一个 Entra 工作账号。治理靠事前策略（CA / DLP / 分享限制 / 可选部署审批）+ 事后可见。静态站点要改四处：Vite `base` 回根路径、hash 路由、内容同步成平台能接受的文件、站内链接改写成应用内路由。踩坑：Git Credential Manager 接管全局凭据、平台构建拒绝符号链接、`ms app deploy` 轮询超时不等于构建失败（先 `build-status`）。（2026-12-28 复核：官方概览页已不标 preview，原\"Preview，置信度打折\"一句删去。）",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-26",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -16553,9 +16567,23 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列02：实战部署与权限解析]]",
               "note": "步骤：ms app init 到 deploy 全流程，单一 Entra 账号，新应用默认仅作者可见"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Share a Copilot Managed Runtime app](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/share-app)",
+              "note": "原句：A Copilot Managed Runtime app is private to its owners until you share it；可直接分享给人或组，或用 People in your organization 链接，都可撤销"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What's in place on day 0 for Copilot Managed Runtime governance](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/day-zero)",
+              "note": "Apps are private to their owner until shared；B2B 访客默认关闭；默认值都可由管理员调整"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Share a Copilot Managed Runtime app](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/share-app)、[What's in place on day 0 for Copilot Managed Runtime governance](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/guidance/admin-playbook/day-zero)",
           "about_relations": [],
           "relations": []
         },
@@ -16568,15 +16596,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列03：宿主沙箱与安全边界",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "宿主播放器（`play.managedapps.cloud.microsoft`，持有 token）→ 加载器 iframe（`…powerplatformusercontent.com/_platform/app/loader`，公开空壳）→ 应用 iframe。宿主校验 apiId 与连接的 runtimeUrl 后才注入凭据转发；应用文件本身在认证后面（未登录 401）。由此推出：不能嵌网页聊天（`frame-src 'self'`）、不能直连外部 API、不能用 Web Worker、依赖必须打包；应用能访问的外部世界就是 `ms.config.json` 里登记的 Connector。\"向内用 iframe 关住应用、向外用 CSP 不让应用开口子\"方向相反、目的相同。`host-mediated-sandbox` 通用模式未单独建页（HOLD）。",
+          "status": "active",
+          "evidence": "宿主播放器（`play.managedapps.cloud.microsoft`，持有 token）→ 加载器 iframe（`…powerplatformusercontent.com/_platform/app/loader`，公开空壳）→ 应用 iframe。宿主校验 apiId 与连接的 runtimeUrl 后才注入凭据转发；应用文件本身在认证后面（未登录 401）。由此推出：不能嵌网页聊天（`frame-src 'self'`）、不能直连外部 API、不能用 Web Worker、依赖必须打包；应用能访问的外部世界就是 `ms.config.json` 里登记的 Connector。这是默认策略：管理员可以在环境组里放宽 CSP（官方举的例子是允许 Application Insights 采集地址），放宽后应用可以直接连被允许的地址（2026-12-28 复核补充）。\"向内用 iframe 关住应用、向外用 CSP 不让应用开口子\"方向相反、目的相同。`host-mediated-sandbox` 通用模式未单独建页（HOLD）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -16591,9 +16619,23 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Configure Content Security Policy for Copilot Managed Runtime apps](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/content-security-policy)",
+              "note": "默认 connect-src 'self'、frame-src 'self'、child-src 'none'、worker-src 'none'、script-src 'self' <platform>；Connector data access goes through the SDK and host ... most apps never need to relax this；需要直连外部端点（如 Application Insights）时才调整 connect-src"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Security and governance in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance)",
+              "note": "App code runs inside a sandboxed iframe within the managed host ... keeps host-managed authentication tokens out of the app code's reach；管理员可配置适用的 CSP 设置"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Configure Content Security Policy for Copilot Managed Runtime apps](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/content-security-policy)、[Security and governance in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance)",
           "about_relations": [
             {
               "source": "copilot-managed-runtime",
@@ -16611,15 +16653,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列04：SDK与数据接入",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "`getUser` 只给三个字段，`getContext()` 只有 appId、environmentId、sessionId；DataClient 不抛异常要查 `success`；`ms app add data-source` 一条命令做三件事（在租户建连接、改 `ms.config.json`、生成强类型代码，两者都要入库）。本地用 `ms app dev` 接宿主，纯 Vite 下要降级。知识库应用的洞察、建议、统计、演进四页零 Connector：同步脚本一次写出五个静态 JSON，前端只做筛选聚合，建议页是以数据自身日期为基准的固定阈值纯函数规则——所有数字在 deploy 时固定，页面须标明生成时间与来源版本。",
+          "status": "active",
+          "evidence": "`getUser` 只给三个字段，`getContext()` 只有 appId、environmentId、sessionId；DataClient 不抛异常要查 `success`；`ms app add data-source` 一条命令做三件事（在租户建连接、改 `ms.config.json`、生成强类型代码，两者都要入库）。本地用 `ms app dev` 接宿主，纯 Vite 下要降级。（2026-12-28 复核：SDK 包名现为 `@microsoft/cmr-apps`，CLI 包名从 `@microsoft/managed-apps-cli` 改为 `@microsoft/cmr-cli`，查新文档时按新名字找。）知识库应用的洞察、建议、统计、演进四页零 Connector：同步脚本一次写出五个静态 JSON，前端只做筛选聚合，建议页是以数据自身日期为基准的固定阈值纯函数规则——所有数字在 deploy 时固定，页面须标明生成时间与来源版本。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -16634,36 +16676,50 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列07：零Connector的分析页面]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Copilot Managed Runtime architecture](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture)",
+              "note": "SDK exposes APIs that your code uses and the generated models and services your app uses to perform data requests through connectors；宿主负责 Entra 认证、加载与运行时治理"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Initialize partner apps in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/partner-integration/initialize-app)",
+              "note": "SDK 包为 @microsoft/cmr-apps，按子路径导入 getContext（/app）、getUser（/auth）、getClient（/data）；CLI 包为 @microsoft/cmr-cli。getUser / getContext 字段个数与宿主外调用悬空本轮未重测"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Copilot Managed Runtime architecture](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture)、[Initialize partner apps in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/partner-integration/initialize-app)",
           "about_relations": [],
           "relations": []
         },
         {
           "id": "copilot-managed-runtime-c05",
-          "statement": "在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议",
+          "statement": "在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP、Azure OpenAI Connector、Copilot Studio Connector 都走得通（标准 harness 的已发布 agent 用 ExecuteCopilotAsyncV2，notificationUrl 填占位值即可同步拿到回答）；回答只有纯文本，引用靠提示词约定输出协议",
           "about": [
             "copilot-managed-runtime"
           ],
           "source": "Copilot-Managed-Runtime系列05：在应用里调用AI的几条路",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "检索在浏览器里做（英文词 + 中文二元组、idf × 字段权重），提示词约定 SOURCES + 行内 `[n]` + `RELATED:` 行由应用解析。Work IQ：以用户身份调 M365 Copilot，回答要剥六层包装，首次授权约 74 秒、之后 15~20 秒，要求每人有 Copilot 许可证，提示词里的网址会被抽成 grounding 文件（要去掉）。Azure OpenAI：只能用 API Key 共享连接（Entra 连接报 AADSTS50011），部署名是每次调用的参数，同问题 4.6 秒、快 3~5 倍，成为默认后端。Copilot Studio agent：Connector 回调式、Work IQ `agentId` 被忽略，四种 harness 都调不到（详见 [[copilot-studio]]）。",
+          "status": "active",
+          "evidence": "**原论断**：在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议 **修订说明（2026-12-28 修订）**：10-27 判\"Copilot Studio agent 走不通\"，是因为调用时 body 没带 notificationUrl，得到 400 后按 schema（只定义 201、标注为回调字段）推断它是回调式。2026-12-28 按官方 code apps 文档填占位值复测，两次都同步返回回答，不带的对照仍是 400。判断有没有拿到回答要看 responses，completed 两次都是 false，不能只看它。Microsoft Copilot harness 的 agent 官方不支持经这个 Connector 调用。 以下为原记录： 检索在浏览器里做（英文词 + 中文二元组、idf × 字段权重），提示词约定 SOURCES + 行内 `[n]` + `RELATED:` 行由应用解析。Work IQ：以用户身份调 M365 Copilot，回答要剥六层包装，首次授权约 74 秒、之后 15~20 秒，要求每人有 Copilot 许可证，提示词里的网址会被抽成 grounding 文件（要去掉）。Azure OpenAI：只能用 API Key 共享连接（Entra 连接报 AADSTS50011），部署名是每次调用的参数，同问题 4.6 秒、快 3~5 倍，成为默认后端。Copilot Studio agent：Connector 的 `ExecuteCopilotAsyncV2` 带占位 `notificationUrl` 可同步调标准 harness 的已发布 agent（2026-12-28 复测，原写\"回调式、四种 harness 都调不到\"）；Work IQ `agentId` 仍被忽略（详见 [[copilot-studio]]）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
               "date": "2026-10-27",
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]]",
-              "note": "n=3（三条路线各实测：Copilot Studio agent 不通，Work IQ 与 Azure OpenAI Connector 通）"
+              "note": "失效：当时未带 notificationUrl（返回 400 后按 schema 推断为回调式），2026-12-28 对照复测推翻；原说明：n=3（三条路线各实测：Copilot Studio agent 不通，Work IQ 与 Azure OpenAI Connector 通）"
             },
             {
               "kind": "推断",
@@ -16692,9 +16748,23 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]",
               "note": ""
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
+              "note": "n=3 对照：一次性测试应用经 ms app dev 接宿主，ExecuteCopilotAsyncV2('mf_MindforgeAsk', body) 带占位 notificationUrl 两次都同步返回 agent 按指令的回答（17.2 s / 5.8 s，completed 均为 false），不带 notificationUrl 的对照返回 400 Invalid request body——10-27 的\"走不通\"是漏填这一参数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+              "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [],
           "relations": []
         },
@@ -16706,15 +16776,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列08：用App-state保存用户数据",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "Dataverse 原计划被租户 DLP 挡住：`ms app add data-source` 跳过全部写入动作，SDK 通用写入返回 404。App state 是实验性同源接口，不经 Connector、不受 DLP，按用户隔离由平台强制，但不加 `x-ms-ownership: perUser` 就是全员共享（A 的进度会被 B 覆盖）；本地 dev 不提供接口只能部署后验证；PUT 是整条覆盖，前端本机先写、云端去抖写。连带后果：App state 写得进去但触发不了 workflow，能触发 workflow 的 Dataverse 又写不进去——\"应用写表、workflow 调 agent\"的异步方案卡在存储上。不要手工把被屏蔽的动作补回数据源描述（等于绕过 DLP）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-27",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -16729,9 +16799,16 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]",
               "note": ""
+            },
+            {
+              "kind": "实践",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列08：用App-state保存用户数据]]",
+              "note": "实践记录 2026-12-28：知识库 managed app 的阅读进度与收藏仍存 App state，集合声明 x-ms-ownership: perUser，平台按登录身份隔离；官方文档未找到 App state 页面（实验性接口）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[[Copilot-Managed-Runtime系列08：用App-state保存用户数据]]（实践；官方无文档）",
           "about_relations": [],
           "relations": []
         },
@@ -16743,15 +16820,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单",
           "first_seen": "2026-10-28",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
+          "status": "active",
           "evidence": "\"状态正常但不通\"的两关：Azure OpenAI 资源名填成完整网址时连接仍显示 Connected、调用一直 502；共享连接部署时平台强制要求 `allowedActions`，而 `ms app dev` 不查这项、本地能跑不代表能部署。其余：留意 \"Skipped N of M actions due to your organization's connector policy\"；生成的返回类型可能是 `void`/`any`，先在宿主里打印一次；首次授权的等待会算进计时；宿主外 SDK 调用悬空需超时判断。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-28",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -16766,9 +16843,16 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use shared connections in an app](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/shared-connections)",
+              "note": "原句：This list is required for a shared connection ... If you don't set the allowed actions, users can't use the connection；Run the app locally with ms app dev ... Deployment checks that your shared connections have allowed actions configured"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Use shared connections in an app](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/shared-connections)",
           "about_relations": [],
           "relations": []
         },
@@ -16885,15 +16969,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列01：托管环境对比与选型",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "运行中的应用拆成三块：作者的 TypeScript / JavaScript SPA（前提条件，不支持服务端渲染和任意后端）、平台提供的 SDK（暴露宿主 API，添加 Connector 时生成类型和服务代码）、平台负责的宿主（Entra 认证、加载应用、条件访问、DLP、分享限制）。入口按角色分：最终用户在 managedapps 门户打开有权限的应用，maker 在 Copilot Studio 用自然语言生成，业务用户在 Cowork 或 Code 对话里让 coding agent 生成，专业开发者用 CLI 加 SDK，管理员在 M365 管理中心看清单与健康。拆开一个已上线的分析看板：两层 iframe，内层是约 2 MB 的 ES module 加一个 CSS bundle，典型的 Vite 打包 React 应用，bundle 里能看到应用自选的图表与路由库；部分指标文本直接出现在 bundle 里，说明至少一部分数据是随发布携带的快照，只在重新部署后更新——要实时数据就走 Connector 并在页面上标明数据时间。同类看板完全能复现，难点不在托管，而在指标语义、数据准备和页面设计。另外，Preview 地址每次 build 更新、只给有仓库写权限的开发者看，Live 地址只在 deploy 时更新、是固定快照；分享分 play 与 edit 两级、互相独立。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -16901,9 +16985,23 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)",
+              "note": "原句：All four paths produce the same kind of artifact: an app that runs in Copilot Managed Runtime, inherits your tenant's default governance policy (approved connectors, sharing rules, content security policy), and shows up in the admin inventory；角色表：用户 / Cowork 与 Copilot Code / Copilot Studio / CLI 与 SDK / M365 管理中心"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Copilot Managed Runtime architecture](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture)",
+              "note": "A TypeScript or JavaScript single-page application (SPA) is a prerequisite"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[What is Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)、[Copilot Managed Runtime architecture](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture)",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -16921,15 +17019,15 @@
           ],
           "source": "Copilot-Managed-Runtime系列01：托管环境对比与选型",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-11-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "作为内容平台，SharePoint 管文档库、新闻、部门门户、列表、搜索、简单页面和表单，是 Teams 与 Viva 的入口，但不能当任意 React、Three.js、WebGL 应用的运行时，复杂前端要 SPFx 或嵌入外部应用；作为 Managed Runtime 的数据源，它经 SharePoint Connector 提供站点、列表、文档，CLI 引导选连接、站点和列表并生成类型代码。连接身份要对目标站点有权限，Connector 也不能被 DLP 或 ACP 拦掉，所以 Connector 权限受连接身份、站点权限、DLP 与条件访问共同约束。职责划分：SharePoint 管内容、文件、列表与站点权限，Managed Runtime 管应用入口、登录、分享与 Connector 治理，Entra 管身份与条件访问，Azure 管复杂 API、计算、索引、数据库、容器和后台作业。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -16937,9 +17035,16 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列01：托管环境对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Security and governance in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance)",
+              "note": "By default, end users consent to create connections, and apps use each user's own connection to retrieve data according to their permissions in the connected service；共享连接用连接自己的凭据、平台只放行为应用配置的操作。SharePoint 作为内容平台那部分本轮未单独核"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Security and governance in Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance)",
           "about_relations": [],
           "relations": []
         }
@@ -16954,7 +17059,7 @@
       "id": "copilot-studio",
       "type": "concept",
       "title": "Copilot Studio",
-      "summary": "Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三类东西：**agent、workflow、app**。三者共享环境、Dataverse、Connector 与 DLP 这层地基，但运行时各不相同——agent 由所选 harness 决定跑在经典运行时、Agentic Runtime 还是 M365 Copilot 编排器里，app 跑在 [[copilot-managed-runtime]] 上。治理横跨 Microsoft 365 与 Power Platform 两个 admin center。\n\n它在本库的意义来自一次完整实践：给一个知识库 managed app 接 Copilot Studio agent 作问答后端，当时的四种 harness 从浏览器里都同步调不到，期间一度误判\"可行\"；最后反过来，把同一批文章做成知识库 agent 发布到 Teams，由人直接使用。由此沉淀出三类知识：agent 的存储模型（Dataverse 行、YAML 配置）、调用边界（谁能调到 agent），以及\"怎么确认真是 agent 在答\"的验证方法。",
+      "summary": "Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三类东西：**agent、workflow、app**。三者共享环境、Dataverse、Connector 与 DLP 这层地基，但运行时各不相同——agent 由所选 harness 决定跑在经典运行时、Agentic Runtime 还是 M365 Copilot 编排器里，app 跑在 [[copilot-managed-runtime]] 上。治理横跨 Microsoft 365 与 Power Platform 两个 admin center。\n\n它在本库的意义来自一次完整实践：给一个知识库 managed app 接 Copilot Studio agent 作问答后端，当时判为四种 harness 从浏览器里都同步调不到（2026-12-28 对照复测推翻：标准 harness 的已发布 agent 用 ExecuteCopilotAsyncV2 填占位 notificationUrl 即可同步拿到回答，当时漏填了这个参数），期间一度误判\"可行\"；最后反过来，把同一批文章做成知识库 agent 发布到 Teams，由人直接使用。由此沉淀出三类知识：agent 的存储模型（Dataverse 行、YAML 配置）、调用边界（谁能调到 agent），以及\"怎么确认真是 agent 在答\"的验证方法。",
       "tags": [
         "wiki",
         "concept",
@@ -17167,7 +17272,7 @@
         },
         {
           "id": "copilot-studio-c06",
-          "statement": "浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制",
+          "statement": "浏览器里的 managed app 能同步调标准 harness 的已发布 agent（ExecuteCopilotAsyncV2 + 占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用、Copilot Chat 未测；反方向——人在 Teams / M365 Copilot 里直接问 agent——仍是常规用法",
           "about": [
             "copilot-studio",
             "agent-harness",
@@ -17175,22 +17280,22 @@
           ],
           "source": "Copilot-Studio系列03：四种Harness对比与选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-12-21",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 是回调式（必填 `notificationUrl`，给 Power Automate 设计），草稿 agent 被重定向到门户、被 CORS 拦下而 SDK 仍报 success；Work IQ `copilot_chat` 的 `agentId` 收下并回显但不生效。Microsoft Copilot harness（原 GitHub Copilot harness）在 Connector、协议（只回流式）、应用三层都被堵住。唯一剩下的程序化路径是经 workflow 异步中转。反过来，把同一批文章做成 Standard 知识库 agent 发布到 Teams，用户直接对话，不经过 app 的 CSP 与 Connector——同一份内容于是有 app（浏览、可视化、个人数据）与 agent（聊天里问答）两个出口。",
+          "evidence": "**原论断**：浏览器里的 managed app 同步调不到任何 harness 的 agent；反方向——人在 Teams / M365 Copilot 里直接问 agent——是常规用法且不受 app 限制 **修订说明（2026-12-28 修订）**：原论断依据 10-27 实测：不带 notificationUrl 调用得到 400，按 schema 推断为回调式。2026-12-28 对照复测：带占位值后同步返回回答，不带仍是 400。Microsoft Copilot harness 的 agent，官方 Power Automate 文档写明 Copilot Studio connector 不支持；Copilot Chat（声明式）本轮未测。\"唯一剩下的程序化路径是 workflow 异步中转\"随之不成立，workflow 中转仍是 Microsoft Copilot harness 的路。 以下为原记录： Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 是回调式（必填 `notificationUrl`，给 Power Automate 设计），草稿 agent 被重定向到门户、被 CORS 拦下而 SDK 仍报 success；Work IQ `copilot_chat` 的 `agentId` 收下并回显但不生效。Microsoft Copilot harness（原 GitHub Copilot harness）在 Connector、协议（只回流式）、应用三层都被堵住。唯一剩下的程序化路径是经 workflow 异步中转。反过来，把同一批文章做成 Standard 知识库 agent 发布到 Teams，用户直接对话，不经过 app 的 CSP 与 Connector——同一份内容于是有 app（浏览、可视化、个人数据）与 agent（聊天里问答）两个出口。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-12-21",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
               "date": "2026-10-27",
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
-              "note": "n=4（四种 harness 均无法从 managed app 同步调用）"
+              "note": "失效：当时未带 notificationUrl（返回 400 后按 schema 推断为回调式），2026-12-28 对照复测推翻；原说明：n=4（四种 harness 均无法从 managed app 同步调用）"
             },
             {
               "kind": "推断",
@@ -17212,9 +17317,30 @@
               "stance": "支持",
               "source": "[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]",
               "note": ""
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
+              "note": "n=3 对照：一次性测试应用经 ms app dev 接宿主，ExecuteCopilotAsyncV2('mf_MindforgeAsk', body) 带占位 notificationUrl 两次都同步返回 agent 按指令的回答（17.2 s / 5.8 s，completed 均为 false），不带 notificationUrl 的对照返回 400 Invalid request body——10-27 的\"走不通\"是漏填这一参数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+              "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Call Microsoft Copilot Studio agents from Power Automate](https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent)",
+              "note": "Copilot Studio connector 只支持标准 harness，原句：doesn't support agents powered by the Microsoft Copilot harness"
             }
           ],
-          "review": "2026-12-21 修订（命名残留）——harness 名称按官方现行口径补括注",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -31430,11 +31556,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.63,
       "grade_counts": {
-        "已验证": 0,
+        "已验证": 1,
         "可用": 0,
-        "待验证": 3
+        "待验证": 2
       },
       "claims": [
         {
@@ -31484,7 +31610,7 @@
         },
         {
           "id": "azure-copilot-ecosystem-c10",
-          "statement": "生态里补上了\"低代码构建\"与\"应用托管\"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 调不到 agent，两者靠共享数据或\"人直接用 agent\"衔接",
+          "statement": "生态里补上了\"低代码构建\"与\"应用托管\"两层——Copilot Studio 造 agent / workflow / app，app 跑在 Copilot Managed Runtime 上；浏览器里的 app 能经 Copilot Studio Connector 同步调标准 harness 的 agent，也可以靠共享数据或\"人直接用 agent\"衔接（2026-12-28 复测改写，原写\"调不到 agent\"）",
           "about": [
             "microsoft-ai-ecosystem",
             "copilot-studio",
@@ -31492,15 +31618,15 @@
           ],
           "source": "Copilot-Studio系列01：产品全景与环境",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-10-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.9,
+          "status": "active",
           "evidence": "两层的细节分别归口 [[copilot-studio]] 与 [[copilot-managed-runtime]]，harness 选型归口 [[copilot-studio-harness-selection]]。与本页既有的 Azure Copilot Agents / Skills / MCP 不同，这两层的地基是 Power Platform（环境、Dataverse、Connector、DLP），治理横跨 M365 与 Power Platform 两个 admin center；与 Foundry Agent Service 不在同一层（SaaS 构建产品 vs Azure agent 运行时）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "已验证",
+          "grade_why": "有本人实测或实践支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -31529,9 +31655,23 @@
               "stance": "支持",
               "source": "[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]",
               "note": ""
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
+              "note": "n=3 对照：一次性测试应用经 ms app dev 接宿主，ExecuteCopilotAsyncV2('mf_MindforgeAsk', body) 带占位 notificationUrl 两次都同步返回 agent 按指令的回答（17.2 s / 5.8 s，completed 均为 false），不带 notificationUrl 的对照返回 400 Invalid request body——10-27 的\"走不通\"是漏填这一参数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+              "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -54369,29 +54509,29 @@
         },
         {
           "id": "copilot-studio-harness-selection-c03",
-          "statement": "\"能否被应用同步调用\"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent）",
+          "statement": "\"能否被应用同步调用\"又是区分 harness 的一维——标准 harness 经 Copilot Studio Connector 的 ExecuteCopilotAsyncV2 能同步拿回答（占位 notificationUrl），Microsoft Copilot harness 官方不支持 Connector 调用；10-28 的\"对所有 harness 都是否\"是漏填参数的误判",
           "about": [
             "copilot-studio-harness-selection",
             "agent-harness"
           ],
           "source": "Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通",
           "first_seen": "2026-10-28",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
-          "status": "stale",
-          "evidence": "最初 CS03 判为\"要被应用程序化调用只能选 Standard\"，10-28 复测推翻：Standard 的 Connector 动作要求回调地址、草稿 agent 被 CORS 拦下；Standard 与 Copilot Chat 发布后经 Work IQ 传 `agentId` 都被忽略；GitHub Copilot harness 三层堵死；Customer Conversation 渠道被 CSP 挡住（推断）。所以选型维度稳定为\"任务重量 / 计费 / 运行时\"三项，调用入口降为集成约束。",
+          "status": "active",
+          "evidence": "**原论断**：\"能否被应用同步调用\"对所有 harness 都是否（2026-10 实测四种）——这一维不再区分选项，只决定集成方式（workflow 异步中转，或让人直接用 agent） **修订说明（2026-12-28 修订）**：CS03 最初判\"要被应用程序化调用只能选 Standard\"其实是对的。10-28 的复测把它推翻，是因为调用 ExecuteCopilotAsyncV2 时没带 notificationUrl，得到 400 后误判为回调式。2026-12-28 带占位值对照复测，标准 harness 同步返回回答。选型维度因此回到\"任务重量 / 计费 / 运行时 / 能否被应用同步调用\"四项。 以下为原记录： 最初 CS03 判为\"要被应用程序化调用只能选 Standard\"，10-28 复测推翻：Standard 的 Connector 动作要求回调地址、草稿 agent 被 CORS 拦下；Standard 与 Copilot Chat 发布后经 Work IQ 传 `agentId` 都被忽略；GitHub Copilot harness 三层堵死；Customer Conversation 渠道被 CSP 挡住（推断）。所以选型维度稳定为\"任务重量 / 计费 / 运行时\"三项，调用入口降为集成约束。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-28",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
               "date": "2026-10-28",
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
-              "note": "n=4（四种 harness 各实测一次同步调用）"
+              "note": "失效：当时未带 notificationUrl（返回 400 后按 schema 推断为回调式），2026-12-28 对照复测推翻；原说明：n=4（四种 harness 各实测一次同步调用）"
             },
             {
               "kind": "推断",
@@ -54406,9 +54546,30 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]]",
               "note": ""
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
+              "note": "n=3 对照：一次性测试应用经 ms app dev 接宿主，ExecuteCopilotAsyncV2('mf_MindforgeAsk', body) 带占位 notificationUrl 两次都同步返回 agent 按指令的回答（17.2 s / 5.8 s，completed 均为 false），不带 notificationUrl 的对照返回 400 Invalid request body——10-27 的\"走不通\"是漏填这一参数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+              "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Call Microsoft Copilot Studio agents from Power Automate](https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent)",
+              "note": "Copilot Studio connector 只支持标准 harness，原句：doesn't support agents powered by the Microsoft Copilot harness"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio-harness-selection",
@@ -55268,11 +55429,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 7,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.56,
       "grade_counts": {
-        "已验证": 0,
+        "已验证": 1,
         "可用": 0,
-        "待验证": 7
+        "待验证": 6
       },
       "claims": [
         {
@@ -55350,15 +55511,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-08",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "浏览器里的 managed app 同步调不到任何 harness 的 agent；Copilot Studio 的语音只在 Standard harness 上，harness 建后不能互转；Copilot Studio 挂 Foundry agent 要求主 agent 是 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry agent 开启 Activity 协议；Voice Live 的 agent 绑定只认 Prompt Agent 且必须 Entra 认证；数字人渲染只能来自 Azure Speech avatar；关闭公网的 Foundry project 不能从 portal 发布到 M365；managed app 只服务内部 Entra 用户。另有一票否决项：gpt-realtime 在 Global Standard 下可能在资源地域之外处理数据，严格驻留的客户要先过合规。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.9,
+          "status": "active",
+          "evidence": "浏览器里的 managed app 只能同步调标准 harness 的 agent，而且要在 ExecuteCopilotAsyncV2 里填占位 notificationUrl（2026-12-28 复测，原写\"同步调不到任何 harness\"）；Copilot Studio 的语音只在 Standard harness 上，harness 建后不能互转；Copilot Studio 挂 Foundry agent 要求主 agent 是 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry agent 开启 Activity 协议；Voice Live 的 agent 绑定只认 Prompt Agent 且必须 Entra 认证；数字人渲染只能来自 Azure Speech avatar；关闭公网的 Foundry project 不能从 portal 发布到 M365；managed app 只服务内部 Entra 用户。另有一票否决项：gpt-realtime 在 Global Standard 下可能在资源地域之外处理数据，严格驻留的客户要先过合规。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "已验证",
+          "grade_why": "有本人实测或实践支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -55373,9 +55534,23 @@
               "stance": "支持",
               "source": "[[copilot-studio-harness-selection]]",
               "note": ""
+            },
+            {
+              "kind": "本人实测",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]",
+              "note": "n=3 对照：一次性测试应用经 ms app dev 接宿主，ExecuteCopilotAsyncV2('mf_MindforgeAsk', body) 带占位 notificationUrl 两次都同步返回 agent 按指令的回答（17.2 s / 5.8 s，completed 均为 false），不带 notificationUrl 的对照返回 400 Invalid request body——10-27 的\"走不通\"是漏填这一参数"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+              "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)（只核了 managed app 调 agent 一项）",
           "about_relations": [],
           "relations": []
         },
@@ -59006,14 +59181,14 @@
       "evidence": [
         "azure-copilot-ecosystem-c10"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
       "source": "copilot-managed-runtime",
       "target": "copilot-studio-harness-selection",
       "relation_type": "constrains",
-      "description": "应用只能经 Connector 出站且收不到回调，使\"能否被应用同步调用\"这一维对所有 harness 都是否",
+      "description": "应用只能经 Connector 出站，\"能否被应用同步调用\"因此成为区分 harness 的一维：Standard 经 Copilot Studio connector 可以（填占位 notificationUrl），Microsoft Copilot harness 不行（2026-12-28 复测更正）",
       "support": "无依据",
       "approved": true
     },
@@ -59086,7 +59261,7 @@
         "azure-copilot-ecosystem-c10",
         "azure-copilot-ecosystem-c11"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
