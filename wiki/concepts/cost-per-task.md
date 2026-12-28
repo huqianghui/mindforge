@@ -69,6 +69,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——c02 结案：自己的分析框架，演讲只作引子（用户裁决）
 - 2026-12-28：/revalidate——复核 6 条：确认 3（c01 c03 c06）、待定 1（c02）、修订 2（c04 c07）
 - 2026-11-16：完备性补抽 [[Agentic-Engineering：质量与成本一体化]]，新增 1 条 Claim。
 - 2026-09-28：建页。前身是 2026-09-04 HOLD 的 `cost-per-successful-task`（当时单篇六层降本文口径，Claim 并入 [[hybrid-inference-framework-selection]]），复核阈值"第 2 次实践落地"被 FinOps 系列 01~03（独立系列专论）+ Computer Use 系列八费用账 + Codex 系列07 缓存账三处命中，解除 HOLD 升格建页。两变量分界（验证成本 × 错误成本）与 Copilot/Cowork/Super App 阶段模型按"避免碎片化"作页内 Claims 收入，不独立建页。

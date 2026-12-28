@@ -34,7 +34,7 @@ Global Secure Access（GSA）是微软的 SSE（Security Service Edge）方案�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[global-secure-access-c01]] GSA 的 Internet Access 本质是以 TCP 为中心的 Web 网关——UDP 支持不完整，实时媒体按设计就不该经过 SSE 隧道（可用 · active）
-- [[global-secure-access-c02]] UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看"是否一个本地 UDP 端口对多个对端"（待验证 · active）
+- [[global-secure-access-c02]] macOS 客户端上 GSA 把 UDP 端口钉在首个对端——判断受影响面只看"一个本地 UDP 端口是否对多个对端"（待验证 · active）
 - [[global-secure-access-c03]] Private Access 在 macOS 上以 `/etc/resolver` 文件实现 DNS 接管——通道断开而规则未撤时，命中后缀的域名全部解析超时，只刷 DNS 缓存清不掉（已验证 · active）
 - [[global-secure-access-c04]] 只截 `privatelink.*` 后缀不够，必须从父域名开始截——代价是同一后缀下的公网资源也被一并截获（可用 · active）
 - [[global-secure-access-c05]] 经 Private 通道访问公网 Azure OpenAI 每个新连接多约 1.1~1.3 秒、大头在 TLS——`--resolve` 指 IP 也绕不开，因为 Private Access 还按 IP 段截获（已验证 · active）
@@ -43,6 +43,7 @@ Global Secure Access（GSA）是微软的 SSE（Security Service Edge）方案�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——c02 含义修订：标题收窄为 macOS 客户端上的现象与判据，"实现局限而非安全策略"降为推断（用户裁决）
 - 2026-12-28：/revalidate——复核 3 条：修订 1（c01）、待定 1（c02）、确认 1（c04）
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"GSA 下 SSH 被 reset、改走 run-command"一条；与 UDP、DNS 两个案例无关的第 3 个 GSA 主题，但 GSA 与公司出口策略未分离，0.5。
 
