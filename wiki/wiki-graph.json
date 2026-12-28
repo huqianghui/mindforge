@@ -16554,7 +16554,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "CLI → 平台 API（建应用记录、build、deploy、share）、git → 平台托管仓库、最终用户 → 应用；前两条决定能否发布，第三条决定谁能打开，都只用同一个 Entra 工作账号。治理靠事前策略（CA / DLP / 分享限制 / 可选部署审批）+ 事后可见。静态站点要改四处：Vite `base` 回根路径、hash 路由、内容同步成平台能接受的文件、站内链接改写成应用内路由。踩坑：Git Credential Manager 接管全局凭据、平台构建拒绝符号链接、`ms app deploy` 轮询超时不等于构建失败（先 `build-status`）。（2026-12-28 复核：官方概览页已不标 preview，原\"Preview，置信度打折\"一句删去。）",
+          "evidence": "CLI → 平台 API（建应用记录、build、deploy、share）、git → 平台托管仓库、最终用户 → 应用；前两条决定能否发布，第三条决定谁能打开，都只用同一个 Entra 工作账号。治理靠事前策略（CA / DLP / 分享限制 / 可选部署审批）+ 事后可见。静态站点要改四处：Vite `base` 回根路径、hash 路由、内容同步成平台能接受的文件、站内链接改写成应用内路由。踩坑：Git Credential Manager 接管全局凭据、平台构建拒绝符号链接、`ms app deploy` 轮询超时不等于构建失败（先 `build-status`）。Preview：官方概览页已不标 preview，但本租户的应用运行地址仍是 `play.preview.managedapps.cloud.microsoft`，`ms` CLI 也标\"(preview)\"，是否已 GA 未找到公告（2026-12-28 复核）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
@@ -16764,7 +16764,7 @@
               "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [],
           "relations": []
         },
@@ -17340,7 +17340,7 @@
               "note": "Copilot Studio connector 只支持标准 harness，原句：doesn't support agents powered by the Microsoft Copilot harness"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -31671,7 +31671,7 @@
               "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio",
@@ -54514,7 +54514,7 @@
             "copilot-studio-harness-selection",
             "agent-harness"
           ],
-          "source": "Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通",
+          "source": "Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通",
           "first_seen": "2026-10-28",
           "last_updated": "2026-12-28",
           "confidence": 0.9,
@@ -54569,7 +54569,7 @@
               "note": "Copilot Studio connector 只支持标准 harness，原句：doesn't support agents powered by the Microsoft Copilot harness"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
           "about_relations": [
             {
               "source": "copilot-studio-harness-selection",
@@ -55550,7 +55550,7 @@
               "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)（只核了 managed app 调 agent 一项）",
+          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)（只核了 managed app 调 agent 一项）",
           "about_relations": [],
           "relations": []
         },
