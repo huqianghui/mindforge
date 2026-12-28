@@ -22,14 +22,14 @@ related:
 
 ## 摘要
 
-Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——知识库"不存事实，只存论断"。每条 Claim 包含：论断内容、证据来源、置信度（0.0~1.0）和生命周期状态（active/conflicting/outdated/stale）。这种设计承认知识的不确定性和演进性，区别于传统的"是/否"知识存储。
+Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——知识存成论断，事实也带着来源和条件存。每条 Claim 包含：论断内容、证据来源、置信度（0.0~1.0）和生命周期状态（active/conflicting/outdated/stale）。这种设计承认知识的不确定性和演进性，区别于传统的"是/否"知识存储。
 
 设计哲学：知识不是固定的事实集合，而是带证据的论断的演化系统。
 
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[claim-based-schema-c01]] "不存事实只存论断"是知识系统的设计哲学（待验证 · active）
+- [[claim-based-schema-c01]] "知识存论断，事实也带着来源和条件存"是知识系统的设计哲学（待验证 · active）
 - [[claim-based-schema-c02]] Claim 生命周期驱动知识自动演进（待验证 · active）
 - [[claim-based-schema-c03]] 置信度由证据数量和一致性决定（待验证 · outdated）
 - [[claim-based-schema-c04]] 置信度由证据项计算——LLM 只记证据，脚本按规则算出待验证 / 可用 / 已验证三档，置信度由等级派生（已验证 · active）

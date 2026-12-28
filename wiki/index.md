@@ -138,7 +138,7 @@ wiki 节点之间的关联使用类型化前缀标注，格式：`- [[page]] —
 - [[advantage-function]] — 优势函数：$Q-V$ 减基线的相对好坏，variance reduction，Harness/RL 分水岭
 - [[online-learning]] — 在线学习：双回路混合系统（改行为+改参数），自适应控制，区别 Harness 看"改没改参数"
 - [[context-projection]] — 上下文投影：context ≠ state，按需投影解决 Context 爆炸
-- [[claim-based-schema]] — 基于论断的知识模式：不存事实只存论断的知识系统设计
+- [[claim-based-schema]] — 基于论断的知识模式：知识存论断、事实也带着来源和条件存的知识系统设计
 - [[system-one-model]] — System One 模型：输出原语从 token 换成 typed decision（Choice/Score/Noul + confidence），与 reasoning 模型组合非替代，"为什么不是 LLM 换分类头"四点
 
 ### LLM 推理与训练
