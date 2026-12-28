@@ -35,7 +35,7 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[aca-sandboxes-c01]] sandbox group 既是管理边界也是信任边界——组级托管身份所有沙箱都继承、都能换 Entra token；数据面只有 Data Owner 一个角色，分权只能靠拆组（可用 · active）
-- [[aca-sandboxes-c02]] 把"沙箱长什么样"拆成三层固定下来——镜像定文件系统、规格档位定资源、快照定运行时状态，可写成可评审的 YAML（待验证 · stale）
+- [[aca-sandboxes-c02]] 把"沙箱长什么样"拆成三层固定下来——镜像定文件系统、规格档位定资源、快照定运行时状态，可写成可评审的 YAML（可用 · active）
 - [[aca-sandboxes-c03]] 出站在沙箱外的代理上管，但默认不限制——Deny + Full 后实测被拒请求回 403、直连 IP 断开；规则首条命中，可在代理上注入凭据或挂 webhook 动态决策（已验证 · active）
 - [[aca-sandboxes-c04]] 产品站标 GA，但没有可用性 SLA、不支持可用区、单区域服务，默认 300 并发核配额（可用 · active）
 - [[aca-sandboxes-c05]] 挂起恢复在 Memory 模式下进程原样还在，但挂起期间 guest 时钟是冻结的；默认自动挂起实测为 600 秒（文档写 300 秒）（已验证 · active）
@@ -58,6 +58,7 @@ ACA Sandboxes 是 Azure Container Apps 里的一等资源（`Microsoft.App/Sandb
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c02）
 - 2026-11-27：最初判断"ACA 用哪种 VMM 文档没公开"，同日从快照元数据 `vmmType: cloudhypervisor` 更正。
 - GA 与 preview 说法并存（产品站 vs 官方 skill、SDK 版本），按"产品可用、可靠性与工具链仍在早期"理解。
 

@@ -41,10 +41,10 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[agent-sandbox-c01]] 沙箱拆成三件事——隔离原语、环境的分配与回收、出站与凭据；Kata 与 agent-sandbox / OpenSandbox 是上下两层，只靠 runtimeClassName 衔接（待验证 · active）
-- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（待验证 · stale）
-- [[agent-sandbox-c04]] 出站控制有两处静默失效——CNI 不支持时 NetworkPolicy 被忽略不报错；NetworkPolicy 只认 IP 与端口，放行 443 等于放行任意 HTTPS（待验证 · stale）
-- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（待验证 · stale）
-- [[agent-sandbox-c06]] 池化环境的归还策略决定会不会串号——多租户只能 Delete；池化 pod 不能按请求定制（待验证 · stale）
+- [[agent-sandbox-c02]] Kata 是"容器的接口、VM 的边界"——隔离单位是 pod；与 microVM 的真正区别是 VM 由 Kubernetes 管还是由沙箱系统直接管（可用 · active）
+- [[agent-sandbox-c04]] 出站控制有两处静默失效——CNI 不支持时 NetworkPolicy 被忽略不报错；NetworkPolicy 只认 IP 与端口，放行 443 等于放行任意 HTTPS（可用 · active）
+- [[agent-sandbox-c05]] 凭据不进沙箱、由沙箱外的中介在出站时注入——多个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权（可用 · active）
+- [[agent-sandbox-c06]] 池化环境的归还策略决定会不会串号——多租户只能 Delete；池化 pod 不能按请求定制（可用 · active）
 - [[agent-sandbox-c07]] 冷启动要拆开量——预热池、镜像预拉取、快照恢复解决的是不同段，"亚秒级"不能与冷拉镜像直接比（待验证 · active）
 - [[agent-sandbox-c08]] 把 agent 本身和它执行的代码分开选粒度——受信的 agent loop 走轻粒度，不可信代码按执行次数借 VM 沙箱（适用范围：自写 loop 且不处理大量不可信内容；多租户编码 harness 见下一条）（可用 · active）
 - [[agent-sandbox-c09]] 多租户平台上 harness 自身也当不可信——编码 harness 连同工具与工作区整个放进 Kata、沙箱内免确认运行；判断标准不按命令分，而按"内容是否由模型 / 不可信数据决定 + 能碰到什么"（待验证 · active）
@@ -61,14 +61,14 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 - [[agent-sandbox-c21]] agent-sandbox 的默认值与领取代价——池里有货 2.7 秒、被领空或 Claim 带 env 就冷启动 23~30 秒；默认网络策略封内网段与 169.254 但连带解析不了集群服务（已验证 · active）
 - [[agent-sandbox-c22]] 暂停语义两种——agent-sandbox 的 Suspended 只留 PVC、OpenSandbox 的快照保留整个 rootfs；预热池补货与暂停恢复抢同一份 Kata 容量（已验证 · active）
 - [[agent-sandbox-c23]] 入站方向也有三道处理加一层网络策略，403、refused to connect、connection timeout 各对应一处——看报错就能定位卡在哪一道（已验证 · active）
-- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（待验证 · stale）
-- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（待验证 · stale）
+- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（可用 · active）
+- [[agent-sandbox-c25]] 自己掌控的云上沙箱有两种用法——agent 在本机、只把命令送进去（墙只围住被送进去的那部分执行），或 agent 整个住进去（循环、工具调用、会话状态都在墙里，本机只是遥控器）（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[actor-snapshot-scheduling-c01]] actor 与执行单元分离——空闲时快照释放 worker、请求来了恢复到任意空闲 worker；要准备的 worker 数取决于同时在忙的 actor 数（可用 · active）
 - [[agent-platform-c02]] 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写（待验证 · stale）
-- [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（待验证 · stale）
+- [[aks-vs-aca-sandbox-c01]] ACA 是 Azure 上产品化程度最高的 agent 沙箱、AKS 是可控程度最高的——把"产品完整度"和"可靠性与治理"分开看，前者 ACA 领先，后者 ACA 还不能直接上生产（可用 · active）
 - [[kata-containers-c04]] Kata 改变了容量与调试的算法——资源账按 VM 规格先占住：内存 limit 定死 VM 大小（不写 limit 时 v1 给 512Mi VM 且 cgroup 无上限），小数 CPU 向上取整；kubelet 的 port-forward 不通（可用 · active）
 - [[relationship-based-access-control-c01]] 有效权限是三份声明的交集——应用申请 ∧ 资源 owner 批准 ∧ 平台发布，由控制器各自投影成一条关系元组，没有人直接写"有权限"（待验证 · active）
 
@@ -88,6 +88,7 @@ Agent 沙箱是 agent 执行模型生成的代码、或需要跨轮次保留文�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 6 条：修订 4（c02 c04 c06 c05）、确认 2（c24 c25）
 - 2026-11-29：/extract-knowledge 收入 Agent 基础设施系列 09~15：新增"四种沙箱彼此不替代""自己的云沙箱两种用法"两条；AKS Pod Sandboxing 的细节归口新建的 [[kata-containers]]，ACA 归口 [[aca-sandboxes]]，终端沙箱归口 [[harness-terminal-sandbox]]，选型归口 [[aks-vs-aca-sandbox]]。
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"入站三道处理加网络策略"一条，与出站方向的排查判据成对。
 

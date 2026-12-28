@@ -32,14 +32,14 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[harness-terminal-sandbox-c01]] 终端沙箱是策略级限制、不是虚拟机——只管终端命令及其子进程，默认不拦出站网络；权限级别与沙箱互相独立，Allow all 不会关掉已开启的沙箱（待验证 · stale）
+- [[harness-terminal-sandbox-c01]] 终端沙箱是策略级限制、不是虚拟机——只管终端命令及其子进程，默认不拦出站网络；权限级别与沙箱互相独立，Allow all 不会关掉已开启的沙箱（可用 · active）
 - [[harness-terminal-sandbox-c02]] Linux 上依赖 bubblewrap、slirp4netns、util-linux、iptables，网络隔离要 /dev/net/tun；依赖缺失时命令直接失败，不会静默在沙箱外运行（已验证 · active）
-- [[harness-terminal-sandbox-c03]] 叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时再开是沙箱套沙箱，应关掉，由 VM 边界和出站策略来管（待验证 · stale）
+- [[harness-terminal-sandbox-c03]] 叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时终端沙箱可关可留，关的前提是 VM 边界与出站策略到位（待验证 · conflicting）
 
 **也关于本页的 Claim**（主页面在别处）
 
 - [[aca-sandboxes-c07]] 沙箱里可以跑 code tunnel，把这台 microVM 接进 VS Code Agents window 当远程主机；但 harness 的终端沙箱在里面因缺 /dev/net/tun 起不来，要关掉（已验证 · active）
-- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（待验证 · stale）
+- [[agent-sandbox-c24]] coding agent 身边同时有四种"沙箱"，墙的位置与归属完全不同、彼此不替代——harness 终端沙箱（本机策略级）、桌面应用内置 VM、厂商托管的云端沙箱、自己掌控的云上沙箱（可用 · active）
 
 **说明本页关联的 Claim**
 
@@ -52,6 +52,7 @@ harness 自带的终端沙箱，是离 agent 最近的一层限制：跑在 agen
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 2 条：确认 1（c01）、修订 1（c03）
 暂无。
 
 ## 关联概念
