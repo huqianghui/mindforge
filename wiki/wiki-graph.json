@@ -57724,7 +57724,7 @@
         },
         {
           "id": "microsoft-ai-pillars-selection-c03",
-          "statement": "接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路",
+          "statement": "接缝处的硬约束比功能差异更决定成败——managed app 调 agent、数字人渲染、私网发布各只有一条官方路，Voice Live 接 agent 则按 Prompt 与 Hosted 分两种接法、都要 Entra 认证",
           "about": [
             "microsoft-ai-pillars-selection"
           ],
@@ -57733,7 +57733,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "浏览器里的 managed app 只能同步调标准 harness 的 agent，而且要在 ExecuteCopilotAsyncV2 里填占位 notificationUrl（2026-12-28 复测，原写\"同步调不到任何 harness\"）；Copilot Studio 的语音只在 Standard harness 上，harness 建后不能互转；Copilot Studio 挂 Foundry agent 要求主 agent 是 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry agent 开启 Activity 协议；Voice Live 的 agent 绑定只认 Prompt Agent 且必须 Entra 认证；数字人渲染只能来自 Azure Speech avatar；关闭公网的 Foundry project 不能从 portal 发布到 M365；managed app 只服务内部 Entra 用户。另有一票否决项：gpt-realtime 在 Global Standard 下可能在资源地域之外处理数据，严格驻留的客户要先过合规。",
+          "evidence": "**原论断**：接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路 **修订说明（2026-12-28 修订）**：原标题写\"managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路\"。2026-12-28 核到官方文档写明 Hosted Agent 的 Responses 与 Invocations 两种协议 Voice Live 都能接，Voice Live 这一项不再只有一条路（与 foundry-agent-service-c04 的含义修订一致）；其余三项不变。 以下为原记录： 浏览器里的 managed app 只能同步调标准 harness 的 agent，而且要在 ExecuteCopilotAsyncV2 里填占位 notificationUrl（2026-12-28 复测，原写\"同步调不到任何 harness\"）；Copilot Studio 的语音只在 Standard harness 上，harness 建后不能互转；Copilot Studio 挂 Foundry agent 要求主 agent 是 Microsoft Copilot harness（原 GitHub Copilot harness）、Foundry agent 开启 Activity 协议；Voice Live 接 agent 必须 Entra 认证，Prompt Agent 按 agent 绑定，Hosted Agent 经 Responses 或 Invocations 协议直连（2026-12-28 复核，原写\"只认 Prompt Agent\"）；数字人渲染只能来自 Azure Speech avatar；关闭公网的 Foundry project 不能从 portal 发布到 M365；managed app 只服务内部 Entra 用户。另有一票否决项：gpt-realtime 在 Global Standard 下可能在资源地域之外处理数据，严格驻留的客户要先过合规。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "已验证",
@@ -57767,9 +57767,16 @@
               "stance": "支持",
               "source": "[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)",
               "note": "原句：This action returns agent responses synchronously；notificationUrl：Placeholder URL ... The API requires this URL but doesn't use it in synchronous mode；前提是已发布的 agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "原句：Hosted agents support two protocols — Responses and Invocations. Voice Live works with both；客户端用 DefaultAzureCredential（Entra）认证"
             }
           ],
-          "review": "2026-12-28 修订——依据：[[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]]（2026-12-28 对照复测）、[How to: Connect to Copilot Studio](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/how-to/connect-to-copilot-studio)（只核了 managed app 调 agent 一项）",
+          "review": "2026-12-28 修订——依据：[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
           "about_relations": [],
           "relations": []
         },
