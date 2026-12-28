@@ -2,12 +2,12 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 900,
+    "links": 899,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
-    "claim_links": 29,
-    "links_with_evidence": 307,
+    "claim_links": 31,
+    "links_with_evidence": 306,
     "categories": 16
   },
   "nodes": [
@@ -22097,7 +22097,7 @@
           "last_updated": "2026-12-06",
           "confidence": 0.75,
           "status": "active",
-          "evidence": "物化和数据库的物化视图是同一个思路：图结构起初像一个只有定义、没有数据的视图，物化之后 GQL 才有执行对象；要主键节点才有身份，要能从一张 delta 表读出来才谈得上搬，源数据变了图不会自己跟着变。适合依赖分析、多跳遍历、最短路径、供应链影响评估。另两个会影响 PoC 的已知问题：Fabric data agent 目前用不了绑定语义模型的本体；关系名重复会让自然语言查询出错（据文章，本次未逐条核对 troubleshooting 页）。这一条取代 [[enterprise-ontology]] 里 2026-08 写的\"创建 Ontology 时 Graph 作为子项目自动生成\"（旧版描述）。",
+          "evidence": "物化和数据库的物化视图是同一个思路：图结构起初像一个只有定义、没有数据的视图，物化之后 GQL 才有执行对象；要主键节点才有身份，要能从一张 delta 表读出来才谈得上搬，源数据变了图不会自己跟着变。适合依赖分析、多跳遍历、最短路径、供应链影响评估。另两个会影响 PoC 的已知问题：Fabric data agent 目前用不了绑定语义模型的本体；关系名重复会让自然语言查询出错（据文章，本次未逐条核对 troubleshooting 页）。[[enterprise-ontology]] 里 2026-08 写的\"创建 Ontology 时 Graph 作为子项目自动生成\"是旧版描述，enterprise-ontology-c07 已于 2026-12-06 按本条改成现行口径。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
@@ -22123,10 +22123,10 @@
           "about_relations": [],
           "relations": [
             {
-              "type": "contradicts",
-              "label": "反驳",
+              "type": "qualifies",
+              "label": "限定",
               "target": "enterprise-ontology-c07",
-              "description": "旧版\"创建 Ontology 时 Graph 作为子项目自动生成\"已不成立，现为按需物化"
+              "description": "本体定义语义、图执行关系的分工仍成立；图不随本体自动生成，要按需物化（对方已于 2026-12-06 按此修订，旧说法只留在原记录里，原为冲突 #15）"
             }
           ]
         },
@@ -36642,7 +36642,7 @@
           "first_seen": "2026-08-07",
           "last_updated": "2026-08-16",
           "confidence": 0.5,
-          "status": "active",
+          "status": "outdated",
           "evidence": "The AI Operator（2026-07-21）的核心洞察：GraphRAG 抽取管道花掉的大部分工程预算，是在恢复 wikilink 免费给你的东西。① **实体消解从构造上解决**——写下 `[[ADR-007]]` 的瞬间消解就完成了，零模糊合并、零复合误差（对照自动抽取：判定 \"Dr. John Smith\"/\"J. Smith\"/\"John\" 同一节点的错误率沿跳数乘法复合，每跳 95% 准确率 5 跳链只剩 77% 可信）；② **索引成本为零**——图在写入时构建，没有\"每 chunk 一次 LLM 调用\"的账单（对照 Microsoft GraphRAG 单个大型企业数据集约 33,000 美元索引估算，其修正版 LazyGraphRAG 把索引成本降到 0.1% 印证：便宜的结构图 + 查询时聪明遍历拿到大部分价值）。Graphiti（arXiv 2501.13956）的双时间线方案（\"facts expire, not die\"——新信息矛盾旧边时不删除而是关闭有效区间）正是 PKC Claims 的 outdated/stale 生命周期语义的图数据库实现。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
@@ -38350,7 +38350,7 @@
           "first_seen": "2026-04-12",
           "last_updated": "2026-11-24",
           "confidence": 0.5,
-          "status": "active",
+          "status": "outdated",
           "evidence": "**原论断**：Azure 企业级 LLM Wiki 架构——AI Search + CosmosDB Gremlin + OmniRAG 路由 **修订说明（2026-11-24 降级）**：这套分工（AI Search 做语义检索、图数据库做关系遍历、复合查询先缩范围再精排）作为思路仍成立，但图这一层的产品选择变了——微软在 Gremlin 文档里把新的图分析与迁移需求引向 Fabric 里的 Graph（与 [[enterprise-ontology]] 里\"Fabric IQ Graph 是 LPG 引擎\"一条一致）。下面每月约 80~115 美元的成本是 2026-04 的估算，未按当前价格核实，不要直接引用。单一旧来源，置信度降到 0.4。 原记录：基于 Karpathy LLM Wiki 概念的 Azure 企业级方案：AI Search 做搜索主体（BM25 + Vector + 语义重排），CosmosDB Gremlin API 做 Entity/Relationship 存储与遍历（对应 Obsidian Graph View/Backlinks）。OmniRAG 路由——语义查询走 AI Search，关系查询走 Gremlin 图遍历，复合查询先图遍历缩小范围再 AI Search 精排。小规模成本 ~$80-115/月（AI Search Basic + CosmosDB Serverless）。 2026-12-23 合并重复 Claim：llm-wiki-c01 并入本条（同一论断），来源、证据与「关于」已合并。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -38381,13 +38381,7 @@
             }
           ],
           "review": "2026-11-24 降级——依据：[Azure Cosmos DB for Apache Gremlin](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin) 仍在维护，但 [Gremlin limits](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/limits) 页提示新建 OLAP 图或迁移 Gremlin 应用时考虑 Graph in Microsoft Fabric；OmniRAG 的官方说明与成本数字本轮未核到",
-          "about_relations": [
-            {
-              "source": "llm-wiki",
-              "relation_type": "is-a",
-              "target": "rag-architecture-comparison"
-            }
-          ],
+          "about_relations": [],
           "relations": []
         },
         {
@@ -53464,13 +53458,13 @@
         },
         {
           "id": "weak-network-adaptive-degradation-c06",
-          "statement": "麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则无画无声，兜底只能放弃 avatar",
+          "statement": "麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则 WebRTC 下发无画无声，兜底改为 avatar 经 WebSocket 下发或放弃 avatar",
           "about": [
             "weak-network-adaptive-degradation"
           ],
           "source": "Voice-Live系列12：数字人弱网表现",
           "first_seen": "2026-09-30",
-          "last_updated": "2026-10-02",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
           "evidence": "上行限到 300 kbps（无丢包）两轮均失败：能建起会话的那轮 ICE 收集从平时 1 秒拖到 4.3 秒，`session.avatar.connect` 发出后 SDP 应答等不到，30 秒超时——不是网络慢，是麦克风流把上行占满，携带数 KB SDP 的事件排在几百个音频帧后面发不出去，这是自伤不是环境限制。16 kHz 落地：前后端各一处常量，后端把生效采样率回显在连接确认事件里供前端比对防两边漂移；用同一段录音做假麦克风在 24 与 16 kHz 会话下各转写一遍，词错误率都是 0.0%、整句逐字一致（假麦克风 WAV 是 48 kHz 是文件采样率不是会话参数，`input_audio_sampling_rate` 只有 16000 / 24000 两档）。上行独立于形态，A 到 E 任何一级都一律 16 kHz。UDP 封锁：Chromium 策略禁用非代理 UDP 后 avatar 连接 60 秒内从未 connected；avatar 模式下 WS 上不发 `response.audio.delta`，所以准确描述是\"用户能被听到和转写，数字人既无画面也无声音\"，兜底是重建不带 avatar 的会话让 PCM 走 WebSocket（P4），交付手册同时写明放行 UDP 3478。 **2026-10-16 更正**（[[Voice-Live系列17：Global-Secure-Access下数字人的网络问题解析]]）：标题里\"兜底只能放弃 avatar\"已不成立——avatar `output_protocol: websocket` 实测把音视频合成一路分片 MP4 经 WS 下发、无 ICE，UDP 不可用时数字人也能保留；代价是 TCP 队头阻塞、约多 30% 流量、前端改 MSE，且没有 WebRTC 的抖动缓冲 / NACK / FEC / 码率自适应，弱网表现需重测。\"UDP 被封则无画无声\"对 WebRTC 下发仍成立。",
@@ -53497,7 +53491,14 @@
           ],
           "review": "",
           "about_relations": [],
-          "relations": []
+          "relations": [
+            {
+              "type": "qualifies",
+              "label": "限定",
+              "target": "realtime-protocol-selection-c12",
+              "description": "avatar 可设 `output_protocol: websocket` 经 WS 下发，UDP 不可用时数字人仍能保留（2026-10-16 更正，2026-12-28 标题同步，原为冲突 #16）"
+            }
+          ]
         }
       ],
       "related_claims": [
@@ -56432,7 +56433,14 @@
               "target": "wiki-over-rag-for-personal-knowledge"
             }
           ],
-          "relations": []
+          "relations": [
+            {
+              "type": "supersedes",
+              "label": "取代",
+              "target": "rag-architecture-comparison-c04",
+              "description": "那套把 LLM Wiki 放上 Azure AI Search + 图数据库 + OmniRAG 的合并方案已取消；两者是 contrasts，不是一种包含另一种（2026-12-28 冲突 #12 裁决）"
+            }
+          ]
         },
         {
           "id": "wiki-over-rag-for-personal-knowledge-c04",
@@ -60032,7 +60040,7 @@
       "evidence": [
         "personal-knowledge-compiler-c07"
       ],
-      "support": "依据弱"
+      "support": "无依据"
     },
     {
       "source": "graphrag",
@@ -60664,17 +60672,6 @@
         "wiki-over-rag-for-personal-knowledge-c03"
       ],
       "support": "有依据",
-      "approved": true
-    },
-    {
-      "source": "llm-wiki",
-      "target": "rag-architecture-comparison",
-      "relation_type": "is-a",
-      "description": "LLM Wiki 是对比里的一种架构（编译式知识）",
-      "evidence": [
-        "rag-architecture-comparison-c04"
-      ],
-      "support": "依据弱",
       "approved": true
     },
     {
@@ -61468,7 +61465,7 @@
       "evidence": [
         "personal-knowledge-compiler-c07"
       ],
-      "support": "依据弱"
+      "support": "无依据"
     },
     {
       "source": "personal-knowledge-compiler",
@@ -64438,9 +64435,9 @@
     {
       "source": "fabric-iq-c04",
       "target": "enterprise-ontology-c07",
-      "relation_type": "contradicts",
-      "label": "反驳",
-      "description": "旧版\"创建 Ontology 时 Graph 作为子项目自动生成\"已不成立，现为按需物化"
+      "relation_type": "qualifies",
+      "label": "限定",
+      "description": "本体定义语义、图执行关系的分工仍成立；图不随本体自动生成，要按需物化（对方已于 2026-12-06 按此修订，旧说法只留在原记录里，原为冲突 #15）"
     },
     {
       "source": "fabric-iq-c05",
@@ -64546,6 +64543,20 @@
       "relation_type": "supports",
       "label": "支持",
       "description": "简版与 Jev 的差距就是那四件事"
+    },
+    {
+      "source": "weak-network-adaptive-degradation-c06",
+      "target": "realtime-protocol-selection-c12",
+      "relation_type": "qualifies",
+      "label": "限定",
+      "description": "avatar 可设 `output_protocol: websocket` 经 WS 下发，UDP 不可用时数字人仍能保留（2026-10-16 更正，2026-12-28 标题同步，原为冲突 #16）"
+    },
+    {
+      "source": "wiki-over-rag-for-personal-knowledge-c03",
+      "target": "rag-architecture-comparison-c04",
+      "relation_type": "supersedes",
+      "label": "取代",
+      "description": "那套把 LLM Wiki 放上 Azure AI Search + 图数据库 + OmniRAG 的合并方案已取消；两者是 contrasts，不是一种包含另一种（2026-12-28 冲突 #12 裁决）"
     }
   ],
   "categories": [
