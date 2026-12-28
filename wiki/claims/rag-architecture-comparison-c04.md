@@ -9,14 +9,13 @@ tags:
 ### Claim: Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由
 - **ID**：rag-architecture-comparison-c04
 - **关于**：[[rag-architecture-comparison]]、[[llm-wiki]]
-- **关于关系**：[[llm-wiki]] `is-a` [[rag-architecture-comparison]]
 - **来源**：[[2026-04-12-周日]]
 - **首次出现**：2026-04-12
 - **最近更新**：2026-11-24
 - **最近核实**：2026-11-24
 - **等级**：待验证
 - **置信度**：0.5
-- **状态**：active
+- **状态**：outdated
 - **时效类别**：产品与服务
 - **证据**：
   - 官方文档｜2026-11-24｜旁证｜[Azure Cosmos DB for Apache Gremlin](https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin)｜只支撑组件本身，不支撑判断
@@ -38,3 +37,4 @@ tags:
 - 2026-12-23 13:07｜Claude Code（合并重复）｜引文改写｜不变｜同一论断重复建了多条，并入保留的这条，被删 ID 记入 retired-claim-ids.txt｜校验 452c0e27
 - 2026-12-23 15:37｜Claude Code（用户授权）｜论断 Azure 企业级 LLM Wiki 架构——AI Search + Cosm…→Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、…；引文改写｜不变｜含义修订：标题改为复核时写下的现行结论，原论断留在引文里｜校验 9dd6f165
 - 2026-12-25 13:29｜/edge-claims｜关于关系 （无）→llm-wiki `is-a` rag-architecture-compar…｜不变｜边 Claim 归位：论断说明 [[llm-wiki]] `is-a` [[rag-architecture-comparison]]（2026-12-25 用户确认按预判写回）｜校验 be0961fd
+- 2026-12-28 10:05｜人工（用户裁决，Claude Code 执行）｜关于关系 llm-wiki `is-a` rag-architecture-compar…→（删）｜状态 active→outdated｜冲突 #12 裁决（2026-12-28）：LLM Wiki 与 RAG 不适合合并，两者是 contrasts；本条描述的合并方案已取消，由 wiki-over-rag-for-personal-knowledge-c03 取代；llm-wiki is-a rag-architecture-comparison 一并去掉｜校验 9219fc1a

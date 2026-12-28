@@ -35,14 +35,13 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[personal-knowledge-compiler-c02]] LLM Wiki 模型——LLM 是维护者不是问答者（可用 · active）
-- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · active）
+- [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · outdated）
 - [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
 
 **说明本页关联的 Claim**
 
 - 本页 `contrasts` [[rag-architecture-comparison]]：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 - 本页 `grounds` [[wiki-over-rag-for-personal-knowledge]]：[[personal-knowledge-compiler-c02]]、[[wiki-over-rag-for-personal-knowledge-c03]]
-- 本页 `is-a` [[rag-architecture-comparison]]：[[rag-architecture-comparison-c04]]
 - [[personal-knowledge-compiler]] `implements` 本页：[[personal-knowledge-compiler-c02]]
 - [[rag-architecture-comparison]] `contrasts` 本页：[[llm-wiki-c03]]、[[llm-wiki-c05]]
 <!-- CLAIMS:END -->
@@ -57,7 +56,6 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 - [[rag-architecture-comparison]] — `contrasts` LLM Wiki 是"编译式"知识，RAG 是"检索式"知识
 - [[loop-engineering]] — `constrains` "什么值得进入 wiki 永远是人的判断"是外循环的硬闸门（候选）
 - [[wiki-over-rag-for-personal-knowledge]] — `grounds` 这个决策的理论基础
-- [[rag-architecture-comparison]] — `is-a` LLM Wiki 是对比里的一种架构（编译式知识）
 
 ## 来源日记
 
@@ -70,3 +68,4 @@ LLM Wiki 是 Karpathy 提出的知识管理范式：用 LLM 将原始资料"编�
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜新增关系 llm-wiki `is-a` rag-architecture-comparison｜—｜新增关系 [[llm-wiki]] `is-a` [[rag-architecture-comparison]]：rag-architecture-comparison-c04 把 LLM Wiki 当对比里的一种架构；contrasts 边保留（llm-wiki-c03/c05 支撑）｜校验 da9af22b
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 llm-wiki `constrains` loop-engineering｜—｜改为候选 [[llm-wiki]] `constrains` [[loop-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0d069348
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜去掉关系 llm-wiki `uses` azure-copilot-ecosystem｜—｜退役关系 [[llm-wiki]] `uses` [[azure-copilot-ecosystem]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fcf30582
+- 2026-12-28 10:05｜人工（用户裁决，Claude Code 执行）｜去掉关系 llm-wiki `is-a` rag-architecture-comparison｜—｜冲突 #12 裁决（2026-12-28）：LLM Wiki 与 RAG 不适合合并，只保留 contrasts；is-a 的依据 rag-architecture-comparison-c04 已 outdated｜校验 5d605dc6

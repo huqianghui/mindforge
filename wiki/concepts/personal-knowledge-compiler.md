@@ -92,7 +92,7 @@ related:
 - [[personal-knowledge-compiler-c04]] PKC 四层知识模型——Concept/Method/Decision/Typed Relations（待验证 · active）
 - [[personal-knowledge-compiler-c05]] 五项高维度改进构成 PKC 持续演进机制（待验证 · active）
 - [[personal-knowledge-compiler-c06]] 知识图谱可视化让 PKC 从文本走向交互式图谱（待验证 · active）
-- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（待验证 · active）
+- [[personal-knowledge-compiler-c07]] 一个维护良好的 wikilink vault 已经是 80% 的 GraphRAG 索引——实体消解从构造上解决、索引成本为零（待验证 · outdated）
 - [[personal-knowledge-compiler-c08]] PKC 站在全球空白的 gap 中——typed edges + 时间演替都在做，缺的是类型化边 linter 与 typed vs untyped 检索 eval（待验证 · active）
 - [[personal-knowledge-compiler-c09]] 获取前端与编译后端分离——Codex 管拿回来、Claude Code 管知识化，交接走落盘协议（待验证 · active）
 - [[personal-knowledge-compiler-c10]] Spatial Memory 的数据库式消费与"编译一次、持续查询"同构——知识编译原则的空间域实例（待验证 · active）
