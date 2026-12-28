@@ -48,15 +48,15 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[agent-session-control-plane-c04]] 控制通道只有一个方向——只有控制面持有沙箱生命周期 API 身份，沙箱只产出数据；需要另一个隔离环境只能走 agent 调 agent，由控制面代分配、只允许一跳、子会话不继承父权限（待验证 · active）
 - [[agent-session-control-plane-c05]] 自己写一个最小控制面只需四块——会话 API、状态库、runner、一个 harness 适配器；难的是贯穿所有组件的"先落盘再执行、重启能接着做、结果不确定不盲目重放"（待验证 · active）
 - [[agent-session-control-plane-c06]] 会话分 Ephemeral 与 Durable 两种——Ephemeral 靠沙箱 TTL 兜底防泄漏但到期后静默换空白沙箱；Durable 每轮 checkpoint、空闲暂停、保留期到才删，空闲阈值不宜短于几分钟（待验证 · active）
-- [[agent-session-control-plane-c07]] 多副本控制面要分开管两件事——谁收消息交给会话队列，谁能写结果交给数据库 lease + fencing token；队列挡不住卡住又醒来的旧主接着写（待验证 · stale）
+- [[agent-session-control-plane-c07]] 多副本控制面要分开管两件事——谁收消息交给会话队列，谁能写结果交给数据库 lease + fencing token；队列挡不住卡住又醒来的旧主接着写（可用 · active）
 - [[agent-session-control-plane-c08]] 拿到会话锁却发现 lease 被占时不能 abandon——每次 abandon 消耗投递次数，lease 过期前消息就进死信、会话卡死；写入被拒要按原因分流（已验证 · active）
-- [[agent-session-control-plane-c09]] fencing 挡住的是写入、挡不住执行——token 要一路带到真正产生副作用的出站网关，校验"Pod 绑定的是不是当前 token"（待验证 · stale）
-- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（待验证 · stale）
+- [[agent-session-control-plane-c09]] fencing 挡住的是写入、挡不住执行——token 要一路带到真正产生副作用的出站网关，校验"Pod 绑定的是不是当前 token"（待验证 · active）
+- [[agent-session-control-plane-c10]] 控制面和沙箱后端之间只约定一个 provider 接口——必选分配与执行一轮，可选 checkpoint / 暂停 / 恢复 / 重建 / 中止 / 改出站权限，每个操作带持久操作 ID 可重放；后端可换，harness 适配留在控制面（可用 · active）
 - [[agent-session-control-plane-c11]] 用户调用的是应用定义而不是编码 CLI——平台把会话 API 同时包成 MCP 工具，因为沙箱里的 harness 本身是 MCP 客户端；参考实现不走 A2A（待验证 · stale）
-- [[agent-session-control-plane-c12]] 会话的数据模型全部要自己设计——会话绑定、消息与轮次、带序号的更新流、状态机与副作用三态、回收墓碑、渠道映射；消息层可以建在状态库里，也可以交给外部会话队列（待验证 · stale）
-- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（待验证 · stale）
-- [[agent-session-control-plane-c14]] 要让每个副作用追溯到哪一轮，会话层得每轮生成一个 ID，带进模型请求元数据和出站请求头，两个网关都记下来——常驻实现的五类日志没有共同的会话或轮次 ID（待验证 · stale）
-- [[agent-session-control-plane-c15]] 会话这一层没有任何现成组件提供——Kubernetes、AKS、社区项目都只到沙箱为止；双向对账、多副本单写者、快照仓库保留清理、整轮重发时的副作用语义目前没人提供（待验证 · stale）
+- [[agent-session-control-plane-c12]] 会话的数据模型全部要自己设计——会话绑定、消息与轮次、带序号的更新流、状态机与副作用三态、回收墓碑、渠道映射；消息层可以建在状态库里，也可以交给外部会话队列（可用 · active）
+- [[agent-session-control-plane-c13]] harness 弹出的确认不转发到渠道——先分清是 harness 自带的交互提示（配置关掉）还是真缺能力（授能力后重跑），再用权限档位、计划阶段一次性审批、预检和带检查点的失败把权限问题挪到执行前（可用 · active）
+- [[agent-session-control-plane-c14]] 要让每个副作用追溯到哪一轮，会话层得每轮生成一个 ID，带进模型请求元数据和出站请求头，两个网关都记下来——常驻实现的五类日志没有共同的会话或轮次 ID（可用 · active）
+- [[agent-session-control-plane-c15]] 会话这一层没有任何现成组件提供——Kubernetes、AKS、社区项目都只到沙箱为止；双向对账、多副本单写者、快照仓库保留清理、整轮重发时的副作用语义目前没人提供（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -74,6 +74,7 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 8 条：确认 7（c07 c09 改为实测经验类，c10 c12 c15 补 agent-sandbox / OpenSandbox 依据，c13 补 Codex approval_policy，c14 补 LiteLLM 日志规范）、待定 1（c11，参考实现非公开）
 - 2026-11-18：复核 11-15 对系列 05 / 06 / 10 的修订（会话层分层架构与组件出处、自建八层技术栈），此前只部分进 wiki，补"会话层没有现成组件"一条；收入系列 13 的日志现状，补"按轮次 ID 追溯"一条。常驻实例一侧没有会话层，两种形态的取舍见 [[resident-vs-session-agent-runtime]]。
 
 - 2026-11-16：/revalidate（漂移复核）——5 条确认、1 条修订：最小控制面一条原写"agent-sandbox / OpenSandbox 都有领取、执行、文件、快照 API"，按 03 修订后的正文改为 agent-sandbox 只有领取与暂停、执行守护进程要自己补。
