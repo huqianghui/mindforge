@@ -68,7 +68,7 @@ related_methods:
   - 只是给已有 Copilot Studio agent 加张脸做展示 → 选项 E
 - **理由**：托管程度越高，越早拿到可用的 demo，但每一轮的控制权越少；真实客户项目进入业务阶段后，几乎都会碰到"这一句必须原文""这一轮不能让模型自由发挥""网差要降级"，所以控制权才是分水岭
 - **放弃理由**：不从托管的语音 agent 起步再迁出——POC 阶段觉得"托管够用"，后期从托管 agent 迁出的成本远高于前期直接按 API 设计会话层；不把数字人建在 Copilot Studio 上做产品级体验——三段拼接的延迟与打断能力撑不住
-- **前提假设**：Foundry 语音 agent 里会话 `instructions` 不可用、每一轮由 agent 决定（2026-12-28 复核：原列的"Voice Live agent 绑定只认 Prompt Agent""Foundry 语音 agent 仍是级联"两条已不成立——Voice Live 可直连 Hosted Agent，语音 agent 的架构随所选模型；重评后选择不变，分流依据仍是要不要逐轮控制）；全双工模型（如 GPT-Live-1）若进入 Voice Live 并补齐控制面，轮次控制的大部分工程会被模型吸收，需要重评
+- **前提假设**：Foundry 语音 agent 里会话 `instructions` 不可用、每一轮由 agent 决定（2026-12-28 复核：原列的"Voice Live agent 绑定只认 Prompt Agent""Foundry 语音 agent 仍是级联"两条已不成立——Voice Live 可直连 Hosted Agent，语音 agent 的架构随所选模型；重评后选择不变，分流依据仍是要不要逐轮控制）；全双工模型（GPT-Live，已经由独立的 live 入口进入 Voice Live，GPT-Live-1 已标弃用、迁往 1.1）若补齐数字人、自定义音色等控制面，轮次控制的大部分工程会被模型吸收，需要重评
 
 ## 影响范围
 
@@ -105,7 +105,7 @@ related_methods:
 
 ## 关联方法
 
-- [[cascaded-pipeline]] — `uses` 选项 A、B 在架构上都是级联
+- [[cascaded-pipeline]] — `uses` 选项 B 的受管语音包装、以及选项 A 选了级联类模型时是级联（选项 A 的架构随所选模型）
 - [[weak-network-adaptive-degradation]] — `uses` 选项 C 才能做弱网时关画面保声音的不对称降级
 
 ## 来源
@@ -116,6 +116,7 @@ related_methods:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：与 cascaded-pipeline 的 uses 说明改为"随模型"；GPT-Live 前提改写为"已进入、仍缺控制面"，结论不变
 - 2026-12-28：/revalidate——c02 含义修订：去掉"真实项目大多"的比例判断，改为"要逐轮控制就自己持有会话"（用户裁决），改理论与方法
 - 2026-12-28：/revalidate——前提假设两条失效后重评：Voice Live 可直连 Hosted Agent（foundry-agent-service-c04 含义修订）、Foundry 语音 agent 架构随模型（voice-agent-build-approach-c01）；选项 A / B 描述按现行文档改写，决策结论不变，decision_status 保持 active
 - 2026-12-28：/revalidate——复核 5 条：修订 2（c01 c04）、待定 1（c02）、确认 2（c03 c05）

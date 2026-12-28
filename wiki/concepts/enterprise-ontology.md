@@ -91,6 +91,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c03、c10 统一 Activator 口径（与新版本体无集成，在底表上或经 operations agent 另用）
 - 2026-12-28：/revalidate——复核 7 条：确认 5（c08 四类构件、c09 AIP 三件事、c14 存储层与第三范式、c20 DAX 归语义模型、c28 四处约束的执行者）、修订 2（c10 Fabric 本体与 Operations agent 仍在预览、规则不执行；c13 冲突处理改为分支提案与合并检查、补 AI FDE）
 - 2026-12-16：/extract-knowledge 收入 Ontology 系列 04：新增 3 条（四层分工与何时需要哪层、映射分两步、同叫约束执行者不同）。新建子页 [[semantic-layer]]（解除 12-06 HOLD：structural-gaps 第 1 节 `semantic-layer` 标签 3 篇无页；关系记为 `part-of` 并写明狭义上并列、不恢复「语义层」别名）与 [[apache-ossie]]（12-15 harvest 倾向 HOLD，本次判为 OWL 同级的开放标准建页）；Ossie 版本碎片与转换器版图两条线索落到后者。
 - 2026-12-15：/extract-knowledge 收入 LLMs4OL 与 OntologyBench 笔记：新增 1 条（三层企业本体）。OWL 三条（开放世界语义、译名、OWL 2 QL 边界）移到新建的 [[owl]]（structural-gaps 名词缺口），内容不变；"五条执行路线"讲企业本体落到执行层，留在本页。新建子页 [[owl]]、[[ontology-learning]]，方法 [[llm-ontology-construction]]。

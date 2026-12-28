@@ -50,7 +50,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 - [[voice-live-agent-c20]] 数字人弱网表现的事实清单与两条 Azure 硬约束——Azure 已做码率自适应、静态杠杆只能建会话时定（bitrate，另有 resolution / crop / scene）、1080p 一帧解不出仍吃带宽、胖视频饿死同车音频、关画面保声音、上行自伤、UDP 封锁无画无声；`session.avatar.connect` 每会话一次与 avatar 创建速率限制决定"关画面立即、开画面冷却"（已验证 · active）
 - [[voice-live-agent-c21]] Voice Live 的一组不一致是三条产品线的拼接缝——输入默认 24 kHz 是 Realtime 协议继承而非语音工程选择，WS 不收 Opus、WebRTC 模式不带 avatar 同一根源；对照 OpenAI Realtime 浏览器走 WebRTC Opus 弱网天然好，本方案更吃网络正因为数字人（可用 · active）
 - [[voice-live-agent-c22]] 数字人走 Speech 的 avatar 配额而非 Voice Live 那张表，受两条独立限制——同时活跃 5（容量语言，关闭即释放）+ 每滚动 60 秒新建 3（限流语言，关闭不退还、窗口锚定创建时刻）；配额体系里没有可申请的 avatar 对象，Azure 侧观测不到被拒（已验证 · active）
-- [[voice-live-agent-c23]] 给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile 且架构上是级联；"not supported in this region" 与 "Bring Your Own Model" 是两扇门而非矛盾（已验证 · active）
+- [[voice-live-agent-c23]] 给会话挂「大脑」有且只有三条路径——原生 `model=` 只认按 region 预部署的清单、BYOM 用 `profile` 选上游协议并随之定死直通或级联、Agent 三件套无 profile、架构由 agent 侧所选模型决定；"not supported in this region" 与 "Bring Your Own Model" 是两扇门而非矛盾（已验证 · active）
 - [[voice-live-agent-c24]] 一个「模型」字段承载两种互不兼容的语义是 region 报错的根因——judge、打分、agent 底层模型都吃自有 deployment，唯独 Voice Live 原生 `model=` 不吃；修法是拆成「推理模型」与「语音会话模型」，而 realtime 能产文本却只走自己的 WS 协议，给拆分补上实测依据（已验证 · active）
 - [[voice-live-agent-c25]] 数字人 WebRTC 建连失败的降级与 ICE 断开后的恢复都必须新建会话——`session.avatar.connect` 在 ICE 从未连通时再发同样被拒，"WebRTC connection is in connected state" 的意思是"本会话已 connect 过"而不是"ICE 连上了"；降级目标是新会话改 `output_protocol: websocket`（已验证 · active）
 - [[voice-live-agent-c26]] 客户端防限流最容易犯三类错——本地账本窗口比服务端窄、账本只活在内存里跨不过刷新、把限流当成永久失败；限流应解析 Retry after 等满再试一次（可用 · active）
@@ -60,7 +60,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 **也关于本页的 Claim**（主页面在别处）
 
 - [[cascaded-vs-e2e-voice-c01]] 端到端已可用于企业生产但控制力较弱——级联与混合式在多语言、自定义声音、interim response 上仍占优（可用 · active）
-- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的组合方向相反（可用 · active）
+- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的接法不同——Prompt Agent 按 agent 绑定（语音在外），Hosted Agent 可经 Responses / Invocations 协议直连，也可用 invocations_ws 把语音放进容器（可用 · active）
 - [[voice-cascaded-pipeline-c01]] 低延迟关键在于组件重叠执行（待验证 · active）
 
 **说明本页关联的 Claim**
@@ -73,6 +73,7 @@ Voice Live Agent 是结合语音 I/O 与 LLM 推理能力的实时对话系统�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c23"Agent 三件套架构上是级联"改为"由 agent 侧所选模型决定"；c15 补 GPT-Live-1 弃用、迁 1.1
 - 2026-12-28：/revalidate——复核 11 条（产品与服务 10、实测经验 1）：确认 7（c12、c17、c18、c19、c21、c24、c26）、修订 4（c13 TTS 例子改为 realtime 路线；c15 gpt-live-1 已上线但只给内置音色、删价格；c16 补 VASA-2、删价格；c23 BYOM 补齐四种 profile 与 GPT-Live profile）；待审区 11-29「四种语音要求」一条随之结案
 - 2026-11-24：/revalidate 写回 11-22 loop-revalidate 提议（用户裁决）："双通道架构"一条修订——补 HTTP 信令与 `realtime/calls` 全 WebRTC 两种形态，数字人场景 WebRTC 只承载 avatar 下行。
 

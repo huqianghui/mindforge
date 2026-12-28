@@ -32,7 +32,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 ### 选项 A: Prompt Agent（GA）
 
-- **优势**：零运维，Foundry 负责 Runtime；治理最全——Prompt Shield / Content Filter 等内容层防护默认带上；与 Voice Live 挂载（`agent_id` 绑定）是官方支持路径
+- **优势**：零运维，Foundry 负责 Runtime；治理最全——Prompt Shield / Content Filter 等内容层防护默认带上；与 Voice Live 挂载（`agent_id` 绑定）是官方支持路径（Hosted Agent 现在也有官方路径，见 foundry-agent-service-c04）
 - **劣势**：逻辑受限于 instructions + tools 声明式表达，无法运行自定义代码循环
 - **适用条件**：约 80% 的常规场景（知识问答、工具调用、RAG 类）
 
@@ -60,7 +60,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 ## 影响范围
 
-- **受影响的概念**：[[voice-live-agent]]——Voice Live 与两类 Agent 的组合方向相反
+- **受影响的概念**：[[voice-live-agent]]——Voice Live 与两类 Agent 的接法不同（Hosted 现可经 Responses / Invocations 直连）
 - **受影响的方法**：（暂无）
 
 ## 验证状态
@@ -74,7 +74,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[foundry-agent-type-selection-c01]] 选型主线唯一——是否需要自己控制 Agent Runtime（待验证 · active）
 - [[foundry-agent-type-selection-c02]] 治理分层——身份层同源，分水岭在内容层：Prompt Agent 默认带内容防护，Hosted 要显式配置（可用 · active）
-- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的组合方向相反（可用 · active）
+- [[foundry-agent-type-selection-c03]] Voice Live 与两类 Agent 的接法不同——Prompt Agent 按 agent 绑定（语音在外），Hosted Agent 可经 Responses / Invocations 协议直连，也可用 invocations_ws 把语音放进容器（可用 · active）
 - [[foundry-agent-type-selection-c04]] Hosted Agent 有一组不可忽视的硬约束（可用 · active）
 - [[foundry-agent-type-selection-c05]] Skill 支持是 Runtime 归属主线的新证据——Prompt Agent 文档级矛盾，根因是 harness 控制权（可用 · active）
 - [[foundry-agent-type-selection-c06]] 成本模型——调用侧计费两类相同，container compute 买的是"改 harness 的权力"（可用 · active）
@@ -109,6 +109,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c03"组合方向相反"含义修订为"接法不同"，影响概念行与 Prompt Agent 优势行同步；结论不变
 - 2026-12-28：/revalidate——复核 2 条：修订 2（c07 c09）
 - 2026-11-24：/revalidate 写回 11-22 loop-revalidate 提议（用户裁决）："治理分层"一条修订——Hosted 可选配 `rai_config` 平台 guardrail，分水岭改为"Prompt 默认带、Hosted 需显式配置"；选项 B 劣势、放弃理由同步改。
 

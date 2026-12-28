@@ -117,7 +117,7 @@ signals:
 - **用时**：约 1.5 小时
 - **⚠️ stale**：无（2026-12-28 复核后 [[voice-live-agent]] 清零；读时以各 Claim 的复核行为准）
 - **算会**：
-  - 能说出原生 `model=`、BYOM、Agent 三条路径各自的约束（region 清单、profile 定死直通或级联、Agent 架构上是级联）
+  - 能说出原生 `model=`、BYOM、Agent 三条路径各自的约束（region 清单、profile 定死直通或级联、Agent 架构由 agent 侧所选模型决定）
   - 能解释"一个模型字段承载两种语义"为什么会引出 region 报错
   - 能说出 agent 的价值等于交给它的内容决定权，什么场景挂 agent 反而是负资产
   - 能按"每一轮由谁控制"排出三种构建方式（Foundry 语音 agent、Hosted + Voice Live、直接调 Voice Live API），并说出什么信号意味着前期就该按直接调 API 设计

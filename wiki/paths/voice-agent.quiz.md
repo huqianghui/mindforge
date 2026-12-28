@@ -77,7 +77,7 @@ path_id: "voice-agent"
 
 **问**：Voice Live 把级联和端到端放在同一个 API 后面，切换只是改配置。这带来什么好处和副作用？
 
-**答**：好处是架构决策降级为配置项，切换成本很低。副作用是控制面归属跟着翻转，而且模型是会话宿主——VAD、STT、TTS、avatar 都挂在模型会话上，宿主不可拆，选模型时要一并考虑这些能力。
+**答**：好处是架构决策降级为配置项，切换成本很低（对 realtime 与级联类模型成立；托管 GPT-Live 走独立的 live 入口，切过去是换路由）。副作用是控制面归属跟着翻转，而且模型是会话宿主——VAD、STT、TTS、avatar 都挂在模型会话上，宿主不可拆，选模型时要一并考虑这些能力。
 
 **出处**：[[cascaded-vs-e2e-voice]]
 
@@ -315,7 +315,7 @@ path_id: "voice-agent"
 
 **问**：给 Voice Live 会话挂"大脑"有哪三条路径？各有什么约束？
 
-**答**：原生 `model=`（只认按 region 预部署的清单）、BYOM（用 profile 选上游协议，并随之定死直通或级联）、Agent（Foundry agent 三件套，无 profile，架构上是级联）。
+**答**：原生 `model=`（只认按 region 预部署的清单）、BYOM（用 profile 选上游协议，并随之定死直通或级联）、Agent（Foundry agent 三件套，无 profile，架构由 agent 侧所选模型决定——语音 agent 可为 realtime 或级联）。
 
 **出处**：[[voice-live-agent]]（Claim「给会话挂大脑有且只有三条路径」）
 

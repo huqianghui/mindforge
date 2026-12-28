@@ -29,7 +29,7 @@ related:
 
 ## 摘要
 
-MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月发布，2025 年 OpenAI、Google、Microsoft 相继支持，现在和 A2A 同属一个基金会。它把"N 个 AI 应用各自对接 M 个工具"的 N×M 问题变成 M+N——工具方写一个 MCP server，应用方内置一个 MCP client。角色分 Host（用户直接用的应用）、Client（Host 里与某个 server 保持一对一有状态连接的组件）、Server（包装后端系统的轻量进程），消息用 JSON-RPC 2.0，本地走 stdio、远程走 HTTP 流式传输。
+MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月发布，2025 年 OpenAI、Google、Microsoft 相继支持，现在和 A2A 同属一个基金会。它把"N 个 AI 应用各自对接 M 个工具"的 N×M 问题变成 M+N——工具方写一个 MCP server，应用方内置一个 MCP client。角色分 Host（用户直接用的应用）、Client（Host 里与某个 server 一一对应的组件；2025-11-25 及之前的规范是有状态连接，2026-07-28 版改为无状态）、Server（包装后端系统的轻量进程），消息用 JSON-RPC 2.0，本地走 stdio、远程走 HTTP 流式传输。
 
 本页讲 MCP 本身，以及它在 agent runtime 里的落点。MCP 与 CLI 怎么取舍、context 膨胀与 tool search 归 [[mcp-vs-cli]]；MCP 和 Context Engineering 的关系（学科与协议）归 [[context-engineering]]；网关上的 MCP 聚合与按工具授权归 [[ai-gateway]]；MCP 在协议栈里和 A2A、AG-UI、A2UI 的分工见 [[agent-protocol-stack]]。
 
@@ -88,6 +88,7 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：摘要"一对一有状态连接"加规范版本限定
 - 2026-12-28：/revalidate——复核 2 条：修订 2（c01 c03）
 - 2026-11-23：知识差距分析 2026-11-23 落实，新增 Log-To-Leak 一条（已读全文）。
 

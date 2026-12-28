@@ -97,7 +97,7 @@ related_methods: []
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（已验证 · active）
+- [[sft-rejection-sampling-hands-on-c01]] 在改成 reward>0 阈值过滤的本地版本上，留用样本数 80→86 是自举飞轮转动的实证；官方示例按比例切时这个数不能当信号（已验证 · active）
 - [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（已验证 · active）
 - [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（待验证 · outdated）
 
@@ -132,5 +132,6 @@ related_methods: []
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c01 标题补上"本地阈值版本"条件
 - 2026-12-28：/revalidate——退役 c03（官方 sft_algorithm.py 各版本都是排序后取前 50%，阈值过滤来自本地副本）；c01 修订细节，补"80→86 只在本地阈值版本下是飞轮信号"；来源文章系列 06 加更正注
 - 2026-12-28：/revalidate——复核 1 条：确认 1（c02）

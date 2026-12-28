@@ -83,6 +83,7 @@ Copilot Studio 是盖在 Power Platform 地基上的 AI 构建产品，能造三
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c10 措辞改为"Connector 调不到它，Standard 则可以"
 - 2026-12-28：/revalidate——复核 7 条：确认 5（c01 地基与共享连接、c03 连接与 DLP 去掉"约九成"、c04 bot / botcomponent 表、c07 指纹对照改为实测经验、c10 声明式 agent 用 Copilot 编排器）、修订 2（c02 补环境清理时间线与早期发布环境现名；c05 含义：勾选"在 M365 Copilot 中可用"只决定 M365 Copilot，不勾也能在 Teams 里用）
 - 2026-12-28：/revalidate——c06 修订：managed app 能同步调标准 harness 的已发布 agent（2026-12-28 对照复测推翻 10-27"四种都调不到"）；摘要同步
 - 2026-10-26~28：harvest 三轮把 `copilot-studio` 列为边界候选（条件①③满足，②不满足——是产品不是基础技术概念），建议与 `copilot-managed-runtime` 一并裁决。

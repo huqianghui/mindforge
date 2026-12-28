@@ -141,7 +141,7 @@ GitHub Copilot、Copilot Studio、Foundry Agent Service 是微软 AI 技术栈�
 - ⚠️ c07（Workflow Agent 退役）与 c09（反向判据）是 stale；Workflow 退役的公告日期 2026-12-01 已过，退役后的状态没有再核对；c11、c12 待验证
 - **算会**：
   - 能按三档（Prompt / Prompt + Copilot harness / Hosted）给出选型判断，并说出每档的触发信号
-  - 能说出 Voice Live 与 Prompt、Hosted 两类 agent 的组合方向为什么相反
+  - 能说出 Voice Live 与 Prompt、Hosted 两类 agent 的接法有什么不同（Hosted 可直连，也可把语音放进容器）
   - 能说出 Hosted 的成本模型：container compute 买的是什么
   - 能按"loop 归谁"把 agent 分成 A、B、C 三类，并说出只有哪一类值得放到 AKS 上自建
 

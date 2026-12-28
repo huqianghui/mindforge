@@ -34,7 +34,7 @@ related:
 
 ## 摘要
 
-AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量的数据面。和普通 API 网关相比，它要认识三类协议：模型调用（OpenAI / Anthropic / Responses 等格式）、工具调用（MCP，有状态、双向流）和 agent 之间的调用（A2A）。在 agent runtime 里，同一类组件按**调用方**分成三种角色：agent 网关（注册、发现与调用转发，面向渠道和其他 agent）、模型网关或 LLM proxy（模型路由、协议转换、按 token 限流，面向沙箱里的 harness）、出站网关（访问外部资源时的逐请求授权与凭据注入，面向沙箱里的 harness 和它生成的代码）。
+AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量的数据面。和普通 API 网关相比，它要认识三类协议：模型调用（OpenAI / Anthropic / Responses 等格式）、工具调用（MCP，长连接、流式双向；2026-07-28 规范起协议本身无状态）和 agent 之间的调用（A2A）。在 agent runtime 里，同一类组件按**调用方**分成三种角色：agent 网关（注册、发现与调用转发，面向渠道和其他 agent）、模型网关或 LLM proxy（模型路由、协议转换、按 token 限流，面向沙箱里的 harness）、出站网关（访问外部资源时的逐请求授权与凭据注入，面向沙箱里的 harness 和它生成的代码）。
 
 这个概念容易被产品名带偏：agentgateway 名字里带"agent"，实际三种角色都能做，参考实现只用了模型网关与出站网关；LiteLLM、APIM 的 AI 网关又以模型网关为主。判断该怎么部署，看的是"会话身份在哪一跳能被认出来"，而不是某个产品的功能清单。出站网关的凭据注入细节归口 [[credential-out-of-sandbox]]，网关背后的授权决策归口 [[relationship-based-access-control]]。
 
@@ -79,6 +79,7 @@ AI 网关是位于 agent、模型和外部工具之间、专门处理 AI 流量�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：摘要与 c06 的"有状态"加规范版本限定
 - 2026-12-28：/revalidate——c02 结案：保留为设计主张，等双跳实测升级（用户裁决）
 - 2026-12-28：/revalidate——复核 2 条：待定 1（c02）、修订 1（c07）
 - 2026-12-13：与新建的 [[inference-routing]] 划清分工：AGC 推理网关只管 Kubernetes 上自托管模型，托管端点归本页。

@@ -427,9 +427,9 @@ path_id: "microsoft-three-pillars"
 
 ### Q2 · 解释
 
-**问**：Voice Live 与 Prompt Agent、Hosted Agent 的组合方向为什么相反？
+**问**：Voice Live 与 Prompt Agent、Hosted Agent 的接法有什么不同？
 
-**答**：Prompt Agent 是"语音在外、agent 在内"：Voice Live 持有语音层，用 `agent_id` 把 agent 挂进来；Hosted Agent 是"语音在内"：走 `/invocations_ws`，语音处理进容器。`agent_id` 直连 Hosted 没有文档支持。
+**答**：Prompt Agent 是"语音在外、agent 在内"：Voice Live 持有语音层，用 `agent_id` 把 agent 挂进来；Hosted Agent 有两种做法：经 Responses 或 Invocations 协议让 Voice Live 直连（语音仍在外），或走 `/invocations_ws` 把语音处理放进容器（语音在内）。都要 Entra 认证（2026-12-28 复核更正了"直连 Hosted 没有文档支持"）。
 
 **出处**：[[foundry-agent-type-selection]]
 

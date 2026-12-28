@@ -26,7 +26,7 @@ related_methods: []
 
 ## 背景
 
-在大模型后训练的 RL 这一级（[[agent-lightning]] 优化阶梯 APO→SFT→RL 的最高级），社区有 TRL、OpenRLHF、VERL、Slime 等多个框架。它们并非功能替代关系，而是站在「算法工具 → 工程化训练框架 → 分布式基础设施」这条谱系的不同位置。Agent RL 的本质特征（多轮、有状态、异步、依赖外部环境）把瓶颈从「算法」迁移到了「基础设施」，因此选型的核心不是「哪个算法接口好用」，而是「哪个系统架构能撑起 trajectory RL + async rollout + 训练推理解耦 + 分布式 rollout worker」。本决策同时覆盖两个层面：① 在三大框架（TRL/OpenRLHF/VERL）之间为不同规模选型；② 已选定 VERL 后，是否值得迁移到同档的 Slime。
+在大模型后训练的 RL 这一级（[[agent-lightning]] 优化阶梯 APO→SFT→RL 的最高级；内置 APO 是 v0.x 口径，v1.0 主线已移除，阶梯作为优化顺序仍成立），社区有 TRL、OpenRLHF、VERL、Slime 等多个框架。它们并非功能替代关系，而是站在「算法工具 → 工程化训练框架 → 分布式基础设施」这条谱系的不同位置。Agent RL 的本质特征（多轮、有状态、异步、依赖外部环境）把瓶颈从「算法」迁移到了「基础设施」，因此选型的核心不是「哪个算法接口好用」，而是「哪个系统架构能撑起 trajectory RL + async rollout + 训练推理解耦 + 分布式 rollout worker」。本决策同时覆盖两个层面：① 在三大框架（TRL/OpenRLHF/VERL）之间为不同规模选型；② 已选定 VERL 后，是否值得迁移到同档的 Slime。
 
 ## 选项分析
 
@@ -90,6 +90,7 @@ related_methods: []
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：APO→SFT→RL 阶梯注明 v0.x 口径（v1.0 主线已移除 APO），作为方法阶梯仍成立；结论不变
 - 2026-12-28：/revalidate——复核 1 条：修订 1（c04）
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 1、待定 1、确认 1
 - 2026-12-13：/loop-revalidate（Loop⑥）——确认 1（VERL 架构锁定，agent-lightning v1.0.4 README）

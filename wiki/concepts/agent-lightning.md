@@ -66,6 +66,7 @@ Agent Lightning（`microsoft/agent-lightning`）是一个 **method-agnostic 的 
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：c05 三级阶梯加 v0.x 版本限定
 - 2026-11-24：/extract-knowledge 厚度补抽系列 01，新增"框架与手写脚本的分工和取舍"一条。
 
 - 2026-06-25：系列02 纠正系列01——SFT 不是内置算法类，而是走自定义算法扩展点（继承 `Algorithm` + `run()`）。

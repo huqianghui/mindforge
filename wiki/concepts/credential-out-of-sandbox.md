@@ -32,7 +32,7 @@ related:
 
 凭据不进沙箱是 agent 沙箱"门怎么管"的核心做法：沙箱里的代码（harness、模型生成的脚本）拿不到任何原始密钥，也拿不到"读取密钥"所用的身份；它访问外部资源只能走沙箱外的一条出站路，由可信的中介组件认出请求来自哪个会话、判定能不能放行，放行之后才把真实凭据加到请求上。harness 需要的 API key 只是一个占位符。
 
-前提是把沙箱里的一切当作不可信：harness 读的是模型输出、网页、仓库 README，随时可能被 prompt injection 劫持，所以请求里的任何头都可能是它自己写的。这一思路已在四个平台独立出现：Copilot Managed Runtime 的宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）、OpenSandbox Credential Vault、Agent Substrate 的 `atenet-egress`、AKS 上 agentgateway + 凭据代理。凭据并没有从系统里消失，只是被移到了可信计算基里，授权规则仍要按资源和动作收窄。
+前提是把沙箱里的一切当作不可信：harness 读的是模型输出、网页、仓库 README，随时可能被 prompt injection 劫持，所以请求里的任何头都可能是它自己写的。这一思路已在多个平台独立出现（2026-12-28 起计入 ACA Sandboxes 的出站代理）：Copilot Managed Runtime 的宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）、OpenSandbox Credential Vault、Agent Substrate 的 `atenet-egress`、AKS 上 agentgateway + 凭据代理。凭据并没有从系统里消失，只是被移到了可信计算基里，授权规则仍要按资源和动作收窄。
 
 ## Claims
 
@@ -62,6 +62,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——冲突检测裁决：摘要"四个平台"同步为"多个平台"，补 ACA Sandboxes
 - 2026-12-28：/revalidate——复核 1 条：修订 1（c01）
 - 2026-12-28：/revalidate——复核 2 条：修订 1（c03）、确认 1（c04）
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"沙箱 agent 默认拿不到委托连接存储"一条（单一参考实现，0.65）。
