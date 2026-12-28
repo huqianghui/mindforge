@@ -51,7 +51,6 @@ related:
 
 - [[critical-thinking]] — `uses` 人的判断底子：组合加分还是减分取决于它
 - [[skillopt]] — `uses` AI 这一侧把纠错变成能验证的技能改动（候选）
-- [[claude-code-memory-system]] — `uses` 偏好与规则放在哪一层、强制力多大（候选）
 - [[generation-evaluation-separation]] — `contrasts` 那边管人怎么评 AI 的输出，这边管人什么时候自己先出手（候选）
 
 ## 关联方法
@@ -70,3 +69,4 @@ related:
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜改回候选 human-ai-collaboration `uses` claude-code-memory-system｜—｜改为候选 [[human-ai-collaboration]] `uses` [[claude-code-memory-system]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d0897d9b
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜批准关系 [[human-ai-collaboration]] `uses` [[judgment-ledger]]｜—｜批准关系 [[human-ai-collaboration]] `uses` [[judgment-ledger]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d0897d9b
 - 2026-12-25 14:43｜人工（/edge-claims 确认）｜改回候选 human-ai-collaboration `uses` skillopt｜—｜改为候选 [[human-ai-collaboration]] `uses` [[skillopt]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a6579438
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 human-ai-collaboration `uses` claude-code-memory-system｜—｜退役 [[human-ai-collaboration]] `uses` [[claude-code-memory-system]]：用户判断层面不同：伞形话题 vs 具体产品机制（2026-12-28 /evolve-wiki 逐条确认）｜校验 85ebd4dd

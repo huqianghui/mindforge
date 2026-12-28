@@ -47,7 +47,6 @@ related:
 
 - [[communication]] — `part-of` 沟通与表达里"说"的一侧
 - [[skill-pattern]] — `uses` 准备流程做成 skill 时用的是 Inversion 模式：先提问、确认再往下（候选）
-- [[ai-writing-fingerprint]] — `contrasts` 同属表达：书面一侧关心读起来是不是人在说话（候选）
 
 ## 来源日记
 
@@ -61,3 +60,4 @@ related:
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 presentation `produces` presentation-preparation｜—｜退役关系 [[presentation]] `produces` [[presentation-preparation]]：与已批准的 presentation-preparation part-of presentation 重复，方向也不合方法归属约定（2026-12-25 第三轮）｜校验 2f3beb63
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 presentation `contrasts` ai-writing-fingerprint｜—｜改为候选 [[presentation]] `contrasts` [[ai-writing-fingerprint]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 4a39f1e0
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 presentation `uses` skill-pattern｜—｜改为候选 [[presentation]] `uses` [[skill-pattern]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 0963b682
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 presentation `contrasts` ai-writing-fingerprint｜—｜退役 [[presentation]] `contrasts` [[ai-writing-fingerprint]]：不是二选一，用户判断层面不同：同属沟通与表达的兄弟话题，已各自 part-of communication；原两侧各写一次（2026-12-28 /evolve-wiki 逐条确认）｜校验 1fcf7b49

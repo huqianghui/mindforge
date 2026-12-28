@@ -102,8 +102,6 @@ related_methods:
 
 ## 关联方法
 
-- [[ai-native-five-layer-pipeline]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）
-- [[regulation-first-design]] — `contrasts` 本表检查单个 agent 的五层设计，那页按调节回路组织项目 harness（候选）
 
 ## 来源
 
@@ -115,3 +113,4 @@ related_methods:
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-harness-design-sheet `contrasts` ai-native-five-layer-pipeline｜—｜改为候选 [[cybernetics-harness-design-sheet]] `contrasts` [[ai-native-five-layer-pipeline]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 6aa92b2c
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 cybernetics-harness-design-sheet `contrasts` regulation-first-design｜—｜改为候选 [[cybernetics-harness-design-sheet]] `contrasts` [[regulation-first-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 46d8efcc
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[cybernetics-harness-design-sheet]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[cybernetics-harness-design-sheet]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 46d8efcc
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 cybernetics-harness-design-sheet `contrasts` ai-native-five-layer-pipeline；去掉候选 cybernetics-harness-design-sheet `contrasts` regulation-first-design｜—｜退役 [[cybernetics-harness-design-sheet]] `contrasts` [[ai-native-five-layer-pipeline]]：不是二选一，用户判断层面不同：一个是软件交付流程分阶段，一个是单个 agent 设计检查表（2026-12-28 /evolve-wiki 逐条确认）；退役 [[cybernetics-harness-design-sheet]] `contrasts` [[regulation-first-design]]：不是二选一，用户判断层面不同：单个 agent vs 整个项目，可以叠用（2026-12-28 /evolve-wiki 逐条确认）｜校验 a581810e

@@ -80,7 +80,6 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 
 ## 关联概念
 
-- [[agent-paradigms]] — `grounds` RL 的 trial-and-error 是 Agent 范式的理论起点（候选）
 - [[harness-engineering]] — `contrasts` Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿
 - [[rejection-sampling-finetuning]] — `contrasts` RAFT 用 reward 只过滤不进梯度，是"RL 的数据哲学 + SFT 的更新机制"，SFT 到顶后升级到 RL
 - [[automatic-prompt-optimization]] — `contrasts` APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯
@@ -106,3 +105,4 @@ RL Agent 与 LLM Agent 共享"观察 → 决策 → 行动 → 反馈 → 循环
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reinforcement-learning]] `contrasts` [[rejection-sampling-finetuning]]｜—｜批准关系 [[reinforcement-learning]] `contrasts` [[rejection-sampling-finetuning]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef247583
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[reinforcement-learning]] `contrasts` [[skillopt]]｜—｜批准关系 [[reinforcement-learning]] `contrasts` [[skillopt]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ef247583
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 reinforcement-learning `grounds` agent-paradigms｜—｜改为候选 [[reinforcement-learning]] `grounds` [[agent-paradigms]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 98549bd3
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 reinforcement-learning `grounds` agent-paradigms｜—｜退役 [[reinforcement-learning]] `grounds` [[agent-paradigms]]：RL 的 agent 会改参数，ReAct 类范式是推理时的循环结构，两个 agent 不是一回事（2026-12-28 /evolve-wiki 逐条确认）｜校验 4307a725

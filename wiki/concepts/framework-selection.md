@@ -48,7 +48,6 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 ## 关联概念
 
 - [[three-layer-plugin-architecture]] — `produces` 框架选型的三层架构方案
-- [[agent-framework]] — `contrasts` 同名不同物：Vibe Coding 方法论框架（候选）
 - [[spec-driven-vs-methodology-framework]] — `grounds` 这个框架取舍的概念基础
 
 ## 来源日记
@@ -61,3 +60,4 @@ Vibe Coding 框架选型的核心原则：规范驱动框架（GSD/SpecKit/OpenS
 - 2026-12-23 15:12｜人工（用户裁决，Claude Code 执行）｜新增关系 framework-selection `grounds` spec-driven-vs-methodology-framework｜—｜关系方向规则：按用户裁决的清单删掉写反的重复边、把写反方向的边改成由概念指向决策（wiki/_relations.md「约束与校验」）｜校验 e9699c9e
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 framework-selection `contrasts` agent-framework｜—｜改为候选 [[framework-selection]] `contrasts` [[agent-framework]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d1d42e71
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[framework-selection]] `produces` [[three-layer-plugin-architecture]]｜—｜批准关系 [[framework-selection]] `produces` [[three-layer-plugin-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d1d42e71
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 framework-selection `contrasts` agent-framework｜—｜退役 [[framework-selection]] `contrasts` [[agent-framework]]：同名不同物是消歧，不是关系；消歧句已在 agent-framework 正文（2026-12-28 /evolve-wiki 逐条确认）｜校验 e18d2985

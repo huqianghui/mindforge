@@ -78,7 +78,6 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - [[graph-engineering]] — `contrasts` LangGraph 时代的图是开发者写的静态资产，新范式下的图由模型在运行时现写
 - [[ag-ui-protocol]] — `uses` 前端经 AG-UI 对接任意 framework backend
 - [[a2a-protocol]] — `contrasts` 同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A
-- [[framework-selection]] — `contrasts` 同名不同物：Vibe Coding 方法论框架（候选）
 - [[agent-protocol-stack]] — `contrasts` 协议之后 framework 可互换
 
 ## 来源日记
@@ -99,3 +98,4 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `contrasts` framework-selection｜—｜改为候选 [[agent-framework]] `contrasts` [[framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f13a0994
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `uses` durable-execution｜—｜改为候选 [[agent-framework]] `uses` [[durable-execution]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 04365bfd
 - 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-framework `produces` agent-harness；去掉候选 agent-framework `uses` durable-execution｜—｜冲突检测边层面问题裁决（2026-12-28）：produces 改由 agent-harness uses agent-framework 表达；uses durable-execution（候选）改由 durable-execution extends agent-framework 表达｜校验 54cfec9f
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 agent-framework `contrasts` framework-selection｜—｜退役 [[agent-framework]] `contrasts` [[framework-selection]]：同名不同物是消歧，不是关系；消歧句已在 agent-framework 正文（2026-12-28 /evolve-wiki 逐条确认）｜校验 cfade03c

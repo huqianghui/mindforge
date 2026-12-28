@@ -59,7 +59,6 @@ related:
 - [[harness-engineering]] — `part-of` 可移植性分层是 harness 资产投资决策的一个判据维度，原始 Claim 归口该页
 - [[skill-runtime]] — `uses` scripts 断层与 runtime 依赖问题界定了 skill 可移植性的下界（候选）
 - [[model-harness-codesign]] — `constrains` 第一方绑定路线的服务端工具全家桶（runtime 私有接口）天然压低跨 harness 可移植性
-- [[agent-infra-three-layers]] — `contrasts` 前者讲 harness 内部资产能否跨宿主迁移，本页讲 harness 被定在哪一层、能否换 runtime（候选）
 
 ## 来源日记
 
@@ -74,3 +73,4 @@ related:
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[harness-portability-spectrum]] `constrains` [[model-harness-codesign]]｜—｜批准关系 [[harness-portability-spectrum]] `constrains` [[model-harness-codesign]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 17c858be
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-portability-spectrum `contrasts` agent-infra-three-layers｜—｜改为候选 [[harness-portability-spectrum]] `contrasts` [[agent-infra-three-layers]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a3f59aea
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 harness-portability-spectrum `uses` skill-runtime｜—｜改为候选 [[harness-portability-spectrum]] `uses` [[skill-runtime]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 226d041c
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 harness-portability-spectrum `contrasts` agent-infra-three-layers｜—｜退役 [[harness-portability-spectrum]] `contrasts` [[agent-infra-three-layers]]：不是二选一，用户判断层面不同：同一问题（harness 能否搬）的两个切面；原两侧各写一次（2026-12-28 /evolve-wiki 逐条确认）｜校验 0fda7225

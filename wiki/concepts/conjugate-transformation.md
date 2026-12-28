@@ -56,7 +56,7 @@ related:
 
 - [[cybernetics-agent-design]] — `part-of` 共轭变换是控制论三大机制之一
 - [[context-engineering]] — `implements` Context Engineering 的核心工作就是设计共轭变换（候选）
-- [[harness-engineering]] — `grounds` 表示层设计是 Harness 工程的关键环节（候选）
+- [[harness-engineering]] — `grounds` 表示层设计是 Harness 工程的关键环节
 - [[negative-feedback]] — `uses` 负反馈的 error 计算依赖正确的表示（共轭变换）（候选）
 - [[global-workspace-llm]] — `contrasts` 共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为"换基读表示"思路（候选）
 
@@ -75,3 +75,4 @@ related:
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `grounds` harness-engineering｜—｜改为候选 [[conjugate-transformation]] `grounds` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8e3a7c50
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `implements` context-engineering｜—｜改为候选 [[conjugate-transformation]] `implements` [[context-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d7b7bad5
 - 2026-12-25 14:32｜人工（/edge-claims 确认）｜改回候选 conjugate-transformation `uses` negative-feedback｜—｜改为候选 [[conjugate-transformation]] `uses` [[negative-feedback]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 8306adc7
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜批准关系 conjugate-transformation `grounds` harness-engineering｜—｜批准关系 [[conjugate-transformation]] `grounds` [[harness-engineering]]：共轭变换是 harness 表示层（编码世界、解码动作）的理论依据，理论层支撑工程层（2026-12-28 /evolve-wiki 逐条确认）｜校验 dd439e27

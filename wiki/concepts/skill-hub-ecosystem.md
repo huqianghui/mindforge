@@ -45,7 +45,6 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 
 ## 关联概念
 
-- [[azure-copilot-ecosystem]] — `contrasts` Azure Skills 是 Microsoft 官方的 Skill 实现，与社区 Skill Hub 构成互补（候选）
 
 ## 来源日记
 
@@ -59,3 +58,4 @@ Coding Agent（如 Claude Code）的 Skill/Plugin 生态正在快速发展，多
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 skill-hub-ecosystem `part-of` claude-code-extension-system｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 55cf481d
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skill-hub-ecosystem `contrasts` azure-copilot-ecosystem｜—｜改为候选 [[skill-hub-ecosystem]] `contrasts` [[azure-copilot-ecosystem]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 453f7a1b
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 skill-hub-ecosystem `contrasts` azure-copilot-ecosystem｜—｜退役 [[skill-hub-ecosystem]] `contrasts` [[azure-copilot-ecosystem]]：不是二选一，用户判断层面不同：官方与社区互补；整页 part-of 也不准（2026-12-28 /evolve-wiki 逐条确认）｜校验 da39a3ee

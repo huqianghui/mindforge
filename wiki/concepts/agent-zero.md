@@ -46,7 +46,6 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 - [[harness-engineering]] — `grounds` Agent Zero 从反面论证了 Harness 必须存在（候选）
 - [[hermes-agent]] — `contrasts` 三种 Agent 哲学之一：self-improving cognitive loop
 - [[openclaw-agent-gateway]] — `contrasts` 三种 Agent 哲学之一：stable runtime + enterprise gateway
-- [[cybernetics-agent-design]] — `grounds` Hermes 与 cybernetics 方向最契合，Agent Zero 缺乏负反馈约束（候选）
 
 ## 来源日记
 
@@ -59,3 +58,4 @@ Agent Zero 是 agent0ai 开源的自主 AI Agent 框架，核心理念为 **prom
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-zero]] `contrasts` [[openclaw-agent-gateway]]｜—｜批准关系 [[agent-zero]] `contrasts` [[openclaw-agent-gateway]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 437a0627
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-zero `grounds` cybernetics-agent-design｜—｜改为候选 [[agent-zero]] `grounds` [[cybernetics-agent-design]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9b994849
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-zero `grounds` harness-engineering｜—｜改为候选 [[agent-zero]] `grounds` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 51d2e2c8
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 agent-zero `grounds` cybernetics-agent-design｜—｜退役 [[agent-zero]] `grounds` [[cybernetics-agent-design]]：Agent Zero 缺负反馈约束是反例不是依据，产品与设计理论层面不同（2026-12-28 /evolve-wiki 逐条确认）｜校验 372657e4

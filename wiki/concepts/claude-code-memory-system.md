@@ -49,7 +49,6 @@ Claude Code 拥有一套完整的六层记忆与持久化体系——从硬性�
 - [[claude-code-agent-subagent]] — `uses` Subagent Memory 依赖 Agent/Subagent 进程隔离架构（候选）
 - [[personal-knowledge-compiler]] — `grounds` PKC 的 Auto Memory 和 Agent 记忆是知识编译系统的持久化基础（候选）
 - [[context-engineering]] — `implements` 压缩后从磁盘重新注入规则，是"不删原件、只换工作集"的上下文压缩做法
-- [[terminal-multiplexer-for-ai]] — `uses` tmux 持久会话与 Session 记忆互补（候选）
 - [[global-workspace-llm]] — `contrasts` 外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的"状态保持"（候选）
 - [[agent-memory-lifecycle]] — `implements` 
 - [[agent-harness]] — `part-of` 一个具体 harness（Claude Code）的记忆与指令加载子系统
@@ -70,3 +69,4 @@ Claude Code 拥有一套完整的六层记忆与持久化体系——从硬性�
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[claude-code-memory-system]] `implements` [[context-engineering]]｜—｜批准关系 [[claude-code-memory-system]] `implements` [[context-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 49114ade
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 claude-code-memory-system `uses` claude-code-agent-subagent｜—｜改为候选 [[claude-code-memory-system]] `uses` [[claude-code-agent-subagent]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f2c7d166
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 claude-code-memory-system `uses` terminal-multiplexer-for-ai｜—｜改为候选 [[claude-code-memory-system]] `uses` [[terminal-multiplexer-for-ai]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3cd9ee8a
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 claude-code-memory-system `uses` terminal-multiplexer-for-ai｜—｜退役 [[claude-code-memory-system]] `uses` [[terminal-multiplexer-for-ai]]：说明是互补不是依赖：一个是模型侧信息持久化，一个是进程侧会话保活（2026-12-28 /evolve-wiki 逐条确认）｜校验 647e89bc

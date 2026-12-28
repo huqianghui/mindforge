@@ -75,8 +75,8 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 ## 关联概念
 
 - [[skill-runtime]] — `grounds` Skill Pattern 是 Skill Runtime 的认知架构基础
-- [[agent-paradigms]] — `contrasts` Agent Pattern 与 Skill Pattern 正交互补（候选）
 - [[claude-code-extension-system]] — `part-of` Command 已并入 Skill，扩展体系是 Skill 加 Agent、Plugin 负责打包分发
+- [[agent-paradigms]] — `part-of` Skill 模式是 agent 认知架构里封装单项能力的那一层，与 ReAct 等整体范式正交、可同时用
 
 ## 来源日记
 
@@ -87,3 +87,4 @@ Google 定义的五种 Skill Pattern 构成 Agent 的认知架构：Level 0 = To
 - 2026-12-25 13:29｜人工（/edge-claims 确认）｜去掉关系 skill-pattern `grounds` harness-engineering｜—｜退役关系 [[skill-pattern]] `grounds` [[harness-engineering]]：harness-engineering-c18 说的是 harness 框架 Skill 化，方向应为 harness-engineering uses skill-pattern｜校验 21fe6a99
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜批准关系 [[skill-pattern]] `grounds` [[skill-runtime]]｜—｜批准关系 [[skill-pattern]] `grounds` [[skill-runtime]]：Skill 模式是 Skill Runtime 的前提（2026-12-25 第三轮）｜校验 21fe6a99
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 skill-pattern `contrasts` agent-paradigms｜—｜改为候选 [[skill-pattern]] `contrasts` [[agent-paradigms]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2f48ec3c
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜新增关系 skill-pattern `part-of` agent-paradigms；去掉候选 skill-pattern `contrasts` agent-paradigms｜—｜退役 [[skill-pattern]] `contrasts` [[agent-paradigms]]：正交互补不是二选一，用户裁决改为 skill-pattern part-of agent-paradigms（2026-12-28 /evolve-wiki 逐条确认）；批准关系 [[skill-pattern]] `part-of` [[agent-paradigms]]：用户裁决：原 contrasts 改为 part-of（2026-12-28 /evolve-wiki 逐条确认）｜校验 0e120264

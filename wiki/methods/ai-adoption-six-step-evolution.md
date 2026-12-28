@@ -104,11 +104,10 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 ## 关联概念
 
 - [[harness-engineering]] — `implements` 约束系统（Step 5）正是 Harness Engineering 的实践（候选）
-- [[one-person-team]] — `grounds` 六步进化的最终状态对应 One Person Team 概念（候选）
+- [[one-person-team]] — `produces` 走完六步进化后的工作形态就是 One Person Team
 
 ## 关联方法
 
-- [[gsd-five-step-workflow]] — `contrasts` GSD 聚焦单次项目执行，六步进化聚焦长期工作模式转变（候选）
 
 ## 来源
 
@@ -123,3 +122,4 @@ Mitchell Hashimoto（HashiCorp 联合创始人）从 AI 怀疑论者到重度用
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `contrasts` gsd-five-step-workflow｜—｜改为候选 [[ai-adoption-six-step-evolution]] `contrasts` [[gsd-five-step-workflow]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 758c0c9b
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `grounds` one-person-team｜—｜改为候选 [[ai-adoption-six-step-evolution]] `grounds` [[one-person-team]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 7549d6a3
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-adoption-six-step-evolution `implements` harness-engineering｜—｜改为候选 [[ai-adoption-six-step-evolution]] `implements` [[harness-engineering]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 45cb7acf
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜新增关系 ai-adoption-six-step-evolution `produces` one-person-team；去掉候选 ai-adoption-six-step-evolution `contrasts` gsd-five-step-workflow；去掉候选 ai-adoption-six-step-evolution `grounds` one-person-team｜—｜改类型 [[ai-adoption-six-step-evolution]] `grounds`→`produces` [[one-person-team]]；批准关系 [[ai-adoption-six-step-evolution]] `produces` [[one-person-team]]：用户裁决：路径与终点不是理论根基，改为 produces（2026-12-28 /evolve-wiki 逐条确认）；退役 [[ai-adoption-six-step-evolution]] `contrasts` [[gsd-five-step-workflow]]：不是二选一，用户判断层面不同：项目操作流程 vs 个人成长阶段，只是都叫 N 步（2026-12-28 /evolve-wiki 逐条确认）｜校验 a8acdaaf

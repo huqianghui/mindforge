@@ -47,7 +47,6 @@ related:
 ## 关联概念
 
 - [[reinforcement-learning]] — `part-of` 优势函数是 RL 策略改进的核心构造，GRPO/PPO/RLVR 都以 advantage 为梯度信号
-- [[online-learning]] — `grounds` "算不算 advantage"是判断一个方法在做 RL 机器（而非 harness）的技术命门（候选）
 - [[process-reward-model]] — `contrasts` advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一"步骤级信号"问题的两种解法（候选）
 
 ## 来源日记
@@ -63,3 +62,4 @@ related:
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜去掉关系 advantage-function `uses` verl｜—｜退役关系 [[advantage-function]] `uses` [[verl]]：方向反了：VERL 实现优势函数（2026-12-25 用户确认）｜校验 ad18a2bd
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 advantage-function `contrasts` process-reward-model｜—｜改为候选 [[advantage-function]] `contrasts` [[process-reward-model]]：对比成立但无 Claim（2026-12-25 用户确认）｜校验 3f2b111f
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 advantage-function `grounds` online-learning｜—｜改为候选 [[advantage-function]] `grounds` [[online-learning]]：关系弱（2026-12-25 用户确认）｜校验 e3fe6b87
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 advantage-function `grounds` online-learning｜—｜退役 [[advantage-function]] `grounds` [[online-learning]]：说明讲优势函数与 harness / RL 的分界，与在线学习无关（2026-12-28 /evolve-wiki 逐条确认）｜校验 239c9e1c

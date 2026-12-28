@@ -105,7 +105,6 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 
 ## 关联方法
 
-- [[cybernetics-harness-design-sheet]] — `contrasts` 五层 Pipeline 是工程结构视角，Design Sheet 是控制论设计维度视角（候选）
 
 ## 来源
 
@@ -118,3 +117,4 @@ AI-Native 五层开发 Pipeline 将软件开发拆解为 5 个 AI 驱动的阶�
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-native-five-layer-pipeline `contrasts` cybernetics-harness-design-sheet｜—｜改为候选 [[ai-native-five-layer-pipeline]] `contrasts` [[cybernetics-harness-design-sheet]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fe02cdc5
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[ai-native-five-layer-pipeline]] `implements` [[harness-engineering]]｜—｜批准关系 [[ai-native-five-layer-pipeline]] `implements` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 fe02cdc5
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 ai-native-five-layer-pipeline `uses` framework-selection｜—｜改为候选 [[ai-native-five-layer-pipeline]] `uses` [[framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d4d6f6e6
+- 2026-12-28 11:07｜人工（/edge-claims 确认）｜去掉候选 ai-native-five-layer-pipeline `contrasts` cybernetics-harness-design-sheet｜—｜退役 [[ai-native-five-layer-pipeline]] `contrasts` [[cybernetics-harness-design-sheet]]：不是二选一，用户判断层面不同：一个是软件交付流程分阶段，一个是单个 agent 设计检查表（2026-12-28 /evolve-wiki 逐条确认）｜校验 403ff3ee
