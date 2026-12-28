@@ -487,7 +487,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：三支柱之间的硬约束集中在哪几处接缝？
 
-**答**：三处：浏览器里的 managed app 只能同步调 Standard harness 的 Copilot Studio agent（`ExecuteCopilotAsyncV2` 填占位 `notificationUrl`，2026-12-28 复测更正了 2026-10 "四种都调不到"的结论），Microsoft Copilot harness 只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 的 agent 绑定只认 Prompt Agent；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。选型文章初版写过"managed app 同步调用只能用 Standard"，后来实测推翻，原文已改正。
+**答**：三处：浏览器里的 managed app 只能同步调 Standard harness 的 Copilot Studio agent（`ExecuteCopilotAsyncV2` 填占位 `notificationUrl`，2026-12-28 复测更正了 2026-10 "四种都调不到"的结论），Microsoft Copilot harness 只能经 workflow 异步中转，或让人直接在 Teams / M365 Copilot 里用；语音、Direct Line 等渠道仍只在 Standard 上）；Voice Live 接 agent 按 Prompt / Hosted 分两种接法（Prompt Agent 按 agent 绑定，Hosted Agent 经 Responses 或 Invocations 协议直连，都要 Entra 认证；2026-12-28 复核更正了"只认 Prompt Agent"）；Copilot Studio 没有内置数字人，数字人渲染只能来自 Azure Speech avatar。其余大多是可以任选、只有 trade-off 的地带。选型文章初版写过"managed app 同步调用只能用 Standard"，后来实测推翻，原文已改正。
 
 **出处**：[[copilot-studio-harness-selection]]（Claim「能否被应用同步调用又是区分 harness 的一维」）、[[copilot-studio]]（Claim「浏览器里的 managed app 能同步调标准 harness 的已发布 agent」）、[[Foundry-Agent与Copilot-Studio的选型]]（「必须遵循的硬约束」一节）
 

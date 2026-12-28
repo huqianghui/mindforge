@@ -79,7 +79,7 @@ related_methods: []
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[microsoft-ai-pillars-selection-c01]] 三支柱不在同一层，选型第一刀按用户入口切——入口决定哪些产品根本不在候选里（待验证 · active）
 - [[microsoft-ai-pillars-selection-c02]] 谁来长期维护就选谁的平台——业务团队维护选 Copilot Studio，平台团队维护选 Foundry（待验证 · active）
-- [[microsoft-ai-pillars-selection-c03]] 接缝处的硬约束比功能差异更决定成败——managed app 调 agent、Voice Live 绑定、数字人渲染、私网发布都只有一条官方路（已验证 · active）
+- [[microsoft-ai-pillars-selection-c03]] 接缝处的硬约束比功能差异更决定成败——managed app 调 agent、数字人渲染、私网发布各只有一条官方路，Voice Live 接 agent 则按 Prompt 与 Hosted 分两种接法、都要 Entra 认证（已验证 · active）
 - [[microsoft-ai-pillars-selection-c04]] 大脑控制权分三档——不自控走 Copilot Studio 或 Prompt Agent，要 skill 不想持有 harness 加 Copilot harness，要改 loop 才上 Hosted（可用 · active）
 - [[microsoft-ai-pillars-selection-c05]] 最常见的是三种组合——员工 + 客户双侧、重活下沉到 Foundry、同一个 agent 两个入口（待验证 · active）
 - [[microsoft-ai-pillars-selection-c06]] GitHub Copilot 在客户方案里的位置是开发者侧与代码平台——选型先问代码托管在哪、身份与设备用什么（可用 · active）
@@ -109,6 +109,7 @@ related_methods: []
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——c03 含义修订：Voice Live 接 agent 按 Prompt / Hosted 分两种接法，不再"只有一条官方路"（与 foundry-agent-service-c04 一致）
 - 2026-12-28：/revalidate——前提假设"Voice Live agent 绑定仍只认 Prompt Agent"已不成立（foundry-agent-service-c04 含义修订）；从前提里删去，选项描述同步，决策结论不变
 - 2026-12-28：/revalidate——复核 2 条：确认 1（c04）、修订 1（c06）
 - 2026-12-28：/revalidate——c03 修订：managed app 只能同步调标准 harness 的 agent（2026-12-28 复测）；劣势同步
