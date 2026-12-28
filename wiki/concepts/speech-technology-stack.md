@@ -64,7 +64,6 @@ related:
 
 ## 关联概念
 
-- [[viseme]] — `produces` Speech Out/TTS 环节输出 viseme 时间轴驱动下游口型渲染
 
 - [[voice-live-agent]] — `part-of` 语音技术栈服务于 Voice Live Agent
 - [[intelligent-dictation]] — `produces` 语音技术栈 L1 之上的产品层演进
@@ -88,3 +87,4 @@ related:
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 speech-technology-stack `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 2dca7372
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[speech-technology-stack]] `produces` [[viseme]]｜—｜批准关系 [[speech-technology-stack]] `produces` [[viseme]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2dca7372
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜批准关系 [[speech-technology-stack]] `uses` [[realtime-protocol-selection]]｜—｜批准关系 [[speech-technology-stack]] `uses` [[realtime-protocol-selection]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 2dca7372
+- 2026-12-28 10:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 speech-technology-stack `produces` viseme｜—｜冲突检测边层面问题裁决（2026-12-28）：produces 不合定义，删去；反方向 viseme part-of 本节点已表达｜校验 948cdc5b

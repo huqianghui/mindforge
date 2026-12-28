@@ -9,7 +9,7 @@ tags:
 ### Claim: azure_semantic_vad ≠ EOU——同名"semantic VAD"两家语义不同，起止检测与完整性判断是两个可选项
 - **ID**：end-of-turn-detection-c02
 - **关于**：[[end-of-turn-detection]]、[[voice-activity-detection]]
-- **关于关系**：[[end-of-turn-detection]] `extends` [[voice-activity-detection]]；[[voice-activity-detection]] `produces` [[end-of-turn-detection]]
+- **关于关系**：[[end-of-turn-detection]] `extends` [[voice-activity-detection]]
 - **来源**：[[Voice-Live系列08：应答门控]]
 - **首次出现**：2026-09-24
 - **最近更新**：2026-09-25
@@ -26,3 +26,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.8→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 d3790d96
+- 2026-12-28 10:11｜人工（用户裁决，Claude Code 执行）｜关于关系 end-of-turn-detection `extends` voice-a…→end-of-turn-detection `extends` voice-a…｜不变｜冲突检测边层面问题裁决（2026-12-28）：VAD produces EOT 删去，只留 extends｜校验 b6b499ea

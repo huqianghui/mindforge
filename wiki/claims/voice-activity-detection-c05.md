@@ -9,7 +9,7 @@ tags:
 ### Claim: OpenAI semantic_vad 只做 end-of-turn 检测，不等于打断能力（范围限定：指 OpenAI 模型内置 semantic_vad）
 - **ID**：voice-activity-detection-c05
 - **关于**：[[voice-activity-detection]]、[[end-of-turn-detection]]
-- **关于关系**：[[voice-activity-detection]] `produces` [[end-of-turn-detection]]
+- **关于关系**：[[end-of-turn-detection]] `extends` [[voice-activity-detection]]
 - **来源**：[[2026-04-27-噪声环境下的VAD与语义端点检测|VAD 技术全景——从噪声环境论文到工业级语义端点检测]]
 - **首次出现**：2026-04-27
 - **最近更新**：2026-09-25
@@ -29,3 +29,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:29｜迁移（第 2 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、官方文档/支持｜等级 （无）→可用；置信度 0.8→0.75；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 6b6f29f9
+- 2026-12-28 10:11｜人工（用户裁决，Claude Code 执行）｜关于关系 voice-activity-detection `produces` end…→end-of-turn-detection `extends` voice-a…｜不变｜冲突检测边层面问题裁决（2026-12-28）：VAD produces EOT 不合 produces 定义，删去；改挂 end-of-turn-detection extends voice-activity-detection｜校验 ef678622

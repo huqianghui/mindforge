@@ -9,7 +9,7 @@ tags:
 ### Claim: 路由粒度应是任务不是 input——任务级绑定 + 缓存总账决定升降级不对称，Jev 回答的是"是否值得打破绑定"
 - **ID**：model-routing-c05
 - **关于**：[[model-routing]]、[[decision-policy-executor-split]]、[[system-one-model]]
-- **关于关系**：[[decision-policy-executor-split]] `implements` [[model-routing]]；[[system-one-model]] `produces` [[decision-policy-executor-split]]；[[decision-policy-executor-split]] `implements` [[system-one-model]]
+- **关于关系**：[[decision-policy-executor-split]] `implements` [[model-routing]]；[[decision-policy-executor-split]] `implements` [[system-one-model]]
 - **来源**：[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]、[[Notes/tool/codex/jev-router/README|jev-router README]]
 - **首次出现**：2026-09-27
 - **最近更新**：2026-09-28
@@ -34,3 +34,4 @@ tags:
 - 2026-12-23 16:37｜Claude Code（用户授权）｜关于关系 （无）→decision-policy-executor-split `extends…｜不变｜补「关于关系」：这条 Claim 说明了 decision-policy-executor-split extends model-routing｜校验 ce4a048e
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜关于关系 decision-policy-executor-split `extends…→decision-policy-executor-split `impleme…｜不变｜关系类型按用户裁决改写：decision-policy-executor-split extends model-routing｜校验 7b6aee6d
 - 2026-12-25 14:23｜/edge-claims｜关于关系 decision-policy-executor-split `impleme…→decision-policy-executor-split `impleme…｜不变｜边 Claim 归位：Jev 回答的是是否值得打破绑定——判断与执行分开（2026-12-25 第三轮，用户确认准则）｜校验 69b95b47
+- 2026-12-28 10:11｜人工（用户裁决，Claude Code 执行）｜关于关系 decision-policy-executor-split `impleme…→decision-policy-executor-split `impleme…｜不变｜冲突检测边层面问题裁决（2026-12-28）：system-one-model produces 三分模式删去，反方向 implements 已表达｜校验 29c5065e

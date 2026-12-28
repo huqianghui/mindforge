@@ -42,7 +42,6 @@ related:
 
 **说明本页关联的 Claim**
 
-- 本页 `uses` [[negative-feedback]]：[[reconciliation-loop-c01]]
 - [[meta-harness]] `implements` 本页：[[feedback-loop-c02]]
 - [[personal-knowledge-compiler]] `uses` 本页：[[feedback-loop-c03]]
 - [[reconciliation-loop]] `is-a` 本页：[[reconciliation-loop-c01]]
@@ -60,7 +59,6 @@ related:
 
 - [[harness-engineering]] — `grounds` 反馈闭环是 Harness 认知系统（L6 Eval）的核心
 - [[generation-evaluation-separation]] — `uses` 分离的评估环节是闭环的关键节点（候选）
-- [[negative-feedback]] — `uses` 标签守护的两路调和都以"读当前状态 → 比对 → 修偏差"的负反馈为单元
 
 ## 来源日记
 
@@ -74,3 +72,4 @@ related:
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 feedback-loop `uses` personal-knowledge-compiler｜—｜退役关系 [[feedback-loop]] `uses` [[personal-knowledge-compiler]]：方向反了：是 PKC 用反馈闭环（2026-12-25 第三轮）｜校验 f988c844
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]｜—｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f988c844
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 feedback-loop `uses` generation-evaluation-separation｜—｜改为候选 [[feedback-loop]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9f185aa0
+- 2026-12-28 10:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 feedback-loop `uses` negative-feedback｜—｜冲突检测边层面问题裁决（2026-12-28）：用户确认 negative-feedback is-a feedback-loop，父类 uses 子类读不通，删去｜校验 314babe2

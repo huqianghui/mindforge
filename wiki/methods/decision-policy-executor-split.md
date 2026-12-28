@@ -108,7 +108,6 @@ related_methods:
 
 - 本页 `implements` [[model-routing]]：[[model-routing-c05]]
 - 本页 `implements` [[system-one-model]]：[[model-routing-c05]]
-- [[system-one-model]] `produces` 本页：[[model-routing-c05]]
 <!-- CLAIMS:END -->
 
 ## 实践记录

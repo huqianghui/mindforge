@@ -47,10 +47,9 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 
 **说明本页关联的 Claim**
 
-- [[end-of-turn-detection]] `extends` 本页：[[end-of-turn-detection-c02]]
+- [[end-of-turn-detection]] `extends` 本页：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
 - 本页 `extends` [[turn-taking]]：[[speech-technology-stack-c09]]、[[turn-taking-c04]]
 - 本页 `part-of` [[speech-technology-stack]]：[[speech-technology-stack-c03]]
-- 本页 `produces` [[end-of-turn-detection]]：[[end-of-turn-detection-c02]]、[[voice-activity-detection-c05]]、[[voice-activity-detection-c08]]
 <!-- CLAIMS:END -->
 
 ## 冲突与演进
@@ -61,7 +60,6 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 
 ## 关联概念
 
-- [[end-of-turn-detection]] — `produces` VAD 判停信号是 EOU 完整性判断的触发输入（VAD 判"声音停了"，EOU 判"话说完了"）
 
 - [[voice-live-agent]] — `part-of` Voice Live Agent 依赖 VAD 实现语音交互
 - [[speech-technology-stack]] — `part-of` VAD 是 Speech 技术栈的基础组件
@@ -77,3 +75,4 @@ Voice Activity Detection（VAD）是实时语音交互中判断用户是否在�
 ## 修改记录
 
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 voice-activity-detection `part-of` cascaded-pipeline；批准关系 voice-activity-detection `part-of` speech-technology-stack；批准关系 voice-activity-detection `part-of` voice-live-agent｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 954dee01
+- 2026-12-28 10:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 voice-activity-detection `produces` end-of-turn-detection｜—｜冲突检测边层面问题裁决（2026-12-28）：produces 不合定义，删去；反方向 end-of-turn-detection extends 本节点已表达｜校验 77e04a5c
