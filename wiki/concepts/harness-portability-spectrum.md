@@ -34,7 +34,7 @@ related:
 - [[harness-portability-spectrum-c02]] skill 是唯一跨 harness 可移植的资产载体——Superpowers 多宿主 bootstrap 实证（可用 · active）
 - [[harness-portability-spectrum-c03]] 可移植性有两个维度——文本可发现性 ≠ runtime 可执行性（待验证 · active）
 - [[harness-portability-spectrum-c04]] 纯文本资产的维护成本低一个量级——收敛到 skill 后测试从"跑代码"变成"eval campaign"（待验证 · active）
-- [[harness-portability-spectrum-c05]] "搬家工具"成为产品类目——切换成本真实存在但正在被工程化消解，可流动的只有可移植层（待验证 · stale）
+- [[harness-portability-spectrum-c05]] "搬家工具"成为产品类目——切换成本真实存在但正在被工程化消解，越靠近模型的资产越容易搬（待验证 · active）
 - [[harness-portability-spectrum-c06]] harness 与 runtime 是否绑死只看一条——harness 是不是平台自己的代码；不是的话一个 runtime 可托管多种 harness、一种 harness 可跑在多个 runtime（待验证 · active）
 - [[harness-portability-spectrum-c07]] 一个控制面托管多种编码 CLI 时，模型协议差异可以压到网关一层——Claude Code 的 Messages 经网关转成 Responses 调 GPT 模型实测可用，同一修 bug 任务与原生 Codex 看不出差别（已验证 · active）
 - [[harness-portability-spectrum-c08]] harness 跑进无人值守的沙箱前要逐项排它自己的自保检查——Claude Code 在 root 下拒绝跳过权限确认、需显式 `IS_SANDBOX=1`；不认识的模型名按默认上下文窗口算，会影响压缩时机（已验证 · active）
@@ -46,6 +46,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c05）
 - 2026-08-30：升格建页（用户裁决）。2026-08-04 HOLD 于 harness-engineering 页内 Claim；复核阈值"第 2 篇独立引用"被系列14（08-20）与 Computer Use 系列六（08-29）两次命中后解除。harness-engineering 页保留原始 Claim（Copilot Studio 证据），本页作分层判据的归口页并补 runtime 维度精确化。
 - 2026-09-04：注入首批续证——五平台横评的"搬家工具成产品类目"市场侧实证（建页后第 4 处独立来源）。
 - 2026-11-07：/revalidate 全库复核（证据分类）——确认 1、待定 2、长效 2

@@ -47,7 +47,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 - [[agent-harness-c04]] Harness 不单列一层——Framework 是材料、Harness 是成品，Runtime 把它当作可替换的进程托管（待验证 · active）
 - [[agent-harness-c05]] harness 按"归谁、能不能改"分三类，选 framework 还是直接选 harness 看任务形态——harness SDK 把能干活的 agent 放进应用，framework 让你用 agent 搭出应用（待验证 · active）
 - [[agent-harness-c06]] Copilot Studio 把 harness 与 runtime 打包出售——选 harness 即选 runtime，依赖管理被扩展点取代（可用 · active）
-- [[agent-harness-c07]] 编排接入别家 agent 的镜像两式——dsh "loop 内挂 sub-agent" vs OpenHands "loop 外包住执行体"（待验证 · stale）
+- [[agent-harness-c07]] 编排接入别家 agent 的镜像两式——dsh "loop 内挂 sub-agent" vs OpenHands "loop 外包住执行体"（可用 · active）
 - [[agent-harness-c08]] harness 的职责边界——单轨执行器不含搜索编排：并行候选、分支比较、预算分配在 harness 之外（待验证 · active）
 - [[agent-harness-c09]] Claude Code 的设计潜台词是"强模型、弱规则"——loop 不做决策、Memory / Rules / Skills 都只是递到模型面前的建议，hooks 是唯一绕过模型的确定性控制点，permission 留给高风险动作的人工确认（待验证 · active）
 - [[agent-harness-c10]] 经 ACP 接入宿主的外部 Agent 带着自己的模型、工具、权限和账号进来——宿主提供上下文、对话界面和改动审查，但管不住 Agent 自己的审批设置：本身不做工具确认的 Agent，宿主怎么设都直接执行（已验证 · active）
@@ -150,6 +150,7 @@ Harness 面向模型，决定 agent 怎么思考和行动；framework 面向开�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c07）
 - 2026-12-13：/extract-knowledge 收入 PKC 系列 03：新增经 ACP 接入时权限随 harness 走一条（Huabu 手册 + 本机实测）。ACP 本身目前只在各文章中被提及、没有专文讲协议，不单独建页。
 - 2026-11-16：独立建页。本页 8 条 Claim 全部从既有页搬来，原文与置信度不变：7 条来自 [[harness-engineering]]（定义、与 framework / runtime 的边界、三类归属、托管平台打包、编排接入、职责边界），1 条来自 [[agent-infra-three-layers]]（不单列一层）。[[harness-engineering]] 保留"怎么把 harness 做好"的工程方法类 Claim。
 - harness 定义谱系三档：泛指"模型之外的一切"（LangChain）> 编排脚手架（OpenForge）> 信息管道（Meta-Harness），见 [[harness-engineering]] 与 [[meta-harness]]。

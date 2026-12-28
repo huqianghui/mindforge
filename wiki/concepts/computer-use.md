@@ -47,11 +47,11 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 - [[computer-use-c13]] DCC 域实证——Computer Use 适合做"眼睛"不适合做"手"，批量制作交给应用 API（已验证 · active）
 - [[computer-use-c14]] structured output 的收益模型在物理控制域翻转——格式合法性收益不成立、物理合法性才是诉求；FAST 修正：离散可行但代价在推理侧；同一权衡三次跨尺度重现（待验证 · active）
 - [[computer-use-c15]] 单变量受控对照：同一执行器只换判断模型，DOM 型网页任务判断延迟约为 LLM 的 1/8、任务耗时 −58~66%、公开价费用 −90~96%、成功率同为 4/4——但探索轮曾因三处口径不一致得出相反结论（已验证 · active）
-- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（待验证 · stale）
+- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（可用 · active）
 - [[computer-use-c17]] 三条执行路径没有固定的速度与 token 排名——总耗时常由模型判断与循环轮次主导，token 由观察策略而非接入方式决定；"Chrome 扩展更省"、"Computer Use 最费"都不能预设（已验证 · active）
 - [[computer-use-c18]] 账号身份与 model provider 要分开配置——Chrome Browser Use 访问远程网址前有一次以 ChatGPT 身份发起的站点预检，纯 API key / custom provider 模式下会在页面加载前失败；登录 ChatGPT 账号（Free 档即可）并保留 Azure OpenAI provider 后实测恢复（已验证 · active）
-- [[computer-use-c19]] 给 CLI agent 接外部 Computer Use 后端，是引入一个有系统权限的执行器——信任边界落在后端 runtime 而不是 agent 本体；元素索引是短生命周期句柄，每次界面变化后要重新取状态（待验证 · stale）
-- [[computer-use-c20]] 桌面操作的"动作成功"不等于"效果达成"——能读回值的写入才算已验证，合成键盘输入只报未验证；Tree 管语义、截图管视觉，坐标是窗口局部坐标且要按截图缩放换算（已验证 · stale）
+- [[computer-use-c19]] 给 CLI agent 接外部 Computer Use 后端，是引入一个有系统权限的执行器——信任边界落在后端 runtime 而不是 agent 本体；元素索引是短生命周期句柄，每次界面变化后要重新取状态（可用 · active）
+- [[computer-use-c20]] 桌面操作的"动作成功"不等于"效果达成"——能读回值的写入才算已验证，合成键盘输入只报未验证；Tree 管语义、截图管视觉，坐标是窗口局部坐标且要按截图缩放换算（已验证 · active）
 - [[computer-use-c21]] 给 agent 操作网页后台，"桌面客户端 + 浏览器扩展"是常见分工——客户端做长驻的大脑，扩展做手和眼、复用用户已登录的会话、操作对用户可见（待验证 · active）
 - [[computer-use-c22]] 从轮询到流式：同一个模型，换掉"截图、思考、动作、再截图"的循环，反应时间快 17~26 倍、OSWorld 2.1 每任务从约 11 分钟降到约 2 分钟，准确率相近——速度来自取消轮次等待，不来自模型变强（可用 · active）
 - [[computer-use-c23]] 流式之后 harness 五处变、三处不变——变的是接口（请求应答变双向流）、时钟归属、harness 收缩为采集注入驱动 + 低延迟传输 + 同步安全门、观察策略消失（按时间计费）、模型不可插拔；不变的是执行器在本地要两项系统权限、动作成功不等于效果达成、上限在被操作的应用（待验证 · active）
@@ -77,6 +77,7 @@ Computer Use 是 agent 直接操作 UI 层（而非 API 层）的能力：观察
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 3 条：修订 2（c16 c19）、确认 1（c20）
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：Orca 笔记二 +1（动作成功不等于效果达成）、Accio Work +1（客户端加浏览器扩展的分工）。
 - 2026-11-16：完备性补抽 [[Orca使用笔记02：Computer-Use与Codex-CLI]]，新增 1 条 Claim。
 - 2026-08-30：建页。系列一~七 + Orca 使用笔记二共 8 篇（2026-08-29~30 成文）提供完整素材；browser-use 不单独建页（包含关系即本页第一条 Claim）；action-loop、semantic-first-coordinate-fallback 按"避免同批次碎片化"作页内 Claims 收入。

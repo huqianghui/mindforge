@@ -47,7 +47,7 @@ related:
 - [[generation-evaluation-separation-c14]] 语音轮次域续证——judged 模式把 LLM 放在后端出结构化 verdict（允许集合由代码给、有序检查再结论、不给 rubric），speaker 是 `pre_generated` TTS，否决权在校验代码；"受约束生成档模型说什么就播什么"的短板因此消失（待验证 · active）
 - [[generation-evaluation-separation-c15]] 测量工具的可观测性纪律（弱网域续证）——六轮里五轮无效全在测试工具而非被测逻辑；转向点是让工具报告它测到了什么而不只是通过或失败；限速范围要与生产拓扑一致；实测锚点与推导区间分开标；"有没有声音"用瞬时量不用累积计数器（已验证 · active）
 - [[generation-evaluation-separation-c16]] agent 路由域实例——"调用成功、格式正确、参数回显"都不能证明某个 agent 接手了；要用只有它才会产生的指纹、问裸问题、设两组对照，且测试题要先确认不在被测方的资料里（待验证 · active）
-- [[generation-evaluation-separation-c17]] 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪（待验证 · stale）
+- [[generation-evaluation-separation-c17]] 工程优化域实例：生成设计变快变便宜后，瓶颈转到评估——高保真仿真每个设计要几天到几周，评估的可信度和速度决定了能优化到哪（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -65,6 +65,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c17）
 - 2026-04-02：从三家公司的实践中识别出共同模式。
 - 2026-04-16：Meta-Harness 论文提供了更精确的 Guides/Sensors 双重控制框架。（2026-11-24 更正：Guides/Sensors 出自 Böckeler 的文章，不是该论文，见下方复核记录。）
 - 2026-06-29：去AI味文章提供文本生成域的实例（Writer→Humanizer→Reviewer），表明该原则跨域成立。

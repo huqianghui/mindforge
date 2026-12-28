@@ -41,7 +41,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 - [[rag-architecture-comparison-c04]] Azure 企业级 LLM Wiki 架构——AI Search 做语义检索、图这一层改用 Fabric 里的 Graph、OmniRAG 路由（待验证 · outdated）
 - [[rag-architecture-comparison-c05]] 知识加工不变时，查询这一环的效果取决于让不让模型自己决定"搜什么、读哪里、什么时候够"——AgenticRAG 用 Search / Find / Open / Summarize 四个工具迭代检索，BRIGHT 上 R@1 从单次检索的 8.41% 升到 49.6%，无需训练；条款被切断、术语对不上这类失败要靠改知识加工（可用 · active）
 - [[rag-architecture-comparison-c06]] 在 AgenticRAG 论文的 BRIGHT 消融里（知识已在索引、不训练），多轮自主检索是唯一带来质变的因素——多子查询、文档内定位、上下文压缩都只是效率或可扩展性优化；落地按复杂度路由、设迭代上限（可用 · active）
-- [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 只落地了论文里的查询规划与并行子查询——文档内深读、中途压缩、有界循环要自己用编排层补（待验证 · stale）
+- [[rag-architecture-comparison-c07]] Azure AI Search 的 Agentic Retrieval 以查询规划与并行子查询为核心——文档内深读与中途压缩要自己补，有界多轮规划已在预览中出现（可用 · active）
 - [[rag-architecture-comparison-c08]] RAG 补的是模型知识的三个边界——不知道私有数据、知识有截止日期、没有依据时也会编；代价是答案质量的上限变成检索质量（待验证 · active）
 - [[rag-architecture-comparison-c09]] RAG、微调、长上下文分工不同——RAG 注入事实（可追溯、改文档即生效），微调改行为（风格、格式、术语用法、做题套路），长上下文适合文档少、一次性的任务；三者常叠加（待验证 · active）
 - [[rag-architecture-comparison-c10]] 基础 RAG 隐含三个前提，各被一类问题打破——答案在一两段里（全局归纳问题 → GraphRAG）、问题和正文长得像（术语与字面精确 → Hybrid 与术语标签）、Top-K 拼起来就能答（噪声、条款切断、多条件 → 重排、结构切分、问题分解）（待验证 · active）
@@ -74,6 +74,7 @@ RAG 把知识从模型参数里拿出来，放到可检索、可更新、可追�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c07）
 - 2026-12-15：/extract-knowledge 收入 RAG 系列 02 的 OG-RAG 一节与 OG-RAG 论文笔记：新增 1 条（第四种改法与微软三条线）；"四环节定位"一条漂移复核确认。新建子页 [[og-rag]]，[[oa-rag]] 作为 [[agentic-rag]] 的变种建页。
 - 2026-12-09：/extract-knowledge 收入 RAG 系列 01、02：新增 5 条（三个边界、与微调和长上下文的分工、三个前提、七种架构与 Hybrid、四环节定位与叠加），摘要补 RAG 总体定位一段。新建子页 [[agentic-rag]]、[[pike-rag]]（alias「PIKE-RAG」从 [[graphrag]] 移入）与方法 [[rag-staged-rollout]]；"路由比替换划算"记在方法页。
 - 2026-12-06：GraphRAG 系列 01、02 建 [[graphrag]] 作本页子页（GraphRAG / LazyGraphRAG / PIKE-RAG 归口该页）；Fabric IQ 新版建 [[fabric-iq]]，"Fabric IQ 与 Foundry IQ 互补"一条里定义含义那一半的细节见该页。

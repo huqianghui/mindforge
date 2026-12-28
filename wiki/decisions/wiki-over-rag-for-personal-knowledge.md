@@ -63,7 +63,7 @@ related_methods:
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[wiki-over-rag-for-personal-knowledge-c03]] LLM Wiki（编译式知识）与 RAG（检索式知识）是不同范式，不适合强行合并（待验证 · active）
-- [[wiki-over-rag-for-personal-knowledge-c04]] 独立基准划清了图与向量各自的胜负域——图赢 multi-hop/时间推理/跨语料，简单查找不赢，混合永远赢过纯图（可用 · stale）
+- [[wiki-over-rag-for-personal-knowledge-c04]] 基准里图在复杂推理和上下文摘要上占优、简单事实查找没有明显优势；"混合永远更好"与"时间推理图占优"未获论文支持（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -78,6 +78,7 @@ related_methods:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：降级 1（c04）
 - 2026-11-07：/revalidate 全库复核（证据分类）——长效 3、待定 1
 
 ## 关联概念

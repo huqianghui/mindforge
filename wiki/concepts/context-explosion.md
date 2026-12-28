@@ -33,7 +33,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 - [[context-explosion-c03]] Superpowers 的核心错位是“用文本分解解决计算分解问题”——大功能里真正撑爆的是主协调会话的上下文（待验证 · active）
 - [[context-explosion-c04]] OpenSpec Delta 模式只是改变了爆炸时间分布（待验证 · active）
 - [[context-explosion-c05]] 所有框架共享错误假设 context = state（待验证 · outdated）
-- [[context-explosion-c06]] CoT 软回溯是推理模型烧 token 与"陷在错误框架出不来"的机制根源（待验证 · stale）
+- [[context-explosion-c06]] CoT 软回溯是推理模型烧 token 与"陷在错误框架出不来"的一种机制解释（推断）（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -46,6 +46,7 @@ Context 爆炸是当前所有 Spec/Workflow 框架（GSD、Superpowers、OpenSpe
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：降级 1（c06）
 - 2026-12-28：/revalidate——退役 1（"所有框架共享 context = state"：GSD Core 已用全新上下文 subagent 加 STATE.md 跨会话保存；上次 2026-11-07 长效）；摘要同步
 - 2026-11-24：/revalidate——GSD 一条降级 0.8 → 0.6（执行层是每任务新上下文）、OpenSpec 一条确认、Superpowers 一条修订（爆的是主协调会话）；摘要同步修改。
 - 2026-11-24：/revalidate 第二批——GSD 在 L3+ 爆 context 一条降级 0.7 → 0.5（GSD Core 已改成紧凑上下文 + skill，剩下主协调会话增长），摘要同步。

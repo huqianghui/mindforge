@@ -45,7 +45,7 @@ System One 模型是一类**不生成文本、只对调用方运行时声明的�
 
 **也关于本页的 Claim**（主页面在别处）
 
-- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（待验证 · stale）
+- [[computer-use-c16]] Jev skill 是"条件默认"不是"优先选择"——DOM 可观察/目标明确/有程序化验收/动作可逆的网页任务默认 jev-browser；纯视觉、跨 App、有 stakes 动作与用户点名各有归口；桌面 Computer Use 尚无有效数据（可用 · active）
 - [[confidence-calibration-c02]] RLCD 当前的参照物是前沿模型的概率分布而非真实结果——数学上接近软标签蒸馏，Jev 精确继承 teacher 的校准或偏差（待验证 · active）
 - [[cost-per-task-c06]] 实践对照——Jev 判断层压低的是第一项与时间，成功率与错误成本那一项要靠验收器、置信度门控与人工确认守住（待验证 · active）
 - [[llm-as-a-judge-c07]] 左栏开放式生成没有 ground truth 只能靠 LLM judge——它是 RLHF 的推理时版本；右栏任务优先接程序化验证器，judge 退为兜底；typed 决策模型是同一判断层的另一种实现（待验证 · active）

@@ -43,14 +43,14 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 - [[automatic-prompt-optimization-c02]] 文本梯度 = Critic 写、Editor 改，因 prompt 离散不可微而借 LLM 模拟方向信号（待验证 · active）
 - [[automatic-prompt-optimization-c03]] APO 选 beam search 的首要理由是评估成本，不是它最优（待验证 · active）
 - [[automatic-prompt-optimization-c04]] 真正瓶颈是 reward 设计 + 评估噪声 + 数据量，不是选哪个框架（待验证 · active）
-- [[automatic-prompt-optimization-c05]] APO 的 critic/editor 元提示词全部用 POML 写成——表示层与优化层正交互补（待验证 · stale）
+- [[automatic-prompt-optimization-c05]] APO 的 critic/editor 元提示词全部用 POML 写成——表示层与优化层正交互补（待验证 · active）
 - [[automatic-prompt-optimization-c06]] APO 与 SkillOpt 结构性互补——先探索后精修的两段式管道，衔接接口就是一个文本文件（待验证 · active）
 - [[automatic-prompt-optimization-c07]] 评估信号消费强度沿 APO→SFT→RL 阶梯逐级升高——前置评估投资越发不可省略（待验证 · active）
 - [[automatic-prompt-optimization-c08]] APO 是成熟度阶梯 L2 的起点——迁移两前提：可量化 reward + 30~50 条数据起步（待验证 · active）
 - [[automatic-prompt-optimization-c09]] 语感类主观评估的降噪三件套——pairwise 差分、BARS 锚定样例、受控改写实验（待验证 · active）
-- [[automatic-prompt-optimization-c10]] reward=None 不是打分失败而是候选模板渲染崩了，危险片段的源头是 gradient model 的批评——输出端和输入端都要堵，加渲染护栏后坏候选几乎零成本（已验证 · stale）
+- [[automatic-prompt-optimization-c10]] reward=None 不是打分失败而是候选模板渲染崩了，危险片段的源头是 gradient model 的批评——输出端和输入端都要堵，加渲染护栏后坏候选几乎零成本（已验证 · active）
 - [[automatic-prompt-optimization-c11]] 小数据集上被选出来的"历史最优分"系统性偏高——对带噪声的分数取最大值会把正向噪声选进来；提升幅度小于同一 prompt 重测的摆幅时，不能算赢（待验证 · active）
-- [[automatic-prompt-optimization-c12]] 文本梯度会把 prompt 越改越详细，但详细不等于更好——批评的方向要对齐 grader 的评判口径，否则过度工程化反而掉分（已验证 · stale）
+- [[automatic-prompt-optimization-c12]] 文本梯度会把 prompt 越改越详细，但详细不等于更好——批评的方向要对齐 grader 的评判口径，否则过度工程化反而掉分（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -78,6 +78,7 @@ APO 是一种自动把 prompt 调优的完整优化方法，核心结构是「�
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 3 条：修订 1（c05）、确认 2（c10 c12）
 - 2026-11-24：/extract-knowledge 厚度补抽 [[Agent-Lightning系列01：用APO做Prompt-Tuning]]（此前只列在来源区，没有一条 Claim 以它为出处）——新增渲染崩溃来源、max-over-noise 虚高、详细不等于更好三条；"真正瓶颈"一条补上本文作为实证出处。
 
 - 2026-06-24：从 Azure 实践三轮实跑提炼出"reward+噪声+数据量是真瓶颈"的工具无关教训。

@@ -98,7 +98,7 @@ related_methods: []
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[sft-rejection-sampling-hands-on-c01]] 留用样本数 80→86 是自举飞轮转动的直接实证（已验证 · active）
-- [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（已验证 · stale）
+- [[sft-rejection-sampling-hands-on-c02]] train_loss 下降不能当「变强」的证据，只能确认没崩（已验证 · active）
 - [[sft-rejection-sampling-hands-on-c03]] 当前 demo 用阈值过滤 reward>0，不是固定切 50%（可用 · active）
 
 **说明本页关联的 Claim**
@@ -129,3 +129,7 @@ related_methods: []
 
 - [[Agent-Lightning系列06：SFT实战]] — 环境搭建、dry-run、一键/三进程跑、输出解读、holdout 评测设计
 - [[Agent-Lightning系列05：SFT路线剖析]] — SFT 原理（sft_one_iter 四步、A 法逐轮记录）
+
+## 冲突与演进
+
+- 2026-12-28：/revalidate——复核 1 条：确认 1（c02）
