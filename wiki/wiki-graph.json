@@ -11356,11 +11356,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.69,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 3,
-        "待验证": 1
+        "可用": 4,
+        "待验证": 0
       },
       "claims": [
         {
@@ -11503,15 +11503,15 @@
           ],
           "source": "Caveman系列01：深度解析",
           "first_seen": "2026-04-30",
-          "last_updated": "2026-04-30",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "第一层：规则文本持续性声明（\"ACTIVE EVERY RESPONSE\"）；第二层：UserPrompt Hook 每轮输出 per-turn reinforcement；第三层：.caveman-active 状态文件跨轮次通信。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "第一层：规则文本持续性声明（\"ACTIVE EVERY RESPONSE\"）；第二层：UserPrompt Hook 每轮输出 per-turn reinforcement；第三层：状态文件跨轮次通信。 2026-12-28 复核（插件 v5.1.0）：第一层现写为\"Every response, whole session\"；第二层仍是 UserPromptSubmit 钩子的每轮提醒，可用 `reinforce` 配置关掉；第三层改为每个会话一份 `.caveman-sessions/<session_id>.mode`，`.caveman-active` 只剩给旧版钩子和状态栏用的镜像。另加了 SessionStart / SubagentStart 钩子，会话开始和子 agent 启动时注入整份 skill。仓库自己不叫\"三重防线\"，这是来源文章的归纳；Caveman 现在定位为 Skill 加本地 proxy，重心也转到压缩工具输出。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -11519,9 +11519,16 @@
               "stance": "支持",
               "source": "[[Caveman系列01：深度解析]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[caveman docs/technical/skills-hooks-and-plugins.md](https://github.com/JuliusBrussee/caveman/blob/main/docs/technical/skills-hooks-and-plugins.md)",
+              "note": "SessionStart 注入整份 SKILL.md；UserPromptSubmit 的 caveman-mode-tracker.js 负责 per-prompt reminder，可用 reinforce 关掉；模式存 $CLAUDE_CONFIG_DIR/.caveman-sessions/<session_id>.mode，.caveman-active 是 last-write-wins mirror kept for older hooks and statuslines；SKILL.md Persistence 节：Every response, whole session"
             }
           ],
-          "review": "2026-11-07 待定——依据：本轮未取到 Caveman hook/状态文件实现的官方源码说明（仅知有 SessionStart 插件自启）",
+          "review": "2026-12-28 修订——依据：[caveman docs/technical/skills-hooks-and-plugins.md](https://github.com/JuliusBrussee/caveman/blob/main/docs/technical/skills-hooks-and-plugins.md)",
           "about_relations": [],
           "relations": []
         }
@@ -27053,7 +27060,7 @@
       "id": "hermes-agent",
       "type": "concept",
       "title": "Hermes Agent",
-      "summary": "Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架（Python，MIT），核心理念为\"The agent that grows with you\"——强调持久运行与自我学习。区别于 OpenClaw 的多 Agent 分布式架构，Hermes 采用**单体持久进程**设计，内置 Skill 自动生成循环和 Curator 生命周期管理系统。其独特之处在于：每 15 次工具调用自动回顾和总结可复用模式为 Skill，Curator 系统跟踪 Skill 使用频率并管理 `active → stale → archived` 生命周期流转。这使 Hermes 成为当前唯一具备**工程级 Skill 自我演化闭环**的开源 Agent 框架。",
+      "summary": "Hermes Agent 是 Nous Research 于 2026 年 2 月开源的自主 AI Agent 框架（Python，MIT），核心理念为\"The agent that grows with you\"——强调持久运行与自我学习。和 OpenClaw 一样是每台主机一个常驻 gateway 进程，区别在 Hermes 用一个 AIAgent 类服务 CLI、gateway、ACP、API server 所有入口（2026-12-28 复核：原写\"区别于 OpenClaw 的分布式架构、采用单体持久进程\"不成立），内置 Skill 自动生成循环和 Curator 生命周期管理系统。其独特之处在于：每 15 次工具调用自动回顾和总结可复用模式为 Skill，Curator 系统跟踪 Skill 使用频率并管理 `active → stale → archived` 生命周期流转。这使 Hermes 成为当前唯一具备**工程级 Skill 自我演化闭环**的开源 Agent 框架。",
       "tags": [
         "wiki",
         "concept",
@@ -27070,11 +27077,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.7,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 4,
-        "待验证": 1
+        "可用": 5,
+        "待验证": 0
       },
       "claims": [
         {
@@ -27269,32 +27276,53 @@
         },
         {
           "id": "hermes-agent-c05",
-          "statement": "Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比",
+          "statement": "Hermes 与 OpenClaw 都是每台主机一个常驻 gateway 进程；Hermes 用一个 AIAgent 类服务所有入口、每条消息带上会话历史新建实例，OpenClaw 的 Node 是接入的设备、提供设备能力",
           "about": [
             "hermes-agent",
             "openclaw-agent-gateway"
           ],
           "source": "Hermes-Agent与OpenClaw对比",
           "first_seen": "2026-05-07",
-          "last_updated": "2026-05-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Hermes 是单 AIAgent 对象包含所有模块（Prompt Builder + LLM Provider + Tool Scheduler + Memory + Skill System + Curator），通过 Gateway 对接 15+ 平台。内存存储使用 SQLite + FTS5 全文索引。OpenClaw 则解耦为 Gateway（控制面）+ Agent Node（执行面），支持多实例横向扩展。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：Hermes 采用单体持久进程架构，与 OpenClaw 的 Gateway+Node 分布式架构形成对比 **修订说明（2026-12-28 修订）**：原论断把 OpenClaw 说成\"Gateway 控制面 + Agent Node 执行面、可多实例横向扩展\"，与官方架构文档不符：每台主机只有一个常驻 Gateway，Node 是 macOS / iOS / Android / headless 设备，声明自己的能力与命令。Hermes 一侧的 gateway 同样是常驻进程，所以\"单体 vs 分布式\"的对比不成立；两者的差别在 agent 怎么组织——Hermes 一个 AIAgent 类服务 CLI、gateway、ACP、API server，每条消息带上会话历史新建实例；平台适配器现为 25+（原写 15+）。会话存储 SQLite + FTS5 属实。 以下为原记录： Hermes 是单 AIAgent 对象包含所有模块（Prompt Builder + LLM Provider + Tool Scheduler + Memory + Skill System + Curator），通过 Gateway 对接 15+ 平台。内存存储使用 SQLite + FTS5 全文索引。OpenClaw 则解耦为 Gateway（控制面）+ Agent Node（执行面），支持多实例横向扩展。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
               "date": "2026-05-07",
               "stance": "支持",
               "source": "[[Hermes-Agent与OpenClaw对比]]",
-              "note": ""
+              "note": "失效：文章把 OpenClaw 的 Node 当作可横向扩展的执行面，与官方架构文档不符（2026-12-28 复核）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[OpenClaw Gateway architecture](https://docs.openclaw.ai/concepts/architecture)",
+              "note": "失效：反对的是修订前的旧标题（\"Gateway+Node 分布式\"），标题已改为新结论，改记为下一条支持；原说明：原句：A single long-lived Gateway owns all messaging surfaces；One Gateway per host；Nodes (macOS/iOS/Android/headless) declare role: node with explicit caps/commands——Node 是设备，不是 agent 执行节点"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Hermes Agent Architecture](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/developer-guide/architecture.md)",
+              "note": "One AIAgent class serves CLI, gateway, ACP, batch, and API server；Gateway 是 Long-running process with 25+ platform adapters；每条消息 create AIAgent with session history；SQLite + FTS5 会话存储"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenClaw Gateway architecture](https://docs.openclaw.ai/concepts/architecture)",
+              "note": "原句：A single long-lived Gateway owns all messaging surfaces；One Gateway per host；Nodes (macOS/iOS/Android/headless) declare role: node with explicit caps/commands——支持新标题里\"每台主机一个常驻 gateway、Node 是接入的设备\""
             }
           ],
-          "review": "2026-11-07 待定——依据：Hermes 单体架构/15+ 平台/SQLite FTS5 本轮未取到官方文档确认",
+          "review": "2026-12-28 修订——依据：[OpenClaw Gateway architecture](https://docs.openclaw.ai/concepts/architecture)、[Hermes Agent Architecture](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/developer-guide/architecture.md)",
           "about_relations": [
             {
               "source": "hermes-agent",
@@ -45814,11 +45842,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 4,
-        "待验证": 2
+        "可用": 6,
+        "待验证": 0
       },
       "claims": [
         {
@@ -45954,15 +45982,15 @@
           ],
           "source": "Vibe-Coding系列12：测试环境即代码",
           "first_seen": "2026-04-23",
-          "last_updated": "2026-04-23",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "docker-compose = 静态环境（你维护一个环境），Testcontainers = 动态环境（测试自己创建环境）。关键差异：并发测试（TC 天然支持随机端口隔离）、数据污染（TC 每个 test 全新数据库）、CI 隔离（TC 自动创建/销毁）。docker-compose 适合小项目单 DB，Testcontainers 适合 CI 并发、微服务、flaky test 场景。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "docker-compose = 静态环境（你维护一个环境），Testcontainers = 动态环境（测试自己创建环境）。关键差异：并发测试（TC 天然支持随机端口隔离）、数据污染（TC 每个 test 全新数据库）、CI 隔离（TC 自动创建/销毁）。docker-compose 适合小项目单 DB，Testcontainers 适合 CI 并发、微服务、flaky test 场景。 2026-12-28 复核补充：这里的\"静态\"指人手工 `up` / `down` 维护的那套 compose 环境。compose 文件本身也能交给 Testcontainers 的 Compose 模块，由测试按需拉起、结束后销毁，两者不是非此即彼。\"每个 test 全新数据库\"取决于写法（容器可以跨测试复用），不是默认行为。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -45970,9 +45998,23 @@
               "stance": "支持",
               "source": "[[Vibe-Coding系列12：测试环境即代码]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Networking and communicating with containers](https://java.testcontainers.org/features/networking/)",
+              "note": "原句：Testcontainers actually exposes this on a random free port. This is by design, to avoid port collisions that may arise with locally running software or in between parallel test runs"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Docker Compose Module](https://java.testcontainers.org/modules/docker_compose/)",
+              "note": "ComposeContainer 可在测试代码里直接拉起一个 docker-compose.yml，用 ambassador 容器把端口代理给测试；\"静态\"只指人手工维护的 compose 环境"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
+          "review": "2026-12-28 修订——依据：[Networking and communicating with containers](https://java.testcontainers.org/features/networking/)、[Docker Compose Module](https://java.testcontainers.org/modules/docker_compose/)",
           "about_relations": [],
           "relations": []
         },
@@ -46035,15 +46077,15 @@
           ],
           "source": "Vibe-Coding系列12：测试环境即代码",
           "first_seen": "2026-04-23",
-          "last_updated": "2026-04-23",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Unit tests → mock（快速、无依赖）；Integration tests → Testcontainers（真实 DB/MQ/Cache）；E2E tests → Playwright + Testcontainers DB（全链路验证）。对于 Azure 云服务（AI Foundry、Speech），用 WireMock 录制/回放或 Azurite 模拟。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -46051,9 +46093,23 @@
               "stance": "支持",
               "source": "[[Vibe-Coding系列12：测试环境即代码]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Testcontainers Azurite Module](https://testcontainers.com/modules/azurite/)",
+              "note": "A lightweight server clone of Azure Storage，Java / Go / .NET / Python / Node / Rust 均有模块；另有 [Testcontainers WireMock Module](https://testcontainers.com/modules/wiremock/)（WireMock 官方维护）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[WireMock Record and Playback](https://wiremock.org/docs/record-playback/)",
+              "note": "配合代理从真实 API 交互里 record stub mappings，支撑\"云服务用录制 / 回放\"；只证明每层工具可用，不证明这是最佳分层，Playwright 与 Testcontainers 合用本轮无官方示例"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾：grep 过 Testcontainers（Notes/Azure/paper/wiki），最新命中仅为 wiki 索引与学习路径页，无与之冲突的更新文章",
+          "review": "2026-12-28 确认——依据：[Testcontainers Azurite Module](https://testcontainers.com/modules/azurite/)、[WireMock Record and Playback](https://wiremock.org/docs/record-playback/)",
           "about_relations": [],
           "relations": []
         }
@@ -60264,11 +60320,11 @@
       "source": "hermes-agent",
       "target": "openclaw-agent-gateway",
       "relation_type": "contrasts",
-      "description": "单体 vs 分布式两种 Agent 架构路线",
+      "description": "两个自托管 agent 产品二选一：都是常驻 gateway，Hermes 单个 AIAgent 类服务所有入口，OpenClaw 另接入设备 Node",
       "evidence": [
         "hermes-agent-c05"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "hermes-agent",
@@ -61306,11 +61362,11 @@
       "source": "openclaw-agent-gateway",
       "target": "hermes-agent",
       "relation_type": "contrasts",
-      "description": "单体自主进程 vs Gateway+Node 分布式架构",
+      "description": "两个自托管 agent 产品二选一：都是每台主机一个常驻 gateway，OpenClaw 另有设备 Node 接入",
       "evidence": [
         "hermes-agent-c05"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "openclaw-agent-gateway",
