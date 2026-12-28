@@ -62,7 +62,6 @@ related:
 - [[agent-runtime]] — `part-of` agent runtime 治理平面的逐请求授权
 - [[agent-platform]] — `uses` agent 调 agent 的批准与调用授权（候选）
 - [[agent-sandbox]] — `constrains` 沙箱能对外做什么，以三方交集为准
-- [[agent-session-control-plane]] — `uses` 控制器把应用定义、批准对象、资源声明投影成元组；每轮按当前关系重算权限（候选）
 - [[resident-vs-session-agent-runtime]] — `constrains` 要写企业资源时，无论哪种形态出站都要逐请求授权
 
 ## 来源日记
@@ -77,3 +76,4 @@ related:
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 relationship-based-access-control `part-of` agent-runtime｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 e0f56a41
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 relationship-based-access-control `uses` agent-platform｜—｜改为候选 [[relationship-based-access-control]] `uses` [[agent-platform]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 73fbdcad
 - 2026-12-25 14:49｜人工（/edge-claims 确认）｜改回候选 relationship-based-access-control `uses` agent-session-control-plane｜—｜改为候选 [[relationship-based-access-control]] `uses` [[agent-session-control-plane]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 1fdc8da1
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 relationship-based-access-control `uses` agent-session-control-plane｜—｜退役 [[relationship-based-access-control]] `uses` [[agent-session-control-plane]]：方向反了，改为 agent-session-control-plane uses relationship-based-access-control（2026-12-28 /evolve-wiki 逐条确认）｜校验 1cb9c93c

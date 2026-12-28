@@ -66,7 +66,6 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - [[harness-engineering]] — `extends` Meta-Harness 是 Harness Engineering 的自动化演进——从手工设计到搜索优化
 - [[agent-loop-architecture]] — `uses` Meta-Harness 的 Proposer 运行在 Agent Loop 之上
 - [[context-engineering]] — `implements` 自动搜索"给模型看什么、怎么组织上下文"的存储、检索与呈现策略
-- [[bitter-lesson]] — `implements` Meta-Harness 用搜索替代人工设计，呼应 Bitter Lesson 的核心主张（候选）
 - [[claude-code-agent-subagent]] — `uses` 论文选用 Claude Code 作为 Proposer
 - [[cybernetics-agent-design]] — `implements` 控制论视角下，Meta-Harness 的搜索循环是负反馈 + 探索的工程实现
 - [[feedback-loop]] — `implements` Meta-Harness 是反馈闭环的自动化形式
@@ -92,3 +91,4 @@ Meta-Harness 是一种用 Harness 优化 Harness 的递归架构——以 Coding
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `implements` [[cybernetics-agent-design]]｜—｜批准关系 [[meta-harness]] `implements` [[cybernetics-agent-design]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]｜—｜批准关系 [[meta-harness]] `uses` [[agent-loop-architecture]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]｜—｜批准关系 [[meta-harness]] `uses` [[claude-code-agent-subagent]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 dcc1d654
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 meta-harness `implements` bitter-lesson｜—｜退役 [[meta-harness]] `implements` [[bitter-lesson]]：用户裁决改为 bitter-lesson grounds meta-harness（2026-12-28 /evolve-wiki 逐条确认）｜校验 be13025b

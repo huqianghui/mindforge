@@ -88,7 +88,6 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - [[agent-protocol-stack]] — `part-of` agent 协议栈的一层
 - [[ag-ui-protocol]] — `contrasts` 同属 Agent 协议栈，A2A 横向连 Agent，AG-UI 向上连前端
 - [[entra-agent-id]] — `uses` 跨 Agent 调用的工作负载身份与委派链需要独立的 Agent 身份体系承载
-- [[orchestrator-pattern-multi-agent]] — `constrains` 只有跨团队/跨框架的独立 Agent 才值得拆成 A2A 调用，同团队的编排留在框架内（候选）
 - [[agent-framework]] — `contrasts` 同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A
 - [[model-context-protocol]] — `contrasts` 四协议按方向分工：A2A 横向连 agent，MCP 向下连工具与数据
 
@@ -105,3 +104,4 @@ A2A 和微服务治理要解决的问题高度同构（发现、契约、调用�
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜改回候选 a2a-protocol `constrains` orchestrator-pattern-multi-agent｜—｜改为候选 [[a2a-protocol]] `constrains` [[orchestrator-pattern-multi-agent]]：方向与类型存疑，无 Claim（2026-12-25 用户确认）｜校验 9c44e19a
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜新增关系 a2a-protocol `contrasts` model-context-protocol｜—｜新增关系 [[a2a-protocol]] `contrasts` [[model-context-protocol]]：退役 mcp-vs-cli 对比边后补上与 MCP 本体节点的对比；由 agent-protocol-stack-c01 支撑｜校验 127af0a8
 - 2026-12-25 14:17｜人工（/edge-claims 确认）｜批准关系 [[a2a-protocol]] `uses` [[entra-agent-id]]｜—｜批准关系 [[a2a-protocol]] `uses` [[entra-agent-id]]：A2A 卡片只写怎么认证，身份靠 Entra Agent ID 这类外部身份（2026-12-25 用户确认）｜校验 127af0a8
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 a2a-protocol `constrains` orchestrator-pattern-multi-agent｜—｜退役 [[a2a-protocol]] `constrains` [[orchestrator-pattern-multi-agent]]：用户判断层面不同：编排在框架内，A2A 是 agent 之间的通信协议（2026-12-28 /evolve-wiki 逐条确认）｜校验 ab811ef5

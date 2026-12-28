@@ -87,6 +87,7 @@ related:
 - [[harness-engineering]] — `grounds` 生成-评估分离是 Harness 设计的核心架构原则
 - [[negative-feedback]] — `uses` 评估结果作为负反馈驱动生成修正
 - [[cost-per-task]] — `grounds` success 字段由接收方判定、验收口径与优化口径分开，是分离原则给 FinOps 度量设计的直接约束
+- [[feedback-loop]] — `uses` 分离出的评估结果要回灌进闭环、驱动修正才有意义
 
 ## 来源日记
 
@@ -114,3 +115,4 @@ related:
 
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[generation-evaluation-separation]] `grounds` [[harness-engineering]]｜—｜批准关系 [[generation-evaluation-separation]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d61b4e1e
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[generation-evaluation-separation]] `uses` [[negative-feedback]]｜—｜批准关系 [[generation-evaluation-separation]] `uses` [[negative-feedback]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 d61b4e1e
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜新增关系 generation-evaluation-separation `uses` feedback-loop｜—｜批准关系 [[generation-evaluation-separation]] `uses` [[feedback-loop]]：用户裁决反向：原 feedback-loop uses generation-evaluation-separation（2026-12-28 /evolve-wiki 逐条确认）｜校验 3589e9ff

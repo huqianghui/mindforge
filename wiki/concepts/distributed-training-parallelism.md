@@ -57,7 +57,6 @@ related:
 
 ## 关联概念
 
-- [[reinforcement-learning]] — `grounds` 大模型 RL 必须大规模训练，并行策略是其物理前提（候选）
 - [[rl-infra-framework-selection]] — `constrains` 训练后端 FSDP / Megatron 的适用规模直接决定 VERL 与 Slime 的取舍边界
 
 ## 来源日记
@@ -70,3 +69,4 @@ related:
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 distributed-training-parallelism `contrasts` prefix-caching｜—｜退役关系 [[distributed-training-parallelism]] `contrasts` [[prefix-caching]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 85bcd35d
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 distributed-training-parallelism `grounds` reinforcement-learning｜—｜改为候选 [[distributed-training-parallelism]] `grounds` [[reinforcement-learning]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 c2a169f4
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜去掉关系 distributed-training-parallelism `uses` hybrid-linear-attention-architecture｜—｜退役关系 [[distributed-training-parallelism]] `uses` [[hybrid-linear-attention-architecture]]：2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 15dfe05c
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 distributed-training-parallelism `grounds` reinforcement-learning｜—｜退役 [[distributed-training-parallelism]] `grounds` [[reinforcement-learning]]：并行是工程前提不是理论根基，层面不同；与 RL 的联系已由 verl / slime-rl-framework uses distributed-training-parallelism 表达（2026-12-28 /evolve-wiki 逐条确认）｜校验 e6728b4c

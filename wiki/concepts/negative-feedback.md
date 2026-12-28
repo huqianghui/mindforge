@@ -62,7 +62,6 @@ related:
 - [[cybernetics-agent-design]] — `part-of` 负反馈是控制论三大机制之一
 - [[harness-engineering]] — `grounds` 负反馈是 Harness 约束系统的理论基础
 - [[feedback-loop]] — `is-a` 一种以缩小偏差为目标的反馈闭环，是闭环稳定的核心驱动
-- [[agent-loop-architecture]] — `uses` Agent Loop 的每次迭代都是一次负反馈修正（候选）
 - [[loop-engineering]] — `grounds` verifier 上限 = 控制器上限是负反馈控制论的直接推论
 
 ## 来源日记
@@ -79,3 +78,4 @@ related:
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[negative-feedback]] `grounds` [[harness-engineering]]｜—｜批准关系 [[negative-feedback]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 27cffd7a
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜批准关系 [[negative-feedback]] `grounds` [[loop-engineering]]｜—｜批准关系 [[negative-feedback]] `grounds` [[loop-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 27cffd7a
 - 2026-12-25 14:44｜人工（/edge-claims 确认）｜改回候选 negative-feedback `uses` agent-loop-architecture｜—｜改为候选 [[negative-feedback]] `uses` [[agent-loop-architecture]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 5b3fcc67
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 negative-feedback `uses` agent-loop-architecture｜—｜退役 [[negative-feedback]] `uses` [[agent-loop-architecture]]：方向反了，改为 agent-loop-architecture implements negative-feedback（2026-12-28 /evolve-wiki 逐条确认）｜校验 ce5b3a7c

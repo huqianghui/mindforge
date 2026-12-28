@@ -97,6 +97,7 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - [[meta-harness]] — `contrasts` 同称"harness 之外的一层"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层（候选）
 - [[ai-gateway]] — `uses` 会话身份由控制面绑定，网关按 Pod → 会话 → 应用回查
 - [[foundry-agent-type-selection]] — `constrains` 选 AKS 自建就要自己写并长期维护会话控制面，这笔成本约束了选型
+- [[relationship-based-access-control]] — `uses` 控制器把应用定义、批准对象、资源声明投影成关系元组，每轮按当前关系重算权限
 
 ## 来源日记
 
@@ -124,3 +125,4 @@ Agent 会话控制面是 agent runtime 里位于沙箱之外、负责驱动 harn
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[durable-execution]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[durable-execution]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 3b94c3bf
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-session-control-plane `uses` harness-portability-spectrum｜—｜改为候选 [[agent-session-control-plane]] `uses` [[harness-portability-spectrum]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 da0154a6
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-session-control-plane]] `uses` [[reconciliation-loop]]｜—｜批准关系 [[agent-session-control-plane]] `uses` [[reconciliation-loop]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 da0154a6
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜新增关系 agent-session-control-plane `uses` relationship-based-access-control｜—｜批准关系 [[agent-session-control-plane]] `uses` [[relationship-based-access-control]]：用户裁决反向：原 relationship-based-access-control uses agent-session-control-plane（2026-12-28 /evolve-wiki 逐条确认）｜校验 62439d83

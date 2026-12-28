@@ -53,7 +53,7 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 - [[harness-engineering]] — `implements` 用进程级 Context 隔离、任务委派与结构化通信落实 Harness 设计
 - [[claude-code-extension-system]] — `uses` Agent 是扩展体系的第三层
 - [[code-reuse-in-agent-era]] — `constrains` Subagent 上下文隔离加剧了复用困难
-- [[model-routing]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制（候选）
+- [[model-routing]] — `contrasts` Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制
 - [[code-reuse-four-layer-defense]] — `constrains` Subagent 的上下文隔离加剧了复用困难，四层防线要应对这一点
 
 ## 来源日记
@@ -70,3 +70,4 @@ Claude Code 中 Agent 和 Subagent 是同一事物的两面——在 `.claude/ag
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[claude-code-agent-subagent]] `constrains` [[code-reuse-in-agent-era]]｜—｜批准关系 [[claude-code-agent-subagent]] `constrains` [[code-reuse-in-agent-era]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 ead96674
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 claude-code-agent-subagent `contrasts` model-routing｜—｜改为候选 [[claude-code-agent-subagent]] `contrasts` [[model-routing]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e41b629d
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[claude-code-agent-subagent]] `uses` [[claude-code-extension-system]]｜—｜批准关系 [[claude-code-agent-subagent]] `uses` [[claude-code-extension-system]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 e41b629d
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜批准关系 claude-code-agent-subagent `contrasts` model-routing｜—｜批准关系 [[claude-code-agent-subagent]] `contrasts` [[model-routing]]：按 agent 固定配模型 vs 按 task 动态路由，两种粒度二选一（2026-12-28 /evolve-wiki 逐条确认）｜校验 ead96674

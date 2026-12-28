@@ -58,7 +58,6 @@ related:
 ## 关联概念
 
 - [[harness-engineering]] — `grounds` 反馈闭环是 Harness 认知系统（L6 Eval）的核心
-- [[generation-evaluation-separation]] — `uses` 分离的评估环节是闭环的关键节点（候选）
 
 ## 来源日记
 
@@ -73,3 +72,4 @@ related:
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]｜—｜批准关系 [[feedback-loop]] `grounds` [[harness-engineering]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f988c844
 - 2026-12-25 14:33｜人工（/edge-claims 确认）｜改回候选 feedback-loop `uses` generation-evaluation-separation｜—｜改为候选 [[feedback-loop]] `uses` [[generation-evaluation-separation]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 9f185aa0
 - 2026-12-28 10:12｜人工（用户裁决，Claude Code 执行）｜去掉关系 feedback-loop `uses` negative-feedback｜—｜冲突检测边层面问题裁决（2026-12-28）：用户确认 negative-feedback is-a feedback-loop，父类 uses 子类读不通，删去｜校验 314babe2
+- 2026-12-28 10:43｜人工（/edge-claims 确认）｜去掉候选 feedback-loop `uses` generation-evaluation-separation｜—｜退役 [[feedback-loop]] `uses` [[generation-evaluation-separation]]：方向反了，改为 generation-evaluation-separation uses feedback-loop（2026-12-28 /evolve-wiki 逐条确认）｜校验 c01ece0c
