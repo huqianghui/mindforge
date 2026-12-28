@@ -2,12 +2,12 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 881,
+    "links": 779,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
     "claim_links": 32,
-    "links_with_evidence": 301,
+    "links_with_evidence": 263,
     "categories": 16
   },
   "nodes": [
@@ -722,11 +722,6 @@
               "source": "a2ui-protocol",
               "relation_type": "contrasts",
               "target": "ag-ui-protocol"
-            },
-            {
-              "source": "ag-ui-protocol",
-              "relation_type": "contrasts",
-              "target": "a2ui-protocol"
             }
           ],
           "relations": []
@@ -1040,11 +1035,6 @@
           ],
           "review": "",
           "about_relations": [
-            {
-              "source": "aca-sandboxes",
-              "relation_type": "contrasts",
-              "target": "harness-terminal-sandbox"
-            },
             {
               "source": "harness-terminal-sandbox",
               "relation_type": "contrasts",
@@ -1723,11 +1713,6 @@
           "review": "2026-11-22 确认——依据：[AG-UI Overview](https://docs.ag-ui.com/introduction)：官方三层表——Agent↔User 为 AG-UI、Agent↔Tools & Data 为 MCP、Agent↔Agent 为 A2A",
           "about_relations": [
             {
-              "source": "ag-ui-protocol",
-              "relation_type": "contrasts",
-              "target": "a2a-protocol"
-            },
-            {
               "source": "a2a-protocol",
               "relation_type": "contrasts",
               "target": "ag-ui-protocol"
@@ -1930,11 +1915,6 @@
           ],
           "review": "2026-12-28 修订——依据：[AG-UI README](https://github.com/ag-ui-protocol/ag-ui/blob/main/README.md)、[A2UI 官网](https://a2ui.org/)、[AG-UI Tools](https://github.com/ag-ui-protocol/ag-ui/blob/main/docs/concepts/tools.mdx)",
           "about_relations": [
-            {
-              "source": "ag-ui-protocol",
-              "relation_type": "contrasts",
-              "target": "a2ui-protocol"
-            },
             {
               "source": "a2ui-protocol",
               "relation_type": "contrasts",
@@ -2561,11 +2541,6 @@
               "source": "agent-harness",
               "relation_type": "contrasts",
               "target": "agent-runtime"
-            },
-            {
-              "source": "agent-runtime",
-              "relation_type": "contrasts",
-              "target": "agent-harness"
             }
           ],
           "relations": []
@@ -3023,11 +2998,6 @@
           ],
           "review": "",
           "about_relations": [
-            {
-              "source": "agent-infra-three-layers",
-              "relation_type": "contrasts",
-              "target": "agent-harness"
-            },
             {
               "source": "agent-harness",
               "relation_type": "contrasts",
@@ -3538,11 +3508,6 @@
               "source": "agent-lightning",
               "relation_type": "contrasts",
               "target": "slime-rl-framework"
-            },
-            {
-              "source": "slime-rl-framework",
-              "relation_type": "contrasts",
-              "target": "agent-lightning"
             },
             {
               "source": "slime-rl-framework",
@@ -6919,11 +6884,6 @@
           "review": "2026-12-28 确认——依据：[Security | VS Code agents](https://code.visualstudio.com/docs/agents/run/security)、[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview)、[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
           "about_relations": [
             {
-              "source": "agent-sandbox",
-              "relation_type": "contrasts",
-              "target": "harness-terminal-sandbox"
-            },
-            {
               "source": "harness-terminal-sandbox",
               "relation_type": "contrasts",
               "target": "agent-sandbox"
@@ -9990,11 +9950,6 @@
               "target": "owl"
             },
             {
-              "source": "owl",
-              "relation_type": "contrasts",
-              "target": "apache-ossie"
-            },
-            {
               "source": "apache-ossie",
               "relation_type": "implements",
               "target": "semantic-layer"
@@ -10080,11 +10035,6 @@
               "source": "apache-ossie",
               "relation_type": "contrasts",
               "target": "owl"
-            },
-            {
-              "source": "owl",
-              "relation_type": "contrasts",
-              "target": "apache-ossie"
             }
           ],
           "relations": []
@@ -10239,11 +10189,6 @@
               "source": "apache-ossie",
               "relation_type": "contrasts",
               "target": "owl"
-            },
-            {
-              "source": "owl",
-              "relation_type": "contrasts",
-              "target": "apache-ossie"
             }
           ],
           "relations": []
@@ -10660,11 +10605,6 @@
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：APO SkillOpt 两段式",
           "about_relations": [
-            {
-              "source": "automatic-prompt-optimization",
-              "relation_type": "contrasts",
-              "target": "skillopt"
-            },
             {
               "source": "skillopt",
               "relation_type": "contrasts",
@@ -13433,11 +13373,6 @@
               "source": "clock-driven-rendering",
               "relation_type": "contrasts",
               "target": "frame-driven-rendering"
-            },
-            {
-              "source": "frame-driven-rendering",
-              "relation_type": "contrasts",
-              "target": "clock-driven-rendering"
             }
           ],
           "relations": []
@@ -15375,11 +15310,6 @@
           ],
           "review": "",
           "about_relations": [
-            {
-              "source": "computer-use",
-              "relation_type": "contrasts",
-              "target": "vision-language-action-model"
-            },
             {
               "source": "vision-language-action-model",
               "relation_type": "contrasts",
@@ -17437,7 +17367,7 @@
           "about_relations": [
             {
               "source": "copilot-managed-runtime",
-              "relation_type": "contrasts",
+              "relation_type": "implements",
               "target": "credential-out-of-sandbox"
             }
           ],
@@ -19796,11 +19726,6 @@
               "source": "data-flywheel",
               "relation_type": "contrasts",
               "target": "recursive-self-improvement"
-            },
-            {
-              "source": "recursive-self-improvement",
-              "relation_type": "contrasts",
-              "target": "data-flywheel"
             }
           ],
           "relations": []
@@ -19838,11 +19763,6 @@
               "source": "data-flywheel",
               "relation_type": "contrasts",
               "target": "recursive-self-improvement"
-            },
-            {
-              "source": "recursive-self-improvement",
-              "relation_type": "contrasts",
-              "target": "data-flywheel"
             }
           ],
           "relations": []
@@ -22023,11 +21943,6 @@
               "target": "pike-rag"
             },
             {
-              "source": "pike-rag",
-              "relation_type": "contrasts",
-              "target": "enterprise-ontology"
-            },
-            {
               "source": "enterprise-ontology",
               "relation_type": "grounds",
               "target": "rag-architecture-comparison"
@@ -23175,11 +23090,6 @@
               "source": "ephemeral-environment",
               "relation_type": "contrasts",
               "target": "testcontainers"
-            },
-            {
-              "source": "testcontainers",
-              "relation_type": "contrasts",
-              "target": "ephemeral-environment"
             }
           ],
           "relations": []
@@ -23550,11 +23460,6 @@
               "source": "fabric-iq",
               "relation_type": "contrasts",
               "target": "ontology-coverage-testing"
-            },
-            {
-              "source": "ontology-coverage-testing",
-              "relation_type": "contrasts",
-              "target": "fabric-iq"
             }
           ],
           "relations": []
@@ -23653,11 +23558,6 @@
           ],
           "review": "2026-12-16 核对——依据：Generate an ontology (preview) from semantic models https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models ：生成 \"Entity types … that match the tables\"、\"Properties\"、\"Relationship types … that follow relationships defined in the semantic model\"、\"Metrics on entity types based on DAX measures\"；\"After generating an ontology, complete these actions manually: … Review entity type keys and add any that are missing, especially for multi-key scenarios. Bind relationship types to data. Rename …\"、\"doesn't create properties for time series data automatically\"；Semantic views (preview) 概览 https://learn.microsoft.com/en-us/fabric/fundamentals/semantic-views-overview ：\"open YAML format based on Apache Ossie (incubating)\"、\"creates a read-only Direct Lake on OneLake semantic model for DAX execution\"、\"creating ontologies from the generated model aren't supported\"",
           "about_relations": [
-            {
-              "source": "fabric-iq",
-              "relation_type": "contrasts",
-              "target": "semantic-layer"
-            },
             {
               "source": "semantic-layer",
               "relation_type": "contrasts",
@@ -24381,11 +24281,6 @@
           ],
           "review": "2026-12-28 修订——依据：[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)、[Add a Foundry agent as a connected agent (Microsoft Copilot)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)、[Publish agents to Microsoft Copilot and Microsoft Teams](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)",
           "about_relations": [
-            {
-              "source": "foundry-agent-service",
-              "relation_type": "contrasts",
-              "target": "copilot-studio"
-            },
             {
               "source": "copilot-studio",
               "relation_type": "contrasts",
@@ -26315,11 +26210,6 @@
           "review": "2026-12-28 修订——依据：[Dynamic workflows](https://code.claude.com/docs/en/workflows)",
           "about_relations": [
             {
-              "source": "graph-engineering",
-              "relation_type": "contrasts",
-              "target": "agent-framework"
-            },
-            {
               "source": "agent-framework",
               "relation_type": "contrasts",
               "target": "graph-engineering"
@@ -26717,11 +26607,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "graphrag",
-              "relation_type": "contrasts",
-              "target": "enterprise-ontology"
-            },
-            {
               "source": "enterprise-ontology",
               "relation_type": "contrasts",
               "target": "graphrag"
@@ -26765,11 +26650,6 @@
           ],
           "review": "2026-12-06 确认——依据：arXiv 2501.11551v4 全文 Table 4~6：各数据集 dev 集随机抽 500 题，全部用 GPT-4（1106-Preview），GPT-4 判断正确性（抽样人工核对一致）；准确率 PIKE-RAG 87.60 / 82.00 / 59.60，GraphRAG Local 89.00 / 71.20 / 49.80；GraphRAG Local 的 EM 为 0.00 / 0.00 / 0.60",
           "about_relations": [
-            {
-              "source": "graphrag",
-              "relation_type": "contrasts",
-              "target": "pike-rag"
-            },
             {
               "source": "pike-rag",
               "relation_type": "contrasts",
@@ -26990,11 +26870,6 @@
               "source": "graphrag",
               "relation_type": "contrasts",
               "target": "agentic-rag"
-            },
-            {
-              "source": "agentic-rag",
-              "relation_type": "contrasts",
-              "target": "graphrag"
             }
           ],
           "relations": []
@@ -28910,11 +28785,6 @@
               "source": "hermes-agent",
               "relation_type": "contrasts",
               "target": "openclaw-agent-gateway"
-            },
-            {
-              "source": "openclaw-agent-gateway",
-              "relation_type": "contrasts",
-              "target": "hermes-agent"
             }
           ],
           "relations": []
@@ -30106,11 +29976,6 @@
           "review": "2026-12-28 确认——依据：[Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)、[AGC inference gateway | Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/how-to-inference-gateway)",
           "about_relations": [
             {
-              "source": "inference-routing",
-              "relation_type": "contrasts",
-              "target": "ai-gateway"
-            },
-            {
               "source": "ai-gateway",
               "relation_type": "contrasts",
               "target": "inference-routing"
@@ -30866,11 +30731,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "kata-containers",
-              "relation_type": "contrasts",
-              "target": "aca-sandboxes"
-            },
-            {
               "source": "aca-sandboxes",
               "relation_type": "contrasts",
               "target": "kata-containers"
@@ -31117,11 +30977,6 @@
           ],
           "review": "",
           "about_relations": [
-            {
-              "source": "llm-as-a-judge",
-              "relation_type": "contrasts",
-              "target": "end-of-turn-detection"
-            },
             {
               "source": "end-of-turn-detection",
               "relation_type": "contrasts",
@@ -31458,13 +31313,8 @@
               "target": "llm-serving"
             },
             {
-              "source": "llm-serving",
-              "relation_type": "grounds",
-              "target": "cost-per-task"
-            },
-            {
               "source": "cost-per-task",
-              "relation_type": "uses",
+              "relation_type": "grounds",
               "target": "llm-serving"
             }
           ],
@@ -31573,11 +31423,6 @@
               "source": "llm-wiki",
               "relation_type": "contrasts",
               "target": "rag-architecture-comparison"
-            },
-            {
-              "source": "rag-architecture-comparison",
-              "relation_type": "contrasts",
-              "target": "llm-wiki"
             }
           ],
           "relations": []
@@ -31646,11 +31491,6 @@
               "source": "llm-wiki",
               "relation_type": "contrasts",
               "target": "rag-architecture-comparison"
-            },
-            {
-              "source": "rag-architecture-comparison",
-              "relation_type": "contrasts",
-              "target": "llm-wiki"
             }
           ],
           "relations": []
@@ -33032,11 +32872,6 @@
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：environment-agnostic SkillOpt",
           "about_relations": [
-            {
-              "source": "method-agnostic",
-              "relation_type": "contrasts",
-              "target": "environment-agnostic"
-            },
             {
               "source": "environment-agnostic",
               "relation_type": "contrasts",
@@ -35600,11 +35435,6 @@
           "review": "2026-12-14 核对——依据：arXiv 2412.15235v1 表 1（GPT-4o：大豆上下文召回 RAG 0.22、RAPTOR 0.54、GraphRAG 0.41、OG-RAG 0.84；小麦 0.14 / 0.85 / 0.78 / 0.95；新闻 RAPTOR 与 OG-RAG 均 0.82，GraphRAG 一天内未跑完）、表 3（大豆预处理 29.6 秒 vs RAPTOR 71.7、GraphRAG 157）、表 4（16 人核对：43.5 秒 vs 61.2 秒，支持度 3.46 vs 2.67）、表 5（规则推理 10 道题）；问题由 RAGAS 生成、指标由 GPT-4o 评判",
           "about_relations": [
             {
-              "source": "og-rag",
-              "relation_type": "contrasts",
-              "target": "graphrag"
-            },
-            {
               "source": "graphrag",
               "relation_type": "contrasts",
               "target": "og-rag"
@@ -35701,19 +35531,9 @@
           "review": "2026-12-14 核对——依据：PIKE-RAG arXiv 2501.11551 v1~v4 全文均无\"OG-RAG / Ontology-Grounded / ontology / hypergraph\"；microsoft/PIKE-RAG 仓库 222 个文件名无相关项；OG-RAG EMNLP 2025 正式版（aclanthology 2025.emnlp-main.1674）未引用 PIKE-RAG，只把 SiReRAG 列为同期工作；两者都以 GraphRAG（Edge 等，arXiv 2404.16130）为基线",
           "about_relations": [
             {
-              "source": "og-rag",
-              "relation_type": "contrasts",
-              "target": "graphrag"
-            },
-            {
               "source": "graphrag",
               "relation_type": "contrasts",
               "target": "og-rag"
-            },
-            {
-              "source": "og-rag",
-              "relation_type": "contrasts",
-              "target": "pike-rag"
             },
             {
               "source": "pike-rag",
@@ -36442,11 +36262,6 @@
               "source": "online-learning",
               "relation_type": "contrasts",
               "target": "reinforcement-learning"
-            },
-            {
-              "source": "reinforcement-learning",
-              "relation_type": "contrasts",
-              "target": "online-learning"
             }
           ],
           "relations": [
@@ -38447,11 +38262,6 @@
           "review": "2026-11-07 长效——依据：库内无矛盾（查过 wikilink、GraphRAG、实体消解：Notes/ 中 Graph-Engineering 文章）；33,000 美元为引用的第三方估算，未复核",
           "about_relations": [
             {
-              "source": "personal-knowledge-compiler",
-              "relation_type": "contrasts",
-              "target": "graphrag"
-            },
-            {
               "source": "graphrag",
               "relation_type": "contrasts",
               "target": "personal-knowledge-compiler"
@@ -38944,11 +38754,6 @@
               "source": "pike-rag",
               "relation_type": "contrasts",
               "target": "graphrag"
-            },
-            {
-              "source": "graphrag",
-              "relation_type": "contrasts",
-              "target": "pike-rag"
             }
           ],
           "relations": []
@@ -41809,11 +41614,6 @@
           "review": "",
           "about_relations": [
             {
-              "source": "recursive-self-improvement",
-              "relation_type": "contrasts",
-              "target": "data-flywheel"
-            },
-            {
               "source": "data-flywheel",
               "relation_type": "contrasts",
               "target": "recursive-self-improvement"
@@ -42255,11 +42055,6 @@
           "review": "2026-11-07 长效——依据：库内无矛盾：qmd search 关键词命中的仅为来源文章与本页自身（Notes/ wiki/ paper/ book/），无更新文章反驳",
           "about_relations": [
             {
-              "source": "reinforcement-learning",
-              "relation_type": "contrasts",
-              "target": "online-learning"
-            },
-            {
               "source": "online-learning",
               "relation_type": "contrasts",
               "target": "reinforcement-learning"
@@ -42359,11 +42154,6 @@
               "source": "reinforcement-learning",
               "relation_type": "contrasts",
               "target": "world-model"
-            },
-            {
-              "source": "world-model",
-              "relation_type": "contrasts",
-              "target": "reinforcement-learning"
             }
           ],
           "relations": []
@@ -42543,11 +42333,6 @@
           ],
           "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：sorted APO SFT 对称",
           "about_relations": [
-            {
-              "source": "rejection-sampling-finetuning",
-              "relation_type": "contrasts",
-              "target": "automatic-prompt-optimization"
-            },
             {
               "source": "automatic-prompt-optimization",
               "relation_type": "contrasts",
@@ -43840,11 +43625,6 @@
           "review": "2026-11-07 确认——依据：RTK 官方仓库 https://github.com/rtk-ai/rtk 称节省 60-90%（输入侧）；Caveman 官方仓库 https://github.com/juliusbrussee/caveman 压缩 output；作用于不同数据流。78% 为作者模拟值，未复核",
           "about_relations": [
             {
-              "source": "rtk-token-compression",
-              "relation_type": "contrasts",
-              "target": "caveman-token-compression"
-            },
-            {
               "source": "caveman-token-compression",
               "relation_type": "contrasts",
               "target": "rtk-token-compression"
@@ -44719,11 +44499,6 @@
               "source": "semantic-layer",
               "relation_type": "contrasts",
               "target": "fabric-iq"
-            },
-            {
-              "source": "fabric-iq",
-              "relation_type": "contrasts",
-              "target": "semantic-layer"
             }
           ],
           "relations": []
@@ -45833,11 +45608,6 @@
               "source": "skillopt",
               "relation_type": "contrasts",
               "target": "rejection-sampling-finetuning"
-            },
-            {
-              "source": "rejection-sampling-finetuning",
-              "relation_type": "contrasts",
-              "target": "skillopt"
             }
           ],
           "relations": []
@@ -45949,11 +45719,6 @@
               "source": "skillopt",
               "relation_type": "contrasts",
               "target": "automatic-prompt-optimization"
-            },
-            {
-              "source": "automatic-prompt-optimization",
-              "relation_type": "contrasts",
-              "target": "skillopt"
             }
           ],
           "relations": []
@@ -45991,11 +45756,6 @@
               "source": "skillopt",
               "relation_type": "contrasts",
               "target": "automatic-prompt-optimization"
-            },
-            {
-              "source": "automatic-prompt-optimization",
-              "relation_type": "contrasts",
-              "target": "skillopt"
             }
           ],
           "relations": []
@@ -46382,11 +46142,6 @@
               "source": "spatial-intelligence",
               "relation_type": "grounds",
               "target": "world-model"
-            },
-            {
-              "source": "world-model",
-              "relation_type": "uses",
-              "target": "spatial-intelligence"
             }
           ],
           "relations": []
@@ -53409,11 +53164,6 @@
           "review": "2026-12-28 确认——依据：[Use the Ontology Agent (Preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)、[Generate Ontology from Semantic Models](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models)",
           "about_relations": [
             {
-              "source": "ontology-coverage-testing",
-              "relation_type": "contrasts",
-              "target": "fabric-iq"
-            },
-            {
               "source": "fabric-iq",
               "relation_type": "contrasts",
               "target": "ontology-coverage-testing"
@@ -59106,11 +58856,6 @@
           "review": "2026-12-28 修订——依据：[Use interactive voice response in your agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/voice-agents-tools-knowledge-mcp)、[Real-time agents overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-realtime-voice-agents)、[Use the Call Center Voice Agent Accelerator](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-telephony)",
           "about_relations": [
             {
-              "source": "voice-agent-build-approach",
-              "relation_type": "contrasts",
-              "target": "copilot-studio"
-            },
-            {
               "source": "copilot-studio",
               "relation_type": "contrasts",
               "target": "voice-agent-build-approach"
@@ -59168,11 +58913,6 @@
           ],
           "review": "2026-12-28 确认——依据：[Text to speech avatar overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech-avatar/what-is-text-to-speech-avatar)、[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
           "about_relations": [
-            {
-              "source": "voice-agent-build-approach",
-              "relation_type": "contrasts",
-              "target": "copilot-studio"
-            },
             {
               "source": "copilot-studio",
               "relation_type": "contrasts",
@@ -59505,16 +59245,6 @@
       "support": "有依据"
     },
     {
-      "source": "aca-sandboxes",
-      "target": "harness-terminal-sandbox",
-      "relation_type": "contrasts",
-      "description": "套在里面会起不来",
-      "evidence": [
-        "aca-sandboxes-c07"
-      ],
-      "support": "有依据"
-    },
-    {
       "source": "action-chunking",
       "target": "vision-language-action-model",
       "relation_type": "part-of",
@@ -59554,15 +59284,6 @@
         "agent-sandbox-c18"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "actor-snapshot-scheduling",
-      "target": "agent-session-control-plane",
-      "relation_type": "part-of",
-      "description": "Durable 会话的暂停 / 恢复由会话控制面编排（候选）",
-      "support": "无依据",
-      "candidate": true,
-      "approved": true
     },
     {
       "source": "actor-snapshot-scheduling",
@@ -59641,27 +59362,6 @@
       "description": "AG-UI 是 Foundry \"custom protocols\" 之一，Microsoft Agent Framework 已支持",
       "evidence": [
         "azure-copilot-ecosystem-c07"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "ag-ui-protocol",
-      "target": "a2ui-protocol",
-      "relation_type": "contrasts",
-      "description": "AG-UI 管 Agent 与前端的事件交互，A2UI 管界面的声明式描述；AG-UI 是 A2UI 最常见的承载通道",
-      "evidence": [
-        "a2ui-protocol-c05",
-        "ag-ui-protocol-c05"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "ag-ui-protocol",
-      "target": "a2a-protocol",
-      "relation_type": "contrasts",
-      "description": "AG-UI 向上连前端，A2A 横向连其他 Agent",
-      "evidence": [
-        "ag-ui-protocol-c01"
       ],
       "support": "有依据"
     },
@@ -59768,13 +59468,6 @@
     },
     {
       "source": "agent-framework",
-      "target": "a2a-protocol",
-      "relation_type": "contrasts",
-      "description": "同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A",
-      "support": "有依据"
-    },
-    {
-      "source": "agent-framework",
       "target": "agent-protocol-stack",
       "relation_type": "contrasts",
       "description": "协议之后 framework 可互换",
@@ -59852,16 +59545,6 @@
       ],
       "support": "有依据",
       "approved": true
-    },
-    {
-      "source": "agent-infra-three-layers",
-      "target": "agent-harness",
-      "relation_type": "contrasts",
-      "description": "harness 不单列一层，是 framework 搭出的成品、runtime 托管的进程",
-      "evidence": [
-        "agent-infra-three-layers-c02"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "agent-infra-three-layers",
@@ -59947,14 +59630,6 @@
         "agent-lightning-c10"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "agent-lightning",
-      "target": "skillopt",
-      "relation_type": "contrasts",
-      "description": "权重级（policy/θ，需 GPU）vs 文本级（context/外部状态，冻结/可迁移）的互补层，可叠加",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "agent-lightning",
@@ -60074,14 +59749,6 @@
     },
     {
       "source": "agent-platform",
-      "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "framework 不管注册与治理",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "agent-platform",
       "target": "agent-infra-three-layers",
       "relation_type": "part-of",
       "description": "三层中的 Platform 层",
@@ -60096,14 +59763,6 @@
       "target": "agent-runtime",
       "relation_type": "part-of",
       "description": "runtime 对外、对下的协议面",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "agent-protocol-stack",
-      "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "协议之后 framework 可互换",
       "support": "无依据",
       "approved": true
     },
@@ -60151,24 +59810,6 @@
       "target": "entra-agent-id",
       "relation_type": "uses",
       "description": "agent 身份：runtime 里 agent 以谁的身份行事",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "agent-runtime",
-      "target": "agent-harness",
-      "relation_type": "contrasts",
-      "description": "harness 面向模型、runtime 面向基础设施",
-      "evidence": [
-        "agent-harness-c03"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "agent-runtime",
-      "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "逻辑 vs 设施",
       "support": "无依据",
       "approved": true
     },
@@ -60261,14 +59902,6 @@
     },
     {
       "source": "agent-sandbox",
-      "target": "copilot-managed-runtime",
-      "relation_type": "contrasts",
-      "description": "同为\"沙箱只有一个受控出口\"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "agent-sandbox",
       "target": "ai-gateway",
       "relation_type": "uses",
       "description": "出站只剩一条路，路上的判断在网关",
@@ -60285,13 +59918,9 @@
     },
     {
       "source": "agent-sandbox",
-      "target": "harness-terminal-sandbox",
-      "relation_type": "contrasts",
-      "description": "本机上的策略级终端沙箱，不是 VM",
-      "evidence": [
-        "agent-sandbox-c24"
-      ],
-      "support": "有依据"
+      "target": "copilot-managed-runtime",
+      "relation_type": "untyped",
+      "description": ""
     },
     {
       "source": "agent-session-control-plane",
@@ -60469,16 +60098,6 @@
     },
     {
       "source": "agentic-rag",
-      "target": "graphrag",
-      "relation_type": "contrasts",
-      "description": "改查询 vs 改知识：GraphRAG 从第 ① 环重做，Agentic RAG 不碰知识",
-      "evidence": [
-        "graphrag-c09"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "agentic-rag",
       "target": "agent-platform",
       "relation_type": "uses",
       "description": "Multi-Agent 结构里 Agent 以谁的身份访问业务系统、怎么观测，归平台层治理（候选）",
@@ -60547,14 +60166,6 @@
         "ai-gateway-c13"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "ai-gateway",
-      "target": "agent-sandbox",
-      "relation_type": "constrains",
-      "description": "沙箱网络策略只放行到网关，网关才是\"出站唯一一条路\"上的判断点",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "ai-gateway",
@@ -60627,14 +60238,6 @@
         "ai-native-design-tools-c04"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "ai-skill-formation",
-      "target": "one-person-team",
-      "relation_type": "contrasts",
-      "description": "技能形成影响与一人团队模式的张力（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "ai-skill-formation",
@@ -60788,29 +60391,9 @@
     },
     {
       "source": "automatic-prompt-optimization",
-      "target": "skillopt",
-      "relation_type": "contrasts",
-      "description": "同为文本空间优化，但 APO 优化一次性 prompt、无优化器纪律；SkillOpt 优化持久 skill artifact 且带 validation gate/bounded LR/rejected buffer/slow-meta 四块纪律",
-      "evidence": [
-        "automatic-prompt-optimization-c06",
-        "skillopt-c06",
-        "skillopt-c07"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "automatic-prompt-optimization",
       "target": "generation-evaluation-separation",
       "relation_type": "uses",
       "description": "Judge 打分与 Critic 诊断/生成分离，是生成-评估分离原则的体现",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "automatic-prompt-optimization",
-      "target": "reinforcement-learning",
-      "relation_type": "contrasts",
-      "description": "APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号进 policy gradient",
       "support": "无依据",
       "approved": true
     },
@@ -60851,14 +60434,6 @@
       "description": "AutoResearch 体现了 Bitter Lesson 的\"计算胜过人工知识\"原则（候选）",
       "support": "无依据",
       "candidate": true
-    },
-    {
-      "source": "autoresearch",
-      "target": "loop-engineering",
-      "relation_type": "contrasts",
-      "description": "AutoResearch 是 Loop Engineering 外循环里可插拔的\"单任务执行内核\"之一，区别于 Ralph Loop 在于 selection 机制",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "azure-copilot-ecosystem",
@@ -60945,7 +60520,7 @@
       "source": "cascaded-pipeline",
       "target": "voice-live-agent",
       "relation_type": "implements",
-      "description": "Voice Live Agent 基于级联流水线构建",
+      "description": "Voice Live 挂级联类模型时就是级联流水线；也可挂 realtime 端到端或混合式",
       "evidence": [
         "voice-live-agent-c01"
       ],
@@ -60964,14 +60539,6 @@
       "target": "turn-taking",
       "relation_type": "uses",
       "description": "Turn Detection 是级联流水线的关键环节",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "cascaded-pipeline",
-      "target": "voice-activity-detection",
-      "relation_type": "uses",
-      "description": "VAD 是 Speech In 一步的关键子技术",
       "support": "无依据",
       "approved": true
     },
@@ -61102,14 +60669,6 @@
       "target": "code-reuse-in-agent-era",
       "relation_type": "constrains",
       "description": "Subagent 上下文隔离加剧了复用困难",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "claude-code-agent-subagent",
-      "target": "model-routing",
-      "relation_type": "contrasts",
-      "description": "Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制",
       "support": "无依据",
       "approved": true
     },
@@ -61355,16 +60914,6 @@
         "computer-use-c16"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "computer-use",
-      "target": "vision-language-action-model",
-      "relation_type": "contrasts",
-      "description": "同为\"模型操作世界\"，输出问题形状相反：离散命令+确定性执行器 vs 连续多峰控制信号",
-      "evidence": [
-        "computer-use-c25"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "confidence-calibration",
@@ -61620,14 +61169,6 @@
     },
     {
       "source": "contract-testing",
-      "target": "testcontainers",
-      "relation_type": "contrasts",
-      "description": "契约测试验证接口契约，Testcontainers 验证真实依赖协作，两者互补",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "contract-testing",
       "target": "harness-quality-gate",
       "relation_type": "part-of",
       "description": "契约测试是质量门禁测试层的一部分",
@@ -61673,21 +61214,14 @@
     },
     {
       "source": "copilot-managed-runtime",
-      "target": "agent-sandbox",
-      "relation_type": "contrasts",
-      "description": "同为\"沙箱只有一个受控出口\"，前者是浏览器宿主中介（iframe + CSP + JSON-RPC），本页是 egress 代理注入凭据",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "copilot-managed-runtime",
       "target": "credential-out-of-sandbox",
-      "relation_type": "contrasts",
-      "description": "同为\"沙箱只有一个受控出口\"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主",
+      "relation_type": "implements",
+      "description": "用浏览器宿主中介（两层 iframe + CSP + JSON-RPC 唯一出口）实现\"凭据不进沙箱、只在受控出口注入\"",
       "evidence": [
         "copilot-managed-runtime-c03"
       ],
-      "support": "有依据"
+      "support": "有依据",
+      "approved": true
     },
     {
       "source": "copilot-managed-runtime",
@@ -61822,12 +61356,13 @@
     {
       "source": "cost-per-task",
       "target": "llm-serving",
-      "relation_type": "uses",
-      "description": "推理成本归因最终落到每成功任务成本",
+      "relation_type": "grounds",
+      "description": "推理服务的选型与成本归因，最终要比到每成功任务成本",
       "evidence": [
         "llm-serving-c04"
       ],
-      "support": "依据弱"
+      "support": "依据弱",
+      "approved": true
     },
     {
       "source": "cost-per-task",
@@ -61910,13 +61445,6 @@
     },
     {
       "source": "credential-out-of-sandbox",
-      "target": "copilot-managed-runtime",
-      "relation_type": "contrasts",
-      "description": "同为\"沙箱只有一个受控出口\"，那边是浏览器宿主中介（iframe + CSP + JSON-RPC），这边以 egress 代理注入凭据为主",
-      "support": "有依据"
-    },
-    {
-      "source": "credential-out-of-sandbox",
       "target": "entra-agent-id",
       "relation_type": "uses",
       "description": "下游身份是平台、用户还是 agent 自己，由令牌服务按会话换取",
@@ -61972,14 +61500,6 @@
         "harness-engineering-c10"
       ],
       "support": "依据弱"
-    },
-    {
-      "source": "cybernetics-agent-design",
-      "target": "skill-runtime",
-      "relation_type": "contrasts",
-      "description": "Skill Runtime 对应控制论中缺位的 L5 状态观测层（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "cybernetics-agent-design",
@@ -62141,14 +61661,6 @@
       ],
       "support": "依据弱",
       "approved": true
-    },
-    {
-      "source": "durable-execution",
-      "target": "actor-snapshot-scheduling",
-      "relation_type": "contrasts",
-      "description": "前者让流程在执行者换掉后接着做，后者让执行单元在空闲时被换出；一个管故障、一个管密度（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "embodied-ai",
@@ -62403,17 +61915,6 @@
     },
     {
       "source": "fabric-iq",
-      "target": "semantic-layer",
-      "relation_type": "contrasts",
-      "description": "Power BI 语义模型管口径（DAX 度量），本体管实体与关系；从语义模型生成本体时度量变指标、公式仍归源模型",
-      "evidence": [
-        "fabric-iq-c08",
-        "semantic-layer-c06"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "fabric-iq",
       "target": "owl",
       "relation_type": "contrasts",
       "description": "Fabric IQ 的键只能是单值、复合身份要上游生成；OWL 用 hasKey 由推理机认同复合身份",
@@ -62508,16 +62009,6 @@
     },
     {
       "source": "foundry-agent-service",
-      "target": "copilot-studio",
-      "relation_type": "contrasts",
-      "description": "Copilot Studio 是 SaaS 构建产品，Foundry 是 PaaS 运行时，不在同一层，常分层组合",
-      "evidence": [
-        "foundry-agent-service-c04"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "foundry-agent-service",
       "target": "github-copilot",
       "relation_type": "uses",
       "description": "Foundry 托管 harness（`microsoft_copilot_preview`）用的就是 GitHub Copilot 的那套 Copilot harness",
@@ -62579,16 +62070,6 @@
       "target": "azure-copilot-ecosystem",
       "relation_type": "untyped",
       "description": ""
-    },
-    {
-      "source": "frame-driven-rendering",
-      "target": "clock-driven-rendering",
-      "relation_type": "contrasts",
-      "description": "同一个\"给定时间点算画面\"的库，时间点由外部帧号指定还是取自系统时钟；离线要每帧正确、实时要时长正确",
-      "evidence": [
-        "clock-driven-rendering-c04"
-      ],
-      "support": "有依据"
     },
     {
       "source": "frame-driven-rendering",
@@ -62672,13 +62153,6 @@
     },
     {
       "source": "github-copilot",
-      "target": "copilot-studio",
-      "relation_type": "contrasts",
-      "description": "同一套 Copilot harness，GitHub Copilot 面向编码与代码平台，Copilot Studio 面向低代码业务 agent",
-      "support": "有依据"
-    },
-    {
-      "source": "github-copilot",
       "target": "harness-engineering",
       "relation_type": "implements",
       "description": "VS Code、CLI、app 统一到同一个 harness，harness 决定 agent 表现",
@@ -62749,32 +62223,6 @@
       "description": "经 Private 通道每个新连接多约 1 秒、每请求多约 300~400 ms，直接压缩实时语音的首字节预算",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "global-workspace-llm",
-      "target": "claude-code-memory-system",
-      "relation_type": "contrasts",
-      "description": "外置记忆（文件/上下文）与模型内生工作空间（J-space）是两种不同层次的\"状态保持\"（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "global-workspace-llm",
-      "target": "conjugate-transformation",
-      "relation_type": "contrasts",
-      "description": "共轭变换在表示层外部做投影设计，J-lens 在模型内部读出表示的输出投影——同为\"换基读表示\"思路（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "graph-engineering",
-      "target": "agent-framework",
-      "relation_type": "contrasts",
-      "description": "LangGraph 时代的静态图 vs 模型现写的一次性图",
-      "evidence": [
-        "graph-engineering-c02"
-      ],
-      "support": "有依据"
     },
     {
       "source": "graph-engineering",
@@ -62861,16 +62309,6 @@
     },
     {
       "source": "graphrag",
-      "target": "enterprise-ontology",
-      "relation_type": "contrasts",
-      "description": "有内容没栏目 vs 有栏目没内容；接起来的方向是让抽取按本体的栏目填",
-      "evidence": [
-        "graphrag-c02"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "graphrag",
       "target": "personal-knowledge-compiler",
       "relation_type": "contrasts",
       "description": "模型抽取、关系无类型的图 vs 自己写出来、九类关系各带描述的 wiki 图",
@@ -62878,17 +62316,6 @@
         "personal-knowledge-compiler-c07"
       ],
       "support": "无依据"
-    },
-    {
-      "source": "graphrag",
-      "target": "pike-rag",
-      "relation_type": "contrasts",
-      "description": "都重做知识加工：GraphRAG 写整体结构、答案综述式；PIKE 写\"知识怎么被找到\"、答案短而确定",
-      "evidence": [
-        "graphrag-c03",
-        "pike-rag-c06"
-      ],
-      "support": "有依据"
     },
     {
       "source": "graphrag",
@@ -62929,16 +62356,8 @@
     },
     {
       "source": "harness-engineering",
-      "target": "bitter-lesson",
-      "relation_type": "contrasts",
-      "description": "Harness Engineering 是人类知识编码的现代形式，可能面临 Bitter Lesson 挑战",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "harness-engineering",
       "target": "one-person-team",
-      "relation_type": "produces",
+      "relation_type": "grounds",
       "description": "Harness Engineering 是实现一人团队的技术基础",
       "support": "无依据",
       "approved": true
@@ -62954,7 +62373,7 @@
     {
       "source": "harness-engineering",
       "target": "cybernetics-harness-design-sheet",
-      "relation_type": "produces",
+      "relation_type": "uses",
       "description": "控制论 Design Sheet 是 Harness 设计流程的前置检查工具",
       "support": "无依据",
       "approved": true
@@ -62982,14 +62401,6 @@
       "description": "harness + runtime 共同决定 skill 声明的依赖是否被满足，scripts 层可移植性受 runtime 约束",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "harness-engineering",
-      "target": "agent-infra-three-layers",
-      "relation_type": "contrasts",
-      "description": "harness 是贯穿 Framework 与 Runtime 的工程方法，三层划分讲的是部署层次（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "harness-engineering",
@@ -63054,22 +62465,6 @@
     },
     {
       "source": "harness-quality-gate",
-      "target": "testcontainers",
-      "relation_type": "uses",
-      "description": "Step 4 集成测试的核心工具",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "harness-quality-gate",
-      "target": "cybernetics-harness-design-sheet",
-      "relation_type": "contrasts",
-      "description": "质量门禁关注运行时检查，Design Sheet 关注设计时检查",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "harness-quality-gate",
       "target": "fitness-functions",
       "relation_type": "implements",
       "description": "架构验证、性能测试等自动检查落实适应度函数的理念",
@@ -63099,14 +62494,6 @@
     },
     {
       "source": "harness-terminal-sandbox",
-      "target": "kata-containers",
-      "relation_type": "contrasts",
-      "description": "不是虚拟机",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "harness-terminal-sandbox",
       "target": "aca-sandboxes",
       "relation_type": "contrasts",
       "description": "在 microVM 里套一层会起不来",
@@ -63132,14 +62519,6 @@
         "hermes-agent-c05"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "hermes-agent",
-      "target": "agent-zero",
-      "relation_type": "contrasts",
-      "description": "三种 Agent 哲学光谱中的极端自主端",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "hermes-agent",
@@ -63280,16 +62659,6 @@
     },
     {
       "source": "inference-routing",
-      "target": "ai-gateway",
-      "relation_type": "contrasts",
-      "description": "推理路由在自托管副本之间选 Pod，AI 网关在模型与供应商之间选端点、管会话与限流",
-      "evidence": [
-        "inference-routing-c09"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "inference-routing",
       "target": "model-routing",
       "relation_type": "contrasts",
       "description": "模型路由选用哪个模型，推理路由在同一模型的副本之间选落点",
@@ -63344,16 +62713,6 @@
     },
     {
       "source": "kata-containers",
-      "target": "aca-sandboxes",
-      "relation_type": "contrasts",
-      "description": "同一个 VMM，一个是 Kubernetes 管 VM，一个是沙箱系统直接管 microVM",
-      "evidence": [
-        "kata-containers-c05"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "kata-containers",
       "target": "harness-terminal-sandbox",
       "relation_type": "contrasts",
       "description": "VM 级边界 vs 本机上的策略级限制",
@@ -63388,16 +62747,6 @@
     },
     {
       "source": "llm-as-a-judge",
-      "target": "end-of-turn-detection",
-      "relation_type": "contrasts",
-      "description": "EOU 小模型（几十 ms、不知任务）与 LLM judge（几百 ms、知道任务）叠放不替代",
-      "evidence": [
-        "llm-as-a-judge-c06"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "llm-as-a-judge",
       "target": "system-one-model",
       "relation_type": "contrasts",
       "description": "两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）",
@@ -63405,14 +62754,6 @@
         "llm-as-a-judge-c07"
       ],
       "support": "依据弱"
-    },
-    {
-      "source": "llm-as-a-judge",
-      "target": "video-model-test-plan",
-      "relation_type": "constrains",
-      "description": "视频复测里机器评审只能给相对偏好，可用性门槛要由人工定",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "llm-serving",
@@ -63427,32 +62768,6 @@
       "target": "model-routing",
       "relation_type": "constrains",
       "description": "缓存不跨模型共享，限制了上层的路由粒度",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "llm-serving",
-      "target": "cost-per-task",
-      "relation_type": "grounds",
-      "description": "最终比的是每成功任务成本",
-      "evidence": [
-        "llm-serving-c04"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "llm-serving",
-      "target": "agent-runtime",
-      "relation_type": "contrasts",
-      "description": "runtime 里的模型网关在前，推理服务在网关后面",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "llm-serving",
-      "target": "ai-gateway",
-      "relation_type": "contrasts",
-      "description": "网关认会话与限流，推理服务负责生成",
       "support": "无依据",
       "approved": true
     },
@@ -63582,22 +62897,6 @@
     },
     {
       "source": "mcp-vs-cli",
-      "target": "opencli",
-      "relation_type": "contrasts",
-      "description": "OpenCLI 为 CLI 路线提供标准化接口描述",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "mcp-vs-cli",
-      "target": "rtk-token-compression",
-      "relation_type": "contrasts",
-      "description": "RTK 选择 CLI 代理而非 MCP 协议，体现两条工具集成路线的不同取舍（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "mcp-vs-cli",
       "target": "context-engineering",
       "relation_type": "untyped",
       "description": ""
@@ -63674,14 +62973,6 @@
     },
     {
       "source": "meta-harness",
-      "target": "agent-session-control-plane",
-      "relation_type": "contrasts",
-      "description": "同称\"harness 之外的一层\"，meta-harness 是优化 harness 的离线外层搜索，本页是运行时驱动 harness 的平台层（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "meta-harness",
       "target": "agent-harness",
       "relation_type": "extends",
       "description": "把 harness 优化自动化为搜索问题：harness 本身成了被搜索、被改进的对象",
@@ -63709,29 +63000,11 @@
     },
     {
       "source": "method-agnostic",
-      "target": "verl",
-      "relation_type": "contrasts",
-      "description": "VERL 在 RL 引擎内部实现\"算法可插拔\"，是同一原则在更低一层的表达（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "method-agnostic",
       "target": "skillopt",
       "relation_type": "contrasts",
       "description": "environment-agnostic 是 method-agnostic 的环境侧孪生（换环境 vs 换算法）（候选）",
       "support": "无依据",
       "candidate": true
-    },
-    {
-      "source": "method-agnostic",
-      "target": "environment-agnostic",
-      "relation_type": "contrasts",
-      "description": "环境侧孪生：method-agnostic 解耦\"用什么方法优化\"（换算法只换槽位），environment-agnostic 解耦\"在什么任务上优化\"（接新环境只写 adapter）——同一 agnostic 原则的两个正交轴",
-      "evidence": [
-        "method-agnostic-c06"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "microsoft-iq",
@@ -63765,7 +63038,7 @@
       "source": "model-context-protocol",
       "target": "agent-runtime",
       "relation_type": "constrains",
-      "description": "暂停后 MCP 连接要重建",
+      "description": "沙箱暂停会断开 MCP 长连接与 stdio 子进程，恢复时要重建（2026-07-28 规范起协议本身无状态）",
       "evidence": [
         "model-context-protocol-c03"
       ],
@@ -63830,25 +63103,9 @@
     },
     {
       "source": "model-routing",
-      "target": "llm-serving",
-      "relation_type": "uses",
-      "description": "路由粒度受推理服务的缓存约束",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "model-routing",
       "target": "rtk-token-compression",
       "relation_type": "contrasts",
       "description": "RTK 压缩工具输出（减 token 数量），模型路由降 token 单价，两条正交轴可叠加",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "model-routing",
-      "target": "caveman-token-compression",
-      "relation_type": "contrasts",
-      "description": "Caveman 压缩 LLM 输出（减 token 数量），模型路由不动内容只换便宜模型执行",
       "support": "无依据",
       "approved": true
     },
@@ -63956,14 +63213,6 @@
     },
     {
       "source": "oa-rag",
-      "target": "og-rag",
-      "relation_type": "contrasts",
-      "description": "多轮查询本体本身与推理结果 vs 用本体整理文档事实、一次检索",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "oa-rag",
       "target": "enterprise-ontology",
       "relation_type": "uses",
       "description": "依赖现成的领域本体；企业落地前要先建模",
@@ -63988,27 +63237,6 @@
       "description": "本体在这里只当抽取模板：规定一条事实由哪些字段组成",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "og-rag",
-      "target": "graphrag",
-      "relation_type": "contrasts",
-      "description": "结构由人定 vs LLM 通用抽取；整组事实召回 vs 实体邻域与社区报告",
-      "evidence": [
-        "og-rag-c05",
-        "og-rag-c07"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "og-rag",
-      "target": "pike-rag",
-      "relation_type": "contrasts",
-      "description": "同为对 GraphRAG 短板的回应：人用本体定结构 vs LLM 从语料归纳结构；彼此无引用",
-      "evidence": [
-        "og-rag-c07"
-      ],
-      "support": "有依据"
     },
     {
       "source": "og-rag",
@@ -64090,14 +63318,6 @@
     },
     {
       "source": "online-learning",
-      "target": "harness-engineering",
-      "relation_type": "contrasts",
-      "description": "Harness 是外部控制器不改参数，在线学习把控制器写进模型内部改参数；伪在线学习（memory/RAG/reflection）本质仍是 harness",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "online-learning",
       "target": "agent-harness",
       "relation_type": "contrasts",
       "description": "学习改模型参数、harness 不改；分界看学到的结果存在哪里",
@@ -64143,14 +63363,6 @@
     },
     {
       "source": "ontology-philosophy",
-      "target": "enterprise-ontology",
-      "relation_type": "grounds",
-      "description": "哲学本体论在企业数据平台中的工程应用",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "ontology-philosophy",
       "target": "owl",
       "relation_type": "grounds",
       "description": "计算机本体论把\"关于存在的追问\"收窄成某个领域的形式化规范，OWL 是写这份规范的语言",
@@ -64162,32 +63374,6 @@
       "target": "agent-loop-architecture",
       "relation_type": "uses",
       "description": "Agent 网关的核心仍是 Agent Loop",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "openclaw-agent-gateway",
-      "target": "hermes-agent",
-      "relation_type": "contrasts",
-      "description": "两个自托管 agent 产品二选一：都是每台主机一个常驻 gateway，OpenClaw 另有设备 Node 接入",
-      "evidence": [
-        "hermes-agent-c05"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "openclaw-agent-gateway",
-      "target": "agent-zero",
-      "relation_type": "contrasts",
-      "description": "三种 Agent 哲学光谱中的极端自主端",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "openclaw-agent-gateway",
-      "target": "ai-gateway",
-      "relation_type": "contrasts",
-      "description": "同叫\"agent 网关\"，那边是 OpenClaw 自身的会话与渠道网关，不是面向 AI 流量的数据面",
       "support": "无依据",
       "approved": true
     },
@@ -64212,18 +63398,6 @@
       "description": ""
     },
     {
-      "source": "owl",
-      "target": "apache-ossie",
-      "relation_type": "contrasts",
-      "description": "OWL 是逻辑语言、开放世界、键与基数参与推理；Ossie 是交换格式、约束是函数依赖与表达式、由接收方执行；经 LinkML 互转会丢推导规则与映射",
-      "evidence": [
-        "apache-ossie-c01",
-        "apache-ossie-c03",
-        "apache-ossie-c06"
-      ],
-      "support": "有依据"
-    },
-    {
       "source": "personal-knowledge-compiler",
       "target": "llm-wiki",
       "relation_type": "implements",
@@ -64232,24 +63406,6 @@
         "personal-knowledge-compiler-c02"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "personal-knowledge-compiler",
-      "target": "notion-as-ai-layer",
-      "relation_type": "contrasts",
-      "description": "Notion 在知识管理中的替代方案",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "personal-knowledge-compiler",
-      "target": "graphrag",
-      "relation_type": "contrasts",
-      "description": "九类关系各带描述、自己写出来的图 vs 模型抽取、关系无类型的图",
-      "evidence": [
-        "personal-knowledge-compiler-c07"
-      ],
-      "support": "无依据"
     },
     {
       "source": "personal-knowledge-compiler",
@@ -64320,16 +63476,6 @@
     },
     {
       "source": "pike-rag",
-      "target": "enterprise-ontology",
-      "relation_type": "contrasts",
-      "description": "有链接的文本，还不是知识图谱；本体补实体节点、类型化的边和实体消解",
-      "evidence": [
-        "enterprise-ontology-c23"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "pike-rag",
       "target": "rag-staged-rollout",
       "relation_type": "part-of",
       "description": "演进路线第 3 步（知识侧）：切分、标签、原子问题作为字段写进现有索引，黄金集 A/B 不达门槛就停",
@@ -64397,28 +63543,9 @@
     },
     {
       "source": "process-reward-model",
-      "target": "advantage-function",
-      "relation_type": "contrasts",
-      "description": "advantage 是从 outcome 反推每步相对贡献（免标注但高方差），PRM 是直接标注每步质量（高成本但低方差）——同一\"步骤级信号\"问题的两种解法（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "process-reward-model",
       "target": "reward-design-three-inputs",
       "relation_type": "untyped",
       "description": ""
-    },
-    {
-      "source": "rag-architecture-comparison",
-      "target": "llm-wiki",
-      "relation_type": "contrasts",
-      "description": "LLM Wiki 是\"编译式\"知识而非\"检索式\"知识",
-      "evidence": [
-        "llm-wiki-c03",
-        "llm-wiki-c05"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "rag-architecture-comparison",
@@ -64510,14 +63637,6 @@
       "approved": true
     },
     {
-      "source": "reconciliation-loop",
-      "target": "agent-session-control-plane",
-      "relation_type": "constrains",
-      "description": "会话层自己的回收只覆盖有记录的资源，必须另配从外往里的对账",
-      "support": "无依据",
-      "approved": true
-    },
-    {
       "source": "recursive-self-improvement",
       "target": "continual-self-improving-ai",
       "relation_type": "extends",
@@ -64549,18 +63668,6 @@
     },
     {
       "source": "recursive-self-improvement",
-      "target": "data-flywheel",
-      "relation_type": "contrasts",
-      "description": "飞轮默认人在环、积累数据与资本、季度级；RSI 目标人不在环、积累能力本身、小时到天级",
-      "evidence": [
-        "data-flywheel-c01",
-        "data-flywheel-c02",
-        "recursive-self-improvement-c08"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "recursive-self-improvement",
       "target": "generation-evaluation-separation",
       "relation_type": "constrains",
       "description": "评估门控必须独立于优化目标，否则系统可以通过改变计分方式制造提升",
@@ -64577,44 +63684,9 @@
     },
     {
       "source": "reinforcement-learning",
-      "target": "harness-engineering",
-      "relation_type": "contrasts",
-      "description": "Harness 是 LLM Agent 对 RL 学习能力缺失的工程补偿",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "rejection-sampling-finetuning",
-      "relation_type": "contrasts",
-      "description": "RAFT 用 reward 只过滤不进梯度，是\"RL 的数据哲学 + SFT 的更新机制\"，SFT 到顶后升级到 RL",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "reinforcement-learning",
       "target": "automatic-prompt-optimization",
       "relation_type": "contrasts",
       "description": "APO 把 reward 用于离线 prompt 搜索，RL 把 reward 当梯度信号；同属 method-agnostic 阶梯",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "online-learning",
-      "relation_type": "contrasts",
-      "description": "RL 只改参数，在线学习同时改行为+参数（双回路）；在线学习的慢回路可以是在线 policy gradient",
-      "evidence": [
-        "online-learning-c05",
-        "reinforcement-learning-c08"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "reinforcement-learning",
-      "target": "skillopt",
-      "relation_type": "contrasts",
-      "description": "SkillOpt 把分数当选择/门控信号（离散筛选），RL 把 reward 当梯度信号（连续参数更新）",
       "support": "无依据",
       "approved": true
     },
@@ -64650,16 +63722,6 @@
     },
     {
       "source": "rejection-sampling-finetuning",
-      "target": "automatic-prompt-optimization",
-      "relation_type": "contrasts",
-      "description": "同属 agent-lightning method-agnostic 阶梯，APO 用 reward 排序选 prompt（不动权重）、本方法用 reward 筛轨迹做微调（改权重），sorted 内核对称",
-      "evidence": [
-        "rejection-sampling-finetuning-c02"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "rejection-sampling-finetuning",
       "target": "reinforcement-learning",
       "relation_type": "contrasts",
       "description": "RAFT 是\"RL 的数据哲学 + SFT 的更新机制\"，reward 只过滤不进梯度；SFT 飞轮到顶/要压榨负例/reward 有程度/难题 0 正样本时该升级到 RL",
@@ -64687,24 +63749,6 @@
       "target": "bitter-lesson",
       "relation_type": "implements",
       "description": "用采样+算力换训练数据、自动 reward 替代人工标注，呼应算力终将胜出（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "rejection-sampling-finetuning",
-      "target": "skillopt",
-      "relation_type": "contrasts",
-      "description": "同属拒绝采样谱系\"打分筛选、只留改进\"，RAFT 筛样本、SkillOpt 筛编辑",
-      "evidence": [
-        "skillopt-c03"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "rejection-sampling-finetuning",
-      "target": "prompt-optimization-tool-selection",
-      "relation_type": "contrasts",
-      "description": "\"是否走向权重微调（SFT/RL）\"是该决策的关键前提（候选）",
       "support": "无依据",
       "candidate": true
     },
@@ -64826,14 +63870,6 @@
     },
     {
       "source": "rlvr",
-      "target": "rejection-sampling-finetuning",
-      "relation_type": "contrasts",
-      "description": "同一数据哲学（验证器挑出好答案写进权重），RAFT 用 SFT 更新、RLVR 用策略梯度",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "rlvr",
       "target": "process-reward-model",
       "relation_type": "uses",
       "description": "终点信号延迟稀疏时用 PRM 作近端代理",
@@ -64878,16 +63914,6 @@
     },
     {
       "source": "rtk-token-compression",
-      "target": "caveman-token-compression",
-      "relation_type": "contrasts",
-      "description": "RTK 压缩 input tokens（工具输出），Caveman 压缩 output tokens（LLM 回复），两者互补",
-      "evidence": [
-        "rtk-token-compression-c04"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "rtk-token-compression",
       "target": "three-layer-token-optimization",
       "relation_type": "part-of",
       "description": "三层压缩（compact / RTK / Caveman）里压缩工具输出的一层",
@@ -64901,14 +63927,6 @@
       "description": "RTK 选择 CLI 代理而非 MCP 协议，体现了两条工具集成路线的不同取舍（候选）",
       "support": "无依据",
       "candidate": true
-    },
-    {
-      "source": "rtk-token-compression",
-      "target": "model-routing",
-      "relation_type": "contrasts",
-      "description": "RTK 压缩 token 数量，模型路由降 token 单价，两条正交优化轴可叠加",
-      "support": "无依据",
-      "approved": true
     },
     {
       "source": "rtk-token-compression",
@@ -65054,14 +64072,6 @@
     },
     {
       "source": "skill-runtime",
-      "target": "agent-runtime",
-      "relation_type": "contrasts",
-      "description": "同名不同物：skill 脚本的执行环境",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "skill-runtime",
       "target": "context-explosion",
       "relation_type": "addresses",
       "description": "Skill Runtime 是 Context 爆炸的解法方向",
@@ -65134,14 +64144,6 @@
     },
     {
       "source": "skillopt",
-      "target": "method-agnostic",
-      "relation_type": "contrasts",
-      "description": "environment-agnostic 是 method-agnostic 的环境侧孪生（换环境 vs 换算法）（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "skillopt",
       "target": "environment-agnostic",
       "relation_type": "implements",
       "description": "SkillOpt 的 EnvAdapter 契约（build_train_env/build_eval_env/rollout/get_task_types）是该设计原则的实现——trainer 不认识任何 benchmark，接新任务只写 adapter",
@@ -65168,16 +64170,6 @@
       "description": "Slime 是面向 RL Scaling 的大模型 RL 工业实现",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "slime-rl-framework",
-      "target": "agent-lightning",
-      "relation_type": "contrasts",
-      "description": "agent-lightning 的 store 飞轮与 Slime 的 Data Buffer 数据流哲学同构，比其实际绑定的 VERL 更近",
-      "evidence": [
-        "agent-lightning-c10"
-      ],
-      "support": "有依据"
     },
     {
       "source": "slime-rl-framework",
@@ -65292,13 +64284,6 @@
     },
     {
       "source": "system-one-model",
-      "target": "llm-as-a-judge",
-      "relation_type": "contrasts",
-      "description": "两种判断层实现：LLM 生成式评估（有 rationale、可推理、校准差、秒级）vs typed decision（无理由、单次前向、校准即训练目标、亚秒级）",
-      "support": "依据弱"
-    },
-    {
-      "source": "system-one-model",
       "target": "harness-quality-gate",
       "relation_type": "grounds",
       "description": "为门控提供可读的不确定性信号（confidence + 候选概率），使\"该不该执行\"从布尔开关变成带阈值的策略（候选）",
@@ -65328,16 +64313,6 @@
       "description": "Testcontainers 是 Harness 质量门禁第 4 层（CI 编译与集成测试）的核心工具",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "testcontainers",
-      "target": "ephemeral-environment",
-      "relation_type": "contrasts",
-      "description": "Testcontainers 解决测试级隔离，Ephemeral Environment 解决 PR 级隔离",
-      "evidence": [
-        "ephemeral-environment-c01"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "testcontainers",
@@ -65402,13 +64377,6 @@
       "description": "VERL 是 LLM RL（PPO/GRPO/RLHF/RLVR）的工业级分布式实现",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "verl",
-      "target": "slime-rl-framework",
-      "relation_type": "contrasts",
-      "description": "同档 RL 框架两条路线：VERL 是调度系统（Controller+Workers），Slime 是数据流系统",
-      "support": "有依据"
     },
     {
       "source": "verl",
@@ -65502,14 +64470,6 @@
         "embodied-ai-c05"
       ],
       "support": "依据弱",
-      "approved": true
-    },
-    {
-      "source": "vision-language-action-model",
-      "target": "action-chunking",
-      "relation_type": "uses",
-      "description": "动作块是 VLA 输出的基本单位（块内并行去噪、块间闭环重规划）",
-      "support": "无依据",
       "approved": true
     },
     {
@@ -65632,33 +64592,6 @@
       ],
       "support": "依据弱",
       "approved": true
-    },
-    {
-      "source": "world-model",
-      "target": "reinforcement-learning",
-      "relation_type": "contrasts",
-      "description": "共享 MDP 词汇表但学不同函数：RL 学 π(a|s)，世界模型学 P(s'|s,a)；交叉有三档深度（MPC/Dreamer/MuZero）",
-      "evidence": [
-        "reinforcement-learning-c10"
-      ],
-      "support": "依据弱"
-    },
-    {
-      "source": "world-model",
-      "target": "vision-language-action-model",
-      "relation_type": "contrasts",
-      "description": "信息流方向相反：VLA 条件里有目标、产生动作；世界模型任务中立、消费动作预测后果",
-      "support": "依据弱"
-    },
-    {
-      "source": "world-model",
-      "target": "spatial-intelligence",
-      "relation_type": "uses",
-      "description": "空间智能分层栈的重建层为世界模型提供状态 s_t，世界模型层管状态转移",
-      "evidence": [
-        "spatial-intelligence-c01"
-      ],
-      "support": "依据弱"
     },
     {
       "source": "world-model",
@@ -66012,14 +64945,6 @@
     },
     {
       "source": "judgment-ledger",
-      "target": "ai-skill-formation",
-      "relation_type": "addresses",
-      "description": "针对\"用 Agent 久了判断会不会变差\"这个问题给出计量办法",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "judgment-ledger",
       "target": "confidence-calibration",
       "relation_type": "uses",
       "description": "记几成把握、按类型看命中率，是把校准的思路用在自己的判断上",
@@ -66076,28 +65001,9 @@
     },
     {
       "source": "ontology-coverage-testing",
-      "target": "fabric-iq",
-      "relation_type": "contrasts",
-      "description": "平台兜住统一语义与透明，覆盖测试大半要自己补",
-      "evidence": [
-        "fabric-iq-c06",
-        "ontology-coverage-testing-c03"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "ontology-coverage-testing",
       "target": "video-model-test-plan",
       "relation_type": "contrasts",
       "description": "同为\"先定测试方案再比方案\"：视频模型按自己的素材定题，本体按关系路径定题（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "ontology-coverage-testing",
-      "target": "llm-ontology-construction",
-      "relation_type": "contrasts",
-      "description": "同为本体落地前的验证：本方法按关系路径出题、查执行方式，那边按物理锚点评分、测下游提升与负迁移（候选）",
       "support": "无依据",
       "candidate": true
     },
@@ -66137,14 +65043,6 @@
         "orchestrator-pattern-multi-agent-c02"
       ],
       "support": "有依据"
-    },
-    {
-      "source": "orchestrator-pattern-multi-agent",
-      "target": "hermes-agent",
-      "relation_type": "contrasts",
-      "description": "Hermes 采用单体 + 子代理模式，而非 Orchestrator Pattern（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "orchestrator-pattern-multi-agent",
@@ -66422,22 +65320,6 @@
     },
     {
       "source": "three-layer-token-optimization",
-      "target": "caveman-token-compression",
-      "relation_type": "uses",
-      "description": "Layer 3 输出层优化工具",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "three-layer-token-optimization",
-      "target": "rtk-token-compression",
-      "relation_type": "uses",
-      "description": "Layer 2 中间层优化工具",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "three-layer-token-optimization",
       "target": "context-engineering",
       "relation_type": "implements",
       "description": "三层优化是 Context Engineering 的成本控制实践",
@@ -66449,14 +65331,6 @@
       "target": "harness-engineering",
       "relation_type": "part-of",
       "description": "Token 优化是 Harness 工程的效率环节",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "throughput-latency-operating-point",
-      "target": "llm-serving",
-      "relation_type": "part-of",
-      "description": "读推理服务各层性能数字的方法",
       "support": "无依据",
       "approved": true
     },
@@ -66679,21 +65553,6 @@
     },
     {
       "source": "foundry-agent-type-selection",
-      "target": "copilot-studio",
-      "relation_type": "contrasts",
-      "description": "Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层",
-      "support": "有依据"
-    },
-    {
-      "source": "foundry-agent-type-selection",
-      "target": "copilot-studio-harness-selection",
-      "relation_type": "contrasts",
-      "description": "同为微软 agent 选型，Foundry 以 Runtime 归属为主线，Copilot Studio 以任务重量为主线",
-      "support": "无依据",
-      "approved": true
-    },
-    {
-      "source": "foundry-agent-type-selection",
       "target": "a2a-protocol",
       "relation_type": "uses",
       "description": "Workflow Agent 退役后，跨 agent 编排下沉到 Hosted Agent 内的 harness，agent 之间经 A2A 互调",
@@ -66892,7 +65751,7 @@
       "source": "rl-infra-framework-selection",
       "target": "agent-lightning",
       "relation_type": "produces",
-      "description": "agent-lightning 架构锁定 VERL，约束了上层可选的 RL 后端",
+      "description": "选型结论：在 agent-lightning 上跑 agent RL，训练器基于 verl（rllm 另有 tinker、fireworks 后端）",
       "evidence": [
         "rl-infra-framework-selection-c04"
       ],
@@ -66983,17 +65842,6 @@
     },
     {
       "source": "voice-agent-build-approach",
-      "target": "copilot-studio",
-      "relation_type": "contrasts",
-      "description": "电话与数字人入口下 Copilot Studio 的能力边界",
-      "evidence": [
-        "voice-agent-build-approach-c04",
-        "voice-agent-build-approach-c05"
-      ],
-      "support": "有依据"
-    },
-    {
-      "source": "voice-agent-build-approach",
       "target": "cascaded-pipeline",
       "relation_type": "uses",
       "description": "选项 B 的受管语音包装、以及选项 A 选了级联类模型时是级联（选项 A 的架构随所选模型）",
@@ -67007,13 +65855,6 @@
       "description": "选项 C 才能做弱网时关画面保声音的不对称降级",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "wiki-over-rag-for-personal-knowledge",
-      "target": "rag-architecture-comparison",
-      "relation_type": "contrasts",
-      "description": "架构对比分析",
-      "support": "依据弱"
     },
     {
       "source": "wiki-over-rag-for-personal-knowledge",
