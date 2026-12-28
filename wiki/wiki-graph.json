@@ -54879,11 +54879,11 @@
       "method_type": "pipeline",
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.85,
+      "avg_confidence": 0.77,
       "grade_counts": {
         "已验证": 2,
-        "可用": 1,
-        "待验证": 0
+        "可用": 0,
+        "待验证": 1
       },
       "claims": [
         {
@@ -54894,15 +54894,15 @@
           ],
           "source": "Agent-Lightning系列06：SFT实战",
           "first_seen": "2026-06-26",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.9,
           "status": "active",
-          "evidence": "同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。",
+          "evidence": "同样 64 条题、同样 `reward>0` 阈值，留用样本从 iter0 的 80 涨到 iter1 的 86 = version_1 比 version_0 答对的轨迹更多。这是「模型越训越强 → 正确轨迹越多 → 可训样本越多」的 ReST 飞轮在真实数据上的直接证据，比 train_loss 下降更能反映进步。 2026-12-28 复核限定：这组 80 → 86 来自本地改成 `reward > 0` 阈值过滤的副本；官方示例按 reward 排序后切前 50%，那样留用数只随 triplet 总数变，不能当飞轮信号。要在官方示例上看飞轮，应看 reward > 0 的 triplet 数或 holdout 准确率。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-11-07",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -54910,9 +54910,16 @@
               "stance": "支持",
               "source": "[[Agent-Lightning系列06：SFT实战]]",
               "note": "步骤：同一配置跑两轮自举，留用样本数 80 → 86"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-lightning v0.3.0 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/unsloth/sft_algorithm.py)",
+              "note": "官方示例按 reward 排序取前 triplet_fraction，留用数 = 总数 × 0.5，只随 triplet 总数变，不反映答对的轨迹数"
             }
           ],
-          "review": "2026-11-07 确认——依据：库内无矛盾：git log 与 grep 未发现来源文章 Agent-Lightning系列06 之后有修订该数字的实测；属作者一次实验的具体数字，保持原样",
+          "review": "2026-12-28 修订——依据：[agent-lightning v0.3.0 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/unsloth/sft_algorithm.py)",
           "about_relations": [],
           "relations": []
         },
@@ -54955,15 +54962,15 @@
           ],
           "source": "Agent-Lightning系列06：SFT实战",
           "first_seen": "2026-06-26",
-          "last_updated": "2026-06-29",
-          "confidence": 0.75,
-          "status": "active",
-          "evidence": "实跑日志 `Keeping 80 with reward greater than 0.0` 推翻了读源码时「固定切 50%」的推断——当前版本已做阈值过滤，0 分样本不会被凑满比例带进训练集，系列05 担心的污染坑在 demo 里不存在。这是「边搭边写活文档」的价值：实跑直接纠正读码推断。 2026-12-23 合并重复 Claim：rejection-sampling-finetuning-c03 并入本条（同一论断），来源、证据与「关于」已合并。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.5,
+          "status": "outdated",
+          "evidence": "实跑日志 `Keeping 80 with reward greater than 0.0` 推翻了读源码时「固定切 50%」的推断——当前版本已做阈值过滤，0 分样本不会被凑满比例带进训练集，系列05 担心的污染坑在 demo 里不存在。这是「边搭边写活文档」的价值：实跑直接纠正读码推断。 2026-12-23 合并重复 Claim：rejection-sampling-finetuning-c03 并入本条（同一论断），来源、证据与「关于」已合并。 2026-12-28 退役：官方 `examples/unsloth/sft_algorithm.py` 从 v0.2.0 到 v0.3.0 都是按 reward 排序后取前 50%，没有阈值过滤，本条说反了；官方行为以 [[rejection-sampling-finetuning-c02]] 为准。实跑日志里的 `reward greater than 0.0` 来自本地改成阈值过滤的副本。来源文章系列 06 已加更正注。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
-          "grade": "可用",
-          "grade_why": "有一手证据支持",
-          "last_verified": "2026-07-18",
+          "grade": "待验证",
+          "grade_why": "有未处理的反对证据",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -54992,9 +54999,23 @@
               "stance": "支持",
               "source": "[github.com/microsoft/agent-lightning（v1.0](https://github.com/microsoft/agent-lightning（v1.0)",
               "note": "官方仓库示例代码"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[agent-lightning v0.3.0 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/unsloth/sft_algorithm.py)",
+              "note": "第 293–298 行：random.shuffle → sort(key=reward, reverse=True) → 取前 triplet_fraction；日志 \"Keeping N with top rewards.\"；v0.2.0 / v0.2.1 / v0.2.2 同样没有 greater than 0.0"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[agent-lightning v0.x 分支 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.x/examples/unsloth/sft_algorithm.py)",
+              "note": "v0.x 分支头同一逻辑；按此逻辑 134 条只会留 67 条，实跑留 80 条说明用的是本地改成阈值过滤的副本"
             }
           ],
-          "review": "2026-11-07 待定——依据：描述的是当时 demo 的实现细节，需对照 agent-lightning 当前源码核查，本轮未查",
+          "review": "2026-12-28 退役——依据：[agent-lightning v0.3.0 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/unsloth/sft_algorithm.py)、[agent-lightning v0.x 分支 sft_algorithm.py](https://github.com/microsoft/agent-lightning/blob/v0.x/examples/unsloth/sft_algorithm.py)",
           "about_relations": [
             {
               "source": "sft-rejection-sampling-hands-on",
@@ -66314,7 +66335,7 @@
       "evidence": [
         "sft-rejection-sampling-hands-on-c03"
       ],
-      "support": "有依据"
+      "support": "无依据"
     },
     {
       "source": "six-layer-thinking-loop",
