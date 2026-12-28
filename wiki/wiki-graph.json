@@ -740,11 +740,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 7,
-      "avg_confidence": 0.8,
+      "avg_confidence": 0.84,
       "grade_counts": {
         "已验证": 4,
-        "可用": 2,
-        "待验证": 1
+        "可用": 3,
+        "待验证": 0
       },
       "claims": [
         {
@@ -792,15 +792,15 @@
           ],
           "source": "Agent基础设施系列10：ACA-Sandboxes",
           "first_seen": "2026-11-27",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "镜像有公共（含 `claude`、`copilot` 等 agent 预设）、自定义、提交三种；规格 XS 到 3XL 七档；快照捕获内存与磁盘，可挂起恢复、fan-out 克隆、打检查点，从快照新建沿用快照规格。实测把 pip 装好、出站收紧后打成快照，之后每个任务 4 秒起来；同名快照可以重复创建，按名字起沙箱可能起错。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "镜像有公共（含 `claude`、`copilot` 等 agent 预设）、自定义、提交三种；规格 XS 到 3XL 七档；快照捕获内存与磁盘，可挂起恢复、fan-out 克隆、打检查点，从快照新建沿用快照规格；出站策略、入口端口和 VNet 不进快照，每个新沙箱要重新指定。实测把 pip 装好、出站收紧后打成快照，之后每个任务 4 秒起来；同名快照可以重复创建，按名字起沙箱可能起错。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -815,9 +815,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Disk images（公共/自定义/提交三种镜像来源）](https://sandboxes.azure.com/docs/sandboxes/disk-images)",
+              "note": "\"three ways: Public image / Custom image / Committed image\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Azure Container Apps Sandboxes overview（七档资源规格）](https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview)",
+              "note": "XS 到 3XL 七档，M 为默认"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Capture and restore snapshots](https://sandboxes.azure.com/docs/sandboxes/snapshots)",
+              "note": "快照含内存、磁盘、规格与容器 spec，但出站策略、入口端口、VNet 不在快照里，需在每个新沙箱上重新指定"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Disk images（公共/自定义/提交三种镜像来源）](https://sandboxes.azure.com/docs/sandboxes/disk-images)、[Azure Container Apps Sandboxes overview（七档资源规格）](https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview)、[Capture and restore snapshots](https://sandboxes.azure.com/docs/sandboxes/snapshots)",
           "about_relations": [],
           "relations": []
         },
@@ -5601,11 +5622,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 23,
-      "avg_confidence": 0.68,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 10,
-        "可用": 1,
-        "待验证": 12
+        "可用": 7,
+        "待验证": 6
       },
       "claims": [
         {
@@ -5662,15 +5683,15 @@
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-12-21",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "对 Kubernetes 来说 Kata 实现与 runc 相同的 OCI / CRI 接口，镜像与 kubectl 用法不变；物理上每个 pod 是一个带 guest kernel 的轻量 VM，pod 内多个容器只有容器级隔离——所以 agent 可信、生成代码不可信时，执行器要放进单独的沙箱 pod。Kata 底下可接 QEMU / Cloud Hypervisor / Firecracker，与 Firecracker 不是并列技术。经 Kata 由 Kubernetes 管：一 pod 一 VM，生命周期跟 pod 走；沙箱系统直接管 VMM（OpenSandbox Firecracker 运行时、Agent Substrate microVM worker、E2B）：能做毫秒级快照恢复、整 VM 内存连文件系统快照后跨机恢复，代价是多一套 VM 管理组件、依赖嵌套虚拟化。gVisor 用户态内核拦截系统调用，隔离强度介于容器与 VM 之间。VM 只挡内核逃逸，挡不住 agent 拿合法 token 做不该做的操作。 合并自 aks-vs-aca-sandbox-c02（2026-12-21）：放到 Azure 选型上，Kata 交给 Kubernetes、生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作。agent 会话长、大部分时间在等，需要的正是挂起恢复与克隆；AKS 要做到同样的事，要么等 Kata v2 快照恢复成熟，要么换 OpenSandbox 的 Firecracker 运行时这类自己管 VMM 的方案。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "对 Kubernetes 来说 Kata 实现与 runc 相同的 OCI / CRI 接口，镜像与 kubectl 用法不变；物理上每个 pod 是一个带 guest kernel 的轻量 VM，pod 内多个容器只有容器级隔离——所以 agent 可信、生成代码不可信时，执行器要放进单独的沙箱 pod。Kata 底下可接 QEMU / Cloud Hypervisor / Firecracker，与 Firecracker 不是并列技术。经 Kata 由 Kubernetes 管：一 pod 一 VM，生命周期跟 pod 走；沙箱系统直接管 VMM（OpenSandbox Fast Sandbox（Firecracker）运行时、Agent Substrate microVM worker、E2B）：能做毫秒级快照恢复、整 VM 内存连文件系统快照后跨机恢复，代价是多一套 VM 管理组件、依赖嵌套虚拟化。gVisor 用户态内核拦截系统调用，隔离强度介于容器与 VM 之间。VM 只挡内核逃逸，挡不住 agent 拿合法 token 做不该做的操作。 合并自 aks-vs-aca-sandbox-c02（2026-12-21）：放到 Azure 选型上，Kata 交给 Kubernetes、生命周期跟着 Pod 走；ACA 直接管 microVM，快照、挂起恢复、克隆是基本操作。agent 会话长、大部分时间在等，需要的正是挂起恢复与克隆；AKS 要做到同样的事，要么等 Kata v2（kata-vm-isolation-v2，当前预览，从预初始化模板 VM 克隆 pod，还不是会话级快照恢复）成熟，要么换 OpenSandbox 的 Fast Sandbox（Firecracker）这类自己管 VMM 的方案。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5692,9 +5713,37 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列11：AKS与ACA的沙箱选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Pod sandboxing with AKS](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)",
+              "note": "每个沙箱化 Pod 是带独立 guest kernel 的轻量 VM"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Pod sandboxing with AKS（kata-vm-isolation-v2 预览）](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)",
+              "note": "v2 预览从暂停的预初始化模板 VM 克隆 pod，要求 K8s 1.34+、Azure Linux，预览不在 SLA 内；这是模板克隆，不是会话级快照恢复"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[agent-sandbox threat model](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/security/threat_model.md)",
+              "note": "Agent Sandbox 自己不实现隔离，通过 RuntimeClass 配置 gVisor / Kata"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[OpenSandbox secure-container guide](https://github.com/alibaba/OpenSandbox/blob/main/docs/guides/secure-container.md)",
+              "note": "毫秒级 Firecracker 暂停恢复走独立的 Fast Sandbox 后端，而不是 kata-fc"
             }
           ],
-          "review": "2026-12-21 合并——并入重复 Claim aks-vs-aca-sandbox-c02（已删除），保留本条",
+          "review": "2026-12-28 修订——依据：[Pod sandboxing with AKS](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)、[Pod sandboxing with AKS（kata-vm-isolation-v2 预览）](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)、[agent-sandbox threat model](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/security/threat_model.md)",
           "about_relations": [
             {
               "source": "aks-vs-aca-sandbox",
@@ -5712,15 +5761,15 @@
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "集群没有策略引擎时，SandboxTemplate 渲染出的 NetworkPolicy 被静默忽略，隔离比以为的弱——建集群时就要选 Cilium / Calico / Azure NPM。即使生效，\"任意地址的 443\"仍让生成的代码能把数据 POST 到任何 HTTPS 站点；\"只能访问模型端点和指定 API\"需要 FQDN 策略（Cilium `toFQDNs`）或按域名放行的 egress 代理。同类陷阱：示例里用于区分用户的 `X-Owner` 请求头只是路由信息不是安全边界；router 示例默认 `ALLOW_UNAUTHENTICATED_ROUTER=true`，生产必须加鉴权。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "集群没有策略引擎时，SandboxTemplate 默认渲染出的受控 NetworkPolicy（入口只放 router、出口只放公网）被静默忽略，隔离比以为的弱——建集群时就要选 Cilium / Calico（Azure NPM 的 Linux 支持 2028-09-30 终止，新集群不再选它）。即使生效，\"任意地址的 443\"仍让生成的代码能把数据 POST 到任何 HTTPS 站点；\"只能访问模型端点和指定 API\"需要 FQDN 策略（Cilium `toFQDNs`）或按域名放行的 egress 代理。同类陷阱：示例里用于区分用户的 `X-Owner` 请求头只是路由信息不是安全边界；kata-aks 示例的 router 清单设置了 `ALLOW_UNAUTHENTICATED_ROUTER=true`（官方标注仅用于演示；router 自带清单默认是 false，未配令牌会拒绝启动），生产必须加鉴权。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5728,30 +5777,58 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Network Policies | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/)",
+              "note": "\"Creating a NetworkPolicy resource without a controller that implements it will have no effect.\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Secure traffic between pods with network policies in AKS](https://learn.microsoft.com/en-us/azure/aks/use-network-policies)",
+              "note": "Linux 节点上的 Azure NPM 2028-09-30 终止支持，新部署推荐 Azure CNI Powered by Cilium"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agent-sandbox API 文档](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/api.md)",
+              "note": "SandboxTemplate 现默认 Managed 网络策略：入口只允许 router，出口只放公网、挡内网与元数据服务"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[kata-aks 示例 README](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/examples/kata-aks/README.md)",
+              "note": "示例 router 自己设 ALLOW_UNAUTHENTICATED_ROUTER=true，且标为\"Demo-only\"；X-Owner 只是路由用的请求头"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Network Policies | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/)、[Secure traffic between pods with network policies in AKS](https://learn.microsoft.com/en-us/azure/aks/use-network-policies)、[agent-sandbox API 文档](https://github.com/kubernetes-sigs/agent-sandbox/blob/main/docs/api.md)",
           "about_relations": [],
           "relations": []
         },
         {
           "id": "agent-sandbox-c05",
-          "statement": "凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权",
+          "statement": "凭据不进沙箱、由沙箱外的中介在出站时注入——多个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权",
           "about": [
             "agent-sandbox",
             "credential-out-of-sandbox"
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "OpenSandbox Credential Vault、Agent Substrate `atenet-egress`、Copilot Managed Runtime 宿主中介、AKS agentgateway + 凭据代理都让沙箱只拿占位符、在唯一出口处注入真实凭据。2026-11-14 升格为独立概念页，机制、边界与实测全部归口 [[credential-out-of-sandbox]]，本条只保留结论。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：凭据不进沙箱、由沙箱外的中介在出站时注入——四个独立平台的同一做法；注入点仍在可信计算基内，且不等于不能滥用授权 **修订说明（2026-12-28 修订）**：原标题写\"四个独立平台的同一做法\"。复核时 ACA Sandboxes 的官方出站代理也在做同样的事，至少已有五个平台，数量还会变，标题改为\"多个独立平台\"，正文补入 ACA。 以下为原记录： OpenSandbox Credential Vault、Agent Substrate `atenet-egress`、ACA Sandboxes 的出站代理、Copilot Managed Runtime 宿主中介、AKS agentgateway + 凭据代理都让沙箱只拿占位符、在唯一出口处注入真实凭据。2026-11-14 升格为独立概念页，机制、边界与实测全部归口 [[credential-out-of-sandbox]]，本条只保留结论。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5773,9 +5850,44 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox Credential Vault](https://github.com/alibaba/OpenSandbox/blob/main/docs/guides/credential-vault.md)",
+              "note": "沙箱只拿占位符，由出站代理在放行请求上注入认证头"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agent Substrate README](https://github.com/agent-substrate/substrate)",
+              "note": "\"Zero credentials in the sandbox ... atenet-egress injects credentials into approved outbound requests outside the sandbox\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)",
+              "note": "出站代理按规则把 sandbox group secret 注入匹配请求，沙箱内代码拿不到值"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Agent Substrate egress-credential-injection](https://github.com/agent-substrate/substrate/blob/main/docs/guides/egress-credential-injection.md)",
+              "note": "注入需要网关终止并重新发起 TLS，注入点本身在信任边界内"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
+              "note": "放行的目标上仍可用可用凭据改资源，访问不限于读取"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[OpenSandbox Credential Vault](https://github.com/alibaba/OpenSandbox/blob/main/docs/guides/credential-vault.md)、[Agent Substrate README](https://github.com/agent-substrate/substrate)、[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)",
           "about_relations": [
             {
               "source": "credential-out-of-sandbox",
@@ -5793,15 +5905,15 @@
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "OpenSandbox `recycleStrategy`：`Delete`（默认，每次从干净状态开始）、`Restart`（原地重启清进程状态）、`Noop`（原样放回，最快但上一个用户的文件和进程漏给下一个）。pod 在请求前已建好，entrypoint / env 在分配后以任务下发，volumes 与 networkPolicy 只能写进 Pool 模板——不同租户要不同出站策略就拆成不同 Pool。池子耗尽返回可重试的 429，调用方按可重试处理。批量场景（agent 评估、RL rollout）下\"一次申请 N 个\"的 API（BatchSandbox）比逐个 Claim 有优势（项目方自测数据，测法未必对等）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "OpenSandbox `recycleStrategy`：`Delete`（默认，每次从干净状态开始）、`Restart`（原地重启清进程状态）、`Noop`（原样放回，最快但上一个用户的文件和进程漏给下一个）。pod 在请求前已建好，entrypoint / env 在分配后以任务下发，volumes 与 networkPolicy 只能写进 Pool 模板——不同租户要不同出站策略就拆成不同 Pool。池子耗尽返回可重试的 429（带 Retry-After），调用方按可重试处理。另外，用 Credential Vault 注入凭据的沙箱不能走 poolRef 预热池（服务端直接拒绝）。批量场景（agent 评估、RL rollout）下\"一次申请 N 个\"的 API（BatchSandbox）比逐个 Claim 有优势（项目方自测数据，测法未必对等）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5809,9 +5921,37 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列02：Kubernetes上的Agent沙箱]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox Pool 类型定义](https://github.com/alibaba/OpenSandbox/blob/main/kubernetes/apis/sandbox/v1alpha1/pool_types.go)",
+              "note": "recycleStrategy 枚举 Delete / Restart / Noop，默认 Delete；Noop \"does nothing\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox operator 文档](https://github.com/alibaba/OpenSandbox/blob/main/docs/architecture/control-plane/operator.md)",
+              "note": "池化 pod 的 entrypoint/env 分配后下发，volumes 与 networkPolicy 要写在 Pool 模板"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[OpenSandbox 1.1.0 release notes](https://github.com/alibaba/OpenSandbox/blob/main/docs/releases/1.1.0.md)",
+              "note": "池容量耗尽返回 HTTP 429 加 Retry-After"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[OpenSandbox Credential Vault](https://github.com/alibaba/OpenSandbox/blob/main/docs/guides/credential-vault.md)",
+              "note": "Credential Vault 不支持 poolRef 预热池，用凭据注入就不能用池化"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[OpenSandbox Pool 类型定义](https://github.com/alibaba/OpenSandbox/blob/main/kubernetes/apis/sandbox/v1alpha1/pool_types.go)、[OpenSandbox operator 文档](https://github.com/alibaba/OpenSandbox/blob/main/docs/architecture/control-plane/operator.md)、[OpenSandbox 1.1.0 release notes](https://github.com/alibaba/OpenSandbox/blob/main/docs/releases/1.1.0.md)",
           "about_relations": [],
           "relations": []
         },
@@ -6394,15 +6534,15 @@
           ],
           "source": "Agent基础设施系列15：几种沙箱的区分",
           "first_seen": "2026-11-28",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "接上自己的云沙箱，不会让桌面应用改用它（桌面 VM 由应用管、删了会重下），也不会改变厂商 Cloud 会话的配置（VS Code 文档：本地沙箱和审批设置不配置云端服务）；每一种都要在自己的入口单独配置和核实。叠加规则见 [[harness-terminal-sandbox]]。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -6417,9 +6557,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Security | VS Code agents](https://code.visualstudio.com/docs/agents/run/security)",
+              "note": "\"Don't assume local sandbox or approval settings configure the cloud service.\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview)",
+              "note": "本地会话在应用管理的专用 Linux VM 里，云会话在厂商托管沙箱里"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
+              "note": "终端沙箱、容器、VM、托管服务是不同层次的隔离方案"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Security | VS Code agents](https://code.visualstudio.com/docs/agents/run/security)、[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview)、[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
           "about_relations": [
             {
               "source": "agent-sandbox",
@@ -6448,15 +6609,15 @@
           ],
           "source": "Agent基础设施系列15：几种沙箱的区分",
           "first_seen": "2026-11-28",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "前一种由 agent 的 skill 教它调 `aca sandbox exec`，必须另外禁止它在本机执行，key 也在本机；后一种见 [[agent-in-sandbox-remote-control]]，在沙箱里可以跳过所有审批，因为墙在外面。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "前一种由 agent 的 skill 教它调 `aca sandbox exec`，必须另外禁止它在本机执行，key 也在本机；后一种见 [[agent-in-sandbox-remote-control]]，在沙箱里可以跳过所有审批，因为墙在外面。 2026-12-28 复核补充：Claude Code 官方文档同时提醒：放进容器或 VM 之后，仍要自己检查里面能拿到哪些凭据和令牌、出站策略放行了什么——墙在外面不等于可以不配出站策略。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -6478,9 +6639,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列13：把coding-agent装进ACA沙箱]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
+              "note": "容器或 VM 把整个 Claude Code 进程放进边界；跳过审批的会话必须跑在容器、VM 或 sandbox runtime 内"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
+              "note": "沙箱化 Bash 工具只限制 shell 命令，内置文件工具、MCP、hook 仍在主机运行，不足以支持完全无人值守"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Disk images | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/disk-images)",
+              "note": "ACA 提供 claude 与 copilot 的 agent 预设镜像，可让 agent 整个住进沙箱"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)、[Disk images | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/disk-images)",
           "about_relations": [
             {
               "source": "agent-in-sandbox-remote-control",
@@ -17997,11 +18179,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 8,
-      "avg_confidence": 0.7,
+      "avg_confidence": 0.76,
       "grade_counts": {
         "已验证": 4,
-        "可用": 0,
-        "待验证": 4
+        "可用": 2,
+        "待验证": 2
       },
       "claims": [
         {
@@ -18093,15 +18275,15 @@
           ],
           "source": "AKS-Agent-Runtime系列04：出站治理与逐请求授权",
           "first_seen": "2026-11-11",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "凭据代理是网关后端策略里的一个 extAuth 服务（十几行 Python），返回的 `authorization` 头加到发往上游的请求上。代理日志：被拒的请求没有对应调用；收到的请求只有 `host`，沙箱的假认证头与请求内容都没传过来——代理只负责给凭据，看不到 agent 在做什么；4 次放行对应 4 次调用。PoC 用的是权限很大的个人 CLI token，靠网关路由把用途限制在两个仓库的 GET 上，但 token 本身没这个限制；生产应换 GitHub App installation token（只授权所需仓库、一小时过期、由代理按资源换取）——代理拿得到资源是哪个，就能按资源选不同权限的凭据。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "凭据代理是网关后端策略里的一个 extAuth 服务（十几行 Python），返回的 `authorization` 头加到发往上游的请求上。代理日志：被拒的请求没有对应调用；收到的请求只有 `host`，沙箱的假认证头与请求内容都没传过来——代理只负责给凭据，看不到 agent 在做什么；4 次放行对应 4 次调用。PoC 用的是权限很大的个人 CLI token，靠网关路由把用途限制在两个仓库的 GET 上，但 token 本身没这个限制；生产应换 GitHub App installation token（只授权所需仓库、一小时过期、由代理按资源换取）——代理拿得到资源是哪个，就能按资源选不同权限的凭据。（agentgateway 本身支持缓存授权结果，PoC 里没开，所以每请求调用一次；开缓存会改变这一点。）",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18109,9 +18291,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agentgateway v1.2.0 blog](https://agentgateway.dev/blog/2026-05-11-agentgateway-v1.2.0)",
+              "note": "外部授权可作后端策略，在选定后端后调令牌交换服务并把凭据放进 header / query / cookie"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Generating an installation access token for a GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)",
+              "note": "安装令牌 1 小时过期，可用 repositories 参数限定到具体仓库"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agentgateway External authorization](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/authorization/external-authz)",
+              "note": "网关支持缓存授权结果（示例 5 分钟），\"每请求一次不缓存\"取决于配置"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Agentgateway v1.2.0 blog](https://agentgateway.dev/blog/2026-05-11-agentgateway-v1.2.0)、[Generating an installation access token for a GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)、[agentgateway External authorization](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/authorization/external-authz)",
           "about_relations": [],
           "relations": []
         },
@@ -18123,15 +18326,15 @@
           ],
           "source": "AKS-Agent-Runtime系列09：Agent以谁的身份行事",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "系列 04 的凭据代理返回固定的平台 token，下游审计里只有\"平台来调了\"。改法：会话 API 校验用户令牌、把 oid 记为会话 owner；控制面加令牌服务，按需做 OBO，refresh token 加密后按会话存状态库（用户令牌本身不落库）；凭据代理在授权通过后沿\"证书 → Pod → 会话 → owner\"向令牌服务要这个会话对下游的令牌；agent 自己的身份由 Agent 定义里的字段指向其 agent identity。harness 照常把请求发给 provider 的 Service 名，认证全部由网关完成。不支持 OBO 的下游退回平台身份 + 网关审计，所以每个资源要声明自己用哪种身份。身份层机制见 [[entra-agent-id]]。这是设计，未实现。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18146,9 +18349,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agentgateway v1.2.0 blog](https://agentgateway.dev/blog/2026-05-11-agentgateway-v1.2.0)",
+              "note": "后端外部授权可对每个上游调用令牌交换服务并放置返回的凭据"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agent Substrate egress-credential-injection](https://github.com/agent-substrate/substrate/blob/main/docs/guides/egress-credential-injection.md)",
+              "note": "网关可注入 actor JWT，或把它在 OAuth 2.0 令牌端点交换成访问令牌后注入"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]",
+              "note": "\"证书 → Pod → 会话 → owner\"链与 OBO 下游身份是自己的设计，未实现，官方来源只旁证网关侧能力"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Agentgateway v1.2.0 blog](https://agentgateway.dev/blog/2026-05-11-agentgateway-v1.2.0)、[Agent Substrate egress-credential-injection](https://github.com/agent-substrate/substrate/blob/main/docs/guides/egress-credential-injection.md)、[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]",
           "about_relations": [],
           "relations": []
         },
@@ -27562,11 +27786,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.63,
+      "avg_confidence": 0.72,
       "grade_counts": {
         "已验证": 1,
-        "可用": 0,
-        "待验证": 2
+        "可用": 1,
+        "待验证": 1
       },
       "claims": [
         {
@@ -27577,15 +27801,15 @@
           ],
           "source": "Agent基础设施系列15：几种沙箱的区分",
           "first_seen": "2026-11-28",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "依据 VS Code 的 agent sandboxing 文档：它不是 VM、不是用户账号边界，也不替代终端安全软件；不覆盖 agent 的每个工具；保存某条命令的批准不会让只读目录变可写；出站要另外配置。各 harness 各管各的，VS Code 文档提醒不要把某个权限模式当成\"命令已经在沙箱里\"的证明。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "依据 VS Code 的 agent sandboxing 文档（现为 Sandbox Copilot agent sessions，针对 Copilot harness）：它不是 VM、不是用户账号边界，也不替代终端安全软件；不覆盖 agent 的每个工具；保存某条命令的批准不会让只读目录变可写；出站要另外配置。各 harness 各管各的，VS Code 文档提醒不要把某个权限模式当成\"命令已经在沙箱里\"的证明。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -27600,9 +27824,23 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
+              "note": "\"Sandboxing isn't a virtual machine, a user-account boundary, or a replacement for endpoint security\"；默认不拦出站；Allow all 不关沙箱"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
+              "note": "沙箱还可覆盖会话管理的 MCP 与语言服务器；Windows 为实验性；企业策略可强制开启并限制访问"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
           "about_relations": [],
           "relations": []
         },
@@ -27638,21 +27876,21 @@
         },
         {
           "id": "harness-terminal-sandbox-c03",
-          "statement": "叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时再开是沙箱套沙箱，应关掉，由 VM 边界和出站策略来管",
+          "statement": "叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时终端沙箱可关可留，关的前提是 VM 边界与出站策略到位",
           "about": [
             "harness-terminal-sandbox"
           ],
           "source": "Agent基础设施系列15：几种沙箱的区分",
           "first_seen": "2026-11-28",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "本机跑时，被送去云沙箱的只是部分命令，agent 其余动作只能靠终端沙箱与权限管——系列 12 里必须额外禁止 agent 在本机跑 python，正因为 skill 只教它用沙箱、不阻止它本地执行。住进 ACA 后关掉终端沙箱的前提是出站策略真的配了，ACA 默认出站不限制。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "conflicting",
+          "evidence": "**原论断**：叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时再开是沙箱套沙箱，应关掉，由 VM 边界和出站策略来管 **修订说明（2026-12-28 修订）**：原来说\"沙箱套沙箱应关掉\"，官方文档并没有把分层视为错误，反而列为可叠加的纵深防御，所以改成\"可关可留，关的前提是外层边界与出站策略\"。 以下为原记录： 本机跑时，被送去云沙箱的只是部分命令，agent 其余动作只能靠终端沙箱与权限管——系列 12 里必须额外禁止 agent 在本机跑 python，正因为 skill 只教它用沙箱、不阻止它本地执行。住进 ACA 后可以关掉终端沙箱，前提是出站策略真的配了（ACA 默认出站不限制）；不关也可以——Claude Code 与 VS Code 的官方文档都允许在容器或 VM 内再开终端沙箱，叠加按命令的限制，代价是配置更复杂（无特权容器要额外设置）。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade_why": "有未处理的反对证据",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -27674,9 +27912,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列14：把ACA沙箱接进VS-Code-Agents-window]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)",
+              "note": "未配出站策略时出站不受限，出站策略是可选项"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
+              "note": "官方写明可以分层，在容器或 VM 内再开沙箱化 Bash 工具，叠加按命令的 OS 级限制"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
+              "note": "Docker 容器内可开终端沙箱（会放宽容器隔离），WSL 与 Apple 容器内不支持"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)、[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)、[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
           "about_relations": [],
           "relations": []
         }
@@ -54766,11 +55025,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 1,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 1
+        "可用": 1,
+        "待验证": 0
       },
       "claims": [
         {
@@ -54782,15 +55041,15 @@
           ],
           "source": "Agent基础设施系列11：AKS与ACA的沙箱选型",
           "first_seen": "2026-11-27",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "能力分层对照：隔离两边都现成；环境模板、分配预热、状态快照、回收、出站与凭据 ACA 现成、AKS 自建；身份粒度 AKS 可细到每个 Pod、ACA 组内共享；可靠性 AKS 跟着集群走、ACA 无 SLA 无可用区单区域。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "能力分层对照：隔离两边都现成；环境模板、分配预热、状态快照、回收、出站与凭据 ACA 现成、AKS 自建；身份粒度 AKS 可细到每个 Pod、ACA 身份挂在沙箱组上（可按沙箱选择哪些身份在内部可取令牌，但身份本身仍是组级）；可靠性 AKS 跟着集群走、ACA 无 SLA 无可用区单区域。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -54798,9 +55057,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列11：AKS与ACA的沙箱选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Reliability in Azure Container Apps Sandboxes](https://learn.microsoft.com/en-us/azure/reliability/reliability-container-apps-sandboxes)",
+              "note": "\"doesn't offer an availability service-level agreement (SLA)\"；不支持可用区；单区域服务"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Identity | ACA Sandboxes docs](https://sandboxes.azure.com/docs/sandboxes/identity)",
+              "note": "身份挂在沙箱组上，组内沙箱继承；创建沙箱时可用 identitySettings 选择哪些身份在该沙箱内可取令牌，但身份本身仍是组级"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Pod sandboxing with AKS](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)",
+              "note": "每个沙箱化 Pod 跑在带独立 guest kernel 的轻量 VM 里"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Reliability in Azure Container Apps Sandboxes](https://learn.microsoft.com/en-us/azure/reliability/reliability-container-apps-sandboxes)、[Identity | ACA Sandboxes docs](https://sandboxes.azure.com/docs/sandboxes/identity)、[Pod sandboxing with AKS](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)",
           "about_relations": [
             {
               "source": "aks-vs-aca-sandbox",
@@ -58933,7 +59213,7 @@
       "evidence": [
         "agent-sandbox-c24"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-session-control-plane",
@@ -60547,7 +60827,7 @@
       "evidence": [
         "agent-sandbox-c05"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -61726,7 +62006,7 @@
       "evidence": [
         "agent-sandbox-c24"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -61737,7 +62017,7 @@
       "evidence": [
         "agent-sandbox-c24"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "harness-terminal-sandbox",
@@ -64325,7 +64605,7 @@
         "agent-sandbox-c25",
         "agent-sandbox-c25"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-in-sandbox-remote-control",
@@ -65195,7 +65475,7 @@
       "evidence": [
         "aks-vs-aca-sandbox-c01"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -65206,7 +65486,7 @@
       "evidence": [
         "agent-sandbox-c02"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "aks-vs-aca-sandbox",
