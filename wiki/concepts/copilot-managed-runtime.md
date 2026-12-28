@@ -96,7 +96,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - [[Copilot-Managed-Runtime系列07：零Connector的分析页面]] — 构建期五个 JSON 撑起四个分析页
 - [[Copilot-Managed-Runtime系列08：用App-state保存用户数据]] — Dataverse 被 DLP 挡住、App state 与 perUser
 - [[Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答]] — 本地检索、输出协议、剥六层
-- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]] — 三次尝试与误判
+- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]] — 三次尝试与误判
 - [[Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型]] — API Key 共享连接、allowedActions、两后端对比
 - [[Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单]] — 后端与存储选型、Connector 七关、平台边界
 - [[Copilot-Managed-Runtime系列13：静态内容缓存与深链限制]] — 按路径缓存与版本号、深链不传入

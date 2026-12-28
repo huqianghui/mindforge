@@ -111,7 +111,7 @@ Copilot Studio 里建 agent 时要先选 harness——夹在"你配置的 agent"
 - [[Copilot-Studio系列07：如何确认是Agent在回答]] — Copilot Chat 声明式 agent 对照
 - [[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]] — Standard 知识库 agent 的完整落地
 - [[Copilot-Managed-Runtime系列05：在应用里调用AI的几条路]] — GitHub Copilot harness 三层被堵
-- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通]] — 当时判为四种 harness 都调不到；2026-12-28 对照复测更正：漏填 notificationUrl，Standard 可以同步调用
+- [[Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通]] — 当时判为四种 harness 都调不到；2026-12-28 对照复测更正：漏填 notificationUrl，Standard 可以同步调用
 - [[Foundry-Agent与Copilot-Studio的选型]] — 与 Foundry Agent 的层级对比
 - [[Agent基础设施系列04：Framework层与三层串联]] — 四种 harness 在三层锁定矩阵中的位置（2026-11-02）
 
