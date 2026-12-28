@@ -9,7 +9,7 @@ tags:
 ### Claim: MCP 标准化的是 agent 与环境之间的"观察"和"行动"，不是决策——读 resources 是观察、调 tools 是行动，判断与决定仍归 harness 和上下文工程
 - **ID**：model-context-protocol-c02
 - **关于**：[[model-context-protocol]]、[[agent-harness]]、[[context-engineering]]
-- **关于关系**：[[model-context-protocol]] `contrasts` [[context-engineering]]
+- **关于关系**：[[context-engineering]] `uses` [[model-context-protocol]]
 - **来源**：[[03-Model-Context-Protocol]]、[[98-Conclusion]]
 - **首次出现**：2025-08-17
 - **最近更新**：2026-11-16
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:37｜迁移（第 3 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.7→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 89b953b6
+- 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜关于关系 model-context-protocol `contrasts` cont…→context-engineering `uses` model-contex…｜不变｜冲突检测边层面问题裁决（2026-12-28）：contrasts 去掉，改挂 context-engineering uses model-context-protocol｜校验 887c9813

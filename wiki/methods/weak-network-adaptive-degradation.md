@@ -109,7 +109,7 @@ related_methods:
 - [[weak-network-adaptive-degradation-c03]] 胖视频饿死同车音频——3% 丢包下 1080p 死前原始补偿率 31%，关掉视频轨后 2.5%、RTT 876→534 ms，对照组两轮复现；关画面买的是带宽与可解码性而不是每轮延迟；纯音频不等于不死（已验证 · active）
 - [[weak-network-adaptive-degradation-c04]] 两条 Azure 硬约束决定降级必须不对称——`session.avatar.connect` 每会话只接受一次（中途不可重协商，开关画面都要重建会话约 5 秒）、avatar 会话创建有速率限制（精测每滚动 60 秒最多新建 3 个、关闭不退还；另有同时活跃最多 5 个的并发上限）；关画面立即、开画面冷却 60 秒且失败门槛翻倍（已验证 · active）
 - [[weak-network-adaptive-degradation-c05]] 触发信号——主触发免阈值（字节涨帧不涨），音频补偿率不做全局阈值（健康基线随数字人差一个数量级），次触发关闭、未来形状是与"视频在吃带宽"的合取且等真实案例；两个都差先关画面（待验证 · stale）
-- [[weak-network-adaptive-degradation-c06]] 麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则无画无声，兜底只能放弃 avatar（已验证 · active）
+- [[weak-network-adaptive-degradation-c06]] 麦克风上行是自伤源——PCM16 24 kHz 加 base64 加 JSON 封装实测 540~680 kbps，在 300 kbps 上行下把自己的 SDP 挤死；降 16 kHz 约 400 kbps 直接消除，A/B 词错误率均 0.0%；UDP 被封则 WebRTC 下发无画无声，兜底改为 avatar 经 WebSocket 下发或放弃 avatar（已验证 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 

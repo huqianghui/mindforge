@@ -9,7 +9,7 @@ tags:
 ### Claim: Agent framework 是 dev-time 概念，harness 是 run-time 实体——framework 是"造 harness 的工具包"
 - **ID**：agent-harness-c02
 - **关于**：[[agent-harness]]、[[agent-framework]]
-- **关于关系**：[[agent-harness]] `contrasts` [[agent-framework]]；[[agent-framework]] `produces` [[agent-harness]]
+- **关于关系**：[[agent-harness]] `uses` [[agent-framework]]
 - **来源**：[[2026-08-10-周一]]
 - **首次出现**：2026-08-10
 - **最近更新**：2026-08-10
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜证据类型 理论（长效）→（删）；时效类别 （无）→理论与方法；新增证据 推断/支持｜等级 （无）→待验证；置信度 0.75→0.5｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 24719649
+- 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜关于关系 agent-harness `contrasts` agent-framewo…→agent-harness `uses` agent-framework｜不变｜冲突检测边层面问题裁决（2026-12-28）：边改为 agent-harness uses agent-framework｜校验 251d31bc

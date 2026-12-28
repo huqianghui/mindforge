@@ -59,9 +59,8 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - [[a2a-protocol]] `contrasts` 本页：[[agent-framework-c06]]
 - 本页 `contrasts` [[graph-engineering]]：[[graph-engineering-c02]]
 - 本页 `part-of` [[agent-infra-three-layers]]：[[agent-framework-c06]]
-- 本页 `produces` [[agent-harness]]：[[agent-framework-c04]]、[[agent-harness-c02]]
 - 本页 `uses` [[ag-ui-protocol]]：[[agent-framework-c06]]
-- [[agent-harness]] `contrasts` 本页：[[agent-harness-c02]]
+- [[agent-harness]] `uses` 本页：[[agent-framework-c04]]、[[agent-harness-c02]]
 - [[graph-engineering]] `contrasts` 本页：[[graph-engineering-c02]]
 <!-- CLAIMS:END -->
 
@@ -73,11 +72,9 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 
 ## 关联概念
 
-- [[agent-harness]] — `produces` 用 framework 搭出来的成品就是 harness；Claude Agent SDK、OpenAI Agents SDK 是从成品 harness 抽出来的库，形态是 framework
 - [[agent-runtime]] — `contrasts` 逻辑 vs 设施：framework 定义状态与恢复，runtime 让它可靠
 - [[agent-platform]] — `contrasts` framework 不管注册、身份与治理
 - [[agent-infra-three-layers]] — `part-of` 三层中的 Framework 层
-- [[durable-execution]] — `uses` framework 的 checkpoint 只解决"能存能读"，持久执行补上故障检测与重放（候选）
 - [[graph-engineering]] — `contrasts` LangGraph 时代的图是开发者写的静态资产，新范式下的图由模型在运行时现写
 - [[ag-ui-protocol]] — `uses` 前端经 AG-UI 对接任意 framework backend
 - [[a2a-protocol]] — `contrasts` 同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A
@@ -101,3 +98,4 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜批准关系 [[agent-framework]] `contrasts` [[agent-runtime]]｜—｜批准关系 [[agent-framework]] `contrasts` [[agent-runtime]]：按类型定义成立，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 a7030a0d
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `contrasts` framework-selection｜—｜改为候选 [[agent-framework]] `contrasts` [[framework-selection]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 f13a0994
 - 2026-12-25 14:30｜人工（/edge-claims 确认）｜改回候选 agent-framework `uses` durable-execution｜—｜改为候选 [[agent-framework]] `uses` [[durable-execution]]：关系弱或类型存疑，无 Claim；2026-12-25 第四轮（无依据边全量，用户按批确认）｜校验 04365bfd
+- 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜去掉关系 agent-framework `produces` agent-harness；去掉候选 agent-framework `uses` durable-execution｜—｜冲突检测边层面问题裁决（2026-12-28）：produces 改由 agent-harness uses agent-framework 表达；uses durable-execution（候选）改由 durable-execution extends agent-framework 表达｜校验 54cfec9f

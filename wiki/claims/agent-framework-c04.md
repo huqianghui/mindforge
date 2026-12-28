@@ -9,7 +9,7 @@ tags:
 ### Claim: 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness
 - **ID**：agent-framework-c04
 - **关于**：[[agent-framework]]、[[agent-harness]]
-- **关于关系**：[[agent-framework]] `produces` [[agent-harness]]
+- **关于关系**：[[agent-harness]] `uses` [[agent-framework]]
 - **来源**：[[Foundry-Agent三种形态对比与选型]]、[[Agent基础设施系列04：Framework层与三层串联]]
 - **首次出现**：2026-11-16
 - **最近更新**：2026-11-16
@@ -27,3 +27,4 @@ tags:
 ## 修改记录
 
 - 2026-12-23 11:45｜迁移（第 4 批）｜时效类别 （无）→产品与服务；新增证据 推断/支持、推断/支持｜等级 （无）→待验证；置信度 0.65→0.5；状态 active→stale｜按 wiki/_scoring.md 从 Claim 与来源文章整理证据项，等级由脚本计算｜校验 00b548ee
+- 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜关于关系 agent-framework `produces` agent-harness→agent-harness `uses` agent-framework｜不变｜冲突检测边层面问题裁决（2026-12-28）：边改为 agent-harness uses agent-framework｜校验 7b9ed75f

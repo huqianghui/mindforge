@@ -78,11 +78,10 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - [[agent-session-control-plane]] `uses` 本页：[[agent-session-control-plane-c11]]、[[model-context-protocol-c03]]
 - [[ai-gateway]] `uses` 本页：[[ai-gateway-c04]]、[[ai-gateway-c13]]、[[model-context-protocol-c03]]、[[model-context-protocol-c04]]
 - [[ai-native-design-tools]] `uses` 本页：[[ai-native-design-tools-c01]]、[[ai-native-design-tools-c04]]
-- [[context-engineering]] `uses` 本页：[[context-engineering-c04]]、[[context-engineering-c11]]
+- [[context-engineering]] `uses` 本页：[[context-engineering-c04]]、[[context-engineering-c11]]、[[model-context-protocol-c02]]
 - [[context7]] `implements` 本页：[[context7-c02]]
 - [[mcp-vs-cli]] `part-of` 本页：[[mcp-vs-cli-c04]]、[[mcp-vs-cli-c05]]、[[mcp-vs-cli-c06]]、[[mcp-vs-cli-c08]]
 - 本页 `constrains` [[agent-runtime]]：[[model-context-protocol-c03]]
-- 本页 `contrasts` [[context-engineering]]：[[context-engineering-c04]]、[[model-context-protocol-c02]]
 - 本页 `part-of` [[agent-protocol-stack]]：[[agent-protocol-stack-c01]]、[[agent-protocol-stack-c02]]
 - 本页 `uses` [[agent-harness]]：[[model-context-protocol-c03]]
 <!-- CLAIMS:END -->
@@ -96,7 +95,6 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 ## 关联概念
 
 - [[agent-protocol-stack]] — `part-of` 协议栈里向下连工具与数据的那一层
-- [[context-engineering]] — `contrasts` 学科与协议：CE 决定放什么进上下文，MCP 规定怎么接进来
 - [[agent-runtime]] — `constrains` 暂停后 MCP 连接要重建
 - [[agent-harness]] — `uses` harness 是 MCP 客户端
 
@@ -113,3 +111,4 @@ MCP 是 agent 向下连接工具与数据的协议：Anthropic 2024 年 11 月�
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜去掉关系 model-context-protocol `extends` model-harness-codesign｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 25e444a0
 - 2026-12-23 18:31｜人工（用户裁决，Claude Code 执行）｜批准关系 model-context-protocol `part-of` agent-protocol-stack｜—｜组成 / 扩展边按新判断标准预审后由用户裁决（wiki/_relations.md：is-a / part-of / extends 三句试读法）｜校验 25e444a0
 - 2026-12-25 14:23｜人工（/edge-claims 确认）｜去掉关系 model-context-protocol `implements` context7｜—｜退役关系 [[model-context-protocol]] `implements` [[context7]]：方向反了：Context7 实现 MCP（2026-12-25 第三轮）｜校验 a6e2199b
+- 2026-12-28 10:08｜人工（用户裁决，Claude Code 执行）｜去掉关系 model-context-protocol `contrasts` context-engineering｜—｜冲突检测边层面问题裁决（2026-12-28）：学科与协议不是二选一，去掉 contrasts，保留 context-engineering uses model-context-protocol｜校验 093434db
