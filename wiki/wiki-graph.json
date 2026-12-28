@@ -8328,7 +8328,7 @@
               "note": "设计推论，未做双跳实测"
             }
           ],
-          "review": "2026-12-28 待定——依据：设计推论，未做双跳实测；agentgateway 与 LiteLLM 文档只讲单产品能力，需做 AI 网关 → LiteLLM 双跳实测",
+          "review": "2026-12-28 确认——依据：用户裁决：自建 agent 平台的设计主张，原文注明未做双跳实测；理论与方法类，停在待验证，等双跳实测或实践记录升级",
           "about_relations": [],
           "relations": []
         },
@@ -18489,7 +18489,7 @@
               "note": "只支持\"以成功结果为度量\"，未涉及验证成本×错误成本的二维分界"
             }
           ],
-          "review": "2026-12-28 待定——依据：依据只有第三方演讲 slide，无官方来源可核，也无会过期的产品事实；本轮未重新打开演讲",
+          "review": "2026-12-28 确认——依据：用户裁决：两变量归纳与迁栏阈值是自己的分析框架，TypeSafe 演讲只作引子（讲者立场已注明）；理论与方法类，停在待验证，等实践记录升级",
           "about_relations": [],
           "relations": []
         },
@@ -25735,7 +25735,7 @@
         },
         {
           "id": "global-secure-access-c02",
-          "statement": "UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看\"是否一个本地 UDP 端口对多个对端\"",
+          "statement": "macOS 客户端上 GSA 把 UDP 端口钉在首个对端——判断受影响面只看\"一个本地 UDP 端口是否对多个对端\"",
           "about": [
             "global-secure-access"
           ],
@@ -25744,7 +25744,7 @@
           "last_updated": "2026-12-28",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "macOS 透明代理按\"一个 socket 一条流\"交给扩展，GSA 扩展为每条流 connect 一个只对首个目标的 socket，数据报自带的目标地址被忽略（客户端日志实测）。三点理由判为实现局限：UDP 正确粒度是五元组而非 socket；刻意的安全措施应丢弃而不是把发给 B 的数据送给 A；文档本身承认 UDP 不完整。受影响：WebRTC 类浏览器应用、依赖 NAT 穿越的 P2P、mesh VPN（被接管时）；不受影响：所有 TCP、一 socket 只对一台服务器的 UDP、基于 HTTP 自适应流的视频点播与直播——所以\"看视频没问题、开视频会议有问题\"。WebRTC 按 RFC 8445 拒收非请求地址的回包，是第一时间暴露问题的那一方；多数 UDP 程序不校验，数据可能被送错对端而未察觉。策略里判为 bypass 的 UDP 流仍由扩展自建 socket 发出、照样钉死，只配 bypass 不一定解决。对 ICE 的具体影响见 [[ice-nat-traversal]]。仅 macOS 客户端一例，Windows（LWF 驱动）未测。",
+          "evidence": "**原论断**：UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看\"是否一个本地 UDP 端口对多个对端\" **修订说明（2026-12-28 修订）**：原标题写\"UDP 端口钉死更像透明代理的实现局限而非刻意安全策略——判断受影响面只看是否一个本地 UDP 端口对多个对端\"，把有实测的现象与判据和一个推断放在一起。复核时官方只承认 UDP 支持不完整，不写实现细节，\"实现局限而非安全策略\"没有一手依据，降为正文里的推断；标题只留 10-14 在 macOS 客户端上复现过的部分。Windows 客户端未测。 以下为原记录： macOS 透明代理按\"一个 socket 一条流\"交给扩展，GSA 扩展为每条流 connect 一个只对首个目标的 socket，数据报自带的目标地址被忽略（客户端日志实测）。三点理由判为实现局限：UDP 正确粒度是五元组而非 socket；刻意的安全措施应丢弃而不是把发给 B 的数据送给 A；文档本身承认 UDP 不完整。受影响：WebRTC 类浏览器应用、依赖 NAT 穿越的 P2P、mesh VPN（被接管时）；不受影响：所有 TCP、一 socket 只对一台服务器的 UDP、基于 HTTP 自适应流的视频点播与直播——所以\"看视频没问题、开视频会议有问题\"。WebRTC 按 RFC 8445 拒收非请求地址的回包，是第一时间暴露问题的那一方；多数 UDP 程序不校验，数据可能被送错对端而未察觉。策略里判为 bypass 的 UDP 流仍由扩展自建 socket 发出、照样钉死，只配 bypass 不一定解决。对 ICE 的具体影响见 [[ice-nat-traversal]]。仅 macOS 客户端一例，Windows（LWF 驱动）未测。 2026-12-28 复核：上文\"判为实现局限\"的三点理由是推断，没有官方或一手依据；有实测的只是 macOS 客户端上的现象和\"一个本地端口对多个对端\"这条判据。",
           "evidence_type": "实测经验",
           "time_class": "实测经验",
           "grade": "待验证",
@@ -25773,7 +25773,7 @@
               "note": "官方只承认 UDP 支持不完整、客户端仅隧道 socket 发出的流量，未说明 UDP socket 与对端的绑定行为"
             }
           ],
-          "review": "2026-12-28 待定——依据：官方只承认 UDP 支持不完整，不写 socket 绑定首个对端这类实现细节；10-14 实测后未复测，需用新版 macOS 客户端复测",
+          "review": "2026-12-28 修订——依据：[[Global-Secure-Access：微软SSE的设计与实时媒体问题]] 的 10-14 macOS 客户端复现（现象）、[Known Limitations for Global Secure Access](https://learn.microsoft.com/en-us/entra/global-secure-access/reference-current-known-limitations)（官方只承认 UDP 不完整）",
           "about_relations": [],
           "relations": []
         },
@@ -58927,7 +58927,7 @@
         },
         {
           "id": "voice-agent-build-approach-c02",
-          "statement": "真实客户项目大多落在直接调 Voice Live API——\"要不要逐轮控制\"是最容易被低估的选型问题",
+          "statement": "一旦业务要逐轮控制，会话就要自己持有——\"要不要逐轮控制\"是最容易被低估的选型问题",
           "about": [
             "voice-agent-build-approach"
           ],
@@ -58936,9 +58936,9 @@
           "last_updated": "2026-12-28",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "托管的语音 agent 适合\"一个能对话的 agent 加上声音\"；一旦业务要求控制每一轮——什么时候开口、说哪句原文、何时打断、网络差时怎么降级——就需要会话在自己手里（Foundry 语音 agent 虽可关闭服务端轮次检测、由客户端触发每次回答，但说哪句原文、网络降级这类控制仍要自己的会话层）。客户在 POC 阶段通常觉得托管够用，进入真实业务才发现要控制每一轮；答案是\"可能需要\"时，前期就按直接调 API 设计会话层，比后期迁出便宜得多。一个数字人面试案例：会话全部走 model 模式，Voice Live 只当\"一张嘴\"，追问由会话外的 judge 决定。",
-          "evidence_type": "实测经验",
-          "time_class": "实测经验",
+          "evidence": "**原论断**：真实客户项目大多落在直接调 Voice Live API——\"要不要逐轮控制\"是最容易被低估的选型问题 **修订说明（2026-12-28 修订）**：原标题写\"真实客户项目大多落在直接调 Voice Live API\"，是一个比例判断，没有足够的项目样本支撑。改成条件判断：要逐轮控制（开口时机、说哪句原文、打断、弱网降级）就该自己持有会话，直接调 API 是这时的落点。 以下为原记录： 托管的语音 agent 适合\"一个能对话的 agent 加上声音\"；一旦业务要求控制每一轮——什么时候开口、说哪句原文、何时打断、网络差时怎么降级——就需要会话在自己手里（Foundry 语音 agent 虽可关闭服务端轮次检测、由客户端触发每次回答，但说哪句原文、网络降级这类控制仍要自己的会话层）。客户在 POC 阶段通常觉得托管够用，进入真实业务才发现要控制每一轮；答案是\"可能需要\"时，前期就按直接调 API 设计会话层，比后期迁出便宜得多。一个数字人面试案例：会话全部走 model 模式，Voice Live 只当\"一张嘴\"，追问由会话外的 judge 决定。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
           "last_verified": "2026-12-28",
@@ -58965,7 +58965,7 @@
               "note": "Foundry 语音 agent 可关闭服务端 turn detection，由客户端触发每次 response，逐轮控制在托管路线上也部分可行"
             }
           ],
-          "review": "2026-12-28 待定——依据：[Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent)",
+          "review": "2026-12-28 修订——依据：用户裁决：项目观察不足以支撑\"大多\"的比例；条件判断由正文的数字人面试案例与 [Configure a voice agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-voice-agent) 的限定共同说明",
           "about_relations": [],
           "relations": []
         },
