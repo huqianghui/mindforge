@@ -18258,11 +18258,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.62,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 6
+        "可用": 3,
+        "待验证": 3
       },
       "claims": [
         {
@@ -18273,15 +18273,15 @@
           ],
           "source": "FinOps系列01：从token价格到任务花费",
           "first_seen": "2026-09-25",
-          "last_updated": "2026-09-28",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "三项分别是：模型调用成本（token×单价 + 工具/检索/外部 API，传统 AI FinOps 唯一盯住的一项）、人工验证成本（不随 token 降价下降，只随任务可验证性变化）、错误成本期望值（由任务性质决定，可逆≈0，不可逆可能远大于前两项之和）。右栏任务 95% 成功率听起来不低，但对报税/数据录入意味着人仍要复核 100%（不知道哪 5% 错），第二项不降反升。Agentic Engineering 文观察到的\"过度节省 token 导致 agent 质量下降触发更多重试反而更贵\"，用此公式看是\"压第一项压过头，第三项涨回来\"。供给方口径来源：OpenAI CFO 2026-07-31 原话 \"not simply … lower token prices … measure our progress by how much useful work it makes possible\"。（讨论整理 + 官方博文核订）",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18289,9 +18289,23 @@
               "stance": "支持",
               "source": "[[FinOps系列01：从token价格到任务花费]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Building abundant intelligence](https://openai.com/index/building-abundant-intelligence)",
+              "note": "\"The right measure is the cost of a successful outcome, including the time, retries, oversight, and errors required to get there.\""
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Axios：OpenAI's CFO pitches a new way to measure AI's value](https://www.axios.com/2026/07/17/openai-ai-costs-roi-metrics)",
+              "note": "Friar 提出\"完整任务成本含重试与人工复核，而非只看 token 价格\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Building abundant intelligence](https://openai.com/index/building-abundant-intelligence)、[Axios：OpenAI's CFO pitches a new way to measure AI's value](https://www.axios.com/2026/07/17/openai-ai-costs-roi-metrics)",
           "about_relations": [],
           "relations": []
         },
@@ -18303,15 +18317,15 @@
           ],
           "source": "FinOps系列01：从token价格到任务花费",
           "first_seen": "2026-09-26",
-          "last_updated": "2026-09-28",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "TypeSafe 创始人演讲 slide《LLMs: what's the deal?》两栏中 Customer Service 同时出现，左栏多一个限定词 \"w/o decisions\"——同一行业有没有\"决策\"就跨了栏，说明分界不在行业。左栏共性：至少一个变量便宜（Copilot/Coding agent 验证便宜可回滚；Slop 错了没人在意）；右栏共性：两个都贵（报税/保险/数据录入要专业复核且不可逆）。训练侧解释：主流模型用 RLHF 优化成\"辅助者\"，左栏是训练目标的投影；右栏需要客观对错信号，是 RLVR 的领域（见 [[reinforcement-learning]]）。迁栏阈值 `(1 − 成功率) × 错误成本 < 人工复核成本` 随成功率提升向右上移动，覆盖越来越多任务。（演讲为 Jev 产品预热，讲者立场已注明）",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18319,9 +18333,16 @@
               "stance": "支持",
               "source": "[[FinOps系列01：从token价格到任务花费]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Building abundant intelligence](https://openai.com/index/building-abundant-intelligence)",
+              "note": "只支持\"以成功结果为度量\"，未涉及验证成本×错误成本的二维分界"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 待定——依据：依据只有第三方演讲 slide，无官方来源可核，也无会过期的产品事实；本轮未重新打开演讲",
           "about_relations": [],
           "relations": []
         },
@@ -18335,15 +18356,15 @@
           ],
           "source": "FinOps系列01：从token价格到任务花费",
           "first_seen": "2026-09-26",
-          "last_updated": "2026-09-28",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "生产方视角：\"返回了结果、没报错、token 很少\"=完成得很便宜；接收方视角：\"能不能直接用、改的时间是否比自己写还长\"才是完成。slide 把 Slop/Spam 放在 Too good to be true 栏正是警告：站生产方它最便宜，站接收方价值为负。工程含义两条：① 成功判定归接收方不归生成方——与 [[generation-evaluation-separation]] 同一原则；② 验收分逐字节不动作历史可比业务口径，优化用 reward 单独设计——[[reward-design-three-inputs]] 的\"两本账\"在 FinOps 语境同样成立；不分家的后果是 Goodhart（cost per task 直接当 RSI 目标会学到省钱但降质：少验证、缩输出、模糊情况直接宣告完成，错误暴露有延迟）。 2026-12-23 合并重复 Claim：generation-evaluation-separation-c13 并入本条（同一论断），来源、证据与「关于」已合并。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18365,9 +18386,16 @@
               "stance": "支持",
               "source": "[[TypeSafe-Jev：可校准的决策原语]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Building abundant intelligence](https://openai.com/index/building-abundant-intelligence)",
+              "note": "供给方也把\"成功结果的完整成本（含监督与错误）\"当度量单位，支持成功判定落在结果端；\"验收与优化口径分开\"\"Goodhart 后果\"仍是推断"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Building abundant intelligence](https://openai.com/index/building-abundant-intelligence)",
           "about_relations": [
             {
               "source": "generation-evaluation-separation",
@@ -18390,15 +18418,15 @@
           ],
           "source": "FinOps系列01：从token价格到任务花费",
           "first_seen": "2026-09-26",
-          "last_updated": "2026-09-28",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "任务级最小字段集七个：task_id / scenario_bucket（两变量坐标位置，至少左右两桶建议四象限）/ model_cost / success（接收方判定）/ verify_minutes / error_cost_est / reversible。GitHub Copilot、Copilot Studio、AI Foundry 的 usage insights 只能给第一项（用量在哪），成功率与验证成本要自己补（价值在哪）；Copilot Cowork 的 Copilot Credits 是唯一原生 task 粒度的数据源但仍只是第一项。分桶后策略分叉：左栏压 token（上下文裁剪/[[model-routing]]/输出压缩），右栏提成功率（评估→优化→监控闭环），两桶混算平均得到\"AI 很便宜但没人敢用\"与\"AI 很有用但算不出 ROI\"并存的假象。第四推论：两变量图是\"哪些任务该做、成功由谁判定\"的操作界面，排在 token 压缩与优化算法之前——对应金字塔 algorithms < compute < data < doing the right task（见 [[data-flywheel]]、[[bitter-lesson]]）。开放问题：verify_minutes 无自动记录手段（代理：输出被修改比例 / 生成到提交间隔）；右栏错误成本是尾部分布，期望值低估风险，或需分位数/风险溢价。（提纲级，待核实项多，置信度偏低）",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "任务级最小字段集七个：task_id / scenario_bucket（两变量坐标位置，至少左右两桶建议四象限）/ model_cost / success（接收方判定）/ verify_minutes / error_cost_est / reversible。GitHub Copilot、Copilot Studio、AI Foundry 的 usage insights 只能给第一项（用量在哪），成功率与验证成本要自己补（价值在哪）；Copilot Cowork 的 Copilot Credits 是唯一原生 task 粒度的数据源（官方口径下一个任务的 credit 由模型、上下文检索、工具调用、运行时四类成本构成），但仍只是第一项（成本），不含验证与错误成本。分桶后策略分叉：左栏压 token（上下文裁剪/[[model-routing]]/输出压缩），右栏提成功率（评估→优化→监控闭环），两桶混算平均得到\"AI 很便宜但没人敢用\"与\"AI 很有用但算不出 ROI\"并存的假象。第四推论：两变量图是\"哪些任务该做、成功由谁判定\"的操作界面，排在 token 压缩与优化算法之前——对应金字塔 algorithms < compute < data < doing the right task（见 [[data-flywheel]]、[[bitter-lesson]]）。开放问题：verify_minutes 无自动记录手段（代理：输出被修改比例 / 生成到提交间隔）；右栏错误成本是尾部分布，期望值低估风险，或需分位数/风险溢价。（提纲级，待核实项多，置信度偏低）",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18413,9 +18441,16 @@
               "stance": "支持",
               "source": "[[FinOps系列03：落地提纲]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Microsoft Copilot Credits Guide](https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide)",
+              "note": "Cowork 的 Copilot Credits 按任务消耗，由模型等四类成本桶构成，并给出轻/中/重任务示例"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Microsoft Copilot Credits Guide](https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide)",
           "about_relations": [],
           "relations": []
         },
@@ -18428,15 +18463,15 @@
           ],
           "source": "Computer-Use与Browser-Use系列08：Jev与Codex实践",
           "first_seen": "2026-09-27",
-          "last_updated": "2026-09-28",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "系列八受控对照：只换判断模型，每次任务费用（公开价估算）减少 90~96%、耗时减少 58~66%，成功率两组均 4/4——但结论写成\"条件默认\"而非\"优先选择\"，因为只在低错误成本任务上验证了第一项；有 stakes 的动作（付款/删除/不可撤销提交）任一执行器都走人工确认，\"错误成本主导，与判断模型无关\"。Codex 系列07 的路由链把任务完成花费拆到正确粒度：绑定按任务不按调用、切换算总账不比单价（缓存账算例：B 单价便宜五倍，历史 10 万 token 读取仍贵一倍）、缓存以 usage 为证不以配置推断；Azure 实际费率为空时**禁止纯成本降档、不报告节省金额**——这是\"缺失字段不补 0\"纪律（见 [[generation-evaluation-separation]]）在 FinOps 上的体现。两篇是本页公式的首批工程实践。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18453,7 +18488,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：来源文章 2026-09-28 后只有格式与标题整理，无内容推翻；n=4 对照未重跑",
           "about_relations": [
             {
               "source": "system-one-model",
@@ -18471,15 +18506,15 @@
           ],
           "source": "Agentic-Engineering：质量与成本一体化",
           "first_seen": "2026-05-31",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Agentic Engineering 是学科（把 agent 系统做得可靠、高效、可治理），Harness Engineering 是其中\"怎么控制 agent 运行\"的技术方法论，FinOps 是\"谁来治理成本\"的组织能力，质量工程是\"保障什么指标\"。FinOps 三段：Inform（token 看板、会话级消耗、按 schema / context / output 拆分、异常检测）、Optimize（RTK / Caveman、插件配置档、模型路由、MCP 审计、skill 沉淀）、Operate（token 预算、托管插件强制策略、月度复盘）。引用 GitHub Agentic Workflows 团队的自用数据：API 代理日志 + 审计与优化 workflow + MCP 裁剪 + CLI 替代，持续降低 40~62%（自动分诊 −62%、冒烟测试 −59%、安全门用相关性门控跳过 LLM −43%）。数据为二手引用，未核对原始来源。与本页\"任务花费\"公式的关系：这些手段几乎都只压第一项（模型调用），成功率与错误成本仍要靠验收与门控。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Agentic Engineering 是学科（把 agent 系统做得可靠、高效、可治理），Harness Engineering 是其中\"怎么控制 agent 运行\"的技术方法论，FinOps 是\"谁来治理成本\"的组织能力，质量工程是\"保障什么指标\"。FinOps 三段：Inform（token 看板、会话级消耗、按 schema / context / output 拆分、异常检测）、Optimize（RTK / Caveman、插件配置档、模型路由、MCP 审计、skill 沉淀）、Operate（token 预算、托管插件强制策略、月度复盘）。引用 GitHub Agentic Workflows 团队的自用数据：API 代理日志 + 审计与优化 workflow + MCP 裁剪 + CLI 替代，各工作流的 Effective Tokens 降幅为 19%~62%（自动分诊 −62%、冒烟测试 −59%、安全门用相关性门控跳过 LLM −43%、社区归因 −37%、编译质量 −19%），数据来自 GitHub 官方博客原文，个别工作流（Contribution Check）反而上升 5%。与本页\"任务花费\"公式的关系：这些手段几乎都只压第一项（模型调用），成功率与错误成本仍要靠验收与门控。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18487,9 +18522,16 @@
               "stance": "支持",
               "source": "[[Agentic-Engineering：质量与成本一体化]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Improving token efficiency in GitHub Agentic Workflows](https://github.blog/ai-and-ml/github-copilot/improving-token-efficiency-in-github-agentic-workflows)",
+              "note": "Auto-Triage −62%（109 次运行）、Security Guard −43%、Smoke Claude −59%、Daily Community Attribution −37%、Daily Compiler Quality −19%；用 API 日志、每日审计优化 workflow、MCP 裁剪、CLI 替代"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Improving token efficiency in GitHub Agentic Workflows](https://github.blog/ai-and-ml/github-copilot/improving-token-efficiency-in-github-agentic-workflows)",
           "about_relations": [],
           "relations": []
         }
@@ -29514,11 +29556,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 9,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.72,
       "grade_counts": {
         "已验证": 0,
-        "可用": 6,
-        "待验证": 3
+        "可用": 8,
+        "待验证": 1
       },
       "claims": [
         {
@@ -29529,15 +29571,15 @@
           ],
           "source": "agentgateway的定位与扩展机制",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和 [[llm-serving]]\"编排层守住缓存命中\"一致。（2026-12-13 自 [[llm-serving]] 搬入，原文与置信度不变）",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "普通负载均衡只看连接数或轮询，不知道哪台机器持有这段前缀的缓存、加载了哪个 LoRA；EPP 把这些推理侧状态带进选路，和 [[llm-serving]]\"编排层守住缓存命中\"一致。（2026-12-13 自 [[llm-serving]] 搬入，原文与置信度不变） 2026-12-28 复核补充：v1.6 起 InferencePool API 与 EPP 协议由 Gateway API Inference Extension 定义，功能完整的 EPP 由 llm-d 项目维护，扩展自带的 EPP 只是一致性测试用的参考实现；按 KV cache、LoRA、队列深度选端点现在主要是 llm-d router 的实现。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -29545,9 +29587,23 @@
               "stance": "支持",
               "source": "[[agentgateway的定位与扩展机制]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Gateway API Inference Extension 介绍](https://gateway-api-inference-extension.sigs.k8s.io/)",
+              "note": "请求流程两步：网关选 InferencePool，EPP 选端点；基于 Envoy ext_proc"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[AGC inference gateway | Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/how-to-inference-gateway)",
+              "note": "EPP 读 vLLM 队列深度与 KV cache 利用率选 Pod"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Gateway API Inference Extension 介绍](https://gateway-api-inference-extension.sigs.k8s.io/)、[AGC inference gateway | Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/how-to-inference-gateway)",
           "about_relations": [],
           "relations": []
         },
@@ -29826,15 +29882,15 @@
           ],
           "source": "AGC推理网关：托管边界与实测",
           "first_seen": "2026-12-10",
-          "last_updated": "2026-12-13",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "三种情形：模型自托管在 AKS、多副本、入口想要托管的 L7 和 WAF，选 AGC 推理网关；同一网关还要代理 MCP、A2A，或集群不在 AKS 上，选 agentgateway 这类自部署网关，它同样能接 InferencePool 和 EPP；只有一两个副本或模型全在云上，普通负载均衡或 [[ai-gateway]] 就够。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -29842,9 +29898,23 @@
               "stance": "支持",
               "source": "[[AGC推理网关：托管边界与实测]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)",
+              "note": "项目定位为自托管模型，托管 MaaS 由更上层的 AI Gateway 承接"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[AGC inference gateway | Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/how-to-inference-gateway)",
+              "note": "示例只覆盖自托管 vLLM；功能仍是 preview"
             }
           ],
-          "review": "2026-12-13 核对一致（范围部分）——依据：Learn 同页 Limitations 首条（\"Routing directly to public or managed model provider endpoints is outside the scope of this integration.\"）；网关选择的三分支是作者的方案判断",
+          "review": "2026-12-28 确认——依据：[Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/)、[AGC inference gateway | Microsoft Learn](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/how-to-inference-gateway)",
           "about_relations": [
             {
               "source": "inference-routing",
@@ -30982,11 +31052,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.56,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 4
+        "可用": 1,
+        "待验证": 3
       },
       "claims": [
         {
@@ -31092,15 +31162,15 @@
           ],
           "source": "Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "两个\"拆\"：一是分层——Dynamo 作控制面调度请求、分配 GPU、管理 KV，vLLM / SGLang 作单机数据面；二是分阶段——Prefill（吃长输入、算力密集）与 Decode（逐 token、带宽密集）资源画像不同，混在一个池里会互相干扰，GLM-5.3-Flash 进一步把多模态 Encode 单独拆出（EPD）。agent 负载让拆分更必要：多轮对话的 KV 巨大且要跨轮复用、一次任务串联多轮推理、实时对话与后台批处理同时存在且优先级不同。拆分的代价是 KV 要在池之间搬运，所以路由和缓存管理成了编排层的核心（agent hints、KV 感知路由、pinning）。来自厂商材料与模型发布说明，本库未自建验证。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -31115,9 +31185,30 @@
               "stance": "支持",
               "source": "[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[NVIDIA Dynamo 1.0 技术博客](https://developer.nvidia.com/blog/nvidia-dynamo-1-production-ready)",
+              "note": "E/P/D 拆成独立阶段独立扩缩容；agent 多轮复用前缀"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[SGLang PD Disaggregation 文档](https://docs.sglang.io/advanced_features/pd_disaggregation.html)",
+              "note": "Prefill 算力密集、Decode 带宽密集，所以拆开"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GLM-5.3-Flash 文档](https://docs.z.ai/guides/vlm/glm-5.3-flash)",
+              "note": "生产环境 EPD 拆成独立调度、可扩缩的 worker 池"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[NVIDIA Dynamo 1.0 技术博客](https://developer.nvidia.com/blog/nvidia-dynamo-1-production-ready)、[SGLang PD Disaggregation 文档](https://docs.sglang.io/advanced_features/pd_disaggregation.html)、[GLM-5.3-Flash 文档](https://docs.z.ai/guides/vlm/glm-5.3-flash)",
           "about_relations": [],
           "relations": []
         },
@@ -31131,15 +31222,15 @@
           ],
           "source": "SGLang与vLLM的基因之争",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "选型的具体分档（llama.cpp / SGLang / vLLM）与\"SGLang 领先是设计基因\"的论证在 [[hybrid-inference-framework-selection]]；这里补的是选型要带的两个前提。一是日期：SGLang 在 Hybrid 上的领先是先发优势与时间窗口，不是永久护城河，vLLM 在追（跟踪 Hybrid 前缀缓存的 tracking issue），所以选型结论要写明是哪个时间点的快照。二是读数：同一套硬件能同时给出 1.9× 与 104× 两个不矛盾的数，它们是吞吐—延迟曲线上不同工作点的读数；per-kW 与 per-chip、峰时与谷时是不同分母（[[throughput-latency-operating-point]]）。最后的口径是每成功任务成本——便宜模型重试三次就可能比一次做对的贵模型更贵（[[cost-per-task]]）。",
+          "status": "active",
+          "evidence": "选型的具体分档（llama.cpp / SGLang / vLLM）与\"SGLang 领先是设计基因\"的论证在 [[hybrid-inference-framework-selection]]；这里补的是选型要带的两个前提。一是日期：SGLang 在 Hybrid 上的领先是先发优势与时间窗口，不是永久护城河，vLLM 在追（官方文档已有 Hybrid Mamba 前缀缓存章节；多模态增量请求下的命中问题在 0.29.0 上部分修复、issue 仍开着，截至 2026-12-28），所以选型结论要写明是哪个时间点的快照。二是读数：同一套硬件能同时给出 1.9× 与 104× 两个不矛盾的数，它们是吞吐—延迟曲线上不同工作点的读数；per-kW 与 per-chip、峰时与谷时是不同分母（[[throughput-latency-operating-point]]）。最后的口径是每成功任务成本——便宜模型重试三次就可能比一次做对的贵模型更贵（[[cost-per-task]]）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -31161,9 +31252,16 @@
               "stance": "支持",
               "source": "[[Qwen3.8-Flash与GLM-5.3-Flash的降本解剖]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[vLLM Automatic Prefix Caching：Hybrid Mamba models](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)",
+              "note": "vLLM 已有 Hybrid Mamba 前缀缓存的官方说明与专用参数，\"vLLM 在追\"需更新为\"已提供，细节仍有缺口\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[vLLM Automatic Prefix Caching：Hybrid Mamba models](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)",
           "about_relations": [
             {
               "source": "hybrid-inference-framework-selection",
@@ -33424,11 +33522,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 15,
-      "avg_confidence": 0.65,
+      "avg_confidence": 0.67,
       "grade_counts": {
         "已验证": 0,
-        "可用": 9,
-        "待验证": 6
+        "可用": 10,
+        "待验证": 5
       },
       "claims": [
         {
@@ -33720,15 +33818,15 @@
           ],
           "source": "OpenAI-Jalapeño推理芯片解读",
           "first_seen": "2026-08-26",
-          "last_updated": "2026-09-12",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "两条独立证据延伸第一方绑定路线的边界：① **硬件层**（Jalapeño）——模型、推理软件栈（continuous batching/KV Cache/prefill-decode 分离）、芯片架构由 OpenAI 一家联合优化，官方原话 \"design the full system together\"；头部模型厂商自研 ASIC 成趋势后，co-design 的纵深从 model+harness 拉长到 model+软件栈+硅。② **服务端工具层**（Computer Use 系列六/七实证）——web search、code execution、computer use runtime 都长在第一方服务端：Claude Code 换到 Bedrock/Vertex/Databricks 代理后 `web_search` 声明无人执行、Codex CLI 无 `@oai/sky` runtime；第一方闭环产品\"天然自带\"这些能力，多模型适配路线省下绑定、付出的是每个服务端工具都要在客户端重新长一遍（Tavily MCP/Orca 补位）。连微软给自家 Copilot agent 层补搜索都走\"Tavily+用户自带 key\"，坐实了平台不为开放工具层垫付成本的商业逻辑。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -33736,9 +33834,23 @@
               "stance": "支持",
               "source": "[[OpenAI-Jalapeño推理芯片解读]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Jalapeño's first results | OpenAI](https://openai.com/index/jalapeno-first-results)",
+              "note": "\"design the full system together\"，模型、服务软件、芯片、内存、网络一起设计"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[microsoft/vscode-websearchforcopilot](https://github.com/microsoft/vscode-websearchforcopilot)",
+              "note": "微软给 GitHub Copilot 补的搜索扩展由 Tavily 提供，需用户自带 API key"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Jalapeño's first results | OpenAI](https://openai.com/index/jalapeno-first-results)、[microsoft/vscode-websearchforcopilot](https://github.com/microsoft/vscode-websearchforcopilot)",
           "about_relations": [],
           "relations": []
         },
@@ -38764,11 +38876,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 13,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.69,
       "grade_counts": {
         "已验证": 3,
-        "可用": 4,
-        "待验证": 6
+        "可用": 5,
+        "待验证": 5
       },
       "claims": [
         {
@@ -38891,21 +39003,21 @@
         },
         {
           "id": "prefix-caching-c04",
-          "statement": "多模态\"图像在前\"是独立叠加的命中率杀手",
+          "statement": "多模态请求把图像放在最前，会让前缀缓存命中率大幅下降",
           "about": [
             "prefix-caching"
           ],
           "source": "线性注意力时代的推理架构系列02：Prefix-Caching",
           "first_seen": "2026-06-22",
-          "last_updated": "2026-06-22",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "视觉语言模型（Qwen-VL 家族）再加一层问题：图像 token 被 `<|vision_start|>…<|vision_end|>` 包裹、按惯例置于用户消息最前。于是不同请求的图像各不相同 → 序列从图像区第一个 token 起就分叉；能共享的只剩 system prompt 那一小段文本前缀；图像之后即便文字相同也因前缀已分叉而无法复用。注意：Qwen2-VL 起采用**动态分辨率**，单图视觉 token 数不是固定 576，而是 4~16384 随分辨率变化——数字会变，但\"图像在前 + 各请求不同\"的结构事实不变。对 Qwen3.5-VL，\"图像在前\"（多模态杀手）和\"Hybrid 架构\"（架构杀手）是两个独立但叠加的杀手，两者叠加命中率自然趋近 0。此外图像 KV 不能跨请求复用——强行复用会破坏 mRoPE 位置编码导致新旧图像混淆。",
+          "status": "active",
+          "evidence": "**原论断**：多模态\"图像在前\"是独立叠加的命中率杀手 **修订说明（2026-12-28 修订）**：原来说\"图像在前是独立叠加的杀手，叠加 Hybrid 命中率趋近 0、图像 KV 不能跨请求复用\"；现在官方文档显示相同图像可按哈希复用，Hybrid 叠加的 0 命中是实现缺陷且已部分修复，所以改成条件性的\"大幅下降\"。 以下为原记录： 视觉语言模型（Qwen-VL 家族）再加一层问题：图像 token 被 `<|vision_start|>…<|vision_end|>` 包裹、按惯例置于用户消息最前。于是不同请求的图像各不相同 → 序列从图像区第一个 token 起就分叉；能共享的只剩 system prompt 那一小段文本前缀；图像之后即便文字相同也因前缀已分叉而无法复用。注意：Qwen2-VL 起采用**动态分辨率**，单图视觉 token 数不是固定 576，而是 4~16384 随分辨率变化——数字会变，但\"图像在前 + 各请求不同\"的结构事实不变。对 Qwen3.5-VL，\"图像在前\"（多模态杀手）和\"Hybrid 架构\"（架构杀手）是两个独立但叠加的杀手，两者叠加时命中率可以低到接近 0（vLLM 在 Mamba-Attention 混合架构上的多模态增量请求曾出现此情况，0.29.0 起部分修复，issue 仍开着）。图像并非不能复用：vLLM 把图像哈希纳入块哈希，相同图像在相同位置可以命中；真正的限制是\"图像在前且各请求图像不同\"使前缀从图像区起就分叉，以及用 transformers 逐次 generate 时 mRoPE 要对整段重算。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源（huggingface.co）",
-          "last_verified": "2026-06-22",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -38927,9 +39039,23 @@
               "stance": "旁证",
               "source": "[Qwen2-VL 论文 arXiv:2409.12191](https://arxiv.org/abs/2409.12191)",
               "note": "只支撑动态分辨率一点；待确认是否读过全文"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[vLLM Automatic Prefix Caching 设计](https://docs.vllm.ai/en/stable/design/prefix_caching.html)",
+              "note": "块哈希含多模态输入哈希，相同图像可命中；图像放最前且各请求不同才会让前缀从图像区起就分叉"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[vllm-project/vllm#43587](https://github.com/vllm-project/vllm/issues/43587)",
+              "note": "Hybrid+多模态增量请求 0 命中是实现问题，0.29.0 起部分修复，issue 仍开着"
             }
           ],
-          "review": "2026-11-07 长效——依据：库内无矛盾（grep/qmd 查 Notes/Azure/paper/wiki 同主题文章；来源文章 2026-06 之后仅有 2026-10-03 去行号的格式改动，无内容修订）；关键词：多模态 图像在前 前缀",
+          "review": "2026-12-28 修订——依据：[vLLM Automatic Prefix Caching 设计](https://docs.vllm.ai/en/stable/design/prefix_caching.html)、[vllm-project/vllm#43587](https://github.com/vllm-project/vllm/issues/43587)",
           "about_relations": [],
           "relations": []
         },
@@ -39244,15 +39370,15 @@
           ],
           "source": "Codex-Desktop系列07：用Jev做模型与推理强度路由",
           "first_seen": "2026-09-27",
-          "last_updated": "2026-09-28",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Codex 系列07 路由网关的缓存账：切换后新模型冷启动，历史上下文全按普通价重读。算例——留在 A：10 万 token 历史按缓存价（普通价 10%）等价 1 万；切到 B：无缓存，普通价为 A 的 20%，等价 2 万——B 单价便宜五倍这一次读取仍贵一倍，后续用量大或输出便宜时账才可能反过来。工程后果：以 thread 为绑定范围，最小保持 300 秒、冷却 120 秒、切换要过成本门槛；网关不总结或重写执行模型的输入、工具定义与 prompt_cache_key，保持同模型前缀可复用。实测：同回合第二次请求读取 15,995 与约 17,400 个缓存 token。纪律沿用 Prompt Cache 系列：缓存以 usage 为证不以配置推断，缺失字段不等于 miss 也不等于 hit；流式转发需 SSE 观察器读 usage。",
+          "status": "active",
+          "evidence": "Codex 系列07 路由网关的缓存账：切换后新模型冷启动，历史上下文全按普通价重读。算例——留在 A：10 万 token 历史按缓存价（多数模型为普通价 10%，部分模型 5%）等价 1 万；切到 B：无缓存，普通价为 A 的 20%，等价 2 万——B 单价便宜五倍这一次读取仍贵一倍，后续用量大或输出便宜时账才可能反过来。工程后果：以 thread 为绑定范围，最小保持 300 秒、冷却 120 秒、切换要过成本门槛；网关不总结或重写执行模型的输入、工具定义与 prompt_cache_key，保持同模型前缀可复用。实测：同回合第二次请求读取 15,995 与约 17,400 个缓存 token。纪律沿用 Prompt Cache 系列：缓存以 usage 为证不以配置推断，缺失字段不等于 miss 也不等于 hit；流式转发需 SSE 观察器读 usage。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源（OpenAI）",
-          "last_verified": "2026-09-28",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "官方文档",
@@ -39274,9 +39400,16 @@
               "stance": "旁证",
               "source": "[[Codex-Desktop系列07：用Jev做模型与推理强度路由]]",
               "note": "n=2（同回合第二次请求读取 15,995 与约 17,400），只说明同模型可复用"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Prompt caching | OpenAI API](https://developers.openai.com/api/docs/guides/prompt-caching)",
+              "note": "model 变化会改变权重与缓存行为；缓存状态在单机上、路由按模型；缓存读取价多数 0.1×、部分模型 0.05×"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Prompt caching | OpenAI API](https://developers.openai.com/api/docs/guides/prompt-caching)",
           "about_relations": [
             {
               "source": "prefix-caching",
@@ -39295,15 +39428,15 @@
           ],
           "source": "Scaling-Agentic-AI-with-NVIDIA-Dynamo-on-Azure",
           "first_seen": "2026-05-13",
-          "last_updated": "2026-12-13",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "分层：Dynamo 是分布式推理的控制面（调度请求、分配 GPU、管理 KV），vLLM / SGLang 是单机数据面（生成 token、批处理、显存）。agent 负载的特征是多轮长上下文、一次任务串联多轮推理、前后台任务并行、要求 TTFT 低——单机引擎的前缀缓存在多副本下会被打散，路由不认会话就命中不了。Dynamo 1.0 的对应机制：请求携带 agent hints（延迟敏感度、预估输出长度、缓存控制）；KV 感知 + 优先级路由（共享前缀的请求送同一节点、实时对话优先、后台批处理延后）；KV pinning（关键块常驻，显存不够先迁到 CPU 内存而不是删）；按会话 ID 路由到持有对应 KV 的 worker；节点故障时迁移未完成请求。在 AKS 上经 Gateway API Inference Extension 把 KV 路由插件嵌进端点选择。来自厂商发布材料的整理，未实测。与 Foundry 托管缓存\"只有路由到恰好持有条目的机器才命中\"是同一个约束的两面：托管侧不可控，自托管侧要靠编排层解决。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "分层：Dynamo 是分布式推理的控制面（调度请求、分配 GPU、管理 KV），vLLM / SGLang 是单机数据面（生成 token、批处理、显存）。agent 负载的特征是多轮长上下文、一次任务串联多轮推理、前后台任务并行、要求 TTFT 低——单机引擎的前缀缓存在多副本下会被打散，路由不认会话就命中不了。Dynamo 1.0 的对应机制：请求携带 agent hints（延迟敏感度、预估输出长度、缓存控制）；KV 感知 + 优先级路由（共享前缀的请求送同一节点、实时对话优先、后台批处理延后）；KV pinning（实验性功能：关键块在指定时长内抗驱逐，显存不够先迁到 CPU 内存而不是删）；按会话 ID 路由到持有对应 KV 的 worker；节点故障时迁移未完成请求。在 AKS 上经 Gateway API Inference Extension 把 KV 路由插件嵌进端点选择。来自厂商发布材料的整理，未实测。与 Foundry 托管缓存\"只有路由到恰好持有条目的机器才命中\"是同一个约束的两面：托管侧不可控，自托管侧要靠编排层解决。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源（本人）",
-          "last_verified": "2026-05-13",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "第三方文章",
@@ -39318,9 +39451,23 @@
               "stance": "限定",
               "source": "作者判断",
               "note": "AKS 上经 Gateway API Inference Extension 嵌入 KV 路由只有厂商材料，AGC 上无验证数据"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[NVIDIA Dynamo 1.0 技术博客](https://developer.nvidia.com/blog/nvidia-dynamo-1-production-ready)",
+              "note": "agent hints、KV 感知路由、优先级排队、实验性缓存 pinning、Inference Gateway EPP 插件"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[AKS Engineering Blog：Dynamo on AKS Part 3](https://blog.aks.azure.com/2026/03/16/dynamo-on-aks-part-3)",
+              "note": "AKS 上 KV 感知路由相对轮询 TTFT 均值约 20.4×（Qwen3-32B，H100，Mooncake 轨迹重放）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[NVIDIA Dynamo 1.0 技术博客](https://developer.nvidia.com/blog/nvidia-dynamo-1-production-ready)、[AKS Engineering Blog：Dynamo on AKS Part 3](https://blog.aks.azure.com/2026/03/16/dynamo-on-aks-part-3)",
           "about_relations": [
             {
               "source": "inference-routing",
@@ -48667,11 +48814,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.78,
+      "avg_confidence": 0.83,
       "grade_counts": {
         "已验证": 7,
-        "可用": 0,
-        "待验证": 3
+        "可用": 2,
+        "待验证": 1
       },
       "claims": [
         {
@@ -48682,15 +48829,15 @@
           ],
           "source": "Media-Generation系列01：Foundry上的视频模型为什么经过fal",
           "first_seen": "2026-11-24",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "分发路线也分开了：MiniMax 缺内容分发体系而走开放权重，字节把 Seedance 留在自家产品里；这决定了 H3 能经 fal 进入 Foundry，而同样开放权重的 MAGI-2 Preview 在 fal 上没有端点——开放权重只是进平台的前提之一。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "分发路线也分开了：MiniMax 缺内容分发体系而走开放权重，字节把 Seedance 留在自家产品里；这决定了 H3 能经 fal 进入 Foundry，而同样开放权重的 MAGI-2 在 2026-11-24 时 fal 上还没有端点（2026-11-30 起已上线，但 Foundry 目录里仍是原来五个模型）——开放权重只是进平台的前提之一。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -48698,9 +48845,30 @@
               "stance": "支持",
               "source": "[[Media-Generation系列01：Foundry上的视频模型为什么经过fal]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Fal models on Microsoft Foundry (preview)](https://learn.microsoft.com/en-us/azure/foundry/how-to/fal-ai-models/enable-fal-models)",
+              "note": "fal 服务运行在 Microsoft 设施之外，Product Terms 与 DPA 不适用"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[MiniMax H3 Max | fal](https://fal.ai/minimax-h3-max)",
+              "note": "H3 Max 是 fal 在开放权重 H3 上后训练的版本"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[fal 模型目录](https://api.fal.ai/v1/models?q=magi)",
+              "note": "MAGI-2 现已在 fal 上有三个活跃端点，\"开放权重不等于进平台\"的反例需要更新"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Fal models on Microsoft Foundry (preview)](https://learn.microsoft.com/en-us/azure/foundry/how-to/fal-ai-models/enable-fal-models)、[MiniMax H3 Max | fal](https://fal.ai/minimax-h3-max)、[fal 模型目录](https://api.fal.ai/v1/models?q=magi)",
           "about_relations": [],
           "relations": []
         },
@@ -48749,15 +48917,15 @@
           ],
           "source": "Media-Generation系列02：五个视频模型对比",
           "first_seen": "2026-11-24",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "H3 Max 是唯一有 Reference-to-Video 的模型，参考素材是身份和动作约束，而不是首帧或原片；同一个模型在厂商、fal、Foundry 有三份能力清单。厂商公布的出片速度多是推理时间，不能当端到端延迟。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -48765,9 +48933,23 @@
               "stance": "支持",
               "source": "[[Media-Generation系列02：五个视频模型对比]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Fal models on Microsoft Foundry (preview)](https://learn.microsoft.com/en-us/azure/foundry/how-to/fal-ai-models/enable-fal-models)",
+              "note": "Fast 2160p / 20 秒、Pro 1080p / 10 秒；仅 H3 Max 支持 reference-to-video"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[fal in Microsoft Foundry 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-/4570032)",
+              "note": "10 秒 1080p：Turbo 0.80、LTX Fast 1.30、H3 Max 1.60、LTX Pro 1.70 美元"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Fal models on Microsoft Foundry (preview)](https://learn.microsoft.com/en-us/azure/foundry/how-to/fal-ai-models/enable-fal-models)、[fal in Microsoft Foundry 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-/4570032)",
           "about_relations": [],
           "relations": []
         },
@@ -48809,15 +48991,15 @@
           ],
           "source": "Media-Generation系列04：十五秒开经偈短片",
           "first_seen": "2026-11-24",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "一条 15 秒《开经偈》短片，从系统语音配佛殿推镜的初版，到真人读诵配四镜头剪辑的成片：试听比看音色名字更能做决定；氛围之后，靠景别、动作和切点表达经文。单一案例。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -48827,7 +49009,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[[Media-Generation系列04：十五秒开经偈短片]] 的 n=1 制作记录，之后的系列 05 是另一类关键帧纠错重拍，没有推翻它；做法不依赖产品版本，改为实测经验类",
           "about_relations": [],
           "relations": []
         },
@@ -55103,11 +55285,11 @@
       "method_type": "pipeline",
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.83,
+      "avg_confidence": 0.88,
       "grade_counts": {
         "已验证": 5,
-        "可用": 0,
-        "待验证": 1
+        "可用": 1,
+        "待验证": 0
       },
       "claims": [
         {
@@ -55119,15 +55301,15 @@
           ],
           "source": "Media-Generation系列03：视频模型的测试方案",
           "first_seen": "2026-11-24",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "同为 1080p 的 10 秒视频单价差一倍多，但一次出可用片的比例不同，可用片成本的排序可能反过来；计时拆成推理、提交到完成、取结果、下载、端到端五段，选型对比只用端到端。和 [[cost-per-task]] 的\"每成功任务成本\"是同一个思路。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -55142,9 +55324,23 @@
               "stance": "支持",
               "source": "[[Media-Generation系列02：五个视频模型对比]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[fal in Microsoft Foundry 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-/4570032)",
+              "note": "同为 1080p 的 10 秒视频单价差约 2.1 倍（0.80 对 1.70 美元），说明单价会误导选型"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[MiniMax H3 Max | fal](https://fal.ai/minimax-h3-max)",
+              "note": "厂商出片速度（5 秒 768p 不足 3 秒）是推理口径，不能当端到端延迟"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[fal in Microsoft Foundry 公告](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-/4570032)、[MiniMax H3 Max | fal](https://fal.ai/minimax-h3-max)",
           "about_relations": [
             {
               "source": "video-model-test-plan",
@@ -57957,11 +58153,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 4,
-      "avg_confidence": 0.62,
+      "avg_confidence": 0.69,
       "grade_counts": {
         "已验证": 0,
-        "可用": 2,
-        "待验证": 2
+        "可用": 3,
+        "待验证": 1
       },
       "claims": [
         {
@@ -58097,7 +58293,7 @@
         },
         {
           "id": "rl-infra-framework-selection-c04",
-          "statement": "agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施",
+          "statement": "agent-lightning 与 rllm 在同为 verl 后端时训练内核一致，收敛稳定性的差异在算法配方层而非基础设施",
           "about": [
             "rl-infra-framework-selection",
             "agent-lightning",
@@ -58105,15 +58301,15 @@
           ],
           "source": "2026-11-01-周日",
           "first_seen": "2026-11-01",
-          "last_updated": "2026-11-21",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "背景是客户侧 APO 摆动大，担心换成 RL 摆动更大。两框架底层都跑 VERL，区别在上面那层：agent-lightning 是 method-agnostic 桥接层，不改算法，稳定性要自己调参，好处是 APO→SFT→RL 阶梯能复用现有 agent 和 reward 资产；rllm 内置 Agentica 的实战配方 GRPO+（去掉 KL 和 entropy loss、clip-high、leave-one-out advantage、迭代拉长上下文，DeepScaleR / DeepCoder 上验证过）。所以\"rllm 是否更稳\"要比的是配方，配方原则上可以手工搬回 VERL 配置复用。两者共同的前提是先把 reward / eval 做稳（扩大评估集、同 prompt 多次采样取均值）：APO 摆动的主因是评估噪声，同一个 reward 进 RL 后噪声仍是第一大不稳定源。尚未实跑对照，计划在 calc_x 上用同一 reward 比两框架的收敛曲线后回填。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：agent-lightning 与 rllm 的 RL 内核都是 VERL，收敛稳定性的差异在算法配方层而非基础设施 **修订说明（2026-12-28 修订）**：原来说两者\"RL 内核都是 VERL\"；现在 rllm 是 verl / tinker / fireworks 多后端，默认是 tinker，故把前提限定为\"同用 verl 后端\"。 以下为原记录： 背景是客户侧 APO 摆动大，担心换成 RL 摆动更大。agent-lightning 的训练器基于 verl；rllm 是多后端框架（verl 分布式、tinker 单机、fireworks 平台，默认安装走 tinker），选 verl 后端时两者底层一致，区别在上面那层：agent-lightning 是 method-agnostic 桥接层，不改算法，稳定性要自己调参，好处是 APO→SFT→RL 阶梯能复用现有 agent 和 reward 资产；rllm 内置 Agentica 的实战配方 GRPO+（去掉 KL 和 entropy loss、clip-high、超长序列过滤、离线难度过滤、迭代拉长上下文，DeepCoder 上验证过；rllm 同时支持 RLOO 等其他估计方式）。所以\"rllm 是否更稳\"要比的是配方，配方原则上可以手工搬回 VERL 配置复用。两者共同的前提是先把 reward / eval 做稳（扩大评估集、同 prompt 多次采样取均值）：APO 摆动的主因是评估噪声，同一个 reward 进 RL 后噪声仍是第一大不稳定源。尚未实跑对照，计划在 calc_x 上用同一 reward 比两框架的收敛曲线后回填。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -58128,9 +58324,30 @@
               "stance": "支持",
               "source": "[[2026-11-16-周一]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[rllm-org/rllm README](https://github.com/rllm-org/rllm)",
+              "note": "rllm 支持 verl、tinker、fireworks 多后端，默认安装走 tinker；\"底层都是 verl\"只在选 verl 后端时成立"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[microsoft/agent-lightning README](https://github.com/microsoft/agent-lightning)",
+              "note": "v1.0 的 Trainer 运行 verl 与 vLLM"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[DeepCoder-14B-Preview 模型卡](https://huggingface.co/agentica-org/DeepCoder-1.5B-Preview)",
+              "note": "GRPO+ 配方：无熵损失、无 KL 损失、超长过滤、Clip High、迭代拉长上下文"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[rllm-org/rllm README](https://github.com/rllm-org/rllm)、[microsoft/agent-lightning README](https://github.com/microsoft/agent-lightning)、[DeepCoder-14B-Preview 模型卡](https://huggingface.co/agentica-org/DeepCoder-1.5B-Preview)",
           "about_relations": [
             {
               "source": "rl-infra-framework-selection",
@@ -60083,7 +60300,7 @@
       "evidence": [
         "inference-routing-c09"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "ai-gateway",
@@ -62779,7 +62996,7 @@
       "evidence": [
         "prefix-caching-c13"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "inference-routing",
@@ -62789,7 +63006,7 @@
       "evidence": [
         "inference-routing-c09"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "inference-routing",
@@ -65989,7 +66206,7 @@
       "evidence": [
         "video-model-test-plan-c01"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -66399,7 +66616,7 @@
       "evidence": [
         "rl-infra-framework-selection-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "spec-driven-vs-methodology-framework",
