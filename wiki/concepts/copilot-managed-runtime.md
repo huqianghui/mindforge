@@ -42,7 +42,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - [[copilot-managed-runtime-c04]] SDK 不直接发请求而是经宿主调 Connector——只在宿主里可用，宿主外调用既不返回也不报错；能在构建期算的不放运行期（已验证 · stale）
 - [[copilot-managed-runtime-c05]] 在 managed app 里调 AI 只能经 Connector——Work IQ Copilot MCP 与 Azure OpenAI Connector 走得通，Copilot Studio agent 走不通；回答只有纯文本，引用靠提示词约定输出协议（已验证 · stale）
 - [[copilot-managed-runtime-c06]] 只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse——App state 默认全员共享，必须手改 schema 加 perUser（已验证 · stale）
-- [[copilot-managed-runtime-c07]] 每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关"状态正常但其实不通"（已验证 · active）
+- [[copilot-managed-runtime-c07]] 每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关"状态正常但其实不通"（已验证 · stale）
 - [[copilot-managed-runtime-c08]] 判断一个功能要不要放进 managed app，只问它是否需要知道"你是谁"，或需要一把不能放进前端的凭据（待验证 · active）
 - [[copilot-managed-runtime-c09]] 平台按路径缓存应用的静态文件——带内容哈希的代码会换新，固定路径的内容文件不会；内容 URL 要带内容同步版本号（已验证 · active）
 - [[copilot-managed-runtime-c10]] 外层地址里的 hash 和查询串传不进宿主新建的 iframe——深链只能打开应用首页，改应用代码也绕不过去（已验证 · active）
