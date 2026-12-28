@@ -11535,7 +11535,7 @@
       "id": "claim-based-schema",
       "type": "concept",
       "title": "基于论断的知识模式（Claim-Based Schema）",
-      "summary": "Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——知识库\"不存事实，只存论断\"。每条 Claim 包含：论断内容、证据来源、置信度（0.0~1.0）和生命周期状态（active/conflicting/outdated/stale）。这种设计承认知识的不确定性和演进性，区别于传统的\"是/否\"知识存储。\n\n设计哲学：知识不是固定的事实集合，而是带证据的论断的演化系统。",
+      "summary": "Claim-Based Schema 是 Personal Knowledge Compiler 的核心数据模型——知识存成论断，事实也带着来源和条件存。每条 Claim 包含：论断内容、证据来源、置信度（0.0~1.0）和生命周期状态（active/conflicting/outdated/stale）。这种设计承认知识的不确定性和演进性，区别于传统的\"是/否\"知识存储。\n\n设计哲学：知识不是固定的事实集合，而是带证据的论断的演化系统。",
       "tags": [
         "wiki",
         "concept",
@@ -11561,7 +11561,7 @@
       "claims": [
         {
           "id": "claim-based-schema-c01",
-          "statement": "\"不存事实只存论断\"是知识系统的设计哲学",
+          "statement": "\"知识存论断，事实也带着来源和条件存\"是知识系统的设计哲学",
           "about": [
             "claim-based-schema"
           ],
@@ -11570,7 +11570,7 @@
           "last_updated": "2026-04-17",
           "confidence": 0.5,
           "status": "active",
-          "evidence": "传统知识库存储\"X 是 Y\"（事实），Claim-Based Schema 存储\"根据来源 A，X 可能是 Y（置信度 0.8）\"（论断）。这承认了知识的不确定性——同一个问题可以有多个置信度不同的论断共存。",
+          "evidence": "传统知识库存储不带出处的\"X 是 Y\"，Claim-Based Schema 存储\"根据来源 A、在条件 B 下，X 是 Y\"，并附证据和等级。经过实验验证的结论也存成论断，等级是\"已验证\"；存成论断不是怀疑它，而是留住它成立的来源和条件，条件变了才知道要复核。同一个问题可以有多条等级不同的论断共存。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
           "grade": "待验证",
