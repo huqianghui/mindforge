@@ -2,7 +2,7 @@
   "generated_at": "2026-12-28",
   "stats": {
     "nodes": 207,
-    "links": 892,
+    "links": 891,
     "orphan_links_removed": 0,
     "claims": 1317,
     "claims_multi_about": 380,
@@ -56515,14 +56515,6 @@
     },
     {
       "source": "a2a-protocol",
-      "target": "orchestrator-pattern-multi-agent",
-      "relation_type": "constrains",
-      "description": "只有跨团队/跨框架的独立 Agent 才值得拆成 A2A 调用，同团队的编排留在框架内（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "a2a-protocol",
       "target": "agent-framework",
       "relation_type": "contrasts",
       "description": "同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A",
@@ -56545,6 +56537,12 @@
     {
       "source": "a2a-protocol",
       "target": "mcp-vs-cli",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "a2a-protocol",
+      "target": "orchestrator-pattern-multi-agent",
       "relation_type": "untyped",
       "description": ""
     },
@@ -57136,6 +57134,14 @@
       "approved": true
     },
     {
+      "source": "agent-loop-architecture",
+      "target": "negative-feedback",
+      "relation_type": "implements",
+      "description": "工具结果带回偏差信号（测试失败、报错）时，这一轮就是一次负反馈修正",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "agent-memory-lifecycle",
       "target": "recursive-self-improvement",
       "relation_type": "untyped",
@@ -57528,6 +57534,14 @@
         "agent-runtime-c06"
       ],
       "support": "依据弱",
+      "approved": true
+    },
+    {
+      "source": "agent-session-control-plane",
+      "target": "relationship-based-access-control",
+      "relation_type": "uses",
+      "description": "控制器把应用定义、批准对象、资源声明投影成关系元组，每轮按当前关系重算权限",
+      "support": "无依据",
       "approved": true
     },
     {
@@ -58029,6 +58043,14 @@
       "approved": true
     },
     {
+      "source": "bitter-lesson",
+      "target": "meta-harness",
+      "relation_type": "grounds",
+      "description": "search + learning 胜过手工设计，是 Meta-Harness 用搜索替代人工设计 harness 的理论依据",
+      "support": "无依据",
+      "approved": true
+    },
+    {
       "source": "brevity-constraints",
       "target": "caveman-token-compression",
       "relation_type": "grounds",
@@ -58218,9 +58240,9 @@
       "source": "claude-code-agent-subagent",
       "target": "model-routing",
       "relation_type": "contrasts",
-      "description": "Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制（候选）",
+      "description": "Claude Code 的 `model` 参数是 Agent 级分级，MCP 模型路由是 task 级细粒度控制",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "claude-code-agent-subagent",
@@ -58671,10 +58693,10 @@
     {
       "source": "context-projection",
       "target": "conjugate-transformation",
-      "relation_type": "uses",
-      "description": "投影过程本质上是一种共轭变换（选择性编码）（候选）",
+      "relation_type": "is-a",
+      "description": "投影过程本质上是一种共轭变换（选择性编码）",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "context7",
@@ -59199,14 +59221,6 @@
     },
     {
       "source": "distributed-training-parallelism",
-      "target": "reinforcement-learning",
-      "relation_type": "grounds",
-      "description": "大模型 RL 必须大规模训练，并行策略是其物理前提（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "distributed-training-parallelism",
       "target": "rl-infra-framework-selection",
       "relation_type": "constrains",
       "description": "训练后端 FSDP / Megatron 的适用规模直接决定 VERL 与 Slime 的取舍边界",
@@ -59222,6 +59236,12 @@
     {
       "source": "distributed-training-parallelism",
       "target": "prefix-caching",
+      "relation_type": "untyped",
+      "description": ""
+    },
+    {
+      "source": "distributed-training-parallelism",
+      "target": "reinforcement-learning",
       "relation_type": "untyped",
       "description": ""
     },
@@ -59551,14 +59571,6 @@
       "approved": true
     },
     {
-      "source": "feedback-loop",
-      "target": "generation-evaluation-separation",
-      "relation_type": "uses",
-      "description": "分离的评估环节是闭环的关键节点（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
       "source": "forward-deployed-engineer",
       "target": "harness-engineering",
       "relation_type": "uses",
@@ -59771,6 +59783,14 @@
         "cost-per-task-c03"
       ],
       "support": "依据弱"
+    },
+    {
+      "source": "generation-evaluation-separation",
+      "target": "feedback-loop",
+      "relation_type": "uses",
+      "description": "分离出的评估结果要回灌进闭环、驱动修正才有意义",
+      "support": "无依据",
+      "approved": true
     },
     {
       "source": "github-copilot",
@@ -60769,14 +60789,6 @@
     },
     {
       "source": "meta-harness",
-      "target": "bitter-lesson",
-      "relation_type": "implements",
-      "description": "Meta-Harness 用搜索替代人工设计，呼应 Bitter Lesson 的核心主张（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "meta-harness",
       "target": "claude-code-agent-subagent",
       "relation_type": "uses",
       "description": "论文选用 Claude Code 作为 Proposer",
@@ -60969,14 +60981,6 @@
     },
     {
       "source": "model-harness-codesign",
-      "target": "meta-harness",
-      "relation_type": "contrasts",
-      "description": "选择性评测门禁（人肉标签挑敏感改动）vs 全量评测体制（每个变体都评）；门禁守护 harness vs 门禁驱动 harness（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "model-harness-codesign",
       "target": "reinforcement-learning",
       "relation_type": "uses",
       "description": "agentic RL 使\"模型在自家 harness 里训练\"（训练分布对齐）成为第一方优势的技术根基（候选）",
@@ -61064,14 +61068,6 @@
       "description": "一种以缩小偏差为目标的反馈闭环，是闭环稳定的核心驱动",
       "support": "无依据",
       "approved": true
-    },
-    {
-      "source": "negative-feedback",
-      "target": "agent-loop-architecture",
-      "relation_type": "uses",
-      "description": "Agent Loop 的每次迭代都是一次负反馈修正（候选）",
-      "support": "无依据",
-      "candidate": true
     },
     {
       "source": "negative-feedback",
@@ -61923,14 +61919,6 @@
     },
     {
       "source": "relationship-based-access-control",
-      "target": "agent-session-control-plane",
-      "relation_type": "uses",
-      "description": "控制器把应用定义、批准对象、资源声明投影成元组；每轮按当前关系重算权限（候选）",
-      "support": "无依据",
-      "candidate": true
-    },
-    {
-      "source": "relationship-based-access-control",
       "target": "resident-vs-session-agent-runtime",
       "relation_type": "constrains",
       "description": "要写企业资源时，无论哪种形态出站都要逐请求授权",
@@ -62384,9 +62372,9 @@
       "source": "slime-rl-framework",
       "target": "prefix-caching",
       "relation_type": "uses",
-      "description": "rollout 强绑定 SGLang，倚重其 RadixAttention 前缀复用（候选）",
+      "description": "rollout 强绑定 SGLang，倚重其 RadixAttention 前缀复用",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "spatial-intelligence",
@@ -62613,9 +62601,9 @@
       "source": "verl",
       "target": "prefix-caching",
       "relation_type": "uses",
-      "description": "Server mode 下 rollout 用 vLLM/SGLang serving，受益于前缀缓存（候选）",
+      "description": "Server mode 下 rollout 用 vLLM/SGLang serving，受益于前缀缓存",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "verl",
@@ -63466,9 +63454,9 @@
       "source": "programmatic-video",
       "target": "feedback-loop",
       "relation_type": "implements",
-      "description": "\"agent 写代码 → 内置浏览器播放 → 按画面发现问题 → 改代码\"是反馈闭环在视频生产域的实例（候选）",
+      "description": "\"agent 写代码 → 内置浏览器播放 → 按画面发现问题 → 改代码\"是反馈闭环在视频生产域的实例",
       "support": "无依据",
-      "candidate": true
+      "approved": true
     },
     {
       "source": "prompt-optimization-maturity-ladder",
