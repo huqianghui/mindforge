@@ -2057,11 +2057,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.62,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 6
+        "可用": 3,
+        "待验证": 3
       },
       "claims": [
         {
@@ -2132,15 +2132,15 @@
           ],
           "source": "Agent基础设施系列04：Framework层与三层串联",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Microsoft Agent Framework：agent + 代码级 workflow，AgentSession 与 workflow checkpoint，Hosted Agent 一等支持、承接退役的 Foundry Workflows。LangGraph：节点 + 条件边，Checkpointer + Store 可落 PostgreSQL，Hosted Agent 与 kagent BYO 都能跑。Google ADK：多 agent + workflow agent，SessionService / MemoryService，kagent 声明式 agent 内部用的就是它的 Go / Python 实现。OpenAI Agents SDK：handoff + guardrail，session 与内置 tracing，轻量。Dapr Agents：DurableAgent 跑在 Dapr Workflow 上，每步落 state store、断点重放，仅 Python。Hosted Agent 里 planner 与 state 都由你的框架持有（Prompt Agent 则全是平台黑盒）。不要把会话和 checkpoint 留在进程内存里，否则 runtime 一换就断。选型来自文档与经验，未做横向实测。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Microsoft Agent Framework：agent + 代码级 workflow，AgentSession 与 workflow checkpoint，Hosted Agent 一等支持（Hosted agents 已 GA，另提供 Harness Agent）、承接退役的 Foundry Workflows。LangGraph：节点 + 条件边，Checkpointer + Store 可落 PostgreSQL，Hosted Agent 与 kagent BYO 都能跑。Google ADK：多 agent + workflow agent，SessionService / MemoryService，kagent 声明式 agent 内部用的就是它的 Go / Python 实现。OpenAI Agents SDK：handoff + guardrail，session 与内置 tracing，轻量。Dapr Agents：DurableAgent 跑在 Dapr Workflow 上，每步落 state store、断点重放，仅 Python。Hosted Agent 里 planner 与 state 都由你的框架持有（Prompt Agent 则全是平台黑盒）。不要把会话和 checkpoint 留在进程内存里，否则 runtime 一换就断。选型来自文档与经验，未做横向实测。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -2155,9 +2155,37 @@
               "stance": "支持",
               "source": "[[Foundry-Agent三种形态对比与选型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Foundry Hosted Agents（Agent Framework）](https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent)",
+              "note": "Hosted Agents 已 GA，Agent Framework 有专门托管集成"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Persistence - LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)",
+              "note": "checkpointer 管线程内状态、store 管跨线程；内存 saver 重启即丢，须用 PostgresSaver 等外置"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[dapr/dapr-agents](https://github.com/dapr/dapr-agents)",
+              "note": "DurableAgent 跑在 Dapr durable workflow 上；仓库自述为 Python framework"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Microsoft Agent Framework Overview](https://learn.microsoft.com/en-us/agent-framework/overview/)",
+              "note": "MAF 另提供 Harness Agent 与 Go（public preview）；\"仅 Python\"只适用于 Dapr Agents"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Foundry Hosted Agents（Agent Framework）](https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent)、[Persistence - LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)、[dapr/dapr-agents](https://github.com/dapr/dapr-agents)",
           "about_relations": [],
           "relations": []
         },
@@ -2170,15 +2198,15 @@
           ],
           "source": "Foundry-Agent三种形态对比与选型",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Foundry Workflows（portal 设计器 + YAML，底层就是 Microsoft Agent Framework）定于 2026-12-01 退役，确定性多 agent 协作收敛为三种机制：Hosted Agent 内用 framework / harness 的编排原语（sequential、concurrent、group-chat、handoff）、A2A 做跨团队委派、Skills 封装流程性知识——微软没有再造托管编排产品，而是把编排交还 framework 生态。对 framework 层的含义：审批、业务规则、多 agent 交接这些\"事先能写清\"的编排归 framework；需要\"自己想办法把活干完\"的那一步交给一个 harness（如 MAF workflow 的某个节点调用 GitHub Copilot SDK）。平台侧产品事实见 [[foundry-agent-type-selection]] 的 Workflow 退役 Claim。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Foundry Workflows（portal 设计器 + YAML，底层就是 Microsoft Agent Framework）定于 2026-12-01 退役，确定性多 agent 协作收敛为三种机制：Hosted Agent 内用 framework / harness 的编排原语（sequential、concurrent、group-chat、handoff，另有 Magentic）、A2A 做跨团队委派、Skills 封装流程性知识；要保留可视化低代码的，官方迁移指引另列 Azure Logic Apps，存量 YAML workflow 也可作为 hosted agent 继续运行——Foundry 本身不再提供托管的可视化编排，编排主要交还 framework 生态。对 framework 层的含义：审批、业务规则、多 agent 交接这些\"事先能写清\"的编排归 framework；需要\"自己想办法把活干完\"的那一步交给一个 harness（如 MAF workflow 的某个节点调用 GitHub Copilot SDK）。平台侧产品事实见 [[foundry-agent-type-selection]] 的 Workflow 退役 Claim。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -2193,9 +2221,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列04：Framework层与三层串联]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)",
+              "note": "2026-12-01 退役；新建 workflow 用 Microsoft Agent Framework"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)",
+              "note": "迁移路径还含 Azure Logic Apps（保留可视化）与 A2A；退役后 YAML 定义仍可作为 hosted agent 运行"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Workflow orchestrations in Agent Framework](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)",
+              "note": "内置 sequential、concurrent、handoff、group chat、Magentic"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)、[Workflow orchestrations in Agent Framework](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)",
           "about_relations": [
             {
               "source": "agent-harness",
@@ -2246,15 +2295,15 @@
           ],
           "source": "AG-UI协议解析",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "AG-UI 的官方集成按 Agent Framework（LangGraph、CrewAI、Microsoft Agent Framework、Google ADK、Mastra）分类，前端不改代码就能换 backend；Hosted Agent 对外只暴露 /responses、/invocations、/invocations_ws，容器里用什么框架平台不管；Agent Lightning 的例子里同一套 VERL trainer 训练 AutoGen（calc_x）、LangGraph（spider、chartqa）和 OpenAI Agents SDK（unsloth SFT）写的 agent，trainer 零修改（见 [[environment-agnostic]]）。推论：选框架看的是写起来顺不顺、状态模型合不合适，迁移成本被压在协议与外置状态上——这正是三层之间 Framework ↔ Runtime 的那组接口（[[agent-infra-three-layers]]）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "AG-UI 的官方集成按 Agent Framework（LangGraph、CrewAI、Microsoft Agent Framework、Google ADK、Mastra）分类，前端不改代码就能换 backend；Hosted Agent 对外暴露 /responses、/invocations、/invocations_ws，另有 Activity（接 Teams / M365）与 A2A passthrough（预览），容器里用什么框架平台不管；Agent Lightning 早期版本的例子里同一套 VERL trainer 训练 AutoGen（calc_x）、LangGraph（spider、chartqa）和 OpenAI Agents SDK（unsloth SFT）写的 agent，trainer 零修改（v1.0 的 examples 目录已重组，spider、chartqa、unsloth 不在其中，calc_x 仍在）（见 [[environment-agnostic]]）。推论：选框架看的是写起来顺不顺、状态模型合不合适，迁移成本被压在协议与外置状态上——这正是三层之间 Framework ↔ Runtime 的那组接口（[[agent-infra-three-layers]]）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -2276,9 +2325,30 @@
               "stance": "支持",
               "source": "[[Agent-Lightning系列08：RL实战]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
+              "note": "容器可暴露 Responses、Invocations、Invocations(WebSocket)、Activity，另有 A2A passthrough（预览）；框架无关的协议库"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)",
+              "note": "AG-UI 内置于 Microsoft Agent Framework、Google ADK、Mastra 等，LangChain、CrewAI 为合作方"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[microsoft/agent-lightning](https://github.com/microsoft/agent-lightning)",
+              "note": "v1.0 examples 目录不再含 spider、chartqa、unsloth，框架无关例证现仅 calc_x（AutoGen）等"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)、[ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)、[microsoft/agent-lightning](https://github.com/microsoft/agent-lightning)",
           "about_relations": [
             {
               "source": "agent-framework",
@@ -4341,11 +4411,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 9,
-      "avg_confidence": 0.54,
+      "avg_confidence": 0.74,
       "grade_counts": {
         "已验证": 1,
-        "可用": 0,
-        "待验证": 8
+        "可用": 7,
+        "待验证": 1
       },
       "claims": [
         {
@@ -4435,15 +4505,15 @@
           ],
           "source": "AKS-Agent-Runtime系列00：导读",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "按层摊开：隔离（AKS Kata）与沙箱编排（agent-sandbox / OpenSandbox）开源和 AKS 覆盖较好；会话控制面（Dapr、Service Bus、PostgreSQL 只是底座）与授权模型（OpenFGA、SPIFFE、Entra 只是底座）是最重的自研；agentgateway 一个项目分三套部署做 agent 网关、模型网关、出站网关（[[ai-gateway]]）；定义与注册用 kagent 或自定义 Agent CRD，跨集群再加 Nacos；企业目录与 agent 身份走 Entra Agent ID 并登记进 Agent 365。和托管 platform 的对照：Hosted Agent 已包了最费劲的执行与会话几块，自建只在三类场景下值得（[[foundry-agent-type-selection]]），代价是长期维护控制面（[[agent-runtime]]）。参考实现没有独立的 agent 网关和企业目录，这两块是系列里还没做完的部分。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "按层摊开：隔离（AKS Kata）与沙箱编排（agent-sandbox / OpenSandbox）开源和 AKS 覆盖较好；会话控制面（Dapr、Service Bus、PostgreSQL 只是底座）与授权模型（OpenFGA、SPIFFE、Entra 只是底座）是最重的自研；agentgateway 一个项目分三套部署做 agent 网关、模型网关、出站网关（[[ai-gateway]]）；定义与注册用 kagent 或自定义 Agent CRD，跨集群再加 Nacos；企业目录与 agent 身份走 Entra Agent ID 并登记进 Agent 365。和托管 platform 的对照：Hosted Agent 已包了最费劲的执行与会话几块，自建只在三类场景下值得（[[foundry-agent-type-selection]]），代价是长期维护控制面（[[agent-runtime]]）；折中路线是把 Hosted Agent 部署到自有 AKS 集群（预览，Foundry 仍管理与调用，算力在自己集群）。参考实现没有独立的 agent 网关和企业目录，这两块是系列里还没做完的部分。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4472,9 +4542,37 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox)",
+              "note": "Sandbox CRD 与控制器做沙箱编排，底层隔离交给 gVisor、Kata"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[kagent-dev/kagent](https://github.com/kagent-dev/kagent)",
+              "note": "CNCF 项目，声明式 agent、控制器暴露 gRPC、A2A、MCP"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
+              "note": "Hosted agents 可部署到自有 AKS 集群（公开预览），\"自建 vs 托管\"的边界随之变化"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Pod sandboxing with AKS](https://learn.microsoft.com/en-us/azure/aks/use-pod-sandboxing)",
+              "note": "AKS Kata 隔离 kata-vm-isolation 已 GA"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox)、[kagent-dev/kagent](https://github.com/kagent-dev/kagent)、[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
           "about_relations": [
             {
               "source": "ai-gateway",
@@ -4502,15 +4600,15 @@
           ],
           "source": "Agent基础设施系列01：三层划分与自建路线",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Runtime 的治理平面：出站网关、模型网关、授权决策点、凭据注入，每个请求都经过（[[ai-gateway]]、[[relationship-based-access-control]]、[[credential-out-of-sandbox]]）。Platform：Agent 365 的注册表纳管微软自家、第三方和自建平台上的 agent，Entra Agent ID 给每个 agent 身份并套上 owner、sponsor、条件访问，Defender 与 Purview 管安全合规——它不运行 agent，也不在请求路径上（Nacos 一类注册中心同理：\"找得到\"不等于\"调得通、管得住\"）。两处靠 agent 身份、网关路由、OTel trace 对接（层间接口见 [[agent-infra-three-layers]]）。所以跑在自己 AKS 上的 agent 照样能登记进 Agent 365，自建 runtime 不必重造 platform。归纳自三篇文章，未做 Agent 365 实接。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "Runtime 的治理平面：出站网关、模型网关、授权决策点、凭据注入，每个请求都经过（[[ai-gateway]]、[[relationship-based-access-control]]、[[credential-out-of-sandbox]]）。Platform：Agent 365 的注册表纳管微软自家、第三方和自建平台上的 agent，Entra Agent ID 给每个 agent 身份并套上 owner、sponsor、条件访问，Defender 与 Purview 管安全合规——它不运行 agent，也不在请求路径上（Nacos 一类注册中心同理：\"找得到\"不等于\"调得通、管得住\"）。两处靠 agent 身份、网关路由、OTel trace 对接（层间接口见 [[agent-infra-three-layers]]）。所以跑在自己 AKS 上的 agent 可以经 Agent 365 SDK（代码级身份、可观测、注册）登记进 Agent 365，自建 runtime 不必重造 platform；只读的 Connected platforms 目前面向 Bedrock 等第三方平台、仍为预览，且只发标识不做 Entra Agent ID 入驻。归纳自三篇文章与官方文档，未做 Agent 365 实接。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4532,9 +4630,37 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列09：Agent以谁的身份行事]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)",
+              "note": "Agent 365 已 GA；注册表列出微软、合作方与自建 agent，Entra、Purview、Defender 分管访问、数据与威胁"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)",
+              "note": "连接第三方平台只读、不调用 agent、agent 仍跑在原平台"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)",
+              "note": "连接平台功能为预览，且只发 agent 标识、不做 Entra Agent ID 入驻"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Microsoft Agent 365 SDK and CLI](https://learn.microsoft.com/en-us/microsoft-agent-365/developer)",
+              "note": "自建 agent 经 SDK 获得 Entra 身份、可观测与注册，与运行栈无关"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)、[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)、[Microsoft Agent 365 SDK and CLI](https://learn.microsoft.com/en-us/microsoft-agent-365/developer)",
           "about_relations": [],
           "relations": []
         },
@@ -4548,15 +4674,15 @@
           ],
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "集群内：kubectl get agents 能看到完整定义（权限申请、会话策略、解析后的 digest、revision 历史），适合平台运维和同团队，别的框架与集群不认识这个 CRD。跨框架：controller 从 CRD 生成 Agent Card，按 /.well-known/agent-card.json 发布，只放名字、描述、skills、入口地址、认证方式、版本，版本号后带 revision 哈希让调用方看出 agent 变没变；三张卡片经 SDK 解析与 protobuf 严格模式两次校验通过。企业级：同步到企业 agent 目录，让 Teams、Copilot 等其他产品找得到 AKS 上的 agent——没有做，它要和 agent 自己的身份一起做。卡片里的认证声明和调用授权分开设计，\"能被发现不等于能被调用\"归口 [[a2a-protocol]]。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4564,9 +4690,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]",
               "note": ""
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)",
+              "note": "Agent Card 发现路径为 /.well-known/agent-card.json，卡片声明 securitySchemes，调用须按所声明方案认证"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)",
+              "note": "企业级 agent 目录一层有官方产品对应（Agent 365 注册表）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[A2A Protocol Specification](https://a2a-protocol.org/latest/specification/)、[Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)",
           "about_relations": [
             {
               "source": "agent-platform",
@@ -4594,15 +4734,15 @@
           ],
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "以 Kubernetes API 为准：CRD 本身就是注册表，controller 生成卡片并发布，revision 用内容哈希自己写。以 Nacos 为准：它托管 AgentCard、MCP server、Skill、Prompt 及版本，内置草稿与审核，按命名空间和可见性发现、SDK 订阅；要自己写 CRD 状态 → Nacos、Nacos 审核结果 → status 的同步，只同步 Ready 的版本。kagent 适合声明式 agent 为主；企业目录面向 Teams、Copilot。我的组合：kagent 管声明式、自定义 CRD 管另外两类、agentgateway 单独一套做 agent 网关、OpenFGA 管调用授权、Nacos 只在跨集群跨技术栈时再加。真正要投入的是 controller 的语义校验与\"协议到会话 API\"的适配，开源项目替不了。设计结论，Nacos 未实测。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4610,9 +4750,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Nacos AI Registry Overview](https://nacos.io/en/docs/v3.2/manual/user/ai/ai-registry-overview)",
+              "note": "Nacos 3.2 内置 AI Registry，托管 Agent、MCP、Skill、Prompt，带草稿、审核、发布与可见范围"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Nacos Console Manual](https://nacos.io/en/docs/latest/manual/admin/console)",
+              "note": "Agent 可从 A2A AgentCard 导入；审核节点决定提交即发布或需审核"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Nacos AI Registry Overview](https://nacos.io/en/docs/v3.2/manual/user/ai/ai-registry-overview)、[Nacos Console Manual](https://nacos.io/en/docs/latest/manual/admin/console)",
           "about_relations": [],
           "relations": []
         },
@@ -4648,21 +4802,21 @@
         },
         {
           "id": "agent-platform-c07",
-          "statement": "agent 资产的分发走 OCI 供应链——Registry 本质是内容寻址存储，skills 包、模型权重、SBOM、签名都可以作为 OCI artifact 进 ACR，按 digest 拉取、用 Cosign 在集群侧验签",
+          "statement": "agent 资产的分发走 OCI 供应链——Registry 本质是内容寻址存储，skills 包、模型权重、SBOM、签名都可以作为 OCI artifact 进 ACR，按 digest 拉取、在集群侧验签（微软文档的路径是 Notation 签名加 Ratify 与 Azure Policy 验签）",
           "about": [
             "agent-platform"
           ],
           "source": "OCI镜像工具生态",
           "first_seen": "2026-09-15",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "五个工具四类问题：Skopeo 搬运（registry 之间复制同步）、crane / regctl 操作与调试（tag、digest、manifest）、ORAS 把任意内容存成 OCI artifact、Cosign 签名与验证。认知上的转变是从\"容器运行时视角\"（镜像 → registry → Kubernetes，关心怎么跑）到\"供应链视角\"（镜像、模型、SBOM、签名都是 artifact，关心怎么管）。agent platform 里的落点：系列 07 把 skills 与 AGENTS.md 用 oras 打包推 ACR、controller 解析 digest 写进 revision、沙箱按 digest 拉（按 tag 拉会让同一 revision 的两个会话拿到不同内容）；再往前一步就是对这些 artifact 签名，在准入时验签，让\"发布了哪个版本的 agent\"有可验证的来源。验签一步本库尚未实践。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：agent 资产的分发走 OCI 供应链——Registry 本质是内容寻址存储，skills 包、模型权重、SBOM、签名都可以作为 OCI artifact 进 ACR，按 digest 拉取、在集群侧验签（微软文档的路径是 Notation 签名、Ratify 加 Azure Policy 验签；Cosign 可签 OCI artifact，集群侧验签需另配 Ratify 等组件） **修订说明（2026-12-28 修订）**：原标题写\"用 Cosign 在集群侧验签\"。ACR 与 AKS 的官方文档给出的路径是 Notation 签名、Ratify 加 Azure Policy 在集群侧验签（AKS 另有 image integrity policy 预览）；Cosign 能签 OCI artifact，但集群侧验签要另配 Ratify 等组件。标题改成通用的\"在集群侧验签\"并写明官方路径。 以下为原记录： 五个工具四类问题：Skopeo 搬运（registry 之间复制同步）、crane / regctl 操作与调试（tag、digest、manifest）、ORAS 把任意内容存成 OCI artifact、Cosign 签名与验证。认知上的转变是从\"容器运行时视角\"（镜像 → registry → Kubernetes，关心怎么跑）到\"供应链视角\"（镜像、模型、SBOM、签名都是 artifact，关心怎么管）。agent platform 里的落点：系列 07 把 skills 与 AGENTS.md 用 oras 打包推 ACR、controller 解析 digest 写进 revision、沙箱按 digest 拉（按 tag 拉会让同一 revision 的两个会话拿到不同内容）；再往前一步就是对这些 artifact 签名，在准入时验签（AKS 上可用 Ratify 加 Azure Policy 或 image integrity policy 预览），让\"发布了哪个版本的 agent\"有可验证的来源。验签一步本库尚未实践。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4691,9 +4845,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Manage OCI Artifacts and Supply Chain Artifacts with ORAS](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-manage-artifact)",
+              "note": "ACR 支持用 ORAS 推送、拉取 OCI artifact，并把签名等供应链 artifact 挂到镜像上"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Verify Container Image Signatures with Ratify and Azure Policy](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tutorial-verify-with-ratify-aks)",
+              "note": "微软文档的 AKS 集群侧验签路径是 Notary Project（Notation）加 Ratify 与 Azure Policy，另有 AKS image integrity policy（预览）；不是 Cosign"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Manage OCI Artifacts and Supply Chain Artifacts with ORAS](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-manage-artifact)、[Verify Container Image Signatures with Ratify and Azure Policy](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tutorial-verify-with-ratify-aks)",
           "about_relations": [],
           "relations": []
         },
@@ -4706,15 +4874,15 @@
           ],
           "source": "Agent基础设施系列05：完整Agent方案的三条路线",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "第三方平台的 agent 只能只读同步进 Agent 365，代码级的身份与观测要接 Agent 365 SDK；网关拆成 AI Gateway、APIM、AGC 三个产品；托管运行时只在 Azure 上，策略也只在流量经过微软组件时才生效。全开源方案能搭起来，缺的是 agent 作为一等身份对象的生命周期治理和 DLP、合规这一层；混合方案让 Entra 与 Agent 365 做唯一台账和身份源，他云数据路径用 agentgateway 与 kagent。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "第三方平台的 agent 只能只读同步进 Agent 365，代码级的身份与观测要接 Agent 365 SDK；网关侧的 AI gateway 是 API Management 的能力扩展（另有 AI Gateway 层级预览，也可直接集成进 Foundry），入站的 AGC 本轮未核；托管运行时的控制面在 Foundry，算力默认在 Azure（Hosted agents 可部署到自有 AKS，预览），策略也只在流量经过微软组件时才生效。全开源方案能搭起来，缺的是 agent 作为一等身份对象的生命周期治理和 DLP、合规这一层；混合方案让 Entra 与 Agent 365 做唯一台账和身份源，他云数据路径用 agentgateway 与 kagent。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4722,9 +4890,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列05：完整Agent方案的三条路线]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)",
+              "note": "第三方 agent 只读同步；代码级身份、可观测需 Agent 365 SDK"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities)",
+              "note": "AI gateway 是 API Management 的能力扩展，并可直接集成进 Foundry；另有 AI Gateway 层级（预览）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
+              "note": "Hosted agents 可跑在自有 AKS 集群（预览），\"托管运行时只在 Azure 上\"的边界松动为\"控制面在 Foundry、算力可在自有 AKS\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)、[AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities)、[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
           "about_relations": [
             {
               "source": "agent-harness",
@@ -4743,15 +4932,15 @@
           ],
           "source": "Agent基础设施系列05：完整Agent方案的三条路线",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "能管的是经过 AI Gateway、APIM、Global Secure Access 或接了 SDK 的那部分；AWS 上的 agent 直接调 Bedrock，Agent 365 管不到具体请求。延迟和跨云出站流量要先评估。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "能管的是经过 AI Gateway、APIM、Global Secure Access 或接了 SDK 的那部分；AWS 上的 agent 直接调 Bedrock，Agent 365 管不到具体请求（只读取平台注册信息与平台自己写出的遥测；Bedrock 另有 Global Secure Access 网络策略通道，处于私有预览）。延迟和跨云出站流量要先评估。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -4759,9 +4948,30 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列05：完整Agent方案的三条路线]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)",
+              "note": "Agent 365 不在连接平台的请求路径上，只读注册信息与平台已有的遥测；其他平台暂无运行时控制"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)",
+              "note": "Bedrock 有 Global Secure Access 网络策略通道（私有预览）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities)",
+              "note": "AI gateway 可纳管 Bedrock 等他云模型流量"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Connected platforms in Microsoft Agent 365 (preview)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)、[AI gateway capabilities in Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities)",
           "about_relations": [
             {
               "source": "ai-gateway",
@@ -18179,30 +18389,30 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 8,
-      "avg_confidence": 0.76,
+      "avg_confidence": 0.79,
       "grade_counts": {
         "已验证": 4,
-        "可用": 2,
-        "待验证": 2
+        "可用": 3,
+        "待验证": 1
       },
       "claims": [
         {
           "id": "credential-out-of-sandbox-c01",
-          "statement": "四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介",
+          "statement": "多个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介",
           "about": [
             "credential-out-of-sandbox"
           ],
           "source": "Agent基础设施系列02：Kubernetes上的Agent沙箱",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
           "status": "active",
-          "evidence": "OpenSandbox Credential Vault：沙箱进程只拿假值，egress sidecar 透明拦截 HTTPS，按 scheme / host / method / path **恰好命中一条**绑定规则才注入真实认证头，多条命中视为歧义拒绝；vault 只写不可读。坑：egress 须 `dns+nft` 模式（只靠 DNS 时直连 IP 可绕过）、不能与同 pod 的 Istio / Envoy 透明代理共存、vault 只在 sidecar 内存（暂停恢复后为空，须显式重新注入）、读不到 vault 时失败关闭（小请求 503、流式断开）。Agent Substrate：actor 的身份证书、JWT、API key、云 token 都不在沙箱里，由 `atenet-egress` 注入。Copilot Managed Runtime：宿主是唯一出口，机制为 iframe + CSP + JSON-RPC。AKS 参考实现：Pod 网络策略只放 DNS 与出站网关 8443，出站边车透明接住请求、用 Pod 证书建 mTLS CONNECT 隧道，网关选路由、问授权、通过才取凭据。四者均有实现或实测。",
+          "evidence": "**原论断**：四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介 **修订说明（2026-12-28 修订）**：原标题写\"四个独立平台的同一做法\"。2026-12-28 复核 agent-sandbox-c05 时发现 ACA Sandboxes 的官方出站代理也在出口处注入凭据，至少已有五个平台，数量还会变，两条一起改为\"多个独立平台\"。 以下为原记录： OpenSandbox Credential Vault：沙箱进程只拿假值，egress sidecar 透明拦截 HTTPS，按 scheme / host / method / path **恰好命中一条**绑定规则才注入真实认证头，多条命中视为歧义拒绝；vault 只写不可读。坑：egress 须 `dns+nft` 模式（只靠 DNS 时直连 IP 可绕过）、不能与同 pod 的 Istio / Envoy 透明代理共存、vault 只在 sidecar 内存（暂停恢复后为空，须显式重新注入）、读不到 vault 时失败关闭（小请求 503、流式断开）。Agent Substrate：actor 的身份证书、JWT、API key、云 token 都不在沙箱里，由 `atenet-egress` 注入。Copilot Managed Runtime：宿主是唯一出口，机制为 iframe + CSP + JSON-RPC。AKS 参考实现：Pod 网络策略只放 DNS 与出站网关 8443，出站边车透明接住请求、用 Pod 证书建 mTLS CONNECT 隧道，网关选路由、问授权、通过才取凭据。四者均有实现或实测。 2026-12-28 复核补充：ACA Sandboxes 的出站代理同样按规则把 sandbox group 的 secret 注入匹配的请求，沙箱里的代码拿不到值。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -18231,9 +18441,16 @@
               "stance": "支持",
               "source": "[[Copilot-Managed-Runtime系列03：宿主沙箱与安全边界]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)",
+              "note": "出站代理按规则把 sandbox group secret 注入匹配请求，沙箱内代码拿不到值——同一做法的第五个平台"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)",
           "about_relations": [],
           "relations": []
         },
@@ -23547,11 +23764,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.67,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 4,
-        "待验证": 2
+        "可用": 6,
+        "待验证": 0
       },
       "claims": [
         {
@@ -23563,15 +23780,15 @@
           ],
           "source": "Foundry-Agent三种形态对比与选型",
           "first_seen": "2026-07-19",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "Prompt Agent：planner 黑盒、状态由 Thread / Run 承载、调用面是 Responses API，只能用 Foundry 支持的模型；内容安全（Prompt Shield、Content Filter）、审计、成本追踪开箱即用，是 Voice Live agent 绑定唯一支持的类型。Hosted Agent：LangGraph、Agent Framework、OpenAI Agents SDK 等任意框架，镜像推 ACR，Foundry 分配算力、签发专属 Entra agent identity 和 endpoint；planner、记忆、模型（含第三方模型，风险自负）都归你；内容层防护不默认带，要显式配置 `rai_config` 平台 guardrail（2026-11-24 按官方 guardrail 文档修订，原写\"自己补\"），planner 内部可观测性要自己补。类比：Prompt 之于 Hosted，如 Azure Functions 之于 Kubernetes。Prompt 与 Hosted 是单个 agent 的两种运行时归属，原来的 Workflow 是之上的编排层，现由 Agent Framework 代码、harness 原语和 A2A 承接。",
+          "status": "active",
+          "evidence": "Prompt Agent：planner 黑盒、对话状态由平台承载、调用面是 Responses API（可选 Microsoft Copilot harness 预览，仍是 prompt agent），只能用 Foundry 支持的模型；内容安全（Prompt Shield、Content Filter）、审计、成本追踪开箱即用，可经 Voice Live 绑定做语音 agent（Hosted Agent 现在也能接 Voice Live，见 foundry-agent-service-c04）。Hosted Agent：LangGraph、Agent Framework、OpenAI Agents SDK 等任意框架，镜像推 ACR，Foundry 分配算力、签发专属 Entra agent identity 和 endpoint；planner、记忆、模型（含第三方模型，风险自负）都归你；内容层防护不默认带，要显式配置 `rai_config` 平台 guardrail（2026-11-24 按官方 guardrail 文档修订，原写\"自己补\"），planner 内部可观测性要自己补。类比：Prompt 之于 Hosted，如 Azure Functions 之于 Kubernetes。Prompt 与 Hosted 是单个 agent 的两种运行时归属，原来的 Workflow 是之上的编排层，现由 Agent Framework 代码、harness 原语和 A2A 承接。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-07-19",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -23593,9 +23810,30 @@
               "stance": "支持",
               "source": "[Agent Service Overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)",
               "note": "官方类型 Prompt / Hosted 的定义"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)",
+              "note": "三类 agent：prompt、voice-based prompt、hosted；Hosted 为容器，托管 endpoint、扩缩与身份；Copilot harness 下仍是 prompt agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Add guardrails to a hosted agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-hosted-agent-guardrails)",
+              "note": "Hosted 内容安全通过 rai_config 显式配置，省略则无该层 guardrail"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "Voice Live 已可直连 Responses 与 Invocations 协议的 Hosted Agent，Voice Live 绑定不再只认 Prompt Agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)、[Add guardrails to a hosted agent](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-hosted-agent-guardrails)、[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
           "about_relations": [
             {
               "source": "foundry-agent-service",
@@ -23613,15 +23851,15 @@
           ],
           "source": "Foundry-Agent三种形态对比与选型",
           "first_seen": "2026-07-19",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "每个 session 一个 VM 级隔离沙箱，带持久文件系统（`$HOME` 与 `/files`），闲置超时后回收算力（默认 15 分钟、可配置（Hosted agents 概念页写 2~60 分钟，语音 agent 页写 2~240 分钟，两处官方文档不一致）；30 天不活跃永久删除）、恢复时状态自动还原（scale-to-zero + 有状态恢复），没有 replica 数和 warm pool 可配。三种协议可同时暴露：`/responses`（OpenAI Responses 兼容，对话首选）、`/invocations`（任意 JSON 进出，适合 webhook、批处理、AG-UI 这类协议桥接）、`/invocations_ws`（全双工 WebSocket，实时语音等双向流）。协议库内置 OpenTelemetry，trace 进关联的 App Insights。Hosted 还可经 Toolbox MCP endpoint 使用 Foundry 托管工具（Web Search、File Search、Code Interpreter、AI Search、custom MCP、A2A）。",
+          "status": "active",
+          "evidence": "每个 session 一个 VM 级隔离沙箱，带持久文件系统（`$HOME` 与 `/files`），闲置超时后回收算力（默认 15 分钟、可配置 2 到 240 分钟；30 天不活跃永久删除）、恢复时状态自动还原（scale-to-zero + 有状态恢复），没有 replica 数和 warm pool 可配。三种主要协议可同时暴露（另有 Activity 协议对接 Teams / M365，A2A passthrough 为预览）：`/responses`（OpenAI Responses 兼容，对话首选）、`/invocations`（任意 JSON 进出，适合 webhook、批处理、AG-UI 这类协议桥接）、`/invocations_ws`（全双工 WebSocket，实时语音等双向流）。协议库内置 OpenTelemetry，trace 进关联的 App Insights。Hosted 还可经 Toolbox MCP endpoint 使用 Foundry 托管工具（Web Search、Code Interpreter、Foundry IQ（AI Search）、OpenAPI、MCP、A2A、Skills 等）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-07-19",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -23636,9 +23874,23 @@
               "stance": "支持",
               "source": "[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
+              "note": "per-session VM 隔离沙箱；空闲超时 2 到 240 分钟、默认 15；30 天不活跃删除；无 replica 与 warm pool"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
+              "note": "除 Responses、Invocations、Invocations(WebSocket) 外还有 Activity 与 A2A passthrough（预览）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
           "about_relations": [],
           "relations": []
         },
@@ -23651,15 +23903,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "时间线：2026-03 Agent Service GA（带私网、Voice Live 与评测）；6 月 Toolboxes、Memory 进 Preview，发布到 Teams / M365 Copilot；7–8 月 Hosted Agent、Voice Live 集成、Toolboxes GA；Workflows 定于 2026-12-01 退役，托管的可视化编排这条路 Foundry 不走了。10 月底 Microsoft Copilot harness in Foundry 公开预览：agent 定义里 `harness.type` 设为 `microsoft_copilot_preview`，Microsoft 运行 agent loop 和沙箱，开发者声明式提供 skills、工具和指令，可用 azd 部署、定义与代码同进版本库——介于 Prompt Agent（全托管、黑盒 planner）和 Hosted Agent（自带框架）之间，用的是 GitHub Copilot / Copilot Studio 同一套 harness。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "时间线：2026-03 Agent Service GA（带私网、Voice Live 与评测）；6 月 Toolboxes、Memory 进 Preview，发布到 Teams / M365 Copilot；7 月 Hosted Agent（含 Hosted Agent 接 Voice Live）、Toolboxes GA，Memory 与 routines 仍为公开预览；Workflows 定于 2026-12-01 退役，托管的可视化编排这条路 Foundry 不走了。10 月底 Microsoft Copilot harness in Foundry 公开预览：agent 定义里 `harness.type` 设为 `microsoft_copilot_preview`，Microsoft 运行 agent loop 和沙箱，开发者声明式提供 skills、工具和指令，可用 azd 部署、定义与代码同进版本库——它仍是 prompt agent 上的一个选项（创建时选定，预览期不能事后切换），介于默认 Prompt Agent 和 Hosted Agent（自带框架）之间，Microsoft 官方称之为统一 harness 策略的一部分；2026-12-01 起按沙箱 vCPU 与内存计费。此外 Hosted Agent 的长任务恢复已 GA，并可在自有 AKS 集群上运行（预览）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "2026-10-27",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -23681,9 +23933,30 @@
               "stance": "旁证",
               "source": "[Microsoft Copilot harness in Foundry](https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/)",
               "note": "只支撑\"托管 harness 进入 Foundry\"一点"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Introducing the Microsoft Copilot harness in Foundry Agent Service](https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/)",
+              "note": "公开预览；harness.type 为 microsoft_copilot_preview；Microsoft 运行 agent loop 与沙箱；2026-12-01 起计费"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[GPT-5.6 now available in Microsoft Foundry（Azure 博客）](https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era)",
+              "note": "Hosted agents 与 Toolboxes GA；Memory 与 routines 公开预览"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
+              "note": "Hosted agents 可部署到自有 AKS 集群（公开预览）"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Introducing the Microsoft Copilot harness in Foundry Agent Service](https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/)、[GPT-5.6 now available in Microsoft Foundry（Azure 博客）](https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era)、[Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry)",
           "about_relations": [
             {
               "source": "foundry-agent-service",
@@ -23695,7 +23968,7 @@
         },
         {
           "id": "foundry-agent-service-c04",
-          "statement": "Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 的 agent 绑定只认 Prompt Agent，Copilot Studio 调 Foundry agent 要经 connected agent，治理在 Entra Agent ID 与 Agent 365 汇合",
+          "statement": "Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 对 Prompt 与 Hosted 两类 agent 接法不同，Copilot Studio 调 Foundry agent 要经 connected agent 且须开 Activity 协议，治理在 Entra Agent ID 与 Agent 365 汇合",
           "about": [
             "foundry-agent-service",
             "copilot-studio",
@@ -23703,15 +23976,15 @@
           ],
           "source": "Foundry-Agent与Copilot-Studio的选型",
           "first_seen": "2026-10-27",
-          "last_updated": "2026-11-07",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Voice Live 与两类 agent 的组合方向相反：Prompt Agent 用 `agent_id` 绑定（Voice Live 在外），Hosted Agent 用 `invocations_ws`（Voice Live 作为容器内组件），`agent_id` 直连 Hosted 无文档支持。Copilot Studio 一侧，Microsoft Copilot harness（原 GitHub Copilot harness）可以把 Foundry agent 挂成 connected agent；Foundry agent 能发布进 M365 Copilot 的 Agent Store。两边的 agent 都有 Entra Agent ID，由 Agent 365 统一登记和做访问控制。选型越来越像\"每一层用谁\"的分层组合：员工在 M365 / Teams 里用先看 Copilot Studio，自有产品后端与外部客户用 Foundry，大脑要自己控制（自定义 planner、长期记忆、非微软模型）就上 Hosted Agent。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：Foundry 与另外两个支柱的硬约束集中在接缝上——Voice Live 的 agent 绑定只认 Prompt Agent，Copilot Studio 调 Foundry agent 要经 connected agent，治理在 Entra Agent ID 与 Agent 365 汇合 **修订说明（2026-12-28 修订）**：原来说 Voice Live agent 绑定只认 Prompt Agent、Hosted 只能走 invocations_ws；现在官方文档写明 Voice Live 可直连 Hosted 的 Responses 与 Invocations 协议，故改成\"接法不同\"而非\"只认 Prompt\"。 以下为原记录： Voice Live 与两类 agent 的接法不同：Prompt Agent 在 Voice Live 里按 agent 绑定（Voice Live 在外）；Hosted Agent 现有三条路——Responses 协议经 AgentSessionConfig 直连、Invocations 协议按 Voice Live 兼容声明直连、或用 invocations_ws 在容器内自带语音管线（另有 conversationEngine 的 hosted_agent 桥接方式）。Copilot Studio 一侧，以 Microsoft Copilot harness 为主 agent 的 Copilot Studio 智能体可以把 Foundry agent 挂成 connected agent（Foundry agent 须先开启 Activity 协议）；Foundry agent 能发布进 M365 Copilot 的 Agent Store。两边的 agent 都有 Entra Agent ID，由 Agent 365 统一登记和做访问控制。选型越来越像\"每一层用谁\"的分层组合：员工在 M365 / Teams 里用先看 Copilot Studio，自有产品后端与外部客户用 Foundry，大脑要自己控制（自定义 planner、长期记忆、非微软模型）就上 Hosted Agent。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -23733,9 +24006,37 @@
               "stance": "支持",
               "source": "[[Entra-Agent-ID的双层身份模型]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "反对",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "失效：反对的是修订前的旧标题，标题已改为新结论，改记为下一条支持；原说明：Voice Live 可直连 Responses 与 Invocations 协议的 Hosted Agent，不再只认 Prompt Agent"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Add a Foundry agent as a connected agent (Microsoft Copilot)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)",
+              "note": "Copilot Studio 里 Microsoft Copilot harness 主 agent 可把 Foundry agent 加为 connected agent，前提是 Foundry agent 开启 Activity 协议"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Publish agents to Microsoft Copilot and Microsoft Teams](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)",
+              "note": "Foundry agent 可发布到 Copilot 与 Teams 的 agent 商店"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)",
+              "note": "支持修订后的新标题：Voice Live 可直连 Responses 与 Invocations 协议的 Hosted Agent，不再只认 Prompt Agent"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Use Voice Live with hosted agents](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-voice-live-hosted-agent-integration)、[Add a Foundry agent as a connected agent (Microsoft Copilot)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)、[Publish agents to Microsoft Copilot and Microsoft Teams](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)",
           "about_relations": [
             {
               "source": "foundry-agent-service",
@@ -27786,11 +28087,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.72,
+      "avg_confidence": 0.8,
       "grade_counts": {
         "已验证": 1,
-        "可用": 1,
-        "待验证": 1
+        "可用": 2,
+        "待验证": 0
       },
       "claims": [
         {
@@ -27883,13 +28184,13 @@
           "source": "Agent基础设施系列15：几种沙箱的区分",
           "first_seen": "2026-11-28",
           "last_updated": "2026-12-28",
-          "confidence": 0.5,
-          "status": "conflicting",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "**原论断**：叠加规则看 agent 住在哪——agent 在本机跑就要开着；agent 整个住进自己的云沙箱时再开是沙箱套沙箱，应关掉，由 VM 边界和出站策略来管 **修订说明（2026-12-28 修订）**：原来说\"沙箱套沙箱应关掉\"，官方文档并没有把分层视为错误，反而列为可叠加的纵深防御，所以改成\"可关可留，关的前提是外层边界与出站策略\"。 以下为原记录： 本机跑时，被送去云沙箱的只是部分命令，agent 其余动作只能靠终端沙箱与权限管——系列 12 里必须额外禁止 agent 在本机跑 python，正因为 skill 只教它用沙箱、不阻止它本地执行。住进 ACA 后可以关掉终端沙箱，前提是出站策略真的配了（ACA 默认出站不限制）；不关也可以——Claude Code 与 VS Code 的官方文档都允许在容器或 VM 内再开终端沙箱，叠加按命令的限制，代价是配置更复杂（无特权容器要额外设置）。",
           "evidence_type": "理论与方法",
           "time_class": "理论与方法",
-          "grade": "待验证",
-          "grade_why": "有未处理的反对证据",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
           "last_verified": "2026-12-28",
           "evidence_items": [
             {
@@ -27925,7 +28226,7 @@
               "date": "2026-12-28",
               "stance": "反对",
               "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
-              "note": "官方写明可以分层，在容器或 VM 内再开沙箱化 Bash 工具，叠加按命令的 OS 级限制"
+              "note": "失效：反对的是修订前的旧标题，标题已改为新结论，改记为下一条支持；原说明：官方写明可以分层，在容器或 VM 内再开沙箱化 Bash 工具，叠加按命令的 OS 级限制"
             },
             {
               "kind": "官方文档",
@@ -27933,6 +28234,13 @@
               "stance": "限定",
               "source": "[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
               "note": "Docker 容器内可开终端沙箱（会放宽容器隔离），WSL 与 Apple 容器内不支持"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)",
+              "note": "支持修订后的新标题：官方写明可以分层，在容器或 VM 内再开沙箱化 Bash 工具，叠加按命令的 OS 级限制"
             }
           ],
           "review": "2026-12-28 修订——依据：[Control egress | ACA Sandboxes](https://sandboxes.azure.com/docs/sandboxes/sandbox/egress)、[Choose a sandbox environment | Claude Code Docs](https://code.claude.com/docs/en/sandbox-environments)、[Sandbox Copilot agent sessions | VS Code](https://code.visualstudio.com/docs/agents/run/agent-sandboxing)",
@@ -56139,15 +56447,15 @@
           ],
           "source": "Foundry-Agent三种形态对比与选型",
           "first_seen": "2026-07-31",
-          "last_updated": "2026-11-07",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "官方明确 \"Microsoft Foundry is retiring workflows on **December 1, 2026**\"，禁止新的生产依赖，存量 workflow 有官方迁移指南。Workflow Agent 不再是官方 agent 类型，Foundry Agent 类型收窄为 Prompt / Hosted 二元；姊妹篇《Foundry Toolbox与Skills深度解析》同日（2026-07-31）确认这一变化。\"编排层\"这个维度本身没有消失，只是载体从托管产品换成了代码级机制：确定性多 Agent 协作收敛为三层组合——Microsoft Agent Framework 的 workflow orchestrations（代码级编排，可打包为 Hosted Agent 部署）+ A2A 协议（preview，agent 间委派的平台级标准通道）+ Skills（能力承接）。对本决策选项 C 的影响：其\"多 Agent 固定流程编排\"适用条件与\"流程即 YAML 天然可审计\"优势均失效，标 `superseded`；选型框架主线从三选一收窄为二元（Prompt vs Hosted），原 Workflow 场景并入 Hosted 判断。",
+          "status": "active",
+          "evidence": "官方明确 \"Microsoft Foundry is retiring workflows on **December 1, 2026**\"，禁止新的生产依赖，存量 workflow 有官方迁移指南。Workflow Agent 不再是官方 agent 类型，Foundry Agent 类型以 Prompt / Hosted 为主轴（语音型 prompt agent 是 prompt 的变体）；姊妹篇《Foundry Toolbox与Skills深度解析》同日（2026-07-31）确认这一变化。\"编排层\"这个维度本身没有消失，只是载体从托管产品换成了代码级机制：确定性多 Agent 协作主要收敛为三层组合（官方迁移表另列 Azure Logic Apps 作为保留可视化的出路）——Microsoft Agent Framework 的 workflow orchestrations（代码级编排，可打包为 Hosted Agent 部署）+ A2A 协议（preview，agent 间委派的平台级标准通道）+ Skills（能力承接）。对本决策选项 C 的影响：其\"多 Agent 固定流程编排\"适用条件与\"流程即 YAML 天然可审计\"优势均失效，标 `superseded`；选型框架主线从三选一收窄为二元（Prompt vs Hosted），原 Workflow 场景并入 Hosted 判断。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-07-31",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56169,9 +56477,23 @@
               "stance": "支持",
               "source": "[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)",
+              "note": "2026-12-01 退役；新建用 Agent Framework；存量可迁 Agent Framework、Logic Apps 或 A2A"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)",
+              "note": "官方类型现为 prompt、voice-based prompt、hosted 三类，不是纯 Prompt/Hosted 二元"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Build a workflow in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)、[What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)",
           "about_relations": [
             {
               "source": "foundry-agent-type-selection",
@@ -56233,15 +56555,15 @@
           ],
           "source": "Voice-Live系列06：轮次控制的五道关卡",
           "first_seen": "2026-09-24",
-          "last_updated": "2026-09-25",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "\"谁开轮 × 谁给内容\"2×2 控制权矩阵给本决策页补上缺失的反向判据（现页只讲组合方向）：**Agent 的价值 = 交给它的内容决定权**。VAD 自动开轮+模型自由生成=价值高；应用开轮+模型自由生成=中；应用开轮+现成文本逐字读=零——external API 与 bank linear 两种 persona 同在此行，挂 Agent 反而是负资产（丢 per-turn `instructions`、多一圈 Foundry runtime、无 `interim_response`），应走 `?model=` + 最小模型、Agent 字段留空；应用开轮+per-turn instructions 约束=模型模式独有档（Agent 模式失去 per-turn 参数化——\"Voice Live 组合方向相反\"Claim 的补充）。Agent 在语音场景的四个正向落点：分阶段混合、追问、内容无法预写、多 persona 共享同一 brain。产品配置启示：brain 类型应显式分三档 external-brain / foundry-agent / model+instructions。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "active",
+          "evidence": "\"谁开轮 × 谁给内容\"2×2 控制权矩阵给本决策页补上缺失的反向判据（现页只讲组合方向）：**Agent 的价值 = 交给它的内容决定权**。VAD 自动开轮+模型自由生成=价值高；应用开轮+模型自由生成=中；应用开轮+现成文本逐字读=零——external API 与 bank linear 两种 persona 同在此行，挂 Agent 反而是负资产（丢 per-turn `instructions`、多一圈 Foundry runtime；interim_response 在 agent 模式下已可配置，不再是差异点），应走 `?model=` + 最小模型、Agent 字段留空；应用开轮+per-turn instructions 约束=模型模式独有档（Agent 模式失去 per-turn 参数化——\"Voice Live 组合方向相反\"Claim 的补充）。Agent 在语音场景的四个正向落点：分阶段混合、追问、内容无法预写、多 persona 共享同一 brain。产品配置启示：brain 类型应显式分三档 external-brain / foundry-agent / model+instructions。",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56249,9 +56571,16 @@
               "stance": "支持",
               "source": "[[Voice-Live系列06：轮次控制的五道关卡]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Quickstart: Voice Live with Foundry Agent Service](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-agents-quickstart)",
+              "note": "agent 模式下可配置 interim_response（tool 与 latency 触发），\"无 interim_response\"的产品细节过时"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Quickstart: Voice Live with Foundry Agent Service](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-agents-quickstart)",
           "about_relations": [],
           "relations": []
         },
@@ -58334,7 +58663,7 @@
       "evidence": [
         "agent-framework-c06"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "a2a-protocol",
@@ -58665,7 +58994,7 @@
       "evidence": [
         "agent-framework-c06"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -58686,14 +59015,14 @@
       "evidence": [
         "agent-framework-c06"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-framework",
       "target": "a2a-protocol",
       "relation_type": "contrasts",
       "description": "同团队、共享状态、延迟敏感的步骤留在 framework 内编排，跨团队才上 A2A",
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-framework",
@@ -58731,7 +59060,7 @@
         "agent-framework-c04",
         "agent-harness-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -58772,7 +59101,7 @@
       "evidence": [
         "agent-platform-c08"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -58984,7 +59313,7 @@
       "evidence": [
         "agent-platform-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-platform",
@@ -59047,7 +59376,7 @@
       "evidence": [
         "agent-platform-c04"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -59058,7 +59387,7 @@
       "evidence": [
         "agent-platform-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-runtime",
@@ -59102,7 +59431,7 @@
       "evidence": [
         "agent-platform-c02"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-runtime",
@@ -59170,7 +59499,7 @@
       "evidence": [
         "agent-platform-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -59447,7 +59776,7 @@
         "agent-platform-c02",
         "agent-platform-c09"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -60676,7 +61005,7 @@
       "evidence": [
         "foundry-agent-service-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "copilot-studio",
@@ -60712,7 +61041,7 @@
       "evidence": [
         "foundry-agent-service-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "copilot-studio",
@@ -61436,7 +61765,7 @@
       "evidence": [
         "foundry-agent-service-c04"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "foundry-agent-service",
@@ -61484,7 +61813,7 @@
       "evidence": [
         "foundry-agent-service-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "foundry-agent-service",
@@ -65604,7 +65933,7 @@
       "target": "copilot-studio",
       "relation_type": "contrasts",
       "description": "Copilot Studio 是 Power Platform 上的 SaaS 构建产品，Foundry Agent Service 是 Azure 上的 agent 运行时，两者不在同一层",
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "foundry-agent-type-selection",
