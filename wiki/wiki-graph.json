@@ -33,11 +33,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.71,
+      "avg_confidence": 0.73,
       "grade_counts": {
         "已验证": 2,
-        "可用": 5,
-        "待验证": 3
+        "可用": 6,
+        "待验证": 2
       },
       "claims": [
         {
@@ -168,15 +168,15 @@
           ],
           "source": "企业级A2A方案：从微服务治理到Agent互操作层",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "A2A 定义 Task 状态模型，但不负责持久化执行：Agent 崩溃后状态是否落库、能否恢复、哪些步骤可安全重试、副作用如何防重复，要由 Agent Runtime + Task Store + Temporal / Durable Functions / Camunda 解决——A2A 管交互契约，工作流引擎管持久化执行与恢复。同理，Registry 管能力与契约（一个 Agent 一张 Card），实例发现管运行实例与网络地址（一个 Agent 背后多个实例）。可观测性上也是两个时钟：Trace/Span 表达每次调用，Task ID 关联可能持续数分钟的生命周期，不能把整个 Task 当一个同步 Span。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -184,9 +184,30 @@
               "stance": "支持",
               "source": "[[企业级A2A方案：从微服务治理到Agent互操作层]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Core Concepts](https://github.com/a2aproject/A2A/blob/main/docs/topics/key-concepts.md)",
+              "note": "Task 是带生命周期的有状态工作单元，用于跟踪长任务；远端 Agent 对客户端不透明"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Agent Discovery](https://github.com/a2aproject/A2A/blob/main/docs/topics/agent-discovery.md)",
+              "note": "规范不规定策展注册中心的标准 API，Agent Card 是单个 Agent 的自描述"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Specification 1.0](https://a2a-protocol.org/latest/specification/)",
+              "note": "规范未包含持久化执行、崩溃恢复的要求，只有消息幂等的可选约定，说明这一层要由 Runtime 与工作流引擎承担（规范沉默，属推断，非原文表述）"
             }
           ],
-          "review": "2026-12-27 待定——依据：[A2A Protocol Specification 1.0.0](https://a2a-protocol.org/latest/specification/) 只定义 Task 状态与“Opaque Execution”原则，对持久化执行、崩溃恢复和工作流引擎没有任何表述；规范不提不能当作支持，本轮没有找到正面说明这条边界的一手来源",
+          "review": "2026-12-28 确认——依据：[A2A Core Concepts](https://github.com/a2aproject/A2A/blob/main/docs/topics/key-concepts.md)、[A2A Agent Discovery](https://github.com/a2aproject/A2A/blob/main/docs/topics/agent-discovery.md)、[A2A Specification 1.0](https://a2a-protocol.org/latest/specification/)",
           "about_relations": [],
           "relations": []
         },
@@ -1657,11 +1678,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.7,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 4,
-        "待验证": 1
+        "可用": 5,
+        "待验证": 0
       },
       "claims": [
         {
@@ -1861,15 +1882,15 @@
           ],
           "source": "A2UI协议解析",
           "first_seen": "2026-10-20",
-          "last_updated": "2026-10-24",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "发起方不同：A2A 与 A2UI 由 Google 发起，AG-UI 由 CopilotKit 发起（已集成 LangGraph、CrewAI、Microsoft Agent Framework、Google ADK）。组合示例：React 前端经 AG-UI 与主 Agent 交互，主 Agent 经 A2A 委派独立财务 Agent、经 MCP 访问企业 API，再生成 A2UI 描述交给前端 Renderer。CopilotKit 会自动把 A2UI 消息转成 AG-UI 事件；但\"装了 AG-UI ≠ 有 A2UI Renderer\"。两个边界：AG-UI 的 Tool Call 事件只是把调用过程展示给前端，≠ MCP，前端不应因收到 `TOOL_CALL_START` 就自己执行工具；AG-UI 的应用状态 ≠ A2UI 的 Data Model，不要默认完全同步。本页摘要里的\"三大协议\"由此扩为四协议。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "发起方不同：A2A 与 A2UI 由 Google 发起，AG-UI 由 CopilotKit 发起（已集成 LangGraph、CrewAI、Microsoft Agent Framework、Google ADK）。组合示例：React 前端经 AG-UI 与主 Agent 交互，主 Agent 经 A2A 委派独立财务 Agent、经 MCP 访问企业 API，再生成 A2UI 描述交给前端 Renderer。CopilotKit 会自动把 A2UI 消息转成 AG-UI 事件；但\"装了 AG-UI ≠ 有 A2UI Renderer\"。两个边界：AG-UI 的 Tool Call 事件只是把调用过程展示给前端，≠ MCP，对后端定义的工具，前端不应因收到 `TOOL_CALL_START` 就自己执行（那只是把调用过程展示出来）；只有前端自己通过 `RunAgentInput.tools` 声明的工具才由前端执行；AG-UI 的应用状态 ≠ A2UI 的 Data Model，不要默认完全同步。本页摘要里的\"三大协议\"由此扩为四协议。AG-UI 官方自己的口径是 MCP、A2A、AG-UI 三个互补协议，A2UI 归为被 AG-UI 承载的生成式 UI 规范之一（另有 MCP Apps、Open-JSON-UI），这里的\"第四块\"是本库的分层说法。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -1884,9 +1905,30 @@
               "stance": "支持",
               "source": "[[企业级A2A方案：从微服务治理到Agent互操作层]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[AG-UI README](https://github.com/ag-ui-protocol/ag-ui/blob/main/README.md)",
+              "note": "A2UI 是描述界面的生成式 UI 规范，AG-UI 是承载载荷的运行时协议；AG-UI 由 CopilotKit 创建"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2UI 官网](https://a2ui.org/)",
+              "note": "A2UI 由 Google 创建、CopilotKit 等参与贡献，A2A 可作为 A2UI 消息的传输"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[AG-UI Tools](https://github.com/ag-ui-protocol/ag-ui/blob/main/docs/concepts/tools.mdx)",
+              "note": "AG-UI 区分后端定义的工具与前端定义的工具，后者由前端通过 RunAgentInput.tools 传给 Agent 并在前端执行"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[AG-UI README](https://github.com/ag-ui-protocol/ag-ui/blob/main/README.md)、[A2UI 官网](https://a2ui.org/)、[AG-UI Tools](https://github.com/ag-ui-protocol/ag-ui/blob/main/docs/concepts/tools.mdx)",
           "about_relations": [
             {
               "source": "ag-ui-protocol",
@@ -5008,11 +5050,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.58,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 3
+        "可用": 1,
+        "待验证": 2
       },
       "claims": [
         {
@@ -5112,15 +5154,15 @@
           ],
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "自建 agent platform 时：A2A 的 task / message 要变成\"建子会话、投递一轮\"，会话的更新流要转成 A2A 的流式事件；MCP 工具调用要落到同一套会话 API（参考实现就是把会话 API 包成 MCP server，因为编码 harness 是 MCP 客户端）；前端经 AG-UI 订阅的也应是这套会话的事件流。网关（agentgateway 能同时代理 A2A 与 MCP）只解决路由、认证与按工具授权，协议到会话语义的翻译要自己写。framework 侧的好处是对称的：前端经 AG-UI、调用方经 A2A / Responses，都不关心背后用哪个框架（[[agent-framework]]）。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5135,9 +5177,30 @@
               "stance": "支持",
               "source": "[[AG-UI协议解析]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Life of a Task](https://github.com/a2aproject/A2A/blob/main/docs/topics/life-of-a-task.md)",
+              "note": "A2A Agent 用 contextId 管理自己的会话状态，Message 与 Task 如何落到内部由 Agent 决定"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[agentgateway FAQ](https://agentgateway.dev/docs/standalone/latest/faqs)",
+              "note": "同一个代理处理 LLM、MCP、A2A 流量，做路由、认证、授权与流量策略"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[A2A Specification](https://a2a-protocol.org/latest/specification/)",
+              "note": "协议只定义交互契约，内部执行不透明，会话语义翻译落在各 runtime；\"开源项目替不了\"一句是推断，没有官方原句"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[A2A Life of a Task](https://github.com/a2aproject/A2A/blob/main/docs/topics/life-of-a-task.md)、[agentgateway FAQ](https://agentgateway.dev/docs/standalone/latest/faqs)、[A2A Specification](https://a2a-protocol.org/latest/specification/)",
           "about_relations": [
             {
               "source": "a2a-protocol",
@@ -5245,30 +5308,30 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.77,
+      "avg_confidence": 0.85,
       "grade_counts": {
         "已验证": 2,
-        "可用": 0,
-        "待验证": 1
+        "可用": 1,
+        "待验证": 0
       },
       "claims": [
         {
           "id": "agent-registry-c01",
-          "statement": "agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署",
+          "statement": "agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，部署经运行时适配器（Kagent 等）完成；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署",
           "about": [
             "agent-registry"
           ],
           "source": "agentregistry的定位与部署实践",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "六类：MCP server、agent、skill、prompt、plugin、model。部署路径不对称：v0.4.0 里只有本地运行时会自动配置 agentgateway 路由，Kubernetes 运行时只生成 kagent 资源，网关路由要自己写。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：agentregistry 是 agent 制品目录——六类制品按 name 加 tag 版本化，并能部署到本地或 Kubernetes 运行时；和 Nacos、Kong、AWS Agent Registry、Agent 365 的区别在于目录之外还管部署 **修订说明（2026-12-28 修订）**：原来说它能部署到本地或 Kubernetes 运行时；v0.5.0 删除了这两个内置运行时，部署能力转为可插拔的运行时适配器。 以下为原记录： 六类：MCP server、agent、skill、prompt、plugin、model。部署路径不对称：v0.4.0 里只有本地运行时会自动配置 agentgateway 路由，Kubernetes 运行时只生成 kagent 资源，网关路由要自己写；v0.5.0（2026-12-08）已删除内置的本地部署适配器和旧 Kubernetes 运行时，部署改由运行时适配器承担（Kagent 部署适配器，另有 Microsoft Foundry 与 Copilot Studio 的 agent 发现），本条所述不对称是 v0.4.0 的情形。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5276,9 +5339,23 @@
               "stance": "支持",
               "source": "[[agentregistry的定位与部署实践]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[agentregistry docs/declarative-cli.md v0.5.0](https://github.com/agentregistry-dev/agentregistry/blob/v0.5.0/docs/declarative-cli.md)",
+              "note": "Agent、Model、MCP server、skill、prompt 等是带 tag 的制品，不写 tag 时用 latest"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agentregistry v0.5.0 Release](https://github.com/agentregistry-dev/agentregistry/releases/tag/v0.5.0)",
+              "note": "v0.5.0 移除本地部署适配器与旧 Kubernetes 运行时，新增 Kagent 部署适配器与 Foundry/Copilot Studio 发现"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[agentregistry docs/declarative-cli.md v0.5.0](https://github.com/agentregistry-dev/agentregistry/blob/v0.5.0/docs/declarative-cli.md)、[agentregistry v0.5.0 Release](https://github.com/agentregistry-dev/agentregistry/releases/tag/v0.5.0)",
           "about_relations": [],
           "relations": []
         },
@@ -8118,11 +8195,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 14,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 3,
-        "可用": 8,
-        "待验证": 3
+        "可用": 9,
+        "待验证": 2
       },
       "claims": [
         {
@@ -8177,15 +8254,15 @@
           ],
           "source": "AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色",
           "first_seen": "2026-11-15",
-          "last_updated": "2026-11-15",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "三种组合：① 只用 AI 网关（一跳，会话身份与模型授权同处判断，但多提供方密钥、失败切换、按部门出账不如专门的 LLM proxy）；② AI 网关在前、LiteLLM / APIM 在后（前者核对 Pod 证书与会话、模型名、剥伪造头，后者选提供方与部署、失败切换、缓存、统管密钥、按团队计量；前者按会话限流，后者管组织配额）；③ 应用直走 LLM proxy、AI 网关只管 MCP、A2A 与出站——只适合模型调用不经沙箱的场景，沙箱里的 harness 这样做会断掉会话级授权和审计。设计推论，未做双跳实测。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -8193,9 +8270,23 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[agentgateway FAQ](https://agentgateway.dev/docs/standalone/latest/faqs)",
+              "note": "单个 agentgateway 同时承担 LLM、MCP、A2A 流量的路由与策略；官方没有给出\"前置 AI 网关 + 后置 LLM proxy\"的双跳分工建议"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[[AKS-Agent-Runtime系列08补充：agentgateway的定位与三种角色]]",
+              "note": "设计推论，未做双跳实测"
             }
           ],
-          "review": "2026-12-27 待定——依据：本条是设计推论（原文注明未做双跳实测），各网关官方文档只能证明单个产品的能力，证明不了“按会话身份在哪一跳被认出来”的分工；需要双跳实测才能下结论",
+          "review": "2026-12-28 待定——依据：设计推论，未做双跳实测；agentgateway 与 LiteLLM 文档只讲单产品能力，需做 AI 网关 → LiteLLM 双跳实测",
           "about_relations": [],
           "relations": []
         },
@@ -8376,15 +8467,15 @@
           ],
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "常驻实现里 Portal 只把操作写成 CRD，operator 用 master key 调 LiteLLM 管理 API：Agent → 一把 Virtual Key（别名含 Agent 名加 UID，模型 = 共享访问组 + 自己的路由，月度预算、并发、RPM、TPM）；Team → 一个 LiteLLM team（模型列表留空，权限放在 key 上）；owner → team 成员（不发 key）；Team 上的智能路由 → 一个内部名注册的路由模型。operator 只写不读，三种在控制台改东西的后果：key 限额下次调和被改回；路由修改 operator 不监听，要等 Team 有改动才被覆盖，中间两边不一致；共享模型在控制台改任何一项会把整块设置写进数据库，此后 Helm 里的值悄悄失效、界面无提示。Team 映射的坑：每把 key 只能挂一个 team，两个团队选了同一个 Team 就共用花费与总预算——一个团队一个 Team，可复用的规格放在 Policy 与 Sandbox。控制台和管理 API 同端口，嵌入 Portal 后会二次登录，能挡住的只有前面那层 Entra；按路径第一段做 owner 检查的 ingress 会把挂载前缀当成 Agent 名返回 403，要单独放行并把浏览器的 `Authorization` 头还给 LiteLLM。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "常驻实现里 Portal 只把操作写成 CRD，operator 用 master key 调 LiteLLM 管理 API：Agent → 一把 Virtual Key（别名含 Agent 名加 UID，模型 = 共享访问组 + 自己的路由，月度预算、并发、RPM、TPM）；Team → 一个 LiteLLM team（模型列表留空，权限放在 key 上）；owner → team 成员（不发 key）；Team 上的智能路由 → 一个内部名注册的路由模型。operator 只写不读，三种在控制台改东西的后果：key 限额下次调和被改回；路由修改 operator 不监听，要等 Team 有改动才被覆盖，中间两边不一致；共享模型在控制台改任何一项会把整块设置写进数据库，此后 Helm 里的值悄悄失效、界面无提示（这是 LiteLLM v1.103.0 之前的行为；官方文档说该版本起配置文件声明的键优先、控制台改它会返回 400，实际表现取决于所用版本）。Team 映射的坑：每把 key 只能挂一个 team，两个团队选了同一个 Team 就共用花费与总预算——一个团队一个 Team，可复用的规格放在 Policy 与 Sandbox。控制台和管理 API 同端口，嵌入 Portal 后会二次登录，能挡住的只有前面那层 Entra；按路径第一段做 owner 检查的 ingress 会把挂载前缀当成 Agent 名返回 403，要单独放行并把浏览器的 `Authorization` 头还给 LiteLLM。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -8392,9 +8483,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[LiteLLM Model Management](https://docs.litellm.ai/docs/proxy/model_management)",
+              "note": "模型定义应只用一个来源，文件与数据库两处管理会产生两个事实来源"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[LiteLLM Team budgets](https://docs.litellm.ai/docs/proxy/team_budgets)",
+              "note": "团队预算对该 team_id 下所有 key 的花费合计生效"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[LiteLLM Model Management](https://docs.litellm.ai/docs/proxy/model_management)",
+              "note": "v1.103.0 起配置文件声明的设置优先，控制台改它返回 400；此前数据库值覆盖文件"
             }
           ],
-          "review": "2026-12-27 待定——依据：[LiteLLM Virtual Keys](https://docs.litellm.ai/docs/proxy/virtual_keys) 只能印证 key 挂单个 team_id；operator 单向投影、控制台改动被调和覆盖等是自建 runtime 的行为，本轮没有新的实测，无法复核",
+          "review": "2026-12-28 修订——依据：[LiteLLM Model Management](https://docs.litellm.ai/docs/proxy/model_management)、[LiteLLM Team budgets](https://docs.litellm.ai/docs/proxy/team_budgets)",
           "about_relations": [],
           "relations": []
         },
@@ -9771,11 +9883,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.78,
       "grade_counts": {
         "已验证": 1,
-        "可用": 4,
-        "待验证": 1
+        "可用": 5,
+        "待验证": 0
       },
       "claims": [
         {
@@ -9974,22 +10086,22 @@
         },
         {
           "id": "apache-ossie-c05",
-          "statement": "转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向且往返保留 ID、SQL 和原生元数据；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）、没有 `rdfs:domain` 的属性也会被丢；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数",
+          "statement": "转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向，NVIDIA 往返保留 ID、SQL 和原生元数据，Cube 把无对应字段的原生特性存进扩展字段，dbt 不承诺无损；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数",
           "about": [
             "apache-ossie",
             "semantic-layer"
           ],
           "source": "Ontology系列04：语义模型、本体、映射和图",
           "first_seen": "2026-12-15",
-          "last_updated": "2026-12-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "看方向和损失，比看\"支持列表\"更能说明一件事能不能接：OWL 方向丢的正是 Ossie 独有的推导规则和映射层，所以 Ossie → OWL 只能把 O 层带过去；SHACL 只出不进，是把 Ossie 的声明翻成封闭世界校验。各层之间的转换不对称，是因为三种表达本来就不在同一层（见 [[enterprise-ontology]] \"同叫约束、执行者不同\"一条）。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：转换器版图不对称——dbt MetricFlow、Cube、NVIDIA Auto Ontology 双向且往返保留 ID、SQL 和原生元数据；Power BI / Fabric 语义模型双向、离线、输出 TMSL / TMDL / PBIP；Palantir 只有本体导出 → Ossie 一个方向；OWL 双向但经 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射（数据集、连接路径、指标）、没有 `rdfs:domain` 的属性也会被丢；SHACL 只从 Ossie 生成，每个实体类型变成一个 `sh:NodeShape`，多重性与 `requires` 变成属性形状上的计数 **修订说明（2026-12-28 修订）**：原标题有两处与现行 ossie-converters README 不符：\"没有 rdfs:domain 的属性也会被丢\"在 12-18 的提交后改为归入额外的 Thing 实体，且属于 OWL → Ossie 方向；\"dbt MetricFlow、Cube、NVIDIA 往返保留 ID、SQL 和原生元数据\"只对 NVIDIA 成立，Cube 把无对应字段的原生特性存进扩展字段，dbt 不承诺无损。整体不对称版图不变。 以下为原记录： 看方向和损失，比看\"支持列表\"更能说明一件事能不能接：OWL 方向丢的正是 Ossie 独有的推导规则和映射层，所以 Ossie → OWL 只能把 O 层带过去；SHACL 只出不进，是把 Ossie 的声明翻成封闭世界校验。各层之间的转换不对称，是因为三种表达本来就不在同一层（见 [[enterprise-ontology]] \"同叫约束、执行者不同\"一条）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -9997,9 +10109,37 @@
               "stance": "支持",
               "source": "[[Ontology系列04：语义模型、本体、映射和图]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[ossie-converters owl README](https://github.com/apache/ossie-converters/blob/main/owl/README.md)",
+              "note": "经 LinkML 双向；Ossie → OWL 丢 derived_by 与 ontology_mappings"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[ossie-converters shacl README](https://github.com/apache/ossie-converters/blob/main/shacl/README.md)",
+              "note": "只有 ossie_to_shacl；实体类型变 sh:NodeShape"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[ossie-converters owl README](https://github.com/apache/ossie-converters/blob/main/owl/README.md)",
+              "note": "无 rdfs:domain 的属性在 OWL → Ossie 时归入额外的 Thing 实体类型，不再丢弃"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[ossie-converters dbt README](https://github.com/apache/ossie-converters/blob/main/dbt/README.md)",
+              "note": "dbt 转换双向，但不承诺无损"
             }
           ],
-          "review": "2026-12-16 核对——依据：ossie-converters 仓库顶层 40 余个目录（dbt、cube、snowflake、databricks、tableau、microsoft、nvidia、palantir、linkml、owl、rdfs、shacl、salesforce、thoughtspot 等）；owl/README：\"Both directions go through LinkML … `derived_by` rules and `ontology_mappings` (datasets, join paths, metrics) are dropped … A property with no `rdfs:domain` is dropped\"；shacl/README：\"Each entity type becomes a `sh:NodeShape` … property shape with counts and range derived from the multiplicity, `requires`, and the role's concept\"；palantir/README 只有 `palantir_to_ossie` 一个模块；nvidia/README：\"Auto Ontology → Ossie → Auto Ontology round trip\"，导入时把原生文档整个嵌进 `NVIDIA_AUTO_ONTOLOGY` 扩展以保住往返；microsoft/README：\"Power BI output is available as a TMSL model.bim mapping, a TMDL document, or the split TMDL semantic model folder of a Power BI project (PBIP). The conversion is offline\"",
+          "review": "2026-12-28 修订——依据：[ossie-converters owl README](https://github.com/apache/ossie-converters/blob/main/owl/README.md)、[ossie-converters shacl README](https://github.com/apache/ossie-converters/blob/main/shacl/README.md)、[ossie-converters dbt README](https://github.com/apache/ossie-converters/blob/main/dbt/README.md)",
           "about_relations": [],
           "relations": []
         },
@@ -25836,7 +25976,7 @@
       "id": "graph-engineering",
       "type": "concept",
       "title": "Graph Engineering",
-      "summary": "Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 万浏览的推爆火）是一个**一词三义**的伞形概念：① 编排图（把多 agent 系统设计成显式图——LangGraph/AutoGen 的既有地盘，不新）；② 循环之图（自我改进循环互相监督约束的网络——Carlos Perez 的定义，[[loop-engineering]] 的自然延伸）；③ 图结构知识与记忆（类型化节点 + 类型化边，agent 可遍历——名词新、实质有十年积累）。真正的增量有三：**图的作者从开发者变成模型本身**（画图成本坍缩到零，图从软件资产变成随用随弃的中间产物）、**设计单位从单循环升级为带锚点的循环网络**、**知识层的 typed edges + 时间演替**。何时用有明确判据：任务有 3+ 个互相独立的验证步骤 + 复杂条件路由才上图；单轮通过率 <50% 时图比循环更贵。",
+      "summary": "Graph Engineering（图工程，2026 年 7 月因 Peter Steinberger 一条 290 万浏览的推爆火）是一个**一词三义**的伞形概念：① 编排图（把多 agent 系统设计成显式图——LangGraph/AutoGen 的既有地盘，不新）；② 循环之图（自我改进循环互相监督约束的网络——Carlos Perez 的定义，[[loop-engineering]] 的自然延伸）；③ 图结构知识与记忆（类型化节点 + 类型化边，agent 可遍历——名词新、实质有十年积累）。真正的增量有三：**图的作者从开发者变成模型本身**（画图成本坍缩到接近零，图默认按任务现写，值得复用的再存成脚本）、**设计单位从单循环升级为带锚点的循环网络**、**知识层的 typed edges + 时间演替**。何时用有明确判据：任务有 3+ 个互相独立的验证步骤 + 复杂条件路由才上图；单轮通过率 <50% 时图比循环更贵。",
       "tags": [
         "wiki",
         "concept",
@@ -25856,11 +25996,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 6,
-      "avg_confidence": 0.54,
+      "avg_confidence": 0.58,
       "grade_counts": {
         "已验证": 0,
-        "可用": 1,
-        "待验证": 5
+        "可用": 2,
+        "待验证": 4
       },
       "claims": [
         {
@@ -25923,22 +26063,22 @@
         },
         {
           "id": "graph-engineering-c02",
-          "statement": "与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级",
+          "statement": "与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到接近零，图默认是任务级的，值得复用的再存下来",
           "about": [
             "graph-engineering",
             "agent-framework"
           ],
           "source": "Graph-Engineering的三重含义",
           "first_seen": "2026-08-07",
-          "last_updated": "2026-08-16",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "LangGraph 时代的图是开发者在设计时手写、编译、部署的静态持久图——图是软件资产，进版本库上生产。新范式的图是**模型在运行时针对当前任务现写的一次性编排脚本**：graph-max 技巧（Alex Kotliarskyi，2026-07-22——纸上画张工作流草图发给 Codex \"写个 code mode 脚本实现并运行\"，没有第三步）；Claude Code dynamic workflows（模型现写 JavaScript 编排脚本，运行时确定性执行）。不是图的表达能力变强了，而是画图的成本坍缩到接近零，图从\"软件资产\"变成\"随用随弃的中间产物\"。定位判据（Anthropic 文档与社区共识）：普通 session 处理小而顺序的任务，subagent 提供几个独立视角，**当编排本身需要可重复时才用 workflow**。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：与 LangGraph 时代的本质区别是图的作者从开发者变成模型——画图成本坍缩到零，图的生命周期从项目级缩到任务级 **修订说明（2026-12-28 修订）**：原来说图是随用随弃、判据是\"编排需要可重复\"；官方文档显示 workflow 可保存复用，触发判据是规模与\"计划放进代码\"，故收窄。 以下为原记录： LangGraph 时代的图是开发者在设计时手写、编译、部署的静态持久图——图是软件资产，进版本库上生产。新范式的图是**模型在运行时针对当前任务现写的一次性编排脚本**：graph-max 技巧（Alex Kotliarskyi，2026-07-22——纸上画张工作流草图发给 Codex \"写个 code mode 脚本实现并运行\"，没有第三步）；Claude Code dynamic workflows（模型按任务现写编排脚本，由运行时在后台执行；官方文档称这是把计划从对话移进代码，脚本里的循环、分支和中间结果不进模型上下文；跑得满意的脚本还能存成命令，随仓库共享或随插件分发）。不是图的表达能力变强了，而是画图的成本坍缩到接近零，图的默认形态从\"软件资产\"变成\"按任务现写的中间产物\"，其中值得复用的可以存下来，重新回到资产的位置。定位判据（Anthropic 文档）：区别在谁持有计划——subagent、skill 由 Claude 逐轮决定下一步，workflow 由脚本决定；任务需要比一个对话更多的 agent，或希望把编排固化成可读可重跑的脚本时，才用 workflow。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -25946,9 +26086,23 @@
               "stance": "支持",
               "source": "[[Graph-Engineering的三重含义]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Dynamic workflows](https://code.claude.com/docs/en/workflows)",
+              "note": "Claude writes the script for the task you describe, and a runtime executes it in the background"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Dynamic workflows](https://code.claude.com/docs/en/workflows)",
+              "note": "脚本可存为 .claude/workflows/ 命令随仓库共享或打进插件分发；触发判据是\"需要比一个对话更多的 agent\"或\"想把编排固化为可读可重跑的脚本\""
             }
           ],
-          "review": "2026-11-07 待定——依据：Steinberger 推文、词源与 Claude dynamic workflows 等本轮未查到官方来源",
+          "review": "2026-12-28 修订——依据：[Dynamic workflows](https://code.claude.com/docs/en/workflows)",
           "about_relations": [
             {
               "source": "graph-engineering",
@@ -32979,11 +33133,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.56,
+      "avg_confidence": 0.62,
       "grade_counts": {
         "已验证": 0,
-        "可用": 1,
-        "待验证": 3
+        "可用": 2,
+        "待验证": 2
       },
       "claims": [
         {
@@ -32994,15 +33148,15 @@
           ],
           "source": "03-Model-Context-Protocol",
           "first_seen": "2025-08-17",
-          "last_updated": "2026-11-16",
+          "last_updated": "2026-12-28",
           "confidence": 0.75,
-          "status": "stale",
-          "evidence": "Tools 是可执行函数，server 列出名称、描述与参数，模型在推理中自己决定是否调用；Resources 是上下文数据，通常只读，由应用或用户挂到会话上（如附加一个文件、数据库 schema）；Prompts 是预定义模板，通常以斜杠命令或菜单出现，由用户发起。三个控制者的区分决定了安全边界在哪：只有 tools 是模型能自己触发的动作，所以授权与审计要集中在 tool 调用上。Client 与 server 是一对一的有状态连接，能力在连接建立时协商——这一点在网关与沙箱暂停时都会成为约束（见下两条）。协议本身只定义连接与消息，不定义授权模型。",
+          "status": "active",
+          "evidence": "Tools 是可执行函数，server 列出名称、描述与参数，模型在推理中自己决定是否调用；Resources 是上下文数据，通常只读，由应用或用户挂到会话上（如附加一个文件、数据库 schema）；Prompts 是预定义模板，通常以斜杠命令或菜单出现，由用户发起。三个控制者的区分决定了安全边界在哪：只有 tools 是模型能自己触发的动作，所以授权与审计要集中在 tool 调用上。每个 client 与一个 server 一一对应；2025-11-25 及之前的规范里这是有状态连接、能力在初始化握手时协商，2026-07-28 版改成无状态协议，每个请求自带版本与能力，不再有协议级会话——但 stdio 子进程、服务端自己持有的状态仍然存在，网关与沙箱暂停时仍会成为约束（见下两条）。规范只把授权作为可选部分（基于 OAuth 2.1，MCP server 当资源服务器），授权与审计的落点仍要自己设计。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2025-08-17",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -33017,9 +33171,30 @@
               "stance": "支持",
               "source": "[Model Context Protocol Specification](https://modelcontextprotocol.io/specification)",
               "note": "tools / resources / prompts 三种原语"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[MCP Spec 2026-07-28 Server Features](https://modelcontextprotocol.io/specification/2026-07-28/server/index.md)",
+              "note": "Prompts 用户控制、Resources 应用控制、Tools 模型控制"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[MCP Key Changes 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog.md)",
+              "note": "去掉协议级会话与 initialize 握手，协议改为无状态，每个请求自带版本与能力"
+            },
+            {
+              "kind": "规范",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization.md)",
+              "note": "规范含可选的 OAuth 2.1 授权章节，不是\"不定义授权模型\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[MCP Spec 2026-07-28 Server Features](https://modelcontextprotocol.io/specification/2026-07-28/server/index.md)、[MCP Key Changes 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog.md)、[MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization.md)",
           "about_relations": [],
           "relations": []
         },
@@ -33080,15 +33255,15 @@
           ],
           "source": "AKS-Agent-Runtime系列07：Agent的类型、注册与发现",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "一、协议选择：沙箱里的 Claude Code、Codex 都是 MCP 客户端、不说 A2A，所以参考实现把\"建会话、投递、读更新、读条目、中止\"包成一个 MCP server 给 agent 调 agent 用，跨框架的 agent 才用 A2A（[[agent-session-control-plane]]）。二、网关聚合：agentgateway 把两个 stdio server 合成 22 个带前缀的工具，按工具授权后 tools/list 只露出允许的，但一个 server 依赖装不上时客户端 initialize 直接 500，另一个正常的也用不了——不相关的 server 要拆到不同路由（[[ai-gateway]]）。三、暂停：MCP 是有状态长连接，Agent Substrate 文档写明挂起不保留打开的连接，rootfs 快照与 PVC 方式同样不跨暂停保留连接，恢复后要重连（[[agent-runtime]]）。治理一侧的判断——MCP 把接入成本变成治理成本——见 [[model-harness-codesign]]。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "一、协议选择：沙箱里的 Claude Code、Codex 都是 MCP 客户端、不说 A2A，所以参考实现把\"建会话、投递、读更新、读条目、中止\"包成一个 MCP server 给 agent 调 agent 用，跨框架的 agent 才用 A2A（[[agent-session-control-plane]]）。二、网关聚合：agentgateway 把两个 stdio server 合成 22 个带前缀的工具，按工具授权后 tools/list 只露出允许的，但一个 server 依赖装不上时客户端 initialize 直接 500，另一个正常的也用不了——不相关的 server 要拆到不同路由（[[ai-gateway]]）。三、暂停：MCP（2025-11-25 及之前的规范）是有状态长连接，2026-07-28 版已改为无状态，但 stdio 进程与流式连接仍会随暂停丢失；Agent Substrate 文档写明挂起不保留打开的连接（含到 MCP server 的连接），rootfs 快照与 PVC 方式同样不跨暂停保留连接，恢复后要重连（[[agent-runtime]]）。治理一侧的判断——MCP 把接入成本变成治理成本——见 [[model-harness-codesign]]。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -33110,9 +33285,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列05：会话生命周期与回收]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[About Agent Substrate on GKE](https://cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate)",
+              "note": "open network connections (such as database sessions or connections to MCP servers) aren't preserved when an agent suspends"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[agentgateway MCP configuration modes](https://agentgateway.dev/docs/standalone/1.6.x/documentation/mcp/configuration-modes)",
+              "note": "多 target 合并成一个 MCP server，工具名默认加 target 前缀，可用 MCP authorization 过滤；也可按路径拆成独立端点"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[MCP Key Changes 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog.md)",
+              "note": "新规范已去掉 initialize 握手与协议级会话，\"有状态长连接\"只适用于旧版规范与 stdio 进程"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[About Agent Substrate on GKE](https://cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate)、[agentgateway MCP configuration modes](https://agentgateway.dev/docs/standalone/1.6.x/documentation/mcp/configuration-modes)、[MCP Key Changes 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog.md)",
           "about_relations": [
             {
               "source": "agent-session-control-plane",
@@ -44421,11 +44617,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.55,
+      "avg_confidence": 0.6,
       "grade_counts": {
         "已验证": 0,
-        "可用": 1,
-        "待验证": 4
+        "可用": 2,
+        "待验证": 3
       },
       "claims": [
         {
@@ -44524,15 +44720,15 @@
           ],
           "source": "Accio-Work：阿里跨境AI-Agent工作台解读",
           "first_seen": "2026-05-28",
-          "last_updated": "2026-11-16",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "三层：表现层（skill 发现、启用、结果展示）、编排层（agent loop 与 skill 路由调度）、执行层（API、网页自动化、数据查询）。关键设计取舍：skill 注册静态配置还是经 MCP 动态发现、调度交给模型还是规则路由。同范式产品（Claude Desktop、WorkBuddy）已具备同等架构能力，所以差异落在数据：市场需求分析靠平台交易与买家画像、定价建议靠历史成交与竞品、曝光优化靠内部排序规则——外部 agent 即使能操作页面也只能看到单个店铺的数据。推论：企业在 M365 / D365 上做同类方案，价值要落在自有业务数据与流程的接入上，而不是再造一个 skill 框架。产品分析，基于公开信息。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -44547,9 +44743,30 @@
               "stance": "支持",
               "source": "[[Accio-Work：阿里跨境AI-Agent工作台解读]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Accio Work Help Center](https://www.accio.com/wow/doc-help-center.html)",
+              "note": "官方自述差异化来自阿里 B2B 数据、官方连接器与专门训练的技能"
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[eBrun 访谈](https://english.ebrun.com/20260723/690093.shtml)",
+              "note": "Accio Work 已覆盖桌面、Web、移动三端，并持续迭代"
+            },
+            {
+              "kind": "推断",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[[Accio-Work：阿里跨境AI-Agent工作台解读]]",
+              "note": "\"外部 agent 即使能操作页面也只能看到单个店铺数据\"无一手来源"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Accio Work Help Center](https://www.accio.com/wow/doc-help-center.html)、[eBrun 访谈](https://english.ebrun.com/20260723/690093.shtml)、[[Accio-Work：阿里跨境AI-Agent工作台解读]]",
           "about_relations": [],
           "relations": []
         },
@@ -46142,7 +46359,7 @@
       "id": "spec-kit",
       "type": "concept",
       "title": "Spec Kit",
-      "summary": "Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个斜杠命令组成四阶段工作流（Governance / Design / Verification / Execution），把规格驱动方法论编译成 AI 编码 Agent 可执行的命令序列。核心设计包括 Constitution 项目记忆、checklist 作为\"英文的单元测试\"、Feature=Branch=Worktree=Agent Session 的隐式状态模型，以及面向多 Agent 协作的任务分发扩展。",
+      "summary": "Spec Kit 是 GitHub 开源的 SDD（Spec-Driven Development）工具链：十个斜杠命令组成四阶段工作流（Governance / Design / Verification / Execution），把规格驱动方法论编译成 AI 编码 Agent 可执行的命令序列。核心设计包括 Constitution 项目记忆、checklist 作为\"英文的单元测试\"、以 feature.json 记录 active feature 的隐式状态模型（并行靠 worktree 隔离，不再等同于 Git 分支），以及面向多 Agent 协作的任务分发扩展。",
       "tags": [
         "wiki",
         "concept",
@@ -46157,11 +46374,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 5,
-      "avg_confidence": 0.65,
+      "avg_confidence": 0.7,
       "grade_counts": {
         "已验证": 0,
-        "可用": 3,
-        "待验证": 2
+        "可用": 4,
+        "待验证": 1
       },
       "claims": [
         {
@@ -46284,21 +46501,21 @@
         },
         {
           "id": "spec-kit-c04",
-          "statement": "Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session",
+          "statement": "Active Feature 是隐式状态，并行靠 Worktree 隔离，不再等同于 Branch",
           "about": [
             "spec-kit"
           ],
           "source": "Spec-Kit系列01：整体认识",
           "first_seen": "2026-07-20",
-          "last_updated": "2026-07-21",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "spec-kit 用 `.specify/feature.json` 记录当前 active feature，所有命令隐式作用于它——单 Agent 单 Feature 假设。并行开发的官方姿势是一个 Feature 对应一个 Branch + Worktree + Agent Session，taskstoissues 把 tasks 转成 GitHub Issues 形成多 Agent Work Queue。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：Active Feature 是隐式状态，Feature=Branch=Worktree=Agent Session **修订说明（2026-12-28 修订）**：原来把 Feature、Branch、Worktree、Agent Session 画等号；当前版本里 feature 由 feature.json 决定、与分支解耦，只有 worktree 隔离有官方依据。 以下为原记录： spec-kit 用 `.specify/feature.json` 记录当前 active feature（可用环境变量 `SPECIFY_FEATURE_DIRECTORY` 覆盖），所有命令隐式作用于它，且按它解析、不看当前 Git 分支，只切分支不会换 feature——单 Agent 单 Feature 假设。要并行构建互相独立的切片，官方文档的做法是用独立 worktree，让每次运行有隔离的 active-feature 状态；编号 feature 分支由可选的 git 扩展提供，不再是 feature 的定义。taskstoissues 现在是可选的 github 扩展命令，能把 tasks.md 转成按依赖排序的 GitHub issues，\"多 Agent 工作队列\"是这一用法的推论，官方文档没有这样写。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -46306,9 +46523,30 @@
               "stance": "支持",
               "source": "[[Spec-Kit系列01：整体认识]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[spec-kit quickstart](https://github.com/github/spec-kit/blob/v1.5.1/docs/quickstart.md)",
+              "note": "active feature 记录在 .specify/feature.json，命令从它解析，不看当前 Git 分支"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[spec-kit spec-of-specs](https://github.com/github/spec-kit/blob/v1.5.1/docs/how-to/spec-of-specs.md)",
+              "note": "并行构建独立切片要用独立 worktree，让每次运行有隔离的 active-feature 状态"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[spec-kit github 扩展 README](https://github.com/github/spec-kit/blob/v1.5.1/extensions/github/README.md)",
+              "note": "taskstoissues 现在是可选的 github 扩展，specify init 不安装；分支管理由可选的 git 扩展负责"
             }
           ],
-          "review": "2026-11-07 待定——依据：本轮未核实 .specify/feature.json 与 taskstoissues 的当前行为",
+          "review": "2026-12-28 修订——依据：[spec-kit quickstart](https://github.com/github/spec-kit/blob/v1.5.1/docs/quickstart.md)、[spec-kit spec-of-specs](https://github.com/github/spec-kit/blob/v1.5.1/docs/how-to/spec-of-specs.md)、[spec-kit github 扩展 README](https://github.com/github/spec-kit/blob/v1.5.1/extensions/github/README.md)",
           "about_relations": [],
           "relations": []
         },
@@ -52668,11 +52906,11 @@
       "method_type": "quality-gate",
       "decision_status": null,
       "claims_count": 3,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.58,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 3
+        "可用": 1,
+        "待验证": 2
       },
       "claims": [
         {
@@ -52744,15 +52982,15 @@
           ],
           "source": "Ontology系列03：Fabric-IQ新版本体做什么、不做什么",
           "first_seen": "2026-12-03",
-          "last_updated": "2026-12-06",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "逐项对照见 [[fabric-iq]] 最后一条 Claim：平台提供了按绑定选引擎、每次展示查询、物化图与 GQL，但清单本身、绑定检查、专家标准答案与路径覆盖统计、硬规则检查、查询日志统计、两条路对照测试都要自己做。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -52760,9 +52998,23 @@
               "stance": "支持",
               "source": "[[Ontology系列03：Fabric-IQ新版本体做什么、不做什么]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Use the Ontology Agent (Preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)",
+              "note": "自测是 agent 生成代表性问题并用对绑定数据的查询回答；按绑定选引擎并展示查询；功能为 preview"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Generate Ontology from Semantic Models](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models)",
+              "note": "结果为空或查询失败时需自己核对源数据和绑定"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Use the Ontology Agent (Preview)](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-agent)、[Generate Ontology from Semantic Models](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-generate-from-semantic-models)",
           "about_relations": [
             {
               "source": "ontology-coverage-testing",
@@ -58634,7 +58886,7 @@
         "agent-protocol-stack-c01",
         "agent-protocol-stack-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -58882,7 +59134,7 @@
         "agent-protocol-stack-c01",
         "agent-protocol-stack-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -59005,7 +59257,7 @@
       "evidence": [
         "graph-engineering-c02"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-framework",
@@ -59553,7 +59805,7 @@
         "agent-session-control-plane-c11",
         "model-context-protocol-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "agent-session-control-plane",
@@ -62025,7 +62277,7 @@
       "evidence": [
         "graph-engineering-c02"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "graph-engineering",
@@ -63009,7 +63261,7 @@
         "agent-protocol-stack-c01",
         "agent-protocol-stack-c02"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -63020,7 +63272,7 @@
       "evidence": [
         "model-context-protocol-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "model-context-protocol",
@@ -63030,7 +63282,7 @@
       "evidence": [
         "model-context-protocol-c03"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "model-harness-codesign",
