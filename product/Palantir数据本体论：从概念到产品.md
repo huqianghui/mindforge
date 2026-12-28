@@ -10,6 +10,9 @@ tags: [Palantir, ontology, 数据本体论, AI, 知识图谱, Data-Mesh, DDD, Fo
 >
 > 相关笔记：[本体论：从哲学到计算机科学](../book/本体论：从哲学到计算机科学.md)、[Palantir Ontology 的工程实践](Palantir-Ontology的工程实践.md)
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**：5.4 节说 AIP"通过 AI 实时监测 Ontology 的变更、在问题发生前发出预警"，没有找到官方依据。按 [Palantir 本体分支文档](https://www.palantir.com/docs/foundry/ontologies/branching-ontology)，本体改动走 Global Branching：在分支上改，提案逐项审批，合并前由 merge check 检查与主干的冲突，冲突了先 rebase。AI 辅助建模现在有专门的 [AI FDE](https://www.palantir.com/docs/foundry/ai-fde/overview/)，它的本体编辑同样走分支等人审。
+
 ---
 
 ## 一、什么是 Palantir 与数据本体论
@@ -171,7 +174,7 @@ Logic 层本身又可以细分为三个层次，对应不同粒度的业务逻�
 
 当一个 Ontology 被全组织共享时，如何处理灵活性和版本冲突是关键挑战。Palantir 的解决方案包括：
 
-- **实时动态检测与规则预警（AIP）**——通过 AI 实时监测 Ontology 的变更，检测潜在冲突，在问题发生前发出预警
+- **分支提案与合并检查（Global Branching）**——本体改动在分支上做，提案逐项审批，合并前检查与主干的冲突（2026-12-28 更正：原写"AIP 通过 AI 实时监测 Ontology 的变更并预警"，未找到官方依据）
 - **版本管理引擎（Apollo）**——Palantir 自研的部署和版本管理平台，支持 Ontology 的版本控制、灰度发布和回滚
 - **军工级合规与权限隔离**——在国防和情报领域历练出的安全能力，确保不同团队、不同密级的数据和操作严格隔离
 
