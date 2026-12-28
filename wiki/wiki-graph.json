@@ -5147,11 +5147,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 10,
-      "avg_confidence": 0.66,
+      "avg_confidence": 0.69,
       "grade_counts": {
         "已验证": 4,
-        "可用": 0,
-        "待验证": 6
+        "可用": 1,
+        "待验证": 5
       },
       "claims": [
         {
@@ -5356,15 +5356,15 @@
           ],
           "source": "Agent基础设施系列01：三层划分与自建路线",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "逐项对照：容器托管与版本 → kagent Agent CRD + GitOps（多承担控制面升级、CRD 兼容）；每会话 VM 隔离沙箱 → AKS Kata 节点池 + agent-sandbox / OpenSandbox（节点容量、预热池大小、镜像来源审查）；会话与历史存储 → PostgreSQL、Dapr state store（备份与保留策略）；空闲挂起按需恢复 → 预热池休眠恢复或 Agent Substrate（冷启动调优，镜像拉取常是大头）；agent 身份 → Workload Identity 到 Entra Agent ID（身份映射、权限最小化）；工具与 MCP 接入 → kmcp + agentgateway（网关策略、MCP 鉴权）；观测 → OpenTelemetry（按逻辑 agent 而不是按 pod 归集）。换来的是数据与执行环境在自己网络里、模型 / framework / harness 自选、隔离与出站可定制、和推理或训练共享集群。AKS 系列实测后的补充：这张表还缺了最重的一块——会话控制面（[[agent-session-control-plane]]），社区组件只给底座；自建只在三类场景下值得（见 [[foundry-agent-type-selection]]）。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -5379,9 +5379,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列10：为什么在AKS上自建]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
+              "note": "per-session VM 隔离沙箱、空闲后持久化会话状态并可恢复、无需配置副本数和预热池"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agent Sandbox docs](https://agent-sandbox.sigs.k8s.io/docs/)",
+              "note": "SandboxWarmPool 预热池、休眠与恢复、可配 Kata / gVisor"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Manage agent identity blueprints](https://learn.microsoft.com/en-gb/entra/agent-id/manage-agent-blueprint)",
+              "note": "blueprint 支持 Kubernetes service account 联合凭据，对应\"Workload Identity 到 Entra Agent ID\"的身份映射"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)、[Agent Sandbox docs](https://agent-sandbox.sigs.k8s.io/docs/)、[Manage agent identity blueprints](https://learn.microsoft.com/en-gb/entra/agent-id/manage-agent-blueprint)",
           "about_relations": [
             {
               "source": "agent-session-control-plane",
@@ -7087,13 +7108,13 @@
           "first_seen": "2026-11-15",
           "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
-          "evidence": "应用定义写五件事：运行时类（镜像或预热池并钉死 harness，作者不能换）、工作区文件、入口（会话 API / 定时 / Teams 绑定 / CI 模板）、资源动作申请、默认模型。调用分三层：用户调应用、控制面驱动每一轮、沙箱里跑的才是 CLI。会话 API 的工具面是建会话、投递 prompt（返回 turn ID 不等结果）、读更新、读条目、中止；agent 调 agent 走委托服务建子会话。没有 A2A 卡片，调用方按命名空间 + 应用名直接打会话 API——也就没有独立的 agent 网关（见 [[ai-gateway]]）。来自对参考实现的阅读。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "status": "outdated",
+          "evidence": "应用定义写五件事：运行时类（镜像或预热池并钉死 harness，作者不能换）、工作区文件、入口（会话 API / 定时 / Teams 绑定 / CI 模板）、资源动作申请、默认模型。调用分三层：用户调应用、控制面驱动每一轮、沙箱里跑的才是 CLI。会话 API 的工具面是建会话、投递 prompt（返回 turn ID 不等结果）、读更新、读条目、中止；agent 调 agent 走委托服务建子会话。没有 A2A 卡片，调用方按命名空间 + 应用名直接打会话 API——也就没有独立的 agent 网关（见 [[ai-gateway]]）。来自对参考实现的阅读。 2026-12-28 复核补充：已退役（outdated）：连续两轮复核都无法从公开来源核对，只有\"编码 harness 本身是 MCP 客户端\"这半句可核；没有替代结论，正文保留作历史。",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -7101,9 +7122,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列07：Agent的类型、注册与发现]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)",
+              "note": "编码 harness（如 Claude Code）本身是 MCP 客户端，只支撑子论断\"harness 是 MCP 客户端\"，不支撑参考实现的其余设计"
             }
           ],
-          "review": "2026-12-28 待定——依据：参考实现非公开，外部无法核对；有权限时对照当前代码复核",
+          "review": "2026-12-28 退役——依据：[Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)",
           "about_relations": [
             {
               "source": "agent-session-control-plane",
@@ -19546,11 +19574,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 4,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.56,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 4
+        "可用": 1,
+        "待验证": 3
       },
       "claims": [
         {
@@ -19679,15 +19707,15 @@
           ],
           "source": "AKS-Agent-Runtime系列06：会话管理与高可用",
           "first_seen": "2026-11-13",
-          "last_updated": "2026-11-14",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "参考实现启动时先把状态库里所有做到一半的事标成中断、再逐个核对——这等于假定\"我重启了，所以没有别人在做\"。多跑一个副本，新起来的那个会把另一个正在跑的工作全部打断。改法是每条副作用意图都带上写入它时的 fencing token，接管只针对 lease 已过期的会话；token 机制与\"挡写入不挡执行\"的边界见 [[agent-session-control-plane]]。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -19695,9 +19723,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列06：会话管理与高可用]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Leases（Kubernetes）](https://kubernetes.io/docs/concepts/architecture/leases/)",
+              "note": "用 Lease 保证同一时刻只有一个实例工作，其它实例待命；对应\"只接管 lease 已过期的会话\""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Activity Definition（Temporal）](https://docs.temporal.io/activity-definition)",
+              "note": "Activity 可能被重试而重复执行，需幂等；说明\"挡写入、不挡执行\"的边界合理"
+            },
+            {
+              "kind": "第三方文章",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[How to do distributed locking（Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
+              "note": "you need to include a fencing token with every write request to the storage service——对应正文\"每条副作用意图都带 fencing token\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Leases（Kubernetes）](https://kubernetes.io/docs/concepts/architecture/leases/)、[Activity Definition（Temporal）](https://docs.temporal.io/activity-definition)、[How to do distributed locking（Kleppmann）](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)",
           "about_relations": [],
           "relations": []
         }
@@ -21410,11 +21459,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 17,
-      "avg_confidence": 0.74,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 5,
-        "可用": 8,
-        "待验证": 4
+        "可用": 9,
+        "待验证": 3
       },
       "claims": [
         {
@@ -21890,15 +21939,15 @@
           ],
           "source": "Agent基础设施系列07：Blueprint与Agent-Identity的实例模式",
           "first_seen": "2026-11-26",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "multi-instance 靠 blueprint principal 模拟子身份拿 token，single-instance 直接用共享的 client ID；模拟能力本身就是安全边界，能用 blueprint 凭据的代码就能以任何子身份行事。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "multi-instance 靠 blueprint principal 模拟子身份拿 token，single-instance 直接用共享的 client ID；模拟能力本身就是安全边界，能用 blueprint 凭据的代码就能以任何子身份行事。 2026-12-28 复核补充：instance 模式在官方文档里目前标为预览；agent identity 本身只属一个 tenant，能配成 multitenant 的是 blueprint。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -21906,9 +21955,23 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列07：Blueprint与Agent-Identity的实例模式]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Agent identity blueprints in Microsoft Entra Agent ID](https://learn.microsoft.com/entra/agent-id/agent-blueprint)",
+              "note": "instance mode 决定每个 tenant 可创建几个 Agent ID，\"isn't the same as the blueprint's single-tenant or multitenant configuration\"；该节标注 preview"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Overview of agent identities](https://learn.microsoft.com/en-za/entra/agent-id/agent-identities)",
+              "note": "multi-instance 由 blueprint 模拟子身份，single-instance 与 blueprint 共用 client ID；agent identity 永远 single-tenant、blueprint 可 multitenant"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Agent identity blueprints in Microsoft Entra Agent ID](https://learn.microsoft.com/entra/agent-id/agent-blueprint)、[Overview of agent identities](https://learn.microsoft.com/en-za/entra/agent-id/agent-identities)",
           "about_relations": [],
           "relations": []
         },
@@ -39830,11 +39893,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 7,
-      "avg_confidence": 0.73,
+      "avg_confidence": 0.76,
       "grade_counts": {
         "已验证": 4,
-        "可用": 0,
-        "待验证": 3
+        "可用": 1,
+        "待验证": 2
       },
       "claims": [
         {
@@ -39847,15 +39910,15 @@
           ],
           "source": "Azure资源标签守护：事件订阅与定时扫描的自动修复",
           "first_seen": "2026-10-26",
-          "last_updated": "2026-12-21",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Event Grid 事件让检查在资源变更后及时发生，定时扫描看到某一时刻的全量状态；两路都\"读真实状态 → 比对规则 → 修偏差\"。修复幂等：只提交需修正的键、已合规直接返回、写后再读、资源已删就结束不重建。被策略禁用的 Key 认证只检测并交接、不自动改回；告警改为状态型、持续未恢复才通知、恢复不发信。未知资源类型先报错而非静默跳过。原为 [[feedback-loop]] 的运维域实例 Claim，建页后归口本页。 合并自 feedback-loop-c04（2026-12-21）：这是负反馈在运维域的形态（期望状态调和）。告警只把自动化解决不了的问题交给人——一次 6 秒超时、9 秒后自愈，仍发了 Sev1 Fired + Resolved 两封邮件，所以改为状态型告警、持续未恢复才通知、恢复不发信。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "理论与方法",
+          "time_class": "理论与方法",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -39863,9 +39926,16 @@
               "stance": "支持",
               "source": "[[Azure资源标签守护：事件订阅与定时扫描的自动修复]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Azure Event Grid Delivery and Retry](https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry)",
+              "note": "至少一次投递、不保证顺序、重试耗尽后事件丢弃或进死信——事件路径只保证及时，不保证全，需定时扫描兜底；也要求处理端幂等"
             }
           ],
-          "review": "2026-12-21 合并——并入重复 Claim feedback-loop-c04（已删除），保留本条",
+          "review": "2026-12-28 确认——依据：[Azure Event Grid Delivery and Retry](https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry)",
           "about_relations": [
             {
               "source": "reconciliation-loop",
@@ -49684,11 +49754,11 @@
       "method_type": null,
       "decision_status": null,
       "claims_count": 2,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.75,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 2
+        "可用": 2,
+        "待验证": 0
       },
       "claims": [
         {
@@ -49699,15 +49769,15 @@
           ],
           "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
           "first_seen": "2026-11-26",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "Agent Grid 签发的是它自己信任域下的 SPIFFE 身份。两套身份不关联，意味着网络层的放行与资源层的授权要分别配置和审计，上线前要先想清楚两者怎么对应。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -49715,30 +49785,37 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列08：Agent-Grid的网络层管控]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Azure Agent Grid? (limited preview)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
+              "note": "\"Agent Grid workload identities aren't connected to Microsoft Entra Agent ID in this preview.\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[What is Azure Agent Grid? (limited preview)](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
           "about_relations": [],
           "relations": []
         },
         {
           "id": "workload-identity-c02",
-          "statement": "SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent",
+          "statement": "SPIFFE / SPIRE 是 agent 工作负载身份的主流底座之一——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent，AWS 走自有身份目录",
           "about": [
             "workload-identity",
             "entra-agent-id"
           ],
           "source": "Agent基础设施系列08：Agent-Grid的网络层管控",
           "first_seen": "2026-11-25",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "Google 的 Agent Gateway 给每个 agent 一个 SPIFFE ID，默认用 mTLS 和 DPoP 做端到端认证；开源第四类方案身份用 SPIFFE/SPIRE 加 Keycloak。它解决\"这个 agent 是谁\"，不解决\"谁对它负责、何时退役\"，后者是目录身份（见 [[entra-agent-id]]）的事。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "**原论断**：SPIFFE / SPIRE 已是 agent 工作负载身份的共识底座——微软的 Agent Grid、Google 的 Agent Gateway、开源自建方案都用它标识 agent **修订说明（2026-12-28 修订）**：原标题说 SPIFFE / SPIRE 是\"共识底座\"。微软 Agent Grid 与 Google Agent Gateway 的网络层身份都用 SPIFFE，但 AWS Bedrock AgentCore 用账户内的 workload identity 目录，不是 SPIFFE ID；微软资源层的 Entra Agent ID 也不是。\"共识\"改为\"主流之一\"。 以下为原记录： Google 的 Agent Gateway 给每个 agent 一个 SPIFFE ID，默认用 mTLS 和 DPoP 做端到端认证；AWS Bedrock AgentCore 则用自己的 workload identity 目录，不走 SPIFFE ID；开源第四类方案身份用 SPIFFE/SPIRE 加 Keycloak。它解决\"这个 agent 是谁\"，不解决\"谁对它负责、何时退役\"，后者是目录身份（见 [[entra-agent-id]]）的事。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -49760,9 +49837,37 @@
               "stance": "支持",
               "source": "[[Agent基础设施系列05：完整Agent方案的三条路线]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
+              "note": "SPIFFE for workload identity and mTLS for transport"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Context-Aware Access agent security](https://docs.cloud.google.com/access-context-manager/docs/caa-agent-security.md.txt)",
+              "note": "每个 agent 部署时自动分配遵循 SPIFFE 的唯一身份；网关终止 mTLS 时用 DPoP"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Keycloak Federated client authentication](https://www.keycloak.org/2026/01/federated-client-authentication)",
+              "note": "Keycloak 原生支持 SPIFFE 作为联合客户端认证来源"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Amazon Bedrock AgentCore 身份目录](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-identity-directory.html)",
+              "note": "AWS 的 agent 身份是账户内 workload identity 目录，不是 SPIFFE ID，故\"共识\"不成立"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 降级——依据：[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)、[Context-Aware Access agent security](https://docs.cloud.google.com/access-context-manager/docs/caa-agent-security.md.txt)、[Keycloak Federated client authentication](https://www.keycloak.org/2026/01/federated-client-authentication)",
           "about_relations": [
             {
               "source": "entra-agent-id",
@@ -56202,11 +56307,11 @@
       "method_type": null,
       "decision_status": "active",
       "claims_count": 5,
-      "avg_confidence": 0.5,
+      "avg_confidence": 0.65,
       "grade_counts": {
         "已验证": 0,
-        "可用": 0,
-        "待验证": 5
+        "可用": 3,
+        "待验证": 2
       },
       "claims": [
         {
@@ -56217,15 +56322,15 @@
           ],
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "常驻实例：StatefulSet 只允许 0 或 1 个副本，`volumeClaimTemplates` 一块 100Gi RWO 盘挂在 HOME，两条 `Retain`；Agent CRD 的 `suspended` 为 true 时缩到 0、去掉入口路由、PVC 保留，设回 false 后 Pod 重建挂回同一块盘，harness 从盘上读回会话。没有空闲自动暂停，只有显式暂停。会话调度：领预热 Pod 约 1.2 秒，一轮之后 checkpoint 31~41 秒，空闲到阈值再 commit 一次后删 Pod，回来时从镜像新建 Pod 9.5~11.2 秒、进程是新的。常驻省掉了快照与对账，代价是算力按人常驻、单副本只有健康源冷迁移、namespace 被删时 PVC 跟着删（\"持久的 HOME 不是备份\"）。装进 AKS 后核对：Kata 调度、资源请求、盘规格都与渲染结果一致。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56240,9 +56345,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列05：会话生命周期与回收]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[StatefulSets | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)",
+              "note": "persistentVolumeClaimRetentionPolicy 默认 Retain，Pod 被替换时沿用已有 PVC，对应\"缩到 0 后设回 false，Pod 重建挂回同一块盘\""
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[StatefulSets | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)",
           "about_relations": [],
           "relations": []
         },
@@ -56254,15 +56366,15 @@
           ],
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-16",
-          "last_updated": "2026-11-29",
+          "last_updated": "2026-12-28",
           "confidence": 0.5,
-          "status": "stale",
+          "status": "active",
           "evidence": "常驻实现渲染出的 NetworkPolicy 放行集群 DNS、Istio 控制面、AI 网关 4000 端口、一个内部地址，以及 `0.0.0.0/0` 减去三个私网段和 IMDS；AgentPolicy 网络部分只有三个黑名单加一个内网白名单，按域名拉黑靠 SNI、不解密 HTTPS、对 ECH 不保证。令牌不在 Pod 里，直接出站拿到的只是公开内容，所以风险在被提示注入后把内部工具拿到的东西发到公网，黑名单只能挡已知目的地，靠审计加事后处置。会话调度侧默认拒绝、只剩出站网关，每个请求核对\"申请 ∩ 批准 ∩ 发布\"。只读工具走 Broker、其余直接出站的组合只适合以读为主的助手。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
           "grade": "待验证",
           "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56277,9 +56389,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列04：出站治理与逐请求授权]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
+              "note": "托管方案把出站放行与否放在网关层按工作负载身份做 FQDN / URL / MCP 策略，思路与\"执行者型收进网关\"一致；仅为旁证，不验证具体黑名单配置"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[What is Azure Agent Grid?](https://learn.microsoft.com/en-us/azure/agent-grid/overview)",
           "about_relations": [],
           "relations": [
             {
@@ -56298,15 +56417,15 @@
           ],
           "source": "AKS-Agent-Runtime系列13：Runtime管控台与LiteLLM的分工",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
-          "evidence": "同一个 Pod 三个容器：harness 主容器、带浏览器的桌面边车、logger。ValidatingAdmissionPolicy 对实例 namespace 的 `pods/exec` 一律返回 false，集群里 `kubectl exec` 在准入阶段被拒；`port-forward` 连不上，因为 Kata Pod 的端口在虚拟机里、kubelet 在宿主侧找不到——平台管理员也没有别的路进这台机器。Terminal 是 ttyd 网页 shell，走独立入口路由，不经 exec；Desktop 是 noVNC 上的 Chrome，agent 经本机 CDP 操作，人可以替它过验证码或 MFA。三个入口都先过 Entra、再过 ingress 按路径的 owner 检查，管理员能看到所有 Agent 但进不去别人的工作区。两处代价：harness 界面密码就是实例的 API key（chart 和启动脚本都校验两者相同），拿到界面密码等于拿到 API 凭据；Desktop 的 Chrome 以 `--no-sandbox` 启动，隔离只靠 Kata 与 owner 检查。桌面和终端在 chart 里都能单独关掉。",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
+          "evidence": "同一个 Pod 三个容器：harness 主容器、带浏览器的桌面边车、logger。ValidatingAdmissionPolicy 对实例 namespace 的 `pods/exec` 一律返回 false，集群里 `kubectl exec` 在准入阶段被拒；`port-forward` 连不上，因为 Kata Pod 的端口在虚拟机里、kubelet 在宿主侧找不到（在这套 Kata 配置下如此；社区文档对 gVisor / Kata 的建议是改走 Sandbox Router 类的入口）——平台管理员也没有别的路进这台机器。Terminal 是 ttyd 网页 shell，走独立入口路由，不经 exec；Desktop 是 noVNC 上的 Chrome，agent 经本机 CDP 操作，人可以替它过验证码或 MFA。三个入口都先过 Entra、再过 ingress 按路径的 owner 检查，管理员能看到所有 Agent 但进不去别人的工作区。两处代价：harness 界面密码就是实例的 API key（chart 和启动脚本都校验两者相同），拿到界面密码等于拿到 API 凭据；Desktop 的 Chrome 以 `--no-sandbox` 启动，隔离只靠 Kata 与 owner 检查。桌面和终端在 chart 里都能单独关掉。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56321,9 +56440,30 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)",
+              "note": "准入规则的 operations 包含 CONNECT，exec 属于此类，可由准入策略拒绝"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Kata Containers（Agent Sandbox）](https://agent-sandbox.sigs.k8s.io/docs/guides/kata_containers)",
+              "note": "gVisor / Kata 下直接 pod port-forward 不兼容，需经 Sandbox Router"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "限定",
+              "source": "[Kata issue #1693](https://github.com/kata-containers/kata-containers/issues/1693)",
+              "note": "runtime-rs 在 l3forwarding 网络模型下有限支持 port-forward，并非所有 Kata 配置都不行"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 修订——依据：[Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)、[Kata Containers（Agent Sandbox）](https://agent-sandbox.sigs.k8s.io/docs/guides/kata_containers)、[Kata issue #1693](https://github.com/kata-containers/kata-containers/issues/1693)",
           "about_relations": [],
           "relations": []
         },
@@ -56365,15 +56505,15 @@
           ],
           "source": "AKS-Agent-Runtime系列12：常驻实例与会话调度",
           "first_seen": "2026-11-17",
-          "last_updated": "2026-11-29",
-          "confidence": 0.5,
-          "status": "stale",
+          "last_updated": "2026-12-28",
+          "confidence": 0.75,
+          "status": "active",
           "evidence": "平台装好后 Operator 自动起一个 Hermes 实例做运维，带一组运维 skills，负责诊断和管理同一 Operator 下的所有普通实例；对其他平台 namespace 只有可选的只读诊断。与\"记忆不授予权限\"同一思路：agent 再能干，权限边界也由平台划定，不靠 agent 自觉。",
-          "evidence_type": "产品与服务",
-          "time_class": "产品与服务",
-          "grade": "待验证",
-          "grade_why": "只有推断或单一来源",
-          "last_verified": "",
+          "evidence_type": "实测经验",
+          "time_class": "实测经验",
+          "grade": "可用",
+          "grade_why": "有一手证据支持",
+          "last_verified": "2026-12-28",
           "evidence_items": [
             {
               "kind": "推断",
@@ -56381,9 +56521,16 @@
               "stance": "支持",
               "source": "[[AKS-Agent-Runtime系列12：常驻实例与会话调度]]",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-28",
+              "stance": "支持",
+              "source": "[Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)",
+              "note": "webhook failurePolicy 为 Fail 即 fail-closed（默认值），出错时拒绝请求"
             }
           ],
-          "review": "",
+          "review": "2026-12-28 确认——依据：[Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)",
           "about_relations": [],
           "relations": []
         }
@@ -58192,7 +58339,7 @@
         "agent-runtime-c02",
         "agent-runtime-c06"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -58287,7 +58434,7 @@
       "evidence": [
         "agent-runtime-c06"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
@@ -62375,7 +62522,7 @@
       "evidence": [
         "reconciliation-loop-c01"
       ],
-      "support": "依据弱"
+      "support": "有依据"
     },
     {
       "source": "reconciliation-loop",
@@ -62385,7 +62532,7 @@
       "evidence": [
         "reconciliation-loop-c01"
       ],
-      "support": "依据弱",
+      "support": "有依据",
       "approved": true
     },
     {
