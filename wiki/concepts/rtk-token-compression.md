@@ -30,15 +30,15 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[rtk-token-compression-c01]] RTK 通过 CLI 代理实现透明 token 压缩（可用 · active）
-- [[rtk-token-compression-c02]] RTK 的策略引擎基于 TOML 配置实现可扩展压缩（可用 · stale）
+- [[rtk-token-compression-c02]] RTK 的策略引擎基于 TOML 配置实现可扩展压缩（可用 · active）
 - [[rtk-token-compression-c03]] RTK 代表 Agent 工具链中"中间件"范式（可用 · active）
 - [[rtk-token-compression-c04]] RTK 与 Caveman 完全互补，可同时启用覆盖全链路 token 优化（可用 · active）
 - [[rtk-token-compression-c05]] RTK 四大过滤策略实现确定性压缩（可用 · active）
-- [[rtk-token-compression-c06]] 插在 agent 与工具之间的中间件，失败时必须退化成透传——RTK 三层回退：元命令报错、TOML 过滤器匹配、无匹配则无缓冲原样透传，退出码完整保留，"rtk 任意命令"永远是安全前缀（可用 · stale）
-- [[rtk-token-compression-c07]] 通用过滤器有天花板，个性化优化要从真实会话历史里找——RTK 读 Claude Code 的 session 记录，按 discover → optimize → verify → gain 闭环生成、验证、度量过滤器（待验证 · stale）
-- [[rtk-token-compression-c08]] CLI 输出是为人设计的，对 LLM 大部分是噪声——按命令写专用过滤器比通用压缩有效，测试类输出只在失败时展开，因为通过的用例对下一步决策没有边际信息（待验证 · stale）
-- [[rtk-token-compression-c09]] "为 LLM 设计输出"是新的基础设施需求——代理层是命令行工具原生支持之前的过渡方案；这一层对启动延迟和体积要求苛刻，更适合系统语言；优化之前先要能度量（待验证 · stale）
-- [[rtk-token-compression-c10]] 过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器（待验证 · stale）
+- [[rtk-token-compression-c06]] 插在 agent 与工具之间的中间件，失败时必须退化成透传——RTK 三层回退：元命令报错、TOML 过滤器匹配、无匹配则无缓冲原样透传，退出码完整保留，"rtk 任意命令"永远是安全前缀（可用 · active）
+- [[rtk-token-compression-c07]] 通用过滤器有天花板，个性化优化要从真实会话历史里找——上游 RTK 提供 discover（找漏压的命令）、learn（CLI 纠错）、verify（过滤器内联测试）、gain（度量），自动生成过滤器的 optimize 是基于它做的个人增强、不在上游主干（可用 · active）
+- [[rtk-token-compression-c08]] CLI 输出是为人设计的，对 LLM 大部分是噪声——按命令写专用过滤器比通用压缩有效，测试类输出只在失败时展开，因为通过的用例对下一步决策没有边际信息（可用 · active）
+- [[rtk-token-compression-c09]] "为 LLM 设计输出"是新的基础设施需求——代理层是命令行工具原生支持之前的过渡方案；这一层对启动延迟和体积要求苛刻，更适合系统语言；优化之前先要能度量（可用 · active）
+- [[rtk-token-compression-c10]] 基于 RTK 的个人增强 rtk optimize 的设计：过滤器可以从会话里的输出样本自动推断——命中率超过六成的噪声模式剔除、八成以上短输出里出现的成功短语生成短路规则、结构化 JSON 输出排除在外，生成后先过语法校验，失败就退回最小过滤器（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -52,6 +52,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 6 条：确认 2（c06 永不阻塞、c08 专用过滤器加稀释限定）、修订 4（c02 去掉过滤器个数；c07 c10 分清上游功能与个人增强 rtk optimize；c09 延迟改为项目自述 25 ms）
 - 2026-12-28：/revalidate——确认 1（中间件范式：README 的 hook 改写命令与可插拔 pipeline；上次 2026-11-07 长效）
 - 2026-11-24：/extract-knowledge 厚度补抽第二批：RTK 01 +2（为什么压缩率高、为 LLM 设计输出）、RTK 03 +1（过滤器自动推断规则）。
 （暂无）
@@ -68,7 +69,7 @@ RTK（Rust Token Killer）是一个 Rust 编写的 CLI 代理工具，通过在 
 
 - [[RTK系列01：Rust-Token-Killer简介]] — 为什么需要 RTK、原理与压缩率
 - [[RTK系列02：源码深度解析]] — 三层回退、十大过滤策略、TOML 过滤器 DSL、hook 与安全机制
-- [[RTK系列03：个性化优化引擎]] — 个性化优化引擎：四个分析器与 optimize 闭环
+- [[RTK系列03：个性化优化引擎]] — 个性化优化引擎：基于 RTK 的个人增强 rtk optimize（四个分析器，不在上游主干）
 - [[2026-04-14-周二]] — 首次研究 RTK，本地安装试用
 - [[2026-04-15-周三]] — 深度源码分析，撰写 RTK 系列 3 篇文章
 - [[2026-04-30-周四]] — 与 Caveman 对比，产出三层优化对比文章
