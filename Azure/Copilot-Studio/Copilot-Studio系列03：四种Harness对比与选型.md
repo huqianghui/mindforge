@@ -1,11 +1,14 @@
 ---
 title: Copilot Studio 系列 03：四种 Harness 对比与选型
 created: 2026-10-27
-description: harness 是夹在 agent 配置与模型之间的运行时，决定能力、计费和能从哪里调用；Standard 规则驱动、跑在经典运行时，Power Automate 能经 Connector 调它，但浏览器里的 managed app 调不到（Connector 动作是回调式，Work IQ 的 agentId 实测被忽略），四种 harness 从 managed app 都同步调不到；GitHub Copilot harness 自主拆解任务、带 Bash 容器、全程按 Credits 计费且 Connector 调不了，Copilot Chat 扩展 M365 Copilot，Customer Conversation 面向外部客户的语音与聊天；New agent 下拉菜单的四个入口各对应一种 harness，直接点按钮建出的是 GitHub Copilot harness，且不能互转
+description: harness 是夹在 agent 配置与模型之间的运行时，决定能力、计费和能从哪里调用；Standard 规则驱动、跑在经典运行时，Power Automate 能经 Connector 调它，浏览器里的 managed app 也能经 Connector 同步调它（2026-12-28 复测，要填占位 notificationUrl；Work IQ 的 agentId 被忽略）；GitHub Copilot harness 自主拆解任务、带 Bash 容器、全程按 Credits 计费且 Connector 调不了，Copilot Chat 扩展 M365 Copilot，Customer Conversation 面向外部客户的语音与聊天；New agent 下拉菜单的四个入口各对应一种 harness，直接点按钮建出的是 GitHub Copilot harness，且不能互转
 tags: [copilot-studio, harness, customer-conversation, github-copilot-harness, agent, agentic-runtime, copilot-credits, power-platform, managed-apps]
 ---
 
 # Copilot Studio 系列 03：四种 Harness 对比与选型
+
+> [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
 
 > [!IMPORTANT]
 > 资料截至 2026-10-27。harness 的渠道支持、计费、能否被程序调用都在 Preview 期快速变化；文中"运行在哪"的部分区分了官方确认、可观察到的事实和推断。
@@ -21,7 +24,7 @@ tags: [copilot-studio, harness, customer-conversation, github-copilot-harness, a
 - **门户 New agent 下拉菜单的四个入口正好对应四种 harness**；直接点 New agent 按钮建出的是 GitHub Copilot harness，Standard 藏在 "Other ways to build" 的最后一项。
 - 两个必须记住的事实：**新建 agent 默认是 GitHub Copilot harness**；**harness 创建后不能互转**。
 - 选型按**任务的重量**：短、能写清、要快要稳 → Standard；长、多步、多产出 → GitHub Copilot。简单任务用重 harness 会"想太多"。
-- **从浏览器里的 managed app 同步调用，四种 harness 都不行**（2026-10-28 实测）。Standard 经 Copilot Studio Connector 调不了（`ExecuteCopilotAsyncV2` 是回调式，适合 Power Automate）；发布到 Microsoft 365 Copilot 后经 Work IQ `copilot_chat` 传 `agentId` 也不行——`agentId` 被忽略，回答来自 M365 Copilot 本体，Copilot Chat agent 同样如此。要从应用里用 agent，只能经 workflow 异步中转。GitHub Copilot harness 的定位是"用户直接对话的助手"和"后台 workflow 的执行者"。
+- **从浏览器里的 managed app 同步调用，四种 harness 都不行**（2026-10-28 实测）。Standard 经 Copilot Studio Connector 调不了（`ExecuteCopilotAsyncV2` 是回调式，适合 Power Automate）；发布到 Microsoft 365 Copilot 后经 Work IQ `copilot_chat` 传 `agentId` 也不行——`agentId` 被忽略，回答来自 M365 Copilot 本体，Copilot Chat agent 同样如此。要从应用里用 agent，只能经 workflow 异步中转。GitHub Copilot harness 的定位是"用户直接对话的助手"和"后台 workflow 的执行者"。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ---
 
@@ -93,7 +96,7 @@ GitHub Copilot harness 留给真正的重活，比如定时扫描知识库里过
 ## 三、能从哪里调用它
 
 > [!CAUTION]
-> **Standard 也不能经 Copilot Studio Connector 从 managed app 调用**（2026-10-28 实测）：草稿 agent 被重定向到门户页面、被 CORS 拦截；已发布 agent 的 `ExecuteCopilotAsyncV2` 要求必填的回调地址 `notificationUrl`，不传返回 400——这是给 Power Automate 设计的 webhook 式等待。曾以为可以发布到 Microsoft 365 Copilot 后经 Work IQ `copilot_chat` 传 `agentId` 调用，复测证明 `agentId` 被忽略，回答来自 M365 Copilot 本体。从浏览器里的 managed app，四种 harness 都没有同步调用的路；要用 agent，只能经 workflow 异步中转。判定方法见 [Copilot Studio 系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)，详见 [Copilot Studio 系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 与 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+> **Standard 也不能经 Copilot Studio Connector 从 managed app 调用**（2026-10-28 实测）：草稿 agent 被重定向到门户页面、被 CORS 拦截；已发布 agent 的 `ExecuteCopilotAsyncV2` 要求必填的回调地址 `notificationUrl`，不传返回 400——这是给 Power Automate 设计的 webhook 式等待。曾以为可以发布到 Microsoft 365 Copilot 后经 Work IQ `copilot_chat` 传 `agentId` 调用，复测证明 `agentId` 被忽略，回答来自 M365 Copilot 本体。从浏览器里的 managed app，四种 harness 都没有同步调用的路；要用 agent，只能经 workflow 异步中转。判定方法见 [Copilot Studio 系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)，详见 [Copilot Studio 系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 与 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ### 3.1 为什么 GitHub Copilot harness 接不上 Connector
 

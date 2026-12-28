@@ -8,6 +8,9 @@ tags: [copilot-managed-runtime, managed-apps, work-iq, m365-copilot, mcp, json-r
 # Copilot Managed Runtime 系列 09：本地检索加 Work IQ 的问答
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > Work IQ Copilot MCP Connector 撰写时（2026-10）是 **Preview**。本文的返回格式、耗时都是在一个企业租户里的实测结果，官方文档没有写到这一层，升级后要重新核对。
 
 [系列 05](Copilot-Managed-Runtime系列05：在应用里调用AI的几条路.md) 列了在 managed app 里调 AI 的几条路，路线 ② 的依据是拆解一个已上线应用。本篇是在自己的知识库应用上把这条路完整走一遍：从检索算法、提示词，到返回格式和部署时的坑。
@@ -115,7 +118,7 @@ const res = await WorkIQCopilotMCPService.mcp_m365copilot(undefined, {
 if (!res.success) throw res.error ?? new Error('Work IQ Copilot 调用失败');
 ```
 
-`copilot_chat` 还有一个可选参数 `agentId`（"Agent ID for the Microsoft Copilot conversation"）。看上去可以借它把问题交给发布到 M365 Copilot 的 Copilot Studio agent，实测**不生效**：调用成功、`agentId` 被原样回显（随手编的也一样），回答却与不传时无法区分。怎么发现的、该怎么验证，见 [系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+`copilot_chat` 还有一个可选参数 `agentId`（"Agent ID for the Microsoft Copilot conversation"）。看上去可以借它把问题交给发布到 M365 Copilot 的 Copilot Studio agent，实测**不生效**：调用成功、`agentId` 被原样回显（随手编的也一样），回答却与不传时无法区分。怎么发现的、该怎么验证，见 [系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。
 
 ---
 
@@ -204,7 +207,7 @@ if (!res.success) throw res.error ?? new Error('Work IQ Copilot 调用失败');
 
 路线图上原本还有两种对比实验：
 
-1. **Copilot Studio agent**：Copilot Studio Connector 是回调式动作，本篇这个工具的 `agentId` 又被忽略，从浏览器里调不到，问答页上曾经的 agent 切换项已移除，见 [系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+1. **Copilot Studio agent**：Copilot Studio Connector 是回调式动作，本篇这个工具的 `agentId` 又被忽略，从浏览器里调不到，问答页上曾经的 agent 切换项已移除，见 [系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 2. **Azure OpenAI Connector + 同一套前端检索**：已上线并成为默认后端，检索不变、只换生成端，同一问题 4.6 秒；连接只能用 API Key 共享连接、部署时要声明 `allowedActions`，见 [系列 11](Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型.md)。
 
 两种后端怎么选、整套方案的回顾，见 [系列 12](Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md)。
@@ -223,5 +226,5 @@ if (!res.success) throw res.error ?? new Error('Work IQ Copilot 调用失败');
 - [Copilot Managed Runtime 系列 05：在应用里调用 AI 的几条路](Copilot-Managed-Runtime系列05：在应用里调用AI的几条路.md)
 - [Copilot Managed Runtime 系列 06：参考应用拆解与功能模式](Copilot-Managed-Runtime系列06：参考应用拆解与功能模式.md)
 - [Copilot Studio 系列 05：Agent 的存储与标识](../Copilot-Studio/Copilot-Studio系列05：Agent的存储与标识.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)
 - [Copilot Managed Runtime 系列 12：方案回顾与 Connector 接入清单](Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md)

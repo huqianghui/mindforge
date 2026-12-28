@@ -8,9 +8,12 @@ tags: [copilot-studio, copilot-chat-agent, declarative-agent, standard-harness, 
 # Copilot Studio 系列 07：如何确认是 Agent 在回答
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 资料截至 2026-10-28，来自在一个企业租户里对两个 agent 的对照实验。Work IQ Copilot MCP Connector 是 Preview，`agentId` 的行为以后可能改变；本篇的结论会过时，但验证方法不会。
 
-[系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 把一个 Standard agent 配好、发布到了 Microsoft 365 Copilot。接下来想让一个 managed app 经 Work IQ 的 `copilot_chat` 传 `agentId` 调它，[Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 记了完整过程：调用成功、格式正确，一度判为"可行"并上线，复测才发现 agent 从未接手。
+[系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 把一个 Standard agent 配好、发布到了 Microsoft 365 Copilot。接下来想让一个 managed app 经 Work IQ 的 `copilot_chat` 传 `agentId` 调它，[Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 记了完整过程：调用成功、格式正确，一度判为"可行"并上线，复测才发现 agent 从未接手。
 
 那篇讲的是"这条路走不通"。本篇讲两件更通用的事：**怎么判断回答真是来自某个 agent**；以及为了做对照实验新建的 **Copilot Chat 声明式 agent**，和 Standard agent 到底有什么不同。
 
@@ -21,7 +24,7 @@ tags: [copilot-studio, copilot-chat-agent, declarative-agent, standard-harness, 
 - **本例的结果**：直接在 M365 Copilot 里用 agent，回答以指令规定的 `RELATED` 行结尾；经 Work IQ 传 `agentId` 五次，一次都没有，与不传时无法区分。结论：`agentId` 被忽略。
 - **最好在建 agent 时就埋一个指纹**，而不是等出了疑问再去找。一条"每个回答以某行结尾"的规则成本几乎为零。
 - **Copilot Chat 声明式 agent 不是"轻量版 Standard"。** 它不在 Dataverse 的 `bot` 表里，门户地址带 `agentBackend=cosmos`，由 M365 Copilot 的编排器执行，配置页里没有选模型的地方。
-- **两类 agent 都只能由人直接用**：都有 `T_…` 形式的 titleId，拼进 M365 Copilot 的网址就能打开对话；浏览器里的应用调不到它们。
+- **两类 agent 都只能由人直接用**：都有 `T_…` 形式的 titleId，拼进 M365 Copilot 的网址就能打开对话；浏览器里的应用调不到它们。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ---
 
@@ -127,7 +130,7 @@ Standard agent 发布到 M365 渠道后也一样：M365 Copilot 网页地址带�
 | 选模型 | 可以，OpenAI、Anthropic 两族多个 | 不可以，由 M365 Copilot 决定 |
 | 擅长 | 规则化流程、topics、可控的回答格式 | 给 M365 Copilot 挂企业知识 |
 | 人怎么用 | 发布到 M365 渠道后，M365 Copilot / Teams 里直接用 | 发布后在 M365 Copilot 里直接用 |
-| 浏览器里的应用调用 | 不行：Connector 回调式；Work IQ `agentId` 被忽略 | 不行：Work IQ `agentId` 被忽略 |
+| 浏览器里的应用调用 | 能：Connector 填占位 notificationUrl 同步调用（2026-12-28 复测，原写回调式不行）；Work IQ `agentId` 被忽略 | 不行：Work IQ `agentId` 被忽略 |
 | 服务端调用 | Power Automate 经 Copilot Studio Connector | 能否在 workflow 里被指定，未查证 |
 
 ---
@@ -152,5 +155,5 @@ Standard agent 发布到 M365 渠道后也一样：M365 Copilot 网页地址带�
 - [Copilot Studio 系列 03：四种 Harness 对比与选型](Copilot-Studio系列03：四种Harness对比与选型.md)
 - [Copilot Studio 系列 05：Agent 的存储与标识](Copilot-Studio系列05：Agent的存储与标识.md)
 - [Copilot Studio 系列 06：Standard Agent 的配置与发布](Copilot-Studio系列06：Standard-Agent的配置与发布.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)
 - [Copilot Managed Runtime 系列 12：方案回顾与 Connector 接入清单](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md)

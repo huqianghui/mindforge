@@ -23,7 +23,7 @@ tags: [azure, copilot-studio, copilot-managed-runtime, managed-apps, power-platf
 | [07](Copilot-Managed-Runtime系列07：零Connector的分析页面.md) | 零 Connector 的分析页面 | 实践：构建期五个 JSON 撑起洞察、建议、统计、演进四页 |
 | [08](Copilot-Managed-Runtime系列08：用App-state保存用户数据.md) | 用 App state 保存用户数据 | 实践：阅读进度与收藏；Dataverse 被 DLP 挡住后改用 App state |
 | [09](Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答.md) | 本地检索加 Work IQ 的问答 | 实践：带结构化引用的问答，返回格式与实测耗时 |
-| [10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) | 调用 Copilot Studio Agent 为何走不通 | 实践：三次尝试都失败；agentId 被忽略的误判与对照实验；仅剩的异步做法 |
+| [10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) | 调用 Copilot Studio Agent 的误判与跑通 | 实践：Work IQ 传 agentId 的误判与对照实验；Connector 漏填 notificationUrl 的误判与 2026-12-28 复测跑通；调不到的 harness 经 workflow 异步中转 |
 | [11](Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型.md) | 用 Azure OpenAI Connector 直调模型 | 实践：默认问答后端；API Key 共享连接、allowedActions、部署下拉框与两种后端对比 |
 | [12](Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md) | 方案回顾与 Connector 接入清单 | 回顾：问答后端与存储怎么选、Connector 七关、哪些功能离不开平台 |
 | [13](Copilot-Managed-Runtime系列13：静态内容缓存与深链限制.md) | 静态内容缓存与深链限制 | 实践：新代码读到旧数据的缓存问题与版本号解法；外部深链为何只能打开首页 |

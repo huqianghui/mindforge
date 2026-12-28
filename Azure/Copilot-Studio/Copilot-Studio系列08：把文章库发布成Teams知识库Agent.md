@@ -1,16 +1,19 @@
 ---
 title: Copilot Studio 系列 08：把文章库发布成 Teams 知识库 Agent
 created: 2026-10-29
-description: managed app 调不到 agent，反过来让 Teams 里的用户直接问 agent 就是常规用法；把四百多篇文章导出成带标题、路径、GitHub 原文链接三行头的知识文件，另出一份分类目录，按哈希算增删改；Standard agent 关掉 Allow ungrounded 与 Web Search，指令与 topic 由仓库经 Web API 写入；一次上传 405 个会在服务端写下空内容的行，要每批约 45 个；抢先体验区域的环境里文件索引一整晚不完成，换到正式区域约 5 分钟可检索；检索为空时不走生成而进 Fallback topic，拒答句要写在那里；拒答测试题要先确认知识库里真的没有
+description: 除了让 managed app 经 Connector 调 agent，也可以让 Teams 里的用户直接问 agent，这是常规用法；把四百多篇文章导出成带标题、路径、GitHub 原文链接三行头的知识文件，另出一份分类目录，按哈希算增删改；Standard agent 关掉 Allow ungrounded 与 Web Search，指令与 topic 由仓库经 Web API 写入；一次上传 405 个会在服务端写下空内容的行，要每批约 45 个；抢先体验区域的环境里文件索引一整晚不完成，换到正式区域约 5 分钟可检索；检索为空时不走生成而进 Fallback topic，拒答句要写在那里；拒答测试题要先确认知识库里真的没有
 tags: [copilot-studio, standard-harness, knowledge-source, upload-files, teams, microsoft-365-copilot, fallback-topic, dataverse, environment, region, testing]
 ---
 
 # Copilot Studio 系列 08：把文章库发布成 Teams 知识库 Agent
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 资料截至 2026-10-29，来自把一个个人知识库的全部文章做成 Copilot Studio agent、发布到 Teams 的完整记录。上传限制、索引速度和门户界面都在变化，区域差异尤其可能随时间消失，动手前以自己环境里的实测为准。
 
-[系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 和 [系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md) 的结论是：浏览器里的 managed app 调不到 Copilot Studio agent。本篇换一个方向：**不让应用调 agent，让 Teams 里的人直接问 agent**，agent 的资料就是应用展示的那批文章。
+[系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md) 和 [系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md) 的结论是：浏览器里的 managed app 调不到 Copilot Studio agent。本篇换一个方向：**不让应用调 agent，让 Teams 里的人直接问 agent**，agent 的资料就是应用展示的那批文章。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 这是 Copilot Studio 最常规的用法，难点不在"能不能"，而在几处文档没写的细节：知识文件怎么准备才能给出原文链接、四百个文件怎么传上去、索引为什么一直不完成、资料外的问题为什么不按指令拒答。
 
@@ -29,7 +32,7 @@ tags: [copilot-studio, standard-harness, knowledge-source, upload-files, teams, 
 
 ![把文章库做成 Teams 里的知识库 agent：从导出到发布的六步|900](../../asset/copilot-studio-docs-agent-pipeline-2026-10-29.svg)
 
-图的上半部分是六步流水线，下半部分说明它和前几篇的关系。左下角那条红线是 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 证实走不通的路：应用在浏览器里同步调用 agent，Copilot Studio Connector 是回调式、Work IQ 忽略 `agentId`，四种 harness 都调不到。中间那条是本篇的路：人在 Teams 里直接和 agent 对话。
+图的上半部分是六步流水线，下半部分说明它和前几篇的关系。左下角那条红线是 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 证实走不通的路：应用在浏览器里同步调用 agent，Copilot Studio Connector 是回调式、Work IQ 忽略 `agentId`，四种 harness 都调不到。中间那条是本篇的路：人在 Teams 里直接和 agent 对话。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 同一批文章于是有了两个出口，分工按"谁擅长什么"划分：
 
@@ -262,5 +265,5 @@ beginDialog:
 - [Copilot Studio 系列 05：Agent 的存储与标识](Copilot-Studio系列05：Agent的存储与标识.md)
 - [Copilot Studio 系列 06：Standard Agent 的配置与发布](Copilot-Studio系列06：Standard-Agent的配置与发布.md)
 - [Copilot Studio 系列 07：如何确认是 Agent 在回答](Copilot-Studio系列07：如何确认是Agent在回答.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)
 - [Copilot Managed Runtime 系列 13：静态内容缓存与深链限制](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列13：静态内容缓存与深链限制.md)

@@ -8,6 +8,9 @@ tags: [copilot-managed-runtime, managed-apps, caching, cache-busting, vite, deep
 # Copilot Managed Runtime 系列 13：静态内容缓存与深链限制
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 基线 2026-10-29，来自一个知识库 managed app 在路线图做完之后的两次部署与一次外部链接实验。平台仍是 Preview，缓存策略和深链行为都可能在后续版本里变化，结论要在自己的租户里复核。
 
 [系列 12](Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md) 回顾的是功能怎么选。本篇记两个和功能无关、却会让应用"看起来坏了"的问题：**部署成功了，页面却显示旧数据**；**链接发出去，打开的却总是首页**。两者都出在应用和宿主的交界处，而且都是改了代码才发现、事先在文档里找不到的。
@@ -119,7 +122,7 @@ fetch(`${CONTENT_BASE}manifest.json${VERSION}`)
 
 ## 三、同一份内容的两个出口
 
-[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 的结论是应用调不到 Copilot Studio agent。但"在 Teams 里问文章"这个需求本身不必经过应用：把同一批文章导出成知识文件，建一个 Standard agent、发布到 Teams 和 M365 Copilot，用户直接和 agent 对话（[Copilot Studio 系列 08](../Copilot-Studio/Copilot-Studio系列08：把文章库发布成Teams知识库Agent.md)）。
+[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 的结论是应用调不到 Copilot Studio agent。但"在 Teams 里问文章"这个需求本身不必经过应用：把同一批文章导出成知识文件，建一个 Standard agent、发布到 Teams 和 M365 Copilot，用户直接和 agent 对话（[Copilot Studio 系列 08](../Copilot-Studio/Copilot-Studio系列08：把文章库发布成Teams知识库Agent.md)）。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 两边的分工：
 

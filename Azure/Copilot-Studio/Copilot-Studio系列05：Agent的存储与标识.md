@@ -8,6 +8,9 @@ tags: [copilot-studio, dataverse, solution, publisher, schema-name, alm, standar
 # Copilot Studio 系列 05：Agent 的存储与标识
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 资料截至 2026-10-27。本文的表结构观察来自在一个开发者环境里用 Dataverse Web API 查询 `bots` 与 `botcomponents` 的结果；门户界面与创建流程仍在 Preview 期快速变化。
 
 [系列 03](Copilot-Studio系列03：四种Harness对比与选型.md) 讲 agent 跑在什么上面，本篇讲它**存在什么里面**。起因是一个很小的问题：新建 Standard agent 时，命名对话框里有个折叠起来的 "Agent settings (Optional)"，里面的 Solution 和 Schema name 要不要管？答案是要管，而且 Schema name 只有这一次机会。
@@ -53,7 +56,7 @@ tags: [copilot-studio, dataverse, solution, publisher, schema-name, alm, standar
 2. **名字里有中文时，schema name 会被换成随机串。** 想让逻辑名有意义，就先用英文名创建，之后再把显示名改成中文。
 
 > [!WARNING]
-> **schema name 是 Connector 调用与解决方案搬运的契约。** 经 Copilot Studio Connector 调用时写的是 `ExecuteCopilotAsyncV2("mf_MindforgeAsk", { message })`（Power Automate 里可用；managed app 里这个动作走不通，见 [系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md)）。删掉重建 agent 会换掉逻辑名（或者你得在新环境里重新起同一个名字），所有调用方都要跟着改。门户 URL 里的 GUID 和显示名都不是这个参数。
+> **schema name 是 Connector 调用与解决方案搬运的契约。** 经 Copilot Studio Connector 调用时写的是 `ExecuteCopilotAsyncV2("mf_MindforgeAsk", { message })`（Power Automate 里可用；managed app 里这个动作走不通，见 [系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md)）。删掉重建 agent 会换掉逻辑名（或者你得在新环境里重新起同一个名字），所有调用方都要跟着改。门户 URL 里的 GUID 和显示名都不是这个参数。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ### 2.1 为什么 schema name 不能改
 
@@ -85,7 +88,7 @@ tags: [copilot-studio, dataverse, solution, publisher, schema-name, alm, standar
 - **①② 不可逆**——harness 创建后不能互转，schema name 创建后不能改。所以它们最先做、最该确认。
 - **③ 的 Web Search 从"关掉"改成了"开着"**：资料由应用检索后写进消息，agent 不挂知识源；资料里没有答案时上网兜底，并在回答开头声明来自公开网络。
 - **④⑤ 在门户里**：测试面板的表现不等于真实调用；发布前必须先加渠道，并勾选"在 Microsoft 365 Copilot 中可用"。详见 [系列 06](Copilot-Studio系列06：Standard-Agent的配置与发布.md)。
-- **⑥ 原计划的 Copilot Studio Connector 走不通**：草稿被重定向到门户、被 CORS 拦截；已发布后 `ExecuteCopilotAsyncV2` 要求回调地址。**⑦ 改走 Work IQ**：同一个 `copilot_chat` 工具传 `agentId`（填 titleId 而不是 schema name），调用成功、格式也对，但复测证明 `agentId` 被忽略，回答来自 M365 Copilot 本体。agent 本身没问题，在 M365 Copilot、Teams 里直接用时指令生效；它只是不能被浏览器里的应用同步调用。判定方法见 [系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)，过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+- **⑥ 原计划的 Copilot Studio Connector 走不通**：草稿被重定向到门户、被 CORS 拦截；已发布后 `ExecuteCopilotAsyncV2` 要求回调地址。**⑦ 改走 Work IQ**：同一个 `copilot_chat` 工具传 `agentId`（填 titleId 而不是 schema name），调用成功、格式也对，但复测证明 `agentId` 被忽略，回答来自 M365 Copilot 本体。agent 本身没问题，在 M365 Copilot、Teams 里直接用时指令生效；它只是不能被浏览器里的应用同步调用。判定方法见 [系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)，过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 分享仍然要在两边各做一次：应用分享给使用者，agent 也要对他们可见（分享或经管理员批准），否则问答会失败。
 

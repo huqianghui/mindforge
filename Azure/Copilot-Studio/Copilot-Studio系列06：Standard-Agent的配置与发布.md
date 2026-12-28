@@ -8,11 +8,14 @@ tags: [copilot-studio, standard-harness, agent, publish, channels, microsoft-365
 # Copilot Studio 系列 06：Standard Agent 的配置与发布
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 资料截至 2026-10-28，来自在一个企业租户的开发者环境里实际建、改、发布一个 Standard agent 的记录。门户界面、可选模型和渠道策略都在快速变化，且受租户管理员设置影响，动手前以自己环境里看到的为准。
 
 [系列 05](Copilot-Studio系列05：Agent的存储与标识.md) 讲了建 agent 时两件不可逆的事：选 harness、定 schema name。本篇接着往下走：**配置、测试、发布**，一直到这个 agent 能被别人、被程序用到为止。
 
-用来走这一遍的是一个具体需求：给一个个人知识库应用的问答页做第二种后端。应用自己检索出相关文章段落、拼进消息发给 agent；agent 负责组织回答，资料里没有答案时去公开网络查，并且说清楚哪些来自网络。最后的结果是：agent 配好、发布、在 M365 Copilot 里直接用都正常，**但应用调不到它**，过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+用来走这一遍的是一个具体需求：给一个个人知识库应用的问答页做第二种后端。应用自己检索出相关文章段落、拼进消息发给 agent；agent 负责组织回答，资料里没有答案时去公开网络查，并且说清楚哪些来自网络。最后的结果是：agent 配好、发布、在 M365 Copilot 里直接用都正常，**但应用调不到它**，过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ## 结论先行
 
@@ -22,7 +25,7 @@ tags: [copilot-studio, standard-harness, agent, publish, channels, microsoft-365
 - **测试面板不等于真实调用。** 测试面板里直接提问，走的是 Copilot Studio 自带的生成式回答流程，指令里的输出格式只部分生效；以真实调用路径的结果为准。
 - **没有渠道就不能发布。** Publish 按钮在配置好至少一个渠道之前是灰的；认证方式又决定了能选哪些渠道——Microsoft 认证下只剩 M365 系。
 - **勾选 "Make agent available in Microsoft 365 Copilot"**，agent 才成为 M365 Copilot 里的 agent，才有一个 `T_…` 形式的 **titleId**，人才能在 M365 Copilot 和 Teams 里直接用它。
-- **发布之后，程序仍然调不到它。** Copilot Studio Connector 的动作是回调式，浏览器收不到；把 titleId 当 `agentId` 经 Work IQ 传入，调用成功但被忽略，回答来自 M365 Copilot 本体（[系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)）。
+- **发布之后，程序仍然调不到它。** Copilot Studio Connector 的动作是回调式，浏览器收不到；把 titleId 当 `agentId` 经 Work IQ 传入，调用成功但被忽略，回答来自 M365 Copilot 本体（[系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)）。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 ---
 
@@ -169,9 +172,9 @@ aISettings:
 
 1. **人**：在 Teams 或 M365 Copilot 里直接和它对话。同一个 agent，不用为不同入口另建。
 2. **程序，经 Work IQ**：Work IQ Copilot MCP 的 `copilot_chat` 工具带上 `agentId`（即 titleId）。**实测不生效**：调用成功、`agentId` 被原样回显，回答却来自 M365 Copilot 本体，agent 的指令、模型、Web Search 都没用上。曾一度判断"可行"，判错的原因与正确的验证方法见 [系列 07](Copilot-Studio系列07：如何确认是Agent在回答.md)。
-3. **程序，经 Copilot Studio Connector**：`ExecuteCopilotAsyncV2` 按 schema name 调用。**在浏览器前端里走不通**——这个动作要求一个回调地址 `notificationUrl`，是给 Power Automate 这类能被回调的调用方设计的；草稿 agent 则会被重定向到门户页面、被 CORS 拦下。
+3. **程序，经 Copilot Studio Connector**：`ExecuteCopilotAsyncV2` 按 schema name 调用。**在浏览器前端里走不通**——这个动作要求一个回调地址 `notificationUrl`，是给 Power Automate 这类能被回调的调用方设计的；草稿 agent 则会被重定向到门户页面、被 CORS 拦下。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
-第 2、3 条合起来推翻了 [系列 03](Copilot-Studio系列03：四种Harness对比与选型.md) 最初"Standard 能被应用调用"的判断，那里已经加了更正：**能用到这个 agent 的只有人**，或者服务端的 Power Automate。浏览器里的应用要用它，只能经 workflow 异步中转。完整的排查过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)。
+第 2、3 条合起来推翻了 [系列 03](Copilot-Studio系列03：四种Harness对比与选型.md) 最初"Standard 能被应用调用"的判断，那里已经加了更正：**能用到这个 agent 的只有人**，或者服务端的 Power Automate。浏览器里的应用要用它，只能经 workflow 异步中转。完整的排查过程见 [Copilot Managed Runtime 系列 10](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 > [!NOTE]
 > **费用**：Agents 列表里，Standard harness 的 agent 标注 "Included with your Microsoft 365 Copilot license at no additional credit cost"，Credit usage 显示 N/A。用户在 M365 Copilot 里直接使用时，走的是用户的 Copilot 许可证。费用规则在 Preview 期变化快，以租户的 Cost management 为准。
@@ -191,4 +194,4 @@ aISettings:
 - [Copilot Studio 系列 03：四种 Harness 对比与选型](Copilot-Studio系列03：四种Harness对比与选型.md)
 - [Copilot Studio 系列 05：Agent 的存储与标识](Copilot-Studio系列05：Agent的存储与标识.md)
 - [Copilot Studio 系列 07：如何确认是 Agent 在回答](Copilot-Studio系列07：如何确认是Agent在回答.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](../Copilot-Managed-Runtime/Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)

@@ -8,9 +8,12 @@ tags: [copilot-managed-runtime, managed-apps, azure-openai, connector, shared-co
 # Copilot Managed Runtime 系列 11：用 Azure OpenAI Connector 直调模型
 
 > [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
+
+> [!IMPORTANT]
 > 资料截至 2026-10-28，是在一个企业租户里对已部署 managed app 的实测记录。Azure OpenAI Connector 的 Entra ID 认证能否创建取决于 connector 侧的应用注册，微软修复后结论可能改变；`allowedActions` 的校验规则目前只见于部署报错信息，官方文档还没有展开。
 
-[系列 09](Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答.md) 用 Work IQ 直调 Microsoft 365 Copilot 做出了带引用的问答页，但要经过 M365 Copilot 的编排，最快也要 15 秒，模型不可选。[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 想换成可以选模型的 Copilot Studio agent，复测证明从浏览器里调不到。
+[系列 09](Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答.md) 用 Work IQ 直调 Microsoft 365 Copilot 做出了带引用的问答页，但要经过 M365 Copilot 的编排，最快也要 15 秒，模型不可选。[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 想换成可以选模型的 Copilot Studio agent，复测证明从浏览器里调不到。
 
 路线图上剩下的是 [系列 05](Copilot-Managed-Runtime系列05：在应用里调用AI的几条路.md) 的路线 ③：**Azure OpenAI Connector**。检索不变、提示词不变，只把生成端换成直接调模型部署，看"快、可控"能换来多少，又要付出什么。
 
@@ -190,7 +193,7 @@ must declare connector-level allowedActions.
 
 ![同一个问题，两种后端经过的层与实测耗时|900](../../asset/managed-runtime-ask-two-backends-2026-10-28.svg)
 
-图的上半部分是请求经过的层。Azure OpenAI 只有"应用检索 → connector → 部署"三跳；Work IQ 多了 Copilot 编排和企业搜索 grounding，每多一层，就多大约十秒。灰色的第三行是曾经上线过的"Copilot Studio agent"后端：复测发现 Work IQ 忽略了 `agentId`，它实际等于"Work IQ + 允许上网的提示词"，已从问答页移除（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)）。
+图的上半部分是请求经过的层。Azure OpenAI 只有"应用检索 → connector → 部署"三跳；Work IQ 多了 Copilot 编排和企业搜索 grounding，每多一层，就多大约十秒。灰色的第三行是曾经上线过的"Copilot Studio agent"后端：复测发现 Work IQ 忽略了 `agentId`，它实际等于"Work IQ + 允许上网的提示词"，已从问答页移除（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)）。
 
 同一问题"Prompt Cache 新旧两代有什么区别？"的实测：
 
@@ -212,7 +215,7 @@ must declare connector-level allowedActions.
 
 - **默认用 Azure OpenAI。** 快 3–5 倍，结果可复现，能看到用量；只要有自己的 Azure 资源，这是做应用内问答最直接的路。前提是接受共享身份：资源侧看不到是谁在调，配额和费用都算在资源所有者头上，用量治理只能靠 `allowedActions` 和资源配额。
 - **没有 Azure 资源、用户都有 Copilot 许可证** → Work IQ。零配置、用户自己的身份、有企业 grounding，也是参考应用的做法；代价是不能选模型、最慢，"只依据 SOURCES"只能靠提示词约束。
-- **想要 Copilot Studio agent 的能力**（固定模型、网页兜底、同一个回答者也给 Teams 用户用）→ 从浏览器里的 managed app 同步调不到，只能经 workflow 异步中转，或让用户直接在 M365 Copilot 里用这个 agent（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 第四节）。
+- **想要 Copilot Studio agent 的能力**（固定模型、网页兜底、同一个回答者也给 Teams 用户用）→ 从浏览器里的 managed app 同步调不到，只能经 workflow 异步中转，或让用户直接在 M365 Copilot 里用这个 agent（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第四节）。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 问答页现在保留这两种后端，Azure OpenAI 为默认；每条回答都标注由谁作答、检索与回答各耗时多少。
 
@@ -238,6 +241,6 @@ must declare connector-level allowedActions.
 
 - [Copilot Managed Runtime 系列 05：在应用里调用 AI 的几条路](Copilot-Managed-Runtime系列05：在应用里调用AI的几条路.md)
 - [Copilot Managed Runtime 系列 09：本地检索加 Work IQ 的问答](Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)
 - [Copilot Managed Runtime 系列 12：方案回顾与 Connector 接入清单](Copilot-Managed-Runtime系列12：方案回顾与Connector接入清单.md)
 - [Copilot Studio 系列 02：Connector 与连接](../Copilot-Studio/Copilot-Studio系列02：Connector与连接.md)

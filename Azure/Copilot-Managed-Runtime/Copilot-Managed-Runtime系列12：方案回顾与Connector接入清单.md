@@ -1,11 +1,14 @@
 ---
 title: Copilot Managed Runtime 系列 12：方案回顾与 Connector 接入清单
 created: 2026-10-28
-description: 知识库 managed app 路线图做完后的回顾；问答后端默认 Azure OpenAI，没有 Azure 资源而用户都有 Copilot 许可证时用 Work IQ，Copilot Studio agent 四种 harness 从浏览器里都同步调不到；只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse，App state 默认所有用户共享必须手改 schema 加 perUser；每接一个 Connector 按七关检查，白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；判断功能要不要放进 managed app，只问它是否需要知道你是谁或需要不能放进前端的凭据
+description: 知识库 managed app 路线图做完后的回顾；问答后端默认 Azure OpenAI，没有 Azure 资源而用户都有 Copilot 许可证时用 Work IQ，Copilot Studio agent 当时判为从浏览器里调不到，2026-12-28 复测确认 Standard 可同步调用；只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse，App state 默认所有用户共享必须手改 schema 加 perUser；每接一个 Connector 按七关检查，白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；判断功能要不要放进 managed app，只问它是否需要知道你是谁或需要不能放进前端的凭据
 tags: [copilot-managed-runtime, managed-apps, retrospective, connector, checklist, work-iq, azure-openai, copilot-studio, app-state, dataverse, dlp, github-pages, architecture-decision]
 ---
 
 # Copilot Managed Runtime 系列 12：方案回顾与 Connector 接入清单
+
+> [!IMPORTANT]
+> **2026-12-28 复测更正**：本篇写"浏览器里的 managed app 调不到 Copilot Studio agent"的地方不成立。当时调用 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2` 漏填了 `notificationUrl`，得到 400 后误判为回调式；按官方文档填一个占位地址，标准 harness 的已发布 agent 能同步返回回答。Work IQ 的 `agentId` 被忽略、Microsoft Copilot（原 GitHub Copilot）harness 不能经这个 Connector 调用，这两点仍成立。复测过程见 [Copilot Managed Runtime 系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第三节。
 
 > [!IMPORTANT]
 > 基线 2026-10-28，是一个知识库 managed app 把路线图六个阶段全部做完后的回顾。平台仍是 Preview，下文的耗时和"能 / 不能"都是在一个企业租户里的实测，换租户（DLP 策略不同）或升级 CLI / SDK 后要重新核对。
@@ -14,7 +17,7 @@ tags: [copilot-managed-runtime, managed-apps, retrospective, connector, checklis
 
 ## 结论先行
 
-- **问答后端默认用 Azure OpenAI**：快 3–5 倍、结果可复现、能看到用量；没有 Azure 资源、用户都有 Copilot 许可证时用 Work IQ。**Copilot Studio agent 从浏览器里的 managed app 同步调不到**，四种 harness 都一样，只能经 workflow 异步中转。
+- **问答后端默认用 Azure OpenAI**：快 3–5 倍、结果可复现、能看到用量；没有 Azure 资源、用户都有 Copilot 许可证时用 Work IQ。**Copilot Studio agent 从浏览器里的 managed app 同步调不到**，四种 harness 都一样，只能经 workflow 异步中转。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 - **判断"是不是某个组件在处理"，要用只有它才会产生的特征**，并设"不经过它""直接用它"两组对照。提示词要求的格式、回显的参数都不算证据。
 - **只给本应用用的个人数据放 App state**；要让 agent 或 Power Automate 读到同一份数据才用 Dataverse，且要先请管理员放开写入。**App state 默认是所有用户共享的**，必须手改 schema 加 `x-ms-ownership: perUser`。
 - **每接一个 Connector 过七关**：白名单、返回类型、连接参数、`allowedActions`、首次授权、宿主外悬空、部署超时。其中两关是"状态显示正常但其实不通"。
@@ -36,7 +39,7 @@ tags: [copilot-managed-runtime, managed-apps, retrospective, connector, checklis
 
 1. **默认 Azure OpenAI。** 只要有自己的 Azure 资源，这是做应用内问答最直接的路。
 2. **Work IQ** 适合"没有 Azure 资源、用户都有 Copilot 许可证"的组织，也是参考应用的做法（[系列 06](Copilot-Managed-Runtime系列06：参考应用拆解与功能模式.md)）。零配置、有企业 grounding，代价是不能选模型、最慢。
-3. **Copilot Studio agent 目前从浏览器里调不到**。Copilot Studio Connector 的动作是回调式的，浏览器收不到回调；唯一能同步拿到回答的 Work IQ 又不认 `agentId`。想打通只剩异步、经 workflow 中转这条路，问题写到哪里、体验能否接受都还没解决（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md) 第四节）。
+3. **Copilot Studio agent 目前从浏览器里调不到**。Copilot Studio Connector 的动作是回调式的，浏览器收不到回调；唯一能同步拿到回答的 Work IQ 又不认 `agentId`。想打通只剩异步、经 workflow 中转这条路，问题写到哪里、体验能否接受都还没解决（[系列 10](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md) 第四节）。（2026-12-28 复测更正：标准 harness 的已发布 agent 经 Copilot Studio Connector 的 `ExecuteCopilotAsyncV2`、填占位 `notificationUrl` 即可同步调用，见系列 10 第三节）
 
 > [!CAUTION]
 > **这一节最贵的教训不是选型，是验证方法。** "Copilot Studio agent 后端"曾经上线过一天：调用成功、回答格式正确、还回显了 `agentId`。但格式是我们自己的提示词要求的，M365 Copilot 本体照样会遵守；`agentId` 对任意值都回显。判断"确实是 agent 在答"，要问一个不带任何格式要求的裸问题，看有没有只有 agent 指令才会产生的特征，并和"不传 agentId""在 M365 Copilot 里直接用 agent"两组对照。方法的展开见 [Copilot Studio 系列 07](../Copilot-Studio/Copilot-Studio系列07：如何确认是Agent在回答.md)。
@@ -137,6 +140,6 @@ tags: [copilot-managed-runtime, managed-apps, retrospective, connector, checklis
 
 - [Copilot Managed Runtime 系列 08：用 App state 保存用户数据](Copilot-Managed-Runtime系列08：用App-state保存用户数据.md)
 - [Copilot Managed Runtime 系列 09：本地检索加 Work IQ 的问答](Copilot-Managed-Runtime系列09：本地检索加Work-IQ的问答.md)
-- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 为何走不通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent为何走不通.md)
+- [Copilot Managed Runtime 系列 10：调用 Copilot Studio Agent 的误判与跑通](Copilot-Managed-Runtime系列10：调用Copilot-Studio-Agent的误判与跑通.md)
 - [Copilot Managed Runtime 系列 11：用 Azure OpenAI Connector 直调模型](Copilot-Managed-Runtime系列11：用Azure-OpenAI-Connector直调模型.md)
 - [Copilot Studio 系列 07：如何确认是 Agent 在回答](../Copilot-Studio/Copilot-Studio系列07：如何确认是Agent在回答.md)
