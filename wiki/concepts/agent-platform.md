@@ -44,14 +44,14 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[agent-platform-c01]] 微软的三种托管 agent platform 打包的层数不同——Copilot Studio 三层全包、Foundry 的 Prompt Agent 全包而 Hosted Agent 只托管 runtime、Copilot Managed Runtime 托管的是应用而不是 agent；Agent 365 只做狭义 platform（待验证 · active）
-- [[agent-platform-c02]] 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写（待验证 · stale）
-- [[agent-platform-c03]] 狭义 platform 与 runtime 的治理各有一份——runtime 的治理平面在数据路径上逐请求判断，platform 在数据路径之外管台账、身份生命周期与合规；客户要的"自主可控"多半指前者（待验证 · stale）
-- [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（待验证 · stale）
-- [[agent-platform-c05]] 注册中心以谁为准二选一——Kubernetes API（CRD 即注册表，与沙箱、会话打通）或 Nacos（版本、审核、可见性、订阅，适合多集群与非 Kubernetes 系统）；选后者要自己写双向同步（待验证 · stale）
+- [[agent-platform-c02]] 在 AKS 上自建 agent platform，是在 agent runtime 外面再补定义注册、agent 网关与企业目录——开源组件各补一块（agent-sandbox / OpenSandbox、agentgateway、OpenFGA、kagent、Nacos、Dapr），controller 语义校验、会话控制面与"协议到会话 API"的适配要自己写（可用 · active）
+- [[agent-platform-c03]] 狭义 platform 与 runtime 的治理各有一份——runtime 的治理平面在数据路径上逐请求判断，platform 在数据路径之外管台账、身份生命周期与合规；客户要的"自主可控"多半指前者（可用 · active）
+- [[agent-platform-c04]] 发现分三层、授权另走一条路——集群内查 CRD（RBAC 管可见性）、跨框架用 A2A Agent Card、企业级同步到 agent 目录；卡片只放对外信息、只发布 Ready 的版本（可用 · active）
+- [[agent-platform-c05]] 注册中心以谁为准二选一——Kubernetes API（CRD 即注册表，与沙箱、会话打通）或 Nacos（版本、审核、可见性、订阅，适合多集群与非 Kubernetes 系统）；选后者要自己写双向同步（可用 · active）
 - [[agent-platform-c06]] agent 定义按不可变 revision 管——revision 固定的是配置（名取规范化 spec 的内容哈希、只能新建不能改），权限每次请求实时算；skills 包用 OCI artifact 按 digest 拉而不放 ConfigMap（已验证 · active）
-- [[agent-platform-c07]] agent 资产的分发走 OCI 供应链——Registry 本质是内容寻址存储，skills 包、模型权重、SBOM、签名都可以作为 OCI artifact 进 ACR，按 digest 拉取、用 Cosign 在集群侧验签（待验证 · stale）
-- [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（待验证 · stale）
-- [[agent-platform-c09]] 微软的 agent 治理只在流量经过微软组件时才生效——直连他云模型的流量 Agent 365 只看得到元数据；要纳入治理就让 agent 改调 AI Gateway 再转出去，代价是多绕一趟 Azure 区域（待验证 · stale）
+- [[agent-platform-c07]] agent 资产的分发走 OCI 供应链——Registry 本质是内容寻址存储，skills 包、模型权重、SBOM、签名都可以作为 OCI artifact 进 ACR，按 digest 拉取、在集群侧验签（微软文档的路径是 Notation 签名加 Ratify 与 Azure Policy 验签）（可用 · active）
+- [[agent-platform-c08]] 一个完整的 agent 方案要七层——Framework 或 Harness、Runtime、Gateway、注册与发现、身份、观测、安全合规；微软栈能拼齐七层，边界在 Azure 之外（可用 · active）
+- [[agent-platform-c09]] 微软的 agent 治理只在流量经过微软组件时才生效——直连他云模型的流量 Agent 365 只看得到元数据；要纳入治理就让 agent 改调 AI Gateway 再转出去，代价是多绕一趟 Azure 区域（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -73,6 +73,7 @@ Agent Platform 回答"企业怎么构建、运行、发现、治理这些 agent"
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 7 条：修订 5（c02 c03 c07 c08 c09）、确认 2（c04 c05）
 - 2026-11-16：完备性补抽 [[OCI镜像工具生态]]，新增 1 条 Claim。
 - 2026-11-16：独立建页。revision 一条原在 [[agent-infra-three-layers]]，原文搬来；新增托管 platform 打包层数、AKS 自建 platform、治理两处、发现三层、注册中心以谁为准五条。按用户界定区分广义（整套产品，含 runtime）与狭义（三层里的 Platform 层）两种用法：Copilot Studio、Foundry、Managed Apps 与 AKS 系列都是在讲广义的 agent platform。
 - Agent 365、Nacos、kagent 作别名与证据，不建产品页（微软三支柱之外的产品沿用"产品名不建页"规则）。

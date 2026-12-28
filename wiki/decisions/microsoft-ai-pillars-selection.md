@@ -37,7 +37,7 @@ related_methods: []
 
 ### 选项 B: Foundry Prompt Agent（含 Prompt Agent + Microsoft Copilot harness）
 
-- **优势**：Foundry 替你运行，内容安全、审计、成本追踪开箱即用；按 Azure 用量计费、成本透明；Git、IaC、评测、tracing 一整套；可私网；Voice Live 的 agent 绑定只认它；换上 Copilot harness 就有 skills、托管执行、文件、子 agent
+- **优势**：Foundry 替你运行，内容安全、审计、成本追踪开箱即用；按 Azure 用量计费、成本透明；Git、IaC、评测、tracing 一整套；可私网；Voice Live 可以直接绑定它（2026-12-28 复核：Hosted Agent 现在也能接 Voice Live，不再只认 Prompt Agent）；换上 Copilot harness 就有 skills、托管执行、文件、子 agent
 - **劣势**：需要专业开发者；planner 不可自定义；企业系统连接要用 MCP / 工具自己接；发布到 M365 要管理员审批，关闭公网的 project 不能从 portal 发布
 - **适用条件**：由平台团队维护、要工程化与成本透明、要接 Voice Live、不需要自己控制 agent loop
 
@@ -61,7 +61,7 @@ related_methods: []
   3. **大脑控制权**：不需要自己控制 → Copilot Studio 的 harness 或 Foundry Prompt Agent（要 skill 就加 Copilot harness）；需要自定义 planner、长期记忆、非微软模型 → Foundry Hosted Agent
 - **理由**：三个产品的构建者、计费、治理地基都不同，按"产品功能清单"对比会掩盖真正的分界；入口决定哪些产品根本不在候选里，维护者决定平台归属，大脑控制权决定运行时归属
 - **放弃理由**：不做"统一到一个平台"——大企业里三者常同时存在、分属不同团队；不按功能多少选——接缝处的硬约束比功能差异更决定成败
-- **前提假设**：Copilot Studio 的语音、程序化调用、多数渠道仍只在 Standard harness 上；Voice Live agent 绑定仍只认 Prompt Agent；Copilot harness in Foundry 仍是公开预览。任一变化（尤其 Ignite 后）需重评
+- **前提假设**：Copilot Studio 的语音、程序化调用、多数渠道仍只在 Standard harness 上；Copilot harness in Foundry 仍是公开预览。任一变化（尤其 Ignite 后）需重评
 
 ## 影响范围
 
@@ -109,6 +109,7 @@ related_methods: []
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——前提假设"Voice Live agent 绑定仍只认 Prompt Agent"已不成立（foundry-agent-service-c04 含义修订）；从前提里删去，选项描述同步，决策结论不变
 - 2026-12-28：/revalidate——复核 2 条：确认 1（c04）、修订 1（c06）
 - 2026-12-28：/revalidate——c03 修订：managed app 只能同步调标准 harness 的 agent（2026-12-28 复测）；劣势同步
 

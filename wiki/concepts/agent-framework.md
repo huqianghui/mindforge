@@ -43,10 +43,10 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
 - [[agent-framework-c01]] 三层按三个问题划分；Framework 与 Runtime 的边界是"逻辑 vs 设施"，不是"有没有 Session"（待验证 · active）
 - [[agent-framework-c02]] 多 agent 框架比的不是协作抽象，而是生产运行时能力——LangGraph 赢在持久化 checkpoint、类型化状态、human-in-the-loop 与可观测性，AutoGen 输在 API 动荡（待验证 · active）
-- [[agent-framework-c03]] 五个代码框架按编排方式与状态恢复区分——微软栈要上 Hosted Agent 先用 Microsoft Agent Framework，复杂状态图用 LangGraph，长任务跨审批看 Dapr Agents；共同前提是状态存储外置（待验证 · stale）
-- [[agent-framework-c04]] 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness（待验证 · stale）
+- [[agent-framework-c03]] 五个代码框架按编排方式与状态恢复区分——微软栈要上 Hosted Agent 先用 Microsoft Agent Framework，复杂状态图用 LangGraph，长任务跨审批看 Dapr Agents；共同前提是状态存储外置（可用 · active）
+- [[agent-framework-c04]] 编排正从平台上的可视化产品回到 framework 的代码层——Foundry Workflows 退役后官方指引移回 Microsoft Agent Framework 的代码级 workflow；framework 搭外层确定性流程，开放式的那一步交给 harness（可用 · active）
 - [[agent-framework-c05]] 一个项目可以横跨两层——Dapr Agents 是 framework，Dapr sidecar 与 workflow 引擎是 runtime；判断归属要按能力拆开看，不按项目名（待验证 · active）
-- [[agent-framework-c06]] framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写（待验证 · stale）
+- [[agent-framework-c06]] framework 正在变成协议后面可互换的 backend——前端经 AG-UI、调用方经 Responses / Invocations / A2A、训练侧经 rollout 接口，都不关心 agent 用哪个框架写（可用 · active）
 
 **也关于本页的 Claim**（主页面在别处）
 
@@ -66,6 +66,7 @@ Framework 和 harness 是不同层面的东西：framework 是材料、面向开
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 3 条：修订 3（c03 c04 c06）
 - 2026-11-16：从 [[agent-infra-three-layers]] 拆出独立建页。首条 Claim（三问划分与逻辑 vs 设施）原在三层页，搬到本页；本次新增框架竞争、五框架选型、编排回归、横跨两层、协议后可互换五条。产品名（LangGraph、Microsoft Agent Framework 等）作别名与证据，不单独建页。
 - "framework 是 dev-time 工具包、harness 是 run-time 实体"一条归口 [[agent-harness]]，本页不重复。
 - [[framework-selection]] 是 Vibe Coding 框架（GSD / SpecKit / Superpowers）的选型，与本页的 agent framework 同名不同物。

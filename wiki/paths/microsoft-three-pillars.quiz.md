@@ -43,7 +43,7 @@ path_id: "microsoft-three-pillars"
 
 **问**：一家大企业里，IT 用 Copilot Studio 做员工助手，产品线用 Foundry 做客户侧 agent，客服团队用 Voice Live 做数字人前端。CIO 想"统一到一个平台"，你怎么回应？
 
-**答**：三者同时存在、分属不同团队是常态，统一平台不是重点；重点是接缝处走官方支持的路（比如 Voice Live 的 agent 绑定只认 Prompt Agent、Copilot Studio 调 Foundry agent 走 connected agent），以及治理汇合到 Entra Agent ID 和 Agent 365。
+**答**：三者同时存在、分属不同团队是常态，统一平台不是重点；重点是接缝处走官方支持的路（比如 Voice Live 对 Prompt 与 Hosted 两类 agent 的接法不同、Copilot Studio 调 Foundry agent 走 connected agent），以及治理汇合到 Entra Agent ID 和 Agent 365。
 
 **出处**：[[Foundry-Agent与Copilot-Studio的选型]]（「面向的客户人群」一节）
 

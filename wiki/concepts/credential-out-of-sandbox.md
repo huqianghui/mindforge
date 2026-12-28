@@ -37,7 +37,7 @@ related:
 ## Claims
 
 <!-- CLAIMS:START 由 wiki/scripts/claims.py index 生成，勿手改；Claim 正文在 wiki/claims/ -->
-- [[credential-out-of-sandbox-c01]] 四个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介（待验证 · active）
+- [[credential-out-of-sandbox-c01]] 多个独立平台的同一做法——沙箱只有一个受控出口，凭据由出口处的可信中介注入；机制可以是 egress 代理，也可以是浏览器宿主中介（可用 · active）
 - [[credential-out-of-sandbox-c02]] 网关认证书不认请求头——身份只从 mTLS 连接取，沙箱带来的认证头与身份头一律剥掉；授权请求体由网关填写，动作由命中的路由决定而不是 agent 声称要做什么（已验证 · active）
 - [[credential-out-of-sandbox-c03]] 凭据在授权通过之后的最后一跳才出现——凭据代理只被放行的请求调用、只看到 host 头看不到请求内容、每请求一次不缓存；按资源换短期凭据就放在这里（可用 · active）
 - [[credential-out-of-sandbox-c04]] 令牌只在控制面与网关之间流转、沙箱里一张都没有——凭据代理按"证书 → Pod → 会话 → owner"链向令牌服务取该会话对下游的令牌，下游身份可以是平台、用户（OBO）或 agent 自己（可用 · active）
@@ -62,6 +62,7 @@ related:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——复核 1 条：修订 1（c01）
 - 2026-12-28：/revalidate——复核 2 条：修订 1（c03）、确认 1（c04）
 - 2026-11-23：/extract-knowledge 收入系列 14，新增"沙箱 agent 默认拿不到委托连接存储"一条（单一参考实现，0.65）。
 

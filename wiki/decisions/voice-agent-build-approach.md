@@ -32,13 +32,13 @@ related_methods:
 ### 选项 A: Foundry 语音 agent（托管最多）
 
 - **优势**：在 Foundry portal 里给 Prompt Agent 打开 Voice mode，直接配语言、音色、数字人和音频增强，几乎零代码；prompt、工具、知识、语音配置都跟着 agent 版本走；官方现在建议新语音场景优先用它（preview），自带电话与语音链路 tracing
-- **劣势**：大脑在 agent 侧，每一轮说什么由 agent 决定，会话的 `instructions` 不可用；架构上是级联，拿不到 realtime 直通
+- **劣势**：大脑在 agent 侧，每一轮说什么由 agent 决定，会话的 `instructions` 不可用；架构（realtime 或级联）由所选模型决定（现在是 `kind: voice` 的专用 agent 定义）
 - **适用条件**："一个能对话的 agent 加上声音"，不需要逐轮介入
 
 ### 选项 B: Hosted Agent + Voice Live（自控大脑、托管容器）
 
-- **优势**：planner、记忆、模型全部自控；容器内调 Voice Live，对外暴露 `invocations_ws`；有官方的语音 agent 与 Telephony integration 文档
-- **劣势**：WebSocket 帧上限 1 MB、单连接约 30 分钟（收到 1001 后用同一 `agent_session_id` 重连，平台不重放丢失的帧），沙箱最高 2 vCPU / 4 GiB；重连与应用层续传要自己做；Voice Live 的 `agent_id` 直连 Hosted 无文档支持
+- **优势**：planner、记忆、模型全部自控；容器内调 Voice Live，对外暴露 `invocations_ws`；Voice Live 现在可直连 Hosted Agent 的 Responses 与 Invocations 协议，也可在容器内用 `invocations_ws` 自带语音管线；电话走 Foundry 语音 agent 的电话通道（Teams Phone、Twilio，SIP 为预览）
+- **劣势**：WebSocket 帧上限 1 MB、单连接约 30 分钟（收到 1001 后用同一 `agent_session_id` 重连，平台不重放丢失的帧），沙箱最高 2 vCPU / 4 GiB；重连与应用层续传要自己做
 - **适用条件**：大脑必须自定义（自有框架、长期记忆、非微软模型），又想要托管的运行时
 
 ### 选项 C: 直接调 Voice Live API（自建，控制力最高）
@@ -68,7 +68,7 @@ related_methods:
   - 只是给已有 Copilot Studio agent 加张脸做展示 → 选项 E
 - **理由**：托管程度越高，越早拿到可用的 demo，但每一轮的控制权越少；真实客户项目进入业务阶段后，几乎都会碰到"这一句必须原文""这一轮不能让模型自由发挥""网差要降级"，所以控制权才是分水岭
 - **放弃理由**：不从托管的语音 agent 起步再迁出——POC 阶段觉得"托管够用"，后期从托管 agent 迁出的成本远高于前期直接按 API 设计会话层；不把数字人建在 Copilot Studio 上做产品级体验——三段拼接的延迟与打断能力撑不住
-- **前提假设**：Voice Live agent 绑定仍只认 Prompt Agent；Foundry 语音 agent 仍是级联、`instructions` 不可用；全双工模型（如 GPT-Live-1）若进入 Voice Live 并补齐控制面，轮次控制的大部分工程会被模型吸收，需要重评
+- **前提假设**：Foundry 语音 agent 里会话 `instructions` 不可用、每一轮由 agent 决定（2026-12-28 复核：原列的"Voice Live agent 绑定只认 Prompt Agent""Foundry 语音 agent 仍是级联"两条已不成立——Voice Live 可直连 Hosted Agent，语音 agent 的架构随所选模型；重评后选择不变，分流依据仍是要不要逐轮控制）；全双工模型（如 GPT-Live-1）若进入 Voice Live 并补齐控制面，轮次控制的大部分工程会被模型吸收，需要重评
 
 ## 影响范围
 
@@ -116,6 +116,7 @@ related_methods:
 
 ## 冲突与演进
 
+- 2026-12-28：/revalidate——前提假设两条失效后重评：Voice Live 可直连 Hosted Agent（foundry-agent-service-c04 含义修订）、Foundry 语音 agent 架构随模型（voice-agent-build-approach-c01）；选项 A / B 描述按现行文档改写，决策结论不变，decision_status 保持 active
 - 2026-12-28：/revalidate——复核 5 条：修订 2（c01 c04）、待定 1（c02）、确认 2（c03 c05）
 
 ## 修改记录
