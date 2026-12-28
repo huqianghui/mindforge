@@ -10,6 +10,9 @@ tags: [agent-lightning, SFT, unsloth, LoRA, hands-on, azure, gpu, cuda, vllm, qw
 >
 > **本篇是「边搭边写」的活文档**：标 ⏳ 的小节是等真实运行结果回填的占位，标 ✅ 的是已验证可执行的内容。
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**：文中多处说"本版 `sft_algorithm.py` 用阈值过滤 `reward > 0.0`、不是固定切 50%"，这一条说反了。官方 `examples/unsloth/sft_algorithm.py` 从 v0.2.0 到 v0.3.0（以及 v0.x 分支）都是**打乱后按 reward 降序、取前 `triplet_fraction`（默认 0.5）**，日志是 `Keeping N with top rewards.`，代码里没有 `greater than 0.0`（[v0.3.0 源码](https://github.com/microsoft/agent-lightning/blob/v0.3.0/examples/unsloth/sft_algorithm.py) 第 293–298 行）。本文实跑的日志 `Keeping 80 with reward greater than 0.0` 来自本地改成阈值过滤的副本——按官方逻辑，134 条只会留 67 条。所以：80 → 86 这组留用数、"0 分样本不会被凑满比例带进训练集"的结论，都只对这份本地阈值版本成立；系列 05 担心的"固定切 50% 会把 0 分样本凑进来"在官方示例里**仍然存在**，§4.3 的"用阈值过滤"建议依然适用。下文相关几处已加标注。
+
 ---
 
 ## 〇、为什么需要一篇实战篇——以及那个绕不开的平台坑
@@ -265,7 +268,7 @@ python sft_rollout_runners.py
 | **训练 loss** | trl `logging_steps=1`，每步打 loss | 平稳下降，不 NaN | 0.0151 → 0.0069（见下方 §3.2.1 的重要提醒） |
 | **峰值显存** | `nvidia-smi` | 16GB 卡要盯 OOM，尤其第二轮 vLLM+训练叠加 | A100 80GB 远未触边，KV cache 拿满 51.28 GiB |
 
-> **重要订正（实测推翻了原推断）**：本版 `sft_algorithm.py` 的筛选用的是**阈值过滤** `reward > 0.0`（日志 `Keeping 80 with reward greater than 0.0`），**不是**系列 05 §2.1.1 / 本文 §4.2 早先所说的「固定切 50%」。也就是说这一版**已经做了阈值过滤**，0 分样本不会被「凑满比例」带进训练集——系列 05 担心的污染坑在当前 demo 里其实不存在。这正是「边搭边写」的价值：实跑日志直接纠正了读源码时的推断。
+> **重要订正（实测推翻了原推断）**（2026-12-28 更正：这段订正本身说反了——官方各版本都是排序后取前 50%，这里的阈值过滤来自本地改过的副本，见文首更正说明）：本版 `sft_algorithm.py` 的筛选用的是**阈值过滤** `reward > 0.0`（日志 `Keeping 80 with reward greater than 0.0`），**不是**系列 05 §2.1.1 / 本文 §4.2 早先所说的「固定切 50%」。也就是说这一版**已经做了阈值过滤**，0 分样本不会被「凑满比例」带进训练集——系列 05 担心的污染坑在当前 demo 里其实不存在。这正是「边搭边写」的价值：实跑日志直接纠正了读源码时的推断。
 
 ### 3.2.1 为什么不能拿 train_loss 当「变强了」的证据
 
@@ -519,7 +522,7 @@ return 1.0 if np.isclose(answer, target, rtol=1e-5) else 0.0
 
 - **可验证任务**（数学、代码、结构化抽取）→ 写精确/规则匹配 grader，**0 噪声，首选**。
 - **主观任务**（摘要、对话质量）→ 只能用 LLM-as-judge，**有噪声，要防 reward hacking**，且小数据集上 `sort` 会被噪声带偏。
-- **生产建议**：用**阈值过滤**（只留 `reward > 0` 或 `reward == max`），而非按固定比例切。**实测订正**：本版 `sft_algorithm.py` 跑出来的日志是 `Keeping 80 with reward greater than 0.0`——说明它**已经是阈值过滤**（`reward > 0`），系列 05 §2.1.1 担心的「固定切 50% → 0 分凑满污染」在当前 demo 里并不存在。若你的任务 reward 是连续分（非 0/1），可把阈值收得更紧（如只留 `reward == max` 或 top 分位），避免把「勉强及格」的轨迹也喂进去。
+- **生产建议**：用**阈值过滤**（只留 `reward > 0` 或 `reward == max`），而非按固定比例切。**实测订正**（2026-12-28 更正：下面这段"已经是阈值过滤"只对本地改过的副本成立，官方示例仍是按比例切，所以这条建议对官方示例依然要做）：本版 `sft_algorithm.py` 跑出来的日志是 `Keeping 80 with reward greater than 0.0`——说明它**已经是阈值过滤**（`reward > 0`），系列 05 §2.1.1 担心的「固定切 50% → 0 分凑满污染」在当前 demo 里并不存在。若你的任务 reward 是连续分（非 0/1），可把阈值收得更紧（如只留 `reward == max` 或 top 分位），避免把「勉强及格」的轨迹也喂进去。
 
 ### 4.3 换 agent：rollout 逻辑随便写
 
@@ -530,6 +533,8 @@ return 1.0 if np.isclose(answer, target, rtol=1e-5) else 0.0
 - 关键：rollout 函数最后 `return` 你 grader 算出的 float，runner 会自动 emit 成 reward span（系列02 §2.6）。
 
 ### 4.4 数据清洗与优化：demo 只有 `reward > 0` 一道门 ✅
+
+> 2026-12-28 更正：这一节的"`reward > 0` 一道门"指本次实跑用的本地阈值版本；官方示例的那道门是"按 reward 排序后留前 50%"，0 分样本可能被凑进来，清洗压力更大。
 
 跑通后容易忽略的一点：**这套 SFT 的「数据清洗」只有一道——`reward > 0.0` 阈值**（§3.2 实测日志 `Keeping X with reward greater than 0.0`）。过了这道门的轨迹**全进、一次 rollout 的两条都进、不做任何 per-record 判断**——不去重、不查表达式质量、不平衡长短、不留 holdout。
 
@@ -580,7 +585,7 @@ return 1.0 if np.isclose(answer, target, rtol=1e-5) else 0.0
 3. **两个最容易漏的前置**：`hf download unsloth/Qwen3-4B-Instruct-2507 --local-dir models/version_0`（不下会直接报路径不存在）；`uvx` 装好（math_agent 用它起计算器）。
 4. **三种跑法**：`math_agent.py` dry-run 验证接线 → `sft_allinone.py` 一键 → `agl store` + runners + algorithm 三进程（调试/分布式）。
 5. **改造只动三零件**：数据集（input+target）、grader（reward 设计是真瓶颈，建议加阈值过滤）、agent 逻辑——框架管道一行不改。
-6. **实测要点**：A100 80GB 上一键跑通两轮自提升，约 9.5 分钟；留用样本 **80→86**（飞轮转动的直接证据）；train_loss 0.0151→0.0069 只表拟合不表能力；**最关键的实测订正**——本版 demo 的筛选是 `reward > 0` 阈值过滤（日志 `Keeping X with reward greater than 0.0`），不是早先读源码推断的「固定切 50%」。
+6. **实测要点**：A100 80GB 上一键跑通两轮自提升，约 9.5 分钟；留用样本 **80→86**（飞轮转动的直接证据）；train_loss 0.0151→0.0069 只表拟合不表能力；**最关键的实测订正**——本版 demo 的筛选是 `reward > 0` 阈值过滤（日志 `Keeping X with reward greater than 0.0`），不是早先读源码推断的「固定切 50%」（2026-12-28 更正：说反了，官方示例就是按 reward 排序后切 50%，阈值过滤来自本地改过的副本）。
 7. **数据治理是真实任务的主战场**：落库 triplet 的 display 字段对 tool_call 轮有损（要看 token_ids，§3.4）；demo 的清洗只有 `reward>0` 一道门，能成立全靠 GSM-hard 零噪声 grader；真实任务要补阈值收紧、去重、过程过滤 / PRM、holdout split——框架给骨架，数据治理自己补（§4.4）。
 8. **仍待补**：v0/v1/v2 在 holdout 上的 pass@1 / pass@8（demo 无内置评测，需用 vLLM serve + math_agent 自搭，且必须用没训过的题）。
 
