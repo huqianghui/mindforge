@@ -14,6 +14,9 @@ tags:
 
 # Ontology 系列 04：语义模型、本体、映射和图
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**：第五节转换器版图里，"往返一圈 ID、SQL 和原生元数据都保留"只对 NVIDIA Auto Ontology 成立。按 [ossie-converters](https://github.com/apache/ossie-converters) 当前说明，Cube 是把没有对应字段的原生特性存进扩展字段，dbt 转换器不承诺无损往返；OWL 一侧没有 `rdfs:domain` 的属性现在会归入一个额外的 Thing 实体类型，不再直接丢掉。整体"转换不对称"的判断不变。
+
 [上一篇](Ontology系列03：Fabric-IQ新版本体做什么、不做什么.md)对着文档看了 Fabric IQ 新版本体的边界。这篇换一个角度：拿一组小到能手算的数据，分别问四个问题，看语义模型、本体、映射和实例图各自负责哪一个，再看 OWL 2、Apache Ossie 和 Fabric IQ 为什么会用不同的方式表达它们，最后和社区里的实现对照一遍。
 
 起点是一个很普通的问题：**同一笔订单有两笔成功扣款，报表该算几笔？** 接着追问：**这笔付款对应哪一笔订单，给哪张发票分摊了多少钱？**
@@ -220,7 +223,7 @@ relationship rel_allocation_payment
 
 Ossie 正在把这些实现接到同一种格式上。[ossie-converters](https://github.com/apache/ossie-converters) 仓库里已经有 dbt、Cube、Snowflake、Databricks、Tableau、Microsoft、NVIDIA、Palantir、LinkML、OWL、RDFS、SHACL 等几十个目录。看几个转换器的说明，能看出各层之间的转换并不对称：
 
-- **dbt MetricFlow、Cube、NVIDIA Auto Ontology 是双向的**。NVIDIA Auto Ontology 自己就用这个转换器做 Ossie 导入导出，往返一圈 ID、SQL 和原生元数据都保留；
+- **dbt MetricFlow、Cube、NVIDIA Auto Ontology 是双向的**。NVIDIA Auto Ontology 自己就用这个转换器做 Ossie 导入导出，往返一圈 ID、SQL 和原生元数据都保留（2026-12-28 更正：这一点只对 NVIDIA 成立；Cube 把无对应字段的原生特性存进扩展字段，dbt 不承诺无损）；
 - **Power BI / Fabric 语义模型双向转换**，输出可以是 TMSL、TMDL 或 Power BI 项目文件夹，离线运行；
 - **Palantir 只有一个方向**：Palantir 本体导出 → Ossie；
 - **OWL 双向，但经过 LinkML 中转，Ossie → OWL 会丢掉 `derived_by` 推导规则和本体映射**（数据集、连接路径、指标）；

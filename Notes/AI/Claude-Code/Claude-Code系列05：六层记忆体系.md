@@ -11,6 +11,9 @@ tags:
 
 # Claude Code 系列 05：六层记忆体系
 
+> [!IMPORTANT]
+> **2026-12-28 复核更正**：按官方 [Explore the context window](https://code.claude.com/docs/en/context-window#what-survives-compaction) 与 [How Claude remembers your project](https://code.claude.com/docs/en/memory#import-additional-files)：① Skill 描述列表压缩后**不会丢**，会按当前 skills 重建并重新加载（需要 v2.1.304 及以上）；② `@import` 最多递归 **4 跳**，不是 5 层；③ 官方的压缩保留表里没有单列用户级 `~/.claude/CLAUDE.md`，"压缩后从磁盘重新注入"这一格是当时的观察，官方未写明。下文三处已加标注，"必须长期生效的规则不要放在 paths 规则或子目录 CLAUDE.md"的结论不变。
+
 ## 为什么需要理解 Claude Code 的记忆机制？
 
 Claude Code 不是一个"用完即走"的 CLI 工具。它有一套完整的分层记忆系统——从单次对话的上下文，到跨 Session 的持久化记忆，再到组织级别的强制策略。理解这些层次，才能让 Claude Code 真正成为"有记忆的协作者"，而不是每次都从零开始的陌生人。
@@ -108,7 +111,7 @@ CLAUDE.md **每次请求**都完整存在于 Context 中。官方文档的参考
 
 ### Import 机制
 
-CLAUDE.md 支持 `@path/to/file` 语法导入其他文件（最多 5 层嵌套），**启动时内联展开**——等效于把引用文件的内容直接粘贴进来，因此 `@` 导入的内容同样全量占用 Context。相对路径以包含 import 的文件为基准解析，首次遇到外部 import 时会弹出审批对话框。
+CLAUDE.md 支持 `@path/to/file` 语法导入其他文件（最多 5 层嵌套；2026-12-28 更正：官方现写最多递归 4 跳），**启动时内联展开**——等效于把引用文件的内容直接粘贴进来，因此 `@` 导入的内容同样全量占用 Context。相对路径以包含 import 的文件为基准解析，首次遇到外部 import 时会弹出审批对话框。
 
 **注意**：`@import` 是全量展开，不是按需加载。如果引用了大文件，会显著增加 Context 占用。
 
@@ -316,7 +319,7 @@ Skills 和 Commands 名称冲突时，Skills 优先。
 | **启动加载** | 全文加载，始终在 Context | MEMORY.md 前 200 行/25KB 加载 |
 | **主题/详细内容** | `@import` 启动时全量展开 | 主题文件**不加载**，Claude 用 Read 工具按需读取 |
 | **每次请求消耗** | 每次都在 Context 中 | 索引在 Context，主题文件不在 |
-| **支持 `@import`** | 支持（最多 5 层） | **不支持**——按需加载通过 Claude 自主判断 + Read 工具 |
+| **支持 `@import`** | 支持（最多 4 跳，原写 5 层） | **不支持**——按需加载通过 Claude 自主判断 + Read 工具 |
 | **压缩后** | 从磁盘重新注入 | 从磁盘重新注入 |
 
 ### Context 压缩（Compaction）存活规则
@@ -326,12 +329,12 @@ Skills 和 Commands 名称冲突时，Skills 优先。
 | 文件类型 | 压缩后行为 |
 |----------|-----------|
 | 项目根 CLAUDE.md | **从磁盘重新注入** |
-| `~/.claude/CLAUDE.md` | **从磁盘重新注入** |
+| `~/.claude/CLAUDE.md` | **从磁盘重新注入**（官方保留表未单列，属当时观察） |
 | MEMORY.md 索引 | **从磁盘重新注入** |
 | 无 `paths:` 的 Rules | **从磁盘重新注入** |
 | 子目录 CLAUDE.md | **丢失**——下次读到该目录文件时重新加载 |
 | 有 `paths:` 的 Rules | **丢失**——下次匹配文件时重新加载 |
-| Skill 描述列表 | **丢失**——不重新注入 |
+| Skill 描述列表 | **重建并重新加载**（v2.1.304 起；原写"丢失"） |
 | 已调用的 Skill 正文 | **重新注入**，但有上限（5K/skill，25K 总计，最旧的先丢弃） |
 
 **关键启示**：如果某条规则必须在长对话中持续生效，不要用 `paths:` scoped rule 或子目录 CLAUDE.md——放到项目根 CLAUDE.md 或无 scope 的 rule 中。
@@ -397,7 +400,7 @@ Memory 反馈分类：
 |------|-----------|--------|
 | 启动时 | **全文**加载 | 只加载**一行描述**（~450 tokens 总计） |
 | 使用时 | 始终在 Context | 调用时才展开全文 |
-| 压缩后 | 从磁盘重新注入 | 描述丢失，已调用正文有上限保留 |
+| 压缩后 | 从磁盘重新注入 | 描述重建重载（v2.1.304 起），已调用正文有上限保留 |
 | 设计理念 | 常驻指导 | 按需扩展 |
 
 Skills 的设计就是为了解决 CLAUDE.md 全量加载的 Context 压力——把不常用的工作流封装为 Skill，只在需要时展开。
