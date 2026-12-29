@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "stats": {
     "nodes": 207,
     "links": 779,
@@ -17629,9 +17629,9 @@
           ],
           "source": "Copilot-Managed-Runtime系列13：静态内容缓存与深链限制",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "一次部署同时新增页面与同步内容：导航里出现新页面（`index-<新哈希>.js` 已生效），但 `content/manifest.json` 路径未变、返回旧清单，新页面拿不到新数据——容易误判成同步没跑或构建失败。文章文件按路径取哈希命名，改了内容文件名也不变。解法：构建时读清单的 `generatedAt` 注入为常量，所有内容请求加 `?v=<同步时间>`；只改代码的部署 URL 不变、缓存照常有效。缓存在平台侧、规则不公开、开发者控制不了响应头。单次实测。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -17647,7 +17647,7 @@
               "note": "步骤：同步内容后重新部署，固定路径的清单与数据仍为旧版"
             }
           ],
-          "review": "",
+          "review": "2026-12-29 待定——依据：[Build apps with the Copilot Managed Runtime SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps?view=o365-worldwide) 只写平台用自己的 service worker 加载应用、不支持自定义 service worker，未写静态文件缓存规则；microsoft/Copilot-Managed-Runtime 仓库 issue 与 release 无相关记录",
           "about_relations": [],
           "relations": []
         },
@@ -17659,9 +17659,9 @@
           ],
           "source": "Copilot-Managed-Runtime系列13：静态内容缓存与深链限制",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "`…/apps/<app>/#/doc/<路径>` 与 `?doc=<路径>` 两种都打开首页：加载器 iframe 的 src 只有 `…/_platform/app/loader?ms_embedderOrigin=…`，应用读到的 `location.hash` 为空，`getContext()` 也不带外层参数；应用在跨域子 iframe 里读不到父页面地址——这是隔离设计的一部分。应用内跳转不受影响（改的是应用自己 iframe 的 hash）。后果：对外链接（邮件、Teams、agent 回答的\"来源\"）一律指向公开原文；\"分享应用里的某一页\"做不到；需要可分享单页链接的场景，静态站或 SharePoint 更合适。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -17684,7 +17684,7 @@
               "note": ""
             }
           ],
-          "review": "",
+          "review": "2026-12-29 待定——依据：[Partner Integration Architecture](https://learn.microsoft.com/en-us/copilot/managed-runtime/partner-integration/architecture)（应用在宿主的沙箱 iframe 里运行，不能假定自己是顶层窗口，只是旁证）；线索：[microsoft/Copilot-Managed-Runtime#17 深链功能请求](https://github.com/microsoft/Copilot-Managed-Runtime/issues/17) 仍 open，贡献者 2026-11-11 回复 deep linking 计划 2027 年初支持——到时须重查，可能转为退役或含义修订",
           "about_relations": [],
           "relations": []
         },
@@ -18214,7 +18214,7 @@
           ],
           "source": "Copilot-Studio系列08：把文章库发布成Teams知识库Agent",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-29",
           "confidence": 0.9,
           "status": "active",
           "evidence": "Standard harness 两条路：检索命中 → 生成式回答（指令在这里生效，`[n]` + \"来源\"段落）；检索为空 → 直接进 Fallback topic，用户看到默认的 \"I'm sorry, I'm not sure how to help with that…\"（连续 3 次还转\"人工\"），制作者在测试面板另见 \"No information was found that could help answer this.\"。改法是 Fallback 只留一个 SendActivity 回固定句。默认值不可信：门户里 Web 开关新建显示 Off，另一环境新建的 agent 实测 `webBrowsing` 与 `useModelKnowledge` 都是 true，建完要到 Dataverse 核对。仍开着的问题：目录类问题只检索到目录片段（某系列 18 篇列出 6 篇）；中文问题偶尔用英文答；回答里曾混入 `cite…turn…search…` 内部标记（指令加一句后消失）。单 agent 实测。",
@@ -18222,7 +18222,7 @@
           "time_class": "产品与服务",
           "grade": "已验证",
           "grade_why": "有本人实测或实践支持",
-          "last_verified": "2026-10-29",
+          "last_verified": "2026-12-29",
           "evidence_items": [
             {
               "kind": "本人实测",
@@ -18230,9 +18230,16 @@
               "stance": "支持",
               "source": "[[Copilot-Studio系列08：把文章库发布成Teams知识库Agent]]",
               "note": "步骤：检索为空时观察到直接进入 Fallback topic"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2026-12-29",
+              "stance": "支持",
+              "source": "[Knowledge sources summary - Microsoft Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio)",
+              "note": "原句：When you turn off this setting, the agent blocks any response generated in a turn where it didn't use a knowledge source or tool... In that case, the fallback topic triggers；另写关闭后只返回带文内引用的回答。默认值与 Web Search 开关未在此页核对"
             }
           ],
-          "review": "",
+          "review": "2026-12-29 确认——依据：[Knowledge sources summary - Microsoft Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio)（Allow ungrounded responses 节）",
           "about_relations": [],
           "relations": []
         },
@@ -18244,9 +18251,9 @@
           ],
           "source": "Copilot-Studio系列08：把文章库发布成Teams知识库Agent",
           "first_seen": "2026-10-29",
-          "last_updated": "2026-10-29",
+          "last_updated": "2026-12-29",
           "confidence": 0.9,
-          "status": "active",
+          "status": "stale",
           "evidence": "405 个文件一次提交：`PUT …/botcomponents` 约 115 秒后返回 412 `DuplicateRecordsFound`，门户自动重试全部 400 `ExportKeyInvalidCreate`；Dataverse 里 405 行 `componenttype = 14` 都在但 `filedata_name` 为空，Knowledge 页不显示。删行后每批 45 个、约 30~45 秒，9 批全成功。显示名截断到 100 字符（同系列长文件名会截成同名）。知识文件本身要自带出处（frontmatter 后插标题/路径/原文链接三行，相对链接改绝对地址），因为 agent 只看得到文本。手工重传是 Upload files 的代价，后续计划换 SharePoint 文档库。",
           "evidence_type": "产品与服务",
           "time_class": "产品与服务",
@@ -18262,7 +18269,7 @@
               "note": "步骤：批量上传几百个知识文件后按 filedata_name 判空，每批约 45 个"
             }
           ],
-          "review": "",
+          "review": "2026-12-29 待定——依据：[Upload files as a knowledge source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload)（2026-09-30 更新）与 [Quotas and limits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas) 只写每个 agent 最多 500 个文件、单文件 512 MB，405 个在上限内；未提批量提交失败与分批，无法确认或否定",
           "about_relations": [],
           "relations": []
         },
