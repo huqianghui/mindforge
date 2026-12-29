@@ -1,7 +1,7 @@
 ---
 title: "Copilot Managed Runtime"
 created: "2026-10-29"
-updated: "2026-11-24"
+updated: "2026-12-29"
 tags:
   - wiki
   - concept
@@ -44,8 +44,8 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - [[copilot-managed-runtime-c06]] 只给本应用用的个人数据放 App state，要与 agent 或流程共享才用 Dataverse——App state 默认全员共享，必须手改 schema 加 perUser（已验证 · active）
 - [[copilot-managed-runtime-c07]] 每接一个 Connector 过七关——白名单、返回类型、连接参数、allowedActions、首次授权、宿主外悬空、部署超时；其中两关"状态正常但其实不通"（已验证 · active）
 - [[copilot-managed-runtime-c08]] 判断一个功能要不要放进 managed app，只问它是否需要知道"你是谁"，或需要一把不能放进前端的凭据（待验证 · active）
-- [[copilot-managed-runtime-c09]] 平台按路径缓存应用的静态文件——带内容哈希的代码会换新，固定路径的内容文件不会；内容 URL 要带内容同步版本号（已验证 · active）
-- [[copilot-managed-runtime-c10]] 外层地址里的 hash 和查询串传不进宿主新建的 iframe——深链只能打开应用首页，改应用代码也绕不过去（已验证 · active）
+- [[copilot-managed-runtime-c09]] 平台按路径缓存应用的静态文件——带内容哈希的代码会换新，固定路径的内容文件不会；内容 URL 要带内容同步版本号（已验证 · stale）
+- [[copilot-managed-runtime-c10]] 外层地址里的 hash 和查询串传不进宿主新建的 iframe——深链只能打开应用首页，改应用代码也绕不过去（已验证 · stale）
 - [[copilot-managed-runtime-c11]] 创作入口再多，产物都是同一种静态 SPA、跑在同一个宿主里——Copilot Studio 生成的应用和手写的 React 应用在能力和限制上没有本质差别；"看起来像静态网站"是因为托管的确实是静态资源，只是前面多了一层身份与治理壳（可用 · active）
 - [[copilot-managed-runtime-c12]] SharePoint 和 Managed Runtime 不在同一层——SharePoint 既是内容平台，也是 Managed Runtime 的数据源；能加 SharePoint Connector 不等于用户能读任意站点（可用 · active）
 
@@ -71,6 +71,7 @@ Copilot Managed Runtime（Preview）是 Copilot Studio 的 Create apps、Copilot
 - 2026-10-27~28：系列扩到 12 篇，MR07~12 即本库 managed app 的真实落地，阈值命中；仍属产品而非基础技术概念，升级为待复核。
 - 2026-10-28：MR05 路线 ①（Copilot Studio Connector 调 Standard agent）与"Work IQ agentId 可行"被 MR10 推翻，原文已更正；本页只收更正后的结论。
 - 2026-10-29：建页（用户 AskUserQuestion 裁决"两个都建"），同时收入 MR13。`host-mediated-sandbox` 与 `internal-app-hosting-selection` 未单独建页，作 Claim 收入，登记 HOLD。
+- 2026-12-29：Loop⑥ 复核 2 条，均待定——[[copilot-managed-runtime-c09]]（静态内容缓存）官方文档只写平台自管 service worker、未写缓存规则；[[copilot-managed-runtime-c10]]（深链进不了 iframe）官方架构文档只有旁证，官方仓库功能请求 #17 仍 open、贡献者称 2027 年初支持深链，届时须重查。另见：官方概览页现写 Copilot Managed Runtime "remains generally available"，本页摘要的 Preview 字样待核对后改。
 
 ## 关联概念
 
