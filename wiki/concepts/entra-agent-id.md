@@ -1,7 +1,7 @@
 ---
 title: "Entra Agent ID（双层身份模型）"
 created: "2026-08-03"
-updated: "2026-11-29"
+updated: "2027-01-02"
 tags:
   - wiki
   - concept
@@ -64,6 +64,7 @@ Microsoft Entra Agent ID 是微软为 AI Agent 设计的身份治理体系，核
 
 ## 冲突与演进
 
+- 2027-01-02：Loop⑥ 知识复核——复核 1 条：确认 1（c08，Substrate 身份文档已移到 docs/security/，1h SPIFFE 证书、egress 注入 actor JWT、入站白名单缺口仍成立）
 - 2026-12-28：/revalidate——复核 1 条：修订 1（c13）
 - 2026-11-29：/extract-knowledge 收入系列 05、07——新增实例模式两维度、微软产品用法、三层不混、Agent 365 SDK 前提、开源身份积木五条；第 2 条 Claim（无自有凭据、FIC-only）补"适用于 multi-instance"的范围，不改结论。
 

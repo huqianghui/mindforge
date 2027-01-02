@@ -1,7 +1,7 @@
 ---
 title: "Foundry Agent 选型：Prompt / Prompt + Copilot harness / Hosted"
 created: "2026-07-21"
-updated: "2026-11-24"
+updated: "2027-01-02"
 tags:
   - wiki
   - decision
@@ -109,6 +109,7 @@ Azure AI Foundry 曾提供三种 Agent 形态：Prompt Agent（GA，Foundry 托�
 
 ## 冲突与演进
 
+- 2027-01-02：Loop⑥ 知识复核——复核 1 条：确认 1（c10，Hosted agents 官方页仍是任意框架打镜像、平台托管每会话 VM 级沙箱与身份端点）
 - 2026-12-28：/revalidate——冲突检测裁决：c03"组合方向相反"含义修订为"接法不同"，影响概念行与 Prompt Agent 优势行同步；结论不变
 - 2026-12-28：/revalidate——复核 2 条：修订 2（c07 c09）
 - 2026-11-24：/revalidate 写回 11-22 loop-revalidate 提议（用户裁决）："治理分层"一条修订——Hosted 可选配 `rai_config` 平台 guardrail，分水岭改为"Prompt 默认带、Hosted 需显式配置"；选项 B 劣势、放弃理由同步改。
