@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29",
+  "generated_at": "2027-01-02",
   "stats": {
     "nodes": 207,
     "links": 779,
@@ -22524,7 +22524,7 @@
           ],
           "source": "Agent基础设施系列03：kagent与Agent-Substrate",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
+          "last_updated": "2027-01-02",
           "confidence": 0.75,
           "status": "active",
           "evidence": "与 Entra Agent ID 的\"Blueprint + Agent Identity、FIC-only\"不同，Substrate 走工作负载身份路线：每个 actor 一张短期 SPIFFE 证书，egress 网关可按需签发带 actor 身份的 JWT，`ate-idp-server` 提供验签公钥便于与外部身份系统联邦；actor 进程本身不持有证书与 JWT，凭据在沙箱外注入。坑：环境变量在 golden snapshot 里冻结，从同一模板恢复的所有 actor 读到同一个值，身份必须从按 actor 投射的元数据文件读。缺口：入站只校验调用方 SPIFFE ID 是否在静态白名单，白名单内任何调用方都能访问任何 actor。自建 runtime 上的 agent 仍可映射到 Entra Agent ID 登记进 Agent 365（Runtime ↔ Platform 接口）。",
@@ -22532,7 +22532,7 @@
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-11-02",
+          "last_verified": "2027-01-02",
           "evidence_items": [
             {
               "kind": "推断",
@@ -22547,9 +22547,23 @@
               "stance": "支持",
               "source": "[Agent Substrate Architecture](https://github.com/agent-substrate/substrate/blob/main/docs/architecture.md)",
               "note": "官方仓库架构文档"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2027-01-02",
+              "stance": "支持",
+              "source": "[Agent Substrate Security](https://github.com/agent-substrate/substrate/blob/main/docs/security/security.md)",
+              "note": "\"Every actor receives a short lifetime (1h) SPIFFE ID X.509 certificate and on-demand actor JWTs\"；\"Sensitive credentials are kept out of reach from untrusted code\"（架构总览，已移到 docs/concepts/architecture.md）"
+            },
+            {
+              "kind": "官方文档",
+              "date": "2027-01-02",
+              "stance": "支持",
+              "source": "[Identity overview](https://github.com/agent-substrate/substrate/blob/main/docs/security/identity.md)",
+              "note": "egress 网关注入 actor JWT、经 OIDC 与云 STS 联邦，验签公钥由 ate-idp-server 发布（见 docs/guides/actor-jwts.md）；入站\"an allowlisted frontend can reach every actor\"，按 atespace 授权仍在 #3589 跟踪。环境变量在 golden snapshot 里冻结一点本轮在当前文档中未找到原文，未被反驳"
             }
           ],
-          "review": "",
+          "review": "2027-01-02 确认——依据：[Agent Substrate Security](https://github.com/agent-substrate/substrate/blob/main/docs/security/security.md)、[Identity overview](https://github.com/agent-substrate/substrate/blob/main/docs/security/identity.md)（原 docs/architecture.md 已 404，内容移到 docs/concepts/ 与 docs/security/）",
           "about_relations": [
             {
               "source": "entra-agent-id",
@@ -57049,7 +57063,7 @@
           ],
           "source": "Agent基础设施系列04：Framework层与三层串联",
           "first_seen": "2026-11-02",
-          "last_updated": "2026-11-04",
+          "last_updated": "2027-01-02",
           "confidence": 0.75,
           "status": "active",
           "evidence": "Hosted Agent 用任意框架（MAF / LangGraph / OpenAI Agents SDK）写、打成镜像，Foundry 负责每会话 VM 级沙箱、闲置回收与带状态恢复、Entra agent identity 与 Responses / Invocations 端点。所以选型主线\"是否需要自己控制 Agent Runtime\"在三层划分下可以说得更准：framework 那一半已经自选，争议只在 Runtime 层；自建 runtime 的对照清单是 kagent CRD + GitOps、AKS Kata 节点池 + agent-sandbox / OpenSandbox、PostgreSQL / Dapr state store、Workload Identity → Entra Agent ID、kmcp + agentgateway、OTel → App Insights，换来数据与执行环境留在自己网络里、隔离与出站可按安全要求定制。与 Agent 365（Platform 层）不冲突。见 [[agent-infra-three-layers]]。",
@@ -57057,7 +57071,7 @@
           "time_class": "产品与服务",
           "grade": "可用",
           "grade_why": "有一手证据支持",
-          "last_verified": "2026-11-02",
+          "last_verified": "2027-01-02",
           "evidence_items": [
             {
               "kind": "推断",
@@ -57079,9 +57093,16 @@
               "stance": "支持",
               "source": "[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
               "note": ""
+            },
+            {
+              "kind": "官方文档",
+              "date": "2027-01-02",
+              "stance": "支持",
+              "source": "[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
+              "note": "\"use any framework (Agent Framework, LangGraph, Semantic Kernel, or custom code)\"，打成镜像推到 ACR；平台分配专属 Entra agent identity 与端点；\"per-session VM-isolated sandboxes\"、scale-to-zero 后带状态恢复；协议为 Responses、Invocations、Invocations (WebSocket)；\"You own the code that runs inside the sandbox. The platform owns the endpoint, identity, scaling, and session state\""
             }
           ],
-          "review": "",
+          "review": "2027-01-02 确认——依据：[Hosted agents in Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)",
           "about_relations": [],
           "relations": []
         },

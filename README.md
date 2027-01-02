@@ -26,7 +26,7 @@ The whole knowledge base is published as a website: [huqianghui.github.io/mindfo
 | Claims（带证据的论断） | 1317 |
 | 知识图谱 | 207 节点 / 779 关系 / 11 种关系类型 |
 
-> 统计由 `wiki/scripts/export-graph.py` 自动生成，更新于 2026-12-29。
+> 统计由 `wiki/scripts/export-graph.py` 自动生成，更新于 2027-01-02。
 <!-- STATS:END -->
 
 ### 知识图谱
